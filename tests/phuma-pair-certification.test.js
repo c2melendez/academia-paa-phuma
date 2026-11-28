@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {BANK} from '../data/questionBank.js';
+import {AREAS,LEVELS} from '../src/catalog.js';
+import {stimulusKey,auditIdentities,eligibility} from '../src/certification/identity.js';
+import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
+const q=(id,prompt,extra={})=>({id,prompt,area:'blandas',level:'basico',options:['a','b','c','d'],correct:0,...extra});
+const fixture=[q('a','Pregunta A'),q('b','Pregunta B'),q('c','Pregunta C'),q('a2','  PREGUNTA A  ',{options:['d','c','b','a'],correct:3})];
+test('identity ignores option order and superficial wrappers but preserves meaning',()=>{
+ assert.equal(stimulusKey(fixture[0]),stimulusKey(fixture[3]));
+ assert.equal(stimulusKey(q('1','Examina el texto o enunciado y elige la opción más precisa. Pregunta A Justifica mentalmente tu elección atendiendo al contexto.')),stimulusKey(fixture[0]));
+ assert.notEqual(stimulusKey(q('x','Calcula 2+3')),stimulusKey(q('y','Calcula 2-3')));
+ assert.notEqual(stimulusKey(q('x','¿Qué se infiere?',{passage:'texto 1'})),stimulusKey(q('y','¿Qué se infiere?',{passage:'texto 2'})));
+ assert.notEqual(stimulusKey(q('x','Lee la gráfica',{visual:{values:[1,2]}})),stimulusKey(q('y','Lee la gráfica',{visual:{values:[2,1]}})));
+ assert.equal(auditIdentities(fixture).stimulusCollisions.length,1);
+});
+test('history excludes aliases, exhaustion never recycles and unknown history blocks',()=>{
+ assert.deepEqual(eligibility(fixture,['a']).eligible.map(x=>x.id),['b','c']);
+ const area=[{id:'blandas',count:2}];
+ const a=assembleFreshExam(fixture,area,'basico',['a'],()=>0.5);
+ assert.deepEqual(new Set(a.questions.map(x=>x.id)),new Set(['b','c']));
+ assert.equal(a.repeats,0);
+ assert.throws(()=>assembleFreshExam(fixture,area,'basico',['a','b']),ExamCapacityError);
+ assert.throws(()=>assembleFreshExam(fixture,area,'basico',['old-id']),ExamCapacityError);
+});
+test('declared math families not repeated; insufficient distinct families fail closed',()=>{
+ const items=Array.from({length:10},(_,i)=>q('m'+i,'Calc '+i,{area:'matematicas',familyId:'one',visual:{values:[i]}}));
+ assert.throws(()=>assembleFreshExam(items,[{id:'matematicas',count:4}],'basico'),ExamCapacityError);
+});
+test('real bank detects all known cosmetic Spanish aliases',()=>{
+ const index=new Map(BANK.map(q=>[q.id,q]));
+ for(let i=0;i<36;i++){
+  const basic=index.get('espanol-basico-'+i);
+  for(const level of ['intermedio','avanzado'])assert.equal(stimulusKey(basic),stimulusKey(index.get('espanol-'+level+'-'+i)));
+ }
+ assert.equal(auditIdentities(BANK).semanticPass,0);
+});
+test('candidate never returns an invalid form; deficits explicitly reported',()=>{
+ for(const {id:level} of LEVELS){
+  let history=[];
+  for(let n=0;n<4;n++){
+   let result;
+   try{result=assembleFreshExam(BANK,AREAS,level,history,()=>0.61803398875);}
+   catch(e){assert.ok(e instanceof ExamCapacityError);break;}
+   assert.equal(result.questions.length,120);
+   assert.equal(new Set(result.questions.map(stimulusKey)).size,120);
+   assert.equal(new Set(result.questions.map(q=>q.id)).size,120);
+   assert.ok(result.questions.every(q=>!history.includes(q.id)&&!q.reusedBasic));
+   const families=result.questions.filter(q=>q.area==='matematicas'&&q.familyId).map(q=>q.familyId);
+   assert.equal(families.length,new Set(families).size);
+   for(const a of AREAS)assert.equal(result.questions.filter(q=>q.area===a.id).length,a.count);
+   history.push(...result.questions.map(q=>q.id));
+  }
+ }
+});
