@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mathQuestion} from '../data/mathEngine.js';
-import {generateExam} from '../data/questionBank.js';
+import {generateExam,BANK} from '../data/questionBank.js';
+import {solveOperationR1,optionNumber} from './operationsR1-oracle.mjs';
+import {stimulusKey} from '../src/certification/identity.js';
 const numeric=s=>{const m=/^(-?\d+)\/(-?\d+)$/.exec(String(s));return m?Number(m[1])/Number(m[2]):Number(s)};
 const nums=(prompt,re)=>{const m=re.exec(prompt);if(!m)throw Error('Fallo al interpretar: '+prompt);return m.slice(1).map(Number)};
 function independentlyCalculate(q){
@@ -42,6 +44,28 @@ test('Motor matemático v2: 270 reactivos con resultado comprobado de manera ind
 test('Los exámenes usan la versión matemática revisada con respuestas verificadas',()=>{
  for(const level of ['basico','intermedio','avanzado']){
   const exam=generateExam(level).questions;
-  for(const q of exam.filter(q=>q.id.startsWith('matematicas-v2-')))assert.ok(Math.abs(independentlyCalculate(q)-numeric(q.options[q.correct]))<1e-8,q.id);
+  for(const q of exam.filter(q=>q.id.startsWith('matematicas-v2-')))assert.ok(Math.abs((q.bankVersion===3?solveOperationR1(q.prompt):independentlyCalculate(q))-(q.bankVersion===3?optionNumber(q.options[q.correct]):numeric(q.options[q.correct])))<1e-8,q.id);
+ }
+});
+
+test('MAT-ARIT-01: all 18 active successors independently solved, unique answer and false-key mutants rejected',()=>{
+ const rows=BANK.filter(q=>q.bankVersion===3);
+ assert.equal(rows.length,18);
+ assert.equal(new Set(rows.map(q=>q.familyId)).size,18);
+ assert.equal(new Set(rows.map(stimulusKey)).size,18);
+ for(const level of ['basico','intermedio','avanzado'])assert.equal(rows.filter(q=>q.level===level).length,6);
+ for(const q of rows){
+  assert.equal(q.reviewStatus,'REVIEW');
+  assert.deepEqual(q.predecessor,{id:q.id,bankVersion:2});
+  const old=mathQuestion(q.level,Number(q.id.split('-').at(-1)));
+  assert.notEqual(stimulusKey(q),stimulusKey(old));
+  const expected=solveOperationR1(q.prompt),values=q.options.map(optionNumber);
+  assert.equal(new Set(values).size,4,q.id);
+  assert.equal(values[q.correct],expected,q.id);
+  assert.equal(values.filter(v=>v===expected).length,1,q.id);
+  for(let j=0;j<4;j++){
+   assert.ok(q.optionExplanations[j]?.length>18,q.id);
+   if(j!==q.correct)assert.notEqual(values[j],expected,q.id);
+  }
  }
 });
