@@ -1,4 +1,5 @@
 import {mathQuestion} from './mathEngine.js';
+import {repairOperationR1} from './operationsR1.js';
 import {spanishEditorialQuestions} from './spanishEditorialBank.js';
 import {disciplinaryQuestions} from './disciplinaryBank.js';
 import {spanishFundamentalExplanations} from './spanishExplanations.js';
@@ -62,7 +63,7 @@ function spanishQuestion(base,i,level){let [topic,subtopic,prompt,right,...wrong
 }
 export const BANK=[...visualQuestions,...readingQuestions,...precisionQuestions,...spanishEditorialQuestions,...disciplinaryQuestions,...advancedVisualQuestions,...enrichmentQuestions,...foundationQuestions,...gapClosureQuestions,...LEVELS.flatMap(({id:level})=>[
  ...spanishFacts.map((row,i)=>spanishQuestion(row,i,level)),
- ...Array.from({length:90},(_,i)=>mathQuestion(level,i)),
+ ...Array.from({length:90},(_,i)=>repairOperationR1(mathQuestion(level,i))),
  ...['naturales','sociales','blandas'].flatMap(area=>curated[area][level].map((row,i)=>fromFact(area,level,row,i)))
 ])];
 export function coverage(){return LEVELS.map(l=>({level:l.id,areas:AREAS.map(a=>({area:a.id,need:a.count,available:BANK.filter(q=>q.level===l.id&&q.area===a.id).length}))}))}
