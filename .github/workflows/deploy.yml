@@ -17,6 +17,8 @@ jobs:
           node-version: '22'
       - name: Validate question bank and exam generator
         run: npm test
+      - name: Measure PHUMA pair baseline without granting semantic PASS
+        run: node scripts/phuma-pair-baseline.mjs
       - name: Audit curricular coverage by level
         run: npm run audit
       - name: Audit editorial quality and template diversity
