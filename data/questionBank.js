@@ -1,5 +1,6 @@
 import {mathQuestion} from './mathEngine.js';
 import {repairOperationR1} from './operationsR1.js';
+import {repairSpanishR1} from './spanishR1.js';
 import {spanishEditorialQuestions} from './spanishEditorialBank.js';
 import {disciplinaryQuestions} from './disciplinaryBank.js';
 import {spanishFundamentalExplanations} from './spanishExplanations.js';
@@ -62,7 +63,7 @@ function spanishQuestion(base,i,level){let [topic,subtopic,prompt,right,...wrong
  return {...q,explanation:spanishFundamentalExplanations[i],wrongExplanation:'La opción elegida no corresponde al sentido del enunciado. '+spanishFundamentalExplanations[i],reusedBasic:level!=='basico',reviewStatus:level==='basico'?'original-foundation':'legacy-level-reframe'};
 }
 export const BANK=[...visualQuestions,...readingQuestions,...precisionQuestions,...spanishEditorialQuestions,...disciplinaryQuestions,...advancedVisualQuestions,...enrichmentQuestions,...foundationQuestions,...gapClosureQuestions,...LEVELS.flatMap(({id:level})=>[
- ...spanishFacts.map((row,i)=>spanishQuestion(row,i,level)),
+ ...spanishFacts.map((row,i)=>repairSpanishR1(spanishQuestion(row,i,level))),
  ...Array.from({length:90},(_,i)=>repairOperationR1(mathQuestion(level,i))),
  ...['naturales','sociales','blandas'].flatMap(area=>curated[area][level].map((row,i)=>fromFact(area,level,row,i)))
 ])];

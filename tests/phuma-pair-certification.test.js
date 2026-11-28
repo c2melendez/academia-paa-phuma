@@ -27,13 +27,22 @@ test('declared math families not repeated; insufficient distinct families fail c
  const items=Array.from({length:10},(_,i)=>q('m'+i,'Calc '+i,{area:'matematicas',familyId:'one',visual:{values:[i]}}));
  assert.throws(()=>assembleFreshExam(items,[{id:'matematicas',count:4}],'basico'),ExamCapacityError);
 });
-test('real bank detects all known cosmetic Spanish aliases',()=>{
+test('real bank distinguishes repaired Spanish R1 successors from remaining cosmetic aliases',()=>{
  const index=new Map(BANK.map(q=>[q.id,q]));
  for(let i=0;i<36;i++){
   const basic=index.get('espanol-basico-'+i);
-  for(const level of ['intermedio','avanzado'])assert.equal(stimulusKey(basic),stimulusKey(index.get('espanol-'+level+'-'+i)));
+  for(const level of ['intermedio','avanzado']){
+   const q=index.get('espanol-'+level+'-'+i);
+   if(i<6){assert.notEqual(stimulusKey(basic),stimulusKey(q));assert.equal(q.reusedBasic,false);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.predecessor.id,q.id);assert.equal(q.topic,basic.topic);assert.equal(q.subtopic,basic.subtopic);assert.equal(Object.keys(q.optionExplanations).length,4);}
+   else {assert.equal(stimulusKey(basic),stimulusKey(q));assert.equal(q.reusedBasic,true);}
+  }
  }
- assert.equal(auditIdentities(BANK).semanticPass,0);
+ const audit=auditIdentities(BANK);
+ const collisions=new Set(audit.stimulusCollisions.flatMap(g=>g.ids));
+ const repaired=BANK.filter(q=>q.predecessor?.kind==='legacy-level-reframe');
+ assert.equal(repaired.length,12);assert.equal(new Set(repaired.map(stimulusKey)).size,12);
+ for(const q of repaired)assert.ok(!collisions.has(q.id),q.id);
+ assert.equal(audit.semanticPass,0);
 });
 test('candidate never returns an invalid form; deficits explicitly reported',()=>{
  for(const {id:level} of LEVELS){
