@@ -203,13 +203,217 @@ const rows=[
       "La ausencia de reclamos puede deberse a barreras para expresarlos."
     ],
     "Si parte de los usuarios no conoce cómo reclamar, el indicador de quejas puede omitir dificultades reales. El sondeo revela un límite de interpretación, no una medida directa de satisfacción."
+  ],
+  [
+    "intermedio",
+    6,
+    "En una feria de ciencias, el grupo que iba a mostrar un filtro de agua llegó con una botella de repuesto y un recipiente para recoger derrames. El montaje todavía no había comenzado. ¿Qué se infiere de la preparación del grupo?",
+    "Previó posibles contratiempos durante la demostración.",
+    [
+      "El filtro ya había fallado durante la exposición.",
+      "El grupo decidió reemplazar su proyecto por otro.",
+      "La feria exigía usar únicamente botellas nuevas."
+    ],
+    [
+      "No se informa ningún fallo previo.",
+      "Los materiales complementan el montaje previsto; no lo sustituyen.",
+      "No se menciona esa norma."
+    ],
+    "Llevar un repuesto y un recipiente antes de iniciar la actividad indica previsión de problemas, no que estos hayan ocurrido."
+  ],
+  [
+    "intermedio",
+    7,
+    "Tras recibir las observaciones sobre su borrador, una estudiante abrió el registro de fuentes y revisó los párrafos señalados antes de modificar sus conclusiones. ¿Qué propósito se desprende de esa secuencia?",
+    "Comprobar el respaldo de sus afirmaciones antes de revisarlas.",
+    [
+      "Cambiar las conclusiones sin consultar la información.",
+      "Aumentar el número de citas aunque no fueran pertinentes.",
+      "Conservar el texto original sin atender las observaciones."
+    ],
+    [
+      "La consulta precede a la modificación.",
+      "El relato no afirma que quiera sumar citas.",
+      "Revisar los párrafos señala disposición a considerar los comentarios."
+    ],
+    "La secuencia de consultar fuentes y revisar pasajes antes de cambiar conclusiones muestra una revisión fundamentada."
+  ],
+  [
+    "intermedio",
+    8,
+    "Una empresa anuncia: «El 92 % de quienes respondieron nuestra encuesta recomendaría el servicio». Solo se invitó a clientes que habían renovado su suscripción. ¿Qué precaución corresponde al interpretar el porcentaje?",
+    "Puede reflejar la opinión de clientes que permanecieron, no la de toda la clientela.",
+    [
+      "Demuestra que el 92 % de todos los clientes renovó.",
+      "Prueba que las personas que cancelaron estaban satisfechas.",
+      "El porcentaje es necesariamente falso porque no incluye a cada cliente."
+    ],
+    [
+      "Recomendación y renovación son variables distintas.",
+      "No se encuestó a quienes habían cancelado.",
+      "Una muestra limitada no vuelve falso automáticamente su resultado."
+    ],
+    "La selección exclusiva de renovaciones limita la población a la que puede generalizarse la encuesta. El porcentaje informado no basta para representar a todos los clientes."
+  ],
+  [
+    "intermedio",
+    9,
+    "Un artículo atribuye la mejora de la lectura de una escuela a su biblioteca nueva. Durante el mismo período también aumentaron las horas de lectura guiada. ¿Cuál es una limitación del argumento?",
+    "No separa la contribución de la biblioteca de la de la lectura guiada.",
+    [
+      "La biblioteca no puede contribuir al aprendizaje.",
+      "Las horas de lectura guiada explican necesariamente toda la mejora.",
+      "La mejora no existió porque hubo dos cambios."
+    ],
+    [
+      "La evidencia no descarta una contribución de la biblioteca.",
+      "Tampoco demuestra que la lectura guiada sea la única causa.",
+      "La coexistencia de cambios limita la atribución causal, no niega la mejora."
+    ],
+    "Se observan dos intervenciones simultáneas. Sin un diseño que las distinga, no puede atribuirse todo el cambio a una sola de ellas."
+  ],
+  [
+    "intermedio",
+    10,
+    "Un titular afirma: «La localidad duplicó su producción de hortalizas». El informe citado compara 10 kilogramos de un huerto piloto el año pasado con 20 kilogramos del mismo huerto este año. ¿Qué ajuste mejora la precisión del titular?",
+    "El huerto piloto duplicó su producción de 10 a 20 kilogramos.",
+    [
+      "Toda la localidad produjo 20 kilogramos adicionales.",
+      "La producción de todos los huertos aumentó en igual proporción.",
+      "La producción aumentó un 20 % en toda la localidad."
+    ],
+    [
+      "El informe no mide la producción de toda la localidad.",
+      "Solo se informa sobre un huerto.",
+      "El cambio de 10 a 20 es un aumento del 100 %, no del 20 %."
+    ],
+    "La conclusión debe conservar la unidad observada y las cantidades del informe. El alcance local del huerto no permite generalizar a toda la localidad."
+  ],
+  [
+    "intermedio",
+    11,
+    "Una gráfica presenta el número de consultas a una clínica durante cinco meses. Su eje vertical empieza en 95 y termina en 105; las barras pasan de 98 a 102. ¿Qué valoración es más adecuada?",
+    "El aumento es de cuatro consultas, aunque la escala puede hacer que parezca mayor.",
+    [
+      "Las consultas se duplicaron porque la última barra parece mucho más alta.",
+      "La gráfica demuestra que no ocurrió ningún aumento.",
+      "La escala permite calcular el porcentaje de pacientes que mejoraron."
+    ],
+    [
+      "Los datos pasan de 98 a 102, no de 98 a 196.",
+      "Sí se registró una diferencia de cuatro.",
+      "Las consultas no miden directamente resultados clínicos."
+    ],
+    "Una escala truncada puede acentuar visualmente diferencias pequeñas. Hay que interpretar los valores numéricos del eje y no solo las alturas aparentes."
+  ],
+  [
+    "avanzado",
+    6,
+    "Un programa ofreció tutorías voluntarias a estudiantes con dificultades. Al final del trimestre, quienes asistieron regularmente obtuvieron mejores resultados que quienes asistieron pocas veces. El informe no registra los resultados previos ni la motivación de ambos grupos. ¿Qué conclusión es más defendible?",
+    "Hay una asociación favorable, pero no puede establecerse cuánto de la diferencia se debe a las tutorías.",
+    [
+      "La tutoría causó toda la diferencia observada.",
+      "La motivación explica toda la diferencia y las tutorías no aportaron nada.",
+      "La ausencia de datos previos demuestra que ambos grupos eran idénticos."
+    ],
+    [
+      "No se controlaron diferencias de partida ni de motivación.",
+      "Esa explicación alternativa tampoco fue medida.",
+      "Desconocer los resultados previos no acredita igualdad inicial."
+    ],
+    "La comparación de participantes voluntarios admite explicaciones alternativas: selección, motivación y desempeño previo. El dato apoya una asociación, no una estimación causal aislada."
+  ],
+  [
+    "avanzado",
+    7,
+    "Un comité decidió conservar una propuesta de transporte público pese a que su costo inicial era mayor. Las actas explican que evaluó el gasto de mantenimiento durante diez años y que la propuesta más barata requería reparaciones frecuentes. ¿Qué criterio puede inferirse de la decisión?",
+    "Comparó el costo a lo largo de la vida útil y no solamente el desembolso inicial.",
+    [
+      "Eligió siempre las alternativas con mayor precio inicial.",
+      "Consideró el mantenimiento como un gasto irrelevante.",
+      "Descartó cualquier comparación cuantitativa entre propuestas."
+    ],
+    [
+      "Se trata de una decisión concreta, no de una regla universal.",
+      "El mantenimiento fue un factor explícito.",
+      "Las actas describen una evaluación de gastos."
+    ],
+    "La elección se comprende al integrar el precio inicial con los costos futuros. El texto permite inferir un criterio de costo total, sin atribuir otras motivaciones."
+  ],
+  [
+    "avanzado",
+    8,
+    "Un informe sostiene que una campaña de ahorro de agua tuvo éxito porque el consumo total disminuyó de abril a mayo. En mayo hubo diez días de interrupción del suministro. ¿Qué información adicional permitiría evaluar mejor la afirmación?",
+    "El consumo durante días comparables con suministro disponible, antes y después de la campaña.",
+    [
+      "El color de los afiches de la campaña.",
+      "El consumo total de mayo sin distinguir días con agua disponible.",
+      "La opinión de un único organizador sobre el diseño de los afiches."
+    ],
+    [
+      "El color no permite separar consumo voluntario de falta de suministro.",
+      "Mantiene el factor de confusión que se pretende evaluar.",
+      "Una opinión no mide los patrones de consumo."
+    ],
+    "La interrupción del suministro puede reducir el consumo independientemente de la campaña. Una comparación de días con disponibilidad semejante ayudaría a distinguir ambas explicaciones."
+  ],
+  [
+    "avanzado",
+    9,
+    "Dos informes evalúan un servicio de autobús. A señala que el promedio de espera bajó de 15 a 10 minutos. B informa que en las rutas periféricas la espera subió de 20 a 24 minutos y que allí disminuyó la frecuencia. ¿Qué conclusión integra ambos datos sin excederlos?",
+    "La mejora del promedio general puede coexistir con un deterioro en un grupo de rutas.",
+    [
+      "El informe B refuta necesariamente todas las cifras del informe A.",
+      "La disminución del promedio prueba que mejoró cada ruta.",
+      "El tiempo de espera en las rutas periféricas determina por sí solo el promedio general."
+    ],
+    [
+      "Los informes describen agregados y subgrupos distintos.",
+      "Un promedio puede ocultar cambios heterogéneos.",
+      "El promedio depende también de las otras rutas y sus ponderaciones."
+    ],
+    "Los datos agregados pueden mejorar aun cuando un subgrupo empeore. La lectura crítica exige reconocer el alcance de cada indicador y evitar una generalización uniforme."
+  ],
+  [
+    "avanzado",
+    10,
+    "Un editorial recomienda eliminar los exámenes prácticos porque una encuesta mostró que el 70 % del alumnado prefiere pruebas escritas. No presenta datos de qué modalidad mide mejor las habilidades de laboratorio. ¿Cuál es la objeción más sólida?",
+    "La preferencia por un formato no demuestra que ese formato evalúe mejor las habilidades prácticas.",
+    [
+      "Las encuestas de preferencia nunca son útiles.",
+      "El 30 % restante necesariamente domina las habilidades de laboratorio.",
+      "La popularidad de una modalidad prueba su validez para cualquier competencia."
+    ],
+    [
+      "La preferencia puede ser relevante, aunque no resuelve la cuestión de validez.",
+      "La encuesta no mide el desempeño de quienes prefieren cada formato.",
+      "La validez depende de la competencia evaluada, no solo de la aceptación."
+    ],
+    "El argumento cambia de criterio: parte de la preferencia y concluye sobre la calidad de la evaluación. Para justificar esa conclusión se necesitan datos de desempeño y validez."
+  ],
+  [
+    "avanzado",
+    11,
+    "Un centro de salud informó que las citas perdidas bajaron del 12 % al 8 % tras enviar recordatorios. Al mismo tiempo, excluyó del cálculo las citas canceladas con menos de dos horas de anticipación, que antes contaba como perdidas. ¿Qué debe verificarse antes de comparar los porcentajes?",
+    "Que ambos porcentajes se calculen con una definición equivalente de cita perdida.",
+    [
+      "Que el número de recordatorios sea mayor que el de citas programadas.",
+      "Que las citas de ambos períodos tengan idéntico número absoluto.",
+      "Que los mensajes de recordatorio usen exactamente el mismo texto."
+    ],
+    [
+      "Esa relación no resuelve el cambio de definición.",
+      "Se pueden comparar porcentajes de tamaños diferentes si el indicador es consistente.",
+      "La comparabilidad del indicador depende aquí de cómo se cuentan las citas."
+    ],
+    "El criterio de clasificación cambió simultáneamente con la intervención. Recalcular ambos períodos usando la misma definición es necesario para que la diferencia sea interpretable."
   ]
 ];
 export const SPANISH_R1=new Map(rows.map(([level,index,prompt,right,wrong,reasons,explanation],n)=>{
  const id='espanol-'+level+'-'+index;
  const pairs=[[right,explanation],...wrong.map((v,i)=>[v,reasons[i]])];
  const shift=n%4,ordered=[...pairs.slice(shift),...pairs.slice(0,shift)];
- return [id,{id,area:'espanol',topic:'Comprensión lectora',subtopic:index<4?'Idea principal':'Inferencias',level,prompt,
+ return [id,{id,area:'espanol',topic:'Comprensión lectora',subtopic:index<4?'Idea principal':index<8?'Inferencias':'Lectura crítica',level,prompt,
  options:ordered.map(x=>x[0]),correct:ordered.findIndex(x=>x[0]===right),explanation,wrongExplanation:explanation,
  optionExplanations:Object.fromEntries(ordered.map((x,i)=>[i,x[1]+' '+explanation])),reusedBasic:false,bankVersion:2,
  predecessor:{id,kind:'legacy-level-reframe'},reviewStatus:'REVIEW',reasoningDepth:level==='intermedio'?'applied':'multi-step',
