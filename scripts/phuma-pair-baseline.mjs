@@ -1,7 +1,8 @@
 import {BANK} from '../data/questionBank.js';
 import {AREAS,LEVELS} from '../src/catalog.js';
-import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
+import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
+import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const audit=auditIdentities(BANK);
@@ -24,3 +25,16 @@ const report={schema:1,checkout:execFileSync('git',['rev-parse','HEAD'],{encodin
 mkdirSync('reports',{recursive:true});writeFileSync('reports/phuma-pair-baseline.json',JSON.stringify(report,null,2)+'\n');
 console.log('PHUMA_PAIR_BASELINE '+JSON.stringify({checkout:report.checkout,records:audit.records,distinctStimuli:audit.distinctStimuli,duplicateIdGroups:audit.duplicateIds.length,stimulusCollisionGroups:audit.stimulusCollisions.length,structuralReviewGroups:audit.structuralReview.length,capacity,semanticPass:0}));
 if(audit.duplicateIds.length)process.exitCode=1;
+
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const records=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones').map(q=>({
+ id:q.id,level:q.level,mode:'simulacro',prompt_sha256:sha(canonicalPrompt(q.prompt)),
+ stimulus_sha256:sha(stimulusKey(q)),family:q.familyId??null
+}));
+if(!records.length||new Set(records.map(q=>q.id)).size!==records.length)throw Error('Invalid MAT-ARIT-01 index');
+writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
+ schema:1,repository:'c2melendez/academia-paa-phuma',scope:'MAT-ARIT-01',
+ checkout:report.checkout,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',
+ status:'SCREEN_ONLY',records,limitations:'Legacy exam bank only; exact prompt/stimulus screening, no semantic PASS.'
+},null,2)+'\n');
+console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,checkout:report.checkout}));
