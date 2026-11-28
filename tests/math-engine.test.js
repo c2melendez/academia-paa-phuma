@@ -4,6 +4,7 @@ import {mathQuestion} from '../data/mathEngine.js';
 import {generateExam,BANK} from '../data/questionBank.js';
 import {solveOperationR1,optionNumber} from './operationsR1-oracle.mjs';
 import {stimulusKey} from '../src/certification/identity.js';
+import {emitExecutedChecks} from '../qa/certification/check-provenance.mjs';
 const numeric=s=>{const m=/^(-?\d+)\/(-?\d+)$/.exec(String(s));return m?Number(m[1])/Number(m[2]):Number(s)};
 const nums=(prompt,re)=>{const m=re.exec(prompt);if(!m)throw Error('Fallo al interpretar: '+prompt);return m.slice(1).map(Number)};
 function independentlyCalculate(q){
@@ -68,4 +69,5 @@ test('MAT-ARIT-01: all 18 active successors independently solved, unique answer 
    if(j!==q.correct)assert.notEqual(values[j],expected,q.id);
   }
  }
+ emitExecutedChecks(rows);
 });

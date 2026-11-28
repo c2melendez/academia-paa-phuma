@@ -3,8 +3,10 @@ import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
 import {createHash} from 'node:crypto';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {buildIndex} from '../qa/certification/incremental-index.mjs';
+import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -38,3 +40,11 @@ writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
  status:'SCREEN_ONLY',records,limitations:'Legacy exam bank only; exact prompt/stimulus screening, no semantic PASS.'
 },null,2)+'\n');
 console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,checkout:report.checkout}));
+
+const ledger=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url),'utf8'));
+if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
+const continuity=buildIndex(BANK,audit,ledger.receipts,checkDependencies());
+continuity.checkout=report.checkout;
+continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
+console.log('PHUMA_CERTIFICATION_CONTINUITY '+JSON.stringify({checkout:continuity.checkout,counts:continuity.counts,next:continuity.next}));
