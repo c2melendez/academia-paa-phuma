@@ -407,13 +407,81 @@ const rows=[
       "La comparabilidad del indicador depende aquí de cómo se cuentan las citas."
     ],
     "El criterio de clasificación cambió simultáneamente con la intervención. Recalcular ambos períodos usando la misma definición es necesario para que la diferencia sea interpretable."
-  ]
+  ],
+[
+  "intermedio",
+  12,
+  "En el informe sobre una restauración, la arquitecta aclaró que la propuesta era provisional: se aplicaría mientras se estudiaban los materiales originales. ¿Qué significa «provisional» en ese contexto?",
+  "Temporal, pendiente de una decisión definitiva.",
+  [
+    "Definitiva, aunque su ejecución se haya aplazado.",
+    "Urgente, sin importar cuánto tiempo dure.",
+    "Imprecisa, porque no contiene datos suficientes."
+  ],
+  [
+    "El estudio posterior implica que la propuesta aún puede cambiar.",
+    "La duración limitada no equivale a urgencia.",
+    "El texto describe la vigencia temporal, no falta de precisión."
+  ],
+  "«Mientras se estudiaban» delimita la vigencia de la propuesta; provisional se opone aquí a definitivo."
+],
+[
+  "intermedio",
+  13,
+  "El comité llamó «dispar» al efecto de una medida: en algunos barrios redujo los tiempos de viaje y en otros los aumentó. ¿Qué sustitución conserva el sentido de la palabra?",
+  "Desigual.",
+  [
+    "Imprevisto.",
+    "Escaso.",
+    "Contradictorio por un error de medición."
+  ],
+  [
+    "No se dice que los resultados fueran inesperados.",
+    "No se cuantifica un efecto pequeño; se contrasta su dirección.",
+    "La diferencia entre barrios no acredita un error en los datos."
+  ],
+  "El contraste entre reducción y aumento indica efectos diferentes según el barrio; dispar significa desigual."
+],
+[
+  "avanzado",
+  12,
+  "La editorial calificó de «estéril» la discusión. No negaba la abundancia de intervenciones; observó que, pese a ellas, ninguna propuesta avanzó hacia un acuerdo. ¿Qué lectura del término y de su función es la más precisa?",
+  "Significa improductiva y cuestiona los resultados, no la cantidad de intervenciones.",
+  [
+    "Significa silenciosa y explica que no hubiera participantes.",
+    "Significa infecunda en sentido biológico y describe a quienes debatían.",
+    "Significa inconclusa y afirma que cualquier acuerdo posterior es imposible."
+  ],
+  [
+    "El fragmento afirma que hubo muchas intervenciones.",
+    "El referente es una discusión, no un organismo.",
+    "No alcanzar un acuerdo en esa discusión no impide uno futuro."
+  ],
+  "La oposición entre abundancia de intervenciones y ausencia de avances permite inferir el uso figurado de estéril: improductivo. La valoración recae en el resultado."
+],
+[
+  "avanzado",
+  13,
+  "En un balance de investigación se lee: «El hallazgo es sugestivo, pero aún no concluyente». El autor pide comprobar si se repite en muestras independientes. ¿Qué interpretación conserva el matiz de ambos términos?",
+  "El hallazgo ofrece una pista que merece investigarse, sin demostrar todavía la conclusión.",
+  [
+    "El hallazgo es una prueba definitiva y solo requiere divulgarse.",
+    "El hallazgo carece de valor y debe descartarse.",
+    "El hallazgo se explica por la capacidad del autor para persuadir."
+  ],
+  [
+    "«Aún no concluyente» excluye la certeza definitiva.",
+    "Pedir comprobaciones implica que existe un indicio digno de examen.",
+    "El contexto trata evidencia y replicación, no persuasión personal."
+  ],
+  "El contraste establece un grado de evidencia: sugestivo apunta a una posibilidad; no concluyente limita la certeza. La replicación permitiría examinar esa posibilidad."
+]
 ];
 export const SPANISH_R1=new Map(rows.map(([level,index,prompt,right,wrong,reasons,explanation],n)=>{
  const id='espanol-'+level+'-'+index;
  const pairs=[[right,explanation],...wrong.map((v,i)=>[v,reasons[i]])];
  const shift=n%4,ordered=[...pairs.slice(shift),...pairs.slice(0,shift)];
- return [id,{id,area:'espanol',topic:'Comprensión lectora',subtopic:index<4?'Idea principal':index<8?'Inferencias':'Lectura crítica',level,prompt,
+ return [id,{id,area:'espanol',topic:'Comprensión lectora',subtopic:index<4?'Idea principal':index<8?'Inferencias':index<12?'Lectura crítica':'Vocabulario en contexto',level,prompt,
  options:ordered.map(x=>x[0]),correct:ordered.findIndex(x=>x[0]===right),explanation,wrongExplanation:explanation,
  optionExplanations:Object.fromEntries(ordered.map((x,i)=>[i,x[1]+' '+explanation])),reusedBasic:false,bankVersion:2,
  predecessor:{id,kind:'legacy-level-reframe'},reviewStatus:'REVIEW',reasoningDepth:level==='intermedio'?'applied':'multi-step',
