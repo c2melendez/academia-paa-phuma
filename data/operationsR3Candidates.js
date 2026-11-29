@@ -18,7 +18,10 @@ const rows=[
  ["Ningún número real al cuadrado da −36.","El signo menos está fuera de la raíz: −√36 = −6.","Cero tiene raíz cuadrada real, igual a cero.","36/9 = 4; su raíz principal es 2."],57],
  ["op04-order-rational","OP-04","avanzado","dividir racionales y aplicar signo exterior","¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?",
  ["−1","5/3","2/3","−5/3"],1,
- ["−1 resulta de tratar el cociente negativo como positivo: 1/3 − 4/3.","−5/6 × 2/5 = −1/3; al multiplicar por 4 queda −4/3; 1/3 − (−4/3) = 5/3.","2/3 omite multiplicar el cociente por la raíz 4.","−5/3 invierte el signo de la diferencia, que suma dos cantidades positivas."],60]
+ ["−1 resulta de tratar el cociente negativo como positivo: 1/3 − 4/3.","−5/6 × 2/5 = −1/3; al multiplicar por 4 queda −4/3; 1/3 − (−4/3) = 5/3.","2/3 omite multiplicar el cociente por la raíz 4.","−5/3 invierte el signo de la diferencia, que suma dos cantidades positivas."],60],
+ ["op04-power-exterior-sign","OP-04","intermedio","distinguir signo exterior y potencia","¿Cuánto vale (−3)^2 − [−(3^2)]?",
+ ["0","−18","6","18"],3,
+ ["0 trata ambas expresiones como si fueran la misma; el signo exterior cambia el segundo término.","−18 invierte el orden de la resta: 9 − (−9) suma, no resta.","6 confunde la potencia con una multiplicación simple y pierde el segundo signo.","(−3)^2 = 9 y −(3^2) = −9; por tanto 9 − (−9) = 18."],60]
 ];
 export const operationsR3Candidates=rows.map(([slug,objective,level,decision,prompt,options,correct,feedback,page])=>({
  id:"adm-mat-arit-01-r3-"+slug,area:"matematicas",topic:"Aritmética",subtopic:"Operaciones",objective,level,decision,prompt,options,correct,
