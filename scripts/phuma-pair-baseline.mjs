@@ -5,7 +5,8 @@ import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExa
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {buildIndex,macroCoverage} from '../qa/certification/incremental-index.mjs';
+import {buildIndex} from '../qa/certification/incremental-index.mjs';
+import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
