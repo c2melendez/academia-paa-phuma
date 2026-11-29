@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "scope": "MAT-ARIT-01",
+  "status": "CANDIDATE_MAPPING_NOT_CERTIFICATION",
+  "source": {
+    "url": "https://admisiones.unah.edu.hn/assets/Uploads/GUIA-PRE-U-UNAH-2026.pdf",
+    "inspected_printed_pages": [
+      6,
+      53,
+      55,
+      57,
+      60
+    ],
+    "findings": "p.6 operaciones reales; p.53 coste compuesto; p.55 capacidad con restricción; p.57 raíz racional y suma/resta; p.60 cálculo combinado con raíz y prioridades. Anclas cualitativas, no equivalencia psicométrica."
+  },
+  "play": {
+    "repository": "c2melendez/desafio-gramatical",
+    "checkout": "e79a08684f6ba2c093da1f6366d6b0e92ef32ac8",
+    "plan": "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json",
+    "plan_blob": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+    "plan_hash_kind": "sha256",
+    "contract_revision": "4"
+  },
+  "limits": [
+    "No equivalencia de cobertura completa, no G semántico transversal, ni certificación docente/empírica.",
+    "Fuente institucional en línea inspeccionada; no nueva comprobación local de bytes.",
+    "Los objetivos OP-01 a OP-04 son del proyecto, no nombres oficiales de la UNAH.",
+    "Rúbrica A–H no adjudicada; prueba numérica parcial B no equivale a B completo."
+  ],
+  "records": [
+    {
+      "id": "matematicas-v2-basico-0",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "signo en cambio aditivo",
+      "anchor_printed_page": 6,
+      "difficulty_review": "Un cambio positivo sobre estado negativo, fundamento directo.",
+      "feedback_checks": [
+        "−8 − 13 = −21",
+        "13 − 8 = 5",
+        "8 + 13 = 21"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-basico-15",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "precedencia de división sobre resta",
+      "anchor_printed_page": 60,
+      "difficulty_review": "Dos operaciones de rango distinto, sin necesidad de modelar contexto.",
+      "feedback_checks": [
+        "(42 − 18) ÷ 3 = 8",
+        "42 − 18 = 24",
+        "42 ÷ 3 = 14"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-basico-30",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "agrupación y multiplicación",
+      "anchor_printed_page": 60,
+      "difficulty_review": "Paréntesis dado explícitamente; resolución directa.",
+      "feedback_checks": [
+        "7 × 12 − 9 = 75",
+        "7 × 12 + 9 = 93",
+        "12 − 9 = 3"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-basico-45",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "igual prioridad y evaluación izquierda-derecha",
+      "anchor_printed_page": 60,
+      "difficulty_review": "Identificación de regla de prioridad con dos operaciones.",
+      "feedback_checks": [
+        "72 ÷ (8 × 3) = 3",
+        "72 ÷ 3 = 24",
+        "72 ÷ 8 = 9"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-basico-60",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "cero como dividendo y divisor no nulo",
+      "anchor_printed_page": 6,
+      "difficulty_review": "Fundamento del dominio, no cubre división por cero.",
+      "feedback_checks": [
+        "6 × 6 = 36 fichas",
+        "6 × 1 = 6 fichas",
+        "6 × 6 = 36 calcula"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-basico-75",
+      "level": "basico",
+      "objective": "OP-01",
+      "decision": "resta de número negativo",
+      "anchor_printed_page": 6,
+      "difficulty_review": "Aplicación directa de la regla del opuesto.",
+      "feedback_checks": [
+        "4 + (−11) = −7",
+        "−(4 + 11) = −15",
+        "11 − 4 = 7"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-0",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "modelar saldo con pagos repetidos y devolución",
+      "anchor_printed_page": 53,
+      "difficulty_review": "Combina producto, egreso e ingreso en contexto.",
+      "feedback_checks": [
+        "180 − 84 − 17 = 79",
+        "180 − 84 = 96",
+        "180 − 28 + 17 = 169"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-15",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "retirar residuo antes de dividir total",
+      "anchor_printed_page": 55,
+      "difficulty_review": "Reconstrucción de reparto; alternativa 12 es comprobación de insuficiencia, no diagnóstico inequívoco.",
+      "feedback_checks": [
+        "96 ÷ 7 ≈ 13,71",
+        "7 × 12 + 5 = 89",
+        "96 − 5 = 91"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-30",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "sustituir operando y comparar efecto",
+      "anchor_printed_page": 53,
+      "difficulty_review": "Cambio del producto restado; discrimina cálculo anterior y corrección.",
+      "feedback_checks": [
+        "53 − 6 × 4 = 29",
+        "53 − 6 = 47",
+        "53 + (42 − 24) = 71"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-45",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "mínimo entero bajo restricción de capacidad",
+      "anchor_printed_page": 55,
+      "difficulty_review": "Traduce cociente y residuo a cantidad mínima de viajes.",
+      "feedback_checks": [
+        "6 × 8 = 48",
+        "53 − 6 × 8 = 5",
+        "siete bastan"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-60",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "comparar dos expresiones con diferencia orientada",
+      "anchor_printed_page": 53,
+      "difficulty_review": "Integra dos cálculos y orden de comparación.",
+      "feedback_checks": [
+        "8 − 9 = −1",
+        "8 + 9 = 17",
+        "3 × (8 − 5) = 9"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-intermedio-75",
+      "level": "intermedio",
+      "objective": "OP-02",
+      "decision": "saldo inicial con abonos y pago",
+      "anchor_printed_page": 53,
+      "difficulty_review": "Combina cantidades con signo; posible proximidad cognitiva a presupuesto.",
+      "feedback_checks": [
+        "−35 + 24 − 9 = −20",
+        "−35 + 48 + 9 = 22",
+        "35 + 48 − 9 = 74"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-0",
+      "level": "avanzado",
+      "objective": "OP-03",
+      "decision": "extraer factor común",
+      "anchor_printed_page": 6,
+      "difficulty_review": "El enunciado sugiere estrategia; respuesta numérica no demuestra uso de distributividad; revisar F.",
+      "feedback_checks": [
+        "19 − 16 = 3",
+        "37 × (19 + 16) = 1295",
+        "falta multiplicar por 19 − 16"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-15",
+      "level": "avanzado",
+      "objective": "OP-04",
+      "decision": "fracción de una cantidad y adición racional",
+      "anchor_printed_page": 57,
+      "difficulty_review": "Composición de fracciones con interpretación de alcance; calibrar dificultad.",
+      "feedback_checks": [
+        "3/4 − 3/8 = 3/8",
+        "3/4 + 1/8 = 7/8",
+        "3/4 − 1/4 + 1/8 = 5/8"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-30",
+      "level": "avanzado",
+      "objective": "OP-01",
+      "decision": "anidamiento con signo y producto",
+      "anchor_printed_page": 60,
+      "difficulty_review": "Expresión directa de prioridad, posible nivel intermedio; revisar F.",
+      "feedback_checks": [
+        "−3 × (4 − 2) + 5 = −1",
+        "3 × 6 + 5 = 23",
+        "−3 × 6 − 5 = −23"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-45",
+      "level": "avanzado",
+      "objective": "OP-02",
+      "decision": "comparar dos costos con término fijo y variable",
+      "anchor_printed_page": 53,
+      "difficulty_review": "Combina dos modelos; posible solapamiento estructural con actividad A10, no resuelto.",
+      "feedback_checks": [
+        "171 − 183 = −12",
+        "(9 − 7) × 18 = 36",
+        "45 − 21 = 24"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-60",
+      "level": "avanzado",
+      "objective": "OP-04",
+      "decision": "dos raíces principales y producto con signo",
+      "anchor_printed_page": 60,
+      "difficulty_review": "Expresión directa, raíz exacta; contraste con anclas no demuestra nivel avanzado.",
+      "feedback_checks": [
+        "(9 − 5) × 4 + 6 = 22",
+        "(9 + 5) × (−4) + 6 = −50",
+        "(9 − 5) × (−4) − 6 = −22"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    },
+    {
+      "id": "matematicas-v2-avanzado-75",
+      "level": "avanzado",
+      "objective": "OP-02",
+      "decision": "reconstruir estado inicial invirtiendo dos cambios",
+      "anchor_printed_page": 55,
+      "difficulty_review": "Razonamiento inverso sin ayuda; comparar con ruta y banco hermano.",
+      "feedback_checks": [
+        "58 − 36 + 21 = 43",
+        "58 + 36 = 94",
+        "58 + 21 = 79"
+      ],
+      "semantic_status": "REVIEW",
+      "pending": [
+        "F_QUALITATIVE_CALIBRATION",
+        "G_BILATERAL_SEMANTIC_REVIEW",
+        "H_EXAM_EXPERIENCE",
+        "A_H_INDIVIDUAL_ADJUDICATION"
+      ]
+    }
+  ]
+}
