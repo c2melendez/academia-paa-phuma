@@ -23,6 +23,6 @@ export const OPERATIONS_R1 = new Map(rows.map(([level,index,family,prompt,right,
  const id='matematicas-v2-'+level+'-'+index;
  const pairs=[[right,explanation],...wrong.map((v,i)=>[v,reasons[i]])];
  const shift=n%4,ordered=[...pairs.slice(shift),...pairs.slice(0,shift)];
- return [id,{id,area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level,prompt,options:ordered.map(x=>x[0]),correct:ordered.findIndex(x=>x[0]===right),explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(ordered.map((x,i)=>[i,x[1]+' '+explanation])),source:'Original; GUIA-PRE-U-UNAH-2026 p.6, PAA complementary calibration pending.',familyId:family,bankVersion:3,reviewStatus:'REVIEW',predecessor:{id,bankVersion:2},...(level==='basico'?{}:{reasoningDepth:level==='intermedio'?'applied':'multi-step'})}];
+ return [id,{id,area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level,prompt,options:ordered.map(x=>x[0]),correct:ordered.findIndex(x=>x[0]===right),explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(ordered.map((x,i)=>[i,x[0]===right?explanation:x[1]+' '+explanation])),source:'Original; GUIA-PRE-U-UNAH-2026 p.6, PAA complementary calibration pending.',familyId:family,bankVersion:3,reviewStatus:'REVIEW',predecessor:{id,bankVersion:2},...(level==='basico'?{}:{reasoningDepth:level==='intermedio'?'applied':'multi-step'})}];
 }));
 export function repairOperationR1(q){return OPERATIONS_R1.get(q.id)??q;}
