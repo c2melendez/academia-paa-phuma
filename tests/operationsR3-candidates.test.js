@@ -89,9 +89,11 @@ test('F: qualitative difficulty does not equate large operands or a visible fact
 test('R6: exterior-sign candidate separates exponent scope from a leading minus',()=>{
  const q=candidates.find(x=>x.id.endsWith('power-exterior-sign'));
  assert.ok(q);
- assert.deepEqual(q.options,['0','−18','6','18']);
+ assert.deepEqual(q.options.map(optionNumber),[0,-18,6,18]);
  assert.equal(q.correct,3);
- assert.match(q.optionExplanations[q.correct],/9 − \(−9\) = 18/);
+ assert.match(q.optionExplanations[0],/signo exterior/);
+ assert.match(q.optionExplanations[1],/orden de la resta/);
+ assert.match(q.optionExplanations[2],/multiplicación simple/);
  assert.equal(q.candidateOnly,true);
  assert.equal(q.reviewStatus,'REVIEW');
 });
