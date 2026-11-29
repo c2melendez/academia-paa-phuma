@@ -7,13 +7,13 @@ const rows=[
  ["op03-cancellation-condition","OP-03","avanzado","identificar cancelación no válida","Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
  ["5 × 8","14 + 5 × 8","14 × 9 + 5","14 − 5 × 8"],1,
  ["Los dos primeros productos no son iguales: su diferencia es 14.","14 × (9 − 8) = 14; queda 14 + 5 × 8.","El término −14 × 8 no desaparece al sumar 5 × 8; tampoco se cancela el 8.","El último producto conserva el signo de suma."],6],
- ["op03-factor-reconstruction","OP-03","avanzado","inferir equivalencia por factor común","Si 23 × 16 + 23 × 9 = 23 × k, ¿cuál es el valor de k?",
+ ["op03-factor-reconstruction","OP-03","intermedio","inferir equivalencia por factor común","Si 23 × 16 + 23 × 9 = 23 × k, ¿cuál es el valor de k?",
  ["144","7","25","23"],2,
  ["144 es 16 × 9, pero los productos se suman, no se multiplican.","7 es 16 − 9; el signo entre los productos es suma.","23 × (16 + 9) = 23 × k; como 23 no es cero, k = 25.","23 es el factor común que se cancela; k es la suma 16 + 9."],6],
- ["op04-root-fraction","OP-04","avanzado","combinar raíz racional y resta fraccionaria","¿Cuál es el valor exacto de √(49/64) − 3/4 + 1/16?",
+ ["op04-root-fraction","OP-04","intermedio","combinar raíz racional y resta fraccionaria","¿Cuál es el valor exacto de √(49/64) − 3/4 + 1/16?",
  ["−3/16","5/16","1/4","3/16"],3,
  ["−3/16 invierte el signo del resultado; 14 − 12 + 1 = 3.","5/16 correspondería a añadir 3/16 al resto 2/16, no 1/16.","1/4 equivale a 4/16, pero el numerador es 14 − 12 + 1 = 3.","La raíz principal es 7/8; 14/16 − 12/16 + 1/16 = 3/16."],57],
- ["op04-negative-radical","OP-04","intermedio","distinguir raíz de opuesto y dominio","En los números reales, ¿cuál de estas expresiones no está definida?",
+ ["op04-negative-radical","OP-04","basico","distinguir raíz de opuesto y dominio","En los números reales, ¿cuál de estas expresiones no está definida?",
  ["√(−36)","−√36","√0","√(36/9)"],0,
  ["Ningún número real al cuadrado da −36.","El signo menos está fuera de la raíz: −√36 = −6.","Cero tiene raíz cuadrada real, igual a cero.","36/9 = 4; su raíz principal es 2."],57],
  ["op04-order-rational","OP-04","avanzado","dividir racionales y aplicar signo exterior","¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?",
@@ -26,5 +26,5 @@ export const operationsR3Candidates=rows.map(([slug,objective,level,decision,pro
  optionExplanations:Object.fromEntries(feedback.map((s,i)=>[i,i===correct?s:s+" "+feedback[correct]])),
  source:"Original; Guía PRE-U UNAH 2026, p. impresa "+page+"; ancla cualitativa.",
  anchorPrintedPage:page,familyId:slug,bankVersion:3,reviewStatus:"REVIEW",candidateOnly:true,
- reasoningDepth:level==="avanzado"?"multi-step":"applied"
+ reasoningDepth:level==="avanzado"?"multi-step":level==="basico"?"recognition":"applied"
 }));

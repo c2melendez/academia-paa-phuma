@@ -66,3 +66,20 @@ test('F5: legacy feedback without common suffix is preserved, identical fallback
  assert.equal(distinctOptionFeedback({...q,wrongExplanation:q.explanation},1),'');
  assert.equal(distinctOptionFeedback({...q,optionExplanations:{1:'Causa. Solución base.'}},1),'Causa.');
 });
+
+test('F: qualitative difficulty does not equate large operands or a visible factor with advanced reasoning',()=>{
+ const expected={
+  'op03-distribution-negative':['intermedio','applied'],
+  'op03-cancellation-condition':['avanzado','multi-step'],
+  'op03-factor-reconstruction':['intermedio','applied'],
+  'op04-root-fraction':['intermedio','applied'],
+  'op04-negative-radical':['basico','recognition'],
+  'op04-order-rational':['avanzado','multi-step']
+ };
+ for(const q of candidates){
+  const slug=q.id.replace('adm-mat-arit-01-r3-','');
+  assert.deepEqual([q.level,q.reasoningDepth],expected[slug],q.id);
+  assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
+ }
+ assert.equal(Object.keys(expected).length,candidates.length);
+});
