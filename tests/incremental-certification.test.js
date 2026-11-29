@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditIdentities} from '../src/certification/identity.js';
-import {buildIndex,digest,fingerprint,CHECK,macroCoverage} from '../qa/certification/incremental-index.mjs';
+import {buildIndex,digest,fingerprint,CHECK} from '../qa/certification/incremental-index.mjs';
+import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
 const receipt={id:q.id,check:CHECK,status:'VERIFIED_CHECK',content_hash:digest(q),check_hash:fingerprint(q),dependencies:deps,repository:'c2melendez/academia-paa-phuma',checkout:'1'.repeat(40),run_id:1,job_id:2,result:'success',evidence_kind:'E1_CI_EXECUTED_NUMERIC_CHECK'};
