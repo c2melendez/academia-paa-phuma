@@ -5,7 +5,7 @@ import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExa
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {buildIndex} from '../qa/certification/incremental-index.mjs';
+import {buildIndex,macroCoverage} from '../qa/certification/incremental-index.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
@@ -46,5 +46,7 @@ if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
 const continuity=buildIndex(BANK,audit,ledger.receipts,checkDependencies());
 continuity.checkout=report.checkout;
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+continuity.macro=macroCoverage(continuity.entries,capacity);
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
+console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));
 console.log('PHUMA_CERTIFICATION_CONTINUITY '+JSON.stringify({checkout:continuity.checkout,counts:continuity.counts,next:continuity.next}));
