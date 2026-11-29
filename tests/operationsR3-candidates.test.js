@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {distinctOptionFeedback} from '../src/feedback.js';
 import {BANK} from '../data/questionBank.js';
 import {operationsR3Candidates as candidates} from '../data/operationsR3Candidates.js';
 import {stimulusKey} from '../src/certification/identity.js';
@@ -44,13 +45,24 @@ test('R3: six isolated original candidates, no activation or exact intra-bank co
   }
  }
 });
-test('F5: correct feedback is not duplicated; 18 active numeric decisions preserved',()=>{
+test('F5: visible feedback not duplicated; 18 active numeric decisions preserved',()=>{
  const rows=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones');
  assert.equal(rows.length,18);
  for(const q of rows){
-  assert.equal(q.optionExplanations[q.correct],q.explanation,q.id);
+  assert.equal(distinctOptionFeedback(q,q.correct),'',q.id);
+  assert.equal(distinctOptionFeedback(q,null),'',q.id);
   assert.equal(q.reviewStatus,'REVIEW');
   assert.equal(optionNumber(q.options[q.correct]),solveOperationR1(q.prompt));
-  for(let i=0;i<4;i++)if(i!==q.correct)assert.ok(q.optionExplanations[i].endsWith(' '+q.explanation));
+  for(let i=0;i<4;i++)if(i!==q.correct){
+   const detail=distinctOptionFeedback(q,i);
+   assert.ok(detail.length>15,q.id);assert.equal(detail+' '+q.explanation,q.optionExplanations[i]);
+  }
  }
+});
+
+test('F5: legacy feedback without common suffix is preserved, identical fallback omitted',()=>{
+ const q={correct:0,explanation:'Solución base.',wrongExplanation:'Causa diferente.'};
+ assert.equal(distinctOptionFeedback(q,1),'Causa diferente.');
+ assert.equal(distinctOptionFeedback({...q,wrongExplanation:q.explanation},1),'');
+ assert.equal(distinctOptionFeedback({...q,optionExplanations:{1:'Causa. Solución base.'}},1),'Causa.');
 });
