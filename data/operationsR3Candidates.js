@@ -1,0 +1,30 @@
+// P1 isolated candidates; never import into BANK before bilateral G review,
+// individual A–H adjudication and exam-capacity regression. Original stimuli.
+const rows=[
+ ["op03-distribution-negative","OP-03","intermedio","distribuir factor negativo","¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?",
+ ["−66 + 24","−66 − 24","66 − 24","−6 + 77"],0,
+ ["El factor −6 multiplica ambos términos: −66 + 24.","El segundo término es positivo porque (−6) × (−4) = 24.","El primer producto es negativo: (−6) × 11 = −66.","No se puede sumar el factor a los términos: debe multiplicar ambos."],6],
+ ["op03-cancellation-condition","OP-03","avanzado","identificar cancelación no válida","Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+ ["5 × 8","14 + 5 × 8","14 × 9 + 5","14 − 5 × 8"],1,
+ ["Los dos primeros productos no son iguales: su diferencia es 14.","14 × (9 − 8) = 14; queda 14 + 5 × 8.","El término −14 × 8 no desaparece al sumar 5 × 8; tampoco se cancela el 8.","El último producto conserva el signo de suma."],6],
+ ["op03-factor-reconstruction","OP-03","avanzado","inferir equivalencia por factor común","Si 23 × 16 + 23 × 7 = 23 × k, ¿cuál es el valor de k?",
+ ["112","9","23","46"],2,
+ ["112 es 16 × 7, pero los productos se suman, no se multiplican.","9 es 16 − 7; el signo entre los productos es suma.","23 × (16 + 7) = 23 × k; como 23 no es cero, k = 23.","46 duplica el factor común, en vez de sumar los otros factores."],6],
+ ["op04-root-fraction","OP-04","avanzado","combinar raíz racional y resta fraccionaria","¿Cuál es el valor exacto de √(49/64) − 3/4 + 1/16?",
+ ["−3/16","5/16","1/4","3/16"],3,
+ ["−3/16 invierte el signo del resultado; 14 − 12 + 1 = 3.","5/16 correspondería a añadir 3/16 al resto 2/16, no 1/16.","1/4 equivale a 4/16, pero el numerador es 14 − 12 + 1 = 3.","La raíz principal es 7/8; 14/16 − 12/16 + 1/16 = 3/16."],57],
+ ["op04-negative-radical","OP-04","intermedio","distinguir raíz de opuesto y dominio","En los números reales, ¿cuál de estas expresiones no está definida?",
+ ["√(−36)","−√36","√0","√(36/9)"],0,
+ ["Ningún número real al cuadrado da −36.","El signo menos está fuera de la raíz: −√36 = −6.","Cero tiene raíz cuadrada real, igual a cero.","36/9 = 4; su raíz principal es 2."],57],
+ ["op04-order-rational","OP-04","avanzado","dividir racionales y aplicar signo exterior","¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?",
+ ["−1","5/3","2/3","−5/3"],1,
+ ["−1 resulta de tratar el cociente negativo como positivo: 1/3 − 4/3.","−5/6 × 2/5 = −1/3; al multiplicar por 4 queda −4/3; 1/3 − (−4/3) = 5/3.","2/3 omite multiplicar el cociente por la raíz 4.","−5/3 invierte el signo de la diferencia, que suma dos cantidades positivas."],60]
+];
+export const operationsR3Candidates=rows.map(([slug,objective,level,decision,prompt,options,correct,feedback,page])=>({
+ id:"adm-mat-arit-01-r3-"+slug,area:"matematicas",topic:"Aritmética",subtopic:"Operaciones",objective,level,decision,prompt,options,correct,
+ explanation:feedback[correct],wrongExplanation:feedback[correct],
+ optionExplanations:Object.fromEntries(feedback.map((s,i)=>[i,i===correct?s:s+" "+feedback[correct]])),
+ source:"Original; Guía PRE-U UNAH 2026, p. impresa "+page+"; ancla cualitativa.",
+ anchorPrintedPage:page,familyId:slug,bankVersion:3,reviewStatus:"REVIEW",candidateOnly:true,
+ reasoningDepth:level==="avanzado"?"multi-step":"applied"
+}));
