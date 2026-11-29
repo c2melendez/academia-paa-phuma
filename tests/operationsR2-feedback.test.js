@@ -36,7 +36,13 @@ test('R2: all 54 option-specific feedback checks on actual active rows and uncha
   assert.equal(q.options.map(optionNumber)[q.correct],solveOperationR1(q.prompt),q.id);
   const matched=new Set();
   for(const fragment of m.feedback_checks){
-   const hits=q.options.map((_,i)=>i).filter(i=>i!==q.correct&&q.optionExplanations[i].includes(fragment));
+   // All wrong explanations append the common correct solution. Match only the option-specific prefix.
+   const hits=q.options.map((_,i)=>i).filter(i=>{
+    if(i===q.correct)return false;
+    const feedback=q.optionExplanations[i], suffix=' '+q.explanation;
+    assert.ok(feedback.endsWith(suffix),q.id+' missing shared correct solution');
+    return feedback.slice(0,-suffix.length).includes(fragment);
+   });
    assert.equal(hits.length,1,q.id+' missing or ambiguous feedback: '+fragment);
    assert.ok(!matched.has(hits[0]),q.id+' duplicate feedback slot');
    matched.add(hits[0]);
