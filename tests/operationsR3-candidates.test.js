@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {BANK} from '../data/questionBank.js';
+import {operationsR3Candidates as candidates} from '../data/operationsR3Candidates.js';
+import {stimulusKey} from '../src/certification/identity.js';
+import {solveOperationR1,optionNumber} from './operationsR1-oracle.mjs';
+
+// Independent derivations from each visible prompt, fixed to the actual wording.
+// No reference to the candidate's answer, family generator or explanations.
+function values(q){
+ const p=q.prompt;
+ if(p==='¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?')return {target:-42,options:[-66+24,-66-24,66-24,-6+77]};
+ if(p==='Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?')return {target:126-112+40,options:[40,14+40,126+5,14-40]};
+ if(p==='Si 23 × 16 + 23 × 9 = 23 × k, ¿cuál es el valor de k?')return {target:(368+207)/23,options:q.options.map(optionNumber)};
+ if(p==='¿Cuál es el valor exacto de √(49/64) − 3/4 + 1/16?')return {target:(14-12+1)/16,options:q.options.map(optionNumber)};
+ if(p==='En los números reales, ¿cuál de estas expresiones no está definida?'){
+  assert.deepEqual(q.options,['√(−36)','−√36','√0','√(36/9)']);
+  return {target:'undefined',options:['undefined',-6,0,2]};
+ }
+ if(p==='¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?')return {target:(1+4)/3,options:q.options.map(optionNumber)};
+ throw Error('Unsupported candidate stimulus: '+p);
+}
+test('R3: six isolated original candidates, no activation or exact intra-bank collision',()=>{
+ assert.equal(candidates.length,6);
+ assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-03':3,'OP-04':3});
+ const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
+ for(const q of candidates){
+  assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
+  assert.ok(!seen.has(stimulusKey(q)),q.id);assert.ok(!ids.has(q.id),q.id);
+  seen.add(stimulusKey(q));ids.add(q.id);
+  assert.equal(new Set(q.options).size,4);
+  assert.equal(Object.keys(q.optionExplanations).length,4);
+  assert.equal(q.optionExplanations[q.correct],q.explanation);
+  const v=values(q);
+  // Check fixed expression options against the exact visible options.
+  if(q.id.endsWith('distribution-negative'))assert.deepEqual(q.options,['−66 + 24','−66 − 24','66 − 24','−6 + 77']);
+  if(q.id.endsWith('cancellation-condition'))assert.deepEqual(q.options,['5 × 8','14 + 5 × 8','14 × 9 + 5','14 − 5 × 8']);
+  const matches=v.options.map((x,i)=>Object.is(x,v.target)?i:-1).filter(i=>i>=0);
+  assert.deepEqual(matches,[q.correct],q.id);
+  for(let i=0;i<4;i++)if(i!==q.correct){
+   assert.notEqual(v.options[i],v.target,q.id+' wrong-key mutant');
+   assert.ok(q.optionExplanations[i].endsWith(' '+q.explanation));
+   assert.ok(q.optionExplanations[i].length>q.explanation.length+15);
+  }
+ }
+});
+test('F5: correct feedback is not duplicated; 18 active numeric decisions preserved',()=>{
+ const rows=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones');
+ assert.equal(rows.length,18);
+ for(const q of rows){
+  assert.equal(q.optionExplanations[q.correct],q.explanation,q.id);
+  assert.equal(q.reviewStatus,'REVIEW');
+  assert.equal(optionNumber(q.options[q.correct]),solveOperationR1(q.prompt));
+  for(let i=0;i<4;i++)if(i!==q.correct)assert.ok(q.optionExplanations[i].endsWith(' '+q.explanation));
+ }
+});
