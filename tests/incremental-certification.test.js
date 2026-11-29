@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditIdentities} from '../src/certification/identity.js';
-import {buildIndex,digest,fingerprint,CHECK} from '../qa/certification/incremental-index.mjs';
+import {buildIndex,digest,fingerprint,CHECK,macroCoverage} from '../qa/certification/incremental-index.mjs';
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
 const receipt={id:q.id,check:CHECK,status:'VERIFIED_CHECK',content_hash:digest(q),check_hash:fingerprint(q),dependencies:deps,repository:'c2melendez/academia-paa-phuma',checkout:'1'.repeat(40),run_id:1,job_id:2,result:'success',evidence_kind:'E1_CI_EXECUTED_NUMERIC_CHECK'};
@@ -39,4 +39,17 @@ test('queue is deterministic; collisions and cosmetic aliases take priority',()=
  assert.deepEqual(a.next.ids,['alias','op-1']);
  assert.equal(a.counts.review,3);
  assert.ok(a.entries[0].reasons.includes('COSMETIC_REFRAME'));
+});
+
+test('macro projects all inventory strata, does not infer target from 120',()=>{
+ const bank=[q,{...q,id:'alias',reusedBasic:true},{...q,id:'another',level:'avanzado',prompt:'4-1'}];
+ const a=run(bank),m=macroCoverage(a.entries,[{level:'basico',forms:1,distinctQuestions:120,block:null}]);
+ assert.equal(m.inventory,3);assert.equal(m.approved_bank_target,null);assert.equal(m.global_completion,null);assert.equal(m.semantic_pass,0);assert.equal(m.review,3);
+ assert.equal(m.strata.length,2);assert.equal(m.strata.reduce((n,s)=>n+s.collision_ids,0),2);assert.equal(m.strata.reduce((n,s)=>n+s.numeric_reuse,0),1);
+});
+test('macro rejects duplicated ID, unsupported promotion and invalid form count',()=>{
+ const e=run().entries[0];
+ assert.throws(()=>macroCoverage([e,e],[]));
+ assert.throws(()=>macroCoverage([{...e,semantic_status:'PASS_SEMANTIC'}],[]));
+ assert.throws(()=>macroCoverage([e],[{level:'basico',forms:2,distinctQuestions:120}]));
 });
