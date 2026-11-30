@@ -24,9 +24,9 @@ function values(q){
  if(p==='¿Cuál afirmación sobre signos y potencias es correcta?')return {target:true,options:[false,false,true,false]};
  throw Error('Unsupported candidate stimulus: '+p);
 }
-test('R3: eight isolated original candidates, no activation or exact intra-bank collision',()=>{
- assert.equal(candidates.length,8);
- assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-03':3,'OP-04':5});
+test('R3: nine isolated original candidates, no activation or exact intra-bank collision',()=>{
+ assert.equal(candidates.length,9);
+ assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-03':3,'OP-04':6});
  const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
  for(const q of candidates){
   assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
