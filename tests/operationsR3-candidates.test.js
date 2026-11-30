@@ -20,11 +20,12 @@ function values(q){
  }
  if(p==='¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?')return {target:(1+4)/3,options:q.options.map(optionNumber)};
  if(p==='¿Cuánto vale (−3)^2 − [−(3^2)]?')return {target:18,options:q.options.map(optionNumber)};
+ if(p==='¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?')return {target:-8/9,options:q.options.map(optionNumber)};
  throw Error('Unsupported candidate stimulus: '+p);
 }
-test('R3: seven isolated original candidates, no activation or exact intra-bank collision',()=>{
- assert.equal(candidates.length,7);
- assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-03':3,'OP-04':4});
+test('R3: eight isolated original candidates, no activation or exact intra-bank collision',()=>{
+ assert.equal(candidates.length,8);
+ assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-03':3,'OP-04':5});
  const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
  for(const q of candidates){
   assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
@@ -76,7 +77,8 @@ test('F: qualitative difficulty does not equate large operands or a visible fact
   'op04-root-fraction':['intermedio','applied'],
   'op04-negative-radical':['basico','recognition'],
   'op04-order-rational':['avanzado','multi-step'],
-  'op04-power-exterior-sign':['intermedio','applied']
+  'op04-power-exterior-sign':['intermedio','applied'],
+  'op04-fraction-power-sign':['intermedio','applied']
  };
  for(const q of candidates){
   const slug=q.id.replace('adm-mat-arit-01-r3-','');
@@ -94,6 +96,17 @@ test('R6: exterior-sign candidate separates exponent scope from a leading minus'
  assert.match(q.optionExplanations[0],/signo exterior/);
  assert.match(q.optionExplanations[1],/orden de la resta/);
  assert.match(q.optionExplanations[2],/3×2=6/);
+ assert.equal(q.candidateOnly,true);
+ assert.equal(q.reviewStatus,'REVIEW');
+});
+
+test('R7: fraction-power candidate preserves the exterior sign',()=>{
+ const q=candidates.find(x=>x.id.endsWith('fraction-power-sign'));
+ assert.ok(q);
+ assert.deepEqual(q.options.map(optionNumber),[0,-4/9,4/9,-8/9]);
+ assert.equal(q.correct,3);
+ assert.match(q.optionExplanations[0],/signo exterior/);
+ assert.match(q.optionExplanations[1],/omite el segundo término/);
  assert.equal(q.candidateOnly,true);
  assert.equal(q.reviewStatus,'REVIEW');
 });
