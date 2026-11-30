@@ -21,6 +21,7 @@ function values(q){
  if(p==='¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?')return {target:(1+4)/3,options:q.options.map(optionNumber)};
  if(p==='¿Cuánto vale (−3)^2 − [−(3^2)]?')return {target:18,options:q.options.map(optionNumber)};
  if(p==='¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?')return {target:-8/9,options:q.options.map(optionNumber)};
+ if(p==='¿Cuál afirmación sobre signos y potencias es correcta?')return {target:true,options:[false,false,true,false]};
  throw Error('Unsupported candidate stimulus: '+p);
 }
 test('R3: eight isolated original candidates, no activation or exact intra-bank collision',()=>{
@@ -78,7 +79,8 @@ test('F: qualitative difficulty does not equate large operands or a visible fact
   'op04-negative-radical':['basico','recognition'],
   'op04-order-rational':['avanzado','multi-step'],
   'op04-power-exterior-sign':['intermedio','applied'],
-  'op04-fraction-power-sign':['intermedio','applied']
+  'op04-fraction-power-sign':['intermedio','applied'],
+  'op04-exponent-scope-statement':['basico','recognition']
  };
  for(const q of candidates){
   const slug=q.id.replace('adm-mat-arit-01-r3-','');
@@ -107,6 +109,18 @@ test('R7: fraction-power candidate preserves the exterior sign',()=>{
  assert.equal(q.correct,3);
  assert.match(q.optionExplanations[0],/signo exterior/);
  assert.match(q.optionExplanations[1],/omite el segundo término/);
+ assert.equal(q.candidateOnly,true);
+ assert.equal(q.reviewStatus,'REVIEW');
+});
+
+test('R8: exponent-scope statement candidate has exactly one true assertion',()=>{
+ const q=candidates.find(x=>x.id.endsWith('exponent-scope-statement'));
+ assert.ok(q);
+ assert.deepEqual(q.options,['−2^4 = 16.','(−2)^4 = −16.','−(2^4) = −16.','−(−2)^3 = −8.']);
+ assert.equal(q.correct,2);
+ assert.match(q.optionExplanations[0],/potencia se calcula primero/);
+ assert.match(q.optionExplanations[1],/exponente par/);
+ assert.match(q.optionExplanations[3],/cambia ese resultado a 8/);
  assert.equal(q.candidateOnly,true);
  assert.equal(q.reviewStatus,'REVIEW');
 });
