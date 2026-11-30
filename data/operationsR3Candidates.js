@@ -21,7 +21,10 @@ const rows=[
  ["−1 resulta de tratar el cociente negativo como positivo: 1/3 − 4/3.","−5/6 × 2/5 = −1/3; al multiplicar por 4 queda −4/3; 1/3 − (−4/3) = 5/3.","2/3 omite multiplicar el cociente por la raíz 4.","−5/3 invierte el signo de la diferencia, que suma dos cantidades positivas."],60],
  ["op04-power-exterior-sign","OP-04","intermedio","distinguir signo exterior y potencia","¿Cuánto vale (−3)^2 − [−(3^2)]?",
  ["0","−18","15","18"],3,
- ["0 trata ambas expresiones como si fueran la misma; el signo exterior cambia el segundo término.","−18 invierte el orden de la resta: 9 − (−9) suma, no resta.","15 resulta de calcular correctamente el primer cuadrado (9), pero sustituir el segundo 3² por 3×2=6: 9−(−6)=15.","(−3)^2 = 9 y −(3^2) = −9; por tanto 9 − (−9) = 18."],60]
+ ["0 trata ambas expresiones como si fueran la misma; el signo exterior cambia el segundo término.","−18 invierte el orden de la resta: 9 − (−9) suma, no resta.","15 resulta de calcular correctamente el primer cuadrado (9), pero sustituir el segundo 3² por 3×2=6: 9−(−6)=15.","(−3)^2 = 9 y −(3^2) = −9; por tanto 9 − (−9) = 18."],60],
+ ["op04-fraction-power-sign","OP-04","intermedio","aplicar signo exterior a potencias fraccionarias","¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?",
+ ["0","−4/9","4/9","−8/9"],3,
+ ["0 confunde −(2/3)^2 con (−2/3)^2; el signo exterior hace distintos los dos sumandos.","−4/9 omite el segundo término, que también vale −4/9.","4/9 cambia indebidamente el signo exterior de la primera potencia.","Cada cuadrado vale 4/9, pero −(2/3)^2 = −4/9; entonces −4/9 + (−4/9) = −8/9."],60]
 ];
 export const operationsR3Candidates=rows.map(([slug,objective,level,decision,prompt,options,correct,feedback,page])=>({
  id:"adm-mat-arit-01-r3-"+slug,area:"matematicas",topic:"Aritmética",subtopic:"Operaciones",objective,level,decision,prompt,options,correct,
