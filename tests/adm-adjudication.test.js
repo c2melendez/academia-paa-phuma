@@ -32,9 +32,10 @@ test('Sim dossier rejects unbound receipt, scope transfer and mismatched live ha
 test('Sim real bank dossiers reconcile every current ID without promoting any criterion',()=>{
  const receipts=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url))).receipts;
  const deps=checkDependencies(),i=buildIndex(BANK,auditIdentities(BANK),receipts,deps),result=projectDossiers(i,BANK,receipts,deps);
- assert.equal(result.inventory,BANK.length);assert.equal(result.partial_B,i.counts.reuse_checks);assert.equal(result.new_pass,0);
- assert.ok(result.records.every(r=>r.pending.length===8&&r.semantic_status==='REVIEW'));
- console.log('SIM_AH_DOSSIERS '+JSON.stringify({inventory:result.inventory,partial_B:result.partial_B,identity_signals:result.identity_signals,new_pass:0}));
+ assert.equal(result.inventory,BANK.length);assert.equal(result.partial_B+result.verified_B,i.counts.reuse_checks);assert.equal(result.new_pass,0);
+ assert.ok(result.records.every(r=>r.pending.length>0&&r.semantic_status==='REVIEW'));
+ assert.equal(result.verified_B,18);assert.equal(result.records.filter(r=>r.criteria.A.status==='ASSESSED_SUFFICIENT').length,18);assert.equal(result.records.filter(r=>r.criteria.D.status==='ASSESSED_SUFFICIENT').length,18);assert.equal(result.records.filter(r=>r.criteria.C.status==='ASSESSED_SUFFICIENT').length,16);assert.equal(result.records.filter(r=>r.criteria.E.status==='ASSESSED_SUFFICIENT').length,17);assert.equal(result.records.filter(r=>r.criteria.F.status==='ASSESSED_SUFFICIENT').length,12);
+ console.log('SIM_AH_DOSSIERS '+JSON.stringify({inventory:result.inventory,partial_B:result.partial_B,verified_B:result.verified_B,identity_signals:result.identity_signals,new_pass:0}));
 });
 
 
@@ -55,4 +56,18 @@ test('Sim identity blockers do not remove independent review or truncate work',(
  assert.ok(p.batches.some(b=>b.stage==='RESOLVE_BLOCKERS'&&b.criteria.join('')==='G'));
  assert.ok(p.batches.some(b=>b.stage==='COMPLETE_CRITERIA'&&b.items.some(r=>r.id==='separate')));
  assert.throws(()=>buildBatches([{id:'x',hash:'0'.repeat(64),scope:'s',stage:'SUBMIT_NATIVE_ADJUDICATION',criteria:['B']}]),/incomplete/);
+});
+
+import {assessOperation} from '../qa/certification/operations-adjudication.mjs';
+test('Sim full B adjudicates actual visible model, refuses changed wording, duplicate values or mutated key',()=>{
+ const q=BANK.find(q=>q.id==='matematicas-v2-basico-0');
+ const entry=q=>({content_hash:digest(q),check_hash:fingerprint(q)});
+ assert.equal(assessOperation(q,entry(q)).B.oracle_status,'VERIFIED');
+ const wrong={...q,correct:(q.correct+1)%4};
+ assert.equal(assessOperation(wrong,entry(wrong)).B,undefined);
+ const dup={...q,options:q.options.map((v,i)=>i===q.correct?'10/2':i===(q.correct+1)%4?'5':v)};
+ assert.equal(assessOperation(dup,entry(dup)).B,undefined);
+ const changed={...q,prompt:q.prompt+' Responde el doble.'};
+ assert.equal(assessOperation(changed,entry(changed)),null);
+ assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
 });
