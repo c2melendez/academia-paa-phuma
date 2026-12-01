@@ -6,6 +6,10 @@ import {operationsR3Candidates} from '../data/operationsR3Candidates.js';
 import {canonicalPrompt} from '../src/certification/identity.js';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+export function expressionSignals(s){
+ const expressions=[...new Set((canonicalPrompt(s).match(/[0-9√□()+\-×÷*/^\[\]\s]+/g)??[]).map(x=>x.trim().replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').replace(/\*/g,'×').replace(/\//g,'÷')).filter(x=>/\d.*\d/.test(x)&&/[+\-×÷^]/.test(x)))];
+ return expressions.map(x=>({exact:sha(x),structure:sha(x.replace(/\d+/g,'#'))}));
+}
 export function taskHashes(prompt){
  const task=canonicalPrompt(prompt);
  if(!task)throw Error('empty visible task');
@@ -19,16 +23,24 @@ export function compare(play,sim){
   const key=x.id+'|'+x.decision;if(decisions.has(key))throw Error('duplicate decision');decisions.add(key);ids.add(x.id);
  }
  if(ids.size!==450)throw Error('incomplete play scope');
- const exact=[],structural=[];
+ const exact=[],structural=[],expressionExact=[],expressionStructural=[];
+ const current=play.bank_revision==='ACTIVE_MANIFEST_R64';
+ if(current){
+  const repaired=play.records.filter(r=>r.r64_transfer===true);
+  if(repaired.length!==51||new Set(repaired.map(r=>r.id)).size!==51||play.records.some(r=>!hex(r.content_sha256)||!Array.isArray(r.expression_signals)||r.expression_signals.some(e=>!hex(e.exact)||!hex(e.structure))))throw Error('invalid active revision evidence');
+  const hashes=new Map();for(const r of play.records){if(hashes.has(r.id)&&hashes.get(r.id)!==r.content_sha256)throw Error('inconsistent active hash');hashes.set(r.id,r.content_sha256);}
+ }
  for(const q of sim){
-  const h=taskHashes(q.prompt);
+  const h=taskHashes(q.prompt),expressions=expressionSignals(q.prompt);
   for(const x of play.records){
    const ref={play_id:x.id,decision:x.decision,sim_id:q.id,sim_state:q.candidateOnly?'CANDIDATE':'ACTIVE'};
    if(x.task_sha256===h.task_sha256)exact.push(ref);
    else if(x.structure_sha256===h.structure_sha256)structural.push(ref);
+   if(current&&expressions.some(a=>x.expression_signals.some(b=>a.exact===b.exact)))expressionExact.push(ref);
+   else if(current&&expressions.some(a=>x.expression_signals.some(b=>a.structure===b.structure)))expressionStructural.push(ref);
   }
  }
- return {authority:'SCREEN_ONLY_NO_PASS',play_checkout:play.checkout,play_items:ids.size,play_decisions:decisions.size,sim_items:sim.length,exact,structural,semantic_pass:0,limitations:'Exact normalized text and numeric skeleton only; no proof of semantic originality. Review paraphrases and cross-format equivalent decisions separately.'};
+ return {authority:'SCREEN_ONLY_NO_PASS',play_checkout:play.checkout,play_items:ids.size,play_decisions:decisions.size,sim_items:sim.length,exact,structural,expressionExact,expressionStructural,bank_revision:play.bank_revision??'LEGACY',r64_transfers:current?51:null,semantic_pass:0,limitations:'Normalized text, numeric skeleton and maximal symbolic expression signals only; no proof of semantic originality. Review paraphrases and cross-format equivalent decisions separately.'};
 }
 export function simulatorScope(){
  const rows=[...BANK,...operationsR3Candidates].filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones');
