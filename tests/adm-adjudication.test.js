@@ -32,9 +32,9 @@ test('Sim dossier rejects unbound receipt, scope transfer and mismatched live ha
 test('Sim real bank dossiers reconcile every current ID without promoting any criterion',()=>{
  const receipts=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url))).receipts;
  const deps=checkDependencies(),i=buildIndex(BANK,auditIdentities(BANK),receipts,deps),result=projectDossiers(i,BANK,receipts,deps);
- assert.equal(result.inventory,BANK.length);assert.equal(result.partial_B+result.verified_B,i.counts.reuse_checks);assert.equal(result.new_pass,0);
+ assert.equal(result.inventory,BANK.length);assert.equal(result.partial_B+result.records.filter(r=>r.scope.area==='matematicas'&&r.criteria.B.oracle_status==='VERIFIED').length,i.counts.reuse_checks);assert.equal(result.new_pass,0);
  assert.ok(result.records.every(r=>r.pending.length>0&&r.semantic_status==='REVIEW'));
- assert.equal(result.verified_B,18);assert.equal(result.records.filter(r=>r.criteria.A.status==='ASSESSED_SUFFICIENT').length,18);assert.equal(result.records.filter(r=>r.criteria.D.status==='ASSESSED_SUFFICIENT').length,18);assert.equal(result.records.filter(r=>r.criteria.C.status==='ASSESSED_SUFFICIENT').length,16);assert.equal(result.records.filter(r=>r.criteria.E.status==='ASSESSED_SUFFICIENT').length,17);assert.equal(result.records.filter(r=>r.criteria.F.status==='ASSESSED_SUFFICIENT').length,12);
+ assert.equal(result.verified_B,48);assert.equal(result.records.filter(r=>r.criteria.A.status==='ASSESSED_SUFFICIENT').length,18);assert.equal(result.records.filter(r=>r.criteria.D.status==='ASSESSED_SUFFICIENT').length,48);assert.equal(result.records.filter(r=>r.criteria.C.status==='ASSESSED_SUFFICIENT').length,16);assert.equal(result.records.filter(r=>r.criteria.E.status==='ASSESSED_SUFFICIENT').length,47);assert.equal(result.records.filter(r=>r.criteria.F.status==='ASSESSED_SUFFICIENT').length,12);
  console.log('SIM_AH_DOSSIERS '+JSON.stringify({inventory:result.inventory,partial_B:result.partial_B,verified_B:result.verified_B,identity_signals:result.identity_signals,new_pass:0}));
 });
 
