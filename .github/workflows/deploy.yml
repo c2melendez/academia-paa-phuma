@@ -32,9 +32,25 @@ jobs:
           if-no-files-found: warn
 
   browser-adm:
-    # Playwright 1.56.1 supports Ubuntu 24.04, not ubuntu-latest (26.04).
+    # Independent disciplines: all lanes remain mandatory, one failure does not
+    # cancel siblings. This shortens the critical path without skipping checks.
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - lane: matematicas
+            script: audit-adm-r88-browser.mjs
+            artifact: adm-r88-browser-h
+          - lane: espanol
+            script: audit-adm-r92-browser.mjs
+            artifact: adm-r92-browser-h
+          - lane: naturales
+            script: audit-adm-r94-browser.mjs
+            artifact: adm-r94-browser-h
+    name: browser-adm (${{ matrix.lane }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,29 +60,14 @@ jobs:
         run: |
           npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
           /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
-      - name: Exercise all 18 native arithmetic IDs across study exam and review
-        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r88-browser.mjs
+      - name: Exercise complete native discipline cohort
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+          ADM_BROWSER_SCRIPT: ${{ matrix.script }}
+        run: node "scripts/$ADM_BROWSER_SCRIPT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adm-r88-browser-h
-          path: reports/adm-r88-browser-h.json
-          if-no-files-found: warn
-
-      - name: Exercise 20 repaired Spanish editorial items across study exam and review
-        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r92-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: adm-r92-browser-h
-          path: reports/adm-r92-browser-h.json
-          if-no-files-found: warn
-
-      - name: Exercise 12 repaired Natural Sciences items across study exam and review
-        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r94-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: adm-r94-browser-h
-          path: reports/adm-r94-browser-h.json
+          name: ${{ matrix.artifact }}
+          path: reports/${{ matrix.artifact }}.json
           if-no-files-found: warn

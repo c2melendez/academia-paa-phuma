@@ -1,0 +1,481 @@
+{
+  "authority": "VISIBLE_STIMULI_ONLY_NO_SEMANTIC_PASS",
+  "sources": [
+    {
+      "checkout": "72703db49d6844e0f41db015e398df4c4cbe45e8",
+      "run": 46707552905,
+      "job": 142857774548,
+      "count": 62
+    },
+    {
+      "checkout": "638f41de5d6dde75e023d5542f6c2e65bae253f4",
+      "run": 46703285275,
+      "job": 142842406412,
+      "count": 15
+    }
+  ],
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "hash": "fbe73b951f921fe9057f3ef4493a4481e2058f751830e92e278ca3984aadece8",
+      "prompt": "Completa 9×(11+4)−9×11 = 3×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-1",
+      "hash": "681c423bf63ed8300e8fa17a2cc05e73b9ad9de380a768e483c076bb44b4fcb5",
+      "prompt": "Completa 40−[13−4×(□−3)] = 67. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-2",
+      "hash": "0c98c6505c7ab4c78da63dfb57a7e49dddfd24d6d403355d0f3aac4c24f0a408",
+      "prompt": "Completa 33×(11−4)−6×(11+4) = 3×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-3",
+      "hash": "1af37b282ee1e6f0b46920a0e7ced4515960002c4b1d67a8e1efa772bf888233",
+      "prompt": "Calcula 46×(15−6)−(46−5)×(15−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-4",
+      "hash": "3addcb8ebc394034dbabdf086a659912aab6f459338260f422b98dc624e7e91c",
+      "prompt": "Completa (√361−3)×(□−√36)+49 = 273. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-5",
+      "hash": "320d6dc33dfbb8fe47005dbf8c5569971bfb63c2d1eed5661bbbf0a8926bcb4d",
+      "prompt": "Completa 9×(11−4)−9×11+3×□ = 204. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-6",
+      "hash": "b1eed83c63b6e95c5d0e61d8f4acbf036b99470b8c407524e5276f82b2d87d50",
+      "prompt": "Calcula 55−[18−√25×(6−2)]+2×13. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-7",
+      "hash": "11281403e205dc2fabb5f7b6219dfc727ffb15d072e6f3d87d7abc6926e5fc62",
+      "prompt": "Calcula [(58−12)×15−(58−12)×6]÷3+4. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "hash": "b2021c0c38b9f68a4a56bc46336239d0cb0adbf290759cfbcef9586b375ae53c",
+      "prompt": "Completa 16×(13+5)−16×13 = 4×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-9",
+      "hash": "54e811e0710b1ee08a626f3554af1ffa028b3227c66a75cd4c2f7cfced8a7812",
+      "prompt": "Completa 64−[14−4×(□−6)] = 74. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-10",
+      "hash": "2ca2ad3127294c6884011bb1cbb017e7b1b83be6fbe94511300cb63c086a7a56",
+      "prompt": "Completa 48×(13−5)−12×(13+5) = 4×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-11",
+      "hash": "6434093f81e5c9e6580e87deb4876ce96e3e12136540e5ce63cbdf6d30c22a7e",
+      "prompt": "Calcula 70×(16−6)−(70−3)×(16−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-12",
+      "hash": "9220b109750335a0a7f73b0029c65ece1e45e549de98058f4972c656447491b3",
+      "prompt": "Completa (√400−3)×(□−√16)+73 = 243. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-13",
+      "hash": "d371dd858090c324e41ff7736ebdf74e9ff8c1b432f139465f22da30730634ac",
+      "prompt": "Completa 16×(13−5)−16×13+4×□ = 260. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-14",
+      "hash": "affa592937038bbe655aa898aeb3800b897e49c93377d5434a7c4c4d7cd9c699",
+      "prompt": "Calcula 79−[12−√25×(11−4)]+2×9. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-15",
+      "hash": "6fd250250dfd76161858606e55a1417b23f5c52e654aa532393200f848b71029",
+      "prompt": "Calcula [(82−13)×12−(82−13)×6]÷2+2. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "hash": "2057cb0296b0fe4053fa4e2ad2d357ee15fac6a4948e32201caa8bbd4e7705f8",
+      "prompt": "Completa 25×(15+6)−25×15 = 5×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-17",
+      "hash": "365af8533ab706a2cd1b7a83e35964b0b5352dcf18a4b25ff8aef4d33473048f",
+      "prompt": "Completa 88−[15−4×(□−4)] = 125. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-18",
+      "hash": "f04bb63458d558198d37c77752d528a63c66c29cb572ebb8416ecac397b57074",
+      "prompt": "Completa 65×(15−6)−20×(15+6) = 5×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-19",
+      "hash": "12c1eb0fa0621660455506c13bf91ddfabaaae18298b6614fd0c940bc5cb039c",
+      "prompt": "Calcula 94×(17−6)−(94−6)×(17−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-quiz-avanzado-24",
+      "hash": "62ef5b377276b03db0f07672c57f68e8232729fafe7e333a5d4eedf6a45b691f",
+      "prompt": "Completa (√441−3)×(□−√4)+97 = 205. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-12",
+      "hash": "dc4e1a302d4e96a41d5f176da71228ba82e45544b57467a1b3c455d9fb0f0c49",
+      "prompt": "Completa 25×(15−6)−25×15+5×□ = 300. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-13",
+      "hash": "5fbe889f17776ecc71844af4188d41d5b81bef5c111a136e90b76cad62a72aec",
+      "prompt": "Calcula 103−[13−√25×(8−3)]+2×5. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-14",
+      "hash": "185226c4be09bf5df432cbdbe336a3739e4a855388971b5c7eeb994aca00474d",
+      "prompt": "Calcula [(106−14)×18−(106−14)×6]÷4+5. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "hash": "6a17c6a48b47cb48ae4b3a59b0dba4c54adfd4522f7d3c561617ec18fc0eab6f",
+      "prompt": "Completa 36×(17+7)−36×17 = 6×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-16",
+      "hash": "f33bc14cadedd27468eefcac278525d2f7688a1ac18541fba0f0ab29050e02ab",
+      "prompt": "Completa 112−[16−4×(□−2)] = 132. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-17",
+      "hash": "4da463a0d9498d13805d802c738b98adb8df6b87e67b3619fe694e2bc5f91b30",
+      "prompt": "Completa 84×(17−7)−30×(17+7) = 6×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-18",
+      "hash": "bda5a18a7b32d2b06537b4e3a1b56931cc5394c86a69a4d35ff27538a99a1351",
+      "prompt": "Calcula 118×(18−6)−(118−4)×(18−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-19",
+      "hash": "876ff3910ceed4a5d8b0669d33ea311acb3a227141c2b214a4f5834ba00858f2",
+      "prompt": "Completa (√225−3)×(□−√25)+121 = 277. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-20",
+      "hash": "a83e14c89c62736c81c9373fe0c34bf483d3fcad564143270fd03af57a830ccb",
+      "prompt": "Completa 36×(17−7)−36×17+6×□ = 318. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-21",
+      "hash": "cca0939efdb2062820ea85ca0033f3a0e269332bd916b57d6a52120c49d19e56",
+      "prompt": "Calcula 127−[14−√25×(5−2)]+2×12. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-0",
+      "hash": "c31de1809d78f45a6dc79cb9ee5e8529c90154c61149d398ccda8d6a0ceec9f1",
+      "prompt": "Calcula [(130−15)×15−(130−15)×6]÷3+3. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "hash": "698ae650bbc76ad088e493b84618c7eefb863a126327af65fd0135d659cdd3ef",
+      "prompt": "Completa 21×(19+8)−21×19 = 3×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-2",
+      "hash": "233a78f0cc5675fc35d7f4c8167a7297afd1fba1c2a5c542b65866465f8d8e5b",
+      "prompt": "Completa 136−[17−4×(□−5)] = 139. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-3",
+      "hash": "c5aae2e19838a63f9f90b17ab0ff46e87e4f7e259b02f9b0b1adfdc2522c7173",
+      "prompt": "Completa 45×(19−8)−18×(19+8) = 3×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-4",
+      "hash": "9dd00eea429ef455fe823f9d8b5b74c2d36701e1293f03732f55ac4dc87f6b4c",
+      "prompt": "Calcula 142×(12−6)−(142−2)×(12−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-5",
+      "hash": "7d476c267f079d73e354ff73f6bc131009d3d47fe575f7dc47cd64ee03188950",
+      "prompt": "Completa (√256−3)×(□−√9)+145 = 262. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-6",
+      "hash": "674104e09f2128566511bad0c6b0a5cf8eec155b36a0251d80f55aa171f6c9b6",
+      "prompt": "Completa 21×(19−8)−21×19+3×□ = 132. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-7",
+      "hash": "d763eb74012f33dc15be1b30c8932a21c3d73dce8d3bd2d9e3cafcba3b7aa425",
+      "prompt": "Calcula 151−[15−√25×(10−4)]+2×8. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-8",
+      "hash": "095e70778c424c18097929b42ad4ac865a76e362b8c9c318a5053854e71e6259",
+      "prompt": "Calcula [(154−16)×12−(154−16)×6]÷2+6. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "hash": "e5fd3772e0b81e15e6613f4d3f7df685c394339ed668d9a9eaa981c622f333ff",
+      "prompt": "Completa 32×(21+9)−32×21 = 4×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-10",
+      "hash": "27b6fe246339b6ff2fa1f906d73d6346ae38d2619b5672b926a1b10677606d9a",
+      "prompt": "Completa 160−[18−4×(□−3)] = 190. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-11",
+      "hash": "17af96017d22dac834c6517821b1c0810e3bf53088375c940093d1352cd590ba",
+      "prompt": "Completa 64×(21−9)−28×(21+9) = 4×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-12",
+      "hash": "ae8011d6b8adf163428c57cd1d4dfd93d5a8937e68d56afda3c09b7945c51d0a",
+      "prompt": "Calcula 166×(13−6)−(166−5)×(13−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-13",
+      "hash": "a60c5c27127725da75b4b93f8da31c75f8b25588a9c8704c0f177210ccc1eefe",
+      "prompt": "Completa (√289−3)×(□−√36)+169 = 239. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-14",
+      "hash": "a756223d259a397d69127754e55ddc686711e4b6ebdc497a1542314848ae3872",
+      "prompt": "Completa 32×(21−9)−32×21+4×□ = 132. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-15",
+      "hash": "c39904a44cd1cfff342ae5f8edc3de88e295f5b2906349551bf842fcbe8eece6",
+      "prompt": "Calcula 175−[16−√25×(7−3)]+2×15. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-16",
+      "hash": "d449dd2a07bf639a2dd60d55308f3b6230bbb39f94281e2aef74bfd218ea81df",
+      "prompt": "Calcula [(178−17)×18−(178−17)×6]÷4+4. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "hash": "537023b37467d3d56cf624693c3f81968033ac346e5ae0834744cff6d77f5ae6",
+      "prompt": "Completa 45×(23+10)−45×23 = 5×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-18",
+      "hash": "fcbceff37bc6e25397142a79e093a2c12801f423528de9f62aeb8392f5f6ecea",
+      "prompt": "Completa 184−[12−4×(□−6)] = 204. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-19",
+      "hash": "51f172a9a3ea1f8140aa1e59c30c0f79eb5a90fd04dd732af8b3ee51a1e97a56",
+      "prompt": "Completa 85×(23−10)−40×(23+10) = 5×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-construir-avanzado-24",
+      "hash": "768934e30728ac8f3008427ecdeff997bb76784ad43a4ab39315faa6ce1dbd2c",
+      "prompt": "Calcula 190×(14−6)−(190−3)×(14−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-12",
+      "hash": "dba104f0ceed5f4735b232a3baf50f7e0fd6a9a8684030fc0b490551ca35eba6",
+      "prompt": "Completa (√324−3)×(□−√16)+193 = 373. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-13",
+      "hash": "9eaf273a9c3b5b3e5500795d28bfd1f4ca3a85cee6ed631aecb57df7216be5e8",
+      "prompt": "Completa 45×(23−10)−45×23+5×□ = 100. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-14",
+      "hash": "82b19d85a5351854807fde6cccbae55dc24ab7616a3e1a1a8d74825aac1ca79d",
+      "prompt": "Calcula 199−[17−√25×(9−2)]+2×11. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-15",
+      "hash": "b2dd58dab4d172d7903408c9f754567a12c562e7fd5ce8926a22e36c7a415bb5",
+      "prompt": "Calcula [(202−18)×15−(202−18)×6]÷3+2. ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "hash": "8d7271e434028ed3fb67382d760d98e71594f4b9cf60bd649f1e87e0c369d3a9",
+      "prompt": "Completa 60×(25+11)−60×25 = 6×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-17",
+      "hash": "ff8f7e1b8dfe7e9c6865d998f441a5d491777667ca0811d30af260c9a29bfa46",
+      "prompt": "Completa 208−[13−4×(□−4)] = 255. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-18",
+      "hash": "360ae9c59b71c80dcb301cd00443a2ee5ddb25ad6f29b8557785f74337eddcd8",
+      "prompt": "Completa 108×(25−11)−54×(25+11) = 6×□. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-19",
+      "hash": "a8243f927337aa89c791c90fa8c5a7e26a47909a6e9e861ee3c3d3927a25c188",
+      "prompt": "Calcula 214×(15−6)−(214−6)×(15−6−1). ¿Cuál es el resultado?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-20",
+      "hash": "953b7e8c8d5e5bf1afcbc81784fb850a30ecf9a93487326b6b57959ac29d406e",
+      "prompt": "Completa (√361−3)×(□−√4)+217 = 345. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-21",
+      "hash": "cab90487d3169aa0afe483e051562c2605f224de4e582faffb5063a66e93afdc",
+      "prompt": "Completa 60×(25−11)−60×25+6×□ = 30. ¿Qué entero sustituye □?",
+      "transfer": null
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "hash": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "prompt": "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "transfer": "(42−4)×(6+2)"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "fbf5ec861de1361bbc149283192ad76e46f91bd652502db99e922541ddbb734d",
+      "prompt": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+      "transfer": "(□+12)×7−(□−4)×7 = 8×7"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "e6556deb6fbf8884473ce2c68579958202fcd50fe2b619ca6c5c9c977309b88a",
+      "prompt": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+      "transfer": "(□−9)×6−(□+3)×6 = −12×6"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "90d10c46bde987534241688cf358e92bb124520b43528497a3dc353be1263d62",
+      "prompt": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+      "transfer": "(□+15)×8−(□+2)×8 = 13×8"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "prompt": "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?",
+      "transfer": "75−[4−5×(6−8)]"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "a933eb99485b9e63ac487f131b11368cc4970c19e76bb82d3dbac15c60728255",
+      "prompt": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+      "transfer": "11×(□−5)−11×□ = −55"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "f74d3ed5d708284c775fd6dbdf74128995c869191d8b65ddef7c30abbd174e0c",
+      "prompt": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+      "transfer": "13×(□−6)−13×□ = −78"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "4a371bcb34094484862f69771d1150d529f38ed4a7f91b33beed7bb5445cd01f",
+      "prompt": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+      "transfer": "17×(□−8)−17×□ = 136"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "278fd941c9b177b34b076167553fe1911709f3e71a0f6d3c5542a425ced9e563",
+      "prompt": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+      "transfer": "19×□−19×4+7×□−7×4 = 26×(□−4)"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "000c8d35fa4cfdee8bdce449cb7ea660d97d0be38de18599ad06ed876ae22962",
+      "prompt": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+      "transfer": "23×□−23×5+9×□−9×5 = 32×(□−5)"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "9e4d81516d9e24aefa3edb02e586b6a511013b9df7882522f60cb5ede2f4a6c9",
+      "prompt": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+      "transfer": "29×□−29×6+11×□−11×6 = 18×(□−6)"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "2ae74dcea4c82f43609884fc9dbd75a49b6750e7cff46f0cdfda6a82da02b3c5",
+      "prompt": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+      "transfer": "31×(□−3)−5×(□+3) = 26×□−108"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "c1a70db31b0f671b69659542bcd6409a31d459a5a0c6fb2378bb5a26cbb1a024",
+      "prompt": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+      "transfer": "37×(□−4)−7×(□+4) = 30×□−176"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "d7da285b39d9e1ee5ec6a5b168e2d7ae2bdbaa1888c6bf1b71efccc3652329a6",
+      "prompt": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+      "transfer": "41×(□−5)−9×(□+5) = 32×(□−5)"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "prompt": "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?",
+      "transfer": "28−√16×2+(16−6)÷2"
+    }
+  ]
+}
