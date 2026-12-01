@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 93d08d9af45f9c5df63dbedd08083d757ebdf1b1
+          ref: a232d03ea40d6a42a657fa1036b23b1017077c50
           path: play-reference
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
@@ -29,7 +29,7 @@ jobs:
       - name: Compare simulator active and candidate scopes
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="93d08d9af45f9c5df63dbedd08083d757ebdf1b1"||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length}))'
+          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="a232d03ea40d6a42a657fa1036b23b1017077c50"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
