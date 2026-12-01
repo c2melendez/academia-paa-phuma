@@ -1,0 +1,23 @@
+{
+  "authority": "OBSERVED_CI_STIMULI_ONLY_NO_PASS",
+  "play_checkout": "1ade0f838b3123e4035281b7ab894143f1356a4b",
+  "source_run": 46754406811,
+  "source_job": 143025917139,
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "hash": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "prompt": "Completa (□+7)×6−(□−2)×4 = 80. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "hash": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "prompt": "Completa 84−4×(□+3) = 2×(□−6)+18. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "hash": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+      "prompt": "Completa (□−9)×(14−8) = 4×(□+2)+22. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+    }
+  ]
+}
