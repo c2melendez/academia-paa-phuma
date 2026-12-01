@@ -442,13 +442,13 @@ export const disciplinaryQuestions=[
       "34 J"
     ],
     "correct": 0,
-    "explanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
-    "wrongExplanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
+    "explanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J.",
+    "wrongExplanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J.",
     "optionExplanations": {
-      "0": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
-      "1": "4 J resulta de elevar al cuadrado el cambio de rapidez (5−3)², que no equivale a la diferencia de cuadrados. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
-      "2": "25 J es la energía cinética final; falta restar los 9 J iniciales. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
-      "3": "34 J suma ambas energías cinéticas en lugar de calcular su cambio. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J."
+      "0": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J.",
+      "1": "4 J resulta de elevar al cuadrado el cambio de rapidez (5−3)², que no equivale a la diferencia de cuadrados. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J.",
+      "2": "25 J es la energía cinética final; falta restar los 9 J iniciales. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J.",
+      "3": "34 J suma ambas energías cinéticas en lugar de calcular su cambio. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J. La rapidez inicial no es cero: la energía cinética pasa de 9 J a 25 J; el trabajo neto es el incremento de 16 J."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
     "reviewStatus": "REVIEW",
