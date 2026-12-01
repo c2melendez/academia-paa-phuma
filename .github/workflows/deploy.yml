@@ -52,3 +52,12 @@ jobs:
           name: adm-r88-browser-h
           path: reports/adm-r88-browser-h.json
           if-no-files-found: warn
+
+      - name: Exercise 20 repaired Spanish editorial items across study exam and review
+        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r92-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-r92-browser-h
+          path: reports/adm-r92-browser-h.json
+          if-no-files-found: warn
