@@ -1,0 +1,49 @@
+{
+  "authority": "OBSERVED_CI_STIMULI_ONLY_NO_PASS",
+  "source_repository": "c2melendez/desafio-gramatical",
+  "source_sha": "80afc5b847fde6fed864ac095eb04208ec9e60c0",
+  "source_run": 46722770701,
+  "source_job": 142912387131,
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "hash": "772a9a564d18f9044f500eedd4a694816dc7f44555cb481619093833a3e0f8ee",
+      "prompt": "Completa (□+7)×6−18 = 78. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "hash": "2e46e0396ba3745d33f3524ab801ec46ca5244d05b1fd041d81f695123a6d9f0",
+      "prompt": "Completa 84−4×(□+3) = 28. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "hash": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "prompt": "Completa 5×(□−2)+3×7 = 86. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "hash": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+      "prompt": "Completa 3×(42−□)+8 = 92. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "hash": "e30c834c39b49386af8549ec11a22b5ce6df3b881d3ae85584ef368444c1c292",
+      "prompt": "Completa (□−9)×(14−8) = 72. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "hash": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+      "prompt": "Completa 4×□+96÷(8−2) = 92. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "hash": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+      "prompt": "Completa 7×(□+5)−(36÷4) = 103. ¿Qué entero sustituye □?"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "hash": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+      "prompt": "Completa 5×[30−(□+4)] = 65. ¿Qué entero sustituye □?"
+    }
+  ]
+}
