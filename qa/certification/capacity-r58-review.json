@@ -4,7 +4,7 @@
   "base_checkout": "b65eeddf177673b335e22fa3f2ebe6949b95f79f",
   "source_blobs": {
     "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
-    "data/capacityR56Candidates.js": "f19c5b828cfaa9248b97fd28bc2bc8f912c0cb9d",
+    "data/capacityR56Candidates.js": "b21e470a5934e051c95b0bbe7b63aa410f0f5ea5",
     "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
   "criteria_revision": "7.9",
