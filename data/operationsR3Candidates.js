@@ -30,13 +30,13 @@ const rows=[
  ["Sin paréntesis, la potencia se calcula primero: −2^4 = −(2^4) = −16.","El exponente par hace positivo el resultado: (−2)^4 = 16.","La potencia es 2^4 = 16 y el signo exterior produce −16.","(−2)^3 = −8; el signo exterior cambia ese resultado a 8."],60],
  ["op01-left-to-right","OP-01","basico","aplicar igual prioridad de multiplicación y división","¿Cuál es el valor de 48 ÷ 6 × 2?",
  ["4","8","16","96"],2,
- ["48 ÷ 6 = 8, pero falta multiplicar por 2.","8 es el resultado intermedio de 48 ÷ 6; multiplicación y división se resuelven de izquierda a derecha.","48 ÷ 6 = 8 y 8 × 2 = 16.","96 multiplica 48 por 2 antes de dividir; esa asociación no está indicada."],60],
+ ["4 resulta de agrupar indebidamente 6 × 2 como divisor: 48 ÷ (6 × 2) = 4.","8 es el resultado intermedio de 48 ÷ 6; multiplicación y división se resuelven de izquierda a derecha.","48 ÷ 6 = 8 y 8 × 2 = 16.","96 resulta de multiplicar 48 × 2 y omitir por completo la división entre 6."],60],
  ["op01-zero-divisor","OP-01","basico","distinguir divisor nulo","¿Cuál expresión no está definida en los números reales?",
  ["0 ÷ 9","9 ÷ 0","0 × 9","9 − 0"],1,
  ["Cero dividido entre un número distinto de cero es 0.","No existe un número real que multiplicado por 0 produzca 9.","El producto por cero es 0.","Restar cero no cambia el número."],6],
  ["op02-initial-balance","OP-02","intermedio","reconstruir saldo inicial desde cambios sucesivos","Después de pagar L 36 y recibir un abono de L 21, una cuenta queda con L 43. ¿Cuál era el saldo inicial?",
- ["L 28","L 58","L 64","L 100"],1,
- ["28 − 36 + 21 = 13; no llega al saldo final.","Si el saldo inicial es 58, entonces 58 − 36 + 21 = 43.","64 − 36 + 21 = 49; el abono se aplicó pero el saldo inicial es demasiado alto.","100 − 36 + 21 = 85; no corresponde al saldo final."],53]
+ ["L 28","L 58","L 79","L 100"],1,
+ ["28 resulta de invertir ambos cambios: 43 − 36 + 21 = 28.","Si el saldo inicial es 58, entonces 58 − 36 + 21 = 43.","79 resulta de sumar el pago al saldo final, pero omitir la resta del abono: 43 + 36 = 79.","100 resulta de sumar ambos cambios al saldo final: 43 + 36 + 21 = 100."],53]
 ];
 export const operationsR3Candidates=rows.map(([slug,objective,level,decision,prompt,options,correct,feedback,page])=>({
  id:"adm-mat-arit-01-r3-"+slug,area:"matematicas",topic:"Aritmética",subtopic:"Operaciones",objective,level,decision,prompt,options,correct,
