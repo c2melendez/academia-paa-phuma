@@ -10,6 +10,8 @@ import {AREAS} from '../../src/catalog.js';
 const require=(ok,message)=>{if(!ok)throw Error(message);};
 const root=new URL('../../',import.meta.url);
 export const candidateRows=[...r55,...r56,...r57];
+// Snapshot normalized rows before any caller can mutate exported objects.
+const reviewedSourceDigests=new Map(candidateRows.map(q=>[q.id,digest(q)]));
 export const review=JSON.parse(readFileSync(new URL('./capacity-r58-review.json',import.meta.url),'utf8'));
 const gitBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 export function evaluate(rows=candidateRows,ledger=review,read=p=>readFileSync(new URL(p,root))){
@@ -31,6 +33,7 @@ export function evaluate(rows=candidateRows,ledger=review,read=p=>readFileSync(n
   require(matches.length===1&&matches[0]===q.correct,'reference/key mismatch '+q.id);
   require(typeof r.reasoned_reference==='string'&&r.reasoned_reference.length>15&&typeof r.specific_review==='string'&&r.specific_review.length>15,'missing specific review '+q.id);
   require(q.optionExplanations[q.correct]===q.explanation&&q.options.every((_,i)=>typeof q.optionExplanations[i]==='string'&&q.optionExplanations[i].length>0),'feedback mismatch '+q.id);
+  require(reviewedSourceDigests.get(q.id)===digest(q),'candidate content differs from reviewed source '+q.id);
   out.push({id:q.id,content_sha256:digest(q),area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level,reference_match:true,kind:r.kind,decision:'REVIEW',repair:r.repair});
  }
  require(seen.size===byId.size,'missing review IDs');
