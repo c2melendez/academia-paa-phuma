@@ -12,7 +12,7 @@ function values(q){
  const p=q.prompt;
  if(p==='¿Cuál es el valor de 48 ÷ 6 × 2?')return {target:16,options:[4,8,16,96]};
  if(p==='¿Cuál expresión no está definida en los números reales?')return {target:'undefined',options:[0,'undefined',0,9]};
- if(p==='Después de pagar L 36 y recibir un abono de L 21, una cuenta queda con L 43. ¿Cuál era el saldo inicial?')return {target:58,options:[28,58,64,100]};
+ if(p==='Después de pagar L 36 y recibir un abono de L 21, una cuenta queda con L 43. ¿Cuál era el saldo inicial?')return {target:58,options:[28,58,79,100]};
  if(p==='¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?')return {target:-42,options:[-66+24,-66-24,66-24,-6+77]};
  if(p==='Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?')return {target:126-112+40,options:[40,14+40,126+5,14-40]};
  if(p==='Si 23 × 16 + 23 × 9 = 23 × k, ¿cuál es el valor de k?')return {target:(368+207)/23,options:q.options.map(optionNumber)};
@@ -167,7 +167,7 @@ test('R9: OP-01 and OP-02 candidates retain independent arithmetic oracles and r
  assert.deepEqual(zero.options,['0 ÷ 9','9 ÷ 0','0 × 9','9 − 0']);
  assert.equal(zero.correct,1);
  const money=option=>{assert.match(option,/^L \d+$/);return optionNumber(option.slice(2));};
- assert.deepEqual(balance.options.map(money),[28,58,64,100]);
+ assert.deepEqual(balance.options.map(money),[28,58,79,100]);
  assert.throws(()=>money('USD 58'));
  const initial=43+36-21;
  assert.deepEqual(balance.options.map(money).flatMap((v,i)=>v===initial?[i]:[]),[balance.correct]);
@@ -177,4 +177,18 @@ test('R9: OP-01 and OP-02 candidates retain independent arithmetic oracles and r
   assert.equal(q.reviewStatus,'REVIEW');
   assert.equal(new Set(q.options).size,4);
  }
+});
+
+test('R51: OP01 and OP02 distractors reconstruct distinct actual errors',()=>{
+ const left=candidates.find(q=>q.id.endsWith('op01-left-to-right'));
+ const balance=candidates.find(q=>q.id.endsWith('op02-initial-balance'));
+ assert.deepEqual(left.options.map(optionNumber),[48/(6*2),48/6,48/6*2,48*2]);
+ assert.match(left.optionExplanations[0],/48 ÷ \(6 × 2\) = 4/);
+ assert.match(left.optionExplanations[3],/omitir por completo la división/);
+ const money=s=>{assert.match(s,/^L \d+$/);return optionNumber(s.slice(2));};
+ assert.deepEqual(balance.options.map(money),[43-36+21,43+36-21,43+36,43+36+21]);
+ assert.match(balance.optionExplanations[0],/43 − 36 \+ 21 = 28/);
+ assert.match(balance.optionExplanations[2],/43 \+ 36 = 79/);
+ assert.match(balance.optionExplanations[3],/43 \+ 36 \+ 21 = 100/);
+ for(const q of [left,balance]){assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');assert.ok(!BANK.some(x=>x.id===q.id));}
 });
