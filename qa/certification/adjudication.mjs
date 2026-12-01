@@ -32,7 +32,8 @@ export function projectDossiers(index,bank,receipts,dependencies){
   const h=assessH(q,e,hReceipt);if(h)rubric.H=h;
   const discipline=assessDisciplinary(q,e,disciplinary);if(discipline)for(const [k,v] of Object.entries(discipline))rubric[k]=v;
   const pending=criteria.filter(k=>rubric[k].status!=='ASSESSED_SUFFICIENT');
-  return {id:e.id,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:e.content_hash,criteria:rubric,pending,semantic_status:'REVIEW',decision:e.reasons.includes('STIMULUS_COLLISION')||e.reasons.includes('COSMETIC_REFRAME')?'ADJUDICATE_IDENTITY_SIGNAL':e.technical_check==='REVALIDATE_CHECK'?'REVALIDATE_B_SUBCHECK':'COMPLETE_CRITERIA'};
+  const insufficient=criteria.filter(k=>rubric[k].status==='ASSESSED_INSUFFICIENT');
+  return {id:e.id,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:e.content_hash,criteria:rubric,pending,insufficient,semantic_status:'REVIEW',decision:e.reasons.includes('STIMULUS_COLLISION')||e.reasons.includes('COSMETIC_REFRAME')?'ADJUDICATE_IDENTITY_SIGNAL':insufficient.length?'REPAIR':e.technical_check==='REVALIDATE_CHECK'?'REVALIDATE_B_SUBCHECK':'COMPLETE_CRITERIA'};
  });
  return {authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',repository:'c2melendez/academia-paa-phuma',inventory:records.length,partial_B:records.filter(r=>r.criteria.B.status==='PARTIAL').length,verified_B:records.filter(r=>r.criteria.B.oracle_status==='VERIFIED').length,identity_signals:records.filter(r=>r.criteria.G.status==='SIGNAL_REVIEW').length,records,new_pass:0,activation_authorized:false,limitations:'Current native numeric receipt checks only; full B and A-H require independent semantic adjudication; no approved macro bank target inferred.'};
 }
