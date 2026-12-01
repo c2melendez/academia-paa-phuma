@@ -4,7 +4,7 @@
   "base_checkout": "b65eeddf177673b335e22fa3f2ebe6949b95f79f",
   "source_blobs": {
     "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
-    "data/capacityR56Candidates.js": "b21e470a5934e051c95b0bbe7b63aa410f0f5ea5",
+    "data/capacityR56Candidates.js": "841df1c781e17c99729fab7d7cca0ab7273b8523",
     "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
   "criteria_revision": "7.9",
@@ -980,7 +980,7 @@
       "id": "adm-capacity-r56-e01",
       "expected_answer": "Que el aumento de las entregas permite por sí solo inferir el éxito del programa",
       "reasoned_reference": "El contraste entre entregas y supervivencia cuestiona la suficiencia del primer indicador, no su utilidad parcial.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1001,7 +1001,7 @@
       "id": "adm-capacity-r56-e02",
       "expected_answer": "Repetir recorridos comparables en ambas estaciones y registrar el esfuerzo de observación",
       "reasoned_reference": "La advertencia distingue distribución de aves y cobertura de observación. Recorridos y esfuerzo comparables ayudan a separar ambas influencias.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1022,7 +1022,7 @@
       "id": "adm-capacity-r56-e03",
       "expected_answer": "Limita la inferencia causal del informe y justifica examinar explicaciones alternativas",
       "reasoned_reference": "La oración distingue indicio temporal de prueba causal, fundamentando la comparación de condiciones.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1043,7 +1043,7 @@
       "id": "adm-capacity-r56-e04",
       "expected_answer": "La reparación debe valorar el material aprovechable y no juzgar el cuaderno solo por su apariencia",
       "reasoned_reference": "La selección se fundamenta en el uso prolongado de materiales, con independencia de la apariencia externa.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1064,7 +1064,7 @@
       "id": "adm-capacity-r56-e05",
       "expected_answer": "La proporción de consultas resueltas y el número de contactos necesarios por persona, separados por vía",
       "reasoned_reference": "Separar resolución efectiva y contactos permite detectar repetición de visitas y comparar el acceso por ambas vías.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1085,7 +1085,7 @@
       "id": "adm-capacity-r56-e06",
       "expected_answer": "Reducir el intervalo de fechas posibles, sin identificar todavía una fecha exacta",
       "reasoned_reference": "Acotar significa establecer límites a la incertidumbre. El contraste con asignar un día exacto y la revisión posterior confirman el carácter provisional.",
-      "specific_review": "R62 F5: pasaje autónomo y distractores textuales plausibles; evita pistas compartidas dentro del grupo de seis. Se requiere contraste G bilateral y adjudicación F/B independiente.",
+      "specific_review": "R63 F5: sección autónoma identificada explícitamente dentro de un boletín de tres secciones; conserva la referencia R62, sin introducir una respuesta en otra pregunta. Requiere revisión G bilateral y F/B independiente.",
       "kind": "TEXTUAL_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -1524,7 +1524,7 @@
     }
   ],
   "limitations": "Independent reasoned text references authored from visible tasks; not expert, primary-source or validated oracle evidence. Source file blob identity invalidates review on any change. Do not export keys in reports. No semantic PASS.",
-  "revision": "R62",
+  "revision": "R63",
   "previous_review_source_blobs": {
     "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
     "data/capacityR56Candidates.js": "7f3d015425e7c51e903da87a9ac5fbadd39b5439",
@@ -1545,6 +1545,19 @@
     "adm-capacity-r56-s08"
   ],
   "repair_scope_R62": [
+    "adm-capacity-r56-e01",
+    "adm-capacity-r56-e02",
+    "adm-capacity-r56-e03",
+    "adm-capacity-r56-e04",
+    "adm-capacity-r56-e05",
+    "adm-capacity-r56-e06"
+  ],
+  "previous_review_source_blobs_R63": {
+    "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
+    "data/capacityR56Candidates.js": "b21e470a5934e051c95b0bbe7b63aa410f0f5ea5",
+    "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
+  },
+  "repair_scope_R63": [
     "adm-capacity-r56-e01",
     "adm-capacity-r56-e02",
     "adm-capacity-r56-e03",

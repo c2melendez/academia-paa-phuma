@@ -355,13 +355,13 @@ const rows=[
 ];
 const passages=[
  {
-  "title": "Los registros del vivero",
-  "text": "Un vivero entregó plantas a tres escuelas. Su informe destacó que el número de entregas había crecido respecto del año anterior. Sin embargo, cuando las escuelas registraron la supervivencia de las plantas, encontraron diferencias importantes entre patios con riego regular y patios sin acceso al agua. La coordinación decidió conservar ambos registros y no utilizar las entregas como único indicador de éxito.",
+  "title": "Boletín de observación y mantenimiento",
+  "text": "Los registros del vivero: Un vivero entregó plantas a tres escuelas. Su informe destacó que el número de entregas había crecido respecto del año anterior. Sin embargo, cuando las escuelas registraron la supervivencia de las plantas, encontraron diferencias importantes entre patios con riego regular y patios sin acceso al agua. La coordinación decidió conservar ambos registros y no utilizar las entregas como único indicador de éxito.\n\nEl mapa de los refugios: Un grupo cartografió lugares donde observar aves durante dos estaciones. En la primera, registró numerosos avistamientos junto a caminos muy transitados; en la segunda, incluyó senderos menos frecuentados y encontró especies que no aparecían en el primer mapa. La coordinadora advirtió que el mapa describe los recorridos y sus hallazgos, no necesariamente la distribución completa de las aves.\n\nEl cuaderno de las reparaciones: Los encargados de un centro cultural observaron que algunas bisagras recién sustituidas volvían a fallar. Un informe atribuyó todos los casos a defectos del material. En el cuaderno de mantenimiento aparecían, sin embargo, puertas con marcos desalineados y puertas sin ese problema. Antes de adquirir un nuevo lote, se propuso comparar cada falla con las condiciones de instalación. La coincidencia de una falla con una sustitución reciente justifica investigar, pero no identifica por sí sola su causa.",
   "items": [
    [
     "e01",
     "Lectura crítica",
-    "¿Qué premisa de la evaluación inicial se pone en cuestión al incorporar el segundo registro?",
+    "En la sección «Los registros del vivero», ¿qué premisa de la evaluación inicial se pone en cuestión al incorporar el segundo registro?",
     "Que el aumento de las entregas permite por sí solo inferir el éxito del programa",
     "Que las escuelas pueden comparar registros de supervivencia",
     "Que la disponibilidad de agua puede afectar a las plantas",
@@ -370,17 +370,11 @@ const passages=[
     "La posibilidad de comparar registros es una condición de la nueva evaluación, no una premisa refutada.",
     "La diferencia de riego es una explicación posible de los resultados, no el supuesto inicial.",
     "El texto conserva el dato de entregas como indicador parcial."
-   ]
-  ]
- },
- {
-  "title": "El mapa de los refugios",
-  "text": "Un grupo cartografió lugares donde observar aves durante dos estaciones. En la primera, registró numerosos avistamientos junto a caminos muy transitados; en la segunda, incluyó senderos menos frecuentados y encontró especies que no aparecían en el primer mapa. La coordinadora advirtió que el mapa describe los recorridos y sus hallazgos, no necesariamente la distribución completa de las aves.",
-  "items": [
+   ],
    [
     "e02",
     "Inferencias",
-    "Si se quisiera comparar los cambios estacionales sin confundirlos con la forma de observación, ¿qué acción se desprende de la advertencia?",
+    "En la sección «El mapa de los refugios», Si se quisiera comparar los cambios estacionales sin confundirlos con la forma de observación, ¿qué acción se desprende de la advertencia?",
     "Repetir recorridos comparables en ambas estaciones y registrar el esfuerzo de observación",
     "Ampliar solamente los senderos de la segunda estación y comparar los totales brutos",
     "Limitar ambas estaciones a los sitios donde ya se observaron todas las especies registradas",
@@ -389,17 +383,11 @@ const passages=[
     "Ampliar solo un periodo introduce una diferencia de cobertura.",
     "Elegir sitios por resultados previos puede sesgar la comparación.",
     "La extensión dibujada no informa la intensidad ni el recorrido de observación."
-   ]
-  ]
- },
- {
-  "title": "El cuaderno de las reparaciones",
-  "text": "Los encargados de un centro cultural observaron que algunas bisagras recién sustituidas volvían a fallar. Un informe atribuyó todos los casos a defectos del material. En el cuaderno de mantenimiento aparecían, sin embargo, puertas con marcos desalineados y puertas sin ese problema. Antes de adquirir un nuevo lote, se propuso comparar cada falla con las condiciones de instalación. La coincidencia de una falla con una sustitución reciente justifica investigar, pero no identifica por sí sola su causa.",
-  "items": [
+   ],
    [
     "e03",
     "Análisis de textos",
-    "¿Qué función argumentativa cumple la última oración respecto del informe mencionado?",
+    "En la sección «El cuaderno de las reparaciones», ¿qué función argumentativa cumple la última oración de esa sección respecto del informe mencionado?",
     "Limita la inferencia causal del informe y justifica examinar explicaciones alternativas",
     "Confirma la hipótesis de defectos del material mediante el cuaderno",
     "Introduce una conclusión ajena a las reparaciones descritas",
@@ -412,13 +400,13 @@ const passages=[
   ]
  },
  {
-  "title": "El taller de encuadernación",
-  "text": "Un taller ofrecía reparar cuadernos usados. Para reducir desperdicios, cambió la regla de recepción: aceptaría cubiertas gastadas, pero revisaría si las hojas podían aprovecharse. Algunos cuadernos vistosos requerían reemplazar casi todo el interior; otros, de apariencia deteriorada, conservaban hojas útiles. El encargado explicó que una cubierta nueva no era el objetivo, sino prolongar el uso de materiales recuperables.",
+  "title": "Boletín de servicios y conservación",
+  "text": "El taller de encuadernación: Un taller ofrecía reparar cuadernos usados. Para reducir desperdicios, cambió la regla de recepción: aceptaría cubiertas gastadas, pero revisaría si las hojas podían aprovecharse. Algunos cuadernos vistosos requerían reemplazar casi todo el interior; otros, de apariencia deteriorada, conservaban hojas útiles. El encargado explicó que una cubierta nueva no era el objetivo, sino prolongar el uso de materiales recuperables.\n\nDos vías de consulta: Un servicio comunitario comenzó a responder consultas mediante mensajes y mantuvo una mesa presencial. El primer balance indicó que el total de respuestas aumentó. No obstante, algunos vecinos que necesitaban ayuda para completar sus solicitudes acudieron repetidamente a la mesa. El equipo afirmó que el cambio había mejorado la atención, sin mostrar cuántas consultas se resolvieron ni cuántas visitas necesitó cada persona.\n\nLas anotaciones del archivo: Una restauradora encontró tres cartas sin fecha junto a un recibo fechado. El recibo mencionaba el mismo envío, pero no precisaba qué cartas contenía. En su catálogo escribió que el recibo permitía acotar la fecha probable de la correspondencia, aunque no autorizaba asignar un día exacto a cada carta. Por ello mantuvo abierta la datación hasta revisar los sellos y los demás documentos.",
   "items": [
    [
     "e04",
     "Idea principal",
-    "¿Cuál enunciado integra el cambio de criterio y su justificación?",
+    "En la sección «El taller de encuadernación», ¿cuál enunciado integra el cambio de criterio y su justificación?",
     "La reparación debe valorar el material aprovechable y no juzgar el cuaderno solo por su apariencia",
     "La apariencia de las cubiertas determina la cantidad de hojas aprovechables",
     "La revisión de las hojas sirve para seleccionar únicamente cuadernos de aspecto nuevo",
@@ -427,17 +415,11 @@ const passages=[
     "El contraste entre cuadernos muestra que apariencia y aprovechamiento no coinciden necesariamente.",
     "Se aceptan cubiertas gastadas y se examina el interior.",
     "Cambiar cubiertas puede ser un medio, pero no define la finalidad."
-   ]
-  ]
- },
- {
-  "title": "Dos vías de consulta",
-  "text": "Un servicio comunitario comenzó a responder consultas mediante mensajes y mantuvo una mesa presencial. El primer balance indicó que el total de respuestas aumentó. No obstante, algunos vecinos que necesitaban ayuda para completar sus solicitudes acudieron repetidamente a la mesa. El equipo afirmó que el cambio había mejorado la atención, sin mostrar cuántas consultas se resolvieron ni cuántas visitas necesitó cada persona.",
-  "items": [
+   ],
    [
     "e05",
     "Lectura crítica",
-    "¿Qué conjunto de datos permitiría evaluar mejor la afirmación del equipo sin confundir respuestas con consultas resueltas?",
+    "En la sección «Dos vías de consulta», ¿qué conjunto de datos permitiría evaluar mejor la afirmación del equipo sin confundir respuestas con consultas resueltas?",
     "La proporción de consultas resueltas y el número de contactos necesarios por persona, separados por vía",
     "El número de respuestas por vía y las horas de apertura de la mesa, sin identificar casos resueltos",
     "La satisfacción de quienes completaron su consulta por mensajes, sin incluir a los demás",
@@ -446,17 +428,11 @@ const passages=[
     "Las respuestas y las horas no revelan si se completó cada consulta.",
     "Excluir casos no resueltos o presenciales puede sesgar la evaluación.",
     "El número de visitas aislado no indica resolución."
-   ]
-  ]
- },
- {
-  "title": "Las anotaciones del archivo",
-  "text": "Una restauradora encontró tres cartas sin fecha junto a un recibo fechado. El recibo mencionaba el mismo envío, pero no precisaba qué cartas contenía. En su catálogo escribió que el recibo permitía acotar la fecha probable de la correspondencia, aunque no autorizaba asignar un día exacto a cada carta. Por ello mantuvo abierta la datación hasta revisar los sellos y los demás documentos.",
-  "items": [
+   ],
    [
     "e06",
     "Vocabulario en contexto",
-    "En el pasaje, ¿qué sentido tiene «acotar» y qué consecuencia conserva ese sentido?",
+    "En la sección «Las anotaciones del archivo», En el pasaje, ¿qué sentido tiene «acotar» y qué consecuencia conserva ese sentido?",
     "Reducir el intervalo de fechas posibles, sin identificar todavía una fecha exacta",
     "Confirmar el día de envío y completar definitivamente el catálogo",
     "Ordenar físicamente las cartas para asegurar que pertenecen al mismo envío",
