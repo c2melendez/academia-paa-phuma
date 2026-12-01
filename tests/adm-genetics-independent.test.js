@@ -11,8 +11,11 @@ import {candidateIsolationErrors} from '../src/certification/candidateIsolation.
 import {stimulusKey} from '../src/certification/identity.js';
 const prior=[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates];
 const cross=(a,b)=>[...a].flatMap(x=>[...b].map(y=>x+y));
-const negative=g=>g.toLowerCase()===g;
-const fraction=(n,d)=>n===d?'1':n*2===d?'1/2':n*4===d?'1/4':n*3===d*2?'2/3':n+'/'+d;
+const canonical=g=>[...g].sort().join('');
+const genotypes=(dom,rec)=>[dom+dom,dom+rec,rec+rec];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fraction=(n,d)=>{assert.ok(d>0);const g=gcd(n,d);return d===g?String(n/g):(n/g)+'/'+(d/g);};
+const rational=s=>{const m=/^(\d+)(?:\/(\d+))?$/.exec(s);if(!m)throw Error('unsupported fraction');return fraction(Number(m[1]),Number(m[2]??1));};
 test('Genetics candidates: unique IDs, four distinct options, feedback and approved local catalog; never delivered',()=>{
  assert.equal(items.length,6);
  assert.deepEqual(candidateIsolationErrors(BANK,[...prior,...items]),[]);
@@ -29,16 +32,55 @@ test('Genetics candidates: unique IDs, four distinct options, feedback and appro
  }
  for(const level of ['basico','intermedio','avanzado'])assert.equal(items.filter(q=>q.level===level).length,2);
 });
-test('Genetics: independent gamete enumeration checks numeric keys; no semantic promotion',()=>{
- const one=cross('Bb','bb');
- const two=cross('Dd','dd');
- const births=cross('01','01'); // 0 = negative, 1 = positive, equiprobable by the single-birth cross
- const carriers=cross('Aa','Aa').filter(g=>!negative(g));
- const expected={'03':fraction(one.filter(negative).length,one.length),'05':fraction(births.filter(x=>x==='00').length,births.length),'06':fraction(carriers.filter(g=>g.toLowerCase()==='aa'&&g!==g.toUpperCase()).length,carriers.length)};
- assert.equal(two.filter(negative).length,2);assert.equal(two.length,4);
- for(const [slug,value] of Object.entries(expected)){
-  const q=items.find(q=>q.id.endsWith('-'+slug));assert.equal(q.options[q.correct],value);
-  for(let i=0;i<q.options.length;i++)if(i!==q.correct)assert.notEqual(q.options[i],value);
+// Derive the model and constraints from the visible question. A changed
+// unsupported stimulus fails closed instead of inheriting an old key.
+function reconstruct(q){
+ const p=q.prompt;let m;
+ if((m=/^En una especie hipotética, ([A-Z]{2}) produce flores (\w+), ([A-Za-z]{2}) (\w+) y ([a-z]{2}) (\w+)\. ¿Qué cruce puede producir descendientes de los tres colores\?$/.exec(p))){
+  const phenotype=new Map([[canonical(m[1]),m[2]],[canonical(m[3]),m[4]],[canonical(m[5]),m[6]]]);
+  assert.equal(phenotype.size,3);assert.equal(new Set(phenotype.values()).size,3);
+  return q.options.map((option,i)=>{
+   const pair=/^([A-Za-z]{2}) × ([A-Za-z]{2})$/.exec(option);if(!pair)throw Error('unsupported cross');
+   assert.ok(phenotype.has(canonical(pair[1]))&&phenotype.has(canonical(pair[2])));
+   const colors=new Set(cross(pair[1],pair[2]).map(g=>phenotype.get(canonical(g))));
+   assert.ok(!colors.has(undefined));return colors.size===3?i:-1;
+  }).filter(i=>i>=0);
  }
- assert.equal(expected['06'],'2/3');
+ if((m=/^En un modelo simplificado del factor Rh, el alelo ([A-Z]) domina sobre ([a-z])\. Un estudiante representa a una persona ([A-Za-z]{2})\. ¿Qué fenotipo corresponde al modelo\?$/.exec(p))){
+  assert.ok(genotypes(m[1],m[2]).map(canonical).includes(canonical(m[3])));
+  const value=m[3].includes(m[1])?'Rh positivo':'Rh negativo';
+  return q.options.flatMap((v,i)=>v===value?[i]:[]);
+ }
+ if((m=/^En un modelo mendeliano de Rh, ([A-Z]) domina sobre ([a-z])\. Una persona Rh positiva tiene un progenitor ([a-z]{2}); su pareja es ([a-z]{2})\. Suponiendo segregación independiente entre nacimientos, ¿cuál es la probabilidad de que (dos|tres) hijos sean Rh negativos\?$/.exec(p))){
+  const [dom,rec,parent,partner,word]=m.slice(1);assert.equal(parent,rec+rec);assert.equal(partner,rec+rec);
+  const possible=genotypes(dom,rec).filter(g=>g.includes(dom)&&[...parent].some(a=>g.includes(a)));assert.equal(possible.length,1);
+  const offspring=cross(possible[0],partner),n=offspring.filter(g=>g===rec+rec).length,k=word==='dos'?2:3;
+  const value=fraction(n**k,offspring.length**k);
+  return q.options.flatMap((v,i)=>rational(v)===value?[i]:[]);
+ }
+ if((m=/^Una variante recesiva autosómica produce un rasgo únicamente en ([a-z]{2}), con penetrancia completa\. Dos progenitores sin el rasgo tienen un hijo ([a-z]{2})\. Si el siguiente hijo no presenta el rasgo, ¿qué probabilidad tiene de ser portador ([A-Za-z]{2})\?$/.exec(p))){
+  const rec=m[1][0],dom=rec.toUpperCase();assert.equal(m[1],rec+rec);assert.equal(m[2],m[1]);assert.equal(canonical(m[3]),canonical(dom+rec));
+  const unaffected=genotypes(dom,rec).filter(g=>g!==m[1]);
+  const pairs=unaffected.flatMap(a=>unaffected.map(b=>cross(a,b))).filter(children=>children.includes(m[2]));assert.equal(pairs.length,1);
+  const eligible=pairs[0].filter(g=>g!==m[1]),carriers=eligible.filter(g=>canonical(g)===canonical(m[3]));
+  const value=fraction(carriers.length,eligible.length);
+  return q.options.flatMap((v,i)=>rational(v)===value?[i]:[]);
+ }
+ throw Error('unsupported visible genetics stimulus');
+}
+function verify(q){assert.deepEqual(reconstruct(q),[q.correct]);}
+test('Genetics: visible-stimulus reconstruction, unique equivalent answer and mutation controls',()=>{
+ const numeric=items.filter(q=>/-(02|03|05|06)$/.test(q.id));assert.equal(numeric.length,4);
+ for(const q of numeric){
+  verify(q);
+  assert.throws(()=>verify({...q,correct:(q.correct+1)%4}));
+  assert.throws(()=>verify({...q,prompt:'Enunciado sustituido sin evidencia'}));
+  const options=[...q.options];options[(q.correct+1)%4]=q.options[q.correct];
+  assert.throws(()=>verify({...q,options}));
+  console.log('ADM_GENETICS_ORACLE '+JSON.stringify({id:q.id,scope:'B_PARTIAL_VISIBLE_RECONSTRUCTION',status:'CHECKED',semantic_status:'REVIEW'}));
+ }
+ const rh=numeric.find(q=>q.id.endsWith('-05'));
+ assert.throws(()=>verify({...rh,prompt:rh.prompt.replace('dos hijos','tres hijos')}));
+ const conditional=numeric.find(q=>q.id.endsWith('-06'));
+ const options=[...conditional.options];options[(conditional.correct+1)%4]='4/6';assert.throws(()=>verify({...conditional,options}));
 });
