@@ -20,7 +20,10 @@ export function readHReceipt(data=JSON.parse(readFileSync(file)),read=p=>readFil
 export function assessH(q,e,receipt){
  const r=receipt.rows.get(q.id);
  if(!r)return null;
- if(!receipt.current||r.content_hash!==e.content_hash||r.content_hash!==digest(q))return {status:'STALE_SUBCHECK',score:null,evidence:[]};
+ // R88 logged SHA256 of the original JSON field order, not the canonical RDG digest.
+ // Verify both independently; never rewrite a historical evidence hash.
+ const browserHash=createHash('sha256').update(JSON.stringify(q)).digest('hex');
+ if(!receipt.current||r.content_hash!==browserHash||e.content_hash!==digest(q))return {status:'STALE_SUBCHECK',score:null,evidence:[]};
  if(q.area!=='matematicas'||q.topic!=='Aritmética'||q.subtopic!=='Operaciones'||q.visual||q.passage)return null;
- return {status:'ASSESSED_SUFFICIENT',score:3,reason:r.reason+' Chromium: 4 trayectorias estudio y 4 examen/revisión, teclado, foco y estados en texto. '+receipt.data.limits,evidence:[{content_hash:r.content_hash,checkout:receipt.data.checkout,run_id:receipt.data.run_id,job_id:receipt.data.job_id,source:'qa/certification/evidence/MAT-ARIT-01-R89-H.json',git_blob_dependencies:receipt.data.git_blob_dependencies}]};
+ return {status:'ASSESSED_SUFFICIENT',score:3,reason:r.reason+' Chromium: 4 trayectorias estudio y 4 examen/revisión, teclado, foco y estados en texto. '+receipt.data.limits,evidence:[{content_hash:e.content_hash,browser_content_hash:r.content_hash,browser_hash_algorithm:'sha256-json-insertion-order',checkout:receipt.data.checkout,run_id:receipt.data.run_id,job_id:receipt.data.job_id,source:'qa/certification/evidence/MAT-ARIT-01-R89-H.json',git_blob_dependencies:receipt.data.git_blob_dependencies}]};
 }
