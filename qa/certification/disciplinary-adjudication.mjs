@@ -229,6 +229,161 @@ const ACF=new Map([
     "Integra potencia, tiempo, excedente y déficit bajo conservación sin pérdidas."
   ]
 ].map(([id,page,A,C,F])=>[id,{page,A,C,F}]));
+// R115 closes previously unadjudicated C/F decisions, including explicit deficiencies.
+const R115_C=new Map([
+  [
+    "spanish-editorial-intermedio-0",
+    2,
+    "Enumeración de sustantivos y sustitución del sujeto son distractores sin apoyo en una conjunción entre oraciones; solo la causal resulta razonablemente próxima."
+  ],
+  [
+    "spanish-editorial-intermedio-3",
+    2,
+    "Los errores su proyectos y sus proyecto contrastan número, pero sus proyecta es una forma verbal evidente; no discrimina concordancia compleja."
+  ],
+  [
+    "spanish-editorial-intermedio-4",
+    2,
+    "Las tres alternativas erróneas afirman certeza absoluta o negación total; la respuesta es la única matizada y se identifica por forma."
+  ],
+  [
+    "spanish-editorial-intermedio-6",
+    2,
+    "Contradecir sin análisis, repetir literalmente todos los párrafos o introducir una afirmación ajena son errores extremos; falta una síntesis parcial plausible."
+  ],
+  [
+    "spanish-editorial-intermedio-9",
+    2,
+    "Eliminar toda la investigación, cambiar de tema y repetir idénticamente no son sustituciones cercanas de matizar; la clave destaca por plausibilidad."
+  ],
+  [
+    "spanish-editorial-intermedio-10",
+    3,
+    "Alegre/tristeza confunde oposición semántica con inclusión; rápido/lentamente confunde categoría gramatical y relación; violín/instrumento invierte la dirección de hiponimia."
+  ],
+  [
+    "spanish-editorial-intermedio-11",
+    2,
+    "Aprobación parcial, rechazo y ausencia de votos alteran hechos de modo evidente; no hay alternativa redundante o reescritura con pérdida sutil."
+  ],
+  [
+    "spanish-editorial-avanzado-14",
+    2,
+    "Los tres títulos falsos contienen marcas absolutas (única, definitiva, todas); la opción correcta destaca por una sola formulación prudente."
+  ],
+  [
+    "spanish-editorial-avanzado-15",
+    2,
+    "Inventar cifras, mantener contradicción o borrar evidencia son decisiones editoriales manifiestamente improcedentes; falta una revisión parcialmente coherente."
+  ],
+  [
+    "spanish-editorial-avanzado-16",
+    2,
+    "La lectura literal de seres vivos y enumeración son fácilmente descartables; la comparación con como menciona un nexo ausente."
+  ],
+  [
+    "spanish-editorial-avanzado-18",
+    2,
+    "Brevedad, aplazamiento e irrelevancia no son paráfrasis próximas; la clave es la única que expresa necesidad de atender."
+  ],
+  [
+    "spanish-editorial-avanzado-19",
+    2,
+    "Imposibles de modificar y demostradas definitivamente son absolutos casi equivalentes; inventadas sin método confunde provisionalidad con fraude."
+  ],
+  [
+    "disciplinary-intermedio-naturales-2",
+    3,
+    "La neutralización del soluto, la ionización completa del agua y la conducción por moléculas neutras representan tres modelos erróneos distintos sobre portadores de carga."
+  ],
+  [
+    "disciplinary-intermedio-naturales-3",
+    2,
+    "Dos opciones proclaman exclusividad o ausencia de otras fuentes y la tercera usa necesariamente; la única modalización posible coincide con la pista del enunciado."
+  ],
+  [
+    "disciplinary-intermedio-naturales-5",
+    2,
+    "Mayor espesor y mayor distancia representan prácticamente la misma barrera de difusión; la clave agrupa dos efectos favorables y destaca por forma."
+  ]
+].map(([id,score,reason])=>[id,{score,reason}]));
+const R115_F=new Map([
+  [
+    "spanish-editorial-intermedio-0",
+    2,
+    "El nexo aunque aparece explícito y basta reconocer su categoría; falta contrastar dos relaciones en contexto."
+  ],
+  [
+    "spanish-editorial-intermedio-1",
+    2,
+    "Equivalencia léxica directa de mesurada con moderada; el contexto no exige distinguir dos acepciones plausibles."
+  ],
+  [
+    "spanish-editorial-intermedio-3",
+    3,
+    "Exige conservar referente plural, corregir concordancia posesivo-sustantivo y aceptar concordancia singular con el núcleo colectivo."
+  ],
+  [
+    "spanish-editorial-intermedio-7",
+    3,
+    "Interpreta una atribución humana implícita y la distingue de metáfora de identidad, comparación explícita e hipérbole."
+  ],
+  [
+    "spanish-editorial-intermedio-8",
+    2,
+    "Diálogos más acotaciones de escenario son dos indicadores explícitos de género dramático; identificación directa."
+  ],
+  [
+    "spanish-editorial-intermedio-9",
+    2,
+    "El contexto apunta a precisar y limitar, sin alternativas próximas que exijan inferir matiz semántico."
+  ],
+  [
+    "spanish-editorial-intermedio-10",
+    2,
+    "Reconocimiento directo de categoría instrumento y miembro violín; no requiere inferir inclusión de una relación menos evidente."
+  ],
+  [
+    "spanish-editorial-intermedio-11",
+    3,
+    "Debe eliminar repetición y conservar simultáneamente aprobación y unanimidad; exige comparar equivalencia informativa."
+  ],
+  [
+    "spanish-editorial-avanzado-14",
+    2,
+    "La premisa declara asociación y la clave repite relación observada; no exige contrastar diseño, límites o evidencia de un texto complejo."
+  ],
+  [
+    "spanish-editorial-avanzado-15",
+    2,
+    "La incoherencia se enuncia explícitamente y las alternativas incorrectas son manifiestas; no hay un desarrollo real que evaluar."
+  ],
+  [
+    "spanish-editorial-avanzado-16",
+    2,
+    "Dos personificaciones convencionales se reconocen en una frase; no exige distinguir recursos coexistentes o interpretación contextual compleja."
+  ],
+  [
+    "spanish-editorial-avanzado-17",
+    3,
+    "Integra función dominante del narrador, incorporación de diálogo y verso y ficción en primera persona; descarta clasificación por rasgo aislado."
+  ],
+  [
+    "spanish-editorial-avanzado-18",
+    2,
+    "Sustitución de un adjetivo por su definición directa; no hay contraste contextual de sentidos o inferencia de alcance."
+  ],
+  [
+    "spanish-editorial-avanzado-19",
+    2,
+    "La frase anuncia contraste y basta reconocer provisional como revisable; insuficiente para exigencia avanzada."
+  ],
+  [
+    "disciplinary-avanzado-naturales-16",
+    2,
+    "Aplicación directa de una fórmula con dos velocidades y masa, sin selección de modelo, condiciones adicionales o interpretación de signos."
+  ]
+].map(([id,score,reason])=>[id,{score,reason}]));
 export function assessDisciplinary(q,e,review){
  const row=review.rows.get(q.id);if(!row)return null;
  if(e.content_hash!==digest(q)||e.check_hash!==fingerprint(q))throw Error('live identity drift '+q.id);
@@ -248,6 +403,11 @@ export function assessDisciplinary(q,e,review){
   add('A',acf.A,{evidence:[...evidence,{source:'GUIA-PRE-U-UNAH-2026',printed_page:acf.page,operation:acf.A}]});
   if(acf.C)add('C',acf.C);
   if(acf.F)add('F',acf.F,{evidence:[...evidence,{source:'GUIA-PRE-U-UNAH-2026',printed_page:acf.page,calibration:'qualitative cognitive demand; no empirical calibration'}]});
+ }
+ for(const [k,map] of [['C',R115_C],['F',R115_F]]){
+  const v=map.get(q.id);if(!v)continue;
+  if(assessed[k])throw Error('R115 overlaps prior criterion '+q.id);
+  assessed[k]={status:v.score>=3?'ASSESSED_SUFFICIENT':'ASSESSED_INSUFFICIENT',score:v.score,reason:v.reason,evidence:[...evidence,{source:'R115 individual review',content_hash:e.content_hash,criterion:k,calibration:'qualitative; no empirical calibration'}]};
  }
  const b=row.browser,checks=['keyboard_enter_space','visible_text_feedback','focus_after_study','disabled_after_study','exam_no_key_display','aria_pressed_choice','review_text_status','per_option_feedback'];
  if(review.current&&row.browser_content_hash===hash(q)&&b.content_hash===hash(q)&&b.study_paths===4&&b.exam_review_paths===4&&b.H_status==='BROWSER_SUBCHECK_EXECUTED'&&JSON.stringify(b.checks)===JSON.stringify(checks)){
