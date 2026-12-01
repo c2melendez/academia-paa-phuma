@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluate,candidateRows,review} from '../qa/certification/capacity-r58-review.mjs';
 test('R58: individual references and repaired candidates bound to exact sources',()=>{
- const r=evaluate();assert.equal(r.reviewed,72);assert.equal(r.reference_matches,72);assert.equal(r.semantic_pass,0);assert.equal(r.repairs,9);
+ const r=evaluate();assert.equal(r.reviewed,72);assert.equal(r.reference_matches,72);assert.equal(r.semantic_pass,0);assert.equal(r.repairs,16);
  assert.equal(r.records.filter(q=>q.kind==='CONTEXTUAL_ASSISTED_NOT_EXPERT').length,50);
  assert.equal(r.records.filter(q=>q.kind==='TEXTUAL_REFERENCE_ASSISTED').length,6);
  assert.equal(r.records.filter(q=>q.kind==='DISCIPLINARY_REFERENCE_ASSISTED').length,16);
- console.log('R60_INDIVIDUAL_REVIEW '+JSON.stringify({authority:r.authority,reviewed:r.reviewed,reference_matches:r.reference_matches,semantic_pass:r.semantic_pass,repairs:r.repairs,by_kind:Object.fromEntries([...new Set(r.records.map(x=>x.kind))].map(k=>[k,r.records.filter(x=>x.kind===k).length]))}));
+ console.log('R61_INDIVIDUAL_REVIEW '+JSON.stringify({authority:r.authority,reviewed:r.reviewed,reference_matches:r.reference_matches,semantic_pass:r.semantic_pass,repairs:r.repairs,by_kind:Object.fromEntries([...new Set(r.records.map(x=>x.kind))].map(k=>[k,r.records.filter(x=>x.kind===k).length]))}));
 });
 test('R58: reject wrong key, duplicate option, stale source, promotion and missing ID',()=>{
  const clone=()=>structuredClone(candidateRows),mutate=()=>structuredClone(review);
@@ -26,3 +26,5 @@ test('R59: reviewed source blobs alone cannot authorize a mutated in-memory cand
 });
 
 test('R60: revised contextual decisions retain explicit references and REVIEW authority',()=>{const r=evaluate();for(const id of ['b05','b15','b20']){const full='adm-capacity-r57-'+id;assert.equal(r.records.find(x=>x.id===full).repair,'F5_CANDIDATE_REVISED');assert.equal(r.records.find(x=>x.id===full).decision,'REVIEW');assert.ok(review.records.find(x=>x.id===full).specific_review.startsWith('R60 F5:'));}assert.equal(r.semantic_pass,0);});
+
+test('R61: seven disciplinary repairs retain references and REVIEW authority',()=>{const r=evaluate();for(const id of ['r55-n01','r55-n05','r55-n07','r56-s02','r56-s03','r56-s07','r56-s08']){const full='adm-capacity-'+id;const entry=r.records.find(x=>x.id===full);assert.equal(entry.repair,'F5_CANDIDATE_REVISED');assert.equal(entry.decision,'REVIEW');assert.ok(review.records.find(x=>x.id===full).specific_review.startsWith('R61 F5:'));}assert.equal(r.semantic_pass,0);});
