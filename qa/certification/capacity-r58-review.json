@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "authority": "ASSISTED_REVIEW_NO_PASS_NO_REUSE_NO_ACTIVATION",
-  "base_checkout": "ae02f583f67b8db4ecc31fe8135d6bae43a75986",
+  "base_checkout": "9e25b67b29835e705e35f167e0005e6546fafeef",
   "source_blobs": {
     "data/capacityR55Candidates.js": "bcfbe86b8092c559342eb2b71db2e391e04c0ded",
     "data/capacityR56Candidates.js": "6e13914d6aacc3a92ccfd1608c288b28092587e7",
-    "data/capacityR57Candidates.js": "6927508034b2a4f2a48a54f019ad6a7711f713b8"
+    "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
   "criteria_revision": "7.9",
   "policy_version": "8.0",
@@ -1188,9 +1188,9 @@
     },
     {
       "id": "adm-capacity-r57-b05",
-      "expected_answer": "Medir la pieza",
-      "reasoned_reference": "La medición determina tamaño antes del corte.",
-      "specific_review": "Secuencia elemental; revisar validez del constructo resolución de problemas.",
+      "expected_answer": "Medir la pieza y marcar los 24 cm más el margen indicado",
+      "reasoned_reference": "La medición y la marca de 26 cm incorporan la dimensión útil y el margen antes del corte irreversible.",
+      "specific_review": "R60 F5: decisión irreversible y margen explícito; alternativas plausibles de planificación. B experto, calibración y G bilateral siguen pendientes.",
       "kind": "CONTEXTUAL_ASSISTED_NOT_EXPERT",
       "decision": "REVIEW",
       "criteria": {
@@ -1205,7 +1205,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r57-b06",
@@ -1399,8 +1399,8 @@
     {
       "id": "adm-capacity-r57-b15",
       "expected_answer": "Hacer una pausa breve y comprobar la forma de las piezas",
-      "reasoned_reference": "Regula reacción y permite revisar el ajuste.",
-      "specific_review": "Distractores destructivos evidentes; experto y C pendientes.",
+      "reasoned_reference": "La pausa ayuda a regular la reacción y examinar la forma permite comprobar la causa del ajuste.",
+      "specific_review": "R60 F5: alternativas no destructivas y criterio explícito de autorregulación y diagnóstico. B experto, calibración y G bilateral siguen pendientes.",
       "kind": "CONTEXTUAL_ASSISTED_NOT_EXPERT",
       "decision": "REVIEW",
       "criteria": {
@@ -1415,7 +1415,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r57-b16",
@@ -1504,8 +1504,8 @@
     {
       "id": "adm-capacity-r57-b20",
       "expected_answer": "Avisar antes de mover el papel mientras se pega una imagen",
-      "reasoned_reference": "Comunicación sincroniza tareas físicamente dependientes.",
-      "specific_review": "Contrastar colaboración básica con otras situaciones.",
+      "reasoned_reference": "Avisar antes del cambio permite detener la fijación y coordinar la nueva posición.",
+      "specific_review": "R60 F5: alternativas de coordinación temporal, con necesidad de desplazamiento explícita. B experto, calibración y G bilateral siguen pendientes.",
       "kind": "CONTEXTUAL_ASSISTED_NOT_EXPERT",
       "decision": "REVIEW",
       "criteria": {
@@ -1520,8 +1520,19 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     }
   ],
-  "limitations": "Independent reasoned text references authored from visible tasks; not expert, primary-source or validated oracle evidence. Source file blob identity invalidates review on any change. Do not export keys in reports. No semantic PASS."
+  "limitations": "Independent reasoned text references authored from visible tasks; not expert, primary-source or validated oracle evidence. Source file blob identity invalidates review on any change. Do not export keys in reports. No semantic PASS.",
+  "revision": "R60",
+  "previous_review_source_blobs": {
+    "data/capacityR55Candidates.js": "bcfbe86b8092c559342eb2b71db2e391e04c0ded",
+    "data/capacityR56Candidates.js": "6e13914d6aacc3a92ccfd1608c288b28092587e7",
+    "data/capacityR57Candidates.js": "6927508034b2a4f2a48a54f019ad6a7711f713b8"
+  },
+  "repair_scope_R60": [
+    "adm-capacity-r57-b05",
+    "adm-capacity-r57-b15",
+    "adm-capacity-r57-b20"
+  ]
 }
