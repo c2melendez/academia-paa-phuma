@@ -8,7 +8,7 @@ import {BANK,generateExam} from '../data/questionBank.js';
 import {distinctOptionFeedback} from '../src/feedback.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright');
-const base='http://127.0.0.1:4173',key='academia-paa-phuma-v1';
+const base='http://127.0.0.1:'+(process.env.PORT||4173),key='academia-paa-phuma-v1';
 const cohort=BANK.filter(q=>q.editorialRevision==='ADM-R94');
 assert.equal(cohort.length,12);
 const server=spawn(process.execPath,['scripts/dev.mjs'],{stdio:'inherit'});
