@@ -355,92 +355,116 @@ const rows=[
 ];
 const passages=[
  {
-  "title": "El archivo de las semillas",
-  "text": "Un archivo comunitario conservó semillas de tres variedades de maíz. Al principio registró solo cuántas bolsas recibía; después añadió pruebas de germinación. En el segundo año hubo más bolsas, pero una variedad germinó menos. La encargada propuso registrar por separado cantidad y viabilidad. No concluyó que la conservación hubiera fracasado: señaló que ambos indicadores eran necesarios para decidir qué semillas reproducir.",
+  "title": "Los registros del vivero",
+  "text": "Un vivero entregó plantas a tres escuelas. Su informe destacó que el número de entregas había crecido respecto del año anterior. Sin embargo, cuando las escuelas registraron la supervivencia de las plantas, encontraron diferencias importantes entre patios con riego regular y patios sin acceso al agua. La coordinación decidió conservar ambos registros y no utilizar las entregas como único indicador de éxito.",
   "items": [
    [
     "e01",
     "Lectura crítica",
-    "¿Qué supuesto cuestiona el cambio de registro?",
-    "Que aumentar las bolsas basta para demostrar una mejor conservación",
-    "Que las variedades de maíz son distintas",
-    "Que es posible registrar resultados en dos años",
-    "Que las semillas pueden almacenarse",
-    "La diferencia entre cantidad y viabilidad muestra que más bolsas no garantizan conservación eficaz.",
-    "La variedad no está en cuestión.",
-    "El texto no cuestiona registrar años.",
-    "El almacenamiento es parte del proyecto."
-   ],
-   [
-    "e02",
-    "Inferencias",
-    "¿Qué decisión sería coherente con la propuesta de la encargada?",
-    "Elegir semillas para reproducir usando cantidad y germinación por variedad",
-    "Reproducir exclusivamente la variedad con más bolsas",
-    "Abandonar todas las variedades sin examinar pruebas",
-    "Dejar de registrar cantidades por considerarlas inútiles",
-    "La propuesta integra dos indicadores para orientar decisiones por variedad.",
-    "La cantidad sola fue precisamente insuficiente.",
-    "El texto no justifica abandonar todas.",
-    "La cantidad sigue siendo un indicador útil."
-   ],
-   [
-    "e03",
-    "Análisis de textos",
-    "¿Qué función cumple la última oración del pasaje?",
-    "Delimita la conclusión y explica el criterio de decisión",
-    "Introduce una causa demostrada de la pérdida de viabilidad",
-    "Niega que se hayan realizado pruebas",
-    "Resume exclusivamente el número de bolsas",
-    "La última oración evita una conclusión total y exige ambos indicadores.",
-    "No establece una causa comprobada.",
-    "Reconoce los resultados de las pruebas.",
-    "No se limita a la cantidad."
+    "¿Qué premisa de la evaluación inicial se pone en cuestión al incorporar el segundo registro?",
+    "Que el aumento de las entregas permite por sí solo inferir el éxito del programa",
+    "Que las escuelas pueden comparar registros de supervivencia",
+    "Que la disponibilidad de agua puede afectar a las plantas",
+    "Que las entregas son un dato pertinente, aunque parcial",
+    "El contraste entre entregas y supervivencia cuestiona la suficiencia del primer indicador, no su utilidad parcial.",
+    "La posibilidad de comparar registros es una condición de la nueva evaluación, no una premisa refutada.",
+    "La diferencia de riego es una explicación posible de los resultados, no el supuesto inicial.",
+    "El texto conserva el dato de entregas como indicador parcial."
    ]
   ]
  },
  {
-  "title": "La ruta de los talleres",
-  "text": "Una red de talleres prestaba herramientas por turnos. Una aplicación redujo las llamadas para reservarlas, pero los encargados observaron que varias personas seguían llegando sin reserva porque no tenían conexión. Propusieron mantener un mostrador de atención y comparar el tiempo total de espera de ambos canales. El objetivo no era aumentar las reservas digitales, sino facilitar el préstamo a todas las personas que cumplían los requisitos.",
+  "title": "El mapa de los refugios",
+  "text": "Un grupo cartografió lugares donde observar aves durante dos estaciones. En la primera, registró numerosos avistamientos junto a caminos muy transitados; en la segunda, incluyó senderos menos frecuentados y encontró especies que no aparecían en el primer mapa. La coordinadora advirtió que el mapa describe los recorridos y sus hallazgos, no necesariamente la distribución completa de las aves.",
+  "items": [
+   [
+    "e02",
+    "Inferencias",
+    "Si se quisiera comparar los cambios estacionales sin confundirlos con la forma de observación, ¿qué acción se desprende de la advertencia?",
+    "Repetir recorridos comparables en ambas estaciones y registrar el esfuerzo de observación",
+    "Ampliar solamente los senderos de la segunda estación y comparar los totales brutos",
+    "Limitar ambas estaciones a los sitios donde ya se observaron todas las especies registradas",
+    "Comparar la extensión dibujada de los mapas sin considerar los recorridos",
+    "La advertencia distingue distribución de aves y cobertura de observación. Recorridos y esfuerzo comparables ayudan a separar ambas influencias.",
+    "Ampliar solo un periodo introduce una diferencia de cobertura.",
+    "Elegir sitios por resultados previos puede sesgar la comparación.",
+    "La extensión dibujada no informa la intensidad ni el recorrido de observación."
+   ]
+  ]
+ },
+ {
+  "title": "El cuaderno de las reparaciones",
+  "text": "Los encargados de un centro cultural observaron que algunas bisagras recién sustituidas volvían a fallar. Un informe atribuyó todos los casos a defectos del material. En el cuaderno de mantenimiento aparecían, sin embargo, puertas con marcos desalineados y puertas sin ese problema. Antes de adquirir un nuevo lote, se propuso comparar cada falla con las condiciones de instalación. La coincidencia de una falla con una sustitución reciente justifica investigar, pero no identifica por sí sola su causa.",
+  "items": [
+   [
+    "e03",
+    "Análisis de textos",
+    "¿Qué función argumentativa cumple la última oración respecto del informe mencionado?",
+    "Limita la inferencia causal del informe y justifica examinar explicaciones alternativas",
+    "Confirma la hipótesis de defectos del material mediante el cuaderno",
+    "Introduce una conclusión ajena a las reparaciones descritas",
+    "Rechaza que la sustitución reciente pueda servir como indicio para investigar",
+    "La oración distingue indicio temporal de prueba causal, fundamentando la comparación de condiciones.",
+    "No confirma un defecto: señala la insuficiencia de la coincidencia.",
+    "Se relaciona directamente con la falla y la propuesta de investigación.",
+    "Acepta la coincidencia como motivo de investigación, no como demostración."
+   ]
+  ]
+ },
+ {
+  "title": "El taller de encuadernación",
+  "text": "Un taller ofrecía reparar cuadernos usados. Para reducir desperdicios, cambió la regla de recepción: aceptaría cubiertas gastadas, pero revisaría si las hojas podían aprovecharse. Algunos cuadernos vistosos requerían reemplazar casi todo el interior; otros, de apariencia deteriorada, conservaban hojas útiles. El encargado explicó que una cubierta nueva no era el objetivo, sino prolongar el uso de materiales recuperables.",
   "items": [
    [
     "e04",
     "Idea principal",
-    "¿Qué tesis organiza la decisión de conservar el mostrador?",
-    "La eficiencia del préstamo debe evaluarse considerando acceso y espera de todos los usuarios",
-    "El éxito depende exclusivamente del uso de la aplicación",
-    "Los usuarios sin conexión incumplen necesariamente los requisitos",
-    "La red debe cancelar las reservas digitales",
-    "El objetivo declarado es acceso efectivo, no maximizar un canal.",
-    "La aplicación es un medio, no el fin.",
-    "Carecer de conexión no implica incumplimiento.",
-    "Se propone complementar, no cancelar."
-   ],
+    "¿Cuál enunciado integra el cambio de criterio y su justificación?",
+    "La reparación debe valorar el material aprovechable y no juzgar el cuaderno solo por su apariencia",
+    "La apariencia de las cubiertas determina la cantidad de hojas aprovechables",
+    "La revisión de las hojas sirve para seleccionar únicamente cuadernos de aspecto nuevo",
+    "La sustitución de cubiertas es la estrategia principal para reducir desperdicios",
+    "La selección se fundamenta en el uso prolongado de materiales, con independencia de la apariencia externa.",
+    "El contraste entre cuadernos muestra que apariencia y aprovechamiento no coinciden necesariamente.",
+    "Se aceptan cubiertas gastadas y se examina el interior.",
+    "Cambiar cubiertas puede ser un medio, pero no define la finalidad."
+   ]
+  ]
+ },
+ {
+  "title": "Dos vías de consulta",
+  "text": "Un servicio comunitario comenzó a responder consultas mediante mensajes y mantuvo una mesa presencial. El primer balance indicó que el total de respuestas aumentó. No obstante, algunos vecinos que necesitaban ayuda para completar sus solicitudes acudieron repetidamente a la mesa. El equipo afirmó que el cambio había mejorado la atención, sin mostrar cuántas consultas se resolvieron ni cuántas visitas necesitó cada persona.",
+  "items": [
    [
     "e05",
     "Lectura crítica",
-    "¿Qué dato adicional permitiría comprobar si el nuevo sistema cumple mejor su objetivo?",
-    "La proporción de solicitudes atendidas y los tiempos de espera desglosados por canal",
-    "El número de descargas sin datos de préstamos",
-    "El tamaño de los iconos de la aplicación",
-    "La cantidad de herramientas sin información de acceso",
-    "Los indicadores desglosados permiten evaluar acceso y demora, incluidos usuarios sin conexión.",
-    "Las descargas no demuestran préstamos efectivos.",
-    "Los iconos no miden el objetivo.",
-    "El inventario aislado no mide acceso."
-   ],
+    "¿Qué conjunto de datos permitiría evaluar mejor la afirmación del equipo sin confundir respuestas con consultas resueltas?",
+    "La proporción de consultas resueltas y el número de contactos necesarios por persona, separados por vía",
+    "El número de respuestas por vía y las horas de apertura de la mesa, sin identificar casos resueltos",
+    "La satisfacción de quienes completaron su consulta por mensajes, sin incluir a los demás",
+    "El total de personas que acudieron a la mesa, sin registrar qué ocurrió después",
+    "Separar resolución efectiva y contactos permite detectar repetición de visitas y comparar el acceso por ambas vías.",
+    "Las respuestas y las horas no revelan si se completó cada consulta.",
+    "Excluir casos no resueltos o presenciales puede sesgar la evaluación.",
+    "El número de visitas aislado no indica resolución."
+   ]
+  ]
+ },
+ {
+  "title": "Las anotaciones del archivo",
+  "text": "Una restauradora encontró tres cartas sin fecha junto a un recibo fechado. El recibo mencionaba el mismo envío, pero no precisaba qué cartas contenía. En su catálogo escribió que el recibo permitía acotar la fecha probable de la correspondencia, aunque no autorizaba asignar un día exacto a cada carta. Por ello mantuvo abierta la datación hasta revisar los sellos y los demás documentos.",
+  "items": [
    [
     "e06",
     "Vocabulario en contexto",
-    "En el pasaje, ¿qué significa que los usuarios «cumplían los requisitos»?",
-    "Que reunían las condiciones establecidas para obtener el préstamo",
-    "Que poseían obligatoriamente un teléfono conectado",
-    "Que habían fabricado las herramientas",
-    "Que habían reservado todas las herramientas antes de llegar",
-    "Requisitos alude a las condiciones de elegibilidad para el servicio.",
-    "La conexión es una barrera del canal, no un requisito declarado.",
-    "Fabricar herramientas no aparece como condición.",
-    "Reservar todo no es requisito del préstamo."
+    "En el pasaje, ¿qué sentido tiene «acotar» y qué consecuencia conserva ese sentido?",
+    "Reducir el intervalo de fechas posibles, sin identificar todavía una fecha exacta",
+    "Confirmar el día de envío y completar definitivamente el catálogo",
+    "Ordenar físicamente las cartas para asegurar que pertenecen al mismo envío",
+    "Excluir el recibo de la investigación porque no enumera todas las cartas",
+    "Acotar significa establecer límites a la incertidumbre. El contraste con asignar un día exacto y la revisión posterior confirman el carácter provisional.",
+    "Confirmar un día exacto contradice la reserva explícita.",
+    "El contexto trata de datación, no de ordenar objetos.",
+    "El recibo aporta evidencia parcial y no se descarta."
    ]
   ]
  }
