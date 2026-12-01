@@ -4,6 +4,7 @@ import {distinctOptionFeedback} from '../src/feedback.js';
 import {BANK} from '../data/questionBank.js';
 import {operationsR3Candidates as candidates} from '../data/operationsR3Candidates.js';
 import {stimulusKey} from '../src/certification/identity.js';
+import {candidateIsolationErrors} from '../src/certification/candidateIsolation.js';
 import {solveOperationR1,optionNumber} from './operationsR1-oracle.mjs';
 
 // Independent derivations from each visible prompt, fixed to the actual wording.
@@ -33,6 +34,7 @@ function values(q){
 }
 test('R3: twelve isolated original candidates, no activation or exact intra-bank collision',()=>{
  assert.equal(candidates.length,12);
+ assert.deepEqual(candidateIsolationErrors(BANK,candidates),[]);
  assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-01':2,'OP-02':1,'OP-03':3,'OP-04':6});
  const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
  for(const q of candidates){
@@ -191,4 +193,11 @@ test('R51: OP01 and OP02 distractors reconstruct distinct actual errors',()=>{
  assert.match(balance.optionExplanations[2],/43 \+ 36 = 79/);
  assert.match(balance.optionExplanations[3],/43 \+ 36 \+ 21 = 100/);
  for(const q of [left,balance]){assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');assert.ok(!BANK.some(x=>x.id===q.id));}
+});
+
+
+test('R10: isolation guard rejects candidate leakage and altered review state',()=>{
+ const q=candidates[0];
+ assert.deepEqual(candidateIsolationErrors([{...q,candidateOnly:false}], [q]),[`candidate ID activated ${q.id}`,`candidate stimulus activated ${q.id}`]);
+ assert.deepEqual(candidateIsolationErrors([], [{...q,reviewStatus:'PASS'}]),[`candidate status changed ${q.id}`]);
 });
