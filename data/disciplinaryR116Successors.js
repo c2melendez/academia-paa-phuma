@@ -57,7 +57,7 @@ export const R116_SUCCESSORS=[
       "reviewStatus": "REVIEW",
       "reasoningDepth": "applied",
       "optionExplanations": {
-        "0": "El texto no indica un acuerdo. Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura.",
+        "0": "El texto describe cómo se expresó Elena, pero no indica que la reunión concluyera con un acuerdo. Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura.",
         "1": "Argumentar no implica exhaustividad. Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura.",
         "2": "Sí respondió con argumentos y expresó una postura. Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura.",
         "3": "Correcta: integra control y ausencia de excesos. Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura."
@@ -91,7 +91,7 @@ export const R116_SUCCESSORS=[
       "optionExplanations": {
         "0": "Cambia el número de informes a singular. El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras.",
         "1": "Correcta: conserva ambos plurales y corrige concordancia. El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras.",
-        "2": "Cambia el número de asesoras. El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras.",
+        "2": "Cambia el número de asesoras a singular, pese al artículo plural «las» del original. El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras.",
         "3": "El adjetivo técnico queda en singular. El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras."
       },
       "editorialRevision": "ADM-R116"
@@ -250,7 +250,7 @@ export const R116_SUCCESSORS=[
       "reasoningDepth": "applied",
       "optionExplanations": {
         "0": "Una categoría no es un componente físico de otra. Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo.",
-        "1": "Hay inclusión, no exclusión. Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo.",
+        "1": "Las aves migratorias son también aves: las categorías comparten miembros y no son mutuamente excluyentes. Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo.",
         "2": "Correcta: la extensión se restringe en cada paso. Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo.",
         "3": "Invierte la dirección de inclusión. Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo."
       },
