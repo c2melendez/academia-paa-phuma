@@ -1,0 +1,377 @@
+{
+  "authority": "INDIVIDUAL_H_REVIEW_ON_EXECUTED_BROWSER_EVIDENCE",
+  "scope": "MAT-ARIT-01",
+  "repository": "c2melendez/academia-paa-phuma",
+  "checkout": "37d2b5ccf2a817f4240b3382d38db652135daa1e",
+  "run_id": 46699869071,
+  "job_id": 142830083853,
+  "conclusion": "success",
+  "git_blob_dependencies": {
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "scripts/audit-adm-r88-browser.mjs": "5e25ac9d75b36e1402306840d0ec759f534b9060"
+  },
+  "records": [
+    {
+      "id": "matematicas-v2-basico-0",
+      "content_hash": "f00d3e3c1bfa09ce3641b009c6648e72cf79c5888531cfea684ecf673208b4c8",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Temperatura y desplazamiento térmico con grados explícitos; no exige conocimiento especializado ni identifica grupos humanos.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-basico-15",
+      "content_hash": "0a94850937db33140394b332564857fed8ecdf937769c5431e0095ec66b7ef05",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Rótulo matemático con números y operadores visibles; no depende de una imagen del rótulo.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-basico-30",
+      "content_hash": "e501cc7b35ae54846d993b6f0000741c45ede197938159e56affbd6d81bc294a",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Producto agrupado puramente textual y simbólico; no exige interpretación de una figura.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-basico-45",
+      "content_hash": "e34ad8eb7621c1779a875c387034588d03aeb1ff93bc0c2c3ad94403c28a2bb0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "División y multiplicación lineales con símbolos visibles y cuatro alternativas textuales.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-basico-60",
+      "content_hash": "7ce39ea32eaf3a7ee07f7b11a5cbade887e73e396089e6be3c42e5be440acd6b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Reparto de fichas en cajas, cantidad cero explícita; contexto cotidiano sin roles personales.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-basico-75",
+      "content_hash": "5a34c61614bec990648c7863b495616043357daf1235165d890c011b77c6095d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Saldo negativo de una máquina; contexto numérico, sin datos personales.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-0",
+      "content_hash": "583db1abcd55f05cd126874416731d1ec967840c341303d068acbb53fe2bfb68",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Presupuesto de biblioteca con egresos y devolución; moneda local no exige tipo de cambio.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-15",
+      "content_hash": "d3b6774d00dd2b55c80ff111b8cdff2c4e9b931a7fdadb89dc72a4e8d9501188",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Bolsas iguales y sobrante explícito; contexto de conteo, sin estereotipos.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-30",
+      "content_hash": "f858facc4ea5190fc7e5f4623e5b2a3c547209f3ed8069c2392abc404ac0204d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Corrección de un registro numérico; no requiere interpretar una máquina o tabla externa.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-45",
+      "content_hash": "cb612ec5cf316905c921d2d6508fb43b7e963b7ef7163bdcb178587abd77d14b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Paquetes y capacidad de transporte expresados en texto; no requiere imagen del vehículo.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-60",
+      "content_hash": "17fb7d75bf80c3a6d1363d2d1aad3937512025215f13c4ed4a29d0fe775b28bc",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Dos turnos identificados por A y B; comparación numérica sin atribuir rasgos a personas.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-intermedio-75",
+      "content_hash": "9027997e7f7e7506cab71667590e882c298b3878643ff927a673d69ef7cc91f8",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Cuenta con saldo, abonos y pago explícitos; no requiere información financiera externa.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-0",
+      "content_hash": "cb3855d1c7147f37ad78c955c633623a6a279d28f46371c89281d6b01bb48f64",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Dos productos con factor común en notación textual; no requiere representación gráfica.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-15",
+      "content_hash": "c111db1b425ec641d0f172175d21d0c138b44b01627f4b3f63f745184685e67f",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Fracciones de litro con contexto de depósito y cantidad extraída explícita; notación visible.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-30",
+      "content_hash": "73f5315f37bf9d0576d86772cb852089ef3e97a08a88b2d73aa6a6fdb0414d30",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Expresión con signos y agrupación, íntegramente textual; sin dependencia de color.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-45",
+      "content_hash": "e16b55c77fd432fe4d0b5fc24c41f088d6602745f899359b1913991daed2df0f",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Dos pedidos de imprenta con costos expresados en lempiras; sin conocimiento comercial externo.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-60",
+      "content_hash": "f8fe31530077dfd035ffea2ea0ec259b9375fc3209c97c503b22c051b57faed2",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Ajuste de instrumento expresado como fórmula textual; no requiere conocer el instrumento.",
+      "score": 3
+    },
+    {
+      "id": "matematicas-v2-avanzado-75",
+      "content_hash": "c8fb6ca030cbe928634e0494eefb9f9ca68616e06ba49152e4b19036fe143e8c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED",
+      "reason": "Reconstrucción de inventario con paquetes y movimientos explícitos; contexto cotidiano neutro.",
+      "score": 3
+    }
+  ],
+  "limits": "H cualitativo textual e interacción Chromium por ID; no auditoría WCAG completa, contraste instrumental, lector de pantalla, firma docente o eficacia empírica."
+}
