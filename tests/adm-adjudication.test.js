@@ -36,3 +36,23 @@ test('Sim real bank dossiers reconcile every current ID without promoting any cr
  assert.ok(result.records.every(r=>r.pending.length===8&&r.semantic_status==='REVIEW'));
  console.log('SIM_AH_DOSSIERS '+JSON.stringify({inventory:result.inventory,partial_B:result.partial_B,identity_signals:result.identity_signals,new_pass:0}));
 });
+
+
+import {simBatches,buildBatches} from '../qa/certification/production-batches.mjs';
+test('Sim independent production batches cover every live ID once and do not grant PASS',()=>{
+ const receipts=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url))).receipts;
+ const dep=checkDependencies(),i=buildIndex(BANK,auditIdentities(BANK),receipts,dep);
+ const d=projectDossiers(i,BANK,receipts,dep),p=simBatches(i,d,BANK);
+ const ids=p.batches.flatMap(b=>b.items.map(r=>r.id));
+ assert.equal(ids.length,BANK.length);assert.equal(new Set(ids).size,BANK.length);
+ assert.ok(p.batches.every(b=>b.items.length<=450));assert.equal(p.new_pass,0);
+ const broken={...d,records:d.records.map((r,n)=>n===0?{...r,content_hash:'0'.repeat(64)}:r)};
+ assert.throws(()=>simBatches(i,broken,BANK),/native dossier/);
+});
+test('Sim identity blockers do not remove independent review or truncate work',()=>{
+ const bank=[q,{...q,id:'alias'},{...q,id:'separate',prompt:'7+8',options:['15','8','6','9'],correct:0}];
+ const i=index(bank),d=projectDossiers(i,bank,[receipt],deps),p=simBatches(i,d,bank);
+ assert.ok(p.batches.some(b=>b.stage==='RESOLVE_BLOCKERS'&&b.criteria.join('')==='G'));
+ assert.ok(p.batches.some(b=>b.stage==='COMPLETE_CRITERIA'&&b.items.some(r=>r.id==='separate')));
+ assert.throws(()=>buildBatches([{id:'x',hash:'0'.repeat(64),scope:'s',stage:'SUBMIT_NATIVE_ADJUDICATION',criteria:['B']}]),/incomplete/);
+});
