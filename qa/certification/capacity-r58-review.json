@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "ASSISTED_REVIEW_NO_PASS_NO_REUSE_NO_ACTIVATION",
-  "base_checkout": "9e25b67b29835e705e35f167e0005e6546fafeef",
+  "base_checkout": "d1cdf800f93690cb6b118ba27e1025c0631fd11f",
   "source_blobs": {
-    "data/capacityR55Candidates.js": "bcfbe86b8092c559342eb2b71db2e391e04c0ded",
-    "data/capacityR56Candidates.js": "6e13914d6aacc3a92ccfd1608c288b28092587e7",
+    "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
+    "data/capacityR56Candidates.js": "7f3d015425e7c51e903da87a9ac5fbadd39b5439",
     "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
   "criteria_revision": "7.9",
@@ -13,8 +13,8 @@
     {
       "id": "adm-capacity-r55-n01",
       "expected_answer": "Membrana plasmática",
-      "reasoned_reference": "Permeabilidad selectiva; distinguir pared de membrana.",
-      "specific_review": "Precisar que se trata de ósmosis; ancla disciplinar y nivel por validar.",
+      "reasoned_reference": "La ósmosis es el desplazamiento neto de agua a través de una membrana selectivamente permeable; la membrana plasmática separa la célula del medio externo.",
+      "specific_review": "R61 F5: Se explicitan solutos no permeantes, ósmosis y localización; alternativas son estructuras celulares reales. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -29,7 +29,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r55-n02",
@@ -97,8 +97,8 @@
     {
       "id": "adm-capacity-r55-n05",
       "expected_answer": "Se producen sustancias diferentes",
-      "reasoned_reference": "Combustión genera productos distintos, corte no.",
-      "specific_review": "Revisar distractor de forma, poco plausible; fuente disciplinar pendiente.",
+      "reasoned_reference": "La formación de productos distintos, como gases de combustión, evidencia una transformación química; cambios físicos también pueden modificar tamaño, apariencia y energía.",
+      "specific_review": "R61 F5: Distingue indicador decisivo de observaciones no concluyentes; evita distractores ajenos. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -113,7 +113,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r55-n06",
@@ -139,8 +139,8 @@
     {
       "id": "adm-capacity-r55-n07",
       "expected_answer": "Energía radiante del Sol",
-      "reasoned_reference": "Entrada de un panel fotovoltaico es radiación, salida eléctrica.",
-      "specific_review": "Distractores energéticos básicos; ancla física y G pendientes.",
+      "reasoned_reference": "La celda fotovoltaica convierte energía de la radiación solar directamente en electricidad; el colector térmico utiliza radiación para calentar agua.",
+      "specific_review": "R61 F5: Contrasta tecnologías solares y etapas reales de conversión. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -155,7 +155,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r55-n08",
@@ -831,9 +831,9 @@
     },
     {
       "id": "adm-capacity-r56-s02",
-      "expected_answer": "La relación entre el asentamiento y el acceso al transporte",
-      "reasoned_reference": "Geografía humana analiza organización humana del espacio.",
-      "specific_review": "Distractores de otras disciplinas demasiado distantes.",
+      "expected_answer": "La distribución de viviendas según su distancia o tiempo de acceso a la estación",
+      "reasoned_reference": "Comparar la localización residencial con medidas de accesibilidad permite analizar la relación espacial planteada; no prueba por sí sola causalidad.",
+      "specific_review": "R61 F5: Operacionaliza una comparación espacial sin inferir causalidad. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -848,13 +848,13 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r56-s03",
       "expected_answer": "Establecer reglas fundamentales de organización y derechos",
-      "reasoned_reference": "Constitución fija bases de organización y derechos, no precios o profesiones.",
-      "specific_review": "Requiere fuente curricular y distractores menos obvios.",
+      "reasoned_reference": "Una Constitución establece principios fundamentales de organización del Estado y reconoce derechos; no se confunde con una norma de gestión local ni una resolución de caso.",
+      "specific_review": "R61 F5: Distingue funciones normativas con alternativas institucionales plausibles. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -869,7 +869,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r56-s04",
@@ -937,8 +937,8 @@
     {
       "id": "adm-capacity-r56-s07",
       "expected_answer": "Organiza roles y reglas para cumplir una función colectiva",
-      "reasoned_reference": "Institución social no se reduce al edificio; organiza una función.",
-      "specific_review": "Distractores absolutos previsibles; fuente y F pendientes.",
+      "reasoned_reference": "Una institución social se caracteriza por roles y normas relativamente estables orientados a una función; la mudanza no elimina necesariamente esa organización.",
+      "specific_review": "R61 F5: Contrasta propiedades suficientes con rasgos accesorios y cambio de edificio. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -953,13 +953,13 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r56-s08",
       "expected_answer": "La pendiente del terreno",
-      "reasoned_reference": "La gravedad dirige escorrentía según gradiente del relieve.",
-      "specific_review": "Distractores sociales ajenos al mecanismo; calibración pendiente.",
+      "reasoned_reference": "La dirección de descenso de la pendiente determina el sentido general del flujo superficial por gravedad; infiltración, lluvia y rugosidad afectan principalmente su cantidad o velocidad.",
+      "specific_review": "R61 F5: Alternativas son factores hidrológicos reales; separa dirección, volumen y velocidad. B independiente, calibración y G bilateral aún pendientes.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -974,7 +974,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r56-e01",
@@ -1524,15 +1524,24 @@
     }
   ],
   "limitations": "Independent reasoned text references authored from visible tasks; not expert, primary-source or validated oracle evidence. Source file blob identity invalidates review on any change. Do not export keys in reports. No semantic PASS.",
-  "revision": "R60",
+  "revision": "R61",
   "previous_review_source_blobs": {
     "data/capacityR55Candidates.js": "bcfbe86b8092c559342eb2b71db2e391e04c0ded",
     "data/capacityR56Candidates.js": "6e13914d6aacc3a92ccfd1608c288b28092587e7",
-    "data/capacityR57Candidates.js": "6927508034b2a4f2a48a54f019ad6a7711f713b8"
+    "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
   "repair_scope_R60": [
     "adm-capacity-r57-b05",
     "adm-capacity-r57-b15",
     "adm-capacity-r57-b20"
+  ],
+  "repair_scope_R61": [
+    "adm-capacity-r55-n01",
+    "adm-capacity-r55-n05",
+    "adm-capacity-r55-n07",
+    "adm-capacity-r56-s02",
+    "adm-capacity-r56-s03",
+    "adm-capacity-r56-s07",
+    "adm-capacity-r56-s08"
   ]
 }
