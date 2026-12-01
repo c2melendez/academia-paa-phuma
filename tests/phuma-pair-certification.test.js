@@ -33,14 +33,14 @@ test('real bank distinguishes repaired Spanish R1/R2 successors from remaining c
   const basic=index.get('espanol-basico-'+i);
   for(const level of ['intermedio','avanzado']){
    const q=index.get('espanol-'+level+'-'+i);
-   if(i<14){assert.notEqual(stimulusKey(basic),stimulusKey(q));assert.equal(q.reusedBasic,false);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.predecessor.id,q.id);assert.equal(q.topic,basic.topic);assert.equal(q.subtopic,basic.subtopic);assert.equal(Object.keys(q.optionExplanations).length,4);}
+   if(i<20){assert.notEqual(stimulusKey(basic),stimulusKey(q));assert.equal(q.reusedBasic,false);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.predecessor.id,q.id);assert.equal(q.topic,basic.topic);assert.equal(q.subtopic,basic.subtopic);assert.equal(Object.keys(q.optionExplanations).length,4);}
    else {assert.equal(stimulusKey(basic),stimulusKey(q));assert.equal(q.reusedBasic,true);}
   }
  }
  const audit=auditIdentities(BANK);
  const collisions=new Set(audit.stimulusCollisions.flatMap(g=>g.ids));
  const repaired=BANK.filter(q=>q.predecessor?.kind==='legacy-level-reframe');
- assert.equal(repaired.length,28);assert.equal(new Set(repaired.map(stimulusKey)).size,28);
+ assert.equal(repaired.length,40);assert.equal(new Set(repaired.map(stimulusKey)).size,40);
  for(const q of repaired)assert.ok(!collisions.has(q.id),q.id);
  assert.equal(audit.semanticPass,0);
 });
@@ -83,4 +83,33 @@ test('R6: four vocabulary successors preserve competency and distinguish the con
   for(let i=0;i<4;i++)if(i!==q.correct){assert.ok(q.optionExplanations[i].endsWith(q.explanation));assert.ok(q.optionExplanations[i].length>q.explanation.length+10);}
  }
  assert.equal(index.size,989);
+});
+
+test('R83: twelve original successors of cosmetic aliases with independently reviewed responses',()=>{
+ const expected={
+  "espanol-intermedio-14": "Basado en criterios verificables, no en preferencias particulares.",
+  "espanol-intermedio-15": "Que puede llevarse a cabo dadas las condiciones disponibles.",
+  "espanol-intermedio-16": "entregaron",
+  "espanol-intermedio-17": "útiles",
+  "espanol-intermedio-18": "detenidamente",
+  "espanol-intermedio-19": "nos",
+  "espanol-avanzado-14": "Aspira a una evaluación controlable por evidencias, aunque sus criterios parten de decisiones explícitas.",
+  "espanol-avanzado-15": "La operación es posible desde el punto de vista técnico, pero su viabilidad financiera no está establecida.",
+  "espanol-avanzado-16": "podrán",
+  "espanol-avanzado-17": "Solo en la primera, porque caracteriza a informes.",
+  "espanol-avanzado-18": "En la segunda oración: rápido modifica respondió.",
+  "espanol-avanzado-19": "En la primera es artículo; en la segunda es pronombre personal átono de complemento directo."
+};
+ const index=new Map(BANK.map(q=>[q.id,q]));
+ for(const [id,answer] of Object.entries(expected)){
+  const q=index.get(id);assert.ok(q,id);assert.equal(q.options[q.correct],answer,id);
+  assert.equal(q.reusedBasic,false,id);assert.equal(q.reviewStatus,'REVIEW');
+  assert.equal(new Set(q.options).size,4);
+  assert.ok(q.explanation.length>100);
+  const errors=q.options.flatMap((_,i)=>i===q.correct?[]:[q.optionExplanations[i]]);
+  assert.equal(new Set(errors).size,3);assert.ok(errors.every(e=>e.endsWith(q.explanation)&&e.length>q.explanation.length+20));
+ }
+ const audit=auditIdentities(BANK),collisions=new Set(audit.stimulusCollisions.flatMap(g=>g.ids));
+ assert.ok(Object.keys(expected).every(id=>!collisions.has(id)));
+ console.log('R83_SPANISH_REPAIR '+JSON.stringify({changed:Object.keys(expected).length,local_exact_collision_ids:Object.keys(expected).filter(id=>collisions.has(id)).length,semantic_pass:0}));
 });
