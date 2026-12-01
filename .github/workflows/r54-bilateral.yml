@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: e835d0a04f4a4a407a71b558f80180f7844544cf
+          ref: 368906c144ea9329dae68090c1c53a728ec98a7c
           path: play-reference
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
@@ -26,16 +26,20 @@ jobs:
         run: |
           bun install --frozen-lockfile
           node --import ./scripts/ts-resolve.mjs scripts/phuma-pair-r52-visible-index.mjs > ../play-visible.json
+          node --import ./scripts/ts-resolve.mjs ../scripts/phuma-pair-candidate-equivalence.mjs export ../play-r79-fingerprints.json
       - name: Compare simulator active and candidate scopes
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="e835d0a04f4a4a407a71b558f80180f7844544cf"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
+          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="368906c144ea9329dae68090c1c53a728ec98a7c"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
       - name: Screen independent candidates before activation
         run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
+      - name: Compare isolated Play equivalence candidates against current Sim
+        run: node scripts/phuma-pair-candidate-equivalence.mjs compare play-r79-fingerprints.json r79-bilateral-candidates.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
           path: |
             r54-result.json
             preventive-result.json
+            r79-bilateral-candidates.json
           if-no-files-found: error
