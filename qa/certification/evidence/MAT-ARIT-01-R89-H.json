@@ -9,7 +9,11 @@
   "git_blob_dependencies": {
     "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
     "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
-    "scripts/audit-adm-r88-browser.mjs": "5e25ac9d75b36e1402306840d0ec759f534b9060"
+    "scripts/audit-adm-r88-browser.mjs": "5e25ac9d75b36e1402306840d0ec759f534b9060",
+    "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+    "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+    "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+    "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
   },
   "records": [
     {

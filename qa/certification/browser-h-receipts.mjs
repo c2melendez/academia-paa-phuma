@@ -6,7 +6,7 @@ const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(by
 const checks=['keyboard_enter_space','visible_text_feedback','focus_after_study','disabled_after_study','exam_no_key_display','aria_pressed_choice','review_text_status','per_option_feedback'];
 export function readHReceipt(data=JSON.parse(readFileSync(file)),read=p=>readFileSync(new URL('../../'+p,import.meta.url))){
  if(data.authority!=='INDIVIDUAL_H_REVIEW_ON_EXECUTED_BROWSER_EVIDENCE'||data.repository!=='c2melendez/academia-paa-phuma'||data.scope!=='MAT-ARIT-01'||data.conclusion!=='success'||!(/^[a-f0-9]{40}$/.test(data.checkout))||!Number.isSafeInteger(data.run_id)||data.run_id<=0||!Number.isSafeInteger(data.job_id)||data.job_id<=0)throw Error('invalid H provenance');
- const required=["src/main.js","src/feedback.js","scripts/audit-adm-r88-browser.mjs"];
+ const required=["src/main.js","src/feedback.js","scripts/audit-adm-r88-browser.mjs","index.html","src/catalog.js","src/style.css","src/visualRenderer.js"];
  if(Object.keys(data.git_blob_dependencies).sort().join('|')!==required.sort().join('|'))throw Error('invalid H dependencies');
  const current=required.every(p=>blob(read(p))===data.git_blob_dependencies[p]);
  const rows=new Map();
