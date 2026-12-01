@@ -31,7 +31,7 @@ function values(q){
  if(p==='¿Cuál afirmación sobre signos y potencias es correcta?')return {target:true,options:[false,false,true,false]};
  throw Error('Unsupported candidate stimulus: '+p);
 }
-test('R3: nine isolated original candidates, no activation or exact intra-bank collision',()=>{
+test('R3: twelve isolated original candidates, no activation or exact intra-bank collision',()=>{
  assert.equal(candidates.length,12);
  assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-01':2,'OP-02':1,'OP-03':3,'OP-04':6});
  const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
@@ -166,7 +166,11 @@ test('R9: OP-01 and OP-02 candidates retain independent arithmetic oracles and r
  assert.equal(left.correct,2);
  assert.deepEqual(zero.options,['0 ÷ 9','9 ÷ 0','0 × 9','9 − 0']);
  assert.equal(zero.correct,1);
- assert.deepEqual(balance.options.map(optionNumber),[28,58,64,100]);
+ const money=option=>{assert.match(option,/^L \d+$/);return optionNumber(option.slice(2));};
+ assert.deepEqual(balance.options.map(money),[28,58,64,100]);
+ assert.throws(()=>money('USD 58'));
+ const initial=43+36-21;
+ assert.deepEqual(balance.options.map(money).flatMap((v,i)=>v===initial?[i]:[]),[balance.correct]);
  assert.equal(balance.correct,1);
  for(const q of [left,zero,balance]){
   assert.equal(q.candidateOnly,true);
