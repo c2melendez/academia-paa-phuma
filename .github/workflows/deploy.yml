@@ -30,3 +30,25 @@ jobs:
           name: m0-verification
           path: reports/*.json
           if-no-files-found: warn
+
+  browser-adm:
+    # Playwright 1.56.1 supports Ubuntu 24.04, not ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated real browser runner
+        run: |
+          npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
+          /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise all 18 native arithmetic IDs across study exam and review
+        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r88-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-r88-browser-h
+          path: reports/adm-r88-browser-h.json
+          if-no-files-found: warn
