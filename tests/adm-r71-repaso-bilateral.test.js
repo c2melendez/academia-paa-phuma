@@ -7,6 +7,7 @@ import {operationsR3Candidates} from '../data/operationsR3Candidates.js';
 import {capacityR55Candidates} from '../data/capacityR55Candidates.js';
 import {capacityR56Candidates} from '../data/capacityR56Candidates.js';
 import {capacityR57Candidates} from '../data/capacityR57Candidates.js';
+import {geneticsIndependentCandidates} from '../data/geneticsIndependentCandidates.js';
 const fixture=JSON.parse(readFileSync(new URL('../qa/certification/r71-play-transfer-fingerprints.json',import.meta.url),'utf8'));
 const norm=s=>s.normalize('NFKC').toLocaleLowerCase('es').replace(/[“”«»]/g,'"').replace(/\s+/g,' ').trim();
 const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
@@ -22,7 +23,7 @@ function screen(records,bank){
 test('R71 compares seven Play transfers against all active and isolated Sim candidates',()=>{
  assert.equal(fixture.authority,'SCREEN_ONLY_NO_PASS');assert.match(fixture.play_checkout,/^[a-f0-9]{40}$/);assert.equal(fixture.records.length,7);
  assert.deepEqual(fixture.records.map(r=>r.id),['IP-T1','IP-T2','IP-T3','CE-T1','CE-T2','CE-T3','CE-T4']);
- const candidates=[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates],bank=[...BANK,...candidates];
+ const candidates=[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates,...geneticsIndependentCandidates],bank=[...BANK,...candidates];
  assert.equal(new Set(bank.map(q=>q.id)).size,bank.length);assert.ok(candidates.every(q=>q.candidateOnly));assert.ok(BANK.every(q=>!q.candidateOnly));
  const records=screen(fixture.records,bank);
  console.log('R71_BILATERAL_TRANSFER '+JSON.stringify({play_checkout:fixture.play_checkout,active:BANK.length,candidates:candidates.length,records,authority:'LEXICAL_SCREEN_ONLY',semantic_pass:0,semantic_adjudication:'REVIEW'}));
