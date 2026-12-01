@@ -3,7 +3,7 @@
   "authority": "ASSISTED_REVIEW_NO_PASS_NO_REUSE_NO_ACTIVATION",
   "base_checkout": "b65eeddf177673b335e22fa3f2ebe6949b95f79f",
   "source_blobs": {
-    "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
+    "data/capacityR55Candidates.js": "342eec4f8557d142ddf7e7811dd841c666643707",
     "data/capacityR56Candidates.js": "c93a613bef53020a2c5924072da16954b23cd6c2",
     "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
   },
@@ -33,9 +33,9 @@
     },
     {
       "id": "adm-capacity-r55-n02",
-      "expected_answer": "El caracol herbívoro",
-      "reasoned_reference": "La dependencia directa está fijada por la dieta de plantas.",
-      "specific_review": "Distractores de otros niveles tróficos, revisar contraste con Play.",
+      "expected_answer": "El caracol",
+      "reasoned_reference": "El caracol tiene dieta explícitamente exclusiva; el pez y la garza consumen animales, la bacteria degrada restos. La pregunta delimita el alimento vivo habitual y efecto inmediato.",
+      "specific_review": "R79 F5: se explicita la dieta exclusiva y el alcance inmediato; no inferir exclusividad de la palabra herbívoro.",
       "kind": "DISCIPLINARY_REFERENCE_ASSISTED",
       "decision": "REVIEW",
       "criteria": {
@@ -50,7 +50,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r55-n03",
@@ -369,9 +369,9 @@
     },
     {
       "id": "adm-capacity-r55-a02",
-      "expected_answer": "Definir criterios ponderados, comparar demanda, costo y acceso, y explicitar el sacrificio",
-      "reasoned_reference": "Restricción presupuestaria requiere comparar opciones y costo de oportunidad.",
-      "specific_review": "Distractores unidimensionales; experto y calibración avanzada.",
+      "expected_answer": "Elegir el plan A",
+      "reasoned_reference": "A y D pasan los filtros de presupuesto y mínimo nocturno; A tiene 80 usuarios totales frente a 70 de D. B incumple 15 nocturnos y C supera L 9000.",
+      "specific_review": "R79 F5: reemplaza alternativas obviamente inadecuadas por cuatro planes con ventajas y restricciones contrapuestas; la regla determina una clave única.",
       "kind": "CONTEXTUAL_ASSISTED_NOT_EXPERT",
       "decision": "REVIEW",
       "criteria": {
@@ -386,7 +386,7 @@
       },
       "teacher_status": "NOT_REVIEWED",
       "empirical_status": "NOT_VALIDATED",
-      "repair": "NONE_IN_R58"
+      "repair": "F5_CANDIDATE_REVISED"
     },
     {
       "id": "adm-capacity-r55-a03",
@@ -1524,7 +1524,7 @@
     }
   ],
   "limitations": "Independent reasoned text references authored from visible tasks; not expert, primary-source or validated oracle evidence. Source file blob identity invalidates review on any change. Do not export keys in reports. No semantic PASS.",
-  "revision": "R63",
+  "revision": "R79",
   "previous_review_source_blobs": {
     "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
     "data/capacityR56Candidates.js": "7f3d015425e7c51e903da87a9ac5fbadd39b5439",
@@ -1564,5 +1564,14 @@
     "adm-capacity-r56-e04",
     "adm-capacity-r56-e05",
     "adm-capacity-r56-e06"
+  ],
+  "previous_review_source_blobs_R79": {
+    "data/capacityR55Candidates.js": "24dac9475256356361bd86300fa6ecf478e6fcdb",
+    "data/capacityR56Candidates.js": "c93a613bef53020a2c5924072da16954b23cd6c2",
+    "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e"
+  },
+  "repair_scope_R79": [
+    "adm-capacity-r55-n02",
+    "adm-capacity-r55-a02"
   ]
 }
