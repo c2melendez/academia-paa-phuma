@@ -69,7 +69,7 @@ test('Fundamentos lingüísticos específicos en 36 preguntas base y sus version
   assert.ok(q,'Falta pregunta '+level+'/'+i);
   assert.ok(q.explanation.length>100,'Explicación superficial '+q.id);
   assert.ok(!q.explanation.startsWith('La respuesta correcta es'),'Texto genérico '+q.id);
-  assert.equal(q.reusedBasic,level!=='basico'&&i>=14);
-  if(level!=='basico'&&i<14)assert.equal(q.reviewStatus,'REVIEW');
+  assert.equal(q.reusedBasic,level!=='basico'&&i>=20);
+  if(level!=='basico'&&i<20)assert.equal(q.reviewStatus,'REVIEW');
  }
 });
