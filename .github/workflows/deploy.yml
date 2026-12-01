@@ -61,3 +61,12 @@ jobs:
           name: adm-r92-browser-h
           path: reports/adm-r92-browser-h.json
           if-no-files-found: warn
+
+      - name: Exercise 12 repaired Natural Sciences items across study exam and review
+        run: ADM_PLAYWRIGHT_ROOT=/tmp/adm-playwright node scripts/audit-adm-r94-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-r94-browser-h
+          path: reports/adm-r94-browser-h.json
+          if-no-files-found: warn

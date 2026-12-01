@@ -8,25 +8,26 @@ export const disciplinaryQuestions=[
     "level": "intermedio",
     "topic": "Biología",
     "subtopic": "Genética",
-    "prompt": "En un cruce Aa × aa, donde A es dominante, ¿qué proporción esperada de descendientes tendrá el genotipo aa?",
+    "prompt": "En un cruce Aa × aa, con segregación mendeliana, ¿qué porcentaje esperado de descendientes tendrá dos alelos recesivos?",
     "options": [
       "50 %",
       "0 %",
       "25 %",
-      "75 %"
+      "100 %"
     ],
     "correct": 0,
-    "explanation": "La mitad de los gametos del primer progenitor lleva a y todos los del segundo llevan a: dos de cuatro combinaciones esperadas son aa.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. La mitad de los gametos del primer progenitor lleva a y todos los del segundo llevan a: dos de cuatro combinaciones esperadas son aa.",
+    "explanation": "El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa.",
+    "wrongExplanation": "El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa.",
     "optionExplanations": {
-      "0": "La mitad de los gametos del primer progenitor lleva a y todos los del segundo llevan a: dos de cuatro combinaciones esperadas son aa.",
-      "1": "El progenitor heterocigoto sí puede aportar a.",
-      "2": "25 % corresponde al cruce Aa × Aa, no a Aa × aa.",
-      "3": "75 % no se deriva de las dos posibilidades equiprobables de Aa."
+      "0": "El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa.",
+      "1": "0 % supone que Aa nunca aporta a, pero la mitad de sus gametos sí lo lleva. El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa.",
+      "2": "25 % corresponde a Aa × Aa; aquí el segundo progenitor aporta siempre a. El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa.",
+      "3": "100 % supone que ambos progenitores aportan siempre a, pero Aa también puede aportar A. El progenitor Aa produce gametos A y a en proporción 1:1; el progenitor aa solo aporta a. La mitad de las combinaciones es aa y la otra mitad Aa."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-naturales-1",
@@ -34,25 +35,26 @@ export const disciplinaryQuestions=[
     "level": "intermedio",
     "topic": "Biología",
     "subtopic": "Método científico",
-    "prompt": "Dos grupos de plantas reciben diferente cantidad de agua, pero la misma luz y suelo. ¿Qué variable se manipula?",
+    "prompt": "Dos grupos de plantas reciben 40 mL y 80 mL de agua cada día, respectivamente; reciben igual luz y suelo. Al cabo de dos semanas se mide el crecimiento. ¿Qué variable se manipula?",
     "options": [
       "El crecimiento medido al final",
-      "La cantidad fija de luz",
+      "La intensidad de luz mantenida igual",
       "El tipo de suelo mantenido igual",
-      "La cantidad de agua"
+      "La cantidad diaria de agua"
     ],
     "correct": 3,
-    "explanation": "El factor que el experimento cambia deliberadamente es el agua; el crecimiento es el resultado observado.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. El factor que el experimento cambia deliberadamente es el agua; el crecimiento es el resultado observado.",
+    "explanation": "La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta.",
+    "wrongExplanation": "La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta.",
     "optionExplanations": {
-      "0": "El crecimiento es la variable dependiente o respuesta.",
-      "1": "La luz es una condición controlada, no manipulada.",
-      "2": "El suelo se mantiene constante para reducir factores de confusión.",
-      "3": "El factor que el experimento cambia deliberadamente es el agua; el crecimiento es el resultado observado."
+      "0": "El crecimiento se mide después del tratamiento; es variable dependiente. La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta.",
+      "1": "La luz es una condición controlada: no cambia entre grupos. La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta.",
+      "2": "El suelo se mantiene constante para evitar una explicación alternativa. La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta.",
+      "3": "La cantidad de agua es la variable independiente: el experimentador la modifica de 40 a 80 mL. El crecimiento es la respuesta."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-naturales-2",
@@ -60,25 +62,26 @@ export const disciplinaryQuestions=[
     "level": "intermedio",
     "topic": "Química",
     "subtopic": "Compuestos inorgánicos",
-    "prompt": "Se disuelve NaCl en agua y no se produce una reacción nueva. ¿Qué proceso describe mejor el fenómeno?",
+    "prompt": "Al disolver NaCl sólido en agua, ¿qué descripción explica la conducción eléctrica de la disolución?",
     "options": [
-      "Formación de un elemento químico nuevo",
-      "Conversión de agua en oxígeno puro",
-      "Disolución de una sal con dispersión de iones",
-      "Fusión de los núcleos de sodio y cloro"
+      "Los átomos de Na y Cl se convierten en moléculas neutras de cloro",
+      "El agua se transforma completamente en H⁺ y OH⁻",
+      "Los iones Na⁺ y Cl⁻ se separan de la red y pueden desplazarse",
+      "Las moléculas neutras de NaCl conducen porque no poseen carga"
     ],
     "correct": 2,
-    "explanation": "La red iónica se separa en iones Na⁺ y Cl⁻ hidratados; sigue habiendo sodio y cloro.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. La red iónica se separa en iones Na⁺ y Cl⁻ hidratados; sigue habiendo sodio y cloro.",
+    "explanation": "El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica.",
+    "wrongExplanation": "El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica.",
     "optionExplanations": {
-      "0": "La disolución no cambia las identidades de los elementos.",
-      "1": "No ocurre una descomposición total del agua.",
-      "2": "La red iónica se separa en iones Na⁺ y Cl⁻ hidratados; sigue habiendo sodio y cloro.",
-      "3": "La disolución no es una reacción nuclear."
+      "0": "Disolver una sal no transforma sus elementos en cloro molecular. El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica.",
+      "1": "El agua no se disocia completamente: la sal aporta la mayor parte de los iones móviles. El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica.",
+      "2": "El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica.",
+      "3": "Las especies neutras no transportan carga neta como lo hacen los iones móviles. El NaCl es iónico. El agua separa e hidrata Na⁺ y Cl⁻; el movimiento de estos iones permite transportar carga eléctrica."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-naturales-3",
@@ -86,25 +89,26 @@ export const disciplinaryQuestions=[
     "level": "intermedio",
     "topic": "Química",
     "subtopic": "Contaminación y agroquímicos",
-    "prompt": "Tras lluvias intensas, se detectan más nitratos en un río cercano a cultivos. ¿Qué explicación es consistente con el hallazgo?",
+    "prompt": "Después de lluvias intensas, aumenta la concentración de nitratos en un río aguas abajo de cultivos. ¿Qué hipótesis es compatible con el hallazgo sin dar por demostrada la fuente?",
     "options": [
-      "La ausencia de conexión entre suelo y agua",
-      "Escorrentía que transporta nutrientes fertilizantes",
-      "Conversión espontánea de nitrato en arena",
-      "Desaparición de todos los compuestos solubles"
+      "Los nitratos se originan exclusivamente por la lluvia",
+      "La escorrentía pudo transportar nitratos de los fertilizantes al río",
+      "La lluvia demuestra que no existe otra fuente de nitratos",
+      "La dilución por lluvia necesariamente explica un aumento de concentración"
     ],
     "correct": 1,
-    "explanation": "El agua puede transportar nitratos solubles desde campos agrícolas hacia cuerpos de agua; exige medidas y fuentes para atribuir una causa específica.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. El agua puede transportar nitratos solubles desde campos agrícolas hacia cuerpos de agua; exige medidas y fuentes para atribuir una causa específica.",
+    "explanation": "La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes.",
+    "wrongExplanation": "La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes.",
     "optionExplanations": {
-      "0": "La cuenca puede conectar escorrentía agrícola con cuerpos de agua.",
-      "1": "El agua puede transportar nitratos solubles desde campos agrícolas hacia cuerpos de agua; exige medidas y fuentes para atribuir una causa específica.",
-      "2": "El nitrato no se transforma espontáneamente en arena por llover.",
-      "3": "Los compuestos solubles pueden precisamente ser arrastrados por el agua."
+      "0": "La lluvia puede transportar nitratos; el hallazgo no demuestra que sea su única fuente. La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes.",
+      "1": "La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes.",
+      "2": "La observación no descarta aportes de aguas residuales u otras fuentes de la cuenca. La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes.",
+      "3": "Diluir una masa fija en mayor volumen tiende a reducir su concentración, no aumentarla. La escorrentía puede arrastrar nitratos solubles desde los cultivos. Para atribuir la fuente hay que comparar mediciones aguas arriba, descargas y otras fuentes."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-naturales-4",
@@ -120,17 +124,18 @@ export const disciplinaryQuestions=[
       "150 m"
     ],
     "correct": 0,
-    "explanation": "Primero se convierte el tiempo a segundos: 2,5 × 60 = 150 s. Para velocidad constante, distancia = velocidad × tiempo; 6 m/s × 150 s = 900 metros.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Primero se convierte el tiempo a segundos: 2,5 × 60 = 150 s. Para velocidad constante, distancia = velocidad × tiempo; 6 m/s × 150 s = 900 metros.",
+    "explanation": "2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m.",
+    "wrongExplanation": "2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m.",
     "optionExplanations": {
-      "0": "Primero se convierte el tiempo a segundos: 2,5 × 60 = 150 s. Para velocidad constante, distancia = velocidad × tiempo; 6 m/s × 150 s = 900 metros.",
-      "1": "15 confunde unidades de velocidad y duración.",
-      "2": "360 surge de tratar incorrectamente la conversión temporal.",
-      "3": "150 es el tiempo en segundos, no la distancia en metros."
+      "0": "2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m.",
+      "1": "15 resulta de 6 × 2,5 sin convertir minutos a segundos; las unidades de tiempo no se cancelan. 2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m.",
+      "2": "360 = 6 × 60 corresponde a un minuto de recorrido, no a 2,5 minutos. 2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m.",
+      "3": "150 es el tiempo convertido a segundos; falta multiplicarlo por 6 m/s. 2,5 min × 60 s/min = 150 s. Con velocidad constante, d = v × t = 6 m/s × 150 s = 900 m."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-naturales-5",
@@ -138,25 +143,26 @@ export const disciplinaryQuestions=[
     "level": "intermedio",
     "topic": "Biología",
     "subtopic": "Cuerpo humano",
-    "prompt": "El intercambio de gases en los pulmones ocurre por difusión. ¿Qué característica de los alvéolos lo favorece?",
+    "prompt": "El oxígeno pasa del alvéolo a la sangre por difusión. ¿Qué cambio estructural favorece este intercambio, si las demás condiciones no cambian?",
     "options": [
-      "Paredes impermeables muy gruesas",
-      "Ausencia total de capilares",
-      "Alvéolos llenos de tejido óseo",
-      "Paredes delgadas y amplia superficie"
+      "Mayor espesor de la barrera alveolocapilar",
+      "Menor superficie de contacto entre alvéolos y capilares",
+      "Mayor distancia entre el aire alveolar y los eritrocitos",
+      "Menor espesor de la barrera y mayor superficie de contacto"
     ],
     "correct": 3,
-    "explanation": "Una barrera delgada y una superficie extensa facilitan el intercambio de O₂ y CO₂ con la red capilar.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Una barrera delgada y una superficie extensa facilitan el intercambio de O₂ y CO₂ con la red capilar.",
+    "explanation": "A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas.",
+    "wrongExplanation": "A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas.",
     "optionExplanations": {
-      "0": "Una pared gruesa dificultaría la difusión de gases.",
-      "1": "Los capilares son esenciales para transportar los gases intercambiados.",
-      "2": "El tejido óseo no constituye la superficie de intercambio alveolar.",
-      "3": "Una barrera delgada y una superficie extensa facilitan el intercambio de O₂ y CO₂ con la red capilar."
+      "0": "Una barrera más gruesa aumenta la distancia de difusión y reduce su velocidad. A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas.",
+      "1": "Reducir el área limita la superficie disponible para que ocurra el intercambio. A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas.",
+      "2": "Aumentar la distancia de difusión dificulta el paso de oxígeno. A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas.",
+      "3": "A igualdad de gradiente de concentración, la difusión aumenta cuando crece el área de intercambio y disminuye la distancia que deben atravesar las moléculas."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "applied"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "applied",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-intermedio-sociales-6",
@@ -320,25 +326,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Biología",
     "subtopic": "División celular",
-    "prompt": "Un organismo tiene 2n=10 cromosomas. En meiosis I se separan los homólogos y después ocurre meiosis II. ¿Cuántos cromosomas presenta normalmente cada gameto?",
+    "prompt": "Una célula diploide tiene 2n=10 cromosomas. Tras replicar el ADN, completa la meiosis I y II sin errores. ¿Qué combinación de cromosomas y cromátidas corresponde a cada gameto final?",
     "options": [
-      "5",
-      "10",
-      "20",
-      "2"
+      "5 cromosomas y 5 cromátidas",
+      "5 cromosomas y 10 cromátidas",
+      "10 cromosomas y 10 cromátidas",
+      "10 cromosomas y 20 cromátidas"
     ],
     "correct": 0,
-    "explanation": "La meiosis reduce la dotación diploide 2n=10 a una dotación haploide n=5, separando homólogos en la primera división.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. La meiosis reduce la dotación diploide 2n=10 a una dotación haploide n=5, separando homólogos en la primera división.",
+    "explanation": "Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno.",
+    "wrongExplanation": "Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno.",
     "optionExplanations": {
-      "0": "La meiosis reduce la dotación diploide 2n=10 a una dotación haploide n=5, separando homólogos en la primera división.",
-      "1": "10 corresponde a la condición diploide inicial.",
-      "2": "20 confunde número de cromátidas y cromosomas.",
-      "3": "Dos cromosomas no representan la mitad de la dotación diploide inicial de diez; se requieren cinco."
+      "0": "Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno.",
+      "1": "5 cromosomas con 10 cromátidas describe el estado después de meiosis I, no después de meiosis II. Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno.",
+      "2": "10 cromosomas conserva la dotación diploide; la meiosis reduce a la mitad el número cromosómico. Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno.",
+      "3": "10 cromosomas y 20 cromátidas describe la célula diploide después de replicar ADN, antes de dividirse. Meiosis I separa homólogos: cada célula tiene 5 cromosomas aún duplicados. Meiosis II separa cromátidas hermanas: cada gameto queda con 5 cromosomas de una cromátida cada uno."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-naturales-13",
@@ -346,25 +353,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Biología",
     "subtopic": "Genética",
-    "prompt": "Una característica recesiva autosómica se expresa en un hijo cuyos padres no muestran el rasgo. En un modelo mendeliano simple, ¿qué genotipos parentales son compatibles?",
+    "prompt": "En un modelo autosómico recesivo con penetrancia completa, dos progenitores sin el rasgo tienen un hijo aa. ¿Cuál es la probabilidad de que dos nacimientos siguientes, independientes, presenten el rasgo en exactamente uno de ellos?",
     "options": [
-      "Ambos deben ser homocigotos dominantes AA",
-      "El hijo necesariamente es AA",
-      "La herencia recesiva nunca puede darse en hijos de padres sanos",
-      "Ambos pueden ser portadores heterocigotos Aa"
+      "1/16",
+      "1/4",
+      "9/16",
+      "3/8"
     ],
     "correct": 3,
-    "explanation": "Dos progenitores Aa no expresan el rasgo recesivo y pueden tener un descendiente aa (probabilidad esperada 1/4).",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Dos progenitores Aa no expresan el rasgo recesivo y pueden tener un descendiente aa (probabilidad esperada 1/4).",
+    "explanation": "Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8.",
+    "wrongExplanation": "Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8.",
     "optionExplanations": {
-      "0": "AA × AA no produce descendencia aa en el modelo descrito.",
-      "1": "AA representa fenotipo dominante, no manifestación recesiva.",
-      "2": "El caso es posible cuando ambos aportan el alelo recesivo.",
-      "3": "Dos progenitores Aa no expresan el rasgo recesivo y pueden tener un descendiente aa (probabilidad esperada 1/4)."
+      "0": "1/16 corresponde a que ambos nacimientos sean aa: (1/4)². Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8.",
+      "1": "1/4 es el riesgo de aa en un solo nacimiento, no el evento combinado. Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8.",
+      "2": "9/16 corresponde a que ninguno sea aa: (3/4)². Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8.",
+      "3": "Ambos progenitores son Aa, pues cada uno aportó a al hijo aa. Cada nacimiento tiene probabilidad 1/4 de aa y 3/4 de no aa. Exactamente uno: (1/4)(3/4)+(3/4)(1/4)=6/16=3/8."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-naturales-14",
@@ -372,25 +380,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Biología",
     "subtopic": "Método científico",
-    "prompt": "Un estudio compara fertilizantes con diferentes dosis, pero los grupos también reciben distintos riegos. ¿Qué cambio permitiría aislar mejor el efecto del fertilizante?",
+    "prompt": "Se comparan fertilizantes A y B con dos riegos distintos. Las plantas de A reciben 100 mL diarios y las de B, 200 mL. ¿Qué diseño permite separar efectos del fertilizante, del riego y su posible interacción?",
     "options": [
-      "Elegir solo las plantas más altas para el tratamiento",
-      "Eliminar todas las mediciones iniciales",
-      "Mantener igual el riego y asignar tratamientos de forma comparable",
-      "Aumentar simultáneamente riego y fertilizante sin registrar cambios"
+      "Comparar únicamente A con 100 mL frente a B con 200 mL",
+      "Asignar A a las plantas más altas y B a las más bajas",
+      "Asignar al azar plantas comparables a A/100, A/200, B/100 y B/200 mL, con réplicas",
+      "Aplicar simultáneamente A y B a todas las plantas"
     ],
     "correct": 2,
-    "explanation": "Controlar el riego, asignar grupos comparables y medir resultados permite reducir sesgos y confusores.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Controlar el riego, asignar grupos comparables y medir resultados permite reducir sesgos y confusores.",
+    "explanation": "El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción.",
+    "wrongExplanation": "El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción.",
     "optionExplanations": {
-      "0": "Seleccionar plantas por altura inicial introduce un sesgo de selección.",
-      "1": "La línea de base permite evaluar cambios y comparabilidad.",
-      "2": "Controlar el riego, asignar grupos comparables y medir resultados permite reducir sesgos y confusores.",
-      "3": "Cambiar ambos factores impide separar sus efectos."
+      "0": "Mantiene ambos factores confundidos: cualquier diferencia podría depender de uno u otro. El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción.",
+      "1": "La altura inicial se confunde con el tratamiento y añade sesgo de selección. El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción.",
+      "2": "El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción.",
+      "3": "Mezclar ambos fertilizantes impide comparar A con B. El diseño factorial 2 × 2 cruza ambos fertilizantes con ambos riegos; con réplicas y asignación comparable permite evaluar efectos separados e interacción."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-naturales-15",
@@ -398,25 +407,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Química",
     "subtopic": "Contaminación y agroquímicos",
-    "prompt": "En dos cuencas se detectan niveles de nitratos similares; una tiene mayor volumen de agua. ¿Cuál afirmación metodológica es correcta?",
+    "prompt": "Dos cuencas descargan 200 m³ y 500 m³ de agua durante un periodo; ambas tienen concentración media representativa de nitrato de 4 mg/L. ¿Cuánta masa adicional de nitrato transporta la segunda?",
     "options": [
-      "El nitrato no puede disolverse en agua",
-      "Concentración similar no implica igual masa total de nitrato transportada",
-      "Las dos cuencas transportan necesariamente igual masa total",
-      "El volumen nunca influye en la carga de contaminantes"
+      "300 mg",
+      "1,2 kg",
+      "2 kg",
+      "0,8 kg"
     ],
     "correct": 1,
-    "explanation": "La carga total de contaminante depende de concentración y volumen/caudal integrado; mediciones iguales de concentración no fijan la carga.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. La carga total de contaminante depende de concentración y volumen/caudal integrado; mediciones iguales de concentración no fijan la carga.",
+    "explanation": "La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg.",
+    "wrongExplanation": "La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg.",
     "optionExplanations": {
-      "0": "Los nitratos son especies solubles que pueden ser transportadas.",
-      "1": "La carga total de contaminante depende de concentración y volumen/caudal integrado; mediciones iguales de concentración no fijan la carga.",
-      "2": "Misma concentración con volúmenes distintos permite masas diferentes.",
-      "3": "La masa total se obtiene relacionando concentración y cantidad de agua."
+      "0": "300 corresponde a la diferencia de volumen en m³; no es una masa en mg. La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg.",
+      "1": "La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg.",
+      "2": "2 kg es toda la masa de la segunda cuenca (500 000 L × 4 mg/L), no la diferencia. La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg.",
+      "3": "0,8 kg es la masa de la primera cuenca (200 000 L × 4 mg/L), no la diferencia. La diferencia de volumen es 300 m³ = 300 000 L. Multiplica por 4 mg/L: 1 200 000 mg = 1,2 kg."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-naturales-16",
@@ -424,25 +434,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Física",
     "subtopic": "Trabajo mecánico",
-    "prompt": "Un cuerpo de 2 kg parte del reposo y alcanza 4 m/s. ¿Qué trabajo neto se realizó, suponiendo que no cambió su masa?",
+    "prompt": "Un cuerpo de 2 kg aumenta su rapidez de 3 m/s a 5 m/s. ¿Cuál es el trabajo neto realizado?",
     "options": [
       "16 J",
-      "8 J",
-      "32 J",
-      "4 J"
+      "4 J",
+      "25 J",
+      "34 J"
     ],
     "correct": 0,
-    "explanation": "Por el teorema trabajo–energía, el trabajo neto es el cambio de energía cinética. Parte del reposo, por lo que W = ½ × 2 kg × (4 m/s)² = 16 joules.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Por el teorema trabajo–energía, el trabajo neto es el cambio de energía cinética. Parte del reposo, por lo que W = ½ × 2 kg × (4 m/s)² = 16 joules.",
+    "explanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
+    "wrongExplanation": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
     "optionExplanations": {
-      "0": "Por el teorema trabajo–energía, el trabajo neto es el cambio de energía cinética. Parte del reposo, por lo que W = ½ × 2 kg × (4 m/s)² = 16 joules.",
-      "1": "8 J es la mitad del resultado y omite parte del cuadrado de la velocidad.",
-      "2": "32 J duplica incorrectamente el resultado.",
-      "3": "Cuatro corresponde numéricamente a la velocidad final en m/s, no al trabajo medido en joules."
+      "0": "Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
+      "1": "4 J resulta de elevar al cuadrado el cambio de rapidez (5−3)², que no equivale a la diferencia de cuadrados. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
+      "2": "25 J es la energía cinética final; falta restar los 9 J iniciales. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J.",
+      "3": "34 J suma ambas energías cinéticas en lugar de calcular su cambio. Por el teorema trabajo–energía, W = ½ m(vf²−vi²) = ½ × 2 × (25−9) = 16 J."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-naturales-17",
@@ -450,25 +461,26 @@ export const disciplinaryQuestions=[
     "level": "avanzado",
     "topic": "Física",
     "subtopic": "Fuentes de energía",
-    "prompt": "Dos centrales producen la misma energía diaria, pero una concentra toda su producción al mediodía. ¿Qué otra variable se debe considerar para comparar el servicio a la demanda?",
+    "prompt": "Dos centrales generan 24 kWh al día. A produce 1 kW constante durante 24 horas; B produce 4 kW durante seis horas y cero el resto. La demanda es 1 kW constante. Sin pérdidas y sin otras fuentes, ¿qué capacidad mínima de almacenamiento necesita B para cubrir las 18 horas sin producción?",
     "options": [
-      "Solo la suma diaria, sin examinar horas",
-      "Únicamente el nombre de la tecnología",
-      "Ignorar cuándo consume energía la comunidad",
-      "La distribución temporal de producción y el almacenamiento disponible"
+      "6 kWh",
+      "24 kWh",
+      "4 kWh",
+      "18 kWh"
     ],
     "correct": 3,
-    "explanation": "Una energía total diaria igual no garantiza la misma disponibilidad hora a hora; importan perfiles temporales, demanda y almacenamiento.",
-    "wrongExplanation": "La alternativa elegida no responde a los datos y principios del caso. Una energía total diaria igual no garantiza la misma disponibilidad hora a hora; importan perfiles temporales, demanda y almacenamiento.",
+    "explanation": "Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal.",
+    "wrongExplanation": "Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal.",
     "optionExplanations": {
-      "0": "La suma diaria oculta periodos sin producción.",
-      "1": "La denominación no mide capacidad de suministro.",
-      "2": "La demanda horaria es parte esencial del diseño energético.",
-      "3": "Una energía total diaria igual no garantiza la misma disponibilidad hora a hora; importan perfiles temporales, demanda y almacenamiento."
+      "0": "6 kWh cubren solo seis horas a 1 kW; faltan 12 horas. Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal.",
+      "1": "24 kWh es la generación total diaria; 6 kWh se consumen mientras B genera. Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal.",
+      "2": "4 kW es potencia instantánea; 4 kWh solo cubren cuatro horas de demanda. Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal.",
+      "3": "Durante seis horas B entrega 1 kW a la demanda y almacena el excedente de 3 kW: 18 kWh. Durante las otras 18 horas consume 1 kW × 18 h = 18 kWh. Esa es la capacidad mínima ideal."
     },
     "source": "Pregunta original vinculada a las competencias descritas en la guía PRE-U UNAH 2026, pp. 7–10.",
-    "reviewStatus": "editorial-draft",
-    "reasoningDepth": "multi-step"
+    "reviewStatus": "REVIEW",
+    "reasoningDepth": "multi-step",
+    "editorialRevision": "ADM-R94"
   },
   {
     "id": "disciplinary-avanzado-sociales-18",
