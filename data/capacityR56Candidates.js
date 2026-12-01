@@ -374,7 +374,7 @@ const passages=[
    [
     "e02",
     "Inferencias",
-    "En la sección «El mapa de los refugios», Si se quisiera comparar los cambios estacionales sin confundirlos con la forma de observación, ¿qué acción se desprende de la advertencia?",
+    "En la sección «El mapa de los refugios», si se quisiera comparar los cambios estacionales sin confundirlos con la forma de observación, ¿qué acción se desprende de la advertencia?",
     "Repetir recorridos comparables en ambas estaciones y registrar el esfuerzo de observación",
     "Ampliar solamente los senderos de la segunda estación y comparar los totales brutos",
     "Limitar ambas estaciones a los sitios donde ya se observaron todas las especies registradas",
@@ -432,7 +432,7 @@ const passages=[
    [
     "e06",
     "Vocabulario en contexto",
-    "En la sección «Las anotaciones del archivo», En el pasaje, ¿qué sentido tiene «acotar» y qué consecuencia conserva ese sentido?",
+    "En la sección «Las anotaciones del archivo», ¿qué sentido tiene «acotar» y qué consecuencia conserva ese sentido?",
     "Reducir el intervalo de fechas posibles, sin identificar todavía una fecha exacta",
     "Confirmar el día de envío y completar definitivamente el catálogo",
     "Ordenar físicamente las cartas para asegurar que pertenecen al mismo envío",
