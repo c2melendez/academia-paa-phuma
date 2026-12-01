@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluate,candidateRows,review} from '../qa/certification/capacity-r58-review.mjs';
 test('R58: individual references and repaired candidates bound to exact sources',()=>{
- const r=evaluate();assert.equal(r.reviewed,72);assert.equal(r.reference_matches,72);assert.equal(r.semantic_pass,0);assert.equal(r.repairs,6);
+ const r=evaluate();assert.equal(r.reviewed,72);assert.equal(r.reference_matches,72);assert.equal(r.semantic_pass,0);assert.equal(r.repairs,9);
  assert.equal(r.records.filter(q=>q.kind==='CONTEXTUAL_ASSISTED_NOT_EXPERT').length,50);
  assert.equal(r.records.filter(q=>q.kind==='TEXTUAL_REFERENCE_ASSISTED').length,6);
  assert.equal(r.records.filter(q=>q.kind==='DISCIPLINARY_REFERENCE_ASSISTED').length,16);
- console.log('R58_INDIVIDUAL_REVIEW '+JSON.stringify({authority:r.authority,reviewed:r.reviewed,reference_matches:r.reference_matches,semantic_pass:r.semantic_pass,repairs:r.repairs,by_kind:Object.fromEntries([...new Set(r.records.map(x=>x.kind))].map(k=>[k,r.records.filter(x=>x.kind===k).length]))}));
+ console.log('R60_INDIVIDUAL_REVIEW '+JSON.stringify({authority:r.authority,reviewed:r.reviewed,reference_matches:r.reference_matches,semantic_pass:r.semantic_pass,repairs:r.repairs,by_kind:Object.fromEntries([...new Set(r.records.map(x=>x.kind))].map(k=>[k,r.records.filter(x=>x.kind===k).length]))}));
 });
 test('R58: reject wrong key, duplicate option, stale source, promotion and missing ID',()=>{
  const clone=()=>structuredClone(candidateRows),mutate=()=>structuredClone(review);
@@ -24,3 +24,5 @@ test('R59: reviewed source blobs alone cannot authorize a mutated in-memory cand
  }
  assert.equal(evaluate(structuredClone(candidateRows)).reviewed,72);
 });
+
+test('R60: revised contextual decisions retain explicit references and REVIEW authority',()=>{const r=evaluate();for(const id of ['b05','b15','b20']){const full='adm-capacity-r57-'+id;assert.equal(r.records.find(x=>x.id===full).repair,'F5_CANDIDATE_REVISED');assert.equal(r.records.find(x=>x.id===full).decision,'REVIEW');assert.ok(review.records.find(x=>x.id===full).specific_review.startsWith('R60 F5:'));}assert.equal(r.semantic_pass,0);});
