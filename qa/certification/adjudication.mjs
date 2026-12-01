@@ -1,5 +1,5 @@
 // Advisory native Sim dossier projection; no Play receipts and no semantic promotion.
-import {readDisciplinaryReview,assessDisciplinary} from './disciplinary-adjudication.mjs';
+import {readDisciplinaryReview,assessDisciplinary,readSuccessorReview,assessSuccessor} from './disciplinary-adjudication.mjs';
 import {assessOperation} from './operations-adjudication.mjs';
 import {readHReceipt,assessH} from './browser-h-receipts.mjs';
 import {CHECK,digest,fingerprint} from './incremental-index.mjs';
@@ -10,7 +10,7 @@ export function projectDossiers(index,bank,receipts,dependencies){
  need(index?.semanticPromotionAuthorized===false&&Array.isArray(index.entries)&&Array.isArray(bank)&&Array.isArray(receipts)&&hex(dependencies),'invalid native inputs');
  const byId=new Map(bank.map(q=>[q.id,q])),byReceipt=new Map(receipts.map(r=>[r.id,r])),seen=new Set();
  need(byId.size===bank.length&&byReceipt.size===receipts.length&&index.entries.length===bank.length,'duplicate or incomplete cohort');
- const hReceipt=readHReceipt(),disciplinary=readDisciplinaryReview();
+ const hReceipt=readHReceipt(),disciplinary=readDisciplinaryReview(),successors=readSuccessorReview();
  const records=index.entries.map(e=>{
   const q=byId.get(e.id);
   need(q&&!seen.has(e.id)&&e.semantic_status==='REVIEW'&&e.content_hash===digest(q)&&e.check_hash===fingerprint(q),'invalid current native identity');
@@ -31,6 +31,7 @@ export function projectDossiers(index,bank,receipts,dependencies){
   if(assessed)for(const [k,v] of Object.entries(assessed))rubric[k]=v;
   const h=assessH(q,e,hReceipt);if(h)rubric.H=h;
   const discipline=assessDisciplinary(q,e,disciplinary);if(discipline)for(const [k,v] of Object.entries(discipline))rubric[k]=v;
+  const successor=assessSuccessor(q,e,successors);if(successor)for(const [k,v] of Object.entries(successor))rubric[k]=v;
   const pending=criteria.filter(k=>rubric[k].status!=='ASSESSED_SUFFICIENT');
   const insufficient=criteria.filter(k=>rubric[k].status==='ASSESSED_INSUFFICIENT');
   return {id:e.id,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:e.content_hash,criteria:rubric,pending,insufficient,semantic_status:'REVIEW',decision:e.reasons.includes('STIMULUS_COLLISION')||e.reasons.includes('COSMETIC_REFRAME')?'ADJUDICATE_IDENTITY_SIGNAL':insufficient.length?'REPAIR':e.technical_check==='REVALIDATE_CHECK'?'REVALIDATE_B_SUBCHECK':'COMPLETE_CRITERIA'};

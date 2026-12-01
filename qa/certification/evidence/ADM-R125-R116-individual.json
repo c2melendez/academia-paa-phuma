@@ -1,0 +1,825 @@
+{
+  "authority": "INDIVIDUAL_SUCCESSOR_REVIEW_NO_PASS",
+  "source": {
+    "checkout": "5aa50b6d843d108a5f570dacfd70c65a38dbeb96",
+    "run": 46757607793,
+    "job": 143037350418,
+    "conclusion": "success",
+    "dependencies": {
+      "data/advancedVisualBank.js": "630c428f2fa9b70982f33de0ab35bba925adbc82",
+      "data/capacityR55Candidates.js": "342eec4f8557d142ddf7e7811dd841c666643707",
+      "data/capacityR56Candidates.js": "c93a613bef53020a2c5924072da16954b23cd6c2",
+      "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e",
+      "data/curated.js": "c0164bab87c46689122ee5a8b6b8dc9b26da06d4",
+      "data/disciplinaryBank.js": "bb54e22c9529fbe446c8a4d8ffff217ce7d00593",
+      "data/disciplinaryR116Successors.js": "3404df9fa3a2fd92bb04ac7b6572a92018ab07af",
+      "data/enrichmentBank.js": "ad60e760f6c21cbde22bf632584484a6114efadd",
+      "data/foundationBank.js": "33d07fb9bc0cac0a1f37ec2624bf65458a53932a",
+      "data/gameBank.js": "65fd0e4156f051008ae4a2186c37a49f0d981b39",
+      "data/gameM1Basic.js": "cb104ada9248e332f9548693845ed00908300026",
+      "data/gameM1Extended.js": "f1ed40f8dca3914a6433955ae6da167e17eace6a",
+      "data/gapClosureBank.js": "567a5789dcf049d7091854dde8be3fb1c956686c",
+      "data/geneticsIndependentCandidates.js": "40f4b8c4784f7a29ecc73ad0ba2711d6f9587e98",
+      "data/mathEngine.js": "6cde547793334bc0fc6b5e50172bf6266d8cd029",
+      "data/operationsR1.js": "a8a3e2f1f63562dcdc0f325420a62bf0206b0d2b",
+      "data/operationsR3Candidates.js": "8a0021bbe74174f3d792211063c970ef4950aea6",
+      "data/precisionBank.js": "ac982223f6a6dbf67fbf3baa24c4c0f37227473f",
+      "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+      "data/readingBank.js": "94981c7c92a873c21d618bb575828c65b21b6203",
+      "data/spanishEditorialBank.js": "2a8477c91adf7dd34ed3cad91c55f4c1b64296af",
+      "data/spanishExplanations.js": "78d84d9a0681ab140f9453fb45bd566280779900",
+      "data/spanishR1.js": "641a3485c3ba0eb4d80b1b203ab55f7f820b9fd9",
+      "data/visualBank.js": "0f4b1c711e9d25b943eba626554eb6e217634465",
+      "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+      "scripts/audit-adm-r121-candidate-browser.mjs": "2d57ca333e06c9adc6970c40473501401206545d",
+      "scripts/audit-adm-r92-browser.mjs": "26096df44ba3714934818832e9defb23b02088e3",
+      "scripts/dev.mjs": "c57e91dc78d81a5a30d9484f3cf8bcf680c3bcf1",
+      "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+      "src/certification/candidateIsolation.js": "2a14df0cc8e23547c51aca0d36da4ec6d5bbb455",
+      "src/certification/freshExam.js": "653152082fdc0234b95676a393a0a5a082d15919",
+      "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462",
+      "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+      "src/games.js": "e18426cd8a626433902495f9b981a13a5180f1d1",
+      "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+      "src/metrics.js": "6d584ab6308d2b9a0ec84dc92dee6532dcfbb1b5",
+      "src/reporting.js": "b46877f222d98a848b8f68c77f4c124f7da94ee1",
+      "src/scoring.js": "f516b8b3f40a05dc5881eb5f4291c2ee908bf0f1",
+      "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+      "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
+    }
+  },
+  "records": [
+    {
+      "id": "spanish-editorial-intermedio-0",
+      "content_hash": "949b7187ba6911ab12e1e3281bb660ffbb066a1fe2f87364a43c61cc34bb76d8",
+      "prompt": "El comité aprobó la propuesta, aunque dos integrantes pidieron aplazarla. ¿Qué reescritura conserva la relación entre los hechos?",
+      "answer": "A pesar de la petición de aplazamiento de dos integrantes, el comité aprobó la propuesta.",
+      "options": [
+        "A pesar de la petición de aplazamiento de dos integrantes, el comité aprobó la propuesta.",
+        "El comité aprobó la propuesta porque dos integrantes pidieron aplazarla.",
+        "El comité aprobó la propuesta para que dos integrantes pidieran aplazarla.",
+        "El comité aprobó la propuesta después de que los integrantes retiraron su petición."
+      ],
+      "solution": "La petición de aplazamiento constituye una dificultad que no impidió la aprobación.",
+      "feedback": [
+        "Convierte una circunstancia adversa en causa.",
+        "Convierte la petición en finalidad de la aprobación.",
+        "Añade el retiro de la petición, que no se afirma."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Gramática y semántica / Categorías gramaticales; Relación concesiva: dos peticiones de aplazar no impiden la aprobación.",
+      "B": "Relación concesiva: dos peticiones de aplazar no impiden la aprobación.",
+      "C": "Causa, finalidad y secuencia alteran la relación; la concesión preserva ambos hechos.",
+      "F": {
+        "score": 3,
+        "reason": "Compara cuatro reescrituras y mantiene relación y agentes."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-0",
+        "content_hash": "949b7187ba6911ab12e1e3281bb660ffbb066a1fe2f87364a43c61cc34bb76d8",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-1",
+      "content_hash": "af1c1c4897d6d3f5958d73fbd23555997a9d57a37702d3806ce7888d2272cc16",
+      "prompt": "En una reunión tensa, Elena respondió con argumentos y evitó tanto las acusaciones como las promesas excesivas. El acta calificó su intervención de mesurada. ¿Qué rasgo se destaca?",
+      "answer": "Que mantuvo la proporción y el control al expresar su postura.",
+      "options": [
+        "Que fue conciliadora y logró un acuerdo entre todos.",
+        "Que fue minuciosa y presentó todos los datos.",
+        "Que fue cautelosa y evitó expresar una postura.",
+        "Que mantuvo la proporción y el control al expresar su postura."
+      ],
+      "solution": "Mesurada describe moderación en lo dicho, no el éxito de una negociación ni la omisión de una postura.",
+      "feedback": [
+        "El texto describe cómo se expresó Elena, pero no indica que la reunión concluyera con un acuerdo.",
+        "Argumentar no implica exhaustividad.",
+        "Sí respondió con argumentos y expresó una postura."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Gramática y semántica / Sinónimos y antónimos; Mesurada indica moderación en una intervención con argumentos y sin excesos.",
+      "B": "Mesurada indica moderación en una intervención con argumentos y sin excesos.",
+      "C": "Acuerdo, exhaustividad y omisión de postura son inferencias no sustentadas, distintas de moderación.",
+      "F": {
+        "score": 3,
+        "reason": "Integra dos evidencias de conducta y distingue rasgos próximos."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-1",
+        "content_hash": "af1c1c4897d6d3f5958d73fbd23555997a9d57a37702d3806ce7888d2272cc16",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-3",
+      "content_hash": "045aefdec9efcb825b5f27bb308ac9acd7c73323233366f2d1b2a2ad9ed1888c",
+      "prompt": "Corrige exclusivamente las discordancias nominales de «Las coordinadoras entregaron sus informe técnicos a las nueva asesoras», sin cambiar referentes ni cantidades.",
+      "answer": "Las coordinadoras entregaron sus informes técnicos a las nuevas asesoras.",
+      "options": [
+        "Las coordinadoras entregaron su informe técnico a las nuevas asesoras.",
+        "Las coordinadoras entregaron sus informes técnicos a las nuevas asesoras.",
+        "Las coordinadoras entregaron sus informes técnicos a la nueva asesora.",
+        "Las coordinadoras entregaron sus informes técnico a las nuevas asesoras."
+      ],
+      "solution": "El posesivo sus, el adjetivo técnicos y el artículo las indican plurales; deben concordar informes técnicos y nuevas asesoras.",
+      "feedback": [
+        "Cambia el número de informes a singular.",
+        "Cambia el número de asesoras a singular, pese al artículo plural «las» del original.",
+        "El adjetivo técnico queda en singular."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Gramática y semántica / Morfosintaxis; Sus, técnicos y las fijan plural; informes y nuevas deben concordar.",
+      "B": "Sus, técnicos y las fijan plural; informes y nuevas deben concordar.",
+      "C": "Los errores cambian número del informe, número de asesoras o concordancia adjetival.",
+      "F": {
+        "score": 3,
+        "reason": "Debe preservar dos referentes plurales mientras corrige dos discordancias."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-3",
+        "content_hash": "045aefdec9efcb825b5f27bb308ac9acd7c73323233366f2d1b2a2ad9ed1888c",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-4",
+      "content_hash": "9dec73bbcd2df0d2e99f68293511823501fd7e1adb375957d37485bfa033c4be",
+      "prompt": "Un informe comparó dos grupos: quienes eligieron asistir a un taller obtuvieron mejores notas; no se controlaron sus notas anteriores. ¿Qué versión conserva el hallazgo sin atribuir causalidad?",
+      "answer": "Los asistentes obtuvieron mejores notas; el diseño no permite atribuir la diferencia al taller.",
+      "options": [
+        "Los asistentes obtuvieron mejores notas; el diseño no permite atribuir la diferencia al taller.",
+        "El taller favoreció las notas, aunque no se conoce el tamaño exacto de su efecto.",
+        "Las notas anteriores explican la diferencia entre los grupos, aunque no se midieron.",
+        "Los grupos obtuvieron notas distintas, por lo que el taller no produjo mejoras."
+      ],
+      "solution": "La comparación registra asociación; la autoselección y las notas iniciales no controladas impiden identificar un efecto causal.",
+      "feedback": [
+        "Da por establecido un efecto causal.",
+        "Atribuye causa a una variable no medida.",
+        "Tampoco puede concluirse ausencia de efecto."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Redacción / Corrección; La diferencia observada no identifica efecto causal por selección voluntaria y falta de línea base.",
+      "B": "La diferencia observada no identifica efecto causal por selección voluntaria y falta de línea base.",
+      "C": "Tres inferencias distintas exceden la evidencia: efecto, causa alternativa no medida y ausencia de efecto.",
+      "F": {
+        "score": 3,
+        "reason": "Distingue hallazgo y límites de diseño; requiere conservar ambos."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-4",
+        "content_hash": "9dec73bbcd2df0d2e99f68293511823501fd7e1adb375957d37485bfa033c4be",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-6",
+      "content_hash": "5d3900cca6cd3d1aaced0606b796beea128d883c7dec97eda490456d772cfad4",
+      "prompt": "Una columna propone ampliar las ciclovías: muestra menos congestión en dos avenidas, reconoce costos de mantenimiento y plantea un presupuesto gradual. ¿Qué cierre integra la tesis y su límite?",
+      "answer": "Conviene ampliar gradualmente las ciclovías, aprovechando la reducción observada de congestión y previendo su mantenimiento.",
+      "options": [
+        "La menor congestión justifica construir ciclovías en todas las avenidas de inmediato.",
+        "El mantenimiento requiere presupuesto, por lo que conviene evaluar sus costos sin decidir sobre la ampliación.",
+        "Conviene ampliar gradualmente las ciclovías, aprovechando la reducción observada de congestión y previendo su mantenimiento.",
+        "Conviene reducir el presupuesto de mantenimiento para construir más ciclovías."
+      ],
+      "solution": "El cierre debe conservar ampliación, evidencia localizada y respuesta al costo: gradualidad con mantenimiento.",
+      "feedback": [
+        "Extrapola dos avenidas y elimina gradualidad.",
+        "Conserva el costo, pero abandona la tesis y la evidencia.",
+        "Propone recorte no argumentado y contradice el límite."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Redacción / Organización textual; El cierre debe integrar ampliación gradual, evidencia localizada y costos de mantenimiento.",
+      "B": "El cierre debe integrar ampliación gradual, evidencia localizada y costos de mantenimiento.",
+      "C": "Generalización inmediata, abandono de tesis y recorte no propuesto pierden componentes diferentes.",
+      "F": {
+        "score": 3,
+        "reason": "Integra tres partes de un argumento y controla alcance."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-6",
+        "content_hash": "5d3900cca6cd3d1aaced0606b796beea128d883c7dec97eda490456d772cfad4",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-8",
+      "content_hash": "23e0362821308ba0961a5bb099d98fbbfdd04b0a3dc217515a75ba5bbf54d850",
+      "prompt": "Lee: «[Se apaga la lámpara. Mara se acerca a la puerta.] MARA: ¿Volverás? LUIS: Cuando termine la lluvia». Aunque hay imágenes poéticas en otras intervenciones, ¿qué rasgo organiza principalmente el fragmento?",
+      "answer": "Acciones representables indicadas por acotaciones y diálogo directo.",
+      "options": [
+        "Acciones representables indicadas por acotaciones y diálogo directo.",
+        "Una voz que relata retrospectivamente los hechos de los personajes.",
+        "Una voz lírica que organiza el texto mediante la expresión de sentimientos.",
+        "Un intercambio de testimonios organizado para documentar un hecho histórico."
+      ],
+      "solution": "Las acotaciones en presente y las intervenciones con nombre permiten representar acciones sin un narrador organizador.",
+      "feedback": [
+        "No aparece un narrador retrospectivo.",
+        "La posible expresividad no sustituye la organización dramática.",
+        "No hay propósito documental ni testimonio identificado."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Literatura / Géneros literarios; Acotaciones y diálogo directo organizan acciones representables; la imagen poética no cambia el rasgo dominante.",
+      "B": "Acotaciones y diálogo directo organizan acciones representables; la imagen poética no cambia el rasgo dominante.",
+      "C": "Narración, lirismo y testimonio representan organizaciones distintas y no sustentadas.",
+      "F": {
+        "score": 2,
+        "reason": "El formato escénico exhibe la clave de modo demasiado directo; falta contraste textual más sustancial."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-8",
+        "content_hash": "23e0362821308ba0961a5bb099d98fbbfdd04b0a3dc217515a75ba5bbf54d850",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-9",
+      "content_hash": "793fa3ea2c4311cd71cd52e52f9f6ee18b65aa5f32e7985eb2f56fb6ff56f598",
+      "prompt": "La investigadora afirmó inicialmente que el programa beneficiaba a todos los participantes. Al hallar mejoras solo en un grupo, matizó su conclusión. ¿Qué cambio expresa ese verbo?",
+      "answer": "Limitó la conclusión a las condiciones y participantes respaldados por los datos.",
+      "options": [
+        "Conservó la afirmación general y añadió un ejemplo del grupo favorecido.",
+        "Sustituyó la conclusión por otra sobre un tema no investigado.",
+        "Declaró que ningún participante podía beneficiarse.",
+        "Limitó la conclusión a las condiciones y participantes respaldados por los datos."
+      ],
+      "solution": "Matizar implica precisar el alcance; los resultados parciales no justifican una afirmación universal ni su negación total.",
+      "feedback": [
+        "Mantiene la generalización que debía limitarse.",
+        "No hay cambio de objeto de investigación.",
+        "Niega incluso el beneficio observado."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Comprensión lectora / Vocabulario en contexto; La mejora en un solo grupo obliga a limitar el alcance universal de la conclusión.",
+      "B": "La mejora en un solo grupo obliga a limitar el alcance universal de la conclusión.",
+      "C": "Generalización intacta, tema nuevo y negación total alteran el alcance de maneras distintas.",
+      "F": {
+        "score": 2,
+        "reason": "El contraste todos/solo un grupo hace inmediata la elección; las alternativas extremas reducen demanda."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-9",
+        "content_hash": "793fa3ea2c4311cd71cd52e52f9f6ee18b65aa5f32e7985eb2f56fb6ff56f598",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-10",
+      "content_hash": "cf39252e0b14bbcefb5f5837385e3bde6b40de995ff6e6835ba48b700882e63d",
+      "prompt": "Un catálogo clasifica «aves → aves migratorias → golondrinas migratorias». ¿Qué relación se mantiene entre cada término y el que le sigue?",
+      "answer": "El segundo es una categoría incluida en la extensión del primero.",
+      "options": [
+        "El segundo es siempre una parte física del primero.",
+        "Cada par designa categorías mutuamente excluyentes.",
+        "El segundo es una categoría incluida en la extensión del primero.",
+        "El primero designa un caso particular del segundo."
+      ],
+      "solution": "Cada término posterior delimita un subconjunto de individuos del anterior; se trata de inclusión semántica, no relación parte-todo.",
+      "feedback": [
+        "Una categoría no es un componente físico de otra.",
+        "Las aves migratorias son también aves: las categorías comparten miembros y no son mutuamente excluyentes.",
+        "Invierte la dirección de inclusión."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Gramática y semántica / Hiperonimia; Las golondrinas migratorias son un subconjunto de aves migratorias y estas de aves.",
+      "B": "Las golondrinas migratorias son un subconjunto de aves migratorias y estas de aves.",
+      "C": "Parte-todo, exclusión e inversión de inclusión son errores conceptuales diferentes.",
+      "F": {
+        "score": 2,
+        "reason": "La cadena ya representa explícitamente la inclusión; falta inferir una jerarquía a partir de propiedades."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-10",
+        "content_hash": "cf39252e0b14bbcefb5f5837385e3bde6b40de995ff6e6835ba48b700882e63d",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-intermedio-11",
+      "content_hash": "6d30ae7b7d9ca871042374a1b2353e8694fc4db6967570bbb04a9877ea75778b",
+      "prompt": "Revisa «La comisión aprobó por unanimidad la propuesta con el voto favorable de todos sus miembros». ¿Qué versión elimina redundancia y mantiene el alcance de la decisión?",
+      "answer": "La comisión aprobó por unanimidad la propuesta.",
+      "options": [
+        "La comisión aprobó la propuesta con mayoría suficiente.",
+        "La comisión aprobó por unanimidad la propuesta.",
+        "La comisión votó unánimemente sobre la propuesta.",
+        "La propuesta recibió votos favorables de la comisión."
+      ],
+      "solution": "Aprobó por unanimidad conserva decisión positiva y totalidad de votos; la última cláusula original repite esa información.",
+      "feedback": [
+        "Mayoría no garantiza unanimidad.",
+        "No especifica si la decisión fue favorable.",
+        "No garantiza que todos votaran a favor."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Redacción / Elisión y adición; Aprobó por unanimidad conserva decisión positiva y totalidad de votos.",
+      "B": "Aprobó por unanimidad conserva decisión positiva y totalidad de votos.",
+      "C": "Mayoría, voto sin resultado y votos favorables sin unanimidad pierden contenido distinto.",
+      "F": {
+        "score": 3,
+        "reason": "Compara equivalencia informativa y elimina redundancia sin perder dos datos."
+      },
+      "browser": {
+        "id": "spanish-editorial-intermedio-11",
+        "content_hash": "6d30ae7b7d9ca871042374a1b2353e8694fc4db6967570bbb04a9877ea75778b",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-avanzado-14",
+      "content_hash": "667d720b6aa7496f1a09b86ab77b465f64c35aae8a7837e72b905e09f7b5003e",
+      "prompt": "Un estudio registra durante tres meses que estudiantes que usan fichas de repaso recuerdan más conceptos. La elección del método fue voluntaria; no se midió conocimiento inicial. ¿Qué título conserva tanto el hallazgo como el alcance del diseño?",
+      "answer": "Asociación entre uso voluntario de fichas y recuerdo de conceptos en una observación de tres meses.",
+      "options": [
+        "Efecto de las fichas de repaso en la memoria durante tres meses.",
+        "Comparación de métodos de estudio según el conocimiento inicial.",
+        "Asociación entre uso voluntario de fichas y recuerdo de conceptos en una observación de tres meses.",
+        "Predicción del rendimiento futuro mediante la frecuencia de uso de fichas."
+      ],
+      "solution": "El estudio es observacional, tiene autoselección y duración definida; no identifica causalidad, conocimiento inicial ni predicción futura.",
+      "feedback": [
+        "Efecto supone identificación causal que el diseño no permite.",
+        "El conocimiento inicial no se midió.",
+        "No se evaluó rendimiento futuro."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Redacción / Corrección; El título debe preservar observación de tres meses, asociación y elección voluntaria, sin causalidad.",
+      "B": "El título debe preservar observación de tres meses, asociación y elección voluntaria, sin causalidad.",
+      "C": "Efecto, comparación por un dato ausente y predicción futura no están sustentados.",
+      "F": {
+        "score": 3,
+        "reason": "Integra tiempo, tipo de diseño, resultado y límites de inferencia."
+      },
+      "browser": {
+        "id": "spanish-editorial-avanzado-14",
+        "content_hash": "667d720b6aa7496f1a09b86ab77b465f64c35aae8a7837e72b905e09f7b5003e",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-avanzado-15",
+      "content_hash": "3cfeaaceab9f780a1329c1f0f71503a96ededb4e8389aa1dbe2a2d8bd603b7a1",
+      "prompt": "Tesis: «Conviene mantener abierto el comedor escolar en las vacaciones». Desarrollo: veinte familias solicitan el servicio; el costo estimado solo permite abrir dos días por semana; se propone coordinar turnos. Borrador de cierre: «Por tanto, debe abrir diariamente todo el año». ¿Qué edición conserva la tesis con una conclusión proporcionada?",
+      "answer": "Abrir dos días por semana en vacaciones con turnos coordinados y evaluar la demanda antes de ampliar.",
+      "options": [
+        "Mantener el cierre diario, pero omitir la estimación del costo.",
+        "Abrir dos días por semana en vacaciones con turnos coordinados y evaluar la demanda antes de ampliar.",
+        "Sustituir la tesis por la apertura diaria y presentar las solicitudes como prueba de capacidad.",
+        "Limitar el cierre a la cifra de solicitudes y dejar sin respuesta la propuesta de apertura."
+      ],
+      "solution": "La recomendación debe responder a la demanda y al límite de recursos: apertura parcial en vacaciones, con turnos y evaluación.",
+      "feedback": [
+        "Ocultar el límite no sostiene la conclusión.",
+        "La demanda no prueba capacidad para abrir diariamente.",
+        "Resume un dato pero no resuelve la tesis."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Redacción / Organización textual; Apertura vacacional dos días y turnos atiende tesis, demanda y restricción de presupuesto.",
+      "B": "Apertura vacacional dos días y turnos atiende tesis, demanda y restricción de presupuesto.",
+      "C": "Omitir presupuesto, cambiar tesis y enumerar solicitudes sin cierre fallan por causas distintas.",
+      "F": {
+        "score": 3,
+        "reason": "Evalúa la coherencia de una recomendación frente a tesis, evidencia y restricciones."
+      },
+      "browser": {
+        "id": "spanish-editorial-avanzado-15",
+        "content_hash": "3cfeaaceab9f780a1329c1f0f71503a96ededb4e8389aa1dbe2a2d8bd603b7a1",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-avanzado-16",
+      "content_hash": "200403f00e1dfaf6df0cb98f406ead9a9186d462bb23101a55c07dd96296065c",
+      "prompt": "En «El puerto bostezó al amanecer; las grúas eran brazos de hierro que levantaban el día», ¿qué análisis distingue las figuras y su función?",
+      "answer": "Bostezó personifica el puerto; brazos de hierro establece una metáfora que presenta las grúas como extremidades de trabajo.",
+      "options": [
+        "Bostezó personifica el puerto; brazos de hierro establece una metáfora que presenta las grúas como extremidades de trabajo.",
+        "Bostezó es una hipérbole de tamaño; brazos de hierro constituye una comparación explícita por nexo.",
+        "Ambas expresiones son comparaciones explícitas porque se refieren a actividades humanas.",
+        "Ambas expresiones son descripciones literales de las grúas y de la jornada."
+      ],
+      "solution": "Bostezar atribuye al puerto una acción animada; identificar grúas con brazos establece una metáfora sin nexo explícito.",
+      "feedback": [
+        "No hay exageración cuantitativa ni nexo comparativo.",
+        "No aparece como ni otro nexo explícito.",
+        "El puerto no bosteza literalmente y las grúas no son brazos humanos."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Literatura / Figuras retóricas; Bostezó atribuye acción animada al puerto; brazos de hierro identifica grúas con brazos sin nexo comparativo.",
+      "B": "Bostezó atribuye acción animada al puerto; brazos de hierro identifica grúas con brazos sin nexo comparativo.",
+      "C": "Hipérbole, comparación explícita y descripción literal no corresponden a las dos figuras coexistentes.",
+      "F": {
+        "score": 2,
+        "reason": "El reconocimiento de dos figuras convencionales en una sola frase no demuestra análisis avanzado de función en un texto."
+      },
+      "browser": {
+        "id": "spanish-editorial-avanzado-16",
+        "content_hash": "200403f00e1dfaf6df0cb98f406ead9a9186d462bb23101a55c07dd96296065c",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-avanzado-18",
+      "content_hash": "773c28a94b013f1e4201a6e424f47c00c39eb73ae4ecaa17de61f8a7e98cb00c",
+      "prompt": "El comité podía modificar el calendario y renegociar el presupuesto, pero la inspección de seguridad era insoslayable: sin ella no se autorizaba la obra. ¿Qué paráfrasis conserva la diferencia entre las tres condiciones?",
+      "answer": "La inspección era un requisito ineludible, mientras calendario y presupuesto admitían cambios.",
+      "options": [
+        "La inspección era urgente, aunque podía omitirse si se ajustaba el calendario.",
+        "La inspección era preferible, pero podía sustituirse por una revisión del presupuesto.",
+        "La inspección era un requisito ineludible, mientras calendario y presupuesto admitían cambios.",
+        "La inspección era difícil de realizar, del mismo modo que los ajustes del calendario."
+      ],
+      "solution": "Insoslayable significa que no puede eludirse; el contraste indica obligatoriedad de la inspección y flexibilidad de los otros aspectos.",
+      "feedback": [
+        "Confunde urgencia con obligación y permite omisión.",
+        "La presenta como preferencia reemplazable.",
+        "Confunde necesidad con dificultad de ejecución."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Gramática y semántica / Sinónimos y antónimos; Sin inspección no hay autorización; insoslayable expresa requisito ineludible, no dificultad ni urgencia.",
+      "B": "Sin inspección no hay autorización; insoslayable expresa requisito ineludible, no dificultad ni urgencia.",
+      "C": "Urgente, preferible y difícil alteran modalidades distintas frente al requisito.",
+      "F": {
+        "score": 2,
+        "reason": "El enunciado define prácticamente el término mediante sin ella no se autorizaba; falta inferencia menos explícita."
+      },
+      "browser": {
+        "id": "spanish-editorial-avanzado-18",
+        "content_hash": "773c28a94b013f1e4201a6e424f47c00c39eb73ae4ecaa17de61f8a7e98cb00c",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "spanish-editorial-avanzado-19",
+      "content_hash": "6c17bf41fc0f4e0200e00f77e2e0eb62ef070700f59f233498c99f3b9f0dacca",
+      "prompt": "El equipo presenta una estimación de población construida con registros parciales y la califica de provisional hasta contrastarla con el censo. ¿Qué interpretación respeta el alcance de provisional sin descalificar el método?",
+      "answer": "La estimación tiene fundamento disponible, pero su valor puede revisarse cuando se complete el contraste.",
+      "options": [
+        "La estimación debe descartarse porque cualquier dato parcial es inválido.",
+        "La estimación tiene fundamento disponible, pero su valor puede revisarse cuando se complete el contraste.",
+        "La estimación debe conservarse sin cambios para mantener consistencia con los registros iniciales.",
+        "La estimación solo cambiará si el censo utiliza exactamente los mismos registros."
+      ],
+      "solution": "Provisional indica revisabilidad: la estimación puede ser metodológicamente útil aun con evidencia incompleta.",
+      "feedback": [
+        "Confunde limitación con invalidez automática.",
+        "Niega la posibilidad de revisión explícita.",
+        "Impone una condición de identidad de fuentes no indicada."
+      ],
+      "page": 5,
+      "A": "Guía PHUMA UNAH 2026 p. 5: Comprensión lectora / Vocabulario en contexto; Provisional permite revisión tras contraste; registros parciales no implican invalidez del método.",
+      "B": "Provisional permite revisión tras contraste; registros parciales no implican invalidez del método.",
+      "C": "Descartar, congelar y condicionar a identidad de registros son tres inferencias injustificadas.",
+      "F": {
+        "score": 2,
+        "reason": "La condición hasta contrastarla revela la revisabilidad; falta comparar usos con consecuencias menos directas."
+      },
+      "browser": {
+        "id": "spanish-editorial-avanzado-19",
+        "content_hash": "6c17bf41fc0f4e0200e00f77e2e0eb62ef070700f59f233498c99f3b9f0dacca",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-3",
+      "content_hash": "a3b3a747e48782948cf873f7aed3fe8c578d2d437a6b6911237529e5aa63cf58",
+      "prompt": "Tras una lluvia, dos estaciones registran nitratos: aguas arriba de cultivos 2→3 mg/L y aguas abajo 2→9 mg/L. También hay una descarga doméstica entre ellas. ¿Qué hipótesis y verificación son coherentes?",
+      "answer": "La escorrentía agrícola puede contribuir; se deben muestrear por separado la descarga y el drenaje agrícola.",
+      "options": [
+        "La descarga doméstica es la fuente principal; basta medir otra vez aguas arriba.",
+        "La escorrentía agrícola puede contribuir; se deben muestrear por separado la descarga y el drenaje agrícola.",
+        "El aumento aguas arriba explica todo el aumento aguas abajo; basta comparar los valores iniciales.",
+        "La concentración confirma una única fuente agrícola; se debe medir solo el caudal aguas abajo."
+      ],
+      "solution": "El incremento diferencial es compatible con entradas intermedias, pero no discrimina cultivos y descarga. Muestrear ambos aportes permite contrastar fuentes.",
+      "feedback": [
+        "Atribuye predominio sin separar aportes y el muestreo propuesto no lo prueba.",
+        "El incremento aguas arriba es 1 mg/L frente a 7 aguas abajo; no basta.",
+        "Confunde asociación espacial con fuente única."
+      ],
+      "page": 9,
+      "A": "Guía PHUMA UNAH 2026 p. 9: Química / Contaminación y agroquímicos; El aumento diferencial entre estaciones permite hipótesis de aportes intermedios; separar muestras de ambos aportes discrimina fuentes.",
+      "B": "El aumento diferencial entre estaciones permite hipótesis de aportes intermedios; separar muestras de ambos aportes discrimina fuentes.",
+      "C": "Atribución doméstica sin prueba, extrapolación de aguas arriba y fuente agrícola única son inferencias distintas.",
+      "F": {
+        "score": 3,
+        "reason": "Integra dos pares de mediciones, fuente alternativa y diseño de contraste."
+      },
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-3",
+        "content_hash": "a3b3a747e48782948cf873f7aed3fe8c578d2d437a6b6911237529e5aa63cf58",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-5",
+      "content_hash": "f863bd8928038f1fe5f726bd45512aa4ee53a2d9552f3ac64334810e75526cc7",
+      "prompt": "En cuatro modelos alveolares el área y el espesor relativos son A: 2 y 2, B: 1 y 0,5, C: 3 y 3, D: 3 y 0,5. Con igual gradiente y difusividad, ¿qué modelo tiene mayor tasa de difusión?",
+      "answer": "D, porque maximiza el cociente área/espesor.",
+      "options": [
+        "A, porque duplica la superficie.",
+        "B, porque su barrera es más delgada que la de A.",
+        "C, porque tiene el área máxima.",
+        "D, porque maximiza el cociente área/espesor."
+      ],
+      "solution": "La tasa es proporcional a área/espesor: A=1, B=2, C=1 y D=6; D ofrece el mayor cociente.",
+      "feedback": [
+        "Ignora que el espesor también se duplica.",
+        "B mejora el cociente, pero D tiene igual espesor y área triple.",
+        "C tiene área grande y barrera igualmente gruesa."
+      ],
+      "page": 8,
+      "A": "Guía PHUMA UNAH 2026 p. 8: Biología / Cuerpo humano; A igual gradiente y difusividad, área/espesor: 1,2,1,6; D maximiza 6.",
+      "B": "A igual gradiente y difusividad, área/espesor: 1,2,1,6; D maximiza 6.",
+      "C": "Área aislada, espesor aislado y área máxima sin considerar espesor son criterios parciales.",
+      "F": {
+        "score": 3,
+        "reason": "Compara cuatro razones con dos variables y condiciones controladas."
+      },
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-5",
+        "content_hash": "f863bd8928038f1fe5f726bd45512aa4ee53a2d9552f3ac64334810e75526cc7",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-16",
+      "content_hash": "34acf5f8fad7cdcc5c652ae7b42a30936ae2d04e81d5f691051efd6b4526ad38",
+      "prompt": "Un carro de 4 kg pasa de 2 a 6 m/s mientras una fuerza de tracción realiza 90 J de trabajo. Solo la tracción y el rozamiento realizan trabajo. ¿Cuánto trabajo realiza el rozamiento?",
+      "answer": "−26 J",
+      "options": [
+        "−26 J",
+        "64 J",
+        "−58 J",
+        "26 J"
+      ],
+      "solution": "El cambio de energía cinética es ½·4·(36−4)=64 J. Como Wneto=90+Wrozamiento, Wrozamiento=64−90=−26 J.",
+      "feedback": [
+        "Confunde trabajo neto con trabajo del rozamiento.",
+        "Usa ½·4·(6−2)²=32 J en lugar de la diferencia de cuadrados.",
+        "Invierte el signo del trabajo del rozamiento."
+      ],
+      "page": 9,
+      "A": "Guía PHUMA UNAH 2026 p. 9: Física / Trabajo mecánico; ΔK=4/2×(36−4)=64 J; trabajo de rozamiento=64−90=−26 J.",
+      "B": "ΔK=4/2×(36−4)=64 J; trabajo de rozamiento=64−90=−26 J.",
+      "C": "64 confunde trabajo neto; −58 usa cuadrado de diferencia; 26 invierte signo.",
+      "F": {
+        "score": 3,
+        "reason": "Integra teorema trabajo-energía, composición de trabajos y signo."
+      },
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-16",
+        "content_hash": "34acf5f8fad7cdcc5c652ae7b42a30936ae2d04e81d5f691051efd6b4526ad38",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      },
+      "semantic_status": "REVIEW"
+    }
+  ],
+  "summary": {
+    "reviewed": 17,
+    "criteria_decisions": 119,
+    "f_insufficient": 6,
+    "new_pass": 0
+  },
+  "limits": "G not complete; intermedio-4 and avanzado-14 share observational-causality decision and require material diversity review. No transfer of predecessor receipts; no teacher or empirical validation."
+}
