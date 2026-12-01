@@ -14,3 +14,19 @@ test('solo etapas presentes y PASS permiten cierre',()=>{
  assert.equal(evaluate([{stage:'a',status:'SKIP'}],['a']).ok,false);
  assert.equal(evaluate([{stage:'a',status:'NOT_APPLICABLE'}],['a']).ok,false);
 });
+
+import {readFileSync} from 'node:fs';
+test('CI usa una sola invocacion del runner nativo y conserva los siete controles',()=>{
+ const calls=[];
+ const report=run({execute:(cmd,args)=>{calls.push([cmd,...args].join(' '));return {status:0,stdout:'',stderr:''}}});
+ assert.equal(report.ok,true);
+ assert.deepEqual(report.results.map(x=>x.stage),['syntax','tests','coverage','quality','games','inventory','build']);
+ assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run build']);
+ const workflow=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+ const commands=workflow.split('\n').filter(x=>x.trim().startsWith('run:')).map(x=>x.trim().slice(4).trim());
+ assert.equal(commands.filter(x=>x==='npm run qa:m0').length,1);
+ assert.equal(commands.filter(x=>calls.includes(x)||x==='npm run audit:m0'||x==='npm run check:m1').length,0);
+ assert.ok(commands.includes('node scripts/phuma-pair-baseline.mjs'));
+ const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ assert.ok(pkg.scripts.build.includes('npm run check:m1'));
+});
