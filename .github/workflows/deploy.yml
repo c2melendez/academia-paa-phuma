@@ -49,6 +49,16 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/run-adm-browser-cohorts.mjs
+      - name: Execute R116 successor cohort in isolated browser projection
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-adm-r121-candidate-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-r121-browser-h
+          path: reports/adm-r121-browser-h.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
