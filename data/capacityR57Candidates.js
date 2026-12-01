@@ -60,15 +60,15 @@ const rows=[
   "b05",
   "Toma de decisiones",
   "Resolución de problemas",
-  "Una tarea tiene tres pasos: medir, cortar y unir. ¿Cuál debe realizarse antes de cortar para obtener el tamaño solicitado?",
-  "Medir la pieza",
-  "Unir las piezas",
-  "Guardar la regla",
-  "Pintar el producto terminado",
-  "Medir establece la dimensión que orienta el corte.",
-  "Unir se realiza después del corte.",
-  "Guardar la regla no determina dimensiones.",
-  "Pintar no sustituye la medición."
+  "Un equipo debe preparar una pieza de 24 cm con margen de 2 cm para el ensamble. Tiene una pieza sin marca y una guía de corte. ¿Qué acción debe completar antes de decidir dónde cortar?",
+  "Medir la pieza y marcar los 24 cm más el margen indicado",
+  "Marcar 24 cm sin considerar el margen",
+  "Usar la guía de otra pieza sin comprobar dimensiones",
+  "Reservar el margen después de cortar",
+  "La medición y la marca de 26 cm incorporan la dimensión útil y el margen antes del corte irreversible.",
+  "La marca de 24 cm deja fuera el margen exigido.",
+  "Una guía ajena no asegura que las dimensiones coincidan.",
+  "Una vez cortada la pieza, el margen faltante puede no recuperarse."
  ],
  [
   "b06",
@@ -200,15 +200,15 @@ const rows=[
   "b15",
   "Autogestión",
   "Regulación emocional",
-  "Sientes frustración después de no lograr encajar dos piezas de un rompecabezas. ¿Qué acción permite retomar la tarea sin dañarlas?",
+  "Tras varios intentos de encajar dos piezas, notas que estás aumentando la presión sin examinar sus bordes. El objetivo es continuar sin dañar las piezas. ¿Qué acción atiende tanto la frustración como el problema de ajuste?",
   "Hacer una pausa breve y comprobar la forma de las piezas",
-  "Forzar las piezas hasta romperlas",
-  "Lanzarlas lejos",
-  "Arrugar las instrucciones",
-  "La pausa permite recuperar atención y revisar el ajuste.",
-  "Forzar puede dañar el material.",
-  "Lanzar piezas dificulta continuar.",
-  "Dañar instrucciones elimina información útil."
+  "Seguir intentando con la misma orientación y presión moderada",
+  "Cambiar de pieza sin comprobar por qué no encaja",
+  "Pedir que alguien termine el rompecabezas sin participar",
+  "La pausa ayuda a regular la reacción y examinar la forma permite comprobar la causa del ajuste.",
+  "Reducir presión puede ayudar, pero repetir la orientación sin verificar no aborda la causa.",
+  "Cambiar de pieza puede ser útil después de comprobar el ajuste; aquí omite esa comprobación.",
+  "Delegar toda la tarea no permite practicar la regulación y resolución propias."
  ],
  [
   "b16",
@@ -270,15 +270,15 @@ const rows=[
   "b20",
   "Convivencia",
   "Colaboración",
-  "Para presentar un mural, una persona sostiene el papel y otra pega las imágenes. ¿Qué acción ayuda a coordinar ambas tareas?",
+  "Para montar un mural, una persona sostiene el papel y otra alinea una imagen con una marca. El papel debe desplazarse antes de fijar la imagen. ¿Qué acción minimiza el desajuste entre ambas tareas?",
   "Avisar antes de mover el papel mientras se pega una imagen",
-  "Moverlo sin aviso cuando comienza el pegado",
-  "Pegar las imágenes sin mirar el papel",
-  "Soltarlo antes de que la otra persona termine",
-  "Avisar permite sincronizar acciones dependientes.",
-  "Mover sin aviso dificulta el pegado.",
-  "No observar el papel impide ubicar las imágenes.",
-  "Soltar antes de tiempo interrumpe el trabajo."
+  "Mover el papel lentamente sin avisar, confiando en que se notará",
+  "Avisar después de desplazarlo para que se corrija la posición",
+  "Mantener el papel inmóvil aunque se necesite desplazarlo",
+  "Avisar antes del cambio permite detener la fijación y coordinar la nueva posición.",
+  "La lentitud no garantiza que la otra persona anticipe el cambio.",
+  "Avisar después obliga a corregir un desajuste que pudo evitarse.",
+  "No desplazar el papel incumple la condición de montaje."
  ]
 ];
 export const capacityR57Candidates=rows.map(([slug,topic,subtopic,prompt,right,a,b,c,why,fa,fb,fc],i)=>{
