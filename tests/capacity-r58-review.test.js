@@ -17,3 +17,10 @@ test('R58: reject wrong key, duplicate option, stale source, promotion and missi
  b=mutate();b.records.pop();assert.throws(()=>evaluate(candidateRows,b),/cohort/);
  a=clone();a[0].candidateOnly=false;assert.throws(()=>evaluate(a),/authority/);
 });
+
+test('R59: reviewed source blobs alone cannot authorize a mutated in-memory candidate',()=>{
+ for(const mutate of [q=>{q.prompt+=' ¿En otra situación?';},q=>{q.optionExplanations[(q.correct+1)%4]+=' Alteración.';},q=>{q.explanation+=' Alteración.';q.optionExplanations[q.correct]=q.explanation;},q=>{q.level=q.level==='basico'?'intermedio':'basico';}]){
+  const rows=structuredClone(candidateRows);mutate(rows[0]);assert.throws(()=>evaluate(rows),/candidate content differs from reviewed source/);
+ }
+ assert.equal(evaluate(structuredClone(candidateRows)).reviewed,72);
+});
