@@ -30,7 +30,7 @@ export function preflightFamilies(active,prior,candidates,families,catalog){
    need(text(q.source)&&q.source.includes(f.source_anchor),'missing source anchor');
    need(Array.isArray(w.visible_anchors)&&w.visible_anchors.length>0&&w.visible_anchors.every(a=>text(a)&&q.prompt.includes(a)),'visible decision anchors changed');
    need(q.level==='basico'||q.reasoningDepth===(q.level==='avanzado'?'multi-step':'application'),'depth metadata mismatch');
-   need(Array.isArray(q.options)&&q.options.length===4&&q.options.every(text)&&new Set(q.options.map(norm)).size===4,'invalid distinct options');
+   need(Array.isArray(q.options)&&q.options.length===4&&q.options.every(text)&&new Set(q.options.map(x=>x.normalize('NFKC').replace(/\s+/g,' ').trim())).size===4,'invalid distinct options');
    need(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&text(q.explanation),'invalid key or explanation');
    need(q.optionExplanations&&Object.keys(q.optionExplanations).length===4&&q.options.every((_,i)=>text(q.optionExplanations[i])),'missing option-specific feedback');
    const wrong=q.options.flatMap((_,i)=>i===q.correct?[]:[norm(q.optionExplanations[i])]);
