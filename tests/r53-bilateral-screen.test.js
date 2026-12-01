@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compare,taskHashes,simulatorScope} from '../scripts/phuma-pair-r53-compare.mjs';
+import {compare,taskHashes,simulatorScope,expressionSignals} from '../scripts/phuma-pair-r53-compare.mjs';
 const make=()=>({schema:1,scope:'MAT-ARIT-01',authority:'SCREEN_ONLY_NO_PASS',checkout:'a'.repeat(40),records:Array.from({length:450},(_,i)=>({id:'p'+i,decision:0,...taskHashes('Calcula '+(i+1)+' + 2')}))});
 test('R54 detects exact and structural overlap without granting PASS',()=>{
  const p=make(),sim=[{id:'s1',prompt:'Calcula 1 + 2'},{id:'s2',prompt:'Calcula 999 + 2',candidateOnly:true}];
@@ -19,4 +19,14 @@ test('R54 simulator scope preserves twelve isolated candidates',()=>{
  const rows=simulatorScope();
  assert.equal(rows.filter(q=>q.candidateOnly).length,12);
  assert.ok(rows.some(q=>!q.candidateOnly));
+});
+
+test('R77 compares active symbolic expressions across visible wrappers and fails closed on stale scope',()=>{
+ const p=make();p.bank_revision='ACTIVE_MANIFEST_R64';
+ p.records=p.records.map((r,i)=>({...r,content_sha256:'b'.repeat(64),r64_transfer:i<51,expression_signals:expressionSignals('La expresión '+(i+1)+' × (8 − 3)')}));
+ const result=compare(p,[{id:'s1',prompt:'¿Cuál es el valor de 1×[8-3]?'},{id:'s2',prompt:'Calcula 999 × (8 − 3).',candidateOnly:true}]);
+ assert.equal(result.r64_transfers,51);assert.equal(result.expressionExact.length,1);assert.equal(result.expressionStructural.length,899);assert.equal(result.semantic_pass,0);
+ assert.equal(result.expressionExact[0].play_id,'p0');assert.equal(result.expressionExact[0].sim_id,'s1');
+ const bad={...p,records:p.records.map((r,i)=>i===0?{...r,r64_transfer:false}:r)};
+ assert.throws(()=>compare(bad,[]),/active revision evidence/);
 });
