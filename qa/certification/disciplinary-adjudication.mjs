@@ -415,3 +415,23 @@ export function assessDisciplinary(q,e,review){
  }
  return assessed;
 }
+
+// R125: exact successor review, independent of predecessor assessment.
+const successorFile=new URL('./evidence/ADM-R125-R116-individual.json',import.meta.url);
+export function readSuccessorReview(data=JSON.parse(readFileSync(successorFile)),read=p=>readFileSync(new URL('../../'+p,import.meta.url))){
+ const s=data.source;
+ if(data.authority!=='INDIVIDUAL_SUCCESSOR_REVIEW_NO_PASS'||s.checkout!=='5aa50b6d843d108a5f570dacfd70c65a38dbeb96'||s.run!==46757607793||s.job!==143037350418||s.conclusion!=='success'||data.records.length!==17||new Set(data.records.map(r=>r.id)).size!==17||Object.keys(s.dependencies).length!==40)throw Error('invalid R125 provenance');
+ return {data,rows:new Map(data.records.map(r=>[r.id,r])),current:Object.entries(s.dependencies).every(([p,h])=>blob(read(p))===h)};
+}
+export function assessSuccessor(q,e,review){
+ const r=review.rows.get(q.id);if(!r)return null;
+ if(e.content_hash!==digest(q)||e.check_hash!==fingerprint(q))throw Error('successor live identity drift');
+ if(q.editorialRevision!=='ADM-R116'||r.content_hash!==hash(q)||r.prompt!==q.prompt||r.answer!==q.options[q.correct]||JSON.stringify(r.options)!==JSON.stringify(q.options)||r.solution!==q.explanation)return null;
+ const evidence=[{source:'qa/certification/evidence/ADM-R125-R116-individual.json',content_hash:e.content_hash,browser_content_hash:r.content_hash}];
+ const good=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence,...extra});
+ const result={A:good(r.A),B:good(r.B,{score:4,oracle_status:'VERIFIED'}),C:good(r.C),D:good('Complete textual stimulus: '+r.prompt),F:{status:r.F.score>=3?'ASSESSED_SUFFICIENT':'ASSESSED_INSUFFICIENT',score:r.F.score,reason:r.F.reason,evidence}};
+ const fb=q.options.flatMap((_,i)=>i===q.correct?[]:[distinctOptionFeedback(q,i)]);
+ if(JSON.stringify(fb)===JSON.stringify(r.feedback)&&new Set(fb).size===3&&fb.every(x=>x.length>30))result.E=good(r.solution+' '+fb.join(' | '));
+ const b=r.browser;if(review.current&&b.content_hash===hash(q)&&b.study_paths===4&&b.exam_review_paths===4&&b.H_status==='BROWSER_SUBCHECK_EXECUTED'&&b.checks.length===8)result.H=good('Textual prompt; all four study and four exam/review paths verified with keyboard, focus and causal feedback; no physical-device or screen-reader claim.',{evidence:[...evidence,{checkout:review.data.source.checkout,run:review.data.source.run,job:review.data.source.job}]});
+ return result;
+}
