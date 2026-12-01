@@ -30,3 +30,15 @@ test('R77 compares active symbolic expressions across visible wrappers and fails
  const bad={...p,records:p.records.map((r,i)=>i===0?{...r,r64_transfer:false}:r)};
  assert.throws(()=>compare(bad,[]),/active revision evidence/);
 });
+
+test('R78 preserves shared operands separately from compound expressions',()=>{
+ const p=make();p.bank_revision='ACTIVE_MANIFEST_R64';
+ p.records=p.records.map((r,i)=>({...r,content_sha256:'b'.repeat(64),r64_transfer:i<51,expression_signals:expressionSignals(i===0?'La raíz es 1/2.':i===1?'Saldo −11.':'Calcula '+(i+1)+' × 8 − 3 × 5')}));
+ const result=compare(p,[{id:'fraction',prompt:'Se extrae 1/2 del contenido.'},{id:'signed',prompt:'Saldo inicial −35.'},{id:'compound',prompt:'Calcula 999 × 8 − 3 × 5.'}]);
+ assert.equal(result.signalDetails.length,450);
+ assert.equal(result.signalDetails.filter(x=>x.disposition==='REVIEW_OPERAND_CONTEXT').length,2);
+ assert.equal(result.signalDetails.find(x=>x.sim_id==='fraction').match,'EXACT');
+ assert.equal(result.signalDetails.find(x=>x.sim_id==='signed').match,'STRUCTURAL');
+ assert.equal(result.signalDetails.filter(x=>x.disposition==='REVIEW_COMPOUND').length,448);
+ assert.equal(result.semantic_pass,0);
+});
