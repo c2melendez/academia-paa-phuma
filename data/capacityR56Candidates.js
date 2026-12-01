@@ -474,4 +474,4 @@ function build(row,i,passage){
  const order=[0,1,2,3].map(n=>(n+i)%4), options=[right,a,b,c], feedback=[why,fa,fb,fc];
  return {id:'adm-capacity-r56-'+slug,area,level,topic,subtopic,prompt,options:order.map(n=>options[n]),correct:order.indexOf(0),explanation:why,wrongExplanation:why,optionExplanations:Object.fromEntries(order.map((n,k)=>[k,n===0?why:feedback[n]+' '+why])),source:'Original; catálogo local; calibración y G bilateral pendientes.',calibration:'pedagogical-not-official',reviewStatus:'REVIEW',candidateOnly:true,...(level==='basico'?{}:{reasoningDepth:level==='avanzado'?'multi-step':'applied'}),...(passage?{passage:passage.text,passageTitle:passage.title}: {})};
 }
-export const capacityR56Candidates=[...rows.map((r,i)=>build(r,i)),...passages.flatMap(p=>p.items.map(([slug,subtopic,...rest],i)=>build([slug,'espanol','avanzado','Comprensión lectora',subtopic,...rest],i,p)))];
+export const capacityR56Candidates=[...rows.map((r,i)=>build(r,i)),...passages.flatMap(p=>p.items.map(item=>({item,p}))).map(({item:[slug,subtopic,...rest],p},i)=>build([slug,'espanol','avanzado','Comprensión lectora',subtopic,...rest],i,p))];
