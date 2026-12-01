@@ -20,7 +20,11 @@ function values(q){
  }
  if(p==='¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?')return {target:(1+4)/3,options:q.options.map(optionNumber)};
  if(p==='¿Cuánto vale (−3)^2 − [−(3^2)]?')return {target:18,options:q.options.map(optionNumber)};
- if(p==='¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?')return {target:-8/9,options:q.options.map(optionNumber)};
+ if(p==='¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?'){
+  // Derive each term by multiplication, not by copying the stored key.
+  const exterior=-(2*2)/9, parenthesized=((-2)*(-2))/9;
+  return {target:exterior+parenthesized,options:q.options.map(optionNumber)};
+ }
  if(p==='¿Cuál afirmación sobre signos y potencias es correcta?')return {target:true,options:[false,false,true,false]};
  throw Error('Unsupported candidate stimulus: '+p);
 }
@@ -105,10 +109,18 @@ test('R6: exterior-sign candidate separates exponent scope from a leading minus'
 test('R7: fraction-power candidate preserves the exterior sign',()=>{
  const q=candidates.find(x=>x.id.endsWith('fraction-power-sign'));
  assert.ok(q);
- assert.deepEqual(q.options.map(optionNumber),[0,-4/9,4/9,-8/9]);
- assert.equal(q.correct,3);
- assert.match(q.optionExplanations[0],/signo exterior/);
+ const exterior=-(2*2)/9, parenthesized=((-2)*(-2))/9;
+ assert.ok(exterior<0 && parenthesized>0);
+ const target=exterior+parenthesized;
+ const errors=[exterior,parenthesized,exterior-parenthesized];
+ assert.deepEqual(q.options.map(optionNumber),[target,...errors]);
+ assert.equal(new Set([target,...errors]).size,4);
+ assert.equal(q.correct,q.options.map(optionNumber).indexOf(target));
+ assert.notEqual(q.options.map(optionNumber)[3],target,'former wrong-key mutant');
+ assert.match(q.explanation,/exponente par es positiva/);
  assert.match(q.optionExplanations[1],/omite el segundo término/);
+ assert.match(q.optionExplanations[2],/omite el primer término/);
+ assert.match(q.optionExplanations[3],/producto de dos negativos es positivo/);
  assert.equal(q.candidateOnly,true);
  assert.equal(q.reviewStatus,'REVIEW');
 });

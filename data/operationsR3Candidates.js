@@ -23,8 +23,8 @@ const rows=[
  ["0","−18","15","18"],3,
  ["0 trata ambas expresiones como si fueran la misma; el signo exterior cambia el segundo término.","−18 invierte el orden de la resta: 9 − (−9) suma, no resta.","15 resulta de calcular correctamente el primer cuadrado (9), pero sustituir el segundo 3² por 3×2=6: 9−(−6)=15.","(−3)^2 = 9 y −(3^2) = −9; por tanto 9 − (−9) = 18."],60],
  ["op04-fraction-power-sign","OP-04","intermedio","aplicar signo exterior a potencias fraccionarias","¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?",
- ["0","−4/9","4/9","−8/9"],3,
- ["0 confunde −(2/3)^2 con (−2/3)^2; el signo exterior hace distintos los dos sumandos.","−4/9 omite el segundo término, que también vale −4/9.","4/9 cambia indebidamente el signo exterior de la primera potencia.","Cada cuadrado vale 4/9, pero −(2/3)^2 = −4/9; entonces −4/9 + (−4/9) = −8/9."],60],
+ ["0","−4/9","4/9","−8/9"],0,
+ ["La potencia de base negativa con exponente par es positiva: (−2/3)^2 = 4/9. El signo exterior de −(2/3)^2 da −4/9; ambos sumandos son opuestos y se cancelan.","−4/9 omite el segundo término, que vale 4/9.","4/9 omite el primer término, que vale −4/9.","−8/9 conserva indebidamente el signo negativo de la base al elevarla al cuadrado; el producto de dos negativos es positivo."],60],
  ["op04-exponent-scope-statement","OP-04","basico","reconocer alcance del exponente y signo exterior","¿Cuál afirmación sobre signos y potencias es correcta?",
  ["−2^4 = 16.","(−2)^4 = −16.","−(2^4) = −16.","−(−2)^3 = −8."],2,
  ["Sin paréntesis, la potencia se calcula primero: −2^4 = −(2^4) = −16.","El exponente par hace positivo el resultado: (−2)^4 = 16.","La potencia es 2^4 = 16 y el signo exterior produce −16.","(−2)^3 = −8; el signo exterior cambia ese resultado a 8."],60]
