@@ -332,22 +332,22 @@ export const spanishEditorialQuestions=[
     "subtopic": "Categorías gramaticales",
     "prompt": "En «Solo los investigadores revisaron los documentos», ¿qué reescritura indica que los investigadores revisaron los documentos y no realizaron otras acciones?",
     "options": [
-      "Los investigadores solo revisaron los documentos.",
+      "Los investigadores no hicieron otra cosa que revisar los documentos.",
       "Solo los investigadores revisaron los documentos.",
       "Los investigadores revisaron solo los documentos.",
       "Solo algunos investigadores revisaron los documentos."
     ],
     "correct": 0,
-    "explanation": "«Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción.",
-    "wrongExplanation": "«Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción.",
+    "explanation": "«No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado.",
+    "wrongExplanation": "«No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado.",
     "source": "Reactivo editorial original basado en competencias PAA–PHUMA.",
     "reviewStatus": "REVIEW",
     "reasoningDepth": "multi-step",
     "optionExplanations": {
-      "0": "«Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción.",
-      "1": "Mantiene el foco restrictivo en los investigadores. «Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción.",
-      "2": "Restringe el objeto revisado: los documentos y no otros materiales. «Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción.",
-      "3": "Restringe la cantidad de participantes, no el conjunto de acciones. «Los investigadores solo revisaron los documentos» restringe la acción de revisar en la lectura solicitada; el original restringe quiénes realizaron la acción."
+      "0": "«No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado.",
+      "1": "Restringe quiénes revisaron, no sus otras acciones. «No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado.",
+      "2": "Restringe qué revisaron, no las demás acciones que realizaron. «No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado.",
+      "3": "Restringe la cantidad de investigadores, no las acciones. «No hicieron otra cosa que revisar» excluye otras acciones explícitamente; las demás formulaciones restringen los participantes o el objeto revisado."
     },
     "editorialRevision": "ADM-R92"
   },
@@ -360,7 +360,7 @@ export const spanishEditorialQuestions=[
     "prompt": "Un ensayo afirma que una política redujo costos, y luego que no se midieron sus efectos sociales. ¿Cuál transición evita convertir la falta de datos en prueba de ausencia de efectos?",
     "options": [
       "Por eso, queda demostrado que no hubo impacto social.",
-      "En consecuencia, sus efectos sociales fueron nulos.",
+      "Asimismo, el estudio midió detalladamente los efectos sociales.",
       "Así que la reducción de costos prueba bienestar universal.",
       "Sin embargo, aún se desconoce su impacto social."
     ],
@@ -372,7 +372,7 @@ export const spanishEditorialQuestions=[
     "reasoningDepth": "multi-step",
     "optionExplanations": {
       "0": "La ausencia de medición no demuestra ausencia de impacto. La transición señala una limitación de evidencia sin concluir que los impactos no existieron.",
-      "1": "Concluir efectos nulos exige datos sobre los efectos, que faltan. La transición señala una limitación de evidencia sin concluir que los impactos no existieron.",
+      "1": "Afirma que se midieron los efectos sociales, contradiciendo la información disponible. La transición señala una limitación de evidencia sin concluir que los impactos no existieron.",
       "2": "El ahorro económico no demuestra bienestar para toda la población. La transición señala una limitación de evidencia sin concluir que los impactos no existieron.",
       "3": "La transición señala una limitación de evidencia sin concluir que los impactos no existieron."
     },
