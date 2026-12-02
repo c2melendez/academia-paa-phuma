@@ -25,6 +25,8 @@ try{
  bank=replace(bank,'export function coverage(){','export const BANK=[...PREDECESSOR_BANK,...proportionsR169Candidates];\nexport function coverage(){');
  writeFileSync(path,'import {proportionsR169Candidates} from "./proportionsR169Candidates.js";\n'+bank);
  let runner=replace(source,"q.editorialRevision==='ADM-R92'","q.candidateOnly===true&&q.id.startsWith('adm-r169-proporciones-')&&q.level===process.env.ADM_R176_LEVEL");
+ // Wait for this worker's own server; 10 seconds was insufficient under CI load.
+ runner=replace(runner,"for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break}catch{}if(i===49)throw Error('server not ready');await new Promise(r=>setTimeout(r,200))}","for(let i=0;i<150;i++){try{if((await fetch(base,{signal:AbortSignal.timeout(1000)})).ok)break}catch{}if(i===149)throw Error('server not ready: '+base);await new Promise(r=>setTimeout(r,200))}");
  runner=replace(runner,'assert.equal(cohort.length,20)','assert.equal(cohort.length,50)');
  runner=replace(runner,'assert.equal(records.length,20)','assert.equal(records.length,50)');
  runner=replace(runner,'SIM_R92_H_ID ','ADM_R176_H_ID ');
