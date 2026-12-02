@@ -4,7 +4,7 @@ const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
 const priority=['G','H','E','F'];
 const orderedCriteria=values=>[...values].sort((a,b)=>{const ai=priority.indexOf(a),bi=priority.indexOf(b);return (ai<0?priority.length:ai)-(bi<0?priority.length:bi)||a.localeCompare(b)});
-const stages=['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR','RESOLVE_CONFLICT','RESOLVE_BLOCKERS','REVALIDATE','RECONCILE_CANDIDATE'];
+const stages=['RESOLVE_BLOCKERS','RESOLVE_CONFLICT','COMPLETE_CRITERIA','REPAIR','REVALIDATE','SUBMIT_NATIVE_ADJUDICATION','RECONCILE_CANDIDATE'];
 // Each ID has one active task. A batch shares a work operation, not a score.
 // An explicit family label is a scheduling hint only, never acceptance evidence.
 export function buildBatches(tasks,limit=450){
@@ -16,6 +16,7 @@ export function buildBatches(tasks,limit=450){
   need(Array.isArray(t.criteria)&&new Set(t.criteria).size===t.criteria.length&&t.criteria.every(c=>criteria.includes(c)),'invalid criterion set');
   need(t.stage!=='COMPLETE_CRITERIA'||t.criteria.length>0,'missing review criterion');
   need(t.stage!=='REPAIR'||t.criteria.length>0,'missing repair criterion');
+  need(t.stage!=='RESOLVE_BLOCKERS'||t.criteria.every(c=>c==='G'),'invalid blocker criterion');
   need(t.stage!=='SUBMIT_NATIVE_ADJUDICATION'||t.criteria.length===0,'incomplete submission');
   const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
   const ordered=orderedCriteria(t.criteria);
