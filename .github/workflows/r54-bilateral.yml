@@ -88,12 +88,12 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r174-play-export.mjs > ../play-r174.json
           cd ..
           node scripts/adm-r174-bilateral.mjs play-r174.json r174-result.json
-      - name: Reconcile contextual Operations decisions and full Cell candidate bank
+      - name: R204 reconcile Operations and Cell against current native Sim projection
         run: |
           cp scripts/adm-r187-play-export.mjs play-reference/scripts/adm-r187-play-export.mjs
           cd play-reference
           old_lock=$(git hash-object bun.lock)
-          git fetch --depth=1 origin 7ba989250a26513cb6091c7c3e2cc22f90b9e938
+          git fetch --depth=1 origin 02aec82a70136ccc3db6f4ac1bec380759158ba9
           git checkout --detach FETCH_HEAD
           if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
           node --import ./scripts/ts-resolve.mjs scripts/adm-r187-play-export.mjs > ../play-r187.json
