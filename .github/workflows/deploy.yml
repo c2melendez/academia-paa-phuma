@@ -53,15 +53,19 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-adm-r121-candidate-browser.mjs
-      - name: Execute 150 exact R128 candidates with two bounded workers
+      - name: Build reviewed R128 production projection and execute all 150 browser paths
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r139-candidate-browser.mjs
+        run: |
+          node scripts/build.mjs
+          node scripts/audit-adm-r146-published-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adm-r139-browser-h
-          path: reports/adm-r139-browser-h.json
+          name: adm-r146-published-browser-h
+          path: |
+            reports/adm-r146-published-browser.json
+            reports/adm-r146-live-projection.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
