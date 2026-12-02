@@ -15,6 +15,7 @@ try{
  for(const name of ['scripts','package.json'])cpSync(resolve(root,name),join(temp,name),{recursive:true});
  let runner=replace(original,"q.editorialRevision==='ADM-R92'","q.id.startsWith('adm-r128-operaciones-')&&q.level===process.env.ADM_R146_LEVEL&&!q.candidateOnly");
  runner=replace(runner,'assert.equal(cohort.length,20)','assert.equal(cohort.length,50)');
+ runner=replace(runner," for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break}catch{}if(i===49)throw Error('server not ready');await new Promise(r=>setTimeout(r,200))}"," let ready=false,lastProbe='not attempted';const deadline=Date.now()+60000;while(Date.now()<deadline){if(server.exitCode!==null)throw Error('server exited before readiness: '+server.exitCode);try{const response=await fetch(base,{signal:AbortSignal.timeout(2000)});lastProbe='HTTP '+response.status;if(response.ok){await response.arrayBuffer();ready=true;break}await response.body?.cancel()}catch(e){lastProbe=String(e)}await new Promise(r=>setTimeout(r,250))}if(!ready)throw Error('server not ready: '+base+' '+lastProbe);");
  runner=replace(runner,'assert.equal(records.length,20)','assert.equal(records.length,50)');
  runner=replace(runner,'SIM_R92_H_ID ','ADM_R146_H_ID ');
  runner=replace(runner,"'reports/adm-r92-browser-h.json'","'reports/adm-r146-'+process.env.ADM_R146_LEVEL+'.json'");
