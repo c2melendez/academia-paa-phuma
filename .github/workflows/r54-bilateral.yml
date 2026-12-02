@@ -43,6 +43,17 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r140-play-export.mjs > ../play-r140.json
           cd ..
           node scripts/adm-r140-bilateral-g.mjs play-r140.json r140-g-result.json
+      - name: Adjudicate pending Play identities against current native Sim bank
+        run: |
+          cp scripts/adm-r160-play-export.mjs play-reference/scripts/adm-r160-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 9730515e434d8a53b9ec384d9ebf0837e1877bbc
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-r160-play-export.mjs > ../play-r160.json
+          cd ..
+          node scripts/adm-r160-play-g.mjs play-r160.json r160-g-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -51,4 +62,5 @@ jobs:
             preventive-result.json
             play-r140.json
             r140-g-result.json
+            r160-g-result.json
           if-no-files-found: error
