@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
+import {macroCoverage,productionDispatch} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
@@ -52,6 +52,7 @@ continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDep
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 continuity.macro=macroCoverage(continuity.entries,capacity);
+continuity.dispatch=productionDispatch(continuity.entries);
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
 console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));
 console.log('PHUMA_CERTIFICATION_CONTINUITY '+JSON.stringify({checkout:continuity.checkout,counts:continuity.counts,next:continuity.next}));
