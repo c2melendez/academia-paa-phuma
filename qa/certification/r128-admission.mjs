@@ -2,9 +2,9 @@
 // immutable; remove only candidate lifecycle metadata. No PASS until publication.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BANK} from '../data/questionBank.js';
-import {operationsR128Candidates as cohort} from '../data/operationsR128Candidates.js';
-import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
+import {BANK} from '../../data/questionBank.js';
+import {operationsR128Candidates as cohort} from '../../data/operationsR128Candidates.js';
+import {auditIdentities,stimulusKey} from '../../src/certification/identity.js';
 import {buildIndex,digest} from './incremental-index.mjs';
 import {projectDossiers} from './adjudication.mjs';
 const need=(x,m)=>{if(!x)throw Error(m)};
