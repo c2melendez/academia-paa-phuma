@@ -61,6 +61,26 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  const proportions=reconcileProportionsPublication(liveBank);
  const all=[...published.records,...proportions.records];if(new Set(all.map(r=>r.id)).size!==all.length)throw Error('duplicate native admission');
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
+ // Measure certified-only capacity using the exact published records, not the legacy bank.
+ const certified=new Map(all.filter(r=>r.semantic_status==='PASS_SEMANTIC').map(r=>[r.id,r]));
+ const eligible=liveBank.filter(q=>certified.has(q.id));
+ if(eligible.length!==certified.size)throw Error('missing certified live ID');
+ const publishedCapacity=[];
+ for(const {id:level} of LEVELS){
+  const history=[],seen=new Set();let forms=0,block=null;
+  let state=711;const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  for(let n=0;n<5;n++){
+   try{
+    const {questions}=assembleFreshExam(eligible,AREAS,level,history,random);
+    if(questions.length!==120||questions.some(q=>!certified.has(q.id)||seen.has(stimulusKey(q))))throw Error('Certified fresh invariant violated');
+    if(new Set(questions.map(stimulusKey)).size!==120)throw Error('duplicate within certified form');
+    for(const q of questions){history.push(q.id);seen.add(stimulusKey(q));}forms++;
+   }catch(e){if(!(e instanceof ExamCapacityError))throw e;block={area:e.area,reason:e.reason};break;}
+  }
+  publishedCapacity.push({level,forms,distinctQuestions:history.length,requiredForms:5,remainingForms:5-forms,block});
+ }
+ continuity.macro.certified_exam_capacity=publishedCapacity;
+ console.log('ADM_CERTIFIED_EXAM_CAPACITY '+JSON.stringify(publishedCapacity));
  continuity.macro.active_inventory=published.inventory;
  continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
  continuity.macro.published_pending_admission=continuity.published_native_admissions.activated-continuity.published_native_admissions.semantic_pass;
