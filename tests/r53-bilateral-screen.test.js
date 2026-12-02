@@ -15,9 +15,9 @@ test('R54 rejects incomplete or duplicate Play index',()=>{
  const p=make();p.records.pop();assert.throws(()=>compare(p,[]),/incomplete/);
  const q=make();q.records.push(q.records[0]);assert.throws(()=>compare(q,[]),/duplicate/);
 });
-test('R54 simulator scope preserves twelve isolated candidates',()=>{
+test('R54 simulator scope preserves thirteen isolated candidates',()=>{
  const rows=simulatorScope();
- assert.equal(rows.filter(q=>q.candidateOnly).length,12);
+ assert.equal(rows.filter(q=>q.candidateOnly).length,13);
  assert.ok(rows.some(q=>!q.candidateOnly));
 });
 
