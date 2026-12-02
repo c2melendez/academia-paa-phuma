@@ -54,6 +54,7 @@ export function migrateCriteria711(dossier){
    criteria[criterion]={...prior,status:'REVIEW_7_11',score:null,evidence:[...prior.evidence],migration:{from:'7.10-or-earlier',to:'7.11',reason:'adaptive F/G adjudication requires individual review'}};
   }
   const pending=[...new Set([...record.pending,'F','G'])].sort();
+  need(!record.pending.includes('PASS_SEMANTIC'),'invalid migration promotion state');
   return {...record,criteria,pending,semantic_status:'REVIEW',decision:'REVIEW_7_11_FG',criteria_revision:'7.11'};
  });
  return {authority:'DOSSIER_MIGRATION_7_11_NO_PASS_NO_REUSE',repository:dossier.repository,inventory:records.length,records,new_pass:0,activation_authorized:false,limitations:'F/G require v7.11 individual adjudication. A–E/H evidence is preserved only for review and no record is promoted by migration.'};
