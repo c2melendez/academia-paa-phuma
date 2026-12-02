@@ -3,7 +3,8 @@ import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
 import {createHash} from 'node:crypto';
-import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {readActivation,reconcileR128Publication} from '../qa/certification/r128-admission.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
@@ -52,6 +53,16 @@ continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDep
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 continuity.macro=macroCoverage(continuity.entries,capacity);
+// Keep historical source evidence unchanged; reconcile the actual build separately.
+if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
+ const {BANK:liveBank}=await import('../dist/data/questionBank.js');
+ const published=reconcileR128Publication(readActivation(),liveBank);
+ continuity.published_native_admissions=published;
+ continuity.macro.active_inventory=published.inventory;
+ continuity.macro.published_semantic_pass=published.semantic_pass;
+ continuity.macro.published_pending_admission=published.activated-published.semantic_pass;
+ console.log('ADM_R150_NATIVE_PUBLICATION '+JSON.stringify({authority:published.authority,active_inventory:published.inventory,activated:published.activated,semantic_pass:published.semantic_pass}));
+}
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
 console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));
 console.log('PHUMA_CERTIFICATION_CONTINUITY '+JSON.stringify({checkout:continuity.checkout,counts:continuity.counts,next:continuity.next}));
