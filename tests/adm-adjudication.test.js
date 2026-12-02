@@ -88,5 +88,6 @@ test('ADM v7.11 native migration reopens only F/G and never promotes a dossier',
  const base=projectDossiers(index([q]),[q],[receipt],deps);
  assert.throws(()=>migrateCriteria711({...base,records:[...base.records,base.records[0]]}),/invalid native dossier/);
  assert.throws(()=>migrateCriteria711({...base,inventory:2}),/invalid native dossier/);
- assert.throws(()=>migrateCriteria711({...base,records:[{...base.records[0],pending:[...base.records[0].pending,"PASS_SEMANTIC"]}]}),/invalid migration promotion state/);
+ assert.throws(()=>migrateCriteria711({...base,records:[{...base.records[0],pending:[...base.records[0].pending,"PASS_SEMANTIC"]}]}),/invalid migration pending criterion/);
+ assert.throws(()=>migrateCriteria711({...base,records:[{...base.records[0],pending:[...base.records[0].pending,"Z"]}]}),/invalid migration pending criterion/);
 });
