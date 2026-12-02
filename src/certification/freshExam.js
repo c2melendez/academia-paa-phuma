@@ -18,7 +18,8 @@ function shuffle(a,rng){
  * identity across all areas; preserve visual and reasoning quotas. Bounded
  * search is not proof that no feasible form exists.
  */
-export function assembleFreshExam(bank,areas,level,history=[],rng=Math.random){
+export function assembleFreshExam(bank,areas,level,history=[],rng=Math.random,{approvedVariantFamilies=new Set()}={}){
+ if(!(approvedVariantFamilies instanceof Set))throw new Error('invalid approved variant families');
  const {eligible,unknownHistory}=eligibility(bank,history);
  if(unknownHistory.length)throw new ExamCapacityError('historial',level,'IDs históricos sin reconciliar');
  const usedIds=new Set(),usedStimuli=new Set(),result=[];
@@ -26,11 +27,13 @@ export function assembleFreshExam(bank,areas,level,history=[],rng=Math.random){
   const candidates=eligible.filter(q=>q.level===level&&q.area===area.id&&!q.reusedBasic);
   if(candidates.length<area.count)throw new ExamCapacityError(area.id,level,'cantidad bruta');
   let chosen=null;
-  for(let attempt=0;attempt<64&&!chosen;attempt++){
+  for(let attempt=0;attempt<(approvedVariantFamilies.size?128:64)&&!chosen;attempt++){
+   // Prefer different families; relax only explicitly adjudicated families if strict search fails.
+   const allowVariants=attempt>=64;
    const order=shuffle(candidates,rng),selected=[],ids=new Set(usedIds),keys=new Set(usedStimuli),families=new Set();
    const add=q=>{
     const key=stimulusKey(q),family=area.id==='matematicas'?q.familyId:null;
-    if(ids.has(q.id)||keys.has(key)||(family&&families.has(family)))return false;
+    if(ids.has(q.id)||keys.has(key)||(family&&families.has(family)&&!(allowVariants&&approvedVariantFamilies.has(family))))return false;
     selected.push(q);ids.add(q.id);keys.add(key);if(family)families.add(family);return true;
    };
    let primary=null;
@@ -80,7 +83,7 @@ export function assembleFreshStudy(bank,scope,history=[],rng=Math.random){
 }
 export function measureFiveSessions(bank,selector){
  let history=[],forms=[],error=null;const keys=new Set();
- for(let i=0;i<5;i++){try{const r=selector(bank,history);const local=new Set();for(const q of r.questions){const k=stimulusKey(q);if(history.includes(q.id)||keys.has(k)||local.has(k))throw Error('repeat in strict sequence');local.add(k);}
+ for(let i=0;i<5;i++){try{const r=selector(bank,history);const local=new Set(),localIds=new Set();for(const q of r.questions){const k=stimulusKey(q);if(history.includes(q.id)||keys.has(k)||local.has(k)||localIds.has(q.id))throw Error('repeat in strict sequence');local.add(k);localIds.add(q.id);}
  for(const k of local)keys.add(k);history.push(...r.questions.map(q=>q.id));forms.push(r.questions.map(q=>q.id));
  }catch(e){if(!(e instanceof ExamCapacityError))throw e;error={area:e.area,level:e.level,reason:e.reason};break;}}
  return {complete:forms.length===5,forms,distinct:keys.size,error,semanticPass:0};
