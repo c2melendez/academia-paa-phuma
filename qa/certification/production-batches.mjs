@@ -37,8 +37,8 @@ export function simBatches(index,dossiers,bank){
   need(e&&q&&!seen.has(r.id)&&r.content_hash===e.content_hash&&r.semantic_status==='REVIEW'&&e.semantic_status==='REVIEW','invalid native dossier');
   seen.add(r.id);
   const scope=JSON.stringify([q.area,q.topic,q.subtopic,q.level]);
-  const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':'COMPLETE_CRITERIA';
-  need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR'].includes(r.decision),'unknown native decision');
+  const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':r.decision==='SUBMIT_NATIVE_ADJUDICATION'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA';
+  need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR','SUBMIT_NATIVE_ADJUDICATION'].includes(r.decision),'unknown native decision');
   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:stage==='RESOLVE_BLOCKERS'?['G']:stage==='REVALIDATE'?['B']:stage==='REPAIR'?r.insufficient:r.pending};
  }));
 }
