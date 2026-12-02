@@ -33,7 +33,7 @@ jobs:
 
   browser-adm:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,6 +53,16 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-adm-r121-candidate-browser.mjs
+      - name: Execute 150 exact R128 candidates with two bounded workers
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-adm-r139-candidate-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-r139-browser-h
+          path: reports/adm-r139-browser-h.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
