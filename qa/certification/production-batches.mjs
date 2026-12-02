@@ -2,7 +2,10 @@
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
-const stages=['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR','RESOLVE_CONFLICT','RESOLVE_BLOCKERS','REVALIDATE','RECONCILE_CANDIDATE'];
+const priority=['G','H','E','F'];
+const orderedCriteria=values=>[...values].sort((a,b)=>{const ai=priority.indexOf(a),bi=priority.indexOf(b);return (ai<0?priority.length:ai)-(bi<0?priority.length:bi)||a.localeCompare(b)});
+const stageRank=stage=>stages.indexOf(stage);
+const stages=['RESOLVE_BLOCKERS','RESOLVE_CONFLICT','COMPLETE_CRITERIA','REPAIR','REVALIDATE','SUBMIT_NATIVE_ADJUDICATION','RECONCILE_CANDIDATE'];
 // Each ID has one active task. A batch shares a work operation, not a score.
 // An explicit family label is a scheduling hint only, never acceptance evidence.
 export function buildBatches(tasks,limit=450){
@@ -13,19 +16,23 @@ export function buildBatches(tasks,limit=450){
   seen.add(t.id);
   need(Array.isArray(t.criteria)&&new Set(t.criteria).size===t.criteria.length&&t.criteria.every(c=>criteria.includes(c)),'invalid criterion set');
   need(t.stage!=='COMPLETE_CRITERIA'||t.criteria.length>0,'missing review criterion');
+  need(t.stage!=='REPAIR'||t.criteria.length>0,'missing repair criterion');
+  need(t.stage!=='RESOLVE_BLOCKERS'||t.criteria.every(c=>c==='G'),'invalid blocker criterion');
   need(t.stage!=='SUBMIT_NATIVE_ADJUDICATION'||t.criteria.length===0,'incomplete submission');
-  const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
-  const key=JSON.stringify([t.scope,t.stage,family,[...t.criteria].sort()]);
-  if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:[...t.criteria].sort(),items:[]});
+  const family=typeof t.family==='string'&&t.family.trim()?t.family.trim().normalize('NFC'):null;
+  need(family===null||!/\p{Cc}/u.test(family),'invalid task family');
+  const ordered=orderedCriteria(t.criteria);
+  const key=JSON.stringify([t.scope,t.stage,family,ordered]);
+  if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:ordered,items:[]});
   groups.get(key).items.push({id:t.id,content_sha256:t.hash});
  }
- const ordered=[...groups.values()].sort((a,b)=>stages.indexOf(a.stage)-stages.indexOf(b.stage)||a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||a.criteria.join('').localeCompare(b.criteria.join('')));
+ const ordered=[...groups.values()].sort((a,b)=>stageRank(a.stage)-stageRank(b.stage)||a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||a.criteria.join('').localeCompare(b.criteria.join('')));
  const batches=ordered.flatMap(g=>{
   g.items.sort((a,b)=>a.id.localeCompare(b.id));
   const out=[];for(let i=0;i<g.items.length;i+=limit)out.push({...g,items:g.items.slice(i,i+limit)});
   return out;
  });
- return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0};
+ return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,priority_criteria:[...priority],batches,new_pass:0};
 }
 
 export function simBatches(index,dossiers,bank){

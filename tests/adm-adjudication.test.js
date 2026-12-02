@@ -56,6 +56,16 @@ test('Sim identity blockers do not remove independent review or truncate work',(
  assert.ok(p.batches.some(b=>b.stage==='RESOLVE_BLOCKERS'&&b.criteria.join('')==='G'));
  assert.ok(p.batches.some(b=>b.stage==='COMPLETE_CRITERIA'&&b.items.some(r=>r.id==='separate')));
  assert.throws(()=>buildBatches([{id:'x',hash:'0'.repeat(64),scope:'s',stage:'SUBMIT_NATIVE_ADJUDICATION',criteria:['B']}]),/incomplete/);
+ assert.throws(()=>buildBatches([{id:'repair',hash:'0'.repeat(64),scope:'s',stage:'REPAIR',criteria:[]}]),/missing repair criterion/);
+ assert.throws(()=>buildBatches([{id:'blocker',hash:'0'.repeat(64),scope:'s',stage:'RESOLVE_BLOCKERS',criteria:['H']}]),/invalid blocker criterion/);
+ const prioritized=buildBatches([{id:'priority',hash:'0'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['A','F','H','G','E']}]);
+ assert.deepEqual(prioritized.batches[0].criteria,['G','H','E','F','A']);
+ assert.deepEqual(prioritized.priority_criteria,['G','H','E','F']);
+ assert.equal(buildBatches([{id:'trimmed',hash:'3'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'  algebra  ',criteria:['H']}]).batches[0].family,'algebra');
+ const unicodeFamily=buildBatches([{id:'composed',hash:'4'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'café',criteria:['H']},{id:'decomposed',hash:'5'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'cafe\u0301',criteria:['H']}]);
+ assert.equal(unicodeFamily.batches.length,1);assert.equal(unicodeFamily.batches[0].items.length,2);assert.equal(unicodeFamily.batches[0].family,'café');
+ assert.throws(()=>buildBatches([{id:'control-family',hash:'6'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'algebra\u0000',criteria:['H']}]),/invalid task family/);
+ assert.deepEqual(buildBatches([{id:'criteria',hash:'1'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['H']},{id:'blocker',hash:'2'.repeat(64),scope:'s',stage:'RESOLVE_BLOCKERS',criteria:['G']}]).batches.map(batch=>batch.stage),['RESOLVE_BLOCKERS','COMPLETE_CRITERIA']);
 });
 
 import {assessOperation} from '../qa/certification/operations-adjudication.mjs';
@@ -70,4 +80,24 @@ test('Sim full B adjudicates actual visible model, refuses changed wording, dupl
  const changed={...q,prompt:q.prompt+' Responde el doble.'};
  assert.equal(assessOperation(changed,entry(changed)),null);
  assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
+});
+
+import {migrateCriteria711} from '../qa/certification/adjudication.mjs';
+test('ADM v7.11 native migration reopens only F/G and never promotes a dossier',()=>{
+ const migrated=migrateCriteria711(projectDossiers(index([q]),[q],[receipt],deps));
+ const record=migrated.records[0];
+ assert.equal(migrated.authority,'DOSSIER_MIGRATION_7_11_NO_PASS_NO_REUSE');
+ assert.equal(migrated.new_pass,0);assert.equal(migrated.activation_authorized,false);
+ assert.equal(record.criteria_revision,'7.11');
+ assert.equal(record.criteria.F.status,'REVIEW_7_11');assert.equal(record.criteria.G.status,'REVIEW_7_11');
+ assert.equal(record.criteria.A.status,'MISSING');assert.equal(record.criteria.B.status,'PARTIAL');
+ assert.ok(record.pending.includes('F')&&record.pending.includes('G'));
+ record.criteria.A.evidence.push('mutated');
+ assert.equal(projectDossiers(index([q]),[q],[receipt],deps).records[0].criteria.A.evidence.includes('mutated'),false);
+ assert.throws(()=>migrateCriteria711({...projectDossiers(index([q]),[q],[receipt],deps),authority:'PASS'}),/native dossier/);
+ const base=projectDossiers(index([q]),[q],[receipt],deps);
+ assert.throws(()=>migrateCriteria711({...base,records:[...base.records,base.records[0]]}),/invalid native dossier/);
+ assert.throws(()=>migrateCriteria711({...base,inventory:2}),/invalid native dossier/);
+ assert.throws(()=>migrateCriteria711({...base,records:[{...base.records[0],pending:[...base.records[0].pending,"PASS_SEMANTIC"]}]}),/invalid migration pending criterion/);
+ assert.throws(()=>migrateCriteria711({...base,records:[{...base.records[0],pending:[...base.records[0].pending,"Z"]}]}),/invalid migration pending criterion/);
 });
