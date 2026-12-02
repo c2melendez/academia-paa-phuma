@@ -66,3 +66,22 @@ export function assembleFreshExam(bank,areas,level,history=[],rng=Math.random){
  }
  return {questions:result,repeats:0};
 }
+
+// Strict 10-question Study selector: no recycling by ID or visible identity.
+// Selection on a projected candidate bank proves only capacity, not certification.
+export function assembleFreshStudy(bank,scope,history=[],rng=Math.random){
+ const {eligible,unknownHistory}=eligibility(bank,history);
+ if(unknownHistory.length)throw new ExamCapacityError('historial',scope.level,'IDs históricos sin reconciliar');
+ const pool=shuffle(eligible.filter(q=>q.area===scope.area&&q.topic===scope.topic&&q.subtopic===scope.subtopic&&q.level===scope.level&&!q.reusedBasic),rng);
+ const byFamily=new Map();for(const q of pool){const k=q.familyId??q.id;if(!byFamily.has(k))byFamily.set(k,[]);byFamily.get(k).push(q);}
+ const result=[],seen=new Set();while(result.length<10&&[...byFamily.values()].some(a=>a.length)){for(const arr of byFamily.values()){while(arr.length){const q=arr.shift(),key=stimulusKey(q);if(seen.has(key))continue;seen.add(key);result.push(q);break;}if(result.length===10)break;}}
+ if(result.length!==10)throw new ExamCapacityError(scope.area,scope.level,'Estudio: menos de diez preguntas inéditas');
+ return {questions:result,repeats:0};
+}
+export function measureFiveSessions(bank,selector){
+ let history=[],forms=[],error=null;const keys=new Set();
+ for(let i=0;i<5;i++){try{const r=selector(bank,history);const local=new Set();for(const q of r.questions){const k=stimulusKey(q);if(history.includes(q.id)||keys.has(k)||local.has(k))throw Error('repeat in strict sequence');local.add(k);}
+ for(const k of local)keys.add(k);history.push(...r.questions.map(q=>q.id));forms.push(r.questions.map(q=>q.id));
+ }catch(e){if(!(e instanceof ExamCapacityError))throw e;error={area:e.area,level:e.level,reason:e.reason};break;}}
+ return {complete:forms.length===5,forms,distinct:keys.size,error,semanticPass:0};
+}
