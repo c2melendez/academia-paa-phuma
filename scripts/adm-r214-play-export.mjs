@@ -12,7 +12,10 @@ import {REVIEW_CANDIDATE_ROUTES} from '../src/lib/rdg/reading-cell-candidates.ts
 import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 const fields=q=>[...new Set([q.prompt,q.passage,q.question,[q.passage,q.question].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()))].map(fingerprintVisible);
-const row=(q,scope,kind)=>({id:q.id,scope,kind,hash:hash(q),fields:fields(q)});
+const row=(q,scope,kind)=>{
+ const m=typeof q.prompt==='string'&&/^Registro A: (.+)\. Registro B: (.+)\. Construye dos conclusiones independientes\.$/.exec(q.prompt);
+ return {id:q.id,scope,kind,hash:hash(q),fields:fields(q),...(m?{pair:[fingerprintVisible(m[1]).task_sha256,fingerprintVisible(m[2]).task_sha256]}:{})};
+};
 const math=['Porcentajes','Fracciones'].flatMap(scope=>MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3LivePool('Aritmética',scope,l,m).map(q=>row(q,scope,'PLAY_GAME')))));
 for(const scope of ['Porcentajes','Fracciones'])assert.equal(math.filter(q=>q.scope===scope).length,450);
 const repairs=SCIENCE_LEVELS.flatMap(cellR212Repairs),byId=new Map(repairs.map(r=>[r.id,r.successor]));
