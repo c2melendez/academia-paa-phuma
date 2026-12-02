@@ -53,6 +53,7 @@ export function migrateCriteria711(dossier){
    need(prior&&typeof prior.status==='string'&&Array.isArray(prior.evidence),'invalid F/G criterion');
    criteria[criterion]={...prior,status:'REVIEW_7_11',score:null,evidence:[...prior.evidence],migration:{from:'7.10-or-earlier',to:'7.11',reason:'adaptive F/G adjudication requires individual review'}};
   }
+  need(record.pending.every(criterion=>Object.hasOwn(record.criteria,criterion)),'invalid migration pending criterion');
   const pending=[...new Set([...record.pending,'F','G'])].sort();
   need(!record.pending.includes('PASS_SEMANTIC'),'invalid migration promotion state');
   return {...record,criteria,pending,semantic_status:'REVIEW',decision:'REVIEW_7_11_FG',criteria_revision:'7.11'};
