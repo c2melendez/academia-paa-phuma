@@ -10,7 +10,7 @@ export function resolveSimSignal(r,cohortById){
  const accepted=[],held=[];
  for(const signal of local.near){
   const peer=cohortById.get(nearId(signal));
-  const same=peer&&peer.scope===q.scope&&peer.level===q.level&&peer.family===q.family&&peer.structure===q.structure&&peer.visible!==q.visible&&peer.numbers!==q.numbers&&q.family_size===10&&peer.family_size===10;
+  const same=peer&&peer.id!==q.id&&peer.scope===q.scope&&peer.level===q.level&&typeof q.family==='string'&&q.family.trim()&&peer.family===q.family&&peer.structure===q.structure&&peer.visible!==q.visible&&peer.numbers!==q.numbers&&Number.isSafeInteger(q.family_size)&&q.family_size>=2&&peer.family_size===q.family_size;
   if(same&&!local.exact.includes(peer.id)&&!local.compound.includes(peer.id))accepted.push({id:peer.id,reason:'Same controlled family and level; distinct visible numeric inputs, distinct stimulus, no exact task or compound-expression match for this peer.'});
   else held.push({id:nearId(signal),reason:'Cross-family or unverified legacy similarity; individual decision required.'});
  }

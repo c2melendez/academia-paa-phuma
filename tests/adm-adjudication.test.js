@@ -71,3 +71,15 @@ test('Sim full B adjudicates actual visible model, refuses changed wording, dupl
  assert.equal(assessOperation(changed,entry(changed)),null);
  assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
 });
+
+import {nativeDossierDecision} from '../qa/certification/adjudication.mjs';
+test('7.11 native submission depends on criteria not a historic cohort',()=>{
+ const entry={reasons:['COSMETIC_REFRAME','STRUCTURAL_REVIEW'],technical_check:'NOT_APPLICABLE_TO_PILOT'};
+ const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'individual exact evidence',evidence:[{source:'fixture'}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ assert.equal(nativeDossierDecision(entry,rubric),'SUBMIT_NATIVE_ADJUDICATION');
+ assert.equal(nativeDossierDecision({...entry,reasons:['STIMULUS_COLLISION']},rubric),'ADJUDICATE_IDENTITY_SIGNAL');
+ assert.equal(nativeDossierDecision(entry,{...rubric,G:{status:'PARTIAL',score:null,evidence:[]}}),'ADJUDICATE_IDENTITY_SIGNAL');
+ assert.equal(nativeDossierDecision(entry,{...rubric,B:{...rubric.B,oracle_status:'FAILED'}}),'COMPLETE_CRITERIA');
+ assert.equal(nativeDossierDecision(entry,{...rubric,E:{...rubric.E,score:2,status:'ASSESSED_INSUFFICIENT'}}),'REPAIR');
+ assert.equal(nativeDossierDecision({...entry,technical_check:'REVALIDATE_CHECK'},rubric),'REVALIDATE_B_SUBCHECK');
+});
