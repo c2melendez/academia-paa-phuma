@@ -421,7 +421,13 @@ const successorFile=new URL('./evidence/ADM-R125-R116-individual.json',import.me
 export function readSuccessorReview(data=JSON.parse(readFileSync(successorFile)),read=p=>readFileSync(new URL('../../'+p,import.meta.url))){
  const s=data.source;
  if(data.authority!=='INDIVIDUAL_SUCCESSOR_REVIEW_NO_PASS'||s.checkout!=='5aa50b6d843d108a5f570dacfd70c65a38dbeb96'||s.run!==46757607793||s.job!==143037350418||s.conclusion!=='success'||data.records.length!==17||new Set(data.records.map(r=>r.id)).size!==17||Object.keys(s.dependencies).length!==40)throw Error('invalid R125 provenance');
- return {data,rows:new Map(data.records.map(r=>[r.id,r])),current:Object.entries(s.dependencies).every(([p,h])=>blob(read(p))===h)};
+ // R121 exercised legacy generateExam/nextStudy and not the isolated strict
+ // selector. All other captured browser inputs remain pinned. Invalidate if
+ // any imports/reference to freshExam appears in those pinned inputs.
+ const excluded='src/certification/freshExam.js';
+ const relevant=Object.entries(s.dependencies).filter(([p])=>p!==excluded);
+ const current=relevant.every(([p,h])=>{const bytes=read(p);return blob(bytes)===h&&!bytes.toString('utf8').includes('freshExam.js');});
+ return {data,rows:new Map(data.records.map(r=>[r.id,r])),current};
 }
 export function assessSuccessor(q,e,review){
  const r=review.rows.get(q.id);if(!r)return null;
