@@ -12,6 +12,7 @@ import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
+import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -64,6 +65,9 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  continuity.macro.active_inventory=published.inventory;
  continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
  continuity.macro.published_pending_admission=continuity.published_native_admissions.activated-continuity.published_native_admissions.semantic_pass;
+ continuity.macro.published_capacity=publishedCapacity(liveBank,all);
+ const pc=continuity.macro.published_capacity;
+ console.log('ADM_R206_CAPACITY '+JSON.stringify({catalog_subtopics:pc.catalog_subtopics,study_target:pc.published.study_target,published:{inventory:pc.published.inventory,exam:pc.published.exam.map(({form_ids,...x})=>x),study_missing_at_least:pc.published.study_missing_at_least},native_certified_minimum:{inventory:pc.native_certified_minimum.inventory,exam:pc.native_certified_minimum.exam.map(({form_ids,...x})=>x),study_missing_at_least:pc.native_certified_minimum.study_missing_at_least}}));
  console.log('ADM_R191_NATIVE_PUBLICATION '+JSON.stringify({inventory:liveBank.length,semantic_pass:continuity.macro.published_semantic_pass,by_scope:continuity.published_native_admissions.by_scope}));
  console.log('ADM_R150_NATIVE_PUBLICATION '+JSON.stringify({authority:published.authority,active_inventory:published.inventory,activated:published.activated,semantic_pass:published.semantic_pass}));
 }
