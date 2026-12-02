@@ -38,3 +38,21 @@ export function projectDossiers(index,bank,receipts,dependencies){
  });
  return {authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',repository:'c2melendez/academia-paa-phuma',inventory:records.length,partial_B:records.filter(r=>r.criteria.B.status==='PARTIAL').length,verified_B:records.filter(r=>r.criteria.B.oracle_status==='VERIFIED').length,identity_signals:records.filter(r=>r.criteria.G.status==='SIGNAL_REVIEW').length,records,new_pass:0,activation_authorized:false,limitations:'Current native numeric receipt checks only; full B and A-H require independent semantic adjudication; no approved macro bank target inferred.'};
 }
+
+// Native v7.11 migration preserves compatible evidence but reopens only F/G.
+// It is an adapter for existing dossiers, never a promotion path.
+export function migrateCriteria711(dossier){
+ need(dossier?.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&Array.isArray(dossier.records),'invalid native dossier');
+ const records=dossier.records.map(record=>{
+  need(typeof record.id==='string'&&hex(record.content_hash)&&record.semantic_status==='REVIEW'&&record.criteria&&Array.isArray(record.pending),'invalid dossier record');
+  const criteria={...record.criteria};
+  for(const criterion of ['F','G']){
+   const prior=criteria[criterion];
+   need(prior&&typeof prior.status==='string'&&Array.isArray(prior.evidence),'invalid F/G criterion');
+   criteria[criterion]={...prior,status:'REVIEW_7_11',score:null,evidence:[...prior.evidence],migration:{from:'7.10-or-earlier',to:'7.11',reason:'adaptive F/G adjudication requires individual review'}};
+  }
+  const pending=[...new Set([...record.pending,'F','G'])].sort();
+  return {...record,criteria,pending,semantic_status:'REVIEW',decision:'REVIEW_7_11_FG',criteria_revision:'7.11'};
+ });
+ return {authority:'DOSSIER_MIGRATION_7_11_NO_PASS_NO_REUSE',repository:dossier.repository,inventory:records.length,records,new_pass:0,activation_authorized:false,limitations:'F/G require v7.11 individual adjudication. A–E/H evidence is preserved only for review and no record is promoted by migration.'};
+}
