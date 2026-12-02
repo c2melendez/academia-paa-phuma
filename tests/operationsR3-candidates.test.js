@@ -14,6 +14,7 @@ function values(q){
  if(p==='¿Cuál es el valor de 48 ÷ 6 × 2?')return {target:16,options:[4,8,16,96]};
  if(p==='¿Cuál expresión no está definida en los números reales?')return {target:'undefined',options:[0,'undefined',0,9]};
  if(p==='Después de pagar L 36 y recibir un abono de L 21, una cuenta queda con L 43. ¿Cuál era el saldo inicial?')return {target:58,options:[28,58,79,100]};
+ if(p==='Una persona tenía L 72. Retira L 25 y luego deposita el triple de L 4. ¿Cuál es el saldo final?')return {target:72-25+3*4,options:[35,59,84,67]};
  if(p==='¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?')return {target:-42,options:[-66+24,-66-24,66-24,-6+77]};
  if(p==='Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?')return {target:126-112+40,options:[40,14+40,126+5,14-40]};
  if(p==='Si 23 × 16 + 23 × 9 = 23 × k, ¿cuál es el valor de k?')return {target:(368+207)/23,options:q.options.map(optionNumber)};
@@ -33,9 +34,9 @@ function values(q){
  throw Error('Unsupported candidate stimulus: '+p);
 }
 test('R3: twelve isolated original candidates, no activation or exact intra-bank collision',()=>{
- assert.equal(candidates.length,12);
+ assert.equal(candidates.length,13);
  assert.deepEqual(candidateIsolationErrors(BANK,candidates),[]);
- assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-01':2,'OP-02':1,'OP-03':3,'OP-04':6});
+ assert.deepEqual(candidates.reduce((a,q)=>(a[q.objective]=(a[q.objective]||0)+1,a),{}),{'OP-01':2,'OP-02':2,'OP-03':3,'OP-04':6});
  const seen=new Set(BANK.map(stimulusKey)),ids=new Set(BANK.map(q=>q.id));
  for(const q of candidates){
   assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
@@ -84,6 +85,7 @@ test('F: qualitative difficulty does not equate large operands or a visible fact
   'op01-left-to-right':['basico','recognition'],
   'op01-zero-divisor':['basico','recognition'],
   'op02-initial-balance':['intermedio','applied'],
+  'op02-balance-three-steps':['intermedio','applied'],
   'op03-distribution-negative':['intermedio','applied'],
   'op03-cancellation-condition':['avanzado','multi-step'],
   'op03-factor-reconstruction':['intermedio','applied'],
@@ -174,7 +176,12 @@ test('R9: OP-01 and OP-02 candidates retain independent arithmetic oracles and r
  const initial=43+36-21;
  assert.deepEqual(balance.options.map(money).flatMap((v,i)=>v===initial?[i]:[]),[balance.correct]);
  assert.equal(balance.correct,1);
- for(const q of [left,zero,balance]){
+ const threeSteps=candidates.find(q=>q.id.endsWith('op02-balance-three-steps'));
+ assert.ok(threeSteps);
+ assert.deepEqual(threeSteps.options.map(money),[35,59,84,67]);
+ assert.deepEqual(threeSteps.options.map(money).flatMap((v,i)=>v===72-25+3*4?[i]:[]),[threeSteps.correct]);
+ assert.equal(threeSteps.correct,1);
+ for(const q of [left,zero,balance,threeSteps]){
   assert.equal(q.candidateOnly,true);
   assert.equal(q.reviewStatus,'REVIEW');
   assert.equal(new Set(q.options).size,4);
