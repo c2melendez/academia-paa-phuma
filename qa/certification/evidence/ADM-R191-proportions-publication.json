@@ -1,0 +1,2741 @@
+{
+  "authority": "E1_NATIVE_PUBLICATION_VERIFIED",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "Proporciones",
+  "criteria_revision": "7.10",
+  "checkout": "974f2a4a48547db6960b27a23c94b5363a6f45ef",
+  "ci": {
+    "checkout": "974f2a4a48547db6960b27a23c94b5363a6f45ef",
+    "event": "push",
+    "conclusion": "success",
+    "run": 46838290677,
+    "validate_job": 143312089146,
+    "browser_job": 143312089319,
+    "artifact": 15584790050
+  },
+  "render": {
+    "checkout": "974f2a4a48547db6960b27a23c94b5363a6f45ef",
+    "status": "live",
+    "id": "dep-dc7t31k0916s739m90h0",
+    "observed_at": "2026-12-02T08:06:48Z"
+  },
+  "proof_recovery": {
+    "run": 46840245854,
+    "job": 143318730725,
+    "conclusion": "success"
+  },
+  "git_blob_dependencies": {
+    "scripts/build.mjs": "bbb361d26848a182b62fcfb5a0c785452dbae487",
+    "scripts/publish-proportions.mjs": "33e0fab21c4639d85109a07444635a3df296ed75",
+    "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+    "scripts/audit-adm-r184-published-browser.mjs": "8a873cc090771db1670a709761e9710d5c8d7dea",
+    "qa/certification/proportions-r183-admission.mjs": "9a6951fab50298fc0c0d03135e7b3e1b169046f5",
+    "qa/certification/evidence/ADM-R183-proportions-AGH-observed.json": "9825a203b5a63031e8af2465a412bef1caf32c6e",
+    "data/proportionsR169Candidates.js": "59dc3b6ed6f2bc014b6bfc135873024f889c8b2c",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+    "scripts/audit-adm-r92-browser.mjs": "26096df44ba3714934818832e9defb23b02088e3"
+  },
+  "records": [
+    {
+      "id": "adm-r169-proporciones-basico-0-0",
+      "content_hash": "9d332e688aea15be3d87872b23313160673e1c00514c2aa8cbf2fd91f75df0e8",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-0",
+      "content_hash": "af31de42d221dbf2dd7d13b575508295533b14bbf8f2fde6e5a474abe73f0f61",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-1",
+      "content_hash": "3dbb97617b3545992f16f629acb699fe74a1bbb39d1f507d0d343e2221251fab",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-1",
+      "content_hash": "21eec54cc85ad4a9948d30582b4a75d309442813b86d91f2e0f4fd57a308cd2e",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-2",
+      "content_hash": "39e793e8e584f6de76f3c3d6888e6f8424c88f1d5640b197c4150526da273c8c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-2",
+      "content_hash": "5bbc195a8baddb2ef9f773c3ccbd2d1f2bd3d391c35e66c6013df645051a3555",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-3",
+      "content_hash": "2a4a683461fb2caffc8bf84b42a83b9f3d0aa460f90a8c6899dbd9d7b22f0a04",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-3",
+      "content_hash": "e8bbec13003e7286269a5c51f959b969926ed1e932717a6f0f4f1b4e4cfe29f3",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-4",
+      "content_hash": "3a0e781042a78762291cdec7de34da70b23a23f24aa5cf9c8105bc9c17384c54",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-4",
+      "content_hash": "5e72a8aac7e48bd2add5f7991e83b0db395cef59ef8d764ae0642c7e8a02e768",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-5",
+      "content_hash": "2d9ddc07ee0f05c65d597c026442f66b08263a122b55f8f1d1b599bda1f8520e",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-5",
+      "content_hash": "3c9127e9ef41e0f600ab331faaea1de67582965edad12389f364389fc3a6de4d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-6",
+      "content_hash": "93bebde7891f8bebce55314a38a11ae8e519e2c1e2300c08157a4a949710a26a",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-6",
+      "content_hash": "c46189108c9509426aa320e025464781b0f0189d2747a709042299d2626f2307",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-7",
+      "content_hash": "815396a0da5ce9561b855e57c76b10684643cff8ad27e68df5d2bc114527efe0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-7",
+      "content_hash": "9d6efb8bac6ac16925895032ad46991baa1ac3e969cca98e848546f9614e3e59",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-8",
+      "content_hash": "876e7fa3384d08ae07772676430f16b31e5f403f7da56583cc63b366e6a9eea9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-8",
+      "content_hash": "71c1814797c35cb576db71b978ce575c20212bf316416a117b0fdc046e1d55cf",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-0-9",
+      "content_hash": "35362b265d55d7e020aaeb200f75395f588f2f47f2d4bd891d84bd8e2b91ebf9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-0-9",
+      "content_hash": "eb6d50ee8ab87fa0eac434490639df929577aafa1f601fa08deae209600c74dc",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-0",
+      "content_hash": "6e712e4454759b4152fa6050011cea85b4289b9e12cc9970c269169fee9af6cd",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-0",
+      "content_hash": "179169d45904b36e36e2623b07d78b45f10be010d1ec5e61c41ab2f5f10e4044",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-1",
+      "content_hash": "b8a024b6d7633ecfd15d6b10ef804e7f96307a24be7dfdde3ea08d9866d9f44c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-1",
+      "content_hash": "0e78179e14787896b888ff8bafef1b6d5363c63b36be6f5ec853a727c8972742",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-2",
+      "content_hash": "c1f5ad81c6adbf6e9fc5a4338eeb6417173afecad2d5ef1aa4491dc2acdbedb1",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-2",
+      "content_hash": "365f3c90ad1a73adee924209416568ea7d0e3b50dc3cd10ba7b23e7d13f97287",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-3",
+      "content_hash": "f85fe4de02ddfb641445af0f10e5e56f193e96d5a868f787cf146a06a8dcae70",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-3",
+      "content_hash": "41074fb65ebd40d29112de1adea32df0858e10e23c80059fc52fe5f3b720d6fa",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-4",
+      "content_hash": "e2dfef8b4779ab841c0e471de9028844775789eb38f643b3f685f464cb4c4b02",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-4",
+      "content_hash": "3c5bdd0a9a01bc22213961649d0ac44804980d097bc7b1e068815c9c6cf24e05",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-5",
+      "content_hash": "cb7671111394a3121483ff3f149ac5daf3021cff42af0ea4e2d9f3f8ada77777",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-5",
+      "content_hash": "c2e30513457aff142e23b8207f393621c2d4e9758d0f7c52e57ec8c6e0ce6d0d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-6",
+      "content_hash": "74245723fba18d925539e29d4308d08e812675790ef2ae3c3f7af53d3ebc5ebf",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-6",
+      "content_hash": "a3d52d303b23f2b8f18d9923e9992719e8ffd91ae4ef0281f9e3bfa9dcbb87ed",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-7",
+      "content_hash": "d7afe2bc4d2e13e51e7986ff776e0d76e3aba9db89e663d474eb4cfa75d4060d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-7",
+      "content_hash": "0b473f20371bad7134f4df306cc86520b6123f38ffce498ada36034a46cdcfb3",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-8",
+      "content_hash": "3fcc488ec952fb6c3606588e2fefb5362cecb2788b82a2f566563c72fc36ade5",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-8",
+      "content_hash": "5670f638cde017d3a2bc63f9ad32a0eef937a45eb0bbca47ad4f77efffac0197",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-1-9",
+      "content_hash": "f882f9ca08e19f8d1558c3c3a4517ecfc74aa697b05c4ae27e48ee82c263e2e5",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-1-9",
+      "content_hash": "51fb41476a24f283953c318792d4a520bb4cfcf49c64a369851dbcdf5e4f3e03",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-0",
+      "content_hash": "eb2e3a0e064c21d8a06a9db830731111233237173c256f566b492a80c12d6041",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-0",
+      "content_hash": "2a1215bfaf7b63f3eb4df6e4bc23597a5e675db8b16d1ce46e2af515f965bf26",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-1",
+      "content_hash": "1115cb5b450eefbe5d99382d45787478e54a498f57f284347febe0a01fed99cb",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-1",
+      "content_hash": "7380790bc8a2cfcaa7efb96e43918cab0166f1e8ae90a25de2147acb4d5120f4",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-2",
+      "content_hash": "4769c072456a50fb474eec1a544b61c9927ddd2d9327f04e519baab703614fe9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-2",
+      "content_hash": "dc474a567c1f603760ccda4dd566a624cfd10c8835b3631f92a796710b380a03",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-3",
+      "content_hash": "ca955d74b1d61b29367c7caf7522178d21f58500645a9fc5437e6364f4d66580",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-3",
+      "content_hash": "a2a79c7e3d4a11fb3200b4262d5c2b8930f956b47a4b9c35f8c457c8287c7d3d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-4",
+      "content_hash": "2e05eb3f02a88885e683510b2cee8cde042bb45d9c00b9675433d879dc2fb0cc",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-4",
+      "content_hash": "058eb47e506d9aaedc05d1c8c69e0732d1ea07f7e226e80c7fc38f8edaae3770",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-5",
+      "content_hash": "c14637a17328cdbed6284f92ed9d533cd9395e6c7b0e37280ea347d3876bf24c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-5",
+      "content_hash": "740eb5b81cc06de6b3dd65ce4bb8e44c35ac265e667aea729435ef24bd602807",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-6",
+      "content_hash": "e381d7a1f34757c0d2a31af5913986928ae2f70b08bd2810fbefe84f7bd4b898",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-6",
+      "content_hash": "fe0fb3d201db85ffacd69ca1a80d8eb845a25abf8160500b475579bb122115d9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-7",
+      "content_hash": "2ba0196b17fd792a8ca0f51ca17e90c6b9f621970d3b562b52195b1c2b272f74",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-7",
+      "content_hash": "cf086113ea1a796b106f85ce65331b486eea430c3f7dbd896d114ab051a959c0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-8",
+      "content_hash": "ef3529816bd1f8e1938588d64e77a12692ba5532a2e77c65e93726057aa7d639",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-8",
+      "content_hash": "2d6cc2064eeda16c7f4defed7acc36fa3ed6b378a2d1d6a36b74b2f5900f0193",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-2-9",
+      "content_hash": "ad89092d79753a11a1d8278c4c985a03b88ca5e0f99af35b2982cf8a54eae468",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-2-9",
+      "content_hash": "46b669b655dae9d1bc24bad27f144c5a0b7bffa65f6efa579d1f264ca1942961",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-0",
+      "content_hash": "7ac889c4843390d2f9785c46d93f458051acde947cde8e294c478bd4591993cd",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-0",
+      "content_hash": "a57818e098ba93a4d67f8fe26d6f1c7f5f3a5d16b29a649111ff825d090a3c21",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-1",
+      "content_hash": "3a0163bd613dd3f367fdd5e17c4f144b207cfbfe63ad38dff571b57f686e85c4",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-1",
+      "content_hash": "e6e157fc57fa037c28519fc8095afd425fd92526ad0fb001ca191071a7eda878",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-2",
+      "content_hash": "a515158338430219602250dda1ffdacba69e7da5ef97bad192457add971eeb17",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-2",
+      "content_hash": "4d689b3e69f0bff0963a920fa02a71601c4d38eacd7c97f9b9ccb2ce81885d5a",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-3",
+      "content_hash": "78ffada23001f144ff33b5bb6ff2041096b95a51e75027d3a1ee6e81b99da20f",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-3",
+      "content_hash": "3107f865e0f616945188a0518a9e8bcaf3ba6a241a9499683ea81fe5a91f2b0c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-4",
+      "content_hash": "de2c98fa43457e2f9dbde8c3b3bdb88767b3e7c26475dc138b826925d0f865e5",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-4",
+      "content_hash": "6afda15bbd137fae98e6a72c9d373cf5d8429291c1977c950234f2dc731d3102",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-5",
+      "content_hash": "9e87bcc378659c3770cecae27caed86e883f400519ec9c71c361afa8fbcca50c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-5",
+      "content_hash": "5e908f5f3c04f7e679c18877ba8c0cf41e9bbb8507416798c6636ac768cbd204",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-6",
+      "content_hash": "9a776f2c5abb2b6709088964566b3571ffcdf1b0f0ce1db26f89f875ffb98bec",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-6",
+      "content_hash": "90d4c5e36b1006d29d34f2429749222eb09844183e83da801f1867084a7b781d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-7",
+      "content_hash": "273bd616e89673c378d4fb45d64115b2e82750713aa23392565201b4989534e2",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-7",
+      "content_hash": "9635dbae2947dfa667b21a17e53911b843565586776ab2a1039170184d15660c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-8",
+      "content_hash": "57929a804eba79673932ed86cb4289eac3dacb0e1be30151a69aa8a6a7095912",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-8",
+      "content_hash": "c455fb7dd3a863d92fda9362f0465f0912b1013e7ba6c1bc4954ae718fc659ca",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-3-9",
+      "content_hash": "7dd3674580b7072cd56719de634dcd4ef610aa638f0d6eee509aedde9c09a160",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-3-9",
+      "content_hash": "58e22ad12565313de2afa22f3199beb7632a123a7e273f28fac692e167670ef5",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-0",
+      "content_hash": "c3e18b14ba07a1cf29a4cc1b36fde95299e6ef16d2b3f0d74c26692594933a37",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-0",
+      "content_hash": "978b2d5116b77c39f5a81e2dbb1a588df7c4d007783ea1a7f7e09be9a7c4b8c3",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-1",
+      "content_hash": "5ff4fb0eb40f2c48350de1a91996bbc83c923f100f2323426b72f6e09e96922f",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-1",
+      "content_hash": "72d4d55f918e8d24bbbbe3152d630c58411984a129fd8209c939cf52b867977a",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-2",
+      "content_hash": "e31e394d348c35359cba9dab0692747eb08f686d036641a7ad3c972124c45f42",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-2",
+      "content_hash": "c25a8e1753c5c3f35bcdb25388d34da48565419dc5b28bbfb1cedae65d0b364b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-3",
+      "content_hash": "8b4e1c0917d7c9fdd9971277daf5fd9ec46bd70df39fd417c6b46712455d09e0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-3",
+      "content_hash": "1ba1d5f5f55b0b2135f3b1e38c0b2889ddfa297cd5689fd781cc5d80119a197c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-4",
+      "content_hash": "f9285ae1a9d0724b0e865242bf166fd17aaed778953f955de04079e29afadd81",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-4",
+      "content_hash": "904128a4caef464f277e5cc21bc32ae0315b4039a6053069bfb7ba70256e7055",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-5",
+      "content_hash": "ac2bc50ffdd3308cd8702a741edf35b981612a3e376f40967dcc78c12ccc884e",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-5",
+      "content_hash": "e593e24ff10f6b30049f805a22469d66568f1dda31f495ea7356f06d3857f691",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-6",
+      "content_hash": "59e006f0945c76bb588e09ac13689e6276fc0b215072820d1b03eacf8725c4c9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-6",
+      "content_hash": "956e2c5bf002f65e53abe13f98a174d9468524b7d5d087d82b44a77da4061aec",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-7",
+      "content_hash": "1e4b5e9ee58805fd2d5f61302582e33dc7ae407988d614ba43b147a27aa8e8ea",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-7",
+      "content_hash": "92a1b3885743153899a4805afee2ea5689ccf0cc6f9846e772a012cbc44df943",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-8",
+      "content_hash": "a8d093a33640490cb7fa4b3addba05785fa2c32a8b09f99297e52cca9d8d8c0b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-8",
+      "content_hash": "5aac524212b2863889a9f19025f69a8020e49bda3420cd27d41caa0e0bb93e37",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-basico-4-9",
+      "content_hash": "ef7236636c0cf35d99415d2d33b30e979b5e66c625ead89de4b1a9f28dc4cbc4",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-intermedio-4-9",
+      "content_hash": "deea9dbb7503288c496a8a4dd7c998d0c3c07bc8eb05ca7d3f6ec78982d847c0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-0",
+      "content_hash": "3cbf1831fec31d3fbca0cdda51c2884f408263e7d0745e68cf2b1a09041b3a5c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-1",
+      "content_hash": "310b420d9302c6a79ccaedd0276d239c898edd9f2d31df7a457a4887fb599838",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-2",
+      "content_hash": "c15647a345e342b4db29b7add071ca56b66e9f09c55862fc61dcbe362d9857ce",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-3",
+      "content_hash": "32227a14871bb9eaba294218106ff89dc6cbc93efeccdea61293be368cb3e73e",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-4",
+      "content_hash": "c8ec845127411f35515c0be732393fdc8dfd2621b104b92a72ab220bd478b816",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-5",
+      "content_hash": "317488836ce350b7093423a8b9ccc2173dfa787fd0aa81f58be9501059a4c35e",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-6",
+      "content_hash": "bd634412255f473d3ef3deec0a9f191f2bbe0acbd4b1e9f137648f9126af0ef0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-7",
+      "content_hash": "5914bedc836efe6898cc32ca2da4df22071793d1fa1e0fe6722190dd7e1d6104",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-8",
+      "content_hash": "9ccae2d3003bcfb86f508ce9df8d67060c53e9a2cab25f8aeadbd131c393bf4c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-0-9",
+      "content_hash": "f4c5c500a11c9fd84dade337dd29a751240acda14cb0bf8ed89d27d58c04eccc",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-0",
+      "content_hash": "e454e251a6863d16cfd8e77c9b5cf723a433e7911d2948a09f89a09f5bdf1d9c",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-1",
+      "content_hash": "b2c1c372f7f36c02e5177fe50f70abeeedb39e96861ff37ed4f81f9d40242d9d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-2",
+      "content_hash": "cb30895d140f5d35c323fa4b4fd9bbc3dce2cb161fbe2051132f49124f8628d2",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-3",
+      "content_hash": "c39cef10d342f6b10a933b1cb826d16b61d63146e38a884d0d6409afc4a21220",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-4",
+      "content_hash": "38f701c44cd246a4e5d9c75c4e6803d438d125a26fd3462b1fd4bd86b9ed2a60",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-5",
+      "content_hash": "db090fd7e08a7317844be1b95867a41536575f5d929ecef02552578afcb88631",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-6",
+      "content_hash": "46ada1cb621ec53f955d3c1d334356689b87217d258ffd58a836f3302d174320",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-7",
+      "content_hash": "46ca6a5d5bed788d9af5e55a60a2b2ff012bda954d834abd86f9cca562e2249b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-8",
+      "content_hash": "6b62de7c83598503360dac5061221fb19140f82aa83a06a6c592bab17b904612",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-1-9",
+      "content_hash": "9f9065a249a8dba20ce4c3b3374a9974617e1125ac47eed24460f7c18fdc3ef7",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-0",
+      "content_hash": "d9079b314b53cd9b993ff214004760172ee3dae921431cc6df82078fbf6ce577",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-1",
+      "content_hash": "233924470d7f042bffc381986c79135917c54ed91d7cfd85ffecce6b24bb172b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-2",
+      "content_hash": "b3bde9a12d80c1ee8e992661a7efb1b2e9f8029fd31c53f6f074418e18a9b764",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-3",
+      "content_hash": "882c11e17ef5cb84adc63faa514198965e8760dd48b77fd05c0ec418269df763",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-4",
+      "content_hash": "5a8bb091d7c943895a920cf8075f81e337cdcd44c15360b2388bd278099caea0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-5",
+      "content_hash": "3d34d9188c372352d285221603d103accb065b7df780d60062081779f0c7acb4",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-6",
+      "content_hash": "82d43747bc489804abe1bebc7b50c3299e03c842f1c662a5417f33a50809db26",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-7",
+      "content_hash": "c5896bb5bd5e85cdcbcb0c1af6c8cc5bdfc301080f63c18d5ca258015e86a728",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-8",
+      "content_hash": "d1d1f458f0b85330ece76d90eb8233a66a56466a8f01a5b5c658674e2a499023",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-2-9",
+      "content_hash": "4a5883641a253476594ba938ba8c4af3d49f41852ce82b7119daf67a925aa7ff",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-0",
+      "content_hash": "1e0ced8a28175902dc78e69a0fc54c2da13341861ffd1497c673bb7dfad3edf0",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-1",
+      "content_hash": "093bc3a4d77f6986b1a148d803872f6a3e7a5ad0ff54bfd26c2e6fc7c50e1953",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-2",
+      "content_hash": "f72ad182f29706b17954edd8990dbd3c08e09a6189f8a19b36ec8ba86e0b4faa",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-3",
+      "content_hash": "73e2bba4d13ca7734b58ad9402c0898d6b1fd7e93e1f640b47a13526e84a1931",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-4",
+      "content_hash": "081cbcf2c30cf2c1694f1d572d1c70245b24e2230ec7611d0b467cd213abdff7",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-5",
+      "content_hash": "d344737e88939bd1f3d9baf314a03c1d31ebcc6f9aed676c3a7bda8a7770a7bb",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-6",
+      "content_hash": "9655286b1c5b6f2dc9c753004ac4d0604bd155ce5988b11c5600aa8ea48123be",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-7",
+      "content_hash": "f76da952d02f84d0d293675b174723581b3d596f3165e693fd0d3a80072dea3f",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-8",
+      "content_hash": "76d07d341d322e987a0982c9189e63c05f0aeb32226f4997843803f04eafafd7",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-3-9",
+      "content_hash": "5dc3260fd3606ff01d8e8952d090ce62725f11a81e12089aba6056818d63cbf9",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-0",
+      "content_hash": "0bcd3ee84791b4749e3f5da228a5e5b1cc31a6a1c43e005af19d282068d7cf44",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-1",
+      "content_hash": "c12e432eb5c0c12b668e5ae8bb230e070a00c66d3a9de21a46ce2d065ce2df1a",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-2",
+      "content_hash": "67027e7596aeb910bf3dca990debd6f587c11fe86b66eb6084a972cacb89ad45",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-3",
+      "content_hash": "2c44512764829a58876c00e27be8bb929b6067265986099468d2c90b2dced218",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-4",
+      "content_hash": "e0ee7220da7e23697cf1ce6a939f4b287a6e3c0e629a20739416003d758deb3b",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-5",
+      "content_hash": "86df479964f77193fb49698cc493f64f8aae7d883f3db2c88497a9325778ffa4",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-6",
+      "content_hash": "186118720402d26db6570a7fe43f3f86fbe6ceca541e2005ed6641dd07aad892",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-7",
+      "content_hash": "65dabfc0a0ec96687fd8719df5282ed228f5599c27b3a0491dc98b0aedc7e012",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-8",
+      "content_hash": "9523855bbc58bfb73f9e4aaaafe6ad5b7990fc01550f4e7659a23e7c1156137d",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+      "id": "adm-r169-proporciones-avanzado-4-9",
+      "content_hash": "4dbd0223a7812fe1ce5291136c256fb4d6f53d800f80711a45a483ba200eb331",
+      "study_paths": 4,
+      "exam_review_paths": 4,
+      "checks": [
+        "keyboard_enter_space",
+        "visible_text_feedback",
+        "focus_after_study",
+        "disabled_after_study",
+        "exam_no_key_display",
+        "aria_pressed_choice",
+        "review_text_status",
+        "per_option_feedback"
+      ],
+      "semantic_status": "REVIEW",
+      "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    }
+  ]
+}
