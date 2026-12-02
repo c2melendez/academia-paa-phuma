@@ -2,15 +2,17 @@
 import {readDisciplinaryReview,assessDisciplinary,readSuccessorReview,assessSuccessor} from './disciplinary-adjudication.mjs';
 import {assessOperation,assessR128Operation} from './operations-adjudication.mjs';
 import {readHReceipt,assessH} from './browser-h-receipts.mjs';
+import {readR128GH,assessR128GH} from './r128-gh-receipts.mjs';
 import {CHECK,digest,fingerprint} from './incremental-index.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const criteria=[...'ABCDEFGH'];
-export function projectDossiers(index,bank,receipts,dependencies){
+export function projectDossiers(index,bank,receipts,dependencies,{includeR128GH=true}={}){
  need(index?.semanticPromotionAuthorized===false&&Array.isArray(index.entries)&&Array.isArray(bank)&&Array.isArray(receipts)&&hex(dependencies),'invalid native inputs');
  const byId=new Map(bank.map(q=>[q.id,q])),byReceipt=new Map(receipts.map(r=>[r.id,r])),seen=new Set();
  need(byId.size===bank.length&&byReceipt.size===receipts.length&&index.entries.length===bank.length,'duplicate or incomplete cohort');
  const hReceipt=readHReceipt(),disciplinary=readDisciplinaryReview(),successors=readSuccessorReview();
+ const gh=includeR128GH&&bank.some(q=>q.id.startsWith('adm-r128-operaciones-'))?readR128GH():null;
  const records=index.entries.map(e=>{
   const q=byId.get(e.id);
   need(q&&!seen.has(e.id)&&e.semantic_status==='REVIEW'&&e.content_hash===digest(q)&&e.check_hash===fingerprint(q),'invalid current native identity');
@@ -33,9 +35,10 @@ export function projectDossiers(index,bank,receipts,dependencies){
   const h=assessH(q,e,hReceipt);if(h)rubric.H=h;
   const discipline=assessDisciplinary(q,e,disciplinary);if(discipline)for(const [k,v] of Object.entries(discipline))rubric[k]=v;
   const successor=assessSuccessor(q,e,successors);if(successor)for(const [k,v] of Object.entries(successor))rubric[k]=v;
+  const ghAssessment=gh?assessR128GH(q,e,gh):null;if(ghAssessment)for(const [k,v] of Object.entries(ghAssessment))rubric[k]=v;
   const pending=criteria.filter(k=>rubric[k].status!=='ASSESSED_SUFFICIENT');
   const insufficient=criteria.filter(k=>rubric[k].status==='ASSESSED_INSUFFICIENT');
-  return {id:e.id,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:e.content_hash,criteria:rubric,pending,insufficient,semantic_status:'REVIEW',decision:e.reasons.includes('STIMULUS_COLLISION')||e.reasons.includes('COSMETIC_REFRAME')?'ADJUDICATE_IDENTITY_SIGNAL':insufficient.length?'REPAIR':e.technical_check==='REVALIDATE_CHECK'?'REVALIDATE_B_SUBCHECK':'COMPLETE_CRITERIA'};
+  return {id:e.id,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:e.content_hash,criteria:rubric,pending,insufficient,semantic_status:'REVIEW',decision:e.reasons.includes('STIMULUS_COLLISION')||e.reasons.includes('COSMETIC_REFRAME')?'ADJUDICATE_IDENTITY_SIGNAL':insufficient.length?'REPAIR':e.technical_check==='REVALIDATE_CHECK'?'REVALIDATE_B_SUBCHECK':ghAssessment&&pending.length===0&&rubric.B.oracle_status==='VERIFIED'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA'};
  });
  return {authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',repository:'c2melendez/academia-paa-phuma',inventory:records.length,partial_B:records.filter(r=>r.criteria.B.status==='PARTIAL').length,verified_B:records.filter(r=>r.criteria.B.oracle_status==='VERIFIED').length,identity_signals:records.filter(r=>r.criteria.G.status==='SIGNAL_REVIEW').length,records,new_pass:0,activation_authorized:false,limitations:'Current native numeric receipt checks only; full B and A-H require independent semantic adjudication; no approved macro bank target inferred.'};
 }

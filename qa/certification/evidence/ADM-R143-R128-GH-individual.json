@@ -1,0 +1,4156 @@
+{
+  "authority": "INDIVIDUAL_R128_GH_REVIEW_NO_PASS",
+  "repository": "c2melendez/academia-paa-phuma",
+  "criteria_revision": "7.10",
+  "scope": "MAT-ARIT-01",
+  "G": {
+    "head": "bd5463333f4055df718beea815806b454688f224",
+    "run_id": 46792905972,
+    "job_id": 143159595392,
+    "conclusion": "success",
+    "play_checkout": "0c56e69053c055ec2342971ea7691dae1a7ef5af",
+    "source_blobs": {
+      "scripts/adm-r140-bilateral-g.mjs": "0cef12634c741e71c0b1cb812f5e49ef2c01e698",
+      "scripts/adm-r140-play-export.mjs": "4f91025c939fdff36032da436ca7bd608aea2493"
+    },
+    "dependencies": {
+      "data/advancedVisualBank.js": "630c428f2fa9b70982f33de0ab35bba925adbc82",
+      "data/capacityR55Candidates.js": "342eec4f8557d142ddf7e7811dd841c666643707",
+      "data/capacityR56Candidates.js": "c93a613bef53020a2c5924072da16954b23cd6c2",
+      "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e",
+      "data/curated.js": "c0164bab87c46689122ee5a8b6b8dc9b26da06d4",
+      "data/disciplinaryBank.js": "bb54e22c9529fbe446c8a4d8ffff217ce7d00593",
+      "data/disciplinaryR116Successors.js": "3404df9fa3a2fd92bb04ac7b6572a92018ab07af",
+      "data/enrichmentBank.js": "ad60e760f6c21cbde22bf632584484a6114efadd",
+      "data/foundationBank.js": "33d07fb9bc0cac0a1f37ec2624bf65458a53932a",
+      "data/gameBank.js": "65fd0e4156f051008ae4a2186c37a49f0d981b39",
+      "data/gameM1Basic.js": "cb104ada9248e332f9548693845ed00908300026",
+      "data/gameM1Extended.js": "f1ed40f8dca3914a6433955ae6da167e17eace6a",
+      "data/gapClosureBank.js": "567a5789dcf049d7091854dde8be3fb1c956686c",
+      "data/geneticsIndependentCandidates.js": "40f4b8c4784f7a29ecc73ad0ba2711d6f9587e98",
+      "data/mathEngine.js": "6cde547793334bc0fc6b5e50172bf6266d8cd029",
+      "data/operationsR1.js": "a8a3e2f1f63562dcdc0f325420a62bf0206b0d2b",
+      "data/operationsR128Candidates.js": "b9e6ba7ea8eadc7ee00bb72111ce22cefce3764a",
+      "data/operationsR3Candidates.js": "8a0021bbe74174f3d792211063c970ef4950aea6",
+      "data/precisionBank.js": "ac982223f6a6dbf67fbf3baa24c4c0f37227473f",
+      "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+      "data/readingBank.js": "94981c7c92a873c21d618bb575828c65b21b6203",
+      "data/spanishEditorialBank.js": "2a8477c91adf7dd34ed3cad91c55f4c1b64296af",
+      "data/spanishExplanations.js": "78d84d9a0681ab140f9453fb45bd566280779900",
+      "data/spanishR1.js": "641a3485c3ba0eb4d80b1b203ab55f7f820b9fd9",
+      "data/visualBank.js": "0f4b1c711e9d25b943eba626554eb6e217634465",
+      "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+      "qa/certification/operations-adjudication.mjs": "fd07829af7873565460c1543a69574dcd9caa179",
+      "scripts/phuma-pair-preventive-screen.mjs": "0f792083c8e22e6e1b3d343c447e4c446ab13a90",
+      "scripts/phuma-pair-r53-compare.mjs": "9004b94b752751461d2bdf13547fcfddbf52fee0",
+      "src/certification/freshExam.js": "7a5460bcb2693d281a3e0ee84eaaeae44775e5c8",
+      "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462"
+    }
+  },
+  "H": {
+    "head": "da5fec1c043f875955642c92f88f1684e17f09f0",
+    "run_id": 46792424828,
+    "job_id": 143157927534,
+    "conclusion": "success",
+    "dependencies": {
+      "data/advancedVisualBank.js": "630c428f2fa9b70982f33de0ab35bba925adbc82",
+      "data/capacityR55Candidates.js": "342eec4f8557d142ddf7e7811dd841c666643707",
+      "data/capacityR56Candidates.js": "c93a613bef53020a2c5924072da16954b23cd6c2",
+      "data/capacityR57Candidates.js": "841e567d21264601b006b5647b58e09926b77a1e",
+      "data/curated.js": "c0164bab87c46689122ee5a8b6b8dc9b26da06d4",
+      "data/disciplinaryBank.js": "bb54e22c9529fbe446c8a4d8ffff217ce7d00593",
+      "data/disciplinaryR116Successors.js": "3404df9fa3a2fd92bb04ac7b6572a92018ab07af",
+      "data/enrichmentBank.js": "ad60e760f6c21cbde22bf632584484a6114efadd",
+      "data/foundationBank.js": "33d07fb9bc0cac0a1f37ec2624bf65458a53932a",
+      "data/gameBank.js": "65fd0e4156f051008ae4a2186c37a49f0d981b39",
+      "data/gameM1Basic.js": "cb104ada9248e332f9548693845ed00908300026",
+      "data/gameM1Extended.js": "f1ed40f8dca3914a6433955ae6da167e17eace6a",
+      "data/gapClosureBank.js": "567a5789dcf049d7091854dde8be3fb1c956686c",
+      "data/geneticsIndependentCandidates.js": "40f4b8c4784f7a29ecc73ad0ba2711d6f9587e98",
+      "data/mathEngine.js": "6cde547793334bc0fc6b5e50172bf6266d8cd029",
+      "data/operationsR1.js": "a8a3e2f1f63562dcdc0f325420a62bf0206b0d2b",
+      "data/operationsR128Candidates.js": "b9e6ba7ea8eadc7ee00bb72111ce22cefce3764a",
+      "data/operationsR3Candidates.js": "8a0021bbe74174f3d792211063c970ef4950aea6",
+      "data/precisionBank.js": "ac982223f6a6dbf67fbf3baa24c4c0f37227473f",
+      "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+      "data/readingBank.js": "94981c7c92a873c21d618bb575828c65b21b6203",
+      "data/spanishEditorialBank.js": "2a8477c91adf7dd34ed3cad91c55f4c1b64296af",
+      "data/spanishExplanations.js": "78d84d9a0681ab140f9453fb45bd566280779900",
+      "data/spanishR1.js": "641a3485c3ba0eb4d80b1b203ab55f7f820b9fd9",
+      "data/visualBank.js": "0f4b1c711e9d25b943eba626554eb6e217634465",
+      "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+      "scripts/audit-adm-r139-candidate-browser.mjs": "91a27c153e0ce42ca7bc1000ee6b39443176bab6",
+      "scripts/audit-adm-r92-browser.mjs": "26096df44ba3714934818832e9defb23b02088e3",
+      "scripts/dev.mjs": "c57e91dc78d81a5a30d9484f3cf8bcf680c3bcf1",
+      "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+      "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+      "src/games.js": "e18426cd8a626433902495f9b981a13a5180f1d1",
+      "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+      "src/metrics.js": "6d584ab6308d2b9a0ec84dc92dee6532dcfbb1b5",
+      "src/reporting.js": "b46877f222d98a848b8f68c77f4c124f7da94ee1",
+      "src/scoring.js": "f516b8b3f40a05dc5881eb5f4291c2ee908bf0f1",
+      "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+      "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
+    }
+  },
+  "records": [
+    {
+      "id": "adm-r128-operaciones-avanzado-0-0",
+      "canonical_hash": "beb5b3cfabe6b7647b649dd6d67d1e95636f8da9a425062eda2d79983cd75fd7",
+      "browser_hash": "262d833e1f724a5acf342241a613a0b03cc302fd454eee3abb1c04ef24442cf1",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-1",
+      "canonical_hash": "43771aed0bd58903a8e31400a6ee91792fc38d32ef0d8e6cdb2693800d5934fe",
+      "browser_hash": "06bec1a4a0e3ac8a5c693159cbc3257d1dc8fbd19e68234afd8a4fd4d3f6e7ba",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-2",
+      "canonical_hash": "7a5f3a0db4972baf74b9e5965a9c11a1c72cc6199a19e547ac702516f5f404e8",
+      "browser_hash": "f87704c780d036df82fc1393740a3a502e1bce42d5a75fc2668e93c3285f2899",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-3",
+      "canonical_hash": "a3c769b5ae33849cc380933115a4635cb8d85d33f06a1fb575769c0a13a4d7b7",
+      "browser_hash": "21c6e53075537bdd6c3f2ac33c51aaae8ba70c9d78d4c87eedae19b413aff567",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-4",
+      "canonical_hash": "4b72238fbb7d819fd33e6971cd885702619a422449c1e39a7d1c9fd3aaa414b4",
+      "browser_hash": "9208e177e896104263203a4bad5f34f6475bca69d30cf776fba61b15b7c7e56e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-5",
+      "canonical_hash": "0b0042719eac8d15338063627146555b5c6b14b2de59487ba03d72e6a09dcf64",
+      "browser_hash": "96d1c8b5a17d8c310aa79b7c15eba16eb865616b2d9faee44db0103c8d1364ed",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-6",
+      "canonical_hash": "2d70f549f00ed5693cb2175fcf8368a26d84873c61669347113b4f67c1257b26",
+      "browser_hash": "16262e6cc20b81e0812e794004e66c4294656a308241120808290734d43a67b2",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-7",
+      "canonical_hash": "c4a8f1ec165b462e4650ba7b44e526bbccb04edf333a36349c66746cf2eb4cce",
+      "browser_hash": "d5af2d8afa1d0450ff2f04bcfd519a72883d00b83da79146816b3ca61686e7b0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-8",
+      "canonical_hash": "762e39f5ee65fd9b880378c463775ffa65f8f35a8ad042f576826e7fd2b77c91",
+      "browser_hash": "b532d8db3f4783e9cc27701218b5e760abc1af9639141f435ec77be9efc293ef",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-0-9",
+      "canonical_hash": "ff48a0e8c24c780ef82c51f213e0689df8c4d11f694166bf95f33a09aa0178a2",
+      "browser_hash": "038f587ecefda9de6fb07bce8622970398c948d872b3d64986f687b283954803",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-0",
+      "canonical_hash": "19543e550023459f7ffccf88f30c36704a27afa5fe09928afa25fe4839c98e58",
+      "browser_hash": "0cfff315a86521340dafe1adc2a279dbeccc1cae1a7d31d56cbf0495663a0744",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-1",
+      "canonical_hash": "98e9e08341f795080a95f5a4f9d1ad71b2450d32a9898d3830abf8cbfce26c8c",
+      "browser_hash": "2c93b042ecf58d108d4b9c746c4ec41f83a4502705da2e09345536f00b7f3dae",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-2",
+      "canonical_hash": "d60578c1522235ca1cd5441423b4def1754e61caa8a15fc67d6b83d9a51806b5",
+      "browser_hash": "94a4382e02bf3048caef0e23ff89c09b342e320c9396cc54c337824c1081c88d",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-3",
+      "canonical_hash": "1f1b2928b87ca9f82967ae74b7458e6d54105749cee0ca3d62eb52f005d7ef40",
+      "browser_hash": "dc5c69f12e969319f8e8b4f83c81c6d77c020a3fd98531a424ec9766326b198b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-4",
+      "canonical_hash": "e41bdba1e4ea7ee1e23b707a5edf6744b97cb829f1f6d204f5cde7440dd0b1a5",
+      "browser_hash": "3617a2f43faf6644119e5b3298ab57857558dc0fbe8a79c1d11121c4e875456f",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-5",
+      "canonical_hash": "181c39255e160c14aa7b3e1e37278ba197f1c62dda37d58e582bc9e9e12959fb",
+      "browser_hash": "4b7828bb1dca330d854533ff0895b863fb4669f08336cb18cedae7c4efa38f95",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-6",
+      "canonical_hash": "7ea1693741907ab8d8d6bcebff41820b7313b54174b2cf4cc58b4fb69e4eb2aa",
+      "browser_hash": "abb8a055965633ba8f6138fcef331376b79524e1d45efb7fc3ef31a6b7737992",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-7",
+      "canonical_hash": "05c2cb1e63b84b5062f1c8febb08605f60ae3d4a9f6d8a0a51be8527cd262050",
+      "browser_hash": "af96f5211c6e9d28e1d806b6b6ba3cf9094ec03b50eeb544e1a1ad66c3fba765",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-8",
+      "canonical_hash": "93674ac97c7192dee15a0dc2d56187c902c4f5bee94c98068c8ace36266598ff",
+      "browser_hash": "18c32a4db8d6b7b64fdc33b56c184386e5449214280cc8bb5da99f7e6fe36bde",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-1-9",
+      "canonical_hash": "cb4b26cb7e276134ddf34e7079543d175df9845e24a5e690ba3d083fd759befd",
+      "browser_hash": "d78e26bbdc1581095cfde8836bd8a29a1308a5ce7bce8b70b52b79fad048c8f0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-0",
+      "canonical_hash": "4ddc308207c99d33dfab2831405e0785e08d28b6d866b1f8fb11cedc39043d0a",
+      "browser_hash": "7bc89eacb4dfc593db43c0dbeabbe4054408dc05821f61099c3fd4ecfa922924",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-1",
+      "canonical_hash": "6a9dcad760d256f3fd632efa272414102350849f3f279ee8061fc5f177337c34",
+      "browser_hash": "7e36cbdbbdde727f87cde65184d25478c7bf07d0aab47aa0f87b548730f27abb",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-2",
+      "canonical_hash": "7592f081d94238e5ad6ced26c1548f7097276a955e0db042db44d00b66b53296",
+      "browser_hash": "efcfb830693bdfe393efcadcb54bbf9dd94587b9304ce86bf48292c0382b52cb",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-3",
+      "canonical_hash": "ac6923a91d2f58e3e6f2085cc717cd28349e3f749a12e98bac10c573ad7a2cdb",
+      "browser_hash": "fe6cfed867579bafbb1d54cda40a86e5d6f469d624d91ad8d590fb249640f3d0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-4",
+      "canonical_hash": "d63cfaa21a9c8d8645ec8f1c45d75028b7c2a2e557adc0eefa28bd84c8481917",
+      "browser_hash": "9e978232694a566755286ee6506a0366f734cace33d46a03c8d76d2ced308b73",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-5",
+      "canonical_hash": "21aec202d2087d0b6890f8654855ded3bf27d39f50d6827ece95befa367d9e91",
+      "browser_hash": "be3508732553475f615b7ba0d40af386585612b3481119da25328df0170bbb1c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-6",
+      "canonical_hash": "fe8b22f80e76d38f10e84b351ff42af9e70cc21d08146baaf82736cd95c5834b",
+      "browser_hash": "f288ad479e6e6ad51f410e756bda26beb5598703d8a5f7eaba3e5546f3339278",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-7",
+      "canonical_hash": "f3a6b8bd2300e14e94c69ebebe35f3568a8db0a681dae809a3ff45fdabae1b5c",
+      "browser_hash": "57c614cee2957355903a819ba5dfe50561fab42306d9583bb34e8428bf93f737",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-8",
+      "canonical_hash": "9e85cdf34d04ca5be37bb3dea857fb166e8499f244ad5909d6a9802230039425",
+      "browser_hash": "3518d8d4989e41dc941b75b65a9f11f9273551f0cca4f99d4a53a1468eb0dc65",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-2-9",
+      "canonical_hash": "c99c77ffb8522f7641831008ff8cbbd44dfdfe9823e6048dd7b597fa70012e75",
+      "browser_hash": "e57507ee34203c099a7cfc2b72fedb2ee9df46241edbc1e5625f30c2708a6eb0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-0",
+      "canonical_hash": "a84b9b8b519513b8a697eb1b8148726fce60b0aff301a6b0efeae5d4d09561d5",
+      "browser_hash": "84fc39ac9753b50131533958e4cd0698601a5ebaa8778a19d5337738362ef1ec",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-1",
+      "canonical_hash": "2f03b602d066f93776dce3ea3211f2467618fe26cb18cf2680eaa48e88352d77",
+      "browser_hash": "08a362ea2be07eaee4fc7d159e0b386f21e28d36c2fc30a36c0b3a53e8dab937",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-2",
+      "canonical_hash": "d99ae789730560de2e6f7265c9c518dffad403607e05ea71280fa4fcbf249d01",
+      "browser_hash": "00f80a7ae6ea458c560b0e191608a1421a9f0e7c1bd598f4cdc58b90f9e8c373",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-3",
+      "canonical_hash": "591b15e5b8bb94b323b63b7df6b19c126f55b913f902870da0f548aac65a7b6a",
+      "browser_hash": "63c19b7c1358da84b83f6960a3a6c7f67aa42da28112c74e213fc69611bbc863",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-4",
+      "canonical_hash": "bd631f70b852997302f9344afada80da45e965d257b87f0ba2325a22f217809d",
+      "browser_hash": "6ea1d4e12543a0efb9201db09d9ed3acce115a484aa09650f4cbe9d66820afb6",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-5",
+      "canonical_hash": "7b696445716b83300a20c3cf542f57c6d7651173f0621af49faf5f736f9d0014",
+      "browser_hash": "0b8c1cedab4e65bf14d5810303dc02ce48fd6688e8349bf749c233a45fcb133e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-6",
+      "canonical_hash": "ee3786c673c92c87aa0cf5829fc143e874ba147cefbc1d16da97d14d53bdfa20",
+      "browser_hash": "332701a4febbb944efc6ef807a15fb03108748d494334255f8ef41cb7c6a29a4",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-7",
+      "canonical_hash": "95bcc16ab4a5fa92fe3e7c07e79bb8ce2ad24e3e9549d25ceebf6e6657fa919e",
+      "browser_hash": "bb018d1106369691c697ce1dcb540b8ceeb345345f5c7d32a94a6a18d89ccc0e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-8",
+      "canonical_hash": "485d9dd34526fcadab2f7b8345ffe8fcc8a9cfaa347eaa9ba131eb676b74cf4f",
+      "browser_hash": "05b119ac788aeb4b9463a4ada41e29ca04b17372943d1fc7c40ddd54df1133e4",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-3-9",
+      "canonical_hash": "77ca57cca59df60c361e3940107b3d782e4a354c17bcf6d5a92d01fd19e56f46",
+      "browser_hash": "8512669bbe59b861bad357a3df10fdd8aa37739f3696e1e20d73c0db103df2a0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-0",
+      "canonical_hash": "8da58e34bccaf132f3e452ffa399a00346933148aca38501a40be4b6aa357a32",
+      "browser_hash": "5ff54ffaad300bb99fbb3a8db0dcad0a9c3eabd1109d2ca20c50f7a3b41fb21b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-1",
+      "canonical_hash": "83c6f9525832f71c4a6511fe8b730173a9313316e792f9723b89d73d76b4602b",
+      "browser_hash": "6cd22f9cb579c4bfdaa38491c7919cdcf794487b94f3295d18ccaaae2cbceb94",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-2",
+      "canonical_hash": "452392965e96641ad8f86198d0e46a257d7dff5f37928d53a762d9308aa8bd0a",
+      "browser_hash": "9b273d50c3c11599cc49ab74ec45e698f4b327fd47c5444e6aace591642c5f08",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-3",
+      "canonical_hash": "e073a1f3f6296c9d7fd69d934af4f427d05ba76221ca2a538cdb57bee66e78e4",
+      "browser_hash": "4e48c830b2a4c58baa8b7d121ded492b964872102811ccfcbd6d4e10bfe0a613",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-4",
+      "canonical_hash": "6f45f974f49311638a21c515f712e8122292c822ac5ab3004f210e36ccaceea2",
+      "browser_hash": "647eb97586d154bcc4bd455e753dbc7d38855d9610491451a1f36b550ad7aff8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-5",
+      "canonical_hash": "673d50ec9da6d4409f78ab32f8270e6005a1d087f535f55cf37b2fd07e3a0f4f",
+      "browser_hash": "28c1dea8c4d3a8b79fb630b7fef8753d7476a56fdb4e4d69f5a777c06ff531bd",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-6",
+      "canonical_hash": "197a97afe14529c49feed0d937fb38bcacdcb06c5e3a1f20bc0714b3545ffc7f",
+      "browser_hash": "5f1a45be8a39319bb5d8514c1cf9ea85c346d6265330ad441107d085c42840d5",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-7",
+      "canonical_hash": "3d8b25588a6c103b49aa1bf4adb0f2450029c17c849596a158cd2819337e7fc8",
+      "browser_hash": "52f6631daaebd5710a84669cb28a10b5d07fa4caaa9ae58412cc87fab7bd0f91",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-8",
+      "canonical_hash": "b4b0e3ec2b9d44cc25377a5109a2b2dcdd0149a38aae32484421b936c83161d3",
+      "browser_hash": "7ef86799f80e5741d902be535b02502f46767126a34546dc2040e8da23d97142",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-avanzado-4-9",
+      "canonical_hash": "38ef5a2966eb4f21a1ee242af7b54e9f7b5a6b11372eac43103021399a113e04",
+      "browser_hash": "1e03d702bfe4ad5ea1a2225116e481f6446b0d039419c0df97b8867e4b1569ef",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-0",
+      "canonical_hash": "fe8e5dd85846cdb9b484836604b61ab630104600dfac7c1c32ac7a448ffd0505",
+      "browser_hash": "b1bf0d3f118e0cf4ea150a32cc1f071f6d798713cbca93b663b21bc948c3a900",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-1",
+      "canonical_hash": "555cd01395a98c4e094829e6480aa478030e0030eab407c792e3e2e58b5dd82b",
+      "browser_hash": "48953cef5546b5e7503f67cd6602a0f2abd33fd0e23e55aadf7b58dfe34077e4",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-2",
+      "canonical_hash": "fc85d92d2cc234b6a7321cc0e4224fe78cca69d93be0cbfebdb2780ee2b2ccd9",
+      "browser_hash": "7cc015258d3092dce12761461b70e9d23a7755672f7f5689664b80cddb391830",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-3",
+      "canonical_hash": "45161a7d95a1240b0b2c49eaa45eb5bd977c32f8ab0f02d4ff0d07426dc2631b",
+      "browser_hash": "47f9a0116ac6081f0298a3bfcfb0569ae4ecc84dc37dd4aebaa6aca67890716a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-4",
+      "canonical_hash": "8b44acc4b7130867574b3b07324cf78d9f2911068828d0816e7eb3f8aa8fc0b5",
+      "browser_hash": "4383148355fef5b693b9209d5bbf230a2abaf8c73a2a773373f283f407190a74",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-5",
+      "canonical_hash": "271760eb9bb367be330f871f9c52dc7dc0e6f4ef886a9dd9cd5f190656ddf53a",
+      "browser_hash": "7d1d94267ce615b089aab542fd4c64c1afa3ca07093d77b6fe8e3de18caff467",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-6",
+      "canonical_hash": "aea84ef2a465c6d2ccf301e49ddd7987931a43e100e8ce5f00e27976122522e2",
+      "browser_hash": "167e36637ba3b67f557fb3d483c10ee9e8221720f81dc2a4eb0a1510e47ce861",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-7",
+      "canonical_hash": "0aec07bf40b4d79db12a073b6cf70d9d8a5605722d74b7c6a6904e2eb0d42e3a",
+      "browser_hash": "9003ffa8c7a7861a64b1def9b66ecbfc4f641803215817196b1db1b9948c9f6d",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-8",
+      "canonical_hash": "1b59765182fb0a3a89e1d600467309aaa3467bcb8a846560044afcc08fe24924",
+      "browser_hash": "cead5911f7d21a1697c31e0203f740c2dffa38b8a81d21793960a591fac25194",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-0-9",
+      "canonical_hash": "0baa51b55ee36e37ba822bcf289dc4d06e19e757f4090c719da715543b637b0c",
+      "browser_hash": "758654b32eb92a5e6debe4244fcb827d4c40f0a4ed4125552a6c28149bcd9533",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-0",
+      "canonical_hash": "227130600a696d2dac9a3d0d72f4925d868809adbf7f325fccd867c84303c1a2",
+      "browser_hash": "647a123044c3215bdc00f150c6967d70d4e45dac8c820aa3a73768c9dbd596d3",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-1",
+      "canonical_hash": "d73816db0013d1755709dea39b638936db2c52ce605f15ce40334a07751d6b5a",
+      "browser_hash": "a096461e47cf0d555682dea8f45aaf5dcc83c8d85f0fda5db438dc13f5126157",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-2",
+      "canonical_hash": "3f313b78a4a85adf216079e3b4b78a23bf041cbcd9498fd7141782b70b8352bc",
+      "browser_hash": "25602a9de87a9e8d605324ef5da45e6076ed9206c4672c47a673b03b3734c65b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-3",
+      "canonical_hash": "c000622d8a90481b68998f9093cd666435317d55323599b7450c89102550b917",
+      "browser_hash": "d8bdb7b2c53846e1eb5da0788c5361ee43233eb53ae9e453d38c2329acb97db7",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-4",
+      "canonical_hash": "f1724fb59b81491acdf7fb048a207c314c8da4ade5b9403205949fab3e74767f",
+      "browser_hash": "4bf1b021c07756499b950791f86213466ef42652ff95e09ce8f749499e2f2559",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-5",
+      "canonical_hash": "1633d4dd8e1acc86e63e222dc0f0c58abfa3aebd21a505715877e4896185a0de",
+      "browser_hash": "6bd535893c5b6d31b6b51125b9d7aa67a3154888110db49d2d08e866a9d19fb8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-6",
+      "canonical_hash": "2722f91caacc712bf3072c6c26bbdac500fd35ce4b7f6670712234d8eb936ee7",
+      "browser_hash": "e36d075ba7fb9cc203c91c32bdf46c87d098fa00dcc7cec03a08b82c6c14c8e3",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-7",
+      "canonical_hash": "c888a3ce1f04b3dd1471538f395b9c4159b859171986ce7ab6348aa964943dc6",
+      "browser_hash": "a5e4b3bf6bf56daced86b3d012e786d58a6705a509189b419316dce2dd409822",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-8",
+      "canonical_hash": "f2cb80bd9305007d67652d054d0ec6fa9870d69301e8e14f2385078a89b483ce",
+      "browser_hash": "3c6f48d6e7c97e9cb9c42144678883528d638988bf6ebfbb32a87752321a213a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-1-9",
+      "canonical_hash": "4e7727e8d6a104eb6cace2a7fd136e1942c31b6f77339d46b47c63bcf06bd05b",
+      "browser_hash": "f9acfed5107793595b5b11f2bdf0d89fe90b4c1b4072c26fe5139fec1ca14c4e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 32,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-0",
+      "canonical_hash": "057bb525d3edc1fe648b2cb1b706b5ac5fe70d8a719f2b53d578a5cd6ac69abe",
+      "browser_hash": "ef7b5ee84d26969ca30f21fd833962044ed6489bf6eee5aeb7abaf2a1ee4ab73",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-1",
+      "canonical_hash": "a91c8a234c2977b4fb40a5424be5d3e32d22a729d2cab578394a1b734dd22ff8",
+      "browser_hash": "4fda5becc99681d7efa30ac2754dd4429c7deb3fd87645c57b278ffc0989a14a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-2",
+      "canonical_hash": "b81c921abd977ecd3f492e195d0e140f27f8f7f3e5c36fd7624de714799da9c8",
+      "browser_hash": "994308fd947c4ee789b87bb36924c94635f567cf17fdbe81bcf614aaeae2a39c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-3",
+      "canonical_hash": "415ca38da70faa77dd740042b4355098939d141d2cf4f4cc613a936b8ba42259",
+      "browser_hash": "aeda9893351ea1afcbc56e55365675cd45f84ca384d765dc24ba546ada2ed979",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-4",
+      "canonical_hash": "380e656a79847a7765b432d49ab0abbca6ed8fa11dfd06e27dffd204811cf687",
+      "browser_hash": "8ef3c3d8a12ea05faf90f9f41749f6dc5e2d405f7152a9a5a11c2eba573bf28a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-5",
+      "canonical_hash": "08e7237bf0b4c0b23907854a6cfafccb4119e01aa9f7ff2149efaed5147bcde1",
+      "browser_hash": "3ae77f5a44b766cbe032890e1c22bda1b6457286f525dfa3de6731f79072ef91",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-6",
+      "canonical_hash": "1bb9a1189b6aaaca277017a9fd23190dc1823b1a56630b20cb0c0a613ca6bf2b",
+      "browser_hash": "654290d99cf74f68710bb58b3c75e22c1692b590ae88dbe9a0fb12b8ab6626e8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-7",
+      "canonical_hash": "52e585b009a6021986da3579587088866ea3fc0f005c566ea339e23fc787fda8",
+      "browser_hash": "d3d36be1f015f41de4c4af3e4d42da43f59b42a37ec0b2246668dcf918bf3948",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-8",
+      "canonical_hash": "45398b219a3de547fcc403233ca223babe929916f30ef5ea507c5b63c065083a",
+      "browser_hash": "776cc7d771f2e957197550f032446c9b98f5762cf31ccea4e063a5146f70926c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-2-9",
+      "canonical_hash": "d1e61c66f6ab3462d5ce06b3da899474b9bcd17f19d716d8902c1900824e6567",
+      "browser_hash": "bb9015bcbc4f10da518290b9413e05e48f85cde5b1ad6d128f2b0338044d597e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 13,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-0",
+      "canonical_hash": "059fb265cbf950f2689506f43a21672476302b9d6c97f1d6d44daf50e4af93ab",
+      "browser_hash": "1a48905c433ada6cbd5e06bbe265d270e8fe4b6e92af8a3857b6f80622b89997",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-1",
+      "canonical_hash": "c422c1fd68a3d4201adf4a8ee8e40182b9ab02d16cde2fe2dbe3ddd797c62496",
+      "browser_hash": "e6de10bb2ee38b0882b5024fce2f0773ed5356aead8dfa46bfbf718d7ca9c648",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-2",
+      "canonical_hash": "114e0ccb293b5feb32f6f13a6493cde763b41dd6285bc4c2533fab5a5b6719a8",
+      "browser_hash": "3176f079775aa7f727b85ac564e8f370db75e8423ca31a616c68ea74c8345a5a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-3",
+      "canonical_hash": "31151eea8a475914ec1c73745c775c7da1148271882f864699627d46c72764c8",
+      "browser_hash": "8a6b618f781f1e02b426f0db9c0746c9606feb57f92745d9227624acea3bbcd8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-4",
+      "canonical_hash": "a148bdca8ada17bde31fb4749bf8bc286825aa2fa024da09e634d77669ca9d1f",
+      "browser_hash": "13f74938631e3aa22509e059c88a0241abc6ba6c84ef3f9fa8f44889c2bb6fce",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-5",
+      "canonical_hash": "f727f2f76a445cce109a652c242039bc21a9452a318321c172f3af06631e9e84",
+      "browser_hash": "2377be9791a63e85226396bab9a624def59ac8009d6de391f504c4a924cc7a53",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-6",
+      "canonical_hash": "2b7284e3d667f34bc4c42a2d7352ed8a2e4aa46469e15ac91811f81dda136202",
+      "browser_hash": "69e0e2e6117913af78be5cb27ebf6fb367614150c2e91b8972ed4aa66f94b757",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-7",
+      "canonical_hash": "55161eaf6fb069e89dc7e134d748fe2577f08ae76e75b4dd2735e53e1c6010ef",
+      "browser_hash": "f5d0621d1a6e2ff4ecc1545493bacd51c6a01bd89740c2c46ae33e2d6daa223f",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-8",
+      "canonical_hash": "c35481b4c070ea4b124e48877abfdb7e692179a522cb68286e620dff878a678f",
+      "browser_hash": "3c264ee4ee9bc8ec37daed172df914a5b3cd58a16b6370bdd2b01df0e66f5dc8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-3-9",
+      "canonical_hash": "3e9d8819d11f0f43b1fdbb48adfa3588f33b01eb484d9acf85c318b79ebe8683",
+      "browser_hash": "a8edb5bcdc610a5afd77c7b3bb2ac0fc04bef8ffd56dd6117be54debad07b32b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 56,
+        "bilateral_structural": 50,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-0",
+      "canonical_hash": "4e61cdc0f9e93c87c19ef6c6a80debd8a6c8df7905d7d46fc1eabe58abbfc5ef",
+      "browser_hash": "58941916f14e0d0dada17b123e01c21379e6581a26f705f6303670390f037121",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-1",
+      "canonical_hash": "0bca1e3962bb3be4b9936ad177e3ac9318e2b1d11224655976d569952afe0c5c",
+      "browser_hash": "e08670f3638d909855616fb88a519a5b0e5ca1de37823d1dd02648ecac71a2f5",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-2",
+      "canonical_hash": "fdf16247095cd610457b99e5143adf093165de1f08bd3f02e220dd0a6ee9f3ce",
+      "browser_hash": "91d4d3b75ea9aa79f033ba2031e322d89f2007521b97118f5fb15277815f0795",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-3",
+      "canonical_hash": "c588f11c2e01a20186b31f88c05e7122102987cf174a246be780ebf1e517e8d3",
+      "browser_hash": "1766ac26965693d0ae5de3a8d7480171c0766a0d2272f901960bed7474c64248",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-4",
+      "canonical_hash": "329b1144f4119fc8b34e2b93b2df7f5c4a10dda1dacdc81ff51c2c81a3036397",
+      "browser_hash": "40229214cb201dda6947238401667d5003943727b17400855f0332bbf3677ace",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-5",
+      "canonical_hash": "24e1633b7cee82b8466e2378e51521f029be3ab2b4f91c6bba6dbc50436954b9",
+      "browser_hash": "f29b40ea3a009423f07cc16def982571ae2e449aca7af43e03f370386c63cbb1",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-6",
+      "canonical_hash": "56af2e4f35330b0bd56a13c5609863c92f815a272c59693373ed982007357f1e",
+      "browser_hash": "e11cc54044bfe1b5f22c58fe4ec0f626f07af4872818d274707f6b5733f42c22",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-7",
+      "canonical_hash": "48aa208cd9e46b367635ed99dce7a6433101292ee65af236d2eb6bcb52cbfdc6",
+      "browser_hash": "35643fbdf4456e077a07cbe6c3d084901891bbade7a00817fb6c7fae5c97b02b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-8",
+      "canonical_hash": "c96a8a4e4bef5b63afced48a3b6eb50f5842ab47e26edd952a6824df350d68d9",
+      "browser_hash": "a13892ed9a382e53d085d4d02c2bff40886e70f929c01b58fbb01486a85476eb",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-basico-4-9",
+      "canonical_hash": "ed1f5413dfe1ddc586ca45c7318292ce038b398ebf4d49014c35742510c81578",
+      "browser_hash": "52e69f6b217a1c2b73a53f88b45a7e5e70cfffbc47cad7b33711b13832d17d67",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 27,
+        "bilateral_structural": 56,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-0",
+      "canonical_hash": "477b397456c85e3312f6bd56484eb0ba5bb542d7ff4521f23486a9fca077cd53",
+      "browser_hash": "c0e6284d4418655c9fdc5a246b1dafb74da9f1fb927dfa2b034be2d827e1b302",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-1",
+      "canonical_hash": "b0874cc23c1fdd3444f635d9ef44872aaf3abe7bd87eae1d041c24881f1c41de",
+      "browser_hash": "92d470d6beab5fc19aac3321eb078e60f7ac0400c67c10ee3c4db2a37c3a7a7c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-2",
+      "canonical_hash": "3346d8071943736184f1053c65f8370b729f56226ee8794a7dc977c7355f51c6",
+      "browser_hash": "38b85b7293dbc408712e00e6bee3d3d62f45266ba94ce24c9232bbe8048083b0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-3",
+      "canonical_hash": "e69bb352796200362fd691bf3357d5ca98063a810a1bc035f8a19adbd1c2d95a",
+      "browser_hash": "8e490428339c2f93b61b3e81f2428645d1364143f7fec7bb0929803b3ef0167c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-4",
+      "canonical_hash": "609ddda522a9a0b81674553b04577e66c1363c1ef7f81ef46cb7f7e08cb16fc7",
+      "browser_hash": "c647390fc5fccdd28102d3947385fb211859600fa27a9582c85ade71186d71a6",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-5",
+      "canonical_hash": "6215a2eb37aab6decb6cbb85a9c24e902fb090e8b9dff6c7481f672576d6914c",
+      "browser_hash": "8e88556879aebb57c86c94a0896665831992902df9915d2bba506032b493ad15",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-6",
+      "canonical_hash": "5938354a620491c8df8fa1545c17acd179c6e8cf6f1f2fd8878d18a1f0a59a90",
+      "browser_hash": "d17a80098bbe8c794cb0f80758c120c90613de174e8f32c10fc3e891df512998",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-7",
+      "canonical_hash": "a2c3944ef5a2e265c7b080ca5aed0b5a933403a8a3f2c0208a11fe9c46035725",
+      "browser_hash": "4c26e5a45b6da3487905aba487319c8042df1357e4cbe23a027dae0ae61a9b9c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-8",
+      "canonical_hash": "b8c1ef8888392009f556fe4e67988af55800a3c03884765ae85e9d381f794c41",
+      "browser_hash": "6f47698a9c06a526e683850f640a9bf834f783976dd330e7719db2155d1a8e67",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-0-9",
+      "canonical_hash": "97911872589e088b259e3c35e7cb443fa6f7e0c9b8b666cf181009fdcc8be5e8",
+      "browser_hash": "46258c92440ade1b508de74c90912c8d59c2351cdb9d94483e9f0786177bab3b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-0",
+      "canonical_hash": "3753931412bc6c71835f3d9d61b62dbbd9cb6aa9583c4a5bafbe3f408c3c16c9",
+      "browser_hash": "895fadbc5df614316f5b9c020b1b735c6c4ae12593722593f8ef473177560987",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-1",
+      "canonical_hash": "25fdca1c3d24568d3bc464e378a1a4c0c314617a9fc5730cc42d46b2731489e1",
+      "browser_hash": "30329f5015bbc80d5b44c905236ce5b66c7266a15620042f8d5eb65d8e2246e3",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-2",
+      "canonical_hash": "f281b233cc44bfbbdd5c0c352f7991e145bdec2e57214f54daa2a46f678961d1",
+      "browser_hash": "90ba224d11b073469151eb1ef1140541d5ee5500bf418735a7d58ffd537c8168",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-3",
+      "canonical_hash": "309603138525ed80ba1f79e8fceb167f66c2486044f297e3fecddfe78693cc7f",
+      "browser_hash": "d0c2268a5ec4f9424bc2745d933fb24369606bc810dfdee5b12355c0dcdb52ac",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-4",
+      "canonical_hash": "ec904df456c14ba90a62b986b414c5a7ef3a633c4c04f09c2746eda5c5f705ce",
+      "browser_hash": "9404e1b481660f83bad6abc01b4b01e5cfd8cdca20d62bd1ce392d77457e5135",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-5",
+      "canonical_hash": "bc57da741dd683aafe7fc211187133337b444ff578dfbf316a0a37e9ca6faa3d",
+      "browser_hash": "d270525e88864a3c8069ce50263e45f944c8452fa1232cfc443ee86acee1a4b8",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-6",
+      "canonical_hash": "e6012ea413f39df1e7849562edc347e562205cfe93d24e3939df77550430267e",
+      "browser_hash": "1d532a8db20c30c31568d67230626d19027e69d660c72e2ec1ba2d5300c9a5e7",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-7",
+      "canonical_hash": "df18d3ca13b3cf81d5721f6128da97765653785e36351bd1809d0866e537c8b4",
+      "browser_hash": "7bb2c27d2e35096e8a654431a246aa326715c6f01625e25be19ecc6c9d9e28a0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-8",
+      "canonical_hash": "96a247209eae7077984f5b5b3c149825a32f973b2cf4c1a694b25cfc47ae3481",
+      "browser_hash": "bd3d70f4a4cefc8d12fd310985b96f2bce4413b6fbb5f2edadc22d19b26888a5",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-1-9",
+      "canonical_hash": "96d06aefb060112e0ca42522aede147e51673a2cef4c7c262bf8b5457c618c7c",
+      "browser_hash": "5f98afa43ad53fd47afa349442fdc57360c5331a7a2b037c550ca5c513751ef5",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 13,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-0",
+      "canonical_hash": "9c80dde490ec749f08a9b79c8e6aebe8aed8db2899fe1bb0392240f01f9742be",
+      "browser_hash": "3f183c3d799647cab1f032d9135dc6d2c6c5b86d9d03c1ae4464e3657edd168f",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-1",
+      "canonical_hash": "0a507416932fbe7b6f3ffc5765ba2640272629eb7e20bfed29f49de539bf7e23",
+      "browser_hash": "5734dd4e4ddd9ae3e7dcf01f18fd2d8d004f418a13dc711b38bc863775448ec1",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-2",
+      "canonical_hash": "a3d152d191ece4d4af92850f5ef0ce04406dff3ec523520d2a25f53d13a3c590",
+      "browser_hash": "01d4572cc2255187da0ffbdaea97f89212cb05a3df5548db38c9ce675ca787df",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-3",
+      "canonical_hash": "0e8f30e3afe5c1e209996ea71a7ac6d904dfbf2c6a0f9400e82a6214840684c7",
+      "browser_hash": "e6804bed768354d76dfab0095837cfdb6cce0192100a6876dc1f0f507bf4f230",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-4",
+      "canonical_hash": "8b3517f5eb850a208c918ba66df36269088082bc5602ecd1bd6b8d2eb165d4e2",
+      "browser_hash": "f41e10681a30d4c89b17545b7653f4669b33686de6965bf029f846378a6492b4",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-5",
+      "canonical_hash": "f4734b8ca50546c3f5df17486848503c5b76fd44e63ac43bfac6d5a66349f19d",
+      "browser_hash": "a83d73eb18e7d76aa5386d913a253cc817d248f0bbaa462f55654d7d8dd75f9c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-6",
+      "canonical_hash": "7c32997aad4b4e2d8db0a7434a2d9c91641f69e6a54e58bab1f12467154c550a",
+      "browser_hash": "934703b80a149a5e36d900f1ceeef20361cbb2ed9f53c7255d8f75e01ac585c3",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-7",
+      "canonical_hash": "4c080f38d55977379b341638b21847eb9a2d4f38ec914321e8746fa4386d69f2",
+      "browser_hash": "59df42b73dbc0ae39a4d7a3b6812118590531f46baa8b2ef0f3aae9a69d26e77",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-8",
+      "canonical_hash": "65e7e2f29f032d4feea6d3e555a924e45fc7876bf16fab6eb7e87c825a0a617f",
+      "browser_hash": "4df69c1205db3828f5fbe8af44d8df3e03c8e561931acdf9d7979e52e1afd443",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-2-9",
+      "canonical_hash": "1725a57dccd82f58109fb527e6f39c9da862f82e463a4ff84ee03b43a4a9b0eb",
+      "browser_hash": "2b3d4e084d585f7f6c866bb1ff85c967757e3d131d18dcf20a739af4f141881c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 9,
+        "bilateral_structural": 11,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-0",
+      "canonical_hash": "ccd8e0c3dea4b83c2266a203f7a519b0809efe8eaf13a1af7ded66944712538e",
+      "browser_hash": "685894a8d3402c8a8e2648f2f377ef0880153306cd30c663a8d50dd5d9fbfcdb",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-1",
+      "canonical_hash": "9d56e123035c906c14c053b4f85f6d9aa8bd311ae08e8f35cf26dc605157c479",
+      "browser_hash": "d7287a1059f0874dba68ffb6a36a4cbc054ccff4654857cfae89d88bc2593321",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-2",
+      "canonical_hash": "2f4035e65959807c607a901b165cc7a459591022fa5bac38cbee88f4954cc27d",
+      "browser_hash": "0700d40601eff44560fcf32252b269d25e86d1387961e97019e73df9be13ed08",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-3",
+      "canonical_hash": "b62db3a86127294ea60777f4f4de0f779c6e273d632f3a55bf3698ad4424a6e6",
+      "browser_hash": "9b1f052c3b9cb7192d3f2a16d1d662e57b4920aaa4d3d28939f59faf03a0330c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-4",
+      "canonical_hash": "a3289f8deaa7fe5a2fad2c219f5b479d4b281031740bde860218108a0f24d0f5",
+      "browser_hash": "9cffb4188fd6a5275c46c8fbbb1e3f71fc7c0a8d3ed14a6f56d58c0e4dee52b0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-5",
+      "canonical_hash": "ee86325ca31e8f48bbcd70104d9c3fcf75c31db147979a64d115b6cce7502eca",
+      "browser_hash": "78d6dcab3f1a54927f604880eb02c1499246ddabf2113b165f9ec8853c6f9d0e",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-6",
+      "canonical_hash": "76ac73df90ca39001ccc013e00e35d011929e7ba315d4581cfe0979581dd51e7",
+      "browser_hash": "32e29a47691a5ba901c24dc99e3c420614494506a6b325cc9af4ec7f2d596a76",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-7",
+      "canonical_hash": "c3ace5535a7735681be6004261e623dea3bf090bbc254c2a5f4c2fd4eb42112d",
+      "browser_hash": "0825f7e16d3064e97cb5f5b8aee5146c6d68643baba7c66abd38fa42264097d2",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-8",
+      "canonical_hash": "78df62764860725c10772b9f854c964654dc79afa0f11db1165d68b98be97ba4",
+      "browser_hash": "9c6d6f2eb9b0de209b31e3a40bb235c5d190d2ca649771d6f5a4b5b8ff200c6b",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-3-9",
+      "canonical_hash": "7763b75134366fce8f8de6ed4de354d609f290b47473188e6982a0c93967f235",
+      "browser_hash": "34a85392f865b4113265b24b0d02d0ef8b2c24b0676d2a4d32e65e6ff1d62aab",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 11,
+        "bilateral_structural": 0,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-0",
+      "canonical_hash": "5d5e7d59e631acdbd3a0a9296bef4cfea8e0b2052257be7da47bfde42fc0b62f",
+      "browser_hash": "a22c9c22401ed32d20160962e0cc54571f29adda6712f4c9c73693aee41f7546",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-1",
+      "canonical_hash": "b5d34f4799d6d72eed50dc9bc3af91e23211dfce5f49894863116cbcd372fd83",
+      "browser_hash": "2505c64ac8ee26a603816e6a37d7437d10cfa6b7a5c3d45a7bedaf754998b6a9",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-2",
+      "canonical_hash": "0746ed36fc1c6294acf24405d5c88b586605d97ae33e0da6e27f388186c62c25",
+      "browser_hash": "97b6ef5d5620badf4b5a7729859f0c4562bc722cd57f6f1546a409874f60079d",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-3",
+      "canonical_hash": "1597897b4e7d88c8bead679ad3d0100a16c7196f78385dd37431f69252d0c75b",
+      "browser_hash": "ce34abbf86a703ba53fc17e87415225589f9d68b7a245a40e84b6438bff27ecd",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-4",
+      "canonical_hash": "19535e1931a765d22a5dc83514897d011598891f184bb75fa14c95e1da8e185d",
+      "browser_hash": "da5e477b63f484c39fa805ebaaa0d9c3774f3a9d0f38cdd9630330251b92ac17",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-5",
+      "canonical_hash": "523c756658d9f149cd28a79356ca8801efef325da2a5598ce33bf4f425ef3a3b",
+      "browser_hash": "b3edecd6f75c910450976f6d520780797871a1608d9ae491f4954cbfb87231a0",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-6",
+      "canonical_hash": "feabd61dba84035adaa031588c8d124a31e5b56e477b926279215cb2e24ad2db",
+      "browser_hash": "9bb448d45f19e6ea6ae5ff99b075d9d58f5a47cae3eb674429d08d9c36df6b9a",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-7",
+      "canonical_hash": "c5c6fd7b78a84d27dae3a3c4cc41309679464ee181c2bbd2b8dfad73b7413ab5",
+      "browser_hash": "6fe96f061d120089e62bd7603cb2f2f28c3cf8ebfd09f7caad9e30ef07f04388",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-8",
+      "canonical_hash": "62860dd7f48fff834ab96811c09f85bd742c4219f4c156b24971a01fb7f7288c",
+      "browser_hash": "cd2b4e8683fc126acbb04efe72837e0545c924df97c6596cf68f7ea0f68cd66c",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "id": "adm-r128-operaciones-intermedio-4-9",
+      "canonical_hash": "18b94bf88747348b41efd765aba07d14ebaa5f92aae25ca15847ff52d7d660d9",
+      "browser_hash": "59251854cc406dd8e40cca37c971de24374b3ac0a4d884e1fc9cb22681a0abf9",
+      "G": {
+        "local_exact": [],
+        "bilateral_exact": [],
+        "local_structural": 10,
+        "bilateral_structural": 1,
+        "score": 3
+      },
+      "H": {
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "score": 3
+      }
+    }
+  ],
+  "summary": {
+    "ids": 150,
+    "decisions": 300,
+    "study_paths": 600,
+    "exam_review_paths": 600,
+    "new_pass": 0
+  },
+  "limits": "G: revisión 7.10 dentro de los bancos y SHA examinados. H: navegación real en proyección aislada con Chromium, texto y teclado; no validación física, lector de pantalla, firma docente o publicación."
+}
