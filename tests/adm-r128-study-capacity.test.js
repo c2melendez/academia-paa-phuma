@@ -27,12 +27,11 @@ import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-ind
 import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 import {assessR128Operation,evaluateR128Visible} from '../qa/certification/operations-adjudication.mjs';
-test('R133 native A/B/D/F decisions for each R128 candidate; C/E numeric causes remain partial, G/H open',()=>{
+test('R137 native A/B/C/D/E/F decisions for each R128 candidate; G/H open',()=>{
  const deps=digest('R133 candidate review'),idx=buildIndex(cohort,auditIdentities(cohort),[],deps);
  const d=projectDossiers(idx,cohort,[],deps);
  assert.equal(d.records.length,150);assert.equal(d.verified_B,150);assert.equal(d.new_pass,0);assert.equal(d.activation_authorized,false);
- for(const row of d.records){for(const k of ['A','B','D','F'])assert.equal(row.criteria[k].status,'ASSESSED_SUFFICIENT',row.id+'/'+k);
-  for(const k of ['C','E'])assert.equal(row.criteria[k].status,'PARTIAL',row.id+'/'+k);
+ for(const row of d.records){for(const k of ['A','B','C','D','E','F'])assert.equal(row.criteria[k].status,'ASSESSED_SUFFICIENT',row.id+'/'+k);
   assert.ok(row.pending.includes('G')&&row.pending.includes('H'));assert.equal(row.semantic_status,'REVIEW');
   console.log('ADM_R133_NATIVE_ID '+JSON.stringify({id:row.id,hash:row.content_hash,criteria:Object.fromEntries(Object.entries(row.criteria).map(([k,v])=>[k,v.status])),oracle:row.criteria.B.oracle_status}));
  }
@@ -46,4 +45,15 @@ test('R133 rejects wrong key, incomplete expression, zero denominator and stale 
  assert.throws(()=>evaluateR128Visible('2 + 3 foo'),/unsupported/);
  const mutated={...q,optionExplanations:{...q.optionExplanations,[(q.correct+1)%4]:'Incorrecto.'}};
  assert.equal(assessR128Operation(mutated,entry(mutated)).E,undefined);
+});
+
+test('R137 rejects false causal explanations even when the numerical distractor is unchanged',()=>{
+ const q=cohort[0],entry=x=>({content_hash:digest(x),check_hash:fingerprint(x)});
+ const i=(q.correct+1)%4;
+ const original=q.optionExplanations[i];
+ const bad={...q,optionExplanations:{...q.optionExplanations,[i]:original.replace(/^.+? Cálculo del error:/,'Se aplicó correctamente la regla. Cálculo del error:')}};
+ const r=assessR128Operation(bad,entry(bad));assert.equal(r.B.oracle_status,'VERIFIED');assert.equal(r.C.status,'PARTIAL');assert.equal(r.E.status,'PARTIAL');
+ const wrongRule=q.explanation.replace(/^.+?\. /,'La suma siempre cambia el signo. ');
+ const b={...q,explanation:wrongRule,optionExplanations:Object.fromEntries(Object.entries(q.optionExplanations).map(([i,s])=>[i,s.replace(q.explanation,wrongRule)]))};
+ assert.equal(assessR128Operation(b,entry(b)).E.status,'PARTIAL');
 });
