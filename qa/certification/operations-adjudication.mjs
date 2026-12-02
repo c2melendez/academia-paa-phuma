@@ -386,6 +386,50 @@ export function assessOperation(q,e){
   }
   if(errors.length===3&&new Set(errors.map(x=>x.cause)).size===3){
    for(const k of ['C','E'])out[k]={status:'PARTIAL',score:null,reason:'Tres alternativas reconstruidas desde cálculos de error; revisión editorial causal aún requerida.',evidence:[...evidence,{errors}]};
+   if(verifyR128Causes(m[1],q.level,solution,errors,calc.value)){
+    for(const k of ['C','E'])out[k]={status:'ASSESSED_SUFFICIENT',score:3,reason:(k==='C'?'Tres distractores plausibles, distintos y derivados de errores de operación específicos. ':'Regla pertinente y retroalimentación causal con cada cálculo erróneo y solución. ')+errors.map(x=>x.cause+' '+x.expression+' = '+x.computed).join(' | '),evidence:[...evidence,{errors,review:'R137 exact visible transformation and editorial rule'}]};
+   }
   }
   return out;
  }
+
+// R137: independently reconstruct the specific error transformations from
+// the visible expression. No generator import, no coefficients from ID.
+// The reviewed wording and exact rule bind the numeric proof to its cause.
+function reviewedR128Causes(expression,level){
+ const s=expression.replace(/−/g,'-').replace(/\s/g,'');
+ const patterns={
+ basico:[
+ [/^-(\d+)\+(\d+)$/,(a,b)=>['Suma enteros de signos opuestos: resta magnitudes y conserva el signo de la mayor.',[[a+'+'+b,'Se ignoró el signo negativo inicial.'],[a+'-'+b,'Se invirtió el signo de la diferencia.'],['-'+a+'-'+b,'Se restó el aumento en lugar de sumarlo.']]]],
+ [/^(\d+)-(\d+)$/,(a,b)=>['La resta quita el segundo número del primero.',[[a+'+'+b,'Se sumó en lugar de restar.'],[b+'-'+a,'Se invirtió el orden de la resta.'],[a,'Se omitió el sustraendo.']]]],
+ [/^(\d+)×(\d+)$/,(a,b)=>['Multiplica la cantidad de cada grupo por el número de grupos.',[[a+'+'+b,'Se sumaron los factores en lugar de multiplicarlos.'],[a+'×'+(Number(b)-1),'Se contó un grupo menos.'],[a+'×'+(Number(b)+1),'Se contó un grupo de más.']]]],
+ [/^(\d+)÷(\d+)$/,(a,b)=>['Busca el cociente que multiplicado por el divisor recupera el dividendo.',[[a+'-'+b,'Se restó el divisor en lugar de repartir.'],[a+'×'+b,'Se multiplicó por el divisor en vez de dividir.'],[String(Number(a)/Number(b)+1),'Se aumentó el cociente en una unidad; al multiplicarlo por el divisor se excede el dividendo.']]]],
+ [/^(\d+)\+(\d+)$/,(a,b)=>['Suma los dos valores positivos.',[[a+'-'+b,'Se restó el segundo sumando.'],[b+'-'+a,'Se invirtió y restó en vez de sumar.'],[a,'Se omitió el segundo sumando.']]]]
+ ],
+ intermedio:[
+ [/^-(\d+)-\(-(\d+)\)\+(\d+)$/,(a,b,c)=>['Restar un negativo equivale a sumar su opuesto; después suma el último término.',[['-'+a+'-'+b+'+'+c,'Se restó la magnitud en vez de restar el número negativo.'],[a+'+'+b+'+'+c,'Se ignoró el signo inicial.'],['-'+a+'+'+b+'-'+c,'Se restó el último sumando.']]]],
+ [/^(\d+)\+(\d+)×(\d+)$/,(a,b,c)=>['La multiplicación precede a la suma.',[['('+a+'+'+b+')×'+c,'Se sumó antes de multiplicar.'],[a+'+'+b+'+'+c,'Se sustituyó el producto por suma.'],[b+'×'+c,'Se omitió el primer sumando.']]]],
+ [/^(\d+)×\((\d+)\+(\d+)\)$/,(a,b,c)=>['Resuelve el paréntesis completo antes de multiplicar.',[[a+'×'+b+'+'+c,'Se multiplicó solo el primer término del grupo.'],[a+'+'+b+'+'+c,'Se sustituyó el producto por suma.'],[a+'×'+c,'Se omitió el primer sumando del grupo.']]]],
+ [/^(\d+)÷(\d+)×(\d+)$/,(a,b,c)=>['Multiplicación y división tienen igual prioridad y se evalúan de izquierda a derecha.',[[a+'÷'+b,'Se omitió la multiplicación final.'],[a+'÷'+b+'+'+c,'Se sumó el último factor.'],[a+'÷'+b+'×'+(Number(c)+1),'Se usó un factor una unidad mayor.']]]],
+ [/^(\d+)-(\d+)×(\d+)$/,(a,b,c)=>['Calcula primero el producto; después réstalo del primer valor.',[['('+a+'-'+b+')×'+c,'Se restó antes de multiplicar.'],[a+'+'+b+'×'+c,'Se sumó el producto que debía restarse.'],[a+'-'+b+'-'+c,'Se sustituyó el producto por dos restas.']]]]
+ ],
+ avanzado:[
+ [/^-(\d+)×\((\d+)-(\d+)\)\+(\d+)$/,(a,b,c,d)=>['Evalúa el grupo, multiplica por el factor negativo y suma el término final.',[[a+'×('+b+'-'+c+')+'+d,'Se omitió el signo negativo del factor.'],['-'+a+'×'+b+'-'+c+'+'+d,'No se distribuyó el factor a la resta interna.'],['-'+a+'×('+b+'-'+c+')-'+d,'Se restó el último sumando.']]]],
+ [/^(\d+)-\((\d+)-(\d+)×\((\d+)\+(\d+)\)\)$/,(a,b,c,d,e)=>['Resuelve grupo interior y producto; la resta exterior invierte ambos términos del grupo.',[[a+'-'+b+'-'+c+'×('+d+'+'+e+')','Se mantuvo negativo el producto al quitar la resta exterior.'],[a+'+'+b+'-'+c+'×('+d+'+'+e+')','Se sumó el primer término del grupo y restó el producto.'],[a+'-'+b+'+'+c+'×'+d+'+'+e,'Se multiplicó solo el primer sumando interior.']]]],
+ [/^(\d+)×\((\d+)\+(\d+)\)-(\d+)×(\d+)$/,(a,b,c,d,e)=>['Resuelve el grupo y ambos productos antes de restarlos.',[[a+'×'+b+'+'+c+'-'+d+'×'+e,'Se dejó el segundo sumando fuera del producto.'],[a+'×('+b+'+'+c+')+'+d+'×'+e,'Se sumó el producto final en vez de restarlo.'],[a+'×('+b+'+'+c+')','Se omitió el segundo producto.']]]],
+ [/^(\d+)÷(\d+)×(\d+)-(\d+)×(\d+)$/,(a,b,c,d,e)=>['Evalúa división y multiplicación de izquierda a derecha; resta el otro producto.',[[a+'÷'+b+'×'+c+'+'+d+'×'+e,'Se sumó el segundo producto.'],[a+'÷'+b+'+'+c+'-'+d+'×'+e,'Se sumó el factor de la primera rama.'],[a+'÷'+b+'×'+c,'Se omitió el segundo producto.']]]],
+ [/^(\d+)×(\d+)-(\d+)×\((\d+)-(\d+)\)\+(\d+)$/,(a,b,c,d,e,f)=>['Resuelve el grupo, ambos productos y las operaciones aditivas en el orden indicado.',[[a+'×'+b+'+'+c+'×('+d+'-'+e+')+'+f,'Se sumó el producto que debía restarse.'],[a+'×'+b+'-'+c+'×'+d+'+'+f,'Se omitió el segundo término del grupo.'],[a+'×'+b+'-'+c+'×('+d+'-'+e+')','Se omitió el último sumando.']]]]
+ ]};
+ for(const [pattern,make] of patterns[level]??[]){const m=s.match(pattern);if(m)return make(...m.slice(1));}
+ return null;
+}
+function verifyR128Causes(expression,level,solution,errors,value){
+ const design=reviewedR128Causes(expression,level);if(!design)return false;
+ const [rule,expected]=design,normalize=s=>s.replace(/−/g,'-').replace(/\s/g,'');
+ if(solution!==rule+' '+expression+' = '+String(value).replace('-','−')+'.')return false;
+ if(expected.length!==3||errors.length!==3)return false;
+ return expected.every(([expr,cause])=>{
+  const matches=errors.filter(x=>x.cause===cause&&normalize(x.expression)===expr);
+  return matches.length===1&&evaluateR128Visible(expr).value===matches[0].computed;
+ });
+}
