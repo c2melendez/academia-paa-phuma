@@ -88,6 +88,17 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r174-play-export.mjs > ../play-r174.json
           cd ..
           node scripts/adm-r174-bilateral.mjs play-r174.json r174-result.json
+      - name: Reconcile contextual Operations decisions and full Cell candidate bank
+        run: |
+          cp scripts/adm-r187-play-export.mjs play-reference/scripts/adm-r187-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 7ba989250a26513cb6091c7c3e2cc22f90b9e938
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-r187-play-export.mjs > ../play-r187.json
+          cd ..
+          node scripts/adm-r187-bilateral.mjs play-r187.json r187-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -101,4 +112,5 @@ jobs:
             r172-proportions-result.json
             r176-proportions-ag.json
             r174-result.json
+            r187-result.json
           if-no-files-found: error
