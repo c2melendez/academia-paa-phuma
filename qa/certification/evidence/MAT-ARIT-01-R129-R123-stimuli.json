@@ -1,0 +1,190 @@
+{
+  "authority": "EXACT_OBSERVED_LOCAL_CI_FIELDS_NO_PASS",
+  "source": {
+    "head": "594767a9f965be5fb4398450ecb728f628a4d9d7",
+    "run": 46764986914,
+    "job": 143063190024
+  },
+  "records": [
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "hash": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "fields": [
+        "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+        "(42−4)×(6+2)"
+      ],
+      "family": "cambio-contextual-inventario",
+      "local_structural": 2,
+      "appearances": 26,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+      "fields": [
+        "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+        "(□+12)×7−(□−4)×5 = 2×□+64"
+      ],
+      "family": "factor-comun-diferencia-compuesta",
+      "local_structural": 3,
+      "appearances": 15,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+      "fields": [
+        "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+        "6×(□−9)+3×(□+4) = 9×□−42"
+      ],
+      "family": "factor-comun-diferencia-compuesta",
+      "local_structural": 3,
+      "appearances": 14,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+      "fields": [
+        "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+        "8×(□+15)−2×(4×□+9) = 102"
+      ],
+      "family": "factor-comun-diferencia-compuesta",
+      "local_structural": 3,
+      "appearances": 13,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "fields": [
+        "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?",
+        "75−[4−5×(6−8)]"
+      ],
+      "family": "resta-anidada-distributiva",
+      "local_structural": 18,
+      "appearances": 12,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+      "fields": [
+        "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+        "11×(5−□)+7×□ = 55−4×□"
+      ],
+      "family": "distributiva-signo-negativo",
+      "local_structural": 8,
+      "appearances": 13,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+      "fields": [
+        "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+        "13×(□−6)−[5×□−18] = 8×□−60"
+      ],
+      "family": "distributiva-signo-negativo",
+      "local_structural": 8,
+      "appearances": 14,
+      "max_same_operation": 1
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+      "fields": [
+        "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+        "(18×□−54)÷6+7 = 3×□−9"
+      ],
+      "family": "distributiva-signo-negativo",
+      "local_structural": 8,
+      "appearances": 12,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+      "fields": [
+        "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+        "19×□−76+7×□+28 = 26×□−48"
+      ],
+      "family": "factor-comun-dos-grupos",
+      "local_structural": 10,
+      "appearances": 15,
+      "max_same_operation": 3
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+      "fields": [
+        "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+        "23×(□−5)+9×(5−□) = 14×(□−5)"
+      ],
+      "family": "factor-comun-dos-grupos",
+      "local_structural": 10,
+      "appearances": 13,
+      "max_same_operation": 3
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+      "fields": [
+        "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+        "(12×□+36)÷3−(2×□+5) = 2×□+17"
+      ],
+      "family": "factor-comun-dos-grupos",
+      "local_structural": 10,
+      "appearances": 13,
+      "max_same_operation": 3
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+      "fields": [
+        "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+        "−3×[2×(□−4)+5] = −6×□+9"
+      ],
+      "family": "diferencia-productos-no-identicos",
+      "local_structural": 9,
+      "appearances": 13,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+      "fields": [
+        "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+        "(□+4)×9−(□+4)×3+2×□ = 8×□+24"
+      ],
+      "family": "diferencia-productos-no-identicos",
+      "local_structural": 9,
+      "appearances": 15,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+      "fields": [
+        "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+        "5×(3×□−2)−[4×(□+7)−6] = 11×□−44"
+      ],
+      "family": "diferencia-productos-no-identicos",
+      "local_structural": 9,
+      "appearances": 13,
+      "max_same_operation": 2
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "fields": [
+        "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?",
+        "28−√16×2+(16−6)÷2"
+      ],
+      "family": "raiz-producto-cociente-agrupado",
+      "local_structural": 9,
+      "appearances": 12,
+      "max_same_operation": 1
+    }
+  ]
+}
