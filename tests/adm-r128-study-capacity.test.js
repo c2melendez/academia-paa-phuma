@@ -29,7 +29,7 @@ import {auditIdentities} from '../src/certification/identity.js';
 import {assessR128Operation,evaluateR128Visible} from '../qa/certification/operations-adjudication.mjs';
 test('R137 native A/B/C/D/E/F decisions for each R128 candidate; G/H open',()=>{
  const deps=digest('R133 candidate review'),idx=buildIndex(cohort,auditIdentities(cohort),[],deps);
- const d=projectDossiers(idx,cohort,[],deps);
+ const d=projectDossiers(idx,cohort,[],deps,{includeR128GH:false});
  assert.equal(d.records.length,150);assert.equal(d.verified_B,150);assert.equal(d.new_pass,0);assert.equal(d.activation_authorized,false);
  for(const row of d.records){for(const k of ['A','B','C','D','E','F'])assert.equal(row.criteria[k].status,'ASSESSED_SUFFICIENT',row.id+'/'+k);
   assert.ok(row.pending.includes('G')&&row.pending.includes('H'));assert.equal(row.semantic_status,'REVIEW');
@@ -57,3 +57,12 @@ test('R137 rejects false causal explanations even when the numerical distractor 
  const b={...q,explanation:wrongRule,optionExplanations:Object.fromEntries(Object.entries(q.optionExplanations).map(([i,s])=>[i,s.replace(q.explanation,wrongRule)]))};
  assert.equal(assessR128Operation(b,entry(b)).E.status,'PARTIAL');
 });
+
+import {readR128GH,assessR128GH} from '../qa/certification/r128-gh-receipts.mjs';
+test('R143 joins exact G/H evidence into 150 individual A-H dossiers, never auto PASS',()=>{
+ const deps=digest('R143 candidate review'),idx=buildIndex(cohort,auditIdentities(cohort),[],deps),d=projectDossiers(idx,cohort,[],deps);
+ assert.equal(d.records.length,150);assert.equal(d.new_pass,0);assert.equal(d.activation_authorized,false);
+ for(const row of d.records){for(const k of 'ABCDEFGH')assert.equal(row.criteria[k].status,'ASSESSED_SUFFICIENT',row.id+'/'+k);assert.equal(row.criteria.B.oracle_status,'VERIFIED');assert.deepEqual(row.pending,[]);assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');assert.equal(row.semantic_status,'REVIEW');console.log('ADM_R143_COMPLETE_ID '+JSON.stringify({id:row.id,hash:row.content_hash,criteria:8,semantic_status:'REVIEW'}));}
+ console.log('ADM_R143_SUMMARY '+JSON.stringify({ids:150,criteria:1200,eligible:150,new_pass:0}));
+});
+test('R143 rejects stale hashes and isolates changed G/H dependencies',()=>{const receipt=readR128GH(),q=cohort[0],e={content_hash:digest(q),check_hash:fingerprint(q)};assert.deepEqual(receipt.current,{G:true,H:true});const changed={...q,prompt:q.prompt+' cambiado'};const stale=assessR128GH(changed,{content_hash:digest(changed),check_hash:fingerprint(changed)},receipt);assert.equal(stale.G.status,'STALE_SUBCHECK');assert.equal(stale.H.status,'STALE_SUBCHECK');const hStale=readR128GH(receipt.data,p=>p==='src/main.js'?Buffer.from('changed UI'):readFileSync(new URL('../'+p,import.meta.url)));assert.equal(hStale.current.G,true);assert.equal(hStale.current.H,false);assert.equal(assessR128GH(q,e,hStale).H.status,'STALE_SUBCHECK');});
