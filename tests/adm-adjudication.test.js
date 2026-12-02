@@ -71,3 +71,16 @@ test('Sim full B adjudicates actual visible model, refuses changed wording, dupl
  assert.equal(assessOperation(changed,entry(changed)),null);
  assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
 });
+
+import {migrateCriteria711} from '../qa/certification/adjudication.mjs';
+test('ADM v7.11 native migration reopens only F/G and never promotes a dossier',()=>{
+ const migrated=migrateCriteria711(projectDossiers(index([q]),[q],[receipt],deps));
+ const record=migrated.records[0];
+ assert.equal(migrated.authority,'DOSSIER_MIGRATION_7_11_NO_PASS_NO_REUSE');
+ assert.equal(migrated.new_pass,0);assert.equal(migrated.activation_authorized,false);
+ assert.equal(record.criteria_revision,'7.11');
+ assert.equal(record.criteria.F.status,'REVIEW_7_11');assert.equal(record.criteria.G.status,'REVIEW_7_11');
+ assert.equal(record.criteria.A.status,'MISSING');assert.equal(record.criteria.B.status,'PARTIAL');
+ assert.ok(record.pending.includes('F')&&record.pending.includes('G'));
+ assert.throws(()=>migrateCriteria711({...projectDossiers(index([q]),[q],[receipt],deps),authority:'PASS'}),/native dossier/);
+});
