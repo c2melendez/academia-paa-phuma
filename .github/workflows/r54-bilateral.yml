@@ -54,6 +54,16 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r160-play-export.mjs > ../play-r160.json
           cd ..
           node scripts/adm-r160-play-g.mjs play-r160.json r160-g-result.json
+      - name: Contrast three visible decisions of remaining classifications
+        run: |
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 5b2c194de19528a0ec11686a9a2fcd09fa86405b
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          ADM_CLASSIFICATION_G=1 node --import ./scripts/ts-resolve.mjs scripts/adm-r160-play-export.mjs > ../play-r164.json
+          cd ..
+          ADM_CLASSIFICATION_G=1 node scripts/adm-r160-play-g.mjs play-r164.json r164-g-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -63,4 +73,5 @@ jobs:
             play-r140.json
             r140-g-result.json
             r160-g-result.json
+            r164-g-result.json
           if-no-files-found: error
