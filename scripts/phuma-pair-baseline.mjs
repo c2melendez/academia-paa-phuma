@@ -5,6 +5,7 @@ import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExa
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {readActivation,reconcileR128Publication} from '../qa/certification/r128-admission.mjs';
+import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
@@ -57,10 +58,13 @@ continuity.macro=macroCoverage(continuity.entries,capacity);
 if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  const {BANK:liveBank}=await import('../dist/data/questionBank.js');
  const published=reconcileR128Publication(readActivation(),liveBank);
- continuity.published_native_admissions=published;
+ const proportions=reconcileProportionsPublication(liveBank);
+ const all=[...published.records,...proportions.records];if(new Set(all.map(r=>r.id)).size!==all.length)throw Error('duplicate native admission');
+ continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
  continuity.macro.active_inventory=published.inventory;
- continuity.macro.published_semantic_pass=published.semantic_pass;
- continuity.macro.published_pending_admission=published.activated-published.semantic_pass;
+ continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
+ continuity.macro.published_pending_admission=continuity.published_native_admissions.activated-continuity.published_native_admissions.semantic_pass;
+ console.log('ADM_R191_NATIVE_PUBLICATION '+JSON.stringify({inventory:liveBank.length,semantic_pass:continuity.macro.published_semantic_pass,by_scope:continuity.published_native_admissions.by_scope}));
  console.log('ADM_R150_NATIVE_PUBLICATION '+JSON.stringify({authority:published.authority,active_inventory:published.inventory,activated:published.activated,semantic_pass:published.semantic_pass}));
 }
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
