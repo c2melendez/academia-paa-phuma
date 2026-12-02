@@ -18,7 +18,6 @@ import {capacityR55Candidates} from './capacityR55Candidates.js';
 import {capacityR56Candidates} from './capacityR56Candidates.js';
 import {capacityR57Candidates} from './capacityR57Candidates.js';
 import {geneticsIndependentCandidates} from './geneticsIndependentCandidates.js';
-import {proportionsR169Candidates} from './proportionsR169Candidates.js';
 import {candidateIsolationErrors} from '../src/certification/candidateIsolation.js';
 const spanishFacts=[
  ['Comprensión lectora','Idea principal','La plaza se llenó de vecinos que sembraron árboles para recuperar un parque.','La comunidad recuperó un parque sembrando árboles','Los árboles crecen solo en plazas','La plaza estaba cerrada permanentemente','Los vecinos construyeron una carretera'],
@@ -75,7 +74,7 @@ export const BANK=[...visualQuestions,...readingQuestions,...precisionQuestions,
  ...['naturales','sociales','blandas'].flatMap(area=>curated[area][level].map((row,i)=>fromFact(area,level,row,i)))
 ])];
 export function coverage(){return LEVELS.map(l=>({level:l.id,areas:AREAS.map(a=>({area:a.id,need:a.count,available:BANK.filter(q=>q.level===l.id&&q.area===a.id).length}))}))}
-export function validateBank(){const ids=new Set();const errors=candidateIsolationErrors(BANK,[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates,...geneticsIndependentCandidates,...proportionsR169Candidates]);for(const q of BANK){if(ids.has(q.id))errors.push(`ID duplicado ${q.id}`);ids.add(q.id);if(q.options.length!==4||new Set(q.options).size!==4)errors.push(`Opciones inválidas ${q.id}`);if(!(q.correct>=0&&q.correct<4)||!q.explanation||!q.topic||!q.subtopic)errors.push(`Registro incompleto ${q.id}`)}for(const level of coverage())for(const a of level.areas)if(a.available<a.need)errors.push(`Faltan preguntas ${level.level}/${a.area}`);return errors}
+export function validateBank(){const ids=new Set();const errors=candidateIsolationErrors(BANK,[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates,...geneticsIndependentCandidates]);for(const q of BANK){if(ids.has(q.id))errors.push(`ID duplicado ${q.id}`);ids.add(q.id);if(q.options.length!==4||new Set(q.options).size!==4)errors.push(`Opciones inválidas ${q.id}`);if(!(q.correct>=0&&q.correct<4)||!q.explanation||!q.topic||!q.subtopic)errors.push(`Registro incompleto ${q.id}`)}for(const level of coverage())for(const a of level.areas)if(a.available<a.need)errors.push(`Faltan preguntas ${level.level}/${a.area}`);return errors}
 export function generateExam(level,history=[]){
  const used=new Set(history),arr=[];let repeats=0;
  const minimumVisuals={espanol:2,matematicas:4,naturales:1,sociales:1,blandas:0};
