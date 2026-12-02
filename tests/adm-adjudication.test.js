@@ -82,5 +82,7 @@ test('ADM v7.11 native migration reopens only F/G and never promotes a dossier',
  assert.equal(record.criteria.F.status,'REVIEW_7_11');assert.equal(record.criteria.G.status,'REVIEW_7_11');
  assert.equal(record.criteria.A.status,'MISSING');assert.equal(record.criteria.B.status,'PARTIAL');
  assert.ok(record.pending.includes('F')&&record.pending.includes('G'));
+ record.criteria.A.evidence.push('mutated');
+ assert.equal(projectDossiers(index([q]),[q],[receipt],deps).records[0].criteria.A.evidence.includes('mutated'),false);
  assert.throws(()=>migrateCriteria711({...projectDossiers(index([q]),[q],[receipt],deps),authority:'PASS'}),/native dossier/);
 });
