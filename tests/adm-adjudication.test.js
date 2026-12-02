@@ -62,6 +62,8 @@ test('Sim identity blockers do not remove independent review or truncate work',(
  assert.deepEqual(prioritized.batches[0].criteria,['G','H','E','F','A']);
  assert.deepEqual(prioritized.priority_criteria,['G','H','E','F']);
  assert.equal(buildBatches([{id:'trimmed',hash:'3'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'  algebra  ',criteria:['H']}]).batches[0].family,'algebra');
+ const unicodeFamily=buildBatches([{id:'composed',hash:'4'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'café',criteria:['H']},{id:'decomposed',hash:'5'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',family:'cafe\u0301',criteria:['H']}]);
+ assert.equal(unicodeFamily.batches.length,1);assert.equal(unicodeFamily.batches[0].items.length,2);assert.equal(unicodeFamily.batches[0].family,'café');
  assert.deepEqual(buildBatches([{id:'criteria',hash:'1'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['H']},{id:'blocker',hash:'2'.repeat(64),scope:'s',stage:'RESOLVE_BLOCKERS',criteria:['G']}]).batches.map(batch=>batch.stage),['RESOLVE_BLOCKERS','COMPLETE_CRITERIA']);
 });
 
