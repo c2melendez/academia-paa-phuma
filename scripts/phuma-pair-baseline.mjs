@@ -10,7 +10,7 @@ import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
-import {projectDossiers} from '../qa/certification/adjudication.mjs';
+import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 const audit=auditIdentities(BANK);

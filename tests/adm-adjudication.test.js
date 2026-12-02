@@ -5,7 +5,7 @@ import {BANK} from '../data/questionBank.js';
 import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest,fingerprint,CHECK} from '../qa/certification/incremental-index.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
-import {projectDossiers} from '../qa/certification/adjudication.mjs';
+import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
 const q={id:'fixture',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2+3',options:['4','5','6','7'],correct:1,explanation:'Suma ambos.'};
 const deps=digest('fixture');
 const receipt={id:q.id,check:CHECK,status:'VERIFIED_CHECK',content_hash:digest(q),check_hash:fingerprint(q),dependencies:deps,repository:'c2melendez/academia-paa-phuma',checkout:'1'.repeat(40),run_id:1,job_id:2,result:'success',evidence_kind:'E1_CI_EXECUTED_NUMERIC_CHECK'};
@@ -72,7 +72,7 @@ test('Sim full B adjudicates actual visible model, refuses changed wording, dupl
  assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
 });
 
-import {nativeDossierDecision} from '../qa/certification/adjudication.mjs';
+import {nativeDossierDecision} from '../qa/certification/adjudication-current.mjs';
 test('7.11 native submission depends on criteria not a historic cohort',()=>{
  const entry={reasons:['COSMETIC_REFRAME','STRUCTURAL_REVIEW'],technical_check:'NOT_APPLICABLE_TO_PILOT'};
  const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'individual exact evidence',evidence:[{source:'fixture'}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
