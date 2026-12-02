@@ -21,3 +21,29 @@ test('observe macro Study deficits and five actual strict exam attempts on activ
 import {readSuccessorReview} from '../qa/certification/disciplinary-adjudication.mjs';import {readFileSync} from 'node:fs';
 test('R121 browser evidence is independent of unconnected strict selector but fails on runtime drift',()=>{const r=readSuccessorReview();assert.equal(r.current,true);const read=p=>readFileSync(new URL('../'+p,import.meta.url));assert.equal(readSuccessorReview(r.data,p=>p==='src/certification/freshExam.js'?Buffer.from('modified isolated candidate selector'):read(p)).current,true);assert.equal(readSuccessorReview(r.data,p=>p==='src/main.js'?Buffer.from('modified published entry'):read(p)).current,false);});
 test('v1.4 strict exam only relaxes approved families after strict search; still forbids repeated identities',()=>{const pool=Array.from({length:4},(_,i)=>({id:'v'+i,area:'matematicas',level:'basico',familyId:'verified',prompt:'Calcula '+(100+i)+' + 1',visual:{type:'table',n:i}})),areas=[{id:'matematicas',count:4}];assert.throws(()=>assembleFreshExam(pool,areas,'basico',[],rng()),/cuotas y diversidad/);const r=assembleFreshExam(pool,areas,'basico',[],rng(),{approvedVariantFamilies:new Set(['verified'])});assert.equal(r.questions.length,4);assert.equal(new Set(r.questions.map(stimulusKey)).size,4);assert.throws(()=>assembleFreshExam(pool.map((q,i)=>i===3?{...q,prompt:pool[0].prompt,visual:pool[0].visual}:q),areas,'basico',[],rng(),{approvedVariantFamilies:new Set(['verified'])}),/cuotas y diversidad/);});
+
+
+import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
+import {projectDossiers} from '../qa/certification/adjudication.mjs';
+import {auditIdentities} from '../src/certification/identity.js';
+import {assessR128Operation,evaluateR128Visible} from '../qa/certification/operations-adjudication.mjs';
+test('R133 native A/B/D/F decisions for each R128 candidate; C/E numeric causes remain partial, G/H open',()=>{
+ const deps=digest('R133 candidate review'),idx=buildIndex(cohort,auditIdentities(cohort),[],deps);
+ const d=projectDossiers(idx,cohort,[],deps);
+ assert.equal(d.records.length,150);assert.equal(d.verified_B,150);assert.equal(d.new_pass,0);assert.equal(d.activation_authorized,false);
+ for(const row of d.records){for(const k of ['A','B','D','F'])assert.equal(row.criteria[k].status,'ASSESSED_SUFFICIENT',row.id+'/'+k);
+  for(const k of ['C','E'])assert.equal(row.criteria[k].status,'PARTIAL',row.id+'/'+k);
+  assert.ok(row.pending.includes('G')&&row.pending.includes('H'));assert.equal(row.semantic_status,'REVIEW');
+  console.log('ADM_R133_NATIVE_ID '+JSON.stringify({id:row.id,hash:row.content_hash,criteria:Object.fromEntries(Object.entries(row.criteria).map(([k,v])=>[k,v.status])),oracle:row.criteria.B.oracle_status}));
+ }
+});
+test('R133 rejects wrong key, incomplete expression, zero denominator and stale identity',()=>{
+ const q=cohort[0],entry=x=>({content_hash:digest(x),check_hash:fingerprint(x)});
+ const wrong={...q,correct:(q.correct+1)%4};
+ assert.equal(assessR128Operation(wrong,entry(wrong)).B,undefined);
+ assert.throws(()=>assessR128Operation(wrong,entry(q)),/identity drift/);
+ assert.throws(()=>evaluateR128Visible('2 ÷ 0'),/division by zero/);
+ assert.throws(()=>evaluateR128Visible('2 + 3 foo'),/unsupported/);
+ const mutated={...q,optionExplanations:{...q.optionExplanations,[(q.correct+1)%4]:'Incorrecto.'}};
+ assert.equal(assessR128Operation(mutated,entry(mutated)).E,undefined);
+});
