@@ -43,8 +43,10 @@ export function projectDossiers(index,bank,receipts,dependencies){
 // It is an adapter for existing dossiers, never a promotion path.
 export function migrateCriteria711(dossier){
  need(dossier?.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&Array.isArray(dossier.records),'invalid native dossier');
+ const ids=new Set();
  const records=dossier.records.map(record=>{
-  need(typeof record.id==='string'&&hex(record.content_hash)&&record.semantic_status==='REVIEW'&&record.criteria&&Array.isArray(record.pending),'invalid dossier record');
+  need(typeof record.id==='string'&&!ids.has(record.id)&&hex(record.content_hash)&&record.semantic_status==='REVIEW'&&record.criteria&&Array.isArray(record.pending),'invalid dossier record');
+  ids.add(record.id);
   const criteria=Object.fromEntries(Object.entries(record.criteria).map(([criterion,value])=>[criterion,{...value,evidence:[...value.evidence]}]));
   for(const criterion of ['F','G']){
    const prior=criteria[criterion];
