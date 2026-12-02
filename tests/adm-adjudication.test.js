@@ -57,7 +57,9 @@ test('Sim identity blockers do not remove independent review or truncate work',(
  assert.ok(p.batches.some(b=>b.stage==='COMPLETE_CRITERIA'&&b.items.some(r=>r.id==='separate')));
  assert.throws(()=>buildBatches([{id:'x',hash:'0'.repeat(64),scope:'s',stage:'SUBMIT_NATIVE_ADJUDICATION',criteria:['B']}]),/incomplete/);
  assert.throws(()=>buildBatches([{id:'repair',hash:'0'.repeat(64),scope:'s',stage:'REPAIR',criteria:[]}]),/missing repair criterion/);
+ assert.throws(()=>buildBatches([{id:'blocker',hash:'0'.repeat(64),scope:'s',stage:'RESOLVE_BLOCKERS',criteria:['H']}]),/invalid blocker criterion/);
  assert.deepEqual(buildBatches([{id:'priority',hash:'0'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['A','F','H','G','E']}]).batches[0].criteria,['G','H','E','F','A']);
+ assert.deepEqual(buildBatches([{id:'criteria',hash:'1'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['H']},{id:'blocker',hash:'2'.repeat(64),scope:'s',stage:'RESOLVE_BLOCKERS',criteria:['G']}]).batches.map(batch=>batch.stage),['RESOLVE_BLOCKERS','COMPLETE_CRITERIA']);
 });
 
 import {assessOperation} from '../qa/certification/operations-adjudication.mjs';
