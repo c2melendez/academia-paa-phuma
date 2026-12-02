@@ -36,7 +36,10 @@ const rows=[
  ["Cero dividido entre un número distinto de cero es 0.","No existe un número real que multiplicado por 0 produzca 9.","El producto por cero es 0.","Restar cero no cambia el número."],6],
  ["op02-initial-balance","OP-02","intermedio","reconstruir saldo inicial desde cambios sucesivos","Después de pagar L 36 y recibir un abono de L 21, una cuenta queda con L 43. ¿Cuál era el saldo inicial?",
  ["L 28","L 58","L 79","L 100"],1,
- ["28 resulta de invertir ambos cambios: 43 − 36 + 21 = 28.","Si el saldo inicial es 58, entonces 58 − 36 + 21 = 43.","79 resulta de sumar el pago al saldo final, pero omitir la resta del abono: 43 + 36 = 79.","100 resulta de sumar ambos cambios al saldo final: 43 + 36 + 21 = 100."],53]
+ ["28 resulta de invertir ambos cambios: 43 − 36 + 21 = 28.","Si el saldo inicial es 58, entonces 58 − 36 + 21 = 43.","79 resulta de sumar el pago al saldo final, pero omitir la resta del abono: 43 + 36 = 79.","100 resulta de sumar ambos cambios al saldo final: 43 + 36 + 21 = 100."],53],
+ ["op02-balance-three-steps","OP-02","intermedio","calcular saldo tras retiro y abono multiplicado","Una persona tenía L 72. Retira L 25 y luego deposita el triple de L 4. ¿Cuál es el saldo final?",
+ ["L 35","L 59","L 84","L 67"],1,
+ ["35 resulta de detenerse después del retiro y omitir el depósito posterior.","El triple de L 4 es L 12. Entonces 72 − 25 + 12 = 59.","84 suma el depósito a 72 y omite el retiro de L 25.","67 usa solo L 4 como depósito en lugar de calcular su triple."],53]
 ];
 export const operationsR3Candidates=rows.map(([slug,objective,level,decision,prompt,options,correct,feedback,page])=>({
  id:"adm-mat-arit-01-r3-"+slug,area:"matematicas",topic:"Aritmética",subtopic:"Operaciones",objective,level,decision,prompt,options,correct,
