@@ -56,6 +56,7 @@ test('Sim identity blockers do not remove independent review or truncate work',(
  assert.ok(p.batches.some(b=>b.stage==='RESOLVE_BLOCKERS'&&b.criteria.join('')==='G'));
  assert.ok(p.batches.some(b=>b.stage==='COMPLETE_CRITERIA'&&b.items.some(r=>r.id==='separate')));
  assert.throws(()=>buildBatches([{id:'x',hash:'0'.repeat(64),scope:'s',stage:'SUBMIT_NATIVE_ADJUDICATION',criteria:['B']}]),/incomplete/);
+ assert.deepEqual(buildBatches([{id:'priority',hash:'0'.repeat(64),scope:'s',stage:'COMPLETE_CRITERIA',criteria:['A','F','H','G','E']}]).batches[0].criteria,['G','H','E','F','A']);
 });
 
 import {assessOperation} from '../qa/certification/operations-adjudication.mjs';
