@@ -59,15 +59,17 @@ jobs:
         run: |
           node scripts/build.mjs
           node scripts/audit-adm-r146-published-browser.mjs
-      - name: Exercise all 150 Proporciones candidates in the same browser job
+      - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r176-proportions-browser.mjs
+        run: node scripts/audit-adm-r184-published-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adm-r176-proportions-browser-h
-          path: reports/adm-r176-browser-h.json
+          name: adm-r184-proportions-published-browser-h
+          path: |
+            reports/adm-r184-published-browser.json
+            reports/adm-r184-live-projection.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
