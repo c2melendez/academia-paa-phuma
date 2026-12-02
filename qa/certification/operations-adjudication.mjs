@@ -338,3 +338,54 @@ export function assessOperation(q,e){
  if(row.reviewF)add('F',row.depth+' Operación visible: '+row.decision+'; calibración cualitativa por nivel, no psicométrica.');
  return assessed;
 }
+
+
+ // R133: native per-ID candidate assessment, distinct from activation or publication.
+ // The parser sees only the visible expression, never generator operands or key.
+ export function evaluateR128Visible(source){
+  const s=source.replace(/−/g,'-').replace(/\s/g,''),t=s.match(/\d+|[()+×÷-]/g)??[];
+  if(!s||t.join('')!==s)throw Error('unsupported visible expression');
+  let i=0,binary=0,depth=0,maxDepth=0;
+  const atom=()=>{const x=t[i++];if(x==='('){depth++;maxDepth=Math.max(depth,maxDepth);const v=sum();if(t[i++]!==')')throw Error('unclosed group');depth--;return v;}if(x==='-')return -atom();if(!/^\d+$/.test(x??''))throw Error('expected integer');return Number(x);};
+  const product=()=>{let v=atom();while(['×','÷'].includes(t[i])){const op=t[i++],b=atom();binary++;if(op==='÷'&&b===0)throw Error('division by zero');v=op==='×'?v*b:v/b;}return v;};
+  const sum=()=>{let v=product();while(['+','-'].includes(t[i])){const op=t[i++],b=product();binary++;v=op==='+'?v+b:v-b;}return v;};
+  const value=sum();if(i!==t.length||!Number.isSafeInteger(value))throw Error('incomplete or noninteger expression');
+  return {value,binary,maxDepth};
+ }
+ export function assessR128Operation(q,e){
+  if(!/^adm-r128-operaciones-(basico|intermedio|avanzado)-[0-4]-[0-9]$/.test(q.id)||q.bankVersion!==4||q.candidateOnly!==true||q.reviewStatus!=='REVIEW'||q.area!=='matematicas'||q.topic!=='Aritmética'||q.subtopic!=='Operaciones'||q.objective!=='OP-01'||q.passage||q.visual)return null;
+  if(e.content_hash!==digest(q)||e.check_hash!==fingerprint(q))throw Error('R128 candidate identity drift '+q.id);
+  const m=q.prompt.match(/^Determina el valor exacto de (.+)\.$/);
+  if(!m)return null;
+  let calc;try{calc=evaluateR128Visible(m[1]);}catch{return null;}
+  const evidence=[{source:'qa/certification/operations-adjudication.mjs',content_hash:e.content_hash,check_hash:e.check_hash,criteria_revision:'7.10',source_page:6,method:'independent visible-expression parser'}];
+  const out={},good=(k,reason,extra={})=>out[k]={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence,...extra};
+  good('A','OP-01: operaciones con números reales, Guía PRE-U UNAH 2026 p. impresa 6; expresión visible '+m[1]);
+  good('D','Expresión íntegra, signo y agrupación explícitos; solicita valor exacto sin figura ni datos externos.');
+  const num=x=>typeof x==='string'&&/^[-−]?\d+$/.test(x)?Number(x.replace('−','-')):NaN;
+  const options=q.options?.map(num)??[];
+  if(options.length!==4||options.some(v=>!Number.isSafeInteger(v))||new Set(options).size!==4||!Number.isInteger(q.correct)||options[q.correct]!==calc.value)return out;
+  good('B','Reconstrucción independiente: '+m[1]+' = '+calc.value+'; cuatro alternativas numéricas distintas y una única clave.',{score:4,oracle_status:'VERIFIED'});
+  const level=q.id.split('-')[3];
+  if(level===q.level&&(level==='basico'?calc.binary===1:level==='intermedio'?calc.binary===2:calc.binary>=3)){
+   good('F','Progresión relativa 7.10: '+calc.binary+' operaciones binarias, profundidad de agrupación '+calc.maxDepth+'; nivel '+q.level+'. Calibración cualitativa, no psicométrica.');
+  }
+  // The numerical cause is checked independently. Editorial plausibility and
+  // causal wording remain separate, so these do not promote C/E.
+  const errors=[];const solution=q.explanation;
+  if(typeof solution==='string'&&solution.endsWith(m[1]+' = '+String(calc.value).replace('-','−')+'.')){
+   for(let i=0;i<4;i++)if(i!==q.correct){
+    const fb=q.optionExplanations?.[i];
+    if(typeof fb!=='string'||!fb.endsWith(' '+solution))break;
+    const cause=fb.slice(0,-solution.length-1).match(/^(.+?) Cálculo del error: (.+) = ([-−]?\d+)\.$/);
+    if(!cause)break;
+    let wrong;try{wrong=evaluateR128Visible(cause[2]).value;}catch{break;}
+    if(wrong!==num(cause[3])||wrong!==options[i]||wrong===calc.value)break;
+    errors.push({option:i,computed:wrong,expression:cause[2],cause:cause[1]});
+   }
+  }
+  if(errors.length===3&&new Set(errors.map(x=>x.cause)).size===3){
+   for(const k of ['C','E'])out[k]={status:'PARTIAL',score:null,reason:'Tres alternativas reconstruidas desde cálculos de error; revisión editorial causal aún requerida.',evidence:[...evidence,{errors}]};
+  }
+  return out;
+ }

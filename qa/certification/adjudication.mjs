@@ -1,6 +1,6 @@
 // Advisory native Sim dossier projection; no Play receipts and no semantic promotion.
 import {readDisciplinaryReview,assessDisciplinary,readSuccessorReview,assessSuccessor} from './disciplinary-adjudication.mjs';
-import {assessOperation} from './operations-adjudication.mjs';
+import {assessOperation,assessR128Operation} from './operations-adjudication.mjs';
 import {readHReceipt,assessH} from './browser-h-receipts.mjs';
 import {CHECK,digest,fingerprint} from './incremental-index.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -29,6 +29,7 @@ export function projectDossiers(index,bank,receipts,dependencies){
   }
   const assessed=assessOperation(q,e);
   if(assessed)for(const [k,v] of Object.entries(assessed))rubric[k]=v;
+  const candidate=assessR128Operation(q,e);if(candidate)for(const [k,v] of Object.entries(candidate))rubric[k]=v;
   const h=assessH(q,e,hReceipt);if(h)rubric.H=h;
   const discipline=assessDisciplinary(q,e,disciplinary);if(discipline)for(const [k,v] of Object.entries(discipline))rubric[k]=v;
   const successor=assessSuccessor(q,e,successors);if(successor)for(const [k,v] of Object.entries(successor))rubric[k]=v;
