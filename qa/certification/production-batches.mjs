@@ -15,6 +15,7 @@ export function buildBatches(tasks,limit=450){
   seen.add(t.id);
   need(Array.isArray(t.criteria)&&new Set(t.criteria).size===t.criteria.length&&t.criteria.every(c=>criteria.includes(c)),'invalid criterion set');
   need(t.stage!=='COMPLETE_CRITERIA'||t.criteria.length>0,'missing review criterion');
+  need(t.stage!=='REPAIR'||t.criteria.length>0,'missing repair criterion');
   need(t.stage!=='SUBMIT_NATIVE_ADJUDICATION'||t.criteria.length===0,'incomplete submission');
   const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
   const ordered=orderedCriteria(t.criteria);
