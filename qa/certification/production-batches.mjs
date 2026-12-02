@@ -4,6 +4,7 @@ const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
 const priority=['G','H','E','F'];
 const orderedCriteria=values=>[...values].sort((a,b)=>{const ai=priority.indexOf(a),bi=priority.indexOf(b);return (ai<0?priority.length:ai)-(bi<0?priority.length:bi)||a.localeCompare(b)});
+const stageRank=stage=>stages.indexOf(stage);
 const stages=['RESOLVE_BLOCKERS','RESOLVE_CONFLICT','COMPLETE_CRITERIA','REPAIR','REVALIDATE','SUBMIT_NATIVE_ADJUDICATION','RECONCILE_CANDIDATE'];
 // Each ID has one active task. A batch shares a work operation, not a score.
 // An explicit family label is a scheduling hint only, never acceptance evidence.
@@ -24,7 +25,7 @@ export function buildBatches(tasks,limit=450){
   if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:ordered,items:[]});
   groups.get(key).items.push({id:t.id,content_sha256:t.hash});
  }
- const ordered=[...groups.values()].sort((a,b)=>stages.indexOf(a.stage)-stages.indexOf(b.stage)||a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||a.criteria.join('').localeCompare(b.criteria.join('')));
+ const ordered=[...groups.values()].sort((a,b)=>stageRank(a.stage)-stageRank(b.stage)||a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||a.criteria.join('').localeCompare(b.criteria.join('')));
  const batches=ordered.flatMap(g=>{
   g.items.sort((a,b)=>a.id.localeCompare(b.id));
   const out=[];for(let i=0;i<g.items.length;i+=limit)out.push({...g,items:g.items.slice(i,i+limit)});
