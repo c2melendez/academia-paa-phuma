@@ -11,7 +11,7 @@ case "r207-puntos":return b-a;
 case "r207-base-aumento":return b*100/(100+a);
 case "r207-crecimiento":return (b-a)*100/a;
 case "r207-impuesto-incluido":return a-a*100/(100+b);
-case "r207-saldo":return b-a+c;
+case "r207-saldo":return a*(1-b/100)+c;
 case "r207-descuentos-sucesivos":return a-a*b/100-(a-a*b/100)*c/100;
 case "r207-aumento-disminucion":return (a+a*b/100)-(a+a*b/100)*c/100;
 case "r207-base-doble":return c/(1+b/100)/(1+a/100);
