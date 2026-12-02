@@ -104,7 +104,7 @@ jobs:
           cp scripts/adm-r214-play-export.mjs play-reference/scripts/adm-r214-play-export.mjs
           cd play-reference
           old_lock=$(git hash-object bun.lock)
-          git fetch --depth=1 origin 11979cbdf433e93feb1b1271dde715e77f574854
+          git fetch --depth=1 origin baf7517635342ff52e0755b827ef598d6286a2c7
           git checkout --detach FETCH_HEAD
           if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
           node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-r214.json
