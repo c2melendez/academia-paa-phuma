@@ -32,10 +32,23 @@ jobs:
           node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="e835d0a04f4a4a407a71b558f80180f7844544cf"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
       - name: Screen independent candidates before activation
         run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
+      - name: Reconcile current Play SHA and adjudicate R128 G without transferring keys
+        run: |
+          cp scripts/adm-r140-play-export.mjs play-reference/scripts/adm-r140-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 0c56e69053c055ec2342971ea7691dae1a7ef5af
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-r140-play-export.mjs > ../play-r140.json
+          cd ..
+          node scripts/adm-r140-bilateral-g.mjs play-r140.json r140-g-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
           path: |
             r54-result.json
             preventive-result.json
+            play-r140.json
+            r140-g-result.json
           if-no-files-found: error
