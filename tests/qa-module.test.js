@@ -30,3 +30,13 @@ test('CI usa una sola invocacion del runner nativo y conserva los siete controle
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  assert.ok(pkg.scripts.build.includes('npm run check:m1'));
 });
+
+test('syntax failure blocks expensive downstream stages without granting PASS',()=>{
+ const calls=[];
+ const report=run({execute:(cmd,args)=>{calls.push([cmd,...args]);return {status:1,stdout:'',stderr:'syntax error'}}});
+ assert.equal(report.ok,false);
+ assert.equal(calls.length,1);
+ assert.equal(report.results.length,7);
+ assert.equal(report.results[0].status,'FAIL');
+ assert.ok(report.results.slice(1).every(x=>x.status==='NOT_RUN'&&x.durationMs===0));
+});
