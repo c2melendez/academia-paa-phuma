@@ -19,7 +19,7 @@ export function buildBatches(tasks,limit=450){
   need(t.stage!=='REPAIR'||t.criteria.length>0,'missing repair criterion');
   need(t.stage!=='RESOLVE_BLOCKERS'||t.criteria.every(c=>c==='G'),'invalid blocker criterion');
   need(t.stage!=='SUBMIT_NATIVE_ADJUDICATION'||t.criteria.length===0,'incomplete submission');
-  const family=typeof t.family==='string'&&t.family.trim()?t.family.trim():null;
+  const family=typeof t.family==='string'&&t.family.trim()?t.family.trim().normalize('NFC'):null;
   const ordered=orderedCriteria(t.criteria);
   const key=JSON.stringify([t.scope,t.stage,family,ordered]);
   if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:ordered,items:[]});
