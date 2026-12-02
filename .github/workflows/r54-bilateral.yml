@@ -75,6 +75,8 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r172-play-proportions.mjs > ../play-r172-proportions.json
           cd ..
           node scripts/adm-r172-proportions-ceg.mjs play-r172-proportions.json r172-proportions-result.json
+      - name: Complete independent proportionality criteria A-G
+        run: node scripts/adm-r176-proportions-adjudication.mjs r172-proportions-result.json r176-proportions-ag.json
       - name: Compare final Operations candidates and both live review transfers
         run: |
           cp scripts/adm-r174-play-export.mjs play-reference/scripts/adm-r174-play-export.mjs
@@ -97,5 +99,6 @@ jobs:
             r160-g-result.json
             r164-g-result.json
             r172-proportions-result.json
+            r176-proportions-ag.json
             r174-result.json
           if-no-files-found: error
