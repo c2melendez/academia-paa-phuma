@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -62,6 +63,9 @@ export function audit(play){
  });
  return {authority:'CAUSAL_AND_IDENTITY_SUBCHECKS_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),play_checkout:play.checkout,records,new_pass:0};
 }
+if(process.argv[1]===fileURLToPath(import.meta.url)){
 const r=audit(JSON.parse(readFileSync(process.argv[2],'utf8')));
 writeFileSync(process.argv[3],JSON.stringify(r,null,2)+'\n');
 console.log('ADM_R172 '+JSON.stringify({ids:r.records.length,causal_decisions:r.records.reduce((n,x)=>n+x.checks.length,0),holds:r.records.filter(x=>x.decision==='HOLD_IDENTITY_SIGNAL').length,new_pass:0}));
+
+}
