@@ -19,7 +19,7 @@ export function buildBatches(tasks,limit=450){
   need(t.stage!=='REPAIR'||t.criteria.length>0,'missing repair criterion');
   need(t.stage!=='RESOLVE_BLOCKERS'||t.criteria.every(c=>c==='G'),'invalid blocker criterion');
   need(t.stage!=='SUBMIT_NATIVE_ADJUDICATION'||t.criteria.length===0,'incomplete submission');
-  const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
+  const family=typeof t.family==='string'&&t.family.trim()?t.family.trim():null;
   const ordered=orderedCriteria(t.criteria);
   const key=JSON.stringify([t.scope,t.stage,family,ordered]);
   if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:ordered,items:[]});
@@ -31,7 +31,7 @@ export function buildBatches(tasks,limit=450){
   const out=[];for(let i=0;i<g.items.length;i+=limit)out.push({...g,items:g.items.slice(i,i+limit)});
   return out;
  });
- return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0};
+ return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,priority_criteria:[...priority],batches,new_pass:0};
 }
 
 export function simBatches(index,dossiers,bank){
