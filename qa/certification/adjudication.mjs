@@ -42,7 +42,7 @@ export function projectDossiers(index,bank,receipts,dependencies){
 // Native v7.11 migration preserves compatible evidence but reopens only F/G.
 // It is an adapter for existing dossiers, never a promotion path.
 export function migrateCriteria711(dossier){
- need(dossier?.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&Array.isArray(dossier.records),'invalid native dossier');
+ need(dossier?.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&Array.isArray(dossier.records)&&dossier.inventory===dossier.records.length,'invalid native dossier');
  const ids=new Set();
  const records=dossier.records.map(record=>{
   need(typeof record.id==='string'&&!ids.has(record.id)&&hex(record.content_hash)&&record.semantic_status==='REVIEW'&&record.criteria&&Array.isArray(record.pending),'invalid dossier record');
