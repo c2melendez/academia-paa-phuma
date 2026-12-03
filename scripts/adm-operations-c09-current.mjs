@@ -33,7 +33,7 @@ export function compareFields(a,b){
 }
 function cross(a,b){return a.flatMap(x=>b.map(y=>compareFields(x,y)).filter(Boolean));}
 const project=(q,kind)=>({id:q.id,kind,hash:digest(q),fields:[fingerprintVisible(q.prompt)]});
-export function observe({historical,current,contract,mapping,study,sim,prior,simCheckout}){
+export function observe({historical,current,contract,mapping,study,sim,prior,exampleTitles,simCheckout}){
  assert.equal(historical.authority,'OPERATIONS_R5_FINGERPRINTS_ONLY');
  assert.equal(current.authority,historical.authority);
  assert.equal(prior.play_checkout,historical.checkout);
@@ -46,7 +46,8 @@ export function observe({historical,current,contract,mapping,study,sim,prior,sim
  const games=current.rows.filter(q=>q.kind==='PLAY'), repaso=current.rows.filter(q=>q.kind!=='PLAY');
  assert.equal(games.length,450);assert.equal(repaso.length,46);
  assert.equal(new Set(current.rows.map(q=>q.id)).size,current.rows.length);
- const known=new Set([...repaso.map(q=>q.id),...objectives]);
+ assert.equal(exampleTitles.length,8);assert.equal(new Set(exampleTitles).size,8);assert.ok(exampleTitles.every((name,i)=>typeof name==='string'&&name.length>0&&repaso.some(q=>q.id==='EXAMPLE-'+i&&q.kind==='EXAMPLE')));
+ const known=new Set([...repaso.map(q=>q.id),...objectives,...exampleTitles]);
  for(const nodes of Object.values(mapping.links))assert.ok(nodes.every(n=>known.has(n)),'unrecognized R5 mapping node');
  assert.equal(study.active_study_semantic_pass,150);assert.equal(study.admissions.length,45);assert.equal(study.retained.length,105);
  assert.equal(study.bank.length,150);assert.equal(sim.semantic_pass,24);assert.equal(sim.bank.length,24);assert.equal(sim.admissions.length,24);
@@ -83,12 +84,12 @@ export function verifyContract(root,contract){
  }
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- const [oldFile,nowFile,root,priorFile,out]=process.argv.slice(2);
+ const [oldFile,nowFile,root,priorFile,titlesFile,out]=process.argv.slice(2);
  const contract=readJson(resolve(root,'qa/certification/rdg/contracts/MAT-ARIT-01-R5.json'));
  const mapping=readJson(resolve(root,'qa/certification/rdg/evidence/MAT-ARIT-01-R5-C09-bidirectional.json'));
  verifyContract(root,contract);
  const current=readJson(nowFile);assert.equal(current.checkout,execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim());
- const report=observe({historical:readJson(oldFile),current,contract,mapping,study:prepareStudyC09Publication(),sim:prepareExclusivePublication(),prior:readJson(priorFile),simCheckout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()});
+ const report=observe({historical:readJson(oldFile),current,contract,mapping,study:prepareStudyC09Publication(),sim:prepareExclusivePublication(),prior:readJson(priorFile),exampleTitles:readJson(titlesFile),simCheckout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()});
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');
  console.log('ADM_C09_CURRENT_PAIR '+JSON.stringify({counts:report.counts,coverage:report.coverage,play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,signal_count:report.signal_count,c09_candidate:report.c09_candidate,new_pass:0}));
 }
