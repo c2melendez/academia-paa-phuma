@@ -72,7 +72,8 @@ test('real tracked bytes and package semantics invalidate consolidation',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'sim-stem04-'));
  try{
   execFileSync('git',['init','-q'],{cwd});
-  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+  // The positive witness is the supported optimization contract, not the evolving app build.
+  const pkg={type:'module',scripts:{'check:syntax':'node scripts/check-syntax.mjs',build:'npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs'}};
   const write=()=>writeFileSync(join(cwd,'package.json'),JSON.stringify(pkg));
   write();mkdirSync(join(cwd,'src'));writeFileSync(join(cwd,'src/a.js'),'export const x=1;');
   execFileSync('git',['add','package.json','src/a.js'],{cwd});
@@ -80,6 +81,8 @@ test('real tracked bytes and package semantics invalidate consolidation',()=>{
   writeFileSync(join(cwd,'src/a.js'),'export const x=2;');assert.notEqual(syntaxFingerprint(cwd),a);
   writeFileSync(join(cwd,'src/a.js'),'export const x=1;');assert.equal(syntaxFingerprint(cwd),a);
   writeFileSync(join(cwd,'src/package.json'),'{"type":"commonjs"}');assert.notEqual(syntaxFingerprint(cwd),a);
+  pkg.scripts.build+=' && node scripts/publish-study-c09.mjs';write();assert.equal(syntaxFingerprint(cwd),null);
+  pkg.scripts.build='npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs';write();
   pkg.scripts.prebuild='echo extra';write();assert.equal(syntaxFingerprint(cwd),null);
  }finally{rmSync(cwd,{recursive:true,force:true})}
 });
