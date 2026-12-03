@@ -37,3 +37,15 @@ test('native publication receipt rejects changed material dependencies and misma
  const stale=structuredClone(a);stale.publication.git_blob_dependencies['scripts/build-current.mjs']='0'.repeat(40);
  assert.throws(()=>prepareExclusivePublication({admission:stale}),/Stale publication dependency/);
 });
+
+import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
+test('STEM exclusive observation exports only actual native admission IDs and hashes, never keys',()=>{
+ const p=prepareExclusivePublication(),build={EXCLUSIVE_BANK:p.bank,EXCLUSIVE_ADMISSIONS:p.admissions},sha='1'.repeat(40);
+ const r=exclusiveObservation(sha,build);
+ assert.equal(r.semantic_pass,24);assert.equal(r.new_pass,0);assert.equal(r.full_exam_enabled,false);
+ assert.ok(r.records.every(x=>x.semantic_status==='PASS_SEMANTIC'&&x.scores.B>=3&&x.bank_role==='simulacro'));
+ assert.ok(r.records.every(x=>!('correct' in x)&&!('prompt' in x)&&!('criteria' in x)&&!('live' in x)));
+ assert.throws(()=>exclusiveObservation(sha,{...build,EXCLUSIVE_ADMISSIONS:[]}),/deep-equal/);
+ const changed=structuredClone(build);changed.EXCLUSIVE_BANK[0].correct=(changed.EXCLUSIVE_BANK[0].correct+1)%4;
+ assert.throws(()=>exclusiveObservation(sha,changed),/deep-equal/);
+});
