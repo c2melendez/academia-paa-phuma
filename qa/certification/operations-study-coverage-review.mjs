@@ -1,6 +1,6 @@
 // Criterion-specific review projection, no ledger admission. B independent;
  // G/H only accepted with an exact, separately reviewed execution receipt.
-import {operationsStudyCoverageCandidates as candidates} from '../../data/operationsStudyCoverageCandidates.js';
+import {operationsStudyCoverageCandidates as candidates} from './operations-study-coverage-candidates.mjs';
 import {verifyStudyCoverageCandidate,reconstructStudyCoverage} from './operations-study-coverage-oracle.mjs';
 import {digest} from './incremental-index.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
