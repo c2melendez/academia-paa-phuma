@@ -31,7 +31,7 @@ const pins={
  'data/cellStudyBasicDesigns.js':'b002e3217b92db6a4b8b573d2d5fcbbcbe1d7aa1',
  'data/cellStudyIntermediateDesigns.js':'83451d3f2846e7323d68da19151dbd4bf2790bad',
  'data/cellStudyAdvancedDesigns.js':'9a68e08cc837c4eba020ff27acb12ce288f4b063',
- 'data/cellExamDesigns.js':'41d2ed253a6a45f17ead005f6955d796600dccec',
+ 'data/cellExamDesigns.js':'43fdc7eebce3f4bd1313f219e58af49c47f92b8d',
  'data/cellCandidates.js':'f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2'
 };
 const study={
@@ -91,7 +91,7 @@ const exam={
  ],
  avanzado:[
  ['causalidad-control','Comprobar integridad y viabilidad comparables antes y durante la medición posterior al tratamiento','La igualdad basal no excluye muerte inducida por el tratamiento: comprobar viabilidad durante la medición para distinguir ese confusor del bloqueo de traducción.'],
- ['control-marcador','La organización sigue sin resolverse hasta localizar el genoma y confirmar ausencia de envoltura','Marcador negativo sin localización del cromosoma no demuestra procariota.'],
+ ['control-marcador','La organización sigue sin resolverse hasta localizar el genoma y determinar si existe una envoltura nuclear','Una señal negativa no demuestra ausencia de envoltura; comprobar localización y presencia o ausencia de envoltura distingue ambos tipos celulares.'],
  ['doble-intervencion','La carga marcada previamente seguiría sin llegar a la superficie aunque se aporte maquinaria de traducción funcional','La carga existe; entrega posterior falla independientemente de traducción.'],
  ['balance-energia','El ATP medido pasa de 80 a 45 unidades; la reducción se localiza en el aporte mitocondrial','60+20=80; 25+20=45; reducción de 35 del aporte mitocondrial.'],
  ['disociacion-turgencia','A puede recuperar turgencia; B puede recuperar flujo selectivo sin que sea necesario reparar celulosa','Rehidratar y restaurar transportador actúan sobre funciones separadas con pared intacta.'],
