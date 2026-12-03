@@ -91,7 +91,23 @@ if(current){
    q.steps.forEach(([label,detail],i)=>add({id:id+'-R3-STEP-'+(i+1),prompt:label+': '+detail},'R3_WORKED_STEP'));
   }
  }
- assert.equal(reserved.length,r3?58:r2?37:31);assert.equal(new Set(reserved.map(q=>q.id)).size,reserved.length);
+ if(nativeR3){
+  // The anatomy explorer is part of the actual R3 route, not decorative prose.
+  // Reuse the literal AST reader and preserve the historical 58-row export.
+  const path='src/components/review/CellAnatomyExplorer.tsx';
+  const models=literalExport(path,'models'),extra=literalExport(path,'extra');
+  assert.deepEqual(Object.keys(models).sort(),['animal','bacteria','vegetal']);
+  assert.deepEqual(Object.keys(extra).sort(),['nucleoide','pared-bacteria','vesicula']);
+  for(const [id,v] of Object.entries(models)){
+   assert.ok(v.title&&v.description&&v.parts.length>0);
+   add({id:'CE-R3-ANATOMY-MODEL-'+id,prompt:v.description,passage:v.title,question:v.description},'R3_ANATOMY_MODEL');
+  }
+  for(const [id,v] of Object.entries(extra)){
+   assert.ok(v.function&&v.example&&v.models);
+   add({id:'CE-R3-ANATOMY-EXTRA-'+id,prompt:v.example,passage:v.function,question:v.example},'R3_ANATOMY_EXAMPLE');
+  }
+ }
+ assert.equal(reserved.length,nativeR3?64:r3?58:r2?37:31);assert.equal(new Set(reserved.map(q=>q.id)).size,reserved.length);
 }
 
 assert.ok([...math,...cell,...reserved].every(r=>r.fields.length));
