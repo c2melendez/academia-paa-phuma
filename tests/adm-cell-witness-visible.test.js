@@ -199,3 +199,13 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  }
  console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:18,pending_H:18,new_pass:0}));
 });
+
+test('individual R3 G review distinguishes 12 assessment cases from six material overlap holds without granting PASS',async()=>{
+ const {reviewCellExamR3G}=await import('../qa/certification/cell-exam-r3-g-review.mjs');
+ const rows=reviewCellExamR3G(cellExamCandidates);
+ assert.equal(rows.filter(r=>r.criterion.status==='ASSESSED_SUFFICIENT').length,12);
+ assert.equal(rows.filter(r=>r.criterion.status==='PARTIAL').length,6);
+ assert.ok(rows.every(r=>r.semantic_status==='REVIEW'&&r.new_pass===0));
+ assert.throws(()=>reviewCellExamR3G(cellExamCandidates.map((q,i)=>i===0?{...q,prompt:q.prompt+' alterado'}:q)),/stale visible G identity/);
+ console.log('ADM_CELL_EXAM_G_REVIEW '+JSON.stringify({reviewed:18,sufficient:12,held:6,records:rows,new_pass:0}));
+});
