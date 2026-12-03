@@ -1,0 +1,289 @@
+{
+  "authority": "EXECUTED_EXCLUSIVE_COMPONENT_AND_R5_SCREEN_NO_PASS",
+  "browser": {
+    "checkout": "b11ec322a7d4a272ea9f1697fd80a1c01e7e8aee",
+    "run": 47036815352,
+    "job": 144014979483,
+    "conclusion": "success",
+    "fixture_only": true,
+    "forms": 15,
+    "fillers": 1776,
+    "records": [
+      {
+        "id": "adm-sim-exam-operaciones-basico-01",
+        "visible_sha": "5b5afa2ef1332301026070252f8cb769f1a4043628154191f606d1ac62a67aba",
+        "level": "basico",
+        "form": 0,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-02",
+        "visible_sha": "6145afad135dd39941966d4b339d9b9478507d8269cde968550ddc1d076d59f6",
+        "level": "basico",
+        "form": 0,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-03",
+        "visible_sha": "5a192e2a264569b086d4fcff838ad25051a5c00b46c2fda17956980ca9d4497d",
+        "level": "basico",
+        "form": 1,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-04",
+        "visible_sha": "0d019bfbd3086b248c89be9695e8090d1a737c0c4b1f21fb481cc9706a24155f",
+        "level": "basico",
+        "form": 1,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-05",
+        "visible_sha": "003d8a61e2f4e10eb8fff7d3a1cfb780cacc694da494dc7f3450ae2bfa8cd876",
+        "level": "basico",
+        "form": 2,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-06",
+        "visible_sha": "759591e88b21fc97ec41a2fff4f419227b653b82637ee3969f039c85b5a5e4fb",
+        "level": "basico",
+        "form": 2,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-07",
+        "visible_sha": "5235700dddfcef8e687e31edd875613fbe81c20f3c7f04667ee14bc5f8109016",
+        "level": "basico",
+        "form": 3,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-basico-08",
+        "visible_sha": "8d97300a0ab2e399c46cb843045b07ebbf50bcd27a1cdf3370c2518ef298ad90",
+        "level": "basico",
+        "form": 4,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-01",
+        "visible_sha": "2a05ea62b11d8236b111a78391281bb7e18c4b765dc94f14dbfac42b383405fb",
+        "level": "intermedio",
+        "form": 0,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-02",
+        "visible_sha": "062869686e013dab479f9499c1f2f8349fdd130dc4ef5603a3f7f6ebe36e454c",
+        "level": "intermedio",
+        "form": 0,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-03",
+        "visible_sha": "46e85c3f03f46d30f32759853ac2386f5fd043b0b0189e4d20965da728ad5970",
+        "level": "intermedio",
+        "form": 1,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-04",
+        "visible_sha": "351b395912027d781867cbb3f15908273fb0a0acf91878a1e911b2cf711ddec1",
+        "level": "intermedio",
+        "form": 1,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-05",
+        "visible_sha": "e28b1f31b7d2974c960acd743fd6cf56cf9b4cd807e77e58f061d363f2d33794",
+        "level": "intermedio",
+        "form": 2,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-06",
+        "visible_sha": "a9d92a94bfd641d007fdf34120a044011dacf95facf5ba3e666afd5b21b1a017",
+        "level": "intermedio",
+        "form": 2,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-07",
+        "visible_sha": "f9f7a720161118c6859363d87ce267a2ca6af5628211e02bb9f90bc1bb334ed4",
+        "level": "intermedio",
+        "form": 3,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-intermedio-08",
+        "visible_sha": "5e5781c00550b9e853122d417ca49ac60181918690203c76da205a89748e83f2",
+        "level": "intermedio",
+        "form": 4,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-01",
+        "visible_sha": "e3c34930956c6e84a3c955f49015bb1fd1a8c89a0ede899deb0fa3348cad085c",
+        "level": "avanzado",
+        "form": 0,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-02",
+        "visible_sha": "1dca70022f558fb6de012fd381c94a2067f307aabc80eecf060af1106c805c42",
+        "level": "avanzado",
+        "form": 0,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-03",
+        "visible_sha": "9751f628e5e1c27e6ec0cc396d90d42db4c25a8de2e2f9512c7eeba62a5a68d8",
+        "level": "avanzado",
+        "form": 1,
+        "answer": 1,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-04",
+        "visible_sha": "4cff750d6543edf22d2a160ff37e4ebe6be06680d3df7ddc5b420dfeea98b10d",
+        "level": "avanzado",
+        "form": 1,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-05",
+        "visible_sha": "2cd8a0963f10e0c72e8071bbb192dadd8942568b445ae8c4da7276e0313911b4",
+        "level": "avanzado",
+        "form": 2,
+        "answer": 2,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-06",
+        "visible_sha": "0f4ff1d6b9ef9bae62d975724debb306c6f3c67e6c8c893fdae72d1be61e26c0",
+        "level": "avanzado",
+        "form": 2,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-07",
+        "visible_sha": "27a81c9eddfb60287f40c19e2287faf9405af068c19ab9d694a2921fb47d8a44",
+        "level": "avanzado",
+        "form": 3,
+        "answer": 3,
+        "fixture_only": true,
+        "new_pass": 0
+      },
+      {
+        "id": "adm-sim-exam-operaciones-avanzado-08",
+        "visible_sha": "89095df84ad9bb8517dd28b30a4a3ad066d4d19e88b500fe4d3ba92914545df4",
+        "level": "avanzado",
+        "form": 4,
+        "answer": 0,
+        "fixture_only": true,
+        "new_pass": 0
+      }
+    ]
+  },
+  "bilateral": {
+    "checkout": "b11ec322a7d4a272ea9f1697fd80a1c01e7e8aee",
+    "play_checkout": "e839225b0e525dec5263496b4afd9d66e6c99278",
+    "run": 47036815353,
+    "job": 144014979692,
+    "conclusion": "success",
+    "counts": {
+      "games": 450,
+      "study": 150,
+      "sim_candidates": 24,
+      "review": 46
+    },
+    "summary": {
+      "game_study": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      },
+      "game_sim": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      },
+      "study_sim": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      },
+      "repaso_study": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      },
+      "repaso_sim": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      },
+      "transfer_game": {
+        "exact": 0,
+        "compound": 0,
+        "near": 0
+      }
+    },
+    "new_pass": 0
+  },
+  "new_pass": 0,
+  "git_blob_dependencies": {
+    "scripts/publish-contractual.mjs": "f9449b81929d2dd472c6d32e6604ed62b0e08d79",
+    "scripts/audit-exclusive-controller-browser.mjs": "868f8553bd299380299dc622553bf27a6d180c8e",
+    "src/certification/exclusiveController.js": "2b94586674f46ca6ece731777e9d3c40ae355745",
+    "src/certification/exclusiveView.js": "5fdfcd81994618ecb322a53f5bc160176a403482",
+    "src/certification/contractualExam.js": "6c5c53ee01317f057ab71b40b5b907e75112bfcf",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "scripts/publish-scoring.mjs": "63dd0bf962f294909ffe626eecf896ed15e25ee6",
+    "scripts/adm-operations-r5-exclusivity.mjs": "95b0ee6f28770a2035a765fda46d957024a1f52e",
+    "scripts/adm-operations-r5-play-export.mjs": "380de29f70fc8d090a9af166ee357be63ac866f8",
+    "data/operationsExamCandidates.js": "ee9f409660276b6a54aa8648239648f71956e3fa"
+  }
+}
