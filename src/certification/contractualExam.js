@@ -76,6 +76,13 @@ function verifyProgress(plan,p){
  }
  if(p.draft){const d=p.draft,forms=plan.levels[d.level];need(forms&&Number.isInteger(d.form)&&d.form>=0&&d.form<5&&p.exposed[d.level].length===(d.form+1)*120&&JSON.stringify(d.questions)===JSON.stringify(forms[d.form])&&Number.isFinite(d.endsAt)&&Number.isFinite(d.startedAt)&&d.endsAt-d.startedAt===170*60000&&Number.isInteger(d.index)&&d.index>=0&&d.index<120&&Object.entries(d.answers??{}).every(([id,i])=>d.questions.some(q=>q.id===id)&&Number.isInteger(i)&&i>=0&&i<4),'Intento persistido inválido');}
 }
+// Persist only a continuation of the same reserved attempt. Never accept a replacement form.
+export function persistExclusiveAttempt(plan,progress,attempt){
+ verifyProgress(plan,progress);const d=progress.draft;
+ need(d&&attempt.contractual===true&&attempt.bankRole==='simulacro'&&attempt.level===d.level&&attempt.form===d.form&&attempt.startedAt===d.startedAt&&attempt.endsAt===d.endsAt,'Intento distinto de la reserva');
+ need(JSON.stringify(attempt.questions)===JSON.stringify(d.questions)&&Array.isArray(attempt.flagged)&&new Set(attempt.flagged).size===attempt.flagged.length&&attempt.flagged.every(id=>d.questions.some(q=>q.id===id))&&attempt.answersCount===Object.keys(attempt.answers??{}).length,'Estado de respuestas o marcas inválido');
+ const next={...progress,draft:structuredClone(attempt)};verifyProgress(plan,next);return next;
+}
 export function beginExclusiveAttempt(plan,progress,level,now=Date.now()){
  verifyProgress(plan,progress);
  need(Object.hasOwn(plan.levels,level)&&Number.isFinite(now),'Nivel/fecha inválido');
