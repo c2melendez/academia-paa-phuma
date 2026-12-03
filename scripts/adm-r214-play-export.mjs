@@ -1,6 +1,7 @@
 // Executed inside the pinned Play checkout; output only hashes/IDs, never keys.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {MATH_LEVELS,MATH_MODES} from '../src/lib/math-m1.ts';
 import {mathM3LivePool} from '../src/lib/math-m3.ts';
@@ -31,5 +32,36 @@ const cell=SCIENCE_LEVELS.flatMap(l=>[...cellR147Classification(l),...cellR177Qu
 assert.equal(cell.length,450);assert.equal(new Set(cell.map(q=>q.id)).size,450);
 const reserved=REVIEW_CANDIDATE_ROUTES.filter(r=>r.id==='NATURALES-01').flatMap(r=>[...r.lessons,...r.transfer]).map(q=>row(q,'NATURALES-01','RESERVED'));
 assert.ok(reserved.length>0);
+if(current){
+ // Read only exported literal data from TSX. No JSX execution, source
+ // rewriting, answer export or synthetic prompts. Fail on nonliteral data.
+ const ts=(await import('typescript')).default;
+ function literalExport(path,name){
+  const source=ts.createSourceFile(path,readFileSync(path,'utf8'),ts.ScriptTarget.Latest,true,path.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
+  const declarations=source.statements.filter(ts.isVariableStatement).flatMap(s=>[...s.declarationList.declarations]).filter(d=>d.name.getText(source)===name);
+  assert.equal(declarations.length,1,'missing exported literal '+name);
+  function read(n){
+   if(ts.isAsExpression(n)||ts.isSatisfiesExpression(n)||ts.isParenthesizedExpression(n))return read(n.expression);
+   if(ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n))return n.text;
+   if(ts.isNumericLiteral(n))return Number(n.text);
+   if(ts.isArrayLiteralExpression(n))return n.elements.map(read);
+   if(ts.isObjectLiteralExpression(n))return Object.fromEntries(n.properties.map(p=>{assert.ok(ts.isPropertyAssignment(p),'nonliteral property '+name);return [ts.isStringLiteral(p.name)?p.name.text:p.name.getText(source),read(p.initializer)];}));
+   throw Error('unsupported literal '+name+' '+n.getText(source));
+  }
+  return read(declarations[0].initializer);
+ }
+ const discovery=literalExport('src/lib/rdg/reading-cell-discovery.ts','DISCOVERY');
+ const lab=literalExport('src/components/review/CellApplicationLab.tsx','CELL_APPLICATIONS');
+ const foundation=literalExport('src/components/review/CellFoundationMap.tsx','CELL_FOUNDATIONS');
+ const route=REVIEW_CANDIDATE_ROUTES.find(r=>r.id==='NATURALES-01');
+ assert.equal(route.lessons.length,4);assert.equal(route.transfer.length,4);
+ assert.equal(lab.length,8);assert.equal(foundation.length,11);
+ const add=(q,kind)=>reserved.push(row(q,'NATURALES-01',kind));
+ for(const task of route.lessons){assert.ok(discovery[task.id]);add({id:task.id+'-DISCOVERY',prompt:discovery[task.id][0]},'DISCOVERY');}
+ lab.forEach((v,i)=>add({id:'CE-LAB-'+(i+1),prompt:v[1]},'GUIDED_APPLICATION'));
+ foundation.forEach(v=>add({id:'CE-MAP-'+v.id,prompt:v.example},'FOUNDATION_EXAMPLE'));
+ assert.equal(reserved.length,31);assert.equal(new Set(reserved.map(q=>q.id)).size,31);
+}
+
 assert.ok([...math,...cell,...reserved].every(r=>r.fields.length));
 console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved}));
