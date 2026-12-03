@@ -3,6 +3,288 @@ import assert from 'node:assert/strict';
 import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js';
 import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
 const all=[...cellStudyCandidates,...cellExamCandidates];
+// Recovered E1 from successful GitHub job logs, exact PR merge checkout.
+// Artifact metadata/digest identifies the associated ZIP; ZIP bytes were not
+// independently downloaded here. This receipt is component-scoped, not PASS.
+const cellDeferredH = {
+  "run": 47224524729,
+  "job": 144675193133,
+  "head": "0b630bccf96803c08a8a21df06620e55af91f389",
+  "artifact": 15783213478,
+  "artifact_digest": "sha256:3bce493c18a4f1f2cd2d14ea7f21d65c0c6b11986457e57d850e5c1b77d3e453",
+  "conclusion": "success",
+  "authority": "CELL_EXCLUSIVE_COMPONENT_BROWSER_NO_PASS",
+  "checkout": "98a8c17fd99d022b708364a0877e1e5b80530c81",
+  "forms": 15,
+  "actual_visible_candidates": 18,
+  "deferred_review_verified": 18,
+  "distractor_feedback_paths": 15,
+  "qa_fillers": 1782,
+  "distinct": 1800,
+  "real_public_adapter": true,
+  "fixture_only": true,
+  "semantic_pass": 0,
+  "records": [
+    {
+      "id": "adm-simulacro-celula-basico-001",
+      "visible_sha": "9d5c3a40f237229e5b21d02f1af5f62ffaaf7c849824b4b9bf5f753a6ebd5c7f",
+      "level": "basico",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": false
+    },
+    {
+      "id": "adm-simulacro-celula-basico-002",
+      "visible_sha": "90e8a4303660428f7f8c33e71e6d7f1a9d78302ef5e2c5789af16ab9ac805d37",
+      "level": "basico",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": false
+    },
+    {
+      "id": "adm-simulacro-celula-basico-003",
+      "visible_sha": "c5df30efad0da4352c3b90aff4287857b5dfff4e1ae088fdd5dced9002319015",
+      "level": "basico",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-basico-004",
+      "visible_sha": "0f7e61b87774e64168a76a8e68fbf4ecb21de3a513a0b785e403f5c7def8c6fc",
+      "level": "basico",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-basico-005",
+      "visible_sha": "f419f32952d3dfb188df7fd882c634f5b5142442e7f3c608e4b1172b9e5b6b0a",
+      "level": "basico",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-basico-006",
+      "visible_sha": "ada420c91c15cfdb546e58982be19ceef47bed0f367d498f30b56b2c8d077ef3",
+      "level": "basico",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-001",
+      "visible_sha": "03f550946b430892e89cc8b0a3fda2ff39a25d18523799eb4f578b43cdf372ad",
+      "level": "intermedio",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-002",
+      "visible_sha": "09e1d0721d55a4362256933cfd3b2d4db2f4c1f834dcccd2245ecf486a2fcd6c",
+      "level": "intermedio",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-003",
+      "visible_sha": "e19cc01af8e7f1e4488c9daa4c902df4f9f5d5297e84695da25bf93ce1a35b76",
+      "level": "intermedio",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-004",
+      "visible_sha": "84da0303f6207f473b38c024b45cf37d5465c594bda3227c0c398231b0d41bff",
+      "level": "intermedio",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-005",
+      "visible_sha": "7bf6cfa4f7e370ca9dc7bfec30d2307bb8f6cffdf2840f1e9a07e65831a171e9",
+      "level": "intermedio",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-006",
+      "visible_sha": "1dca46a1fe9778a2d91086288ff6c529e5cbf5b50657e4443b9009b836e1c97b",
+      "level": "intermedio",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "visible_sha": "77b863117925c75b9fdd50d8cc0c7c7cf6a166ecf63c51639b0ccc3054fcb95a",
+      "level": "avanzado",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "visible_sha": "ec486af2855c5b6abed83c97e891fe9c4fe57f5d781f373c96895a53d644c541",
+      "level": "avanzado",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-003",
+      "visible_sha": "610d3be76569a49de361937a2fe5d5868c884e796969aee5160630b48f1d33e9",
+      "level": "avanzado",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "visible_sha": "e125a65bfc6fe47aaaea32fd342d59be0ad0ce3dc4ae8ef9f0234bd9c57902ce",
+      "level": "avanzado",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": false
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "visible_sha": "dcf345640da3ff4e912aeb837c868ee100519baac10b0440d7bb8da139682b1f",
+      "level": "avanzado",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "visible_sha": "64ec959ee4d45ee6d7eec66334c1952a81620ed001fe12b020e87bd8723fba6e",
+      "level": "avanzado",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0,
+      "deferred_review_verified": true,
+      "visible_options_verified": true,
+      "distractor_feedback_verified": true
+    }
+  ],
+  "git_blobs": {
+    "scripts/audit-cell-exclusive-browser.mjs": "753ad702bb5f771b5aab31fea6a8960a31ab6172",
+    "scripts/build.mjs": "b257337a1630b52655286a92e157295a5324c388",
+    "scripts/publish-reviewed-exclusive.mjs": "47320516d0d4b2e799ab74d47567b7bea659a7c2",
+    "scripts/publish-contractual.mjs": "f9449b81929d2dd472c6d32e6604ed62b0e08d79",
+    "data/cellCandidates.js": "f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "src/certification/exclusiveController.js": "2b94586674f46ca6ece731777e9d3c40ae355745",
+    "src/certification/contractualExam.js": "6c5c53ee01317f057ab71b40b5b907e75112bfcf",
+    "src/certification/exclusiveView.js": "5fdfcd81994618ecb322a53f5bc160176a403482",
+    "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "b26b3e523c7f1bae63496100a7c8799870192a21"
+  }
+};
+function verifyDeferredH(r,bank,reader,blob,sha){
+ assert.equal(r.authority,'CELL_EXCLUSIVE_COMPONENT_BROWSER_NO_PASS');
+ assert.equal(r.run,47224524729);assert.equal(r.job,144675193133);
+ assert.equal(r.head,'0b630bccf96803c08a8a21df06620e55af91f389');
+ assert.equal(r.checkout,'98a8c17fd99d022b708364a0877e1e5b80530c81');
+ assert.equal(r.artifact,15783213478);assert.equal(r.artifact_digest,'sha256:3bce493c18a4f1f2cd2d14ea7f21d65c0c6b11986457e57d850e5c1b77d3e453');
+ assert.equal(r.conclusion,'success');assert.equal(r.fixture_only,true);
+ assert.equal(r.real_public_adapter,true);assert.equal(r.forms,15);
+ assert.equal(r.qa_fillers,1782);assert.equal(r.distinct,1800);assert.equal(r.semantic_pass,0);
+ assert.equal(r.actual_visible_candidates,18);assert.equal(r.deferred_review_verified,18);
+ assert.equal(r.distractor_feedback_paths,15);
+ assert.deepEqual(Object.keys(r.git_blobs).sort(),["data/cellCandidates.js","qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json","scripts/audit-cell-exclusive-browser.mjs","scripts/build.mjs","scripts/publish-contractual.mjs","scripts/publish-reviewed-exclusive.mjs","src/certification/contractualExam.js","src/certification/exclusiveController.js","src/certification/exclusiveView.js","src/feedback.js","src/main.js"]);
+ for(const [path,expected] of Object.entries(r.git_blobs))assert.equal(blob(reader(path)),expected,'stale deferred H dependency '+path);
+ assert.equal(bank.length,18);assert.equal(r.records.length,18);
+ const map=new Map(r.records.map(x=>[x.id,x]));assert.equal(map.size,18);
+ let wrong=0;
+ for(const q of bank){
+  const h=map.get(q.id);
+  assert.ok(h&&h.visible_sha===sha(JSON.stringify(q)),'stale deferred H identity '+q.id);
+  assert.equal(h.level,q.level);assert.equal(h.fixture_only,true);assert.equal(h.new_pass,0);
+  assert.ok(Number.isInteger(h.form)&&h.form>=0&&h.form<5);
+  assert.ok(Number.isInteger(h.answer)&&h.answer>=0&&h.answer<4);
+  assert.equal(h.deferred_review_verified,true);assert.equal(h.visible_options_verified,true);
+  assert.equal(h.distractor_feedback_verified,h.answer!==q.correct);
+  wrong+=Number(h.distractor_feedback_verified);
+ }
+ assert.equal(wrong,15);return map;
+}
+
 function mutate(index,change){return all.map((q,i)=>i===index?{...q,...change(q)}:q);}
 test('all 168 witnesses bind stimulus, scope, and visible alternatives while remaining REVIEW',()=>{
  const rows=verifyCellProposedWitness(all);
@@ -170,6 +452,7 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  assert.equal(route.records.length,18);
  for(const [path,expected] of Object.entries(route.git_blobs))
   assert.equal(blob(readFileSync(path)),expected,'stale local route observation '+path);
+ const deferredRows=verifyDeferredH(cellDeferredH,bank,readFileSync,blob,sha);
  const rows=native.records.map(d=>{
   const q=by.get(d.id),n=Number(q.id.split('-').at(-1))-1,[objective,answer,contrast,depth]=reviews[q.level][n],w=witness.get(q.id);
   assert.equal(q.objective,objective);assert.equal(w.expected_answer,q.options[q.correct]);assert.equal(q.bankRole,'simulacro');
@@ -189,18 +472,24 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
   assert.equal(observed.level,q.level);
   assert.equal(observed.fixture_only,true);
   assert.ok(Number.isInteger(observed.form)&&observed.form>=0&&observed.form<5);
-  d.criteria.H={status:'PARTIAL',score:null,reason:'Recorrido local del selector contractual con estímulo visible, teclado, estado ARIA y reanudación. Pendiente decisión nativa H.',evidence:[{source_ref:routePath,source_sha256:sha(readFileSync(routePath)),checkout:route.checkout,visible_hash:observed.visible_sha,form:observed.form,fixture_only:true}]};
+  const h=deferredRows.get(q.id);
+  d.criteria.H=full('Componente exclusivo: enunciado y cuatro alternativas visibles, selección por teclado, intento sin pistas, reanudación, calificación y revisión causal diferida comprobadas para el ID exacto. Evidencia acotada a forma con rellenos QA; no acredita capacidad ni publicación contractual.',{evidence:[{source_ref:evidencePath,source_sha256,run:cellDeferredH.run,job:cellDeferredH.job,checkout:cellDeferredH.checkout,artifact:cellDeferredH.artifact,artifact_digest:cellDeferredH.artifact_digest,visible_hash:h.visible_sha,form:h.form,fixture_only:true,content_hash:d.content_hash},{source_ref:routePath,source_sha256:sha(readFileSync(routePath)),checkout:route.checkout,visible_hash:observed.visible_sha,form:observed.form,fixture_only:true}]});
   return {...d,...decideNativeDossier(d),bank_role:'simulacro'};
  });
- assert.equal(rows.length,18);assert.ok(rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.criteria.B.oracle_status==='VERIFIED'));
- assert.equal(rows.filter(r=>r.pending.join('')==='H').length,12);assert.equal(rows.filter(r=>r.pending.join('')==='GH').length,6);
+ assert.equal(rows.length,18);assert.ok(rows.every(r=>r.criteria.B.oracle_status==='VERIFIED'&&r.criteria.H.status==='ASSESSED_SUFFICIENT'&&r.semantic_status==='REVIEW'));
+ assert.equal(rows.filter(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION'&&r.pending.length===0).length,12);
+ assert.equal(rows.filter(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='G').length,6);
+ // Prevent evidence promotion if a record, dependency, or authority changes.
+ for(const change of [r=>r.checkout='0'.repeat(40),r=>r.records.pop(),r=>r.records[0].visible_sha='0'.repeat(64),r=>r.records[0].deferred_review_verified=false,r=>r.records[0].visible_options_verified=false,r=>r.records[0].distractor_feedback_verified=true,r=>r.git_blobs['src/main.js']='0'.repeat(40),r=>r.fixture_only=false]){
+  const bad=structuredClone(cellDeferredH);change(bad);assert.throws(()=>verifyDeferredH(bad,bank,readFileSync,blob,sha));
+ }
  for(const level of c.levels){
   const pool=bank.filter(q=>q.level===level);
   const preview=allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level},{candidatePreview:true});
   assert.equal(preview.distinct,6);assert.deepEqual(preview.forms.map(f=>f.length),[2,1,1,1,1]);assert.equal(preview.contractual,false);
   assert.throws(()=>allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level}),/Déficit/);
  }
- console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:6,pending_H:18,new_pass:0}));
+ console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:6,pending_H:0,submit_native_adjudication:12,new_pass:0}));
 });
 
 test('individual R3 G review distinguishes 12 assessment cases from six material overlap holds without granting PASS',async()=>{
