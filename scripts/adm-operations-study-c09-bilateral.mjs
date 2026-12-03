@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {operationsStudyCoverageCandidates as candidates} from '../data/operationsStudyCoverageCandidates.js';
+import {operationsStudyCoverageCandidates as candidates} from '../qa/certification/operations-study-coverage-candidates.mjs';
 import {activateReviewedR128,readActivation} from '../qa/certification/r128-admission.mjs';
 import {prepareExclusivePublication} from '../qa/certification/exclusive-operations-admission.mjs';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
