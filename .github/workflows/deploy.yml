@@ -60,6 +60,7 @@ jobs:
           node scripts/build-current.mjs
           node scripts/audit-scoring-browser.mjs
           node scripts/audit-operations-exam-browser.mjs
+          node scripts/audit-exclusive-controller-browser.mjs
           node scripts/audit-adm-r146-published-browser.mjs
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
