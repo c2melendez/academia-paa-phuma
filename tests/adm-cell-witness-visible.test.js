@@ -26,3 +26,18 @@ test('a legitimate permutation preserves answer identity, a wrong key does not',
  assert.equal(verifyCellProposedWitness(reordered).length,168);
  assert.throws(()=>verifyCellProposedWitness(mutate(150,q=>({correct:(q.correct+1)%4}))),/proposed key differs/);
 });
+
+test('all 168 visible answer identities survive every cyclic option permutation',()=>{
+ for(let shift=1;shift<4;shift++){
+  const rotated=all.map(q=>({...q,options:q.options.slice(shift).concat(q.options.slice(0,shift)),correct:(q.correct-shift+4)%4}));
+  const observed=verifyCellProposedWitness(rotated);
+  assert.equal(observed.length,168);
+  assert.ok(observed.every((w,i)=>rotated[i].options[rotated[i].correct]===w.expected_answer&&w.semantic_status==='REVIEW'));
+ }
+});
+test('duplicate alternative and substitution of a visible case fail closed',()=>{
+ for(const i of [49,99,149,155,161,167]){
+  assert.throws(()=>verifyCellProposedWitness(mutate(i,q=>({options:q.options.map((o,j)=>j===(q.correct+1)%4?q.options[q.correct]:o)}))),/visible options differ/);
+  assert.throws(()=>verifyCellProposedWitness(mutate(i,q=>({prompt:all[(i+1)%all.length].prompt}))),/visible stimulus differs/);
+ }
+});
