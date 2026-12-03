@@ -11,3 +11,4 @@ publishReviewedExclusiveBank('dist');
 // Candidate-only exam data is not a public bank. Publish admitted data only through a future verified projection.
 const {rm}=await import('node:fs/promises');
 await rm('dist/data/operationsExamCandidates.js',{force:true});
+await rm('dist/data/operationsStudyCoverageCandidates.js',{force:true});
