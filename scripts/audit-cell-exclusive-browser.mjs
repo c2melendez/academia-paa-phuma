@@ -7,12 +7,15 @@ import {resolve,extname,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {cellExamCandidates as actual} from '../data/cellCandidates.js';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {contentDigest} from '../src/certification/contractualExam.js';
 const contract=JSON.parse(await readFile('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8'));
 const require=createRequire(import.meta.url),{chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright');
 const root=resolve('dist'),key='academia-paa-phuma-v1';
+for(const file of ['cellCandidates.js','cellExamDesigns.js','cellStudyBasicDesigns.js','cellStudyIntermediateDesigns.js','cellStudyAdvancedDesigns.js'])assert.equal(existsSync(resolve(root,'data',file)),false,'Candidate leaked to public build: '+file);
+const {BANK}=await import('../dist/data/questionBank.js');
+assert.ok(BANK.every(q=>!q.id.startsWith('adm-estudio-celula-')&&!q.id.startsWith('adm-simulacro-celula-')),'Candidate leaked into legacy bank');
 const server=createServer(async(req,res)=>{try{
  const file=resolve(root,'.'+(req.url==='/'?'/index.html':new URL(req.url,'http://localhost').pathname));
  if(!file.startsWith(root+sep))throw Error('path');
