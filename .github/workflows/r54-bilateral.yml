@@ -134,25 +134,25 @@ jobs:
           node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
       - name: Screen Study C09 successors and map native exclusive Sim objectives
         run: node scripts/adm-operations-study-c09-bilateral.mjs play-operations-r5.json operations-study-c09-result.json
-      - name: Cell moment 2 current pair comparison (candidate branch only)
+      - name: Cell moment 2 R3 current pair comparison (candidate branch only)
         if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
         run: |
           cp scripts/adm-r214-play-export.mjs play-reference/scripts/adm-r214-play-export.mjs
           cd play-reference
           old_lock=$(git hash-object bun.lock)
-          git fetch --depth=1 origin dcfeee508706b0bd93e64f2aca8653050b24a137
+          git fetch --depth=1 origin fdc30ac267e24924de5e67f35840509b388c8ebf
           git checkout --detach FETCH_HEAD
           if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
           # Explicitly assemble two candidate revisions; neither is represented as a published checkout.
-          test "$(git rev-parse HEAD)" = dcfeee508706b0bd93e64f2aca8653050b24a137
-          successor=bed9a52f215302cf0279bafc1bc630eef34020b8
+          test "$(git rev-parse HEAD)" = fdc30ac267e24924de5e67f35840509b388c8ebf
+          successor=a15ed8b84d79424fbae9be9e66ad263245395c81
           git fetch --depth=1 origin "$successor"
           test "$(git rev-parse FETCH_HEAD)" = "$successor"
           for p in src/lib/science-cell-ce01-classification.ts src/lib/science-cell-ce01-provider.ts; do
             git show "$successor:$p" > "$p"
             test "$(git hash-object "$p")" = "$(git rev-parse "$successor:$p")"
           done
-          ADM_CELL_MOMENT2=1 ADM_CELL_R2=1 ADM_CELL_SUCCESSOR_SHA="$successor" node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
+          ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_SUCCESSOR_SHA="$successor" node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
           cd ..
           node scripts/adm-cell-moment2.mjs play-cell-moment2.json cell-moment2.json
       - name: Preserve Cell current pair evidence

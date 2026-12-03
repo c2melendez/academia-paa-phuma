@@ -26,3 +26,12 @@ test('Cell proposed witness agrees on all visible answers, key order is balanced
  assert.throws(()=>verifyCellProposedWitness(changed),/proposed key differs/);
  assert.throws(()=>verifyCellProposedWitness(candidates,()=>Buffer.from('changed')),/stale authored stimulus source/);
 });
+
+test('R3 reserved scope is 58 exact identities, with 21 new examples/decisions; historical counts unchanged',async()=>{
+ const {cellReservedCount,screenPlayCellSuccessors}=await import('../scripts/adm-cell-moment1.mjs');
+ assert.equal(cellReservedCount(undefined),31);
+ assert.equal(cellReservedCount('CELL_R2_COMBINED_CANDIDATE'),37);
+ assert.equal(cellReservedCount('CELL_R3_COMBINED_CANDIDATE'),58);
+ const cell=Array.from({length:450},(_,i)=>({id:'p'+i,kind:i<75?'REPAIRED_CANDIDATE':i<84?'CE01_SUCCESSOR':'RETAINED_CANDIDATE',individual:[{},{}]}));
+ assert.throws(()=>screenPlayCellSuccessors({revision:'CELL_R3_COMBINED_CANDIDATE',cell,reserved:Array(37).fill({})},[]),/37 !== 58/);
+});

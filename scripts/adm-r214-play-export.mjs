@@ -12,7 +12,8 @@ import {cellR212Repairs} from '../src/lib/science-cell-r212-c-repair.ts';
 import {REVIEW_CANDIDATE_ROUTES} from '../src/lib/rdg/reading-cell-candidates.ts';
 import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
 const current=process.env.ADM_CELL_MOMENT2==='1';
-const r2=current&&process.env.ADM_CELL_R2==='1';
+const r3=current&&process.env.ADM_CELL_R3==='1';
+const r2=current&&(process.env.ADM_CELL_R2==='1'||r3);
 const ce=current?await import('../src/lib/science-cell-ce01-classification.ts'):null;
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 const fields=q=>[...new Set([q.prompt,q.passage,q.question,[q.passage,q.question].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()))].map(fingerprintVisible);
@@ -76,8 +77,20 @@ if(current){
   const states=['ADN dentro de envoltura nuclear; membrana y ribosomas presentes.','ADN en nucleoide sin envoltura; membrana y ribosomas presentes.','Mayor volumen vacuolar; pared intacta.','Menor volumen vacuolar; pared intacta.'];
   states.forEach((prompt,i)=>{assert.ok(source.includes(JSON.stringify(prompt)));add({id:'CE-R2-MODEL-'+i,prompt},'R2_MODEL_STATE');});
  }
- assert.equal(reserved.length,r2?37:31);assert.equal(new Set(reserved.map(q=>q.id)).size,reserved.length);
+ if(r3){
+  const {CELL_R3_DISCOVERY,CELL_R3_WORKED}=await import('../src/lib/rdg/cell-review-r3.ts');
+  assert.deepEqual(Object.keys(CELL_R3_DISCOVERY).sort(),['CE-01','CE-02','CE-03','CE-04']);
+  assert.deepEqual(Object.keys(CELL_R3_WORKED).sort(),Object.keys(CELL_R3_DISCOVERY).sort());
+  for(const [id,q] of Object.entries(CELL_R3_DISCOVERY)){
+   add({id:id+'-R3-DISCOVERY',prompt:q.context+' '+q.question,passage:q.context,question:q.question},'R3_DISCOVERY');
+  }
+  for(const [id,q] of Object.entries(CELL_R3_WORKED)){
+   add({id:id+'-R3-WORKED',prompt:[q.title,...q.steps.map(s=>s.join(': ')),q.rule].join('. ')},'R3_WORKED_EXAMPLE');
+   q.steps.forEach(([label,detail],i)=>add({id:id+'-R3-STEP-'+(i+1),prompt:label+': '+detail},'R3_WORKED_STEP'));
+  }
+ }
+ assert.equal(reserved.length,r3?58:r2?37:31);assert.equal(new Set(reserved.map(q=>q.id)).size,reserved.length);
 }
 
 assert.ok([...math,...cell,...reserved].every(r=>r.fields.length));
-console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved,...(r2?{revision:'CELL_R2_COMBINED_CANDIDATE',successor_checkout:process.env.ADM_CELL_SUCCESSOR_SHA}: {})}));
+console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved,...(r2?{revision:r3?'CELL_R3_COMBINED_CANDIDATE':'CELL_R2_COMBINED_CANDIDATE',successor_checkout:process.env.ADM_CELL_SUCCESSOR_SHA}: {})}));

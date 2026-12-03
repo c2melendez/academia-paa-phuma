@@ -16,6 +16,7 @@ import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
 import {assembleFreshStudy,measureFiveSessions} from '../src/certification/freshExam.js';
 const levels=['basico','intermedio','avanzado'], objectives=['CE-01','CE-02','CE-03','CE-04'];
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+export const cellReservedCount=revision=>revision==='CELL_R3_COMBINED_CANDIDATE'?58:revision==='CELL_R2_COMBINED_CANDIDATE'?37:31;
 const row=(q,kind)=>({id:q.id,kind,hash:hash(q),fields:[fingerprintVisible(q.prompt)]});
 // Symmetric current screen: reuse the same projected native references, not a
 // historical subset. Signals from individual observations are held for review;
@@ -25,7 +26,7 @@ export function screenPlayCellSuccessors(play,referenceRows){
  assert.equal(successors.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
  assert.equal(successors.filter(q=>q.kind==='CE01_SUCCESSOR').length,9);
  assert.equal(play.cell.length,450);
- assert.equal(play.reserved.length,play.revision==='CELL_R2_COMBINED_CANDIDATE'?37:31);
+ assert.equal(play.reserved.length,cellReservedCount(play.revision));
  assert.ok(play.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2));
  const pairKey=q=>q.individual.map(x=>x.task_sha256).sort().join('|');
  const records=successors.map(q=>{
