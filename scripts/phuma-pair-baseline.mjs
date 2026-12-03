@@ -13,6 +13,7 @@ import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
+import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -54,6 +55,7 @@ continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDependencies());
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+continuity.exclusive_exam=projectOperationsExamReview();
 continuity.macro=macroCoverage(continuity.entries,capacity);
 // Keep historical source evidence unchanged; reconcile the actual build separately.
 if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){

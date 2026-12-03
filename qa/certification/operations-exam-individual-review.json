@@ -1,0 +1,1397 @@
+{
+  "authority": "INDIVIDUAL_EXAM_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "checkout": "573e8fd49b679ae7eaf56f37a4892ad014364182",
+  "play_checkout": "358f0328c67cb8537c0ccc1f9a99224eb3faa248",
+  "numeric": {
+    "run": 47019513342,
+    "job": 143957389145,
+    "conclusion": "success"
+  },
+  "browser": {
+    "run": 47019513342,
+    "job": 143957388628,
+    "conclusion": "success",
+    "fixture_only": true
+  },
+  "bilateral": {
+    "run": 47019513407,
+    "job": 143957388793,
+    "conclusion": "success"
+  },
+  "records": [
+    {
+      "id": "adm-sim-exam-operaciones-basico-01",
+      "hash": "5b5afa2ef1332301026070252f8cb769f1a4043628154191f606d1ac62a67aba",
+      "prompt": "Calcula −27 − (−9).",
+      "objective": "OP-01",
+      "level": "basico",
+      "answer": "-18",
+      "depth": "Resta de un negativo, regla del opuesto; un paso conceptual.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "-27-9",
+          "option": "−36",
+          "feedback": "Se resta 9 en vez de sumar el opuesto. Restar −9 equivale a sumar 9: −27+9=−18."
+        },
+        {
+          "index": 1,
+          "expression": "27-9",
+          "option": "18",
+          "feedback": "Se pierde el signo del resultado. Restar −9 equivale a sumar 9: −27+9=−18."
+        },
+        {
+          "index": 2,
+          "expression": "-9",
+          "option": "−9",
+          "feedback": "Se omite el primer término y se conserva el segundo. Restar −9 equivale a sumar 9: −27+9=−18."
+        }
+      ],
+      "correct_explanation": "Restar −9 equivale a sumar 9: −27+9=−18.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-01",
+        "hash": "5b5afa2ef1332301026070252f8cb769f1a4043628154191f606d1ac62a67aba",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-01",
+        "hash": "5b5afa2ef1332301026070252f8cb769f1a4043628154191f606d1ac62a67aba",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-02",
+      "hash": "6145afad135dd39941966d4b339d9b9478507d8269cde968550ddc1d076d59f6",
+      "prompt": "Calcula 84 ÷ 7 × 3 + 2.",
+      "objective": "OP-01",
+      "level": "basico",
+      "answer": "38",
+      "depth": "División y multiplicación de igual prioridad; aplicación directa.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "84÷(7×3)+2",
+          "option": "6",
+          "feedback": "Se agrupan 7×3 como divisor: 84÷21+2=6. División y producto de izquierda a derecha: 12×3+2=38."
+        },
+        {
+          "index": 2,
+          "expression": "84÷7+2",
+          "option": "14",
+          "feedback": "Se omite ×3: 84÷7+2=14. División y producto de izquierda a derecha: 12×3+2=38."
+        },
+        {
+          "index": 3,
+          "expression": "84÷7×3",
+          "option": "36",
+          "feedback": "Se omite el último sumando: 12×3=36. División y producto de izquierda a derecha: 12×3+2=38."
+        }
+      ],
+      "correct_explanation": "División y producto de izquierda a derecha: 12×3+2=38.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-02",
+        "hash": "6145afad135dd39941966d4b339d9b9478507d8269cde968550ddc1d076d59f6",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-02",
+        "hash": "6145afad135dd39941966d4b339d9b9478507d8269cde968550ddc1d076d59f6",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-03",
+      "hash": "5a192e2a264569b086d4fcff838ad25051a5c00b46c2fda17956980ca9d4497d",
+      "prompt": "Una cuenta tiene saldo de −36 lempiras. Se depositan 19 lempiras y se retiran 8 lempiras. ¿Cuál es el saldo final en lempiras?",
+      "objective": "OP-02",
+      "level": "basico",
+      "answer": "-25",
+      "depth": "Interpretar dos movimientos con signo sobre un saldo dado.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "-36+19",
+          "option": "−17",
+          "feedback": "Se omite el retiro: −36+19=−17. El depósito aumenta y el retiro disminuye: −36+19−8=−25."
+        },
+        {
+          "index": 3,
+          "expression": "-36+19+8",
+          "option": "−9",
+          "feedback": "Se suma el retiro: −36+19+8=−9. El depósito aumenta y el retiro disminuye: −36+19−8=−25."
+        },
+        {
+          "index": 0,
+          "expression": "-36-19-8",
+          "option": "−63",
+          "feedback": "Se resta también el depósito: −36−19−8=−63. El depósito aumenta y el retiro disminuye: −36+19−8=−25."
+        }
+      ],
+      "correct_explanation": "El depósito aumenta y el retiro disminuye: −36+19−8=−25.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-03",
+        "hash": "5a192e2a264569b086d4fcff838ad25051a5c00b46c2fda17956980ca9d4497d",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-03",
+        "hash": "5a192e2a264569b086d4fcff838ad25051a5c00b46c2fda17956980ca9d4497d",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-04",
+      "hash": "0d019bfbd3086b248c89be9695e8090d1a737c0c4b1f21fb481cc9706a24155f",
+      "prompt": "Se empacan 7 bolsas con 14 fichas cada una y sobran 5 fichas. ¿Cuántas fichas había al inicio?",
+      "objective": "OP-02",
+      "level": "basico",
+      "answer": "103",
+      "depth": "Reconstruir total desde grupos y sobrante; multiplicar y sumar.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "7×14",
+          "option": "98",
+          "feedback": "Se omiten las sobrantes: 7×14=98. Total inicial = 7×14+5=103 fichas."
+        },
+        {
+          "index": 0,
+          "expression": "7×14-5",
+          "option": "93",
+          "feedback": "Se restan las sobrantes: 98−5=93. Total inicial = 7×14+5=103 fichas."
+        },
+        {
+          "index": 1,
+          "expression": "7+14+5",
+          "option": "26",
+          "feedback": "Se suman todos los datos: 7+14+5=26. Total inicial = 7×14+5=103 fichas."
+        }
+      ],
+      "correct_explanation": "Total inicial = 7×14+5=103 fichas.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-04",
+        "hash": "0d019bfbd3086b248c89be9695e8090d1a737c0c4b1f21fb481cc9706a24155f",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-04",
+        "hash": "0d019bfbd3086b248c89be9695e8090d1a737c0c4b1f21fb481cc9706a24155f",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-05",
+      "hash": "003d8a61e2f4e10eb8fff7d3a1cfb780cacc694da494dc7f3450ae2bfa8cd876",
+      "prompt": "Calcula 17 × (9 + 4) − 17 × 9.",
+      "objective": "OP-03",
+      "level": "basico",
+      "answer": "68",
+      "depth": "Distributividad directa y cancelación de término común; sin datos ocultos.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "17×(9+4)",
+          "option": "221",
+          "feedback": "Se omite el segundo producto: 17×13=221. Distribuye y cancela 17×9: queda 17×4=68."
+        },
+        {
+          "index": 1,
+          "expression": "17×9",
+          "option": "153",
+          "feedback": "Se conserva solo 17×9=153, que se cancela. Distribuye y cancela 17×9: queda 17×4=68."
+        },
+        {
+          "index": 2,
+          "expression": "4",
+          "option": "4",
+          "feedback": "Se cancela indebidamente el factor 17 además del término común. Distribuye y cancela 17×9: queda 17×4=68."
+        }
+      ],
+      "correct_explanation": "Distribuye y cancela 17×9: queda 17×4=68.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-05",
+        "hash": "003d8a61e2f4e10eb8fff7d3a1cfb780cacc694da494dc7f3450ae2bfa8cd876",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-05",
+        "hash": "003d8a61e2f4e10eb8fff7d3a1cfb780cacc694da494dc7f3450ae2bfa8cd876",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-06",
+      "hash": "759591e88b21fc97ec41a2fff4f419227b653b82637ee3969f039c85b5a5e4fb",
+      "prompt": "¿Qué número completa 6 × □ + 11 = 59?",
+      "objective": "OP-03",
+      "level": "basico",
+      "answer": "8",
+      "depth": "Invertir suma y producto en igualdad elemental; comprobar por sustitución.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "59-11",
+          "option": "48",
+          "feedback": "Se resta 11, pero no se divide entre 6. 59−11=48; 48÷6=8. Comprueba 6×8+11=59."
+        },
+        {
+          "index": 2,
+          "expression": "7",
+          "option": "7",
+          "feedback": "Al sustituir 7 se obtiene 53, no 59. 59−11=48; 48÷6=8. Comprueba 6×8+11=59."
+        },
+        {
+          "index": 3,
+          "expression": "10",
+          "option": "10",
+          "feedback": "Al sustituir 10 se obtiene 71, no 59. 59−11=48; 48÷6=8. Comprueba 6×8+11=59."
+        }
+      ],
+      "correct_explanation": "59−11=48; 48÷6=8. Comprueba 6×8+11=59.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-06",
+        "hash": "759591e88b21fc97ec41a2fff4f419227b653b82637ee3969f039c85b5a5e4fb",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-06",
+        "hash": "759591e88b21fc97ec41a2fff4f419227b653b82637ee3969f039c85b5a5e4fb",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-07",
+      "hash": "5235700dddfcef8e687e31edd875613fbe81c20f3c7f04667ee14bc5f8109016",
+      "prompt": "Calcula √(49/64) − 1/8.",
+      "objective": "OP-04",
+      "level": "basico",
+      "answer": "3/4",
+      "depth": "Raíz racional exacta y resta de fracciones de igual unidad.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "7/8",
+          "option": "7/8",
+          "feedback": "Se omite la resta de 1/8. Raíz principal 7/8; 7/8−1/8=6/8=3/4."
+        },
+        {
+          "index": 3,
+          "expression": "7/8+1/8",
+          "option": "1",
+          "feedback": "Se suma 1/8 a 7/8 en vez de restarlo. Raíz principal 7/8; 7/8−1/8=6/8=3/4."
+        },
+        {
+          "index": 0,
+          "expression": "6/16",
+          "option": "3/8",
+          "feedback": "Se suman denominadores indebidamente: 6/16=3/8. Raíz principal 7/8; 7/8−1/8=6/8=3/4."
+        }
+      ],
+      "correct_explanation": "Raíz principal 7/8; 7/8−1/8=6/8=3/4.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-07",
+        "hash": "5235700dddfcef8e687e31edd875613fbe81c20f3c7f04667ee14bc5f8109016",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-07",
+        "hash": "5235700dddfcef8e687e31edd875613fbe81c20f3c7f04667ee14bc5f8109016",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-08",
+      "hash": "8d97300a0ab2e399c46cb843045b07ebbf50bcd27a1cdf3370c2518ef298ad90",
+      "prompt": "Calcula √121 + (−15).",
+      "objective": "OP-04",
+      "level": "basico",
+      "answer": "-4",
+      "depth": "Reconocer raíz principal y combinar signo; dos pasos.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "11+15",
+          "option": "26",
+          "feedback": "Se suma 15 positivo a 11. √121=11, por tanto 11−15=−4."
+        },
+        {
+          "index": 0,
+          "expression": "-11-15",
+          "option": "−26",
+          "feedback": "Se toma −11 como raíz principal. √121=11, por tanto 11−15=−4."
+        },
+        {
+          "index": 1,
+          "expression": "15-11",
+          "option": "4",
+          "feedback": "Se pierde el signo de 11−15. √121=11, por tanto 11−15=−4."
+        }
+      ],
+      "correct_explanation": "√121=11, por tanto 11−15=−4.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-basico-08",
+        "hash": "8d97300a0ab2e399c46cb843045b07ebbf50bcd27a1cdf3370c2518ef298ad90",
+        "level": "basico",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-basico-08",
+        "hash": "8d97300a0ab2e399c46cb843045b07ebbf50bcd27a1cdf3370c2518ef298ad90",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-01",
+      "hash": "2a05ea62b11d8236b111a78391281bb7e18c4b765dc94f14dbfac42b383405fb",
+      "prompt": "Calcula −(18 − 5 × 7) + 4.",
+      "objective": "OP-01",
+      "level": "intermedio",
+      "answer": "21",
+      "depth": "Coordinar producto, resta interior y signo exterior.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "18-5×7+4",
+          "option": "−13",
+          "feedback": "Se omite el signo exterior: 18−35+4=−13. 5×7=35; 18−35=−17; −(−17)+4=21."
+        },
+        {
+          "index": 1,
+          "expression": "-(18-5)×7+4",
+          "option": "−87",
+          "feedback": "Se resta 18−5 antes del producto: −13×7+4=−87. 5×7=35; 18−35=−17; −(−17)+4=21."
+        },
+        {
+          "index": 2,
+          "expression": "-(18-5×7)",
+          "option": "17",
+          "feedback": "Se omite +4 después de invertir el signo del grupo. 5×7=35; 18−35=−17; −(−17)+4=21."
+        }
+      ],
+      "correct_explanation": "5×7=35; 18−35=−17; −(−17)+4=21.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-01",
+        "hash": "2a05ea62b11d8236b111a78391281bb7e18c4b765dc94f14dbfac42b383405fb",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-01",
+        "hash": "2a05ea62b11d8236b111a78391281bb7e18c4b765dc94f14dbfac42b383405fb",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-02",
+      "hash": "062869686e013dab479f9499c1f2f8349fdd130dc4ef5603a3f7f6ebe36e454c",
+      "prompt": "Calcula 150 ÷ (11 − 5) × (4 + 3) − 13.",
+      "objective": "OP-01",
+      "level": "intermedio",
+      "answer": "162",
+      "depth": "Resolver dos grupos y conservar orden de división/producto.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "150÷(11-5)-13",
+          "option": "12",
+          "feedback": "Se omite el producto por 7: 25−13=12. Los grupos valen 6 y 7; 150÷6×7−13=162."
+        },
+        {
+          "index": 2,
+          "expression": "150÷(11-5)×(4+3)",
+          "option": "175",
+          "feedback": "Se omite la resta final: 25×7=175. Los grupos valen 6 y 7; 150÷6×7−13=162."
+        },
+        {
+          "index": 3,
+          "expression": "150÷((11-5)×(4+3))-13",
+          "option": "−66/7",
+          "feedback": "Se agrupan ambos factores del divisor: 150÷42−13=−66/7. Los grupos valen 6 y 7; 150÷6×7−13=162."
+        }
+      ],
+      "correct_explanation": "Los grupos valen 6 y 7; 150÷6×7−13=162.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-02",
+        "hash": "062869686e013dab479f9499c1f2f8349fdd130dc4ef5603a3f7f6ebe36e454c",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-02",
+        "hash": "062869686e013dab479f9499c1f2f8349fdd130dc4ef5603a3f7f6ebe36e454c",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-03",
+      "hash": "46e85c3f03f46d30f32759853ac2386f5fd043b0b0189e4d20965da728ad5970",
+      "prompt": "Un tanque contiene 140 litros. Se extraen 4 recipientes de 13 litros y se agregan 3 recipientes de 9 litros. ¿Cuántos litros quedan?",
+      "objective": "OP-02",
+      "level": "intermedio",
+      "answer": "115",
+      "depth": "Modelar extracción e ingreso como dos productos orientados.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "140-4×13-3×9",
+          "option": "61",
+          "feedback": "Se restan también los 27 litros agregados: 140−52−27=61. Se extraen 52 litros y se agregan 27: 140−52+27=115."
+        },
+        {
+          "index": 3,
+          "expression": "140-4×13",
+          "option": "88",
+          "feedback": "Se omite el ingreso: 140−52=88. Se extraen 52 litros y se agregan 27: 140−52+27=115."
+        },
+        {
+          "index": 0,
+          "expression": "140+4×13-3×9",
+          "option": "165",
+          "feedback": "Se invierten los flujos: 140+52−27=165. Se extraen 52 litros y se agregan 27: 140−52+27=115."
+        }
+      ],
+      "correct_explanation": "Se extraen 52 litros y se agregan 27: 140−52+27=115.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-03",
+        "hash": "46e85c3f03f46d30f32759853ac2386f5fd043b0b0189e4d20965da728ad5970",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-03",
+        "hash": "46e85c3f03f46d30f32759853ac2386f5fd043b0b0189e4d20965da728ad5970",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-04",
+      "hash": "351b395912027d781867cbb3f15908273fb0a0acf91878a1e911b2cf711ddec1",
+      "prompt": "Se compran 6 paquetes de 18 unidades; se descartan 12 unidades y se reparten las restantes entre 8 personas por igual. ¿Cuántas unidades recibe cada persona?",
+      "objective": "OP-02",
+      "level": "intermedio",
+      "answer": "12",
+      "depth": "Distinguir total, descarte y reparto igual; tres pasos.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "6×18÷8",
+          "option": "27/2",
+          "feedback": "Se omite el descarte: 108÷8=27/2. (6×18−12)÷8=96÷8=12 unidades."
+        },
+        {
+          "index": 0,
+          "expression": "6×18-12",
+          "option": "96",
+          "feedback": "Se calcula el resto, sin repartirlo. (6×18−12)÷8=96÷8=12 unidades."
+        },
+        {
+          "index": 1,
+          "expression": "(6×18+12)÷8",
+          "option": "15",
+          "feedback": "Se suman las descartadas: 120÷8=15. (6×18−12)÷8=96÷8=12 unidades."
+        }
+      ],
+      "correct_explanation": "(6×18−12)÷8=96÷8=12 unidades.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-04",
+        "hash": "351b395912027d781867cbb3f15908273fb0a0acf91878a1e911b2cf711ddec1",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-04",
+        "hash": "351b395912027d781867cbb3f15908273fb0a0acf91878a1e911b2cf711ddec1",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-05",
+      "hash": "e28b1f31b7d2974c960acd743fd6cf56cf9b4cd807e77e58f061d363f2d33794",
+      "prompt": "Calcula 29 × 18 − 29 × 11 + 7 × 18 − 7 × 11.",
+      "objective": "OP-03",
+      "level": "intermedio",
+      "answer": "252",
+      "depth": "Identificar diferencia común en dos grupos de productos.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "(29-7)×(18-11)",
+          "option": "154",
+          "feedback": "Se resta el segundo factor común: (29−7)×7. Agrupa (29+7)×(18−11)=36×7=252."
+        },
+        {
+          "index": 1,
+          "expression": "(29+7)×(18+11)",
+          "option": "1044",
+          "feedback": "Se suma 18+11 en lugar de restarlos: 36×29. Agrupa (29+7)×(18−11)=36×7=252."
+        },
+        {
+          "index": 2,
+          "expression": "29×(18-11)",
+          "option": "203",
+          "feedback": "Se omite la contribución del segundo grupo: 29×7. Agrupa (29+7)×(18−11)=36×7=252."
+        }
+      ],
+      "correct_explanation": "Agrupa (29+7)×(18−11)=36×7=252.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-05",
+        "hash": "e28b1f31b7d2974c960acd743fd6cf56cf9b4cd807e77e58f061d363f2d33794",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [
+            "T13"
+          ],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-05",
+        "hash": "e28b1f31b7d2974c960acd743fd6cf56cf9b4cd807e77e58f061d363f2d33794",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-06",
+      "hash": "a9d92a94bfd641d007fdf34120a044011dacf95facf5ba3e666afd5b21b1a017",
+      "prompt": "¿Qué número completa (25 × (14 + 6) − 25 × 14) ÷ □ = 30?",
+      "objective": "OP-03",
+      "level": "intermedio",
+      "answer": "5",
+      "depth": "Cancelar término común y reconstruir divisor desde cociente.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "25×6",
+          "option": "150",
+          "feedback": "Se calcula el numerador pero no el divisor. El numerador es 25×6=150. El divisor es 150÷30=5."
+        },
+        {
+          "index": 2,
+          "expression": "30",
+          "option": "30",
+          "feedback": "Se confunde el cociente con el divisor. El numerador es 25×6=150. El divisor es 150÷30=5."
+        },
+        {
+          "index": 3,
+          "expression": "6",
+          "option": "6",
+          "feedback": "Se toma el incremento como divisor; 150÷6=25, no 30. El numerador es 25×6=150. El divisor es 150÷30=5."
+        }
+      ],
+      "correct_explanation": "El numerador es 25×6=150. El divisor es 150÷30=5.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-06",
+        "hash": "a9d92a94bfd641d007fdf34120a044011dacf95facf5ba3e666afd5b21b1a017",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-06",
+        "hash": "a9d92a94bfd641d007fdf34120a044011dacf95facf5ba3e666afd5b21b1a017",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-07",
+      "hash": "f9f7a720161118c6859363d87ce267a2ca6af5628211e02bb9f90bc1bb334ed4",
+      "prompt": "Calcula √(81/100) − 3/5 + 1/2.",
+      "objective": "OP-04",
+      "level": "intermedio",
+      "answer": "4/5",
+      "depth": "Raíz exacta, denominador común y tres términos con signos.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "9/10-3/5-1/2",
+          "option": "−1/5",
+          "feedback": "Se resta el último sumando: (9−6−5)/10. Raíz 9/10; con denominador 10: (9−6+5)/10=4/5."
+        },
+        {
+          "index": 3,
+          "expression": "9/10-3/5",
+          "option": "3/10",
+          "feedback": "Se omite sumar 1/2: 9/10−6/10. Raíz 9/10; con denominador 10: (9−6+5)/10=4/5."
+        },
+        {
+          "index": 0,
+          "expression": "9/10+1/2",
+          "option": "7/5",
+          "feedback": "Se omite restar 3/5: 9/10+5/10. Raíz 9/10; con denominador 10: (9−6+5)/10=4/5."
+        }
+      ],
+      "correct_explanation": "Raíz 9/10; con denominador 10: (9−6+5)/10=4/5.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-07",
+        "hash": "f9f7a720161118c6859363d87ce267a2ca6af5628211e02bb9f90bc1bb334ed4",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [
+            "T4"
+          ],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-07",
+        "hash": "f9f7a720161118c6859363d87ce267a2ca6af5628211e02bb9f90bc1bb334ed4",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-08",
+      "hash": "5e5781c00550b9e853122d417ca49ac60181918690203c76da205a89748e83f2",
+      "prompt": "Calcula (−3/4 + 5/8) × 16.",
+      "objective": "OP-04",
+      "level": "intermedio",
+      "answer": "-2",
+      "depth": "Convertir unidades fraccionarias antes del producto.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "(6/8+5/8)×16",
+          "option": "22",
+          "feedback": "Se pierde el signo negativo: (6/8+5/8)×16. −3/4=−6/8; el grupo vale −1/8; ×16=−2."
+        },
+        {
+          "index": 0,
+          "expression": "(-3+5)/8×16",
+          "option": "4",
+          "feedback": "Se suman numeradores sin convertir cuartos a octavos: (−3+5)/8×16. −3/4=−6/8; el grupo vale −1/8; ×16=−2."
+        },
+        {
+          "index": 1,
+          "expression": "-3/4+5/8",
+          "option": "−1/8",
+          "feedback": "Se omite el producto por 16. −3/4=−6/8; el grupo vale −1/8; ×16=−2."
+        }
+      ],
+      "correct_explanation": "−3/4=−6/8; el grupo vale −1/8; ×16=−2.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-intermedio-08",
+        "hash": "5e5781c00550b9e853122d417ca49ac60181918690203c76da205a89748e83f2",
+        "level": "intermedio",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-intermedio-08",
+        "hash": "5e5781c00550b9e853122d417ca49ac60181918690203c76da205a89748e83f2",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-01",
+      "hash": "e3c34930956c6e84a3c955f49015bb1fd1a8c89a0ede899deb0fa3348cad085c",
+      "prompt": "Calcula 92 − [18 − 7 × (15 − 9)] + 24 ÷ (−6).",
+      "objective": "OP-01",
+      "level": "avanzado",
+      "answer": "112",
+      "depth": "Agrupación anidada, producto y división negativa en dos ramas.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "92-24-4",
+          "option": "64",
+          "feedback": "Se resta 24 positivo en vez de restar −24: 92−24−4. 15−9=6; 18−42=−24; 24÷(−6)=−4; 92+24−4=112."
+        },
+        {
+          "index": 1,
+          "expression": "92+24",
+          "option": "116",
+          "feedback": "Se omite 24÷(−6). 15−9=6; 18−42=−24; 24÷(−6)=−4; 92+24−4=112."
+        },
+        {
+          "index": 2,
+          "expression": "92+24+4",
+          "option": "120",
+          "feedback": "Se toma la división como positiva: 92+24+4. 15−9=6; 18−42=−24; 24÷(−6)=−4; 92+24−4=112."
+        }
+      ],
+      "correct_explanation": "15−9=6; 18−42=−24; 24÷(−6)=−4; 92+24−4=112.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-01",
+        "hash": "e3c34930956c6e84a3c955f49015bb1fd1a8c89a0ede899deb0fa3348cad085c",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-01",
+        "hash": "e3c34930956c6e84a3c955f49015bb1fd1a8c89a0ede899deb0fa3348cad085c",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-02",
+      "hash": "1dca70022f558fb6de012fd381c94a2067f307aabc80eecf060af1106c805c42",
+      "prompt": "Calcula −(48 ÷ (−6) + 3 × (5 − 11)) − 2 × 9.",
+      "objective": "OP-01",
+      "level": "avanzado",
+      "answer": "8",
+      "depth": "División y producto con dos signos negativos y resta exterior.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "-26-18",
+          "option": "−44",
+          "feedback": "Se omite el signo del grupo exterior: −26−18. 48÷(−6)=−8; 3×(−6)=−18; grupo −26; 26−18=8."
+        },
+        {
+          "index": 2,
+          "expression": "26+18",
+          "option": "44",
+          "feedback": "Se suma el último producto en vez de restarlo: 26+18. 48÷(−6)=−8; 3×(−6)=−18; grupo −26; 26−18=8."
+        },
+        {
+          "index": 3,
+          "expression": "26",
+          "option": "26",
+          "feedback": "Se omite la resta del último producto. 48÷(−6)=−8; 3×(−6)=−18; grupo −26; 26−18=8."
+        }
+      ],
+      "correct_explanation": "48÷(−6)=−8; 3×(−6)=−18; grupo −26; 26−18=8.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-02",
+        "hash": "1dca70022f558fb6de012fd381c94a2067f307aabc80eecf060af1106c805c42",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-02",
+        "hash": "1dca70022f558fb6de012fd381c94a2067f307aabc80eecf060af1106c805c42",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-03",
+      "hash": "9751f628e5e1c27e6ec0cc396d90d42db4c25a8de2e2f9512c7eeba62a5a68d8",
+      "prompt": "Un inventario termina con 73 piezas después de retirar 5 grupos de 9 piezas y agregar 4 grupos de 7 piezas. ¿Cuántas piezas tenía inicialmente?",
+      "objective": "OP-02",
+      "level": "avanzado",
+      "answer": "90",
+      "depth": "Reconstruir inventario inicial invirtiendo ambos flujos; comprobar.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "73-5×9+4×7",
+          "option": "56",
+          "feedback": "Se aplican los movimientos hacia adelante a 73: 73−45+28. Deshaz ambos movimientos: 73−28+45=90. Comprueba 90−45+28=73."
+        },
+        {
+          "index": 3,
+          "expression": "73+5×9",
+          "option": "118",
+          "feedback": "Se deshace el retiro pero no el ingreso: 73+45. Deshaz ambos movimientos: 73−28+45=90. Comprueba 90−45+28=73."
+        },
+        {
+          "index": 0,
+          "expression": "5×9",
+          "option": "45",
+          "feedback": "Se calcula solo la cantidad retirada. Deshaz ambos movimientos: 73−28+45=90. Comprueba 90−45+28=73."
+        }
+      ],
+      "correct_explanation": "Deshaz ambos movimientos: 73−28+45=90. Comprueba 90−45+28=73.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-03",
+        "hash": "9751f628e5e1c27e6ec0cc396d90d42db4c25a8de2e2f9512c7eeba62a5a68d8",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-03",
+        "hash": "9751f628e5e1c27e6ec0cc396d90d42db4c25a8de2e2f9512c7eeba62a5a68d8",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-04",
+      "hash": "4cff750d6543edf22d2a160ff37e4ebe6be06680d3df7ddc5b420dfeea98b10d",
+      "prompt": "Una cooperativa recibe 11 cajas de 16 cuadernos. Reserva 3 cajas completas, entrega 14 cuadernos y reparte el resto entre 6 equipos por igual. ¿Cuántos cuadernos recibe cada equipo?",
+      "objective": "OP-02",
+      "level": "avanzado",
+      "answer": "19",
+      "depth": "Coordinar reserva, entrega y reparto de una cantidad discreta.",
+      "source_anchor": 53,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "(11×16-14)÷6",
+          "option": "27",
+          "feedback": "Se omite la reserva: (176−14)÷6. (11×16−3×16−14)÷6=114÷6=19 cuadernos."
+        },
+        {
+          "index": 0,
+          "expression": "(11×16-3×16)÷6",
+          "option": "64/3",
+          "feedback": "Se omite la entrega: (176−48)÷6. (11×16−3×16−14)÷6=114÷6=19 cuadernos."
+        },
+        {
+          "index": 1,
+          "expression": "(11×16-3×16+14)÷6",
+          "option": "71/3",
+          "feedback": "Se suma lo entregado: (176−48+14)÷6. (11×16−3×16−14)÷6=114÷6=19 cuadernos."
+        }
+      ],
+      "correct_explanation": "(11×16−3×16−14)÷6=114÷6=19 cuadernos.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-04",
+        "hash": "4cff750d6543edf22d2a160ff37e4ebe6be06680d3df7ddc5b420dfeea98b10d",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-04",
+        "hash": "4cff750d6543edf22d2a160ff37e4ebe6be06680d3df7ddc5b420dfeea98b10d",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-05",
+      "hash": "2cd8a0963f10e0c72e8071bbb192dadd8942568b445ae8c4da7276e0313911b4",
+      "prompt": "¿Qué número completa 14 × (26 − 9) + □ = 14 × (26 + 8)?",
+      "objective": "OP-03",
+      "level": "avanzado",
+      "answer": "238",
+      "depth": "Reconstruir diferencia de dos productos mediante factor común.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 0,
+          "expression": "14×(8-9)",
+          "option": "−14",
+          "feedback": "Se resta 9 del incremento: 14×(8−9), sin considerar el signo del término izquierdo. Diferencia de lados: 14×[(26+8)−(26−9)]=14×17=238."
+        },
+        {
+          "index": 1,
+          "expression": "14×(26+8)",
+          "option": "476",
+          "feedback": "Se toma todo el lado derecho como el sumando faltante. Diferencia de lados: 14×[(26+8)−(26−9)]=14×17=238."
+        },
+        {
+          "index": 2,
+          "expression": "8+9",
+          "option": "17",
+          "feedback": "Se omite el factor común: 8+9. Diferencia de lados: 14×[(26+8)−(26−9)]=14×17=238."
+        }
+      ],
+      "correct_explanation": "Diferencia de lados: 14×[(26+8)−(26−9)]=14×17=238.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-05",
+        "hash": "2cd8a0963f10e0c72e8071bbb192dadd8942568b445ae8c4da7276e0313911b4",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-05",
+        "hash": "2cd8a0963f10e0c72e8071bbb192dadd8942568b445ae8c4da7276e0313911b4",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-06",
+      "hash": "0f4ff1d6b9ef9bae62d975724debb306c6f3c67e6c8c893fdae72d1be61e26c0",
+      "prompt": "¿Qué número completa (32 × (17 + 13) − 32 × 17) ÷ (□ − 3) = 52?",
+      "objective": "OP-03",
+      "level": "avanzado",
+      "answer": "11",
+      "depth": "Despejar divisor desplazado tras cancelación; respetar divisor no nulo.",
+      "source_anchor": 6,
+      "distractors": [
+        {
+          "index": 1,
+          "expression": "416÷52",
+          "option": "8",
+          "feedback": "Se obtiene el divisor 8, pero no se deshace −3. El numerador es 32×13=416; □−3=416÷52=8; □=11."
+        },
+        {
+          "index": 2,
+          "expression": "416÷52-3",
+          "option": "5",
+          "feedback": "Se resta 3 en vez de sumarlo a 8. El numerador es 32×13=416; □−3=416÷52=8; □=11."
+        },
+        {
+          "index": 3,
+          "expression": "416",
+          "option": "416",
+          "feedback": "Se toma el numerador como el valor desconocido. El numerador es 32×13=416; □−3=416÷52=8; □=11."
+        }
+      ],
+      "correct_explanation": "El numerador es 32×13=416; □−3=416÷52=8; □=11.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-06",
+        "hash": "0f4ff1d6b9ef9bae62d975724debb306c6f3c67e6c8c893fdae72d1be61e26c0",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-06",
+        "hash": "0f4ff1d6b9ef9bae62d975724debb306c6f3c67e6c8c893fdae72d1be61e26c0",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-07",
+      "hash": "27a81c9eddfb60287f40c19e2287faf9405af068c19ab9d694a2921fb47d8a44",
+      "prompt": "Calcula √(144/169) × (−13/6) + √(25/49) − 2/7.",
+      "objective": "OP-04",
+      "level": "avanzado",
+      "answer": "-11/7",
+      "depth": "Combinar dos raíces racionales, producto negativo y suma/resta.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 2,
+          "expression": "2+5/7-2/7",
+          "option": "17/7",
+          "feedback": "Se pierde el signo del factor negativo: 2+5/7−2/7. Raíces 12/13 y 5/7; primer producto −2; −2+3/7=−11/7."
+        },
+        {
+          "index": 3,
+          "expression": "-2+5/7",
+          "option": "−9/7",
+          "feedback": "Se omite la resta final: −2+5/7. Raíces 12/13 y 5/7; primer producto −2; −2+3/7=−11/7."
+        },
+        {
+          "index": 0,
+          "expression": "-2-5/7-2/7",
+          "option": "−3",
+          "feedback": "Se usa −5/7 como segunda raíz principal: −2−5/7−2/7. Raíces 12/13 y 5/7; primer producto −2; −2+3/7=−11/7."
+        }
+      ],
+      "correct_explanation": "Raíces 12/13 y 5/7; primer producto −2; −2+3/7=−11/7.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-07",
+        "hash": "27a81c9eddfb60287f40c19e2287faf9405af068c19ab9d694a2921fb47d8a44",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-07",
+        "hash": "27a81c9eddfb60287f40c19e2287faf9405af068c19ab9d694a2921fb47d8a44",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-08",
+      "hash": "89095df84ad9bb8517dd28b30a4a3ad066d4d19e88b500fe4d3ba92914545df4",
+      "prompt": "Calcula (√225 − 7) × (−5/6 + 1/3) − √(4/9).",
+      "objective": "OP-04",
+      "level": "avanzado",
+      "answer": "-14/3",
+      "depth": "Coordinar raíz entera, resta agrupada, fracciones con signo y segunda raíz.",
+      "source_anchor": 57,
+      "distractors": [
+        {
+          "index": 3,
+          "expression": "(-15-7)×(-1/2)-2/3",
+          "option": "31/3",
+          "feedback": "Se usa −15 como primera raíz: (−15−7)×(−1/2)−2/3. Primer grupo 8; segundo −3/6=−1/2; −4−2/3=−14/3."
+        },
+        {
+          "index": 0,
+          "expression": "(15-7)×(-1/2)",
+          "option": "−4",
+          "feedback": "Se omite la última raíz. Primer grupo 8; segundo −3/6=−1/2; −4−2/3=−14/3."
+        },
+        {
+          "index": 1,
+          "expression": "(15-7)×(-1/2)+2/3",
+          "option": "−10/3",
+          "feedback": "Se suma 2/3 en vez de restarlo. Primer grupo 8; segundo −3/6=−1/2; −4−2/3=−14/3."
+        }
+      ],
+      "correct_explanation": "Primer grupo 8; segundo −3/6=−1/2; −4−2/3=−14/3.",
+      "G": {
+        "id": "adm-sim-exam-operaciones-avanzado-08",
+        "hash": "89095df84ad9bb8517dd28b30a4a3ad066d4d19e88b500fe4d3ba92914545df4",
+        "level": "avanzado",
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural": [],
+          "near": []
+        },
+        "exact_clear": true,
+        "semantic_status": "REVIEW"
+      },
+      "H": {
+        "id": "adm-sim-exam-operaciones-avanzado-08",
+        "hash": "89095df84ad9bb8517dd28b30a4a3ad066d4d19e88b500fe4d3ba92914545df4",
+        "paths": 4,
+        "semantic_status": "REVIEW",
+        "browser_subcheck": "VERIFIED"
+      }
+    }
+  ]
+}

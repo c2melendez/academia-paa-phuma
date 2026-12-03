@@ -129,3 +129,5 @@ La práctica de examen compartida queda identificada explícitamente como provis
 
 ### Operaciones — banco exclusivo candidato
 24 reactivos reservados (8 por nivel, 2 por objetivo OP-01–04), fuera del BANK compartido. Oráculo independiente de estímulo visible y control de cuotas e identidad local; revisión semántica, comparación bilateral, selector y publicación contractual pendientes. No computar candidatos como PASS.
+
+El selector contractual reserva cinco formas por nivel y exige huellas de admisión exactas, roles exclusivos y cuotas por estrato. La prueba de Operaciones usa 24 candidatos reales y 1.776 fixtures explícitos solo para verificar el algoritmo; no acredita capacidad del banco ni publica los candidatos. El build elimina el archivo candidato del directorio público hasta su admisión. La UI contractual permanece deshabilitada.
