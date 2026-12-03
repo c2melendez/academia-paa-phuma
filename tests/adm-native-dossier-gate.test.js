@@ -18,9 +18,12 @@ test('complete evidence qualifies any area for submission; no R128 prefix or fix
 test('similarity is not material duplication; exact material collision remains blocking',()=>{
  const near=[{id:'peer'}],decisions=new Map([['peer',{decision:'DISTINCT_PEDAGOGICAL_STIMULUS',peer_id:'peer',item_hash:'a'.repeat(64),peer_hash:'b'.repeat(64),reason:'QA different task',evidence_ref:'QA only'}]]);
  assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near}).hold,true);
- assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions).hold,false);
- assert.equal(resolveScopedIdentitySignals({exact:['peer'],compound:[],near},decisions).hold,true);
- assert.equal(resolveScopedIdentitySignals({exact:[],compound:['peer'],near},decisions).hold,true);
+ const identity={itemHash:'a'.repeat(64),peerHashes:new Map([['peer','b'.repeat(64)]])};
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions,identity).hold,false);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions,{...identity,itemHash:'c'.repeat(64)}).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:['peer'],compound:[],near},decisions,identity).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:['peer'],near},decisions,identity).hold,true);
  assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions).new_pass,0);
 });
 test('native segment is distinct from fixed historical base; no alias or mutable base',()=>{
