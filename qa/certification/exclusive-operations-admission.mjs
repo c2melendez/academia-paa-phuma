@@ -5,6 +5,7 @@ import {operationsExamCandidates} from '../../data/operationsExamCandidates.js';
 import {projectOperationsExamReview} from './operations-exam-review.mjs';
 import {digest} from './incremental-index.mjs';
 import {readNativeAdmissionSegment} from './native-admission-segment.mjs';
+import {decideNativeDossier,resolveScopedIdentitySignals} from './native-dossier-gate.mjs';
 import {allocateExclusiveSubtopic} from '../../src/certification/exclusiveSubtopic.js';
 import {BANK} from '../../data/questionBank.js';
 import {stimulusKey} from '../../src/certification/identity.js';
@@ -30,7 +31,8 @@ export function reviewExclusiveOperations({bank=operationsExamCandidates,receipt
   const {candidateOnly,reviewStatus,semantic_status,...live}=q;
   need(!excludedIds.has(q.id)&&!excludedStimuli.has(stimulusKey(q))&&!seen.has(stimulusKey(q)),'Identity conflict '+q.id);seen.add(stimulusKey(q));
   const criteria={...d.criteria,H:{status:'ASSESSED_SUFFICIENT',score:3,reason:'Exact item rendered and answered through the actual exclusive controller, persisted and resumed, result and deferred feedback verified by component and prior individual review. Other form items were isolated QA fixtures; full production capacity remains unverified.',evidence:[...d.criteria.H.evidence,{ref,checkout:b.checkout,run:b.run,job:b.job,hash:h.visible_sha,form:h.form,fixture_scope:true}]}};
-  need([...'ABCDEFGH'].every(k=>criteria[k].status==='ASSESSED_SUFFICIENT'&&criteria[k].score>=3&&criteria[k].score<=4)&&criteria.B.oracle_status==='VERIFIED','Incomplete individual dossier '+q.id);
+  const gate=decideNativeDossier({id:q.id,criteria},{identityHold:resolveScopedIdentitySignals({exact:[],compound:[],near:[]}).hold});
+  need(gate.decision==='SUBMIT_NATIVE_ADJUDICATION','Incomplete individual dossier '+q.id);
   return {id:q.id,bank_role:'simulacro',level:q.level,criteria_revision:'7.10',reviewed_content_hash:d.content_hash,content_hash:digest(live),live,criteria,oracle_status:'VERIFIED',semantic_status:'REVIEW',decision:'SUBMIT_NATIVE_ADJUDICATION',teacher_status:'PENDING',empirical_status:'NOT_RUN'};
  });
  for(const level of contract.levels){const a=contract.areas.find(a=>a.id==='matematicas'),s=a.subtopics.find(s=>s.subtopic==='Operaciones'),qs=records.filter(r=>r.level===level).map(r=>r.live),m=new Map(qs.map(q=>[q.id,JSON.stringify(q)]));need(allocateExclusiveSubtopic(qs,{...s,area:a.id,level},{admitted:m}).distinct===8,'Subtopic quota');}
@@ -60,7 +62,7 @@ export function prepareExclusivePublication({admission=readNativeAdmissionSegmen
 export function reconcileExclusivePublication(items,proof,reader=read){
  if(!proof)return [];
  need(proof.authority==='E1_NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION'&&proof.repository==='c2melendez/academia-paa-phuma'&&/^[0-9a-f]{40}$/.test(proof.checkout)&&proof.ci?.checkout===proof.checkout&&proof.ci.event==='push'&&proof.ci.conclusion==='success'&&Number.isSafeInteger(proof.ci.run)&&proof.ci.run>0&&Number.isSafeInteger(proof.ci.browser_job)&&proof.ci.browser_job>0&&Number.isSafeInteger(proof.ci.validate_job)&&proof.ci.validate_job>0&&proof.render?.checkout===proof.checkout&&proof.render.status==='live'&&/^dep-[a-z0-9]+$/.test(proof.render.id),'Invalid publication provenance');
- const required=[...paths,'qa/certification/exclusive-operations-admission.mjs','qa/certification/native-admission-segment.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/build-current.mjs','scripts/audit-exclusive-partial-projection.mjs','qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','qa/certification/operations-exam-review.mjs','qa/certification/operations-exam-oracle.mjs',ref,'qa/certification/operations-exam-individual-review.json'];
+ const required=[...paths,'qa/certification/exclusive-operations-admission.mjs','qa/certification/native-admission-segment.mjs','qa/certification/native-dossier-gate.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/build-current.mjs','scripts/audit-exclusive-partial-projection.mjs','qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','qa/certification/operations-exam-review.mjs','qa/certification/operations-exam-oracle.mjs',ref,'qa/certification/operations-exam-individual-review.json'];
  need(Object.keys(proof.git_blob_dependencies??{}).sort().join('|')===required.slice().sort().join('|'),'Incomplete publication dependencies');
  for(const p of required)need(blob(reader(p))===proof.git_blob_dependencies[p],'Stale publication dependency '+p);
  need(proof.records.length===items.length&&new Set(proof.records.map(r=>r.id)).size===items.length,'Incomplete published identities');
