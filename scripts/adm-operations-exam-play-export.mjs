@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mathM3R197CandidatePool} from '../src/lib/math-m3.ts';
+import {MATH_LEVELS,MATH_MODES} from '../src/lib/math-m1.ts';
+import {OPERATIONS_ROUTE} from '../src/lib/rdg/operations.ts';
+import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
+const rows=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3R197CandidatePool('Aritmética','Operaciones',l,m)));
+assert.equal(rows.length,450);assert.equal(new Set(rows.map(q=>q.id)).size,450);
+const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+const project=(q,kind)=>({id:q.id,kind,hash:hash(q),fields:[...new Set([q.prompt,q.question,...(q.assertions??[]).map(a=>/^En otro cálculo, la expresión (.+) vale [−-]?\d+(?:\/\d+)?\.$/.exec(a.text)?.[1])].filter(s=>typeof s==='string'&&s.trim()))].map(fingerprintVisible)});
+const reserved=[...OPERATIONS_ROUTE.lessons,...OPERATIONS_ROUTE.transfer].map(q=>project(q,'REVIEW_RESERVED'));
+assert.ok(reserved.length>0);console.log(JSON.stringify({authority:'OPERATIONS_FINGERPRINTS_ONLY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),rows:[...rows.map(q=>project(q,'PLAY_PROJECTED')),...reserved]}));
