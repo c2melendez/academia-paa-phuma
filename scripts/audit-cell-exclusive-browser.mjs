@@ -10,6 +10,7 @@ import {cellExamCandidates as actual} from '../data/cellCandidates.js';
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {contentDigest} from '../src/certification/contractualExam.js';
+import {distinctOptionFeedback} from '../src/feedback.js';
 const contract=JSON.parse(await readFile('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8'));
 const require=createRequire(import.meta.url),{chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright');
 const root=resolve('dist'),key='academia-paa-phuma-v1';
@@ -55,6 +56,12 @@ try{
     await action('exam-go').nth(i).click();
     assert.equal(await page.locator('.question-panel h2').innerText(),q.prompt);
     assert.equal(await page.locator('.question-panel .feedback,.question-panel .correct,#model-evaluation').count(),0);
+    const choices=await action('exam-answer').evaluateAll(nodes=>nodes.map(node=>{
+     const copy=node.cloneNode(true);copy.querySelector('.letter')?.remove();return copy.textContent.trim();
+    }));
+    assert.deepEqual(choices,original.options,'rendered options differ '+q.id);
+    assert.equal(await page.locator('.question-panel .incorrect').count(),0);
+    assert.ok(!(await action('review-exam').count()),'premature review '+q.id);
     const answer=(form+i)%4;await action('exam-answer').nth(answer).focus();await page.keyboard.press('Space');
     assert.equal(await action('exam-answer').nth(answer).getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('.question-panel .feedback,.question-panel .correct').count(),0);
@@ -67,12 +74,54 @@ try{
    await action('finish-exam').click();await page.locator('#model-evaluation').waitFor();
    const state=await stored();assert.equal(state.contractualProgress.draft,null);assert.equal(state.exams.at(-1).contractual,true);assert.equal(state.exams.at(-1).bankRole,'simulacro');assert.equal(state.exams.at(-1).form,form);
    assert.equal(state.exams.at(-1).correct,positions.filter(({q,i})=>(form+i)%4===q.correct).length);
+   // Reuse the existing real attempt, not a second browser fixture or a mocked
+   // feedback screen. Review only becomes accessible after delivery.
+   await action('review-exam').click();
+   let reviewPosition=0;
+   for(const {q,i} of positions){
+    // Click the real navigation controls through DOM in a single browser call
+    // to avoid hundreds of protocol roundtrips across synthetic filler items.
+    await page.evaluate(steps=>{
+     for(let step=0;step<steps;step++){
+      const next=document.querySelector('button[data-action="review-next"]');
+      if(!next||next.disabled)throw Error('Review navigation unavailable');
+      next.click();
+     }
+    },i-reviewPosition);
+    reviewPosition=i;
+    const original=actual.find(x=>x.id===q.id),answer=(form+i)%4;
+    const panel=page.locator('.question-panel');
+    assert.equal(await panel.locator('h2').innerText(),original.prompt);
+    assert.equal(await panel.locator('.question-meta .pill').innerText(),answer===original.correct?'✓ Correcta':'✕ Incorrecta');
+    const options=panel.locator('.options .option');
+    assert.equal(await options.count(),4);
+    for(let j=0;j<4;j++){
+     const item=options.nth(j);
+     const label=await item.evaluate(node=>{const copy=node.cloneNode(true);copy.querySelector('.letter')?.remove();return copy.textContent.trim();});
+     assert.equal(label,original.options[j]+(j===original.correct?' ✓ Correcta':j===answer?' ✕ Tu respuesta':''));
+     assert.equal(await item.evaluate(node=>node.classList.contains('correct')),j===original.correct);
+     assert.equal(await item.evaluate(node=>node.classList.contains('incorrect')),j===answer&&j!==original.correct);
+    }
+    const expected=distinctOptionFeedback(original,answer);
+    const paragraphs=await panel.locator('.feedback p').allTextContents();
+    assert.deepEqual(paragraphs,[original.explanation,...(expected?[expected]:[])],'deferred causal feedback differs '+q.id);
+    if(answer!==original.correct)assert.ok(expected.length>0,'missing distractor feedback '+q.id);
+    const record=records.find(r=>r.id===q.id);
+    assert.ok(record&&!record.deferred_review_verified);
+    record.deferred_review_verified=true;
+    record.visible_options_verified=true;
+    record.distractor_feedback_verified=answer!==original.correct;
+    console.log('ADM_CELL_EXCLUSIVE_DEFERRED_REVIEW '+JSON.stringify({id:q.id,visible_sha:record.visible_sha,correct_path:answer===original.correct,fixture_only:true,new_pass:0}));
+   }
+   await action('back-result').click();
    await action('new-exam').click();
   }
   assert.ok(await action('reset-contractual').filter({hasText:'Reiniciar ciclo'}).count()>=1);
  }
  assert.equal(seen.size,1800);assert.equal(observed.size,18);assert.deepEqual(errors,[]);
- const receipt={authority:'CELL_EXCLUSIVE_COMPONENT_BROWSER_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),forms:15,actual_visible_candidates:18,qa_fillers:1782,distinct:1800,real_public_adapter:true,fixture_only:true,semantic_pass:0,records};
+ assert.equal(records.filter(r=>r.deferred_review_verified&&r.visible_options_verified).length,18);
+ assert.ok(records.some(r=>r.distractor_feedback_verified)&&records.some(r=>!r.distractor_feedback_verified));
+ const receipt={authority:'CELL_EXCLUSIVE_COMPONENT_BROWSER_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),forms:15,actual_visible_candidates:18,deferred_review_verified:18,distractor_feedback_paths:records.filter(r=>r.distractor_feedback_verified).length,qa_fillers:1782,distinct:1800,real_public_adapter:true,fixture_only:true,semantic_pass:0,records};
  mkdirSync('reports',{recursive:true});writeFileSync('reports/adm-cell-exclusive-browser.json',JSON.stringify(receipt,null,2)+'\n');
  console.log('ADM_CELL_EXCLUSIVE_ROUTE_BROWSER '+JSON.stringify(receipt));
 }finally{await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
