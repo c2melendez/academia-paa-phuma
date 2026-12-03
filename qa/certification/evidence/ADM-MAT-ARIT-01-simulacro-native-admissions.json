@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_EXCLUSIVE_ACTIVATION_PENDING_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "source_review_blob": "93e1db0e5499e18de71af5c3d383c1336fcaf240",
+  "source_h_blob": "882d38b2cbb89bd448243b1be73b37f53d1d5adf",
+  "records": [
+    {
+      "id": "adm-sim-exam-operaciones-basico-01",
+      "reviewed_visible_hash": "5b5afa2ef1332301026070252f8cb769f1a4043628154191f606d1ac62a67aba",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "-18",
+        "level": "basico",
+        "depth": "Resta de un negativo, regla del opuesto; un paso conceptual.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-02",
+      "reviewed_visible_hash": "6145afad135dd39941966d4b339d9b9478507d8269cde968550ddc1d076d59f6",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "38",
+        "level": "basico",
+        "depth": "División y multiplicación de igual prioridad; aplicación directa.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-03",
+      "reviewed_visible_hash": "5a192e2a264569b086d4fcff838ad25051a5c00b46c2fda17956980ca9d4497d",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "-25",
+        "level": "basico",
+        "depth": "Interpretar dos movimientos con signo sobre un saldo dado.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-04",
+      "reviewed_visible_hash": "0d019bfbd3086b248c89be9695e8090d1a737c0c4b1f21fb481cc9706a24155f",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "103",
+        "level": "basico",
+        "depth": "Reconstruir total desde grupos y sobrante; multiplicar y sumar.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-05",
+      "reviewed_visible_hash": "003d8a61e2f4e10eb8fff7d3a1cfb780cacc694da494dc7f3450ae2bfa8cd876",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "68",
+        "level": "basico",
+        "depth": "Distributividad directa y cancelación de término común; sin datos ocultos.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-06",
+      "reviewed_visible_hash": "759591e88b21fc97ec41a2fff4f419227b653b82637ee3969f039c85b5a5e4fb",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "8",
+        "level": "basico",
+        "depth": "Invertir suma y producto en igualdad elemental; comprobar por sustitución.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-07",
+      "reviewed_visible_hash": "5235700dddfcef8e687e31edd875613fbe81c20f3c7f04667ee14bc5f8109016",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "3/4",
+        "level": "basico",
+        "depth": "Raíz racional exacta y resta de fracciones de igual unidad.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 3
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-08",
+      "reviewed_visible_hash": "8d97300a0ab2e399c46cb843045b07ebbf50bcd27a1cdf3370c2518ef298ad90",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "-4",
+        "level": "basico",
+        "depth": "Reconocer raíz principal y combinar signo; dos pasos.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 4
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-01",
+      "reviewed_visible_hash": "2a05ea62b11d8236b111a78391281bb7e18c4b765dc94f14dbfac42b383405fb",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "21",
+        "level": "intermedio",
+        "depth": "Coordinar producto, resta interior y signo exterior.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-02",
+      "reviewed_visible_hash": "062869686e013dab479f9499c1f2f8349fdd130dc4ef5603a3f7f6ebe36e454c",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "162",
+        "level": "intermedio",
+        "depth": "Resolver dos grupos y conservar orden de división/producto.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-03",
+      "reviewed_visible_hash": "46e85c3f03f46d30f32759853ac2386f5fd043b0b0189e4d20965da728ad5970",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "115",
+        "level": "intermedio",
+        "depth": "Modelar extracción e ingreso como dos productos orientados.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-04",
+      "reviewed_visible_hash": "351b395912027d781867cbb3f15908273fb0a0acf91878a1e911b2cf711ddec1",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "12",
+        "level": "intermedio",
+        "depth": "Distinguir total, descarte y reparto igual; tres pasos.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-05",
+      "reviewed_visible_hash": "e28b1f31b7d2974c960acd743fd6cf56cf9b4cd807e77e58f061d363f2d33794",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "252",
+        "level": "intermedio",
+        "depth": "Identificar diferencia común en dos grupos de productos.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-06",
+      "reviewed_visible_hash": "a9d92a94bfd641d007fdf34120a044011dacf95facf5ba3e666afd5b21b1a017",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "5",
+        "level": "intermedio",
+        "depth": "Cancelar término común y reconstruir divisor desde cociente.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-07",
+      "reviewed_visible_hash": "f9f7a720161118c6859363d87ce267a2ca6af5628211e02bb9f90bc1bb334ed4",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "4/5",
+        "level": "intermedio",
+        "depth": "Raíz exacta, denominador común y tres términos con signos.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 3
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-08",
+      "reviewed_visible_hash": "5e5781c00550b9e853122d417ca49ac60181918690203c76da205a89748e83f2",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "-2",
+        "level": "intermedio",
+        "depth": "Convertir unidades fraccionarias antes del producto.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 4
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-01",
+      "reviewed_visible_hash": "e3c34930956c6e84a3c955f49015bb1fd1a8c89a0ede899deb0fa3348cad085c",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "112",
+        "level": "avanzado",
+        "depth": "Agrupación anidada, producto y división negativa en dos ramas.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-02",
+      "reviewed_visible_hash": "1dca70022f558fb6de012fd381c94a2067f307aabc80eecf060af1106c805c42",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-01",
+        "answer": "8",
+        "level": "avanzado",
+        "depth": "División y producto con dos signos negativos y resta exterior.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 0
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-03",
+      "reviewed_visible_hash": "9751f628e5e1c27e6ec0cc396d90d42db4c25a8de2e2f9512c7eeba62a5a68d8",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "90",
+        "level": "avanzado",
+        "depth": "Reconstruir inventario inicial invirtiendo ambos flujos; comprobar.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-04",
+      "reviewed_visible_hash": "4cff750d6543edf22d2a160ff37e4ebe6be06680d3df7ddc5b420dfeea98b10d",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-02",
+        "answer": "19",
+        "level": "avanzado",
+        "depth": "Coordinar reserva, entrega y reparto de una cantidad discreta.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 1
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-05",
+      "reviewed_visible_hash": "2cd8a0963f10e0c72e8071bbb192dadd8942568b445ae8c4da7276e0313911b4",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "238",
+        "level": "avanzado",
+        "depth": "Reconstruir diferencia de dos productos mediante factor común.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-06",
+      "reviewed_visible_hash": "0f4ff1d6b9ef9bae62d975724debb306c6f3c67e6c8c893fdae72d1be61e26c0",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-03",
+        "answer": "11",
+        "level": "avanzado",
+        "depth": "Despejar divisor desplazado tras cancelación; respetar divisor no nulo.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 2
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-07",
+      "reviewed_visible_hash": "27a81c9eddfb60287f40c19e2287faf9405af068c19ab9d694a2921fb47d8a44",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "-11/7",
+        "level": "avanzado",
+        "depth": "Combinar dos raíces racionales, producto negativo y suma/resta.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 3
+      }
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-08",
+      "reviewed_visible_hash": "89095df84ad9bb8517dd28b30a4a3ad066d4d19e88b500fe4d3ba92914545df4",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "bank_role": "simulacro",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "basis": {
+        "objective": "OP-04",
+        "answer": "-14/3",
+        "level": "avanzado",
+        "depth": "Coordinar raíz entera, resta agrupada, fracciones con signo y segunda raíz.",
+        "criterion_H": "Exact visible hash in prior 4 deferred-review paths and new exclusive controller reservation/resumption/result; fixture capacity not native.",
+        "route_form": 4
+      }
+    }
+  ],
+  "new_pass": 0,
+  "base_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  }
+}

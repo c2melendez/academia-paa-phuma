@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {reviewExclusiveOperations,prepareExclusivePublication} from '../qa/certification/exclusive-operations-admission.mjs';
+import {prepareContractualPlan} from '../src/certification/contractualExam.js';
+import {operationsExamCandidates} from '../data/operationsExamCandidates.js';
+const contract=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json'));
+const receipt=()=>JSON.parse(readFileSync('qa/certification/evidence/ADM-OPERATIONS-exclusive-route-receipt.json'));
+const admission=()=>JSON.parse(readFileSync('qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json'));
+test('24 individual A-H dossiers complete; projection excludes lifecycle metadata; activation gate independent',async()=>{
+ const d=reviewExclusiveOperations(),p=prepareExclusivePublication();
+ assert.equal(d.records.length,24);assert.equal(d.new_pass,0);assert.equal(p.bank.length,24);assert.equal(p.semantic_pass,admission().publication?24:0);assert.equal(p.admissions.length,p.semantic_pass);
+ for(const r of d.records){assert.equal(r.oracle_status,'VERIFIED');assert.equal(r.decision,'SUBMIT_NATIVE_ADJUDICATION');assert.ok([... 'ABCDEFGH'].every(k=>r.criteria[k].score>=3));assert.equal(r.semantic_status,'REVIEW');assert.ok(!r.live.candidateOnly&&!r.live.reviewStatus&&!r.live.semantic_status);}
+ await assert.rejects(()=>prepareContractualPlan(p.bank,contract,p.admissions),/Déficit/);
+ console.log('ADM_EXCLUSIVE_LOCAL_REVIEW '+JSON.stringify({dossiers:24,criteria_complete:24,pending_publication:24-p.semantic_pass,semantic_pass:p.semantic_pass}));
+});
+test('receipt mismatch, missing decision, wrong role, mutation and unexpected identity signal fail closed',()=>{
+ const r=receipt();r.browser.records.pop();assert.throws(()=>reviewExclusiveOperations({receipt:r}),/Incomplete H cohort/);
+ const h=receipt();h.browser.records[0].visible_sha='0'.repeat(64);assert.throws(()=>reviewExclusiveOperations({receipt:h}),/H identity mismatch/);
+ const g=receipt();g.bilateral.summary.game_sim.exact=1;assert.throws(()=>reviewExclusiveOperations({receipt:g}),/Identity signal/);
+ const a=admission();a.records.pop();assert.throws(()=>prepareExclusivePublication({admission:a}),/Incomplete decisions/);
+ const m=admission();m.records[0].bank_role='estudio';assert.throws(()=>prepareExclusivePublication({admission:m}),/Invalid individual decision/);
+ const bank=structuredClone(operationsExamCandidates);bank[0].correct=0;assert.throws(()=>reviewExclusiveOperations({bank}),/identity mismatch/);
+ assert.throws(()=>reviewExclusiveOperations({reader:p=>p==='src/certification/exclusiveController.js'?Buffer.from('changed'):readFileSync(p)}),/Stale H\/G dependency/);
+});
