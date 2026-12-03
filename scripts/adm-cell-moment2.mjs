@@ -16,6 +16,10 @@ export function observeCellMoment2(play){
  assert.equal(play.cell.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
  assert.equal(play.cell.filter(q=>q.kind==='CE01_SUCCESSOR').length,9);
  assert.ok(play.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2),'missing visible subdecisions');
+ assert.equal(play.reserved.length,31,'incomplete Repaso stimulus export');
+ assert.equal(new Set(play.reserved.map(q=>q.id)).size,31);
+ const repasoCoverage=Object.fromEntries(['RESERVED','DISCOVERY','GUIDED_APPLICATION','FOUNDATION_EXAMPLE'].map(kind=>[kind,play.reserved.filter(q=>q.kind===kind).length]));
+ assert.deepEqual(repasoCoverage,{RESERVED:8,DISCOVERY:4,GUIDED_APPLICATION:8,FOUNDATION_EXAMPLE:11});
  const candidates=[...cellStudyCandidates,...cellExamCandidates],witness=verifyCellProposedWitness(candidates);
  const prior=prepareCellProposal({play});
  const rows=prior.records.map((record,i)=>{
@@ -26,7 +30,7 @@ export function observeCellMoment2(play){
   return {...record,witness_status:w.status,subdecisionSignals,decision:'REVIEW'};
  });
  const whole=rows.filter(r=>r.signals.length),parts=rows.filter(r=>r.subdecisionSignals.length);
- return {authority:'CURRENT_CELL_MOMENT2_SUBCHECK_NO_PASS',play_checkout:play.checkout,summary:{...prior.summary,classification_successors:9,construction_successors:75,witness_agrees:witness.length,whole_signal_ids:whole.length,subdecision_signal_ids:parts.length,subdecision_exact:rows.reduce((n,r)=>n+r.subdecisionSignals.filter(s=>s.exact).length,0),new_pass:0},records:rows,limits:'Fingerprint screening and proposed disciplinary witness only. No semantic equivalence determination, A-H admission, full C09 or activation. Exact and near signals require review; Repaso export is limited to existing route lessons/transfer.'};
+ return {authority:'CURRENT_CELL_MOMENT2_SUBCHECK_NO_PASS',play_checkout:play.checkout,summary:{...prior.summary,repaso_coverage:repasoCoverage,classification_successors:9,construction_successors:75,witness_agrees:witness.length,whole_signal_ids:whole.length,subdecision_signal_ids:parts.length,subdecision_exact:rows.reduce((n,r)=>n+r.subdecisionSignals.filter(s=>s.exact).length,0),new_pass:0},records:rows,limits:'Fingerprint screening and proposed disciplinary witness only. No semantic equivalence determination, A-H admission, full C09 or activation. Exact and near signals require review; Repaso stimulus inventory covers route lessons/transfer, discovery, lab tasks and foundation examples; not all explanatory prose or UI behavior.'};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const result=observeCellMoment2(JSON.parse(readFileSync(process.argv[2],'utf8')));
