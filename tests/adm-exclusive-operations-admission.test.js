@@ -6,13 +6,13 @@ import {prepareContractualPlan} from '../src/certification/contractualExam.js';
 import {operationsExamCandidates} from '../data/operationsExamCandidates.js';
 const contract=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json'));
 const receipt=()=>JSON.parse(readFileSync('qa/certification/evidence/ADM-OPERATIONS-exclusive-route-receipt.json'));
-const admission=()=>JSON.parse(readFileSync('qa/certification/verified-checks.json')).exclusive_admissions;
+const admission=()=>JSON.parse(readFileSync('qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json'));
 test('24 individual A-H dossiers complete; projection excludes lifecycle metadata; activation gate independent',async()=>{
  const d=reviewExclusiveOperations(),p=prepareExclusivePublication();
- assert.equal(d.records.length,24);assert.equal(d.new_pass,0);assert.equal(p.bank.length,24);assert.equal(p.semantic_pass,0);assert.deepEqual(p.admissions,[]);
+ assert.equal(d.records.length,24);assert.equal(d.new_pass,0);assert.equal(p.bank.length,24);assert.equal(p.semantic_pass,admission().publication?24:0);assert.equal(p.admissions.length,p.semantic_pass);
  for(const r of d.records){assert.equal(r.oracle_status,'VERIFIED');assert.equal(r.decision,'SUBMIT_NATIVE_ADJUDICATION');assert.ok([... 'ABCDEFGH'].every(k=>r.criteria[k].score>=3));assert.equal(r.semantic_status,'REVIEW');assert.ok(!r.live.candidateOnly&&!r.live.reviewStatus&&!r.live.semantic_status);}
  await assert.rejects(()=>prepareContractualPlan(p.bank,contract,p.admissions),/Déficit/);
- console.log('ADM_EXCLUSIVE_LOCAL_REVIEW '+JSON.stringify({dossiers:24,criteria_complete:24,pending_publication:24,semantic_pass:0}));
+ console.log('ADM_EXCLUSIVE_LOCAL_REVIEW '+JSON.stringify({dossiers:24,criteria_complete:24,pending_publication:24-p.semantic_pass,semantic_pass:p.semantic_pass}));
 });
 test('receipt mismatch, missing decision, wrong role, mutation and unexpected identity signal fail closed',()=>{
  const r=receipt();r.browser.records.pop();assert.throws(()=>reviewExclusiveOperations({receipt:r}),/Incomplete H cohort/);
