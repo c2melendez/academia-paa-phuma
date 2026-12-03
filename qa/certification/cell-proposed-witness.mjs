@@ -31,7 +31,7 @@ const pins={
  'data/cellStudyBasicDesigns.js':'b002e3217b92db6a4b8b573d2d5fcbbcbe1d7aa1',
  'data/cellStudyIntermediateDesigns.js':'83451d3f2846e7323d68da19151dbd4bf2790bad',
  'data/cellStudyAdvancedDesigns.js':'9a68e08cc837c4eba020ff27acb12ce288f4b063',
- 'data/cellExamDesigns.js':'9192ef5e94c5760790e67557153efe8876507097',
+ 'data/cellExamDesigns.js':'41d2ed253a6a45f17ead005f6955d796600dccec',
  'data/cellCandidates.js':'f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2'
 };
 const study={
@@ -90,7 +90,7 @@ const exam={
  ['tabla-rasgos','Ambas tienen mitocondrias, pero solo 2 tiene pared de celulosa','Raíz y músculo comparten respiración; pared diferencia.']
  ],
  avanzado:[
- ['causalidad-control','Comprobar integridad y viabilidad inicial comparables de las células en ambos cultivos','Excluir la destrucción celular como confusor del bloqueo de traducción.'],
+ ['causalidad-control','Comprobar integridad y viabilidad comparables antes y durante la medición posterior al tratamiento','La igualdad basal no excluye muerte inducida por el tratamiento: comprobar viabilidad durante la medición para distinguir ese confusor del bloqueo de traducción.'],
  ['control-marcador','La organización sigue sin resolverse hasta localizar el genoma y confirmar ausencia de envoltura','Marcador negativo sin localización del cromosoma no demuestra procariota.'],
  ['doble-intervencion','La carga marcada previamente seguiría sin llegar a la superficie aunque se aporte maquinaria de traducción funcional','La carga existe; entrega posterior falla independientemente de traducción.'],
  ['balance-energia','El ATP medido pasa de 80 a 45 unidades; la reducción se localiza en el aporte mitocondrial','60+20=80; 25+20=45; reducción de 35 del aporte mitocondrial.'],
