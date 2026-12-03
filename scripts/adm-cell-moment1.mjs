@@ -16,7 +16,7 @@ import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
 import {assembleFreshStudy,measureFiveSessions} from '../src/certification/freshExam.js';
 const levels=['basico','intermedio','avanzado'], objectives=['CE-01','CE-02','CE-03','CE-04'];
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
-export const cellReservedCount=revision=>['CELL_R3_COMBINED_CANDIDATE','CELL_R3_NATIVE_CANDIDATE'].includes(revision)?58:revision==='CELL_R2_COMBINED_CANDIDATE'?37:31;
+export const cellReservedCount=revision=>revision==='CELL_R3_NATIVE_CANDIDATE'?64:revision==='CELL_R3_COMBINED_CANDIDATE'?58:revision==='CELL_R2_COMBINED_CANDIDATE'?37:31;
 const row=(q,kind)=>({id:q.id,kind,hash:hash(q),fields:[fingerprintVisible(q.prompt)]});
 // Symmetric current screen: reuse the same projected native references, not a
 // historical subset. Signals from individual observations are held for review;
