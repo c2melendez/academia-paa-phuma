@@ -7,4 +7,4 @@ const p=prepareExclusivePublication();
 assert.deepEqual(EXCLUSIVE_BANK,p.bank);assert.deepEqual(EXCLUSIVE_ADMISSIONS,p.admissions);assert.equal(EXCLUSIVE_BANK.length,24);
 await assert.rejects(()=>prepareContractualPlan(EXCLUSIVE_BANK,CONTRACT,EXCLUSIVE_ADMISSIONS),/Déficit/);
 for(const q of EXCLUSIVE_BANK)console.log('ADM_EXCLUSIVE_PUBLISHED_ID '+JSON.stringify({id:q.id,content_hash:await contentDigest(q),level:q.level,bank_role:q.bankRole}));
-console.log('ADM_EXCLUSIVE_PARTIAL_PROJECTION '+JSON.stringify({bank:24,eligible:0,full_exam_enabled:false,new_pass:0}));
+console.log('ADM_EXCLUSIVE_PARTIAL_PROJECTION '+JSON.stringify({bank:24,eligible:p.admissions.length,full_exam_enabled:false,new_pass:0}));
