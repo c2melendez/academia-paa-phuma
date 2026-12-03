@@ -48,5 +48,25 @@ export function prepareExclusivePublication({admission=JSON.parse(read('qa/certi
  });
  // No final semantic receipt yet. The reviewed partial bank may be projected
  // without eligibility; the complete selector must still require 1800 PASS.
- return {authority:'NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION_PENDING',bank:items.map(r=>r.live),admissions:[],records:items,semantic_pass:0,full_exam_enabled:false};
+ const admissions=reconcileExclusivePublication(items,admission.publication,reader);
+ return {authority:admissions.length?'NATIVE_EXCLUSIVE_PARTIAL_PUBLISHED':'NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION_PENDING',bank:items.map(r=>r.live),admissions,records:items,semantic_pass:admissions.length,full_exam_enabled:false};
+}
+
+/** The same gate is reusable for subsequent scopes. No complete-exam quota here.
+ * A publication receipt must be recorded only after actual successful push CI
+ * and Render live on that SHA. Verify exact identities and material dependencies.
+ */
+export function reconcileExclusivePublication(items,proof,reader=read){
+ if(!proof)return [];
+ need(proof.authority==='E1_NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION'&&proof.repository==='c2melendez/academia-paa-phuma'&&/^[0-9a-f]{40}$/.test(proof.checkout)&&proof.ci?.checkout===proof.checkout&&proof.ci.event==='push'&&proof.ci.conclusion==='success'&&Number.isSafeInteger(proof.ci.run)&&proof.ci.run>0&&Number.isSafeInteger(proof.ci.browser_job)&&proof.ci.browser_job>0&&Number.isSafeInteger(proof.ci.validate_job)&&proof.ci.validate_job>0&&proof.render?.checkout===proof.checkout&&proof.render.status==='live'&&/^dep-[a-z0-9]+$/.test(proof.render.id),'Invalid publication provenance');
+ const required=[...paths,'qa/certification/exclusive-operations-admission.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/build-current.mjs','scripts/audit-exclusive-partial-projection.mjs','qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','qa/certification/operations-exam-review.mjs','qa/certification/operations-exam-oracle.mjs',ref,'qa/certification/operations-exam-individual-review.json'];
+ need(Object.keys(proof.git_blob_dependencies??{}).sort().join('|')===required.slice().sort().join('|'),'Incomplete publication dependencies');
+ for(const p of required)need(blob(reader(p))===proof.git_blob_dependencies[p],'Stale publication dependency '+p);
+ need(proof.records.length===items.length&&new Set(proof.records.map(r=>r.id)).size===items.length,'Incomplete published identities');
+ const observed=new Map(proof.records.map(r=>[r.id,r]));
+ return items.map(r=>{
+  const o=observed.get(r.id);
+  need(o&&o.content_hash===r.content_hash&&o.level===r.level&&o.bank_role==='simulacro'&&r.oracle_status==='VERIFIED'&&[...'ABCDEFGH'].every(k=>r.criteria[k].status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3&&r.criteria[k].score<=4),'Published identity or adjudication mismatch '+r.id);
+  return {id:r.id,content_hash:r.content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:r.criteria,teacher_status:r.teacher_status,empirical_status:r.empirical_status,publication:{checkout:proof.checkout,ci_run:proof.ci.run,render_deploy:proof.render.id}};
+ });
 }
