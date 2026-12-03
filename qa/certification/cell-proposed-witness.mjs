@@ -4,6 +4,29 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+// Bind the independent answer witness to the actual visible stimulus, not only
+// a source blob and a stable ID. The authored key columns are deliberately ignored.
+import {cellBasic} from '../../data/cellStudyBasicDesigns.js';
+import {cellIntermediate} from '../../data/cellStudyIntermediateDesigns.js';
+import {cellAdvanced} from '../../data/cellStudyAdvancedDesigns.js';
+import {cellExamDesigns} from '../../data/cellExamDesigns.js';
+function visibleContracts(){
+ const map=new Map();
+ for(const [level,groups] of Object.entries({basico:cellBasic,intermedio:cellIntermediate,avanzado:cellAdvanced})){
+  groups.forEach(([family,objective,options,cases],g)=>cases.forEach(([prompt],k)=>{
+   map.set('adm-estudio-celula-'+level+'-'+String(g*5+k+1).padStart(3,'0'),{role:'estudio',level,objective,prompt,options:options.map(([label])=>label)});
+  }));
+ }
+ for(const level of ['basico','intermedio','avanzado']){
+  cellExamDesigns.filter(row=>row[0]===level).forEach(([,objective,,prompt,answer,,wrong],i)=>{
+   // Authored option text is used solely as a set; the expected answer comes
+   // from the separate disciplinary witness below, not the authored position.
+   map.set('adm-simulacro-celula-'+level+'-'+String(i+1).padStart(3,'0'),{role:'simulacro',level,objective,prompt,options:[answer,...wrong.map(([label])=>label)]});
+  });
+ }
+ return map;
+}
+
 const pins={
  'data/cellStudyBasicDesigns.js':'b002e3217b92db6a4b8b573d2d5fcbbcbe1d7aa1',
  'data/cellStudyIntermediateDesigns.js':'83451d3f2846e7323d68da19151dbd4bf2790bad',
@@ -78,7 +101,8 @@ const exam={
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 export function verifyCellProposedWitness(candidates,read=p=>readFileSync(new URL('../../'+p,import.meta.url))){
  for(const [p,h] of Object.entries(pins))assert.equal(blob(read(p)),h,'stale authored stimulus source '+p);
- const expected=new Map();
+ const expected=new Map(), visible=visibleContracts();
+ assert.equal(visible.size,168);
  for(const [level,groups] of Object.entries(study))groups.forEach(([family,labels,reason],g)=>labels.split('|').forEach((answer,k)=>{
   const id='adm-estudio-celula-'+level+'-'+String(g*5+k+1).padStart(3,'0');
   expected.set(id,{family:'cell-study-'+family,answer,reason});
@@ -87,6 +111,17 @@ export function verifyCellProposedWitness(candidates,read=p=>readFileSync(new UR
  assert.equal(expected.size,168);assert.equal(candidates.length,168);assert.equal(new Set(candidates.map(q=>q.id)).size,168);
  return candidates.map(q=>{
   const w=expected.get(q.id);assert.ok(w&&q.familyId===w.family,'unmapped witness '+q.id);
+  const v=visible.get(q.id);
+  assert.ok(v,'unmapped visible contract '+q.id);
+  assert.equal(q.prompt,v.prompt,'visible stimulus differs '+q.id);
+  assert.equal(q.bankRole,v.role,'bank role differs '+q.id);
+  assert.equal(q.level,v.level,'level differs '+q.id);
+  assert.equal(q.objective,v.objective,'objective differs '+q.id);
+  assert.equal(q.area,'naturales','area differs '+q.id);
+  assert.equal(q.topic,'Biología','topic differs '+q.id);
+  assert.equal(q.subtopic,'Célula','subtopic differs '+q.id);
+  assert.ok(Array.isArray(q.options)&&q.options.length===4,'invalid visible options '+q.id);
+  assert.deepEqual([...q.options].sort(),[...v.options].sort(),'visible options differ '+q.id);
   const matches=q.options.flatMap((o,i)=>o===w.answer?[i]:[]);
   assert.equal(matches.length,1,'witness not unique '+q.id);
   assert.equal(q.correct,matches[0],'proposed key differs from separate witness '+q.id);
