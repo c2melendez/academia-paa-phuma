@@ -16,3 +16,13 @@ test('R216 separates one recurring observation from an identical cell pair and p
  assert.equal(resolveCellSignal({...r,reserved:{...empty(),near:[{id:'transfer'}]}},m).status,'EXCEPTION_REVIEW');
  assert.equal(resolveCellSignal(r,new Map([['a',m.get('a')],['b',{...m.get('b'),pair:[b,a]}]])).status,'EXCEPTION_REVIEW');
 });
+
+test('7.11 controlled families have no fixed cardinality; distinct stimuli remain mandatory',()=>{
+ for(const size of [2,3,5,9,11,30,70]){
+  const a={...q,family_size:size},b={...peer,family_size:size};
+  const r={id:'a',hash:'a',local:{...empty(),near:[{id:'b'}]},bilateral:empty()};
+  assert.equal(resolveSimSignal(r,new Map([['a',a],['b',b]])).status,'SCOPED_SIMILARITY_SUBCHECK_RESOLVED');
+  assert.equal(resolveSimSignal(r,new Map([['a',a],['b',{...b,family_size:size+1}]])).status,'EXCEPTION_REVIEW');
+  assert.equal(resolveSimSignal(r,new Map([['a',a],['b',{...b,visible:a.visible}]])).status,'EXCEPTION_REVIEW');
+ }
+});
