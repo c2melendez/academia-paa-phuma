@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluate,run} from '../scripts/qa-module.mjs';
+import {evaluate,run,syntaxFingerprint} from '../scripts/qa-module.mjs';
 test('etapa obligatoria ausente bloquea cierre',()=>{
  const gate=evaluate([{stage:'syntax',status:'PASS'}],['syntax','tests']);
  assert.equal(gate.ok,false);assert.deepEqual(gate.missing,['tests']);
@@ -18,7 +18,7 @@ test('solo etapas presentes y PASS permiten cierre',()=>{
 import {readFileSync} from 'node:fs';
 test('CI usa una sola invocacion del runner nativo y conserva los siete controles',()=>{
  const calls=[];
- const report=run({execute:(cmd,args)=>{calls.push([cmd,...args].join(' '));return {status:0,stdout:'',stderr:''}}});
+ const report=run({fingerprint:()=>null,execute:(cmd,args)=>{calls.push([cmd,...args].join(' '));return {status:0,stdout:'',stderr:''}}});
  assert.equal(report.ok,true);
  assert.deepEqual(report.results.map(x=>x.stage),['syntax','tests','coverage','quality','games','inventory','build']);
  assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run build']);
@@ -39,4 +39,47 @@ test('syntax failure blocks expensive downstream stages without granting PASS',(
  assert.equal(report.results.length,7);
  assert.equal(report.results[0].status,'FAIL');
  assert.ok(report.results.slice(1).every(x=>x.status==='NOT_RUN'&&x.durationMs===0));
+});
+
+test('STEM-04 preserves all seven obligations with one equivalent syntax invocation',()=>{
+ const calls=[],report=run({fingerprint:()=> 'a'.repeat(64),execute:(cmd,args)=>{
+  calls.push([cmd,...args].join(' '));return {status:0};
+ }});
+ assert.equal(report.ok,true);
+ assert.equal(report.results.length,7);
+ assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run check:m1','node scripts/build-current.mjs']);
+ assert.equal(report.results.at(-1).sharedSyntaxFrom,'syntax');
+});
+test('changed or unavailable fingerprint restores full original build',()=>{
+ for(const fingerprints of [['a','a','b'],['a','b','b'],[null,null,null]]){
+  let n=0;const calls=[];
+  const r=run({fingerprint:()=>{const x=fingerprints[Math.min(n++,2)];return x===null?null:x.repeat(64)},execute:(cmd,args)=>{calls.push([cmd,...args].join(' '));return {status:0}}});
+  assert.equal(r.ok,true);assert.equal(calls.at(-1),'npm run build');assert.equal(r.results.at(-1).sharedSyntaxFrom,null);
+ }
+});
+test('shared build fails closed on M1 or build failure',()=>{
+ for(const fail of ['npm run check:m1','node scripts/build-current.mjs']){
+  const calls=[],r=run({fingerprint:()=> 'a'.repeat(64),execute:(cmd,args)=>{const c=[cmd,...args].join(' ');calls.push(c);return {status:c===fail?7:0}}});
+  assert.equal(r.ok,false);assert.equal(r.results.at(-1).status,'FAIL');
+  assert.equal(calls.at(-1),fail);
+ }
+});
+import {mkdtempSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+test('real tracked bytes and package semantics invalidate consolidation',()=>{
+ const cwd=mkdtempSync(join(tmpdir(),'sim-stem04-'));
+ try{
+  execFileSync('git',['init','-q'],{cwd});
+  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+  const write=()=>writeFileSync(join(cwd,'package.json'),JSON.stringify(pkg));
+  write();mkdirSync(join(cwd,'src'));writeFileSync(join(cwd,'src/a.js'),'export const x=1;');
+  execFileSync('git',['add','package.json','src/a.js'],{cwd});
+  const a=syntaxFingerprint(cwd);assert.match(a,/^[a-f0-9]{64}$/);
+  writeFileSync(join(cwd,'src/a.js'),'export const x=2;');assert.notEqual(syntaxFingerprint(cwd),a);
+  writeFileSync(join(cwd,'src/a.js'),'export const x=1;');assert.equal(syntaxFingerprint(cwd),a);
+  writeFileSync(join(cwd,'src/package.json'),'{"type":"commonjs"}');assert.notEqual(syntaxFingerprint(cwd),a);
+  pkg.scripts.prebuild='echo extra';write();assert.equal(syntaxFingerprint(cwd),null);
+ }finally{rmSync(cwd,{recursive:true,force:true})}
 });
