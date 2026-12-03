@@ -1,11 +1,11 @@
 export const cellIntermediate=[
  ['evaluar-postulado','CE-01',[
  ['Respalda procedencia celular','La descendencia se observa desde células anteriores.'],['Respalda unidad funcional','La actividad vital se manifiesta a escala celular.'],['Respalda composición celular','Los tejidos u organismos se componen de células.'],['No permite probar el postulado','El registro no muestra la relación necesaria para esa conclusión.']],[
- ['En una serie de imágenes se observa que aparecen más unidades, pero no se ve su origen. ¿Demuestra que surgieron sin células previas?',3,'El aumento aislado no establece el origen de las unidades.'],
+ ['En una serie de imágenes se observa que aparecen más unidades, pero no se ve su origen. ¿Qué dictamen corresponde a la hipótesis de que surgieron sin células previas?',3,'El aumento aislado no establece el origen de las unidades.'],
  ['Se mantienen células de un tejido en un medio nutritivo y se mide consumo de nutrientes por cada unidad. ¿Qué afirmación recibe apoyo directo?',1,'Cada unidad exhibe actividad metabólica medible.'],
  ['Una cámara registra la separación de una unidad original en dos y sigue ambas durante horas. ¿Qué idea se apoya?',0,'Hay continuidad observable de célula progenitora a descendientes.'],
  ['Al comparar cortes de tres organismos se reconoce que todos están formados por unidades celulares. ¿Qué idea es pertinente?',2,'La observación apoya la composición celular, no demuestra el origen de cada unidad.'],
- ['Una muestra se fotografía solo al final del cultivo. ¿Puede la imagen establecer de qué células provinieron las observadas?',3,'Se necesitaría seguimiento temporal o trazabilidad de las unidades.']]],
+ ['Una muestra se fotografía solo al final del cultivo. ¿Qué dictamen merece una conclusión sobre la procedencia de esas células?',3,'Se necesitaría seguimiento temporal o trazabilidad de las unidades.']]],
  ['virus-control','CE-01',[
  ['Dependencia de maquinaria celular','El virus necesita una célula hospedera para producir partículas nuevas.'],['División celular','Una unidad celular origina nuevas unidades por división.'],['Persistencia sin multiplicación','Detectar material no demuestra producción de nuevas unidades.'],['Evidencia insuficiente de clasificación','El dato no distingue por sí mismo organización celular y acelular.']],[
  ['Se detecta el mismo número de partículas virales durante horas en un medio sin células. ¿Qué muestra el resultado?',2,'La presencia constante no prueba formación de nuevas partículas.'],
@@ -46,7 +46,7 @@ export const cellIntermediate=[
  ['En una célula de raíz aerobia se mide consumo de oxígeno asociado a ATP. ¿Qué función se investiga?',0,'La raíz puede obtener ATP por respiración sin cloroplastos.'],
  ['En células de hoja iluminadas se observa incorporación de carbono inorgánico a compuestos orgánicos. ¿Qué proceso se evidencia?',1,'La incorporación bajo luz es compatible con fotosíntesis.'],
  ['La misma célula de hoja fija carbono con luz y consume oxígeno en oscuridad. ¿Qué relación se justifica?',2,'La célula vegetal puede realizar ambos procesos.'],
- ['Una muestra contiene ATP pero no se conoce el tejido ni las condiciones. ¿Puede localizarse su origen solo por ese dato?',3,'El ATP tiene diversas fuentes celulares; no identifica por sí mismo un organelo.'],
+ ['Una muestra contiene ATP pero no se conoce el tejido ni las condiciones. ¿Qué conclusión sobre su origen permite ese dato?',3,'El ATP tiene diversas fuentes celulares; no identifica por sí mismo un organelo.'],
  ['Un tejido vegetal no fotosintético conserva actividad respiratoria con oxígeno. ¿Qué aporte energético corresponde?',0,'Las mitocondrias de tejidos no fotosintéticos pueden aportar ATP.']]],
  ['modelos-matriz','CE-04',[
  ['A es compatible con vegetal; B con animal','Pared de celulosa o cloroplastos distinguen el modelo vegetal y la evidencia de B concuerda con el animal.'],['B es compatible con vegetal; A con animal','Los rasgos vegetales están en B y los animales en A.'],['Ambos compatibles con vegetal','Ambas muestras tienen rasgos vegetales diagnósticos aunque solo una fotosintetice.'],['Datos insuficientes para distinguir','Los rasgos registrados son compartidos o incompletos.']],[
