@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,sep,extname} from 'node:path';
 import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
-import {operationsStudyCoverageCandidates as candidates} from '../data/operationsStudyCoverageCandidates.js';
+import {operationsStudyCoverageCandidates as candidates} from '../qa/certification/operations-study-coverage-candidates.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {distinctOptionFeedback} from '../src/feedback.js';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright');
