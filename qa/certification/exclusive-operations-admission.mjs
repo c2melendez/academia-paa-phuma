@@ -35,3 +35,18 @@ export function reviewExclusiveOperations({bank=operationsExamCandidates,receipt
  for(const level of contract.levels){const a=contract.areas.find(a=>a.id==='matematicas'),s=a.subtopics.find(s=>s.subtopic==='Operaciones'),qs=records.filter(r=>r.level===level).map(r=>r.live),m=new Map(qs.map(q=>[q.id,JSON.stringify(q)]));need(allocateExclusiveSubtopic(qs,{...s,area:a.id,level},{admitted:m}).distinct===8,'Subtopic quota');}
  return {authority:'NATIVE_EXCLUSIVE_REVIEW_COMPLETE_PENDING_PUBLICATION',records,new_pass:0,scope:'MAT-ARIT-01'};
 }
+
+export function prepareExclusivePublication({admission=JSON.parse(read('qa/certification/verified-checks.json')).exclusive_admissions,bank=operationsExamCandidates,receipt=JSON.parse(read(ref)),reader=read}={}){
+ const reviewed=reviewExclusiveOperations({bank,receipt,reader});
+ need(admission?.schema===1&&admission.authority==='NATIVE_EXCLUSIVE_ACTIVATION_PENDING_PUBLICATION'&&admission.repository==='c2melendez/academia-paa-phuma'&&admission.scope==='MAT-ARIT-01'&&admission.criteria_revision==='7.10'&&admission.new_pass===0,'Admission authority');
+ need(blob(reader('qa/certification/operations-exam-individual-review.json'))===admission.source_review_blob&&blob(reader(ref))===admission.source_h_blob,'Admission source drift');
+ need(admission.records.length===24&&new Set(admission.records.map(r=>r.id)).size===24,'Incomplete decisions');
+ const byId=new Map(admission.records.map(r=>[r.id,r])),items=reviewed.records.map(r=>{
+  const d=byId.get(r.id),q=bank.find(q=>q.id===r.id);
+  need(d&&d.decision==='ACTIVATION_APPROVED_PENDING_PUBLICATION'&&d.bank_role==='simulacro'&&d.reviewed_visible_hash===sha(JSON.stringify(q))&&d.oracle_status==='VERIFIED'&&d.teacher_status==='PENDING'&&d.empirical_status==='NOT_RUN','Invalid individual decision '+r.id);
+  return r;
+ });
+ // No final semantic receipt yet. The reviewed partial bank may be projected
+ // without eligibility; the complete selector must still require 1800 PASS.
+ return {authority:'NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION_PENDING',bank:items.map(r=>r.live),admissions:[],records:items,semantic_pass:0,full_exam_enabled:false};
+}
