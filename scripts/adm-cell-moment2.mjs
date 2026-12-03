@@ -9,10 +9,12 @@ import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js'
 import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
 const expectedPlay='ba1efbd4f187cfd67e64873f75095a7e6e8fc8dc';
 export function observeCellMoment2(play){
- const r3=play.revision==='CELL_R3_COMBINED_CANDIDATE';
+ const nativeR3=play.revision==='CELL_R3_NATIVE_CANDIDATE';
+ const r3=nativeR3||play.revision==='CELL_R3_COMBINED_CANDIDATE';
  const r2=r3||play.revision==='CELL_R2_COMBINED_CANDIDATE';
- assert.equal(play.checkout,r3?'fdc30ac267e24924de5e67f35840509b388c8ebf':r2?'dcfeee508706b0bd93e64f2aca8653050b24a137':expectedPlay,'unexpected Play checkout');
- if(r2)assert.equal(play.successor_checkout,r3?'a15ed8b84d79424fbae9be9e66ad263245395c81':'bed9a52f215302cf0279bafc1bc630eef34020b8','unexpected successor checkout');
+ assert.equal(play.checkout,nativeR3?'e6a618cc4880362b09589b3882ba45ff194e829d':r3?'fdc30ac267e24924de5e67f35840509b388c8ebf':r2?'dcfeee508706b0bd93e64f2aca8653050b24a137':expectedPlay,'unexpected Play checkout');
+ if(nativeR3)assert.equal(play.successor_checkout,undefined,'native R3 must not claim synthetic overlay');
+ else if(r2)assert.equal(play.successor_checkout,r3?'a15ed8b84d79424fbae9be9e66ad263245395c81':'bed9a52f215302cf0279bafc1bc630eef34020b8','unexpected successor checkout');
  assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');
  assert.equal(play.cell.length,450);
  assert.equal(new Set(play.cell.map(q=>q.id)).size,450);
