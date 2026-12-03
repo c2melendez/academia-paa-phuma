@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {BANK} from '../data/questionBank.js';
 import {stimulusKey} from '../src/certification/identity.js';
 const pilot=JSON.parse(readFileSync(new URL('../qa/stem/arithmetic-pilot.json',import.meta.url),'utf8'));
@@ -35,6 +36,8 @@ test('STEM-02: independent exact rational oracle on frozen QA-only interdiscipli
   const [n,d]=c.expected.split('/').map(BigInt);
   assert.notEqual(solve(c.stimulus),canonical(n+d,d));
   assert.ok(!ids.has(c.id));assert.ok(!live.has(stimulusKey({prompt:c.stimulus})));
+  // QA-only frozen source identity; no native bank content hash or answer in the receipt.
+  console.log("STEM_PILOT_ID "+JSON.stringify({schema:1,id:c.id,content_hash:c.content_hash,stimulus_sha256:createHash("sha256").update(c.stimulus,"utf8").digest("hex"),oracle:"SIM_BIGINT_RATIONAL_V1",checks:["exact_oracle","wrong_operator_rejected","wrong_answer_rejected","excluded_from_bank"],certification_transfer:false}));
  }
 });
 
