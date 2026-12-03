@@ -20,6 +20,7 @@ export function prepareStudyC09Publication({admission=readNativeAdmissionSegment
  need(s.checkout==='4596b8b43f566c2d3fa979d178d3fd15330b2587'&&s.run===47056031433&&s.validate_job===144079499711&&s.validate_conclusion==='success'&&s.tests===194,'Study review provenance');
  need(Object.keys(s.git_blob_dependencies).sort().join('|')===pins.slice().sort().join('|'),'review pin coverage');
  for(const p of pins)need(blob(reader(p))===s.git_blob_dependencies[p],'stale Study review '+p);
+ need(a.base_ledger?.path==='qa/certification/verified-checks.json'&&blob(reader(a.base_ledger.path))===a.base_ledger.git_blob,'Study base ledger provenance');
  const review=reviewExecutedStudy({reader}),byId=new Map(a.records.map(r=>[r.id,r]));
  need(a.records.length===45&&byId.size===45,'Study decision cohort');
  const successors=review.records.map(r=>{
@@ -42,8 +43,24 @@ export function prepareStudyC09Publication({admission=readNativeAdmissionSegment
   need(m.complete&&m.distinct===50&&m.forms.length===5&&m.forms.every(f=>f.length===10),'Study capacity');
   return {level,objectives,forms:m.forms.length,distinct:m.distinct};
  });
- // A future production receipt is a separate exact adjudication. Fail closed
- // rather than silently interpret an unknown receipt schema.
- need(a.publication===null,'Study publication receipt requires explicit reconciliation');
- return {authority:'NATIVE_STUDY_C09_PROJECTION_PENDING_PUBLICATION',bank,capacity,retained:keep.map(q=>({id:q.id,content_hash:digest(q)})),held:held.map(q=>({id:q.id,content_hash:digest(q)})),successors:successors.map(r=>({id:r.id,reviewed_content_hash:r.reviewed_content_hash,content_hash:r.content_hash,bank_role:'estudio',oracle_status:'VERIFIED',semantic_status:'REVIEW'})),historical_admissions:150,new_pass:0};
+ const admissions=reconcileStudyC09Publication(successors,a.publication,reader);
+ const publishedById=new Map(admissions.map(r=>[r.id,r]));
+ return {authority:admissions.length?'NATIVE_STUDY_C09_PROJECTION_PUBLISHED':'NATIVE_STUDY_C09_PROJECTION_PENDING_PUBLICATION',bank,capacity,retained:keep.map(q=>({id:q.id,content_hash:digest(q)})),held:held.map(q=>({id:q.id,content_hash:digest(q)})),successors:successors.map(r=>({id:r.id,reviewed_content_hash:r.reviewed_content_hash,content_hash:r.content_hash,bank_role:'estudio',oracle_status:'VERIFIED',semantic_status:publishedById.has(r.id)?'PASS_SEMANTIC':'REVIEW'})),admissions,historical_admissions:150,active_study_semantic_pass:keep.length+admissions.length,new_pass:admissions.length};
+}
+// Native publication uses the same exact-checkout evidence rule as Sim.
+// Tests may exercise this function, but an actual receipt is only written
+// after observing successful push CI and Render LIVE for the same commit.
+export function reconcileStudyC09Publication(items,p,reader=read){
+ if(p===null)return [];
+ need(p?.authority==='E1_NATIVE_STUDY_C09_PUBLICATION'&&p.repository==='c2melendez/academia-paa-phuma'&&/^[a-f0-9]{40}$/.test(p.checkout??'')&&p.ci?.checkout===p.checkout&&p.ci.event==='push'&&p.ci.conclusion==='success'&&Number.isSafeInteger(p.ci.run)&&p.ci.run>0&&Number.isSafeInteger(p.ci.validate_job)&&p.ci.validate_job>0&&Number.isSafeInteger(p.ci.browser_job)&&p.ci.browser_job>0&&p.render?.checkout===p.checkout&&p.render.status==='live'&&/^dep-[a-z0-9]+$/.test(p.render.id??''),'Invalid Study publication provenance');
+ const required=[...pins,'qa/certification/operations-study-c09-admission.mjs','qa/certification/native-admission-segment.mjs','scripts/publish-study-c09.mjs','scripts/audit-operations-study-c09-publication.mjs','package.json','scripts/build-current.mjs','scripts/publish-r128.mjs','src/main.js','src/feedback.js','src/certification/identity.js','src/certification/freshExam.js'];
+ need(Object.keys(p.git_blob_dependencies??{}).sort().join('|')===required.slice().sort().join('|'),'Incomplete Study publication dependencies');
+ for(const path of required)need(blob(reader(path))===p.git_blob_dependencies[path],'Stale Study publication dependency '+path);
+ need(items.length===45&&Array.isArray(p.records)&&p.records.length===45&&new Set(p.records.map(r=>r.id)).size===45,'Incomplete Study published cohort');
+ const observed=new Map(p.records.map(r=>[r.id,r]));
+ return items.map(r=>{
+  const o=observed.get(r.id);
+  need(o&&o.content_hash===r.content_hash&&o.level===r.live.level&&o.bank_role==='estudio'&&o.study_paths===1&&o.fixture_only===false&&r.oracle_status==='VERIFIED'&&[...'ABCDEFGH'].every(k=>r.criteria[k]?.status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3&&r.criteria[k].score<=4),'Study published identity or adjudication mismatch '+r.id);
+  return {id:r.id,content_hash:r.content_hash,bank_role:'estudio',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:r.criteria,teacher_status:r.teacher_status,empirical_status:r.empirical_status,publication:{checkout:p.checkout,ci_run:p.ci.run,render_deploy:p.render.id}};
+ });
 }
