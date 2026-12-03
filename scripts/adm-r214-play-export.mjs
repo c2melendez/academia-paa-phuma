@@ -13,6 +13,8 @@ import {REVIEW_CANDIDATE_ROUTES} from '../src/lib/rdg/reading-cell-candidates.ts
 import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
 const current=process.env.ADM_CELL_MOMENT2==='1';
 const r3=current&&process.env.ADM_CELL_R3==='1';
+const nativeR3=r3&&process.env.ADM_CELL_NATIVE_R3==='1';
+if(nativeR3)assert.equal(process.env.ADM_CELL_SUCCESSOR_SHA,undefined,'native checkout must not claim overlay');
 const r2=current&&(process.env.ADM_CELL_R2==='1'||r3);
 const ce=current?await import('../src/lib/science-cell-ce01-classification.ts'):null;
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
@@ -93,4 +95,4 @@ if(current){
 }
 
 assert.ok([...math,...cell,...reserved].every(r=>r.fields.length));
-console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved,...(r2?{revision:r3?'CELL_R3_COMBINED_CANDIDATE':'CELL_R2_COMBINED_CANDIDATE',successor_checkout:process.env.ADM_CELL_SUCCESSOR_SHA}: {})}));
+console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved,...(r2?{revision:nativeR3?'CELL_R3_NATIVE_CANDIDATE':r3?'CELL_R3_COMBINED_CANDIDATE':'CELL_R2_COMBINED_CANDIDATE',...(nativeR3?{}:{successor_checkout:process.env.ADM_CELL_SUCCESSOR_SHA})}: {})}));
