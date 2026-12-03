@@ -14,6 +14,7 @@ import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
+import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -64,6 +65,11 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  const proportions=reconcileProportionsPublication(liveBank);
  const all=[...published.records,...proportions.records];if(new Set(all.map(r=>r.id)).size!==all.length)throw Error('duplicate native admission');
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
+ if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
+  const build=await import('../dist/data/contractualPublished.js');
+  continuity.exclusive_publication=exclusiveObservation(report.checkout,build);
+  console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
+ }
  continuity.macro.active_inventory=published.inventory;
  continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
  continuity.macro.published_pending_admission=continuity.published_native_admissions.activated-continuity.published_native_admissions.semantic_pass;
