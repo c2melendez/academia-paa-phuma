@@ -422,10 +422,12 @@ export function readSuccessorReview(data=JSON.parse(readFileSync(successorFile))
  const s=data.source;
  if(data.authority!=='INDIVIDUAL_SUCCESSOR_REVIEW_NO_PASS'||s.checkout!=='5aa50b6d843d108a5f570dacfd70c65a38dbeb96'||s.run!==46757607793||s.job!==143037350418||s.conclusion!=='success'||data.records.length!==17||new Set(data.records.map(r=>r.id)).size!==17||Object.keys(s.dependencies).length!==40)throw Error('invalid R125 provenance');
  // R121 exercised legacy generateExam/nextStudy and not the isolated strict
- // selector. All other captured browser inputs remain pinned. Invalidate if
- // any imports/reference to freshExam appears in those pinned inputs.
- const excluded='src/certification/freshExam.js';
- const relevant=Object.entries(s.dependencies).filter(([p])=>p!==excluded);
+ // selector.  The later OP-R3 candidate source is likewise not consumed by
+ // this editorial successor cohort.  Keep both exclusions explicit: every
+ // remaining browser input stays pinned, and a freshExam reference in one of
+ // those inputs still invalidates the receipt.
+ const excluded=new Set(['src/certification/freshExam.js','data/operationsR3Candidates.js']);
+ const relevant=Object.entries(s.dependencies).filter(([p])=>!excluded.has(p));
  const current=relevant.every(([p,h])=>{const bytes=read(p);return blob(bytes)===h&&!bytes.toString('utf8').includes('freshExam.js');});
  return {data,rows:new Map(data.records.map(r=>[r.id,r])),current};
 }
