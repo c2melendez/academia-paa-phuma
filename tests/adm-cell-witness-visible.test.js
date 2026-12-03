@@ -157,6 +157,17 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  const native=projectDossiers(idx,bank,[],dep,{includeR128GH:false});
  const by=new Map(bank.map(q=>[q.id,q]));
  const evidencePath='tests/adm-cell-witness-visible.test.js',source_sha256=sha(readFileSync(evidencePath));
+ const routePath='qa/certification/evidence/ADM-cell-exam-local-browser.json';
+ const route=JSON.parse(readFileSync(routePath));
+ assert.equal(route.authority,'LOCAL_CELL_EXAM_BROWSER_OBSERVATION_NO_PASS');
+ assert.equal(route.checkout,'b29e39a88653fb1e9d41dee1b03203c8bf7d16b6');
+ assert.equal(route.forms,15);
+ assert.equal(route.semantic_pass,0);
+ const routeRows=new Map(route.records.map(row=>[row.id,row]));
+ assert.equal(routeRows.size,18);
+ assert.equal(route.records.length,18);
+ for(const [path,expected] of Object.entries(route.git_blobs))
+  assert.equal(blob(readFileSync(path)),expected,'stale local route observation '+path);
  const rows=native.records.map(d=>{
   const q=by.get(d.id),n=Number(q.id.split('-').at(-1))-1,[objective,answer,contrast,depth]=reviews[q.level][n],w=witness.get(q.id);
   assert.equal(q.objective,objective);assert.equal(w.expected_answer,q.options[q.correct]);assert.equal(q.bankRole,'simulacro');
@@ -171,7 +182,12 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
   d.criteria.E=full(answer+' '+contrast+'; vinculación de retroalimentación comprobada en CI 47127010175.');
   d.criteria.F=full(depth+' Calibración cualitativa, no psicométrica.');
   d.criteria.G={status:'PARTIAL',score:null,reason:'CI bilateral 47127009962: sin señales en el alcance candidato observado. Falta conciliación de exclusividad material con la proyección final vigente de Play.',evidence:[receipt,{run:47127009962,job:144326080262,play_checkout:'ba1efbd4f187cfd67e64873f75095a7e6e8fc8dc'}]};
-  d.criteria.H={status:'MISSING',score:null,reason:'No hay recorrido real por estas 18 identidades en selector contractual de prueba; no se traslada H de Operaciones.',evidence:[]};
+  const observed=routeRows.get(q.id);
+  assert.equal(observed?.visible_sha,sha(JSON.stringify(q)));
+  assert.equal(observed.level,q.level);
+  assert.equal(observed.fixture_only,true);
+  assert.ok(Number.isInteger(observed.form)&&observed.form>=0&&observed.form<5);
+  d.criteria.H={status:'PARTIAL',score:null,reason:'Recorrido local del selector contractual con estímulo visible, teclado, estado ARIA y reanudación. Pendiente decisión nativa H.',evidence:[{source_ref:routePath,source_sha256:sha(readFileSync(routePath)),checkout:route.checkout,visible_hash:observed.visible_sha,form:observed.form,fixture_only:true}]};
   return {...d,...decideNativeDossier(d),bank_role:'simulacro'};
  });
  assert.equal(rows.length,18);assert.ok(rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='GH'&&r.criteria.B.oracle_status==='VERIFIED'));
