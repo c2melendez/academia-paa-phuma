@@ -121,6 +121,17 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-operations-exam-play-export.mjs > ../play-operations-exam.json
           cd ..
           node scripts/adm-operations-exam-bilateral.mjs play-operations-exam.json operations-exam-g.json
+      - name: Reconcile R5 review and all three Operations banks at candidate SHA
+        run: |
+          cp scripts/adm-operations-r5-play-export.mjs play-reference/scripts/adm-operations-r5-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin e839225b0e525dec5263496b4afd9d66e6c99278
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../play-operations-r5.json
+          cd ..
+          node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -137,4 +148,5 @@ jobs:
             r187-result.json
             r214-result.json
             operations-exam-g.json
+            operations-r5-exclusivity.json
           if-no-files-found: error
