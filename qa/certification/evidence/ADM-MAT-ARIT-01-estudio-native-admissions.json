@@ -428,6 +428,401 @@
       "empirical_status": "NOT_RUN"
     }
   ],
-  "publication": null,
+  "publication": {
+    "authority": "E1_NATIVE_STUDY_C09_PUBLICATION",
+    "repository": "c2melendez/academia-paa-phuma",
+    "checkout": "3ea92cbbec02558a7bd6f5e371e8e9df814fb2e5",
+    "ci": {
+      "checkout": "3ea92cbbec02558a7bd6f5e371e8e9df814fb2e5",
+      "event": "push",
+      "conclusion": "success",
+      "run": 47061921490,
+      "validate_job": 144099264007,
+      "browser_job": 144099263551
+    },
+    "render": {
+      "checkout": "3ea92cbbec02558a7bd6f5e371e8e9df814fb2e5",
+      "status": "live",
+      "id": "dep-dc8i0n49v7es73dt4p1g"
+    },
+    "git_blob_dependencies": {
+      "qa/certification/operations-study-c09-executed-review.mjs": "1b4cb13beda101e93439ae6e5b5c957dd0ad88c3",
+      "qa/certification/evidence/ADM-MAT-ARIT-01-estudio-C09-executed-review.json": "91ce363d95921bb1d24616fb8ccc56fb8301e371",
+      "tests/adm-operations-study-c09-executed-review.test.js": "5d0b3b79e7b87501d4d1f980462a28ec0bee1988",
+      "qa/certification/operations-study-c09-admission.mjs": "d6f8980e1306642bb92c10b0b3db06a9c913e80c",
+      "qa/certification/native-admission-segment.mjs": "77f78cd0e55f22ddfa891bd02d5e5f7edf4d9045",
+      "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+      "scripts/audit-operations-study-c09-publication.mjs": "7de1c0cc39c3e50cd3948807b107e119c9fff2bb",
+      "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+      "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+      "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+      "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+      "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+      "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462",
+      "src/certification/freshExam.js": "7a5460bcb2693d281a3e0ee84eaaeae44775e5c8"
+    },
+    "records": [
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-1",
+        "content_hash": "3eaeef51e54cd7dbb6c83ec9199768b667eb724647c1a37c770c7b97aa2065cd",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-2",
+        "content_hash": "5f296993c2aa05cc164e209256e9f198445ef06a9bfc349aad00203f9236968e",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-3",
+        "content_hash": "e83da63a83ed8740d26473aa7fc215959ab53379954c87764747f4a7abebe8f9",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-4",
+        "content_hash": "a6e53ac77579b535386b1db4f55116fb7ff854ecd4bab9a78edc9e7216353af3",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-5",
+        "content_hash": "c20acffa071e77409e82cae2d235d07b3197a632134523711a2985fd2d1dae9e",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-1",
+        "content_hash": "8eca8985310144ae5851a3d9b1915e3d8fb6a186ba2b704b7d5b1e9d319ccda9",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-2",
+        "content_hash": "cabc001a56b62ac81191007c3fd1732445a41668dd84bdd3a58e3902cbe38c03",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-3",
+        "content_hash": "69573ce6d0ef2fe45f8a5ed0f4bbbffa82158051cdc8d5746ae39bbcae641de9",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-4",
+        "content_hash": "4cbd0aeb2c1aad01eed4bd4d318d9e4c0f57b26768bb665421d8aefe86cdd708",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-5",
+        "content_hash": "557dc485a2500f2271b2070b76749ce550a31d8bfc4d54134d69378af3d07a21",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-1",
+        "content_hash": "09cce001d0116d86b41f039ee76899711bd81e4cbf9145b73fe06b64c8239896",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-2",
+        "content_hash": "4ba66bdca350b3f1bdac588781df648abbc36af82311dc44f493d85c81bd9290",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-3",
+        "content_hash": "fa73a7ff3f770984a387f080fa2edc7ab949048b3e8a498c85bc23b361849d43",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-4",
+        "content_hash": "0d39c5cd7361d60fb3e7c18fae07ebf196ae91f4c86c5164a0c3eb5c6002ac17",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-5",
+        "content_hash": "ef8041ed09e1309c15b3e5309702f2e476f2b5006a8169f17c4dfe31d14dd30b",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-1",
+        "content_hash": "e7b98bac5373b2d4e0a3de535e899e72fccbaa3f395692cf2e6c8ff68f18503b",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-2",
+        "content_hash": "dccbd3f00cad89e9dceaf0ffc3af004b99e6afb561ddfbff08d291c2dc79557c",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-3",
+        "content_hash": "df8ae6c7902bfba839598b8e7f5936c71bda919e466b1afacc14b31b364304f6",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-4",
+        "content_hash": "8b038f55b3e53b45dd4470eb6f101f2452969231c91c0bc4955fc1b705d6bd1d",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-5",
+        "content_hash": "1f7571b5c7c7457c4f11054ce47d92bef691d00cf115dd48925f83f1a001fce2",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-1",
+        "content_hash": "8be04d1947a6205283c246805737ffd286788271f12101fa52ff79d2dc18ad90",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-2",
+        "content_hash": "306684a72282196fc7ded8489e3a403f7920dd828866af141b4fcdc505bb234d",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-3",
+        "content_hash": "f1126b8106337411b952038d2ce72d9073aba599957a6809dc3842a90a575ad7",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-4",
+        "content_hash": "f3855c8f7303ba078c6ad90545aca899ae56521de70dbd121ec22fa075754bf4",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-5",
+        "content_hash": "463be9fdb1bff0a62569d6796918c217c2a4ee0f9ecba4aee1006cd3bf3a0272",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-1",
+        "content_hash": "a7307bce0543242b7234081aa1581f73aaf19c389cf33021d484b097443af464",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-2",
+        "content_hash": "61ca838931b35245f4e06da8210faed983a79eae1f623bb14e586fe792bd5ae6",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-3",
+        "content_hash": "65a82c9974111710ac9b67dd2c5a3d2d9368a0cb2dbca58142b2a4eee686762d",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-4",
+        "content_hash": "de7aabda13c17f722b98eba59dbf11776c0d12f960aa0f869fdbbb36b247db22",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-5",
+        "content_hash": "0008c3f4814e2ea1717b7c22a483bb1a76c828e93c475ade35d3c35d7273133f",
+        "level": "basico",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-1",
+        "content_hash": "bc87ae9a9191833ef706c592e40af1b043067b63953ae20bcd85e741c6bf1b6a",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-2",
+        "content_hash": "3f9bc97b9072128f9493b886724b59a0689b77061cf190d2987b1ae26c080cf6",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-3",
+        "content_hash": "771a3fa8ee01102727aca058be802ad35fc5757fd8daae2c030e82c42bfcfd83",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-4",
+        "content_hash": "ebb762df575a63aa5f252b03e94a0fc5a39268e588169b4d0ec69500aaae010d",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-5",
+        "content_hash": "9741e5583d879d9f65fa3b20c662371fa630714e905ba260a753d61c8e24b269",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-1",
+        "content_hash": "c45157023d9d9fcf9b5538440495eb767bf52442dc9aa226c8d4c424e6dcde0d",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-2",
+        "content_hash": "116d9a88bae8935b58466e47ece370c5341c06efb972f4ac242bc3dfa92fde3e",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-3",
+        "content_hash": "e1845d277b5b21aeddc2c0645157d3669a2b47b1a4b1477b3427deb803e33e12",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-4",
+        "content_hash": "a218b636a32bfffce409eab2c94d022d2b16666c726498e5a3e5b71e16edf260",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-5",
+        "content_hash": "e249befc93286788187d88dd917b8247e62735195ed849837a0b08dd4a00869b",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-1",
+        "content_hash": "56c5e446e696fcac2f9095bbb7211fb66375e24151754a633b5d27944952b0a0",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-2",
+        "content_hash": "b6ab1d500fd74931128c0a2938a1c2a8195349a0f842ecb0cd6bf7d4488b4500",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-3",
+        "content_hash": "bd01c6cdf16fe2eac8e5446cc77d3cc6618b8cca6c908a77777dec743870358d",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-4",
+        "content_hash": "29e40143c163ca207cfcc385ee0c6e73eeac82e0f7ab5ff4b91c8e02a6ecba5e",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-5",
+        "content_hash": "c321c3f1efd7b652cca6c0f2b06fd5b5d01fc34f341836f27b7ed5c20a086f05",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "study_paths": 1,
+        "fixture_only": false
+      }
+    ]
+  },
   "new_pass": 0
 }
