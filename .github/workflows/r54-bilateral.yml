@@ -134,6 +134,16 @@ jobs:
           node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
       - name: Screen Study C09 successors and map native exclusive Sim objectives
         run: node scripts/adm-operations-study-c09-bilateral.mjs play-operations-r5.json operations-study-c09-result.json
+      - name: Moment 1 Cell candidate preflight (proposal branch only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-168-propuesta'
+        run: node scripts/adm-cell-moment1.mjs play-r214.json cell-moment1.json
+      - name: Preserve Cell proposal evidence
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-168-propuesta'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cell-moment1
+          path: cell-moment1.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
