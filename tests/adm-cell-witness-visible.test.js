@@ -104,3 +104,82 @@ test('all 168 authored causal explanations remain attached to their visible opti
  }
  console.log('ADM_CELL_E_BINDING '+JSON.stringify({ids:168,option_paths:672,wrong_option_paths:504,mutants:336,authority:'AUTHORING_AND_RENDERER_BINDING_SUBCHECK_ONLY',new_pass:0}));
 });
+
+test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F and explicit G/H limits',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {createHash}=await import('node:crypto');
+ const {buildIndex,digest,fingerprint}=await import('../qa/certification/incremental-index.mjs');
+ const {projectDossiers}=await import('../qa/certification/adjudication.mjs');
+ const {decideNativeDossier}=await import('../qa/certification/native-dossier-gate.mjs');
+ const {checkDependencies}=await import('../qa/certification/check-provenance.mjs');
+ const {auditIdentities}=await import('../src/certification/identity.js');
+ const {allocateExclusiveSubtopic}=await import('../src/certification/exclusiveSubtopic.js');
+ const sha=b=>createHash('sha256').update(b).digest('hex'),blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ const pins={
+  'data/cellExamDesigns.js':'43fdc7eebce3f4bd1313f219e58af49c47f92b8d',
+  'data/cellCandidates.js':'f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2',
+  'qa/certification/cell-proposed-witness.mjs':'f08faa186cea5e948f4e399ac83b365d5d18f8fd',
+  'qa/certification/native-dossier-gate.mjs':'c0d21d330514eeae4da1e9c559e5504b2794df6b',
+  'qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json':'b26b3e523c7f1bae63496100a7c8799870192a21'
+ };
+ for(const [p,pin] of Object.entries(pins))assert.equal(blob(readFileSync(p)),pin,'stale review dependency '+p);
+ const c=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json'));
+ const scope=c.areas.find(a=>a.id==='naturales').subtopics.find(s=>s.subtopic==='Célula');
+ assert.equal(scope.total,18);assert.equal(scope.per_level,6);
+ const witness=new Map(verifyCellProposedWitness(all).map(w=>[w.id,w]));
+ const reviews={
+  basico:[
+   ['CE-01','Distingue niveles de organización por delimitación, citoplasma y metabolismo.','Tejido es conjunto; ADN es molécula; saco membranoso aislado es componente subcelular.','Reconocimiento directo de unidad celular.'],
+   ['CE-01','Virus acelular depende de maquinaria hospedera; bacteria viable tiene organización celular.','Virus no se divide ni tiene ribosomas; bacteria sí contiene ribosomas y ADN.','Comparación directa de rasgos diagnósticos.'],
+   ['CE-02','La bacteria típica carece de núcleo delimitado, no de material genético, ribosomas ni membrana.','Los tres distractores eliminan componentes celulares básicos.','Identificar rasgo no universal.'],
+   ['CE-03','La ruta secretora se inicia en ribosomas asociados a RER, continúa por Golgi y vesículas.','Los órdenes incorrectos adelantan clasificación o entrega a la síntesis, o invierten retículo y Golgi.','Relacionar cuatro etapas conocidas; secuencia conceptual directa, no cálculo.'],
+   ['CE-03','Celulosa exterior aporta soporte; bicapa interior controla el paso selectivo.','Intercambiar funciones confunde pared y membrana; traducción, almacenamiento y núcleo no son esas cubiertas.','Asociar dos estructuras rotuladas con funciones.'],
+   ['CE-04','Modelos típicos de hoja y epitelio tienen membrana y mitocondrias.','Cada distractor incluye pared de celulosa o cloroplastos ausentes en modelo animal.','Reconocer rasgos compartidos en modelos típicos.']
+  ],
+  intermedio:[
+   ['CE-01','Se observa división y conservación de marcas: linaje desde células iniciales.','La marca rastrea y no crea células; color no implica tejido; no demuestra pérdida universal de organización.','Inferir postulado mediante dos evidencias concordantes.'],
+   ['CE-02','M y P tienen nucleoide; N tiene envoltura nuclear, sin depender del tamaño.','Las agrupaciones alternativas contradicen nucleoide o envoltura; ADN es común.','Integrar tres registros e ignorar distractor tamaño.'],
+   ['CE-03','Medir cadenas nuevas distingue traducción; localizar carga retenida identifica etapa Golgi.','Cromosomas, pared, volumen, color, ADN y oxígeno no discriminan directamente ambas causas.','Seleccionar par de mediciones para separar hipótesis.'],
+   ['CE-03','La resistencia evalúa pared y flujo selectivo evalúa membrana.','Ribosomas y diámetro nuclear son ajenos; forma previa no mide efecto posterior.','Elegir plan con dos variables funcionales.'],
+   ['CE-04','Raíz con cubierta de celulosa es evidencia de origen vegetal sin pigmentos.','Ribosomas, respiración y ADN son compartidos; no sustentan por sí solos el origen.','Rebatir inferencia mediante evidencia diagnóstica.'],
+   ['CE-04','Raíz y músculo poseen mitocondrias; pared vegetal diferencia raíz.','Plantas respiran; pared no sustituye membrana; ausencia de cloroplastos no implica origen animal.','Comparar registros y descartar generalizaciones.']
+  ],
+  avanzado:[
+   ['CE-01','Viabilidad comparable antes y durante medición discrimina destrucción celular como confusor del bloqueo de traducción.','Genoma inicial y tamaño no prueban viabilidad; variar temperatura y nutrientes añade confusores.','Control causal con mediciones temporales y alternativa explicativa.'],
+   ['CE-02','La tinción negativa no demuestra ausencia de envoltura; localizar ADN y determinar presencia o ausencia discrimina tipos.','Marcador negativo, ADN y ribosomas no justifican las tres clasificaciones absolutas propuestas.','Evaluar insuficiencia de observación y prueba discriminante sin presuponer resultado.'],
+   ['CE-03','La carga ya sintetizada y clasificada no llega a superficie: falla entrega, no fabricación de nuevas cadenas.','Restaurar traducción no garantiza liberar carga; acumulación contradice entrega; pérdida de ADN no está demostrada.','Predecir resultado de restaurar una etapa diferente de la afectada.'],
+   ['CE-03','Control 60+20=80; tratamiento 25+20=45; descenso 35 mitocondrial con fijación conservada.','ATP no desaparece, otras vías no disminuyen y el registro no muestra caída a cero de fijación.','Integrar balance de dos vías y variable conservada.'],
+   ['CE-04','Rehidratar A puede restaurar turgencia; restaurar transportador B puede recuperar flujo con paredes intactas.','No hay lesión de pared; rehidratar no restaura todo transporte ni crea cloroplastos; B no perdió firmeza.','Doble intervención sobre mecanismos separados, predicción condicional.'],
+   ['CE-04','Sin luz cae fijación fotosintética de hoja; respiración puede persistir en ambos tejidos con oxígeno y sustratos.','Pared no confiere fotosíntesis; ausencia de luz no elimina todo ATP ni núcleo.','Predecir efectos distintos en dos tejidos y procesos.']
+  ]
+ };
+ const dep=checkDependencies(),bank=cellExamCandidates,idx=buildIndex(bank,auditIdentities(bank),[],dep);
+ const native=projectDossiers(idx,bank,[],dep,{includeR128GH:false});
+ const by=new Map(bank.map(q=>[q.id,q]));
+ const evidencePath='tests/adm-cell-witness-visible.test.js',source_sha256=sha(readFileSync(evidencePath));
+ const rows=native.records.map(d=>{
+  const q=by.get(d.id),n=Number(q.id.split('-').at(-1))-1,[objective,answer,contrast,depth]=reviews[q.level][n],w=witness.get(q.id);
+  assert.equal(q.objective,objective);assert.equal(w.expected_answer,q.options[q.correct]);assert.equal(q.bankRole,'simulacro');
+  assert.equal(d.content_hash,digest(q));assert.equal(new Set(q.options).size,4);
+  assert.ok(q.optionExplanations[q.correct]===q.explanation&&q.options.every((_,j)=>q.optionExplanations[j]?.length>20));
+  const receipt={source_ref:evidencePath,source_sha256,content_hash:d.content_hash,visible_hash:sha(JSON.stringify(q)),check_hash:fingerprint(q),repository:native.repository,scope:'NATURALES-01',criteria_revision:'7.11',bank_role:'simulacro',review_head:'0affec6d02bfee53db9105c09ee9399758c26a23',review_run:47127010175,review_job:144326079993};
+  const full=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[receipt],...extra});
+  d.criteria.A=full('Guía UNAH PRE-U 2026 p. impresa 7, plan NATURALES-01-R205 '+objective+'; '+answer);
+  d.criteria.B=full(answer+' Testigo disciplinar de estímulo y alternativas fijados.',{oracle_status:'VERIFIED'});
+  d.criteria.C=full(contrast);
+  d.criteria.D=full('Estímulo autosuficiente y cuatro alternativas diferenciadas; '+answer);
+  d.criteria.E=full(answer+' '+contrast+'; vinculación de retroalimentación comprobada en CI 47127010175.');
+  d.criteria.F=full(depth+' Calibración cualitativa, no psicométrica.');
+  d.criteria.G={status:'PARTIAL',score:null,reason:'CI bilateral 47127009962: sin señales en el alcance candidato observado. Falta conciliación de exclusividad material con la proyección final vigente de Play.',evidence:[receipt,{run:47127009962,job:144326080262,play_checkout:'ba1efbd4f187cfd67e64873f75095a7e6e8fc8dc'}]};
+  d.criteria.H={status:'MISSING',score:null,reason:'No hay recorrido real por estas 18 identidades en selector contractual de prueba; no se traslada H de Operaciones.',evidence:[]};
+  return {...d,...decideNativeDossier(d),bank_role:'simulacro'};
+ });
+ assert.equal(rows.length,18);assert.ok(rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='GH'&&r.criteria.B.oracle_status==='VERIFIED'));
+ for(const level of c.levels){
+  const pool=bank.filter(q=>q.level===level);
+  const preview=allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level},{candidatePreview:true});
+  assert.equal(preview.distinct,6);assert.deepEqual(preview.forms.map(f=>f.length),[2,1,1,1,1]);assert.equal(preview.contractual,false);
+  assert.throws(()=>allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level}),/Déficit/);
+ }
+ console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:18,pending_H:18,new_pass:0}));
+});
