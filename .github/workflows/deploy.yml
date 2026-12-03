@@ -64,6 +64,17 @@ jobs:
           node scripts/audit-exclusive-controller-browser.mjs
           node scripts/audit-adm-r146-published-browser.mjs
           node scripts/audit-operations-study-c09-browser.mjs
+      - name: Verify Cell exclusive controller in real browser (isolated candidate)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-cell-exclusive-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        with:
+          name: adm-cell-exclusive-browser-h
+          path: reports/adm-cell-exclusive-browser.json
+          if-no-files-found: error
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
