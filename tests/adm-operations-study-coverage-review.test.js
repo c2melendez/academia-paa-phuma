@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {operationsStudyCoverageCandidates as bank} from '../data/operationsStudyCoverageCandidates.js';
+import {operationsStudyCoverageCandidates as bank} from '../qa/certification/operations-study-coverage-candidates.mjs';
 import {projectStudyCoverageReview} from '../qa/certification/operations-study-coverage-review.mjs';
 test('individual Study review binds 45 hashes, 135 causal values, independent B and explicit remaining criteria',()=>{
  const rows=projectStudyCoverageReview();
