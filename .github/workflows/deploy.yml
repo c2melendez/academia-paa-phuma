@@ -58,6 +58,7 @@ jobs:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: |
           node scripts/build-current.mjs
+          node scripts/audit-exclusive-partial-projection.mjs
           node scripts/audit-scoring-browser.mjs
           node scripts/audit-operations-exam-browser.mjs
           node scripts/audit-exclusive-controller-browser.mjs
