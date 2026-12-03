@@ -12,6 +12,7 @@ import {cellR212Repairs} from '../src/lib/science-cell-r212-c-repair.ts';
 import {REVIEW_CANDIDATE_ROUTES} from '../src/lib/rdg/reading-cell-candidates.ts';
 import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
 const current=process.env.ADM_CELL_MOMENT2==='1';
+const r2=current&&process.env.ADM_CELL_R2==='1';
 const ce=current?await import('../src/lib/science-cell-ce01-classification.ts'):null;
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 const fields=q=>[...new Set([q.prompt,q.passage,q.question,[q.passage,q.question].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()))].map(fingerprintVisible);
@@ -28,6 +29,12 @@ const repairs=SCIENCE_LEVELS.flatMap(cellR212Repairs),byId=new Map(repairs.map(r
 assert.equal(byId.size,75);
 const classificationById=new Map(ce?SCIENCE_LEVELS.flatMap(ce.cellCE01ClassificationCandidates).map(r=>[r.id,r.successor]):[]);
 assert.equal(classificationById.size,current?9:0);
+if(r2){
+ const {cellCE01HeldRepair}=await import('../src/lib/science-cell-ce01-provider.ts');
+ const repaired=cellCE01HeldRepair();
+ assert.ok(classificationById.has(repaired.id));
+ classificationById.set(repaired.id,repaired.successor);
+}
 const cell=SCIENCE_LEVELS.flatMap(l=>[...cellR147Classification(l),...cellR177Quiz(l),...cellR177Construction(l)]).map(q=>row(byId.get(q.id)??classificationById.get(q.id)??q,'NATURALES-01',byId.has(q.id)?'REPAIRED_CANDIDATE':classificationById.has(q.id)?'CE01_SUCCESSOR':'RETAINED_CANDIDATE'));
 assert.equal(cell.length,450);assert.equal(new Set(cell.map(q=>q.id)).size,450);
 const reserved=REVIEW_CANDIDATE_ROUTES.filter(r=>r.id==='NATURALES-01').flatMap(r=>[...r.lessons,...r.transfer]).map(q=>row(q,'NATURALES-01','RESERVED'));
@@ -60,8 +67,17 @@ if(current){
  for(const task of route.lessons){assert.ok(discovery[task.id]);add({id:task.id+'-DISCOVERY',prompt:discovery[task.id][0]},'DISCOVERY');}
  lab.forEach((v,i)=>add({id:'CE-LAB-'+(i+1),prompt:v[1]},'GUIDED_APPLICATION'));
  foundation.forEach(v=>add({id:'CE-MAP-'+v.id,prompt:v.example},'FOUNDATION_EXAMPLE'));
- assert.equal(reserved.length,31);assert.equal(new Set(reserved.map(q=>q.id)).size,31);
+ assert.equal(reserved.length,31);
+ if(r2){
+  const {CELL_EXTRA_LESSONS}=await import('../src/lib/rdg/cell-review-r2.ts');
+  assert.equal(CELL_EXTRA_LESSONS.length,2);
+  CELL_EXTRA_LESSONS.forEach(q=>add(q,'R2_GUIDED_BRIDGE'));
+  const source=readFileSync('src/components/review/CellReviewR2.tsx','utf8');
+  const states=['ADN dentro de envoltura nuclear; membrana y ribosomas presentes.','ADN en nucleoide sin envoltura; membrana y ribosomas presentes.','Mayor volumen vacuolar; pared intacta.','Menor volumen vacuolar; pared intacta.'];
+  states.forEach((prompt,i)=>{assert.ok(source.includes(JSON.stringify(prompt)));add({id:'CE-R2-MODEL-'+i,prompt},'R2_MODEL_STATE');});
+ }
+ assert.equal(reserved.length,r2?37:31);assert.equal(new Set(reserved.map(q=>q.id)).size,reserved.length);
 }
 
 assert.ok([...math,...cell,...reserved].every(r=>r.fields.length));
-console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved}));
+console.log(JSON.stringify({authority:'FINGERPRINTS_ONLY_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),math,cell,reserved,...(r2?{revision:'CELL_R2_COMBINED_CANDIDATE',successor_checkout:process.env.ADM_CELL_SUCCESSOR_SHA}: {})}));
