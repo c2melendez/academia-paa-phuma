@@ -4,6 +4,11 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {BANK} from '../data/questionBank.js';
+import {candidateBank} from './phuma-pair-preventive-screen.mjs';
+import {projectR116} from '../data/disciplinaryR116Successors.js';
+import {prepareStudyC09Publication} from '../qa/certification/operations-study-c09-admission.mjs';
+import {prepareExclusivePublication} from '../qa/certification/exclusive-operations-admission.mjs';
+import {prepareProportions} from '../qa/certification/proportions-r183-admission.mjs';
 import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 import {compareFields} from './adm-operations-c09-current.mjs';
@@ -31,7 +36,7 @@ export function prepareCellProposal({play=null}={}){
  const legacy=BANK.filter(q=>q.area==='naturales'&&q.topic==='Biología'&&q.subtopic==='Célula');
  const legacyReview=legacy.map(q=>({id:q.id,hash:hash(q),level:q.level,scope_decision:/fase del ciclo|fase S|ciclo de Krebs|codones|traducción ribosomal|ósmosis/i.test(q.prompt)?'REVIEW_CURRICULAR_BOUNDARY':'REVIEW_HISTORICAL_NOT_TRANSFERRED'}));
  const projected=cohort.map(q=>row(q,q.bankRole.toUpperCase()));
- const oldRows=legacy.map(q=>row(q,'LEGACY'));
+ const oldRows=[...BANK.map(q=>row(q,'LEGACY')),...candidateBank().map(q=>row(q,'OTHER_CANDIDATE')),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116').map(q=>row(q,'R116')),...prepareStudyC09Publication().bank.map(q=>row(q,'ACTIVE_STUDY')),...prepareExclusivePublication().bank.map(q=>row(q,'ACTIVE_SIMULACRO')),...prepareProportions().records.map(q=>row(q.live,'ACTIVE_PROPORCIONES'))];
  if(play){
   assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');
   assert.equal(play.cell.length,450);assert.equal(play.cell.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
@@ -42,7 +47,7 @@ export function prepareCellProposal({play=null}={}){
   const signals=others.map(p=>compareFields(q,p)).filter(Boolean);
   return {id:q.id,hash:q.hash,role:cohort[i].bankRole,level:cohort[i].level,objective:cohort[i].objective,signals,decision:'REVIEW',oracle_status:'PENDING_INDEPENDENT',new_pass:0};
  });
- const summary={study:150,simulacro:18,legacy:legacy.length,play:play?.cell.length??null,repaso:play?.reserved.length??null,ids_with_signals:records.filter(r=>r.signals.length).length,exact_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.exact).length,0),near_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.near>=.45).length,0),new_pass:0};
+ const summary={study:150,simulacro:18,legacy:legacy.length,reference_rows:oldRows.length,play:play?.cell.length??null,repaso:play?.reserved.length??null,ids_with_signals:records.filter(r=>r.signals.length).length,exact_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.exact).length,0),near_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.near>=.45).length,0),new_pass:0};
  return {authority:'MOMENT_1_CONTENT_PROPOSAL_NO_PASS',scope:'NATURALES-01',coverage,legacyReview,records,summary,play_checkout:play?.checkout??null,limits:'Candidate inventory and lexical screening only. Full independent B, A–H, material exclusivity, C09 and published browser evidence required in moment 2. No shared-bank import or activation.'};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
