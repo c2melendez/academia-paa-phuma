@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {operationsExamCandidates} from '../../data/operationsExamCandidates.js';
 import {projectOperationsExamReview} from './operations-exam-review.mjs';
 import {digest} from './incremental-index.mjs';
+import {readNativeAdmissionSegment} from './native-admission-segment.mjs';
 import {allocateExclusiveSubtopic} from '../../src/certification/exclusiveSubtopic.js';
 import {BANK} from '../../data/questionBank.js';
 import {stimulusKey} from '../../src/certification/identity.js';
@@ -36,7 +37,7 @@ export function reviewExclusiveOperations({bank=operationsExamCandidates,receipt
  return {authority:'NATIVE_EXCLUSIVE_REVIEW_COMPLETE_PENDING_PUBLICATION',records,new_pass:0,scope:'MAT-ARIT-01'};
 }
 
-export function prepareExclusivePublication({admission=JSON.parse(read('qa/certification/verified-checks.json')).exclusive_admissions,bank=operationsExamCandidates,receipt=JSON.parse(read(ref)),reader=read}={}){
+export function prepareExclusivePublication({admission=readNativeAdmissionSegment('MAT-ARIT-01','simulacro'),bank=operationsExamCandidates,receipt=JSON.parse(read(ref)),reader=read}={}){
  const reviewed=reviewExclusiveOperations({bank,receipt,reader});
  need(admission?.schema===1&&admission.authority==='NATIVE_EXCLUSIVE_ACTIVATION_PENDING_PUBLICATION'&&admission.repository==='c2melendez/academia-paa-phuma'&&admission.scope==='MAT-ARIT-01'&&admission.criteria_revision==='7.10'&&admission.new_pass===0,'Admission authority');
  need(blob(reader('qa/certification/operations-exam-individual-review.json'))===admission.source_review_blob&&blob(reader(ref))===admission.source_h_blob,'Admission source drift');
@@ -59,7 +60,7 @@ export function prepareExclusivePublication({admission=JSON.parse(read('qa/certi
 export function reconcileExclusivePublication(items,proof,reader=read){
  if(!proof)return [];
  need(proof.authority==='E1_NATIVE_EXCLUSIVE_PARTIAL_PUBLICATION'&&proof.repository==='c2melendez/academia-paa-phuma'&&/^[0-9a-f]{40}$/.test(proof.checkout)&&proof.ci?.checkout===proof.checkout&&proof.ci.event==='push'&&proof.ci.conclusion==='success'&&Number.isSafeInteger(proof.ci.run)&&proof.ci.run>0&&Number.isSafeInteger(proof.ci.browser_job)&&proof.ci.browser_job>0&&Number.isSafeInteger(proof.ci.validate_job)&&proof.ci.validate_job>0&&proof.render?.checkout===proof.checkout&&proof.render.status==='live'&&/^dep-[a-z0-9]+$/.test(proof.render.id),'Invalid publication provenance');
- const required=[...paths,'qa/certification/exclusive-operations-admission.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/build-current.mjs','scripts/audit-exclusive-partial-projection.mjs','qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','qa/certification/operations-exam-review.mjs','qa/certification/operations-exam-oracle.mjs',ref,'qa/certification/operations-exam-individual-review.json'];
+ const required=[...paths,'qa/certification/exclusive-operations-admission.mjs','qa/certification/native-admission-segment.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/build-current.mjs','scripts/audit-exclusive-partial-projection.mjs','qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','qa/certification/operations-exam-review.mjs','qa/certification/operations-exam-oracle.mjs',ref,'qa/certification/operations-exam-individual-review.json'];
  need(Object.keys(proof.git_blob_dependencies??{}).sort().join('|')===required.slice().sort().join('|'),'Incomplete publication dependencies');
  for(const p of required)need(blob(reader(p))===proof.git_blob_dependencies[p],'Stale publication dependency '+p);
  need(proof.records.length===items.length&&new Set(proof.records.map(r=>r.id)).size===items.length,'Incomplete published identities');
