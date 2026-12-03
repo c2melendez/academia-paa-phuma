@@ -25,6 +25,8 @@ export function observeCellMoment2(play){
  assert.deepEqual(repasoCoverage,{RESERVED:8,DISCOVERY:4,GUIDED_APPLICATION:8,FOUNDATION_EXAMPLE:11,...(r2?{R2_GUIDED_BRIDGE:2,R2_MODEL_STATE:4}:{}),...(r3?{R3_DISCOVERY:4,R3_WORKED_EXAMPLE:4,R3_WORKED_STEP:13}:{})});
  const candidates=[...cellStudyCandidates,...cellExamCandidates],witness=verifyCellProposedWitness(candidates);
  const prior=prepareCellProposal({play});
+ assert.equal(prior.summary.play_successor_screen?.records.length,84,'missing symmetric successor observation');
+ assert.equal(prior.summary.play_successor_screen?.repaso,cellReservedCount(play.revision));
  const rows=prior.records.map((record,i)=>{
   const q=candidates[i],w=witness[i];
   assert.equal(record.id,q.id);assert.equal(w.id,q.id);

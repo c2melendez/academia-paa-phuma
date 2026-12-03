@@ -88,7 +88,7 @@ export function prepareCellProposal({play=null}={}){
  const summary={study:150,simulacro:18,legacy:legacy.length,reference_rows:oldRows.length,play:play?.cell.length??null,repaso:play?.reserved.length??null,ids_with_signals:records.filter(r=>r.signals.length).length,exact_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.exact).length,0),near_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.near>=.45).length,0),new_pass:0};
  // Moment 1 continues to accept its smaller historical export. Moment 2
  // supplies visible subdecisions and the complete 31-stimulus Repaso inventory.
- if(play?.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2)&&play.reserved.length===(play.revision==='CELL_R2_COMBINED_CANDIDATE'?37:31)){
+ if(play?.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2)&&play.reserved.length===cellReservedCount(play.revision)){
   const screen=screenPlayCellSuccessors(play,[...oldRows,...projected]);
   // Negative control on actual inputs: a reserved duplicate of the first
   // successor must be identified, never silently admitted.
