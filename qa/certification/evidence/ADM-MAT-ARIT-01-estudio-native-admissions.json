@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_STUDY_C09_ACTIVATION_PENDING_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "base_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  },
+  "review": {
+    "checkout": "4596b8b43f566c2d3fa979d178d3fd15330b2587",
+    "run": 47056031433,
+    "validate_job": 144079499711,
+    "validate_conclusion": "success",
+    "tests": 194,
+    "git_blob_dependencies": {
+      "qa/certification/operations-study-c09-executed-review.mjs": "1b4cb13beda101e93439ae6e5b5c957dd0ad88c3",
+      "qa/certification/evidence/ADM-MAT-ARIT-01-estudio-C09-executed-review.json": "91ce363d95921bb1d24616fb8ccc56fb8301e371",
+      "tests/adm-operations-study-c09-executed-review.test.js": "5d0b3b79e7b87501d4d1f980462a28ec0bee1988"
+    },
+    "limit": "Review validate job observed; integration and full candidate CI required before publication."
+  },
+  "records": [
+    {
+      "id": "adm-study-op-c09-avanzado-op-02-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "05b90af2f2d0a396e47612cac5a9e4173812306d0b90758b84b9433c966f608c",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-02-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "66a55f2e469a7be96488999fd401608964dfe6556194d1b59abdc604ffb1040b",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-02-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "150bbde1a4263afc56b7c32cf0602f4db53270ce0e0b63bacdbee6a93999ca2f",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-02-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "e6863aaa2c537a035c231d712a5dfb0e8f36983b29d1e8c93a0a042fba98a98a",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-02-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "cb555c4423e4bf161644ab3fca208fe10936b0559152f35de1ee6215ffc4c24c",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "613f3d52ef3d3ba79fbd62bb8e6fbdd9bc141e6db7b02bf888c491a6fb895333",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "6b9aaae26429aa87ed16b78d00ef1056849b268ef9e92b16339f196de83d4981",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "e4efe84311016007bba9e7b4dd516b3ba176b6382e92c0ca38e338c0a1d16dd5",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "065dddba6124f8623157d6976e651210465d293d3dbb2f7aeacde13d9af3e34f",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "4159879d67f5a141577d25b3f11f02b94279026ccd5a6b894205d2e4d7cf8323",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-04-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "0b415a84f638b841c7f787502c62342d5fc50420ff84aa0bb4194411e703043a",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-04-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "3f4fc833f71c90374e22eb5072e2a4f71a45d20f2c7c6bf8be2425a96c0417ce",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-04-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "cca426d15af05a9dce340de4286d10b9b3150584a077361e153953a5b5ee0284",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-04-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "bbb982fdfba6d827c540fba36d9a1060a993c1ab60058f050af34725c0034d0d",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-04-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "f15a5883689fdf23d5988585691a905b5ef7db8d1501b13cece7a01a2d5a6ef4",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-02-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "69d70d0b3921901506f2be36b29e803cba9dc289495b737d7734d76ab5901be8",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-02-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "386648a43730c043ede4ee23b5e182e4a0a1c63a3f7833d321e49595929bd139",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-02-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "54be8f65b2060c6d7784661b1da1aa415a23203e96cd8f7d245062e3002d207a",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-02-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "8f8695ccc5fa1855479f800bffa13cd8b6b0dfd255fffffb97596eb91887022f",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-02-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "464b407d3cca9e92757cc3028f07e5fffe0e47b6aea7a2920e5add6565f20cd0",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "2414e845723ace02bd8773c9e8130f32914438f52324bcccf6bb13b08ecf2427",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "606a2f9581c39261ceb85c3e0a87a37022bbc3ad5f054def43ab5ac362d4c644",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "5ee1f55a497bc306fa875f7c675d61c6d709e167bca40fda8c757929fcb32500",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "ab1b9d32ce6bd55fd283910764ebd5066984aa5cc814b53b3c67cbaef74ed4f9",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "05bcdb9d19c36cc045a2286c16ae8a6d69592242517125b8c9664d16fadb1d4d",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-04-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "a2cd81b838e03e304b17006e59a0e4ef0d224d6d275dc789e380f7b0ac14eefa",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-04-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "bdb081aa8d2c7d78bce20f0b12d0fa7e96dca49630cb48a5701a5dc947487719",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-04-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "778278f15f362e20d888962c584cab7cb85df3fc0bdf36d1ef45dce50562f285",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-04-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "1c006b99768e91ad3207c7b670befe978de2158f3335a40e40545e5194fe1bab",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-04-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "5c4cdbbe76c620e846fd5411925f41631d88616bb828a6b8ee1a6f38f03cdbcb",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-02-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "95502a0a64f92f195b76f99db532ecef952255d9b34fb1c9d333bf420e6b37e2",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-02-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "42935e0487c568e97498f18f4de244a5cfb3c9aafb6315bf2f21a76ec0d00eae",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-02-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "e94e5954e843a41a053271c99caf830ee609838f4c928b30acf87f4c8073cd28",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-02-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "04561ed619b158f2113ec4ef296a2609a7b975a37969c7819e0851403ef6ae66",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-02-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "99486ca69f3b2e70dc5c203f9328bee674a1954ee77a1578a375be52e5c282e5",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "3dd2792a35f99f7503e07b5bc1896d9c7aba0299842c87bb23a64f4359be1a43",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "052628ed488281fa56a22edb5a1b474c35ce85e0567969a2ac312712c45b3b80",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "93e781195342f87afac5144f33955de1fbbeedea791c0e63730911dfcd1175ed",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "5629ef35201cbf078af45e55d9d0086fe62346ac77b30f105c3832b8886636c2",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "56fbd6633697dc3ea4338cf323e647fe6c86aa3935af36cc83caaa9d8eb0b359",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-04-1",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "739ab809e02db044056c6abb21a6cf65def951f1046817e969257a4721e32fd1",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-04-2",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "fdc145615cba29f826cbe87a248123079018eb26241205b6137d8d005f456868",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-04-3",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "e6179b696f0aa96a6f1e4f5332effe36e97c7ed089f9092c6d73373da7351a94",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-04-4",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "1e7434945a1649aeb4df2cdfb8dc328f068f357b5bcf59afe9d1db19232a28c4",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-04-5",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "07ba6ba1677e7d72027dd9f47b4f7165de634606beb3bd63759d7f027fa219a4",
+      "oracle_status": "VERIFIED",
+      "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    }
+  ],
+  "publication": null,
+  "new_pass": 0
+}
