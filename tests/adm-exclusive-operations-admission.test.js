@@ -23,3 +23,17 @@ test('receipt mismatch, missing decision, wrong role, mutation and unexpected id
  const bank=structuredClone(operationsExamCandidates);bank[0].correct=0;assert.throws(()=>reviewExclusiveOperations({bank}),/identity mismatch/);
  assert.throws(()=>reviewExclusiveOperations({reader:p=>p==='src/certification/exclusiveController.js'?Buffer.from('changed'):readFileSync(p)}),/Stale H\/G dependency/);
 });
+
+test('native publication receipt rejects changed material dependencies and mismatched identity',()=>{
+ const a=admission();
+ assert.ok(a.publication,'production receipt must exist for this cohort');
+ const p=prepareExclusivePublication({admission:a});
+ assert.equal(p.admissions.length,24);
+ assert.ok(p.admissions.every(r=>r.semantic_status==='PASS_SEMANTIC'&&r.oracle_status==='VERIFIED'&&r.publication.checkout===a.publication.checkout));
+ const bad=structuredClone(a);bad.publication.records[0].content_hash='0'.repeat(64);
+ assert.throws(()=>prepareExclusivePublication({admission:bad}),/Published identity or adjudication mismatch/);
+ const wrong=structuredClone(a);wrong.publication.render.checkout='0'.repeat(40);
+ assert.throws(()=>prepareExclusivePublication({admission:wrong}),/Invalid publication provenance/);
+ const stale=structuredClone(a);stale.publication.git_blob_dependencies['scripts/build-current.mjs']='0'.repeat(40);
+ assert.throws(()=>prepareExclusivePublication({admission:stale}),/Stale publication dependency/);
+});
