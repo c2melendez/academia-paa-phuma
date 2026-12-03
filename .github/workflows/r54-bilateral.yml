@@ -132,6 +132,8 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../play-operations-r5.json
           cd ..
           node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
+      - name: Screen Study C09 successors and map native exclusive Sim objectives
+        run: node scripts/adm-operations-study-c09-bilateral.mjs play-operations-r5.json operations-study-c09-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -149,4 +151,5 @@ jobs:
             r214-result.json
             operations-exam-g.json
             operations-r5-exclusivity.json
+            operations-study-c09-result.json
           if-no-files-found: error
