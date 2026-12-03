@@ -9,17 +9,19 @@ import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js'
 import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
 const expectedPlay='ba1efbd4f187cfd67e64873f75095a7e6e8fc8dc';
 export function observeCellMoment2(play){
- assert.equal(play.checkout,expectedPlay,'unexpected Play checkout');
+ const r2=play.revision==='CELL_R2_COMBINED_CANDIDATE';
+ assert.equal(play.checkout,r2?'dcfeee508706b0bd93e64f2aca8653050b24a137':expectedPlay,'unexpected Play checkout');
+ if(r2)assert.equal(play.successor_checkout,'bed9a52f215302cf0279bafc1bc630eef34020b8','unexpected successor checkout');
  assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');
  assert.equal(play.cell.length,450);
  assert.equal(new Set(play.cell.map(q=>q.id)).size,450);
  assert.equal(play.cell.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
  assert.equal(play.cell.filter(q=>q.kind==='CE01_SUCCESSOR').length,9);
  assert.ok(play.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2),'missing visible subdecisions');
- assert.equal(play.reserved.length,31,'incomplete Repaso stimulus export');
- assert.equal(new Set(play.reserved.map(q=>q.id)).size,31);
- const repasoCoverage=Object.fromEntries(['RESERVED','DISCOVERY','GUIDED_APPLICATION','FOUNDATION_EXAMPLE'].map(kind=>[kind,play.reserved.filter(q=>q.kind===kind).length]));
- assert.deepEqual(repasoCoverage,{RESERVED:8,DISCOVERY:4,GUIDED_APPLICATION:8,FOUNDATION_EXAMPLE:11});
+ assert.equal(play.reserved.length,r2?37:31,'incomplete Repaso stimulus export');
+ assert.equal(new Set(play.reserved.map(q=>q.id)).size,play.reserved.length);
+ const repasoCoverage=Object.fromEntries(['RESERVED','DISCOVERY','GUIDED_APPLICATION','FOUNDATION_EXAMPLE',...(r2?['R2_GUIDED_BRIDGE','R2_MODEL_STATE']:[])].map(kind=>[kind,play.reserved.filter(q=>q.kind===kind).length]));
+ assert.deepEqual(repasoCoverage,{RESERVED:8,DISCOVERY:4,GUIDED_APPLICATION:8,FOUNDATION_EXAMPLE:11,...(r2?{R2_GUIDED_BRIDGE:2,R2_MODEL_STATE:4}:{})});
  const candidates=[...cellStudyCandidates,...cellExamCandidates],witness=verifyCellProposedWitness(candidates);
  const prior=prepareCellProposal({play});
  const rows=prior.records.map((record,i)=>{
@@ -30,12 +32,12 @@ export function observeCellMoment2(play){
   return {...record,witness_status:w.status,subdecisionSignals,decision:'REVIEW'};
  });
  const whole=rows.filter(r=>r.signals.length),parts=rows.filter(r=>r.subdecisionSignals.length);
- return {authority:'CURRENT_CELL_MOMENT2_SUBCHECK_NO_PASS',play_checkout:play.checkout,summary:{...prior.summary,repaso_coverage:repasoCoverage,classification_successors:9,construction_successors:75,witness_agrees:witness.length,whole_signal_ids:whole.length,subdecision_signal_ids:parts.length,subdecision_exact:rows.reduce((n,r)=>n+r.subdecisionSignals.filter(s=>s.exact).length,0),new_pass:0},records:rows,limits:'Fingerprint screening and proposed disciplinary witness only. No semantic equivalence determination, A-H admission, full C09 or activation. Exact and near signals require review; Repaso stimulus inventory covers route lessons/transfer, discovery, lab tasks and foundation examples; not all explanatory prose or UI behavior.'};
+ return {authority:'CURRENT_CELL_MOMENT2_SUBCHECK_NO_PASS',play_checkout:play.checkout,...(r2?{successor_checkout:play.successor_checkout,revision:play.revision}:{}),summary:{...prior.summary,repaso_coverage:repasoCoverage,classification_successors:9,construction_successors:75,witness_agrees:witness.length,whole_signal_ids:whole.length,subdecision_signal_ids:parts.length,subdecision_exact:rows.reduce((n,r)=>n+r.subdecisionSignals.filter(s=>s.exact).length,0),new_pass:0},records:rows,limits:'Fingerprint screening and proposed disciplinary witness only. No semantic equivalence determination, A-H admission, full C09 or activation. Exact and near signals require review; Repaso stimulus inventory covers route lessons/transfer, discovery, lab tasks and foundation examples; not all explanatory prose or UI behavior.'};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const result=observeCellMoment2(JSON.parse(readFileSync(process.argv[2],'utf8')));
  result.checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  writeFileSync(process.argv[3],JSON.stringify(result,null,2)+'\n');
- console.log('ADM_CELL_MOMENT2 '+JSON.stringify({summary:result.summary,play_checkout:result.play_checkout,checkout:result.checkout}));
+ console.log('ADM_CELL_MOMENT2 '+JSON.stringify({summary:result.summary,play_checkout:result.play_checkout,successor_checkout:result.successor_checkout,revision:result.revision,checkout:result.checkout}));
  for(const r of result.records.filter(r=>r.signals.length||r.subdecisionSignals.length))console.log('ADM_CELL_MOMENT2_SIGNAL '+JSON.stringify({id:r.id,hash:r.hash,whole:r.signals,subdecision:r.subdecisionSignals}));
 }
