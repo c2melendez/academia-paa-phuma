@@ -156,6 +156,8 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  const dep=checkDependencies(),bank=cellExamCandidates,idx=buildIndex(bank,auditIdentities(bank),[],dep);
  const native=projectDossiers(idx,bank,[],dep,{includeR128GH:false});
  const by=new Map(bank.map(q=>[q.id,q]));
+ const {reviewCellExamR3G}=await import('../qa/certification/cell-exam-r3-g-review.mjs');
+ const gById=new Map(reviewCellExamR3G(bank).map(r=>[r.id,r]));
  const evidencePath='tests/adm-cell-witness-visible.test.js',source_sha256=sha(readFileSync(evidencePath));
  const routePath='qa/certification/evidence/ADM-cell-exam-local-browser.json';
  const route=JSON.parse(readFileSync(routePath));
@@ -181,7 +183,7 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
   d.criteria.D=full('Estímulo autosuficiente y cuatro alternativas diferenciadas; '+answer);
   d.criteria.E=full(answer+' '+contrast+'; vinculación de retroalimentación comprobada en CI 47127010175.');
   d.criteria.F=full(depth+' Calibración cualitativa, no psicométrica.');
-  d.criteria.G={status:'PARTIAL',score:null,reason:'CI bilateral 47127009962: sin señales en el alcance candidato observado. Falta conciliación de exclusividad material con la proyección final vigente de Play.',evidence:[receipt,{run:47127009962,job:144326080262,play_checkout:'ba1efbd4f187cfd67e64873f75095a7e6e8fc8dc'}]};
+  const g=gById.get(q.id);assert.equal(g.content_hash,d.content_hash);d.criteria.G=g.criterion;
   const observed=routeRows.get(q.id);
   assert.equal(observed?.visible_sha,sha(JSON.stringify(q)));
   assert.equal(observed.level,q.level);
@@ -190,14 +192,15 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
   d.criteria.H={status:'PARTIAL',score:null,reason:'Recorrido local del selector contractual con estímulo visible, teclado, estado ARIA y reanudación. Pendiente decisión nativa H.',evidence:[{source_ref:routePath,source_sha256:sha(readFileSync(routePath)),checkout:route.checkout,visible_hash:observed.visible_sha,form:observed.form,fixture_only:true}]};
   return {...d,...decideNativeDossier(d),bank_role:'simulacro'};
  });
- assert.equal(rows.length,18);assert.ok(rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='GH'&&r.criteria.B.oracle_status==='VERIFIED'));
+ assert.equal(rows.length,18);assert.ok(rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.criteria.B.oracle_status==='VERIFIED'));
+ assert.equal(rows.filter(r=>r.pending.join('')==='H').length,12);assert.equal(rows.filter(r=>r.pending.join('')==='GH').length,6);
  for(const level of c.levels){
   const pool=bank.filter(q=>q.level===level);
   const preview=allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level},{candidatePreview:true});
   assert.equal(preview.distinct,6);assert.deepEqual(preview.forms.map(f=>f.length),[2,1,1,1,1]);assert.equal(preview.contractual,false);
   assert.throws(()=>allocateExclusiveSubtopic(pool,{...scope,area:'naturales',level}),/Déficit/);
  }
- console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:18,pending_H:18,new_pass:0}));
+ console.log('ADM_CELL_EXAM_NATIVE_DOSSIERS '+JSON.stringify({authority:'NATIVE_CANDIDATE_REVIEW_NO_PASS',records:rows,reviewed:18,verified_B:18,pending_G:6,pending_H:18,new_pass:0}));
 });
 
 test('individual R3 G review distinguishes 12 assessment cases from six material overlap holds without granting PASS',async()=>{
