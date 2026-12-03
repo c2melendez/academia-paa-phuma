@@ -134,6 +134,17 @@ jobs:
           node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
       - name: Screen Study C09 successors and map native exclusive Sim objectives
         run: node scripts/adm-operations-study-c09-bilateral.mjs play-operations-r5.json operations-study-c09-result.json
+      - name: Observe complete active Operations pair against published R5 revision
+        run: |
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin f334c39f01528d94daf690a3e94859cbff90823d
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../play-operations-r5-current.json
+          node --import ./scripts/ts-resolve.mjs --input-type=module -e 'import {R5_EXAMPLES} from "./src/lib/rdg/operations-r5.ts";console.log(JSON.stringify(R5_EXAMPLES.map(q=>q.title)))' > ../play-r5-example-titles.json
+          cd ..
+          node scripts/adm-operations-c09-current.mjs play-operations-r5.json play-operations-r5-current.json play-reference operations-study-c09-result.json play-r5-example-titles.json operations-c09-current.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -152,4 +163,5 @@ jobs:
             operations-exam-g.json
             operations-r5-exclusivity.json
             operations-study-c09-result.json
+            operations-c09-current.json
           if-no-files-found: error
