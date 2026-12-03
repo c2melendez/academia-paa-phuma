@@ -25,7 +25,7 @@ export function screenPlayCellSuccessors(play,referenceRows){
  assert.equal(successors.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
  assert.equal(successors.filter(q=>q.kind==='CE01_SUCCESSOR').length,9);
  assert.equal(play.cell.length,450);
- assert.equal(play.reserved.length,31);
+ assert.equal(play.reserved.length,play.revision==='CELL_R2_COMBINED_CANDIDATE'?37:31);
  assert.ok(play.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2));
  const pairKey=q=>q.individual.map(x=>x.task_sha256).sort().join('|');
  const records=successors.map(q=>{
@@ -50,7 +50,7 @@ export function screenPlayCellSuccessors(play,referenceRows){
  });
  assert.equal(new Set(records.map(q=>q.id)).size,84);
  return {authority:'CURRENT_SYMMETRIC_SCREEN_NO_PASS',reference_rows:referenceRows.length,
-  construction:75,classification:9,repaso:31,play:450,
+  construction:75,classification:9,repaso:play.reserved.length,play:450,
   clear:records.filter(q=>q.status==='CURRENT_SCOPE_SCREEN_CLEAR').length,
   held:records.filter(q=>q.status==='EXCEPTION_REVIEW').length,records,new_pass:0};
 }
@@ -87,7 +87,7 @@ export function prepareCellProposal({play=null}={}){
  const summary={study:150,simulacro:18,legacy:legacy.length,reference_rows:oldRows.length,play:play?.cell.length??null,repaso:play?.reserved.length??null,ids_with_signals:records.filter(r=>r.signals.length).length,exact_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.exact).length,0),near_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.near>=.45).length,0),new_pass:0};
  // Moment 1 continues to accept its smaller historical export. Moment 2
  // supplies visible subdecisions and the complete 31-stimulus Repaso inventory.
- if(play?.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2)&&play.reserved.length===31){
+ if(play?.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2)&&play.reserved.length===(play.revision==='CELL_R2_COMBINED_CANDIDATE'?37:31)){
   const screen=screenPlayCellSuccessors(play,[...oldRows,...projected]);
   // Negative control on actual inputs: a reserved duplicate of the first
   // successor must be identified, never silently admitted.
