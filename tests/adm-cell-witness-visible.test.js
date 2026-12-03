@@ -41,3 +41,12 @@ test('duplicate alternative and substitution of a visible case fail closed',()=>
   assert.throws(()=>verifyCellProposedWitness(mutate(i,q=>({prompt:all[(i+1)%all.length].prompt}))),/visible stimulus differs/);
  }
 });
+
+test('advanced Cell causal control excludes treatment-induced cell death, not merely unequal baseline viability',()=>{
+ const index=all.findIndex(q=>q.id==='adm-simulacro-celula-avanzado-001');
+ assert.ok(index>=0);
+ const q=all[index],w=verifyCellProposedWitness(all)[index];
+ assert.equal(w.expected_answer,'Comprobar integridad y viabilidad comparables antes y durante la medición posterior al tratamiento');
+ assert.match(q.explanation,/viabilidad inicial por sí sola no descarta/);
+ assert.throws(()=>verifyCellProposedWitness(mutate(index,q=>({options:q.options.map((s,i)=>i===q.correct?'Comprobar integridad y viabilidad inicial comparables de las células en ambos cultivos':s)}))),/visible options differ/);
+});
