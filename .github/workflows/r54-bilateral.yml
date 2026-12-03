@@ -140,19 +140,12 @@ jobs:
           cp scripts/adm-r214-play-export.mjs play-reference/scripts/adm-r214-play-export.mjs
           cd play-reference
           old_lock=$(git hash-object bun.lock)
-          git fetch --depth=1 origin fdc30ac267e24924de5e67f35840509b388c8ebf
+          # Use exact native candidate checkout; no transplanted Play source files.
+          git fetch --depth=1 origin e6a618cc4880362b09589b3882ba45ff194e829d
           git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = e6a618cc4880362b09589b3882ba45ff194e829d
           if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
-          # Explicitly assemble two candidate revisions; neither is represented as a published checkout.
-          test "$(git rev-parse HEAD)" = fdc30ac267e24924de5e67f35840509b388c8ebf
-          successor=a15ed8b84d79424fbae9be9e66ad263245395c81
-          git fetch --depth=1 origin "$successor"
-          test "$(git rev-parse FETCH_HEAD)" = "$successor"
-          for p in src/lib/science-cell-ce01-classification.ts src/lib/science-cell-ce01-provider.ts; do
-            git show "$successor:$p" > "$p"
-            test "$(git hash-object "$p")" = "$(git rev-parse "$successor:$p")"
-          done
-          ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_SUCCESSOR_SHA="$successor" node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
+          ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
           cd ..
           node scripts/adm-cell-moment2.mjs play-cell-moment2.json cell-moment2.json
       - name: Preserve Cell current pair evidence
