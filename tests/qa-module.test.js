@@ -47,7 +47,7 @@ test('STEM-04 preserves all seven obligations with one equivalent syntax invocat
  }});
  assert.equal(report.ok,true);
  assert.equal(report.results.length,7);
- assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run check:m1','node scripts/build.mjs']);
+ assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run check:m1','node scripts/build-current.mjs']);
  assert.equal(report.results.at(-1).sharedSyntaxFrom,'syntax');
 });
 test('changed or unavailable fingerprint restores full original build',()=>{
@@ -58,7 +58,7 @@ test('changed or unavailable fingerprint restores full original build',()=>{
  }
 });
 test('shared build fails closed on M1 or build failure',()=>{
- for(const fail of ['npm run check:m1','node scripts/build.mjs']){
+ for(const fail of ['npm run check:m1','node scripts/build-current.mjs']){
   const calls=[],r=run({fingerprint:()=> 'a'.repeat(64),execute:(cmd,args)=>{const c=[cmd,...args].join(' ');calls.push(c);return {status:c===fail?7:0}}});
   assert.equal(r.ok,false);assert.equal(r.results.at(-1).status,'FAIL');
   assert.equal(calls.at(-1),fail);

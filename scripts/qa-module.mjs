@@ -19,7 +19,7 @@ export function syntaxFingerprint(cwd=process.cwd()){
   const pkg=JSON.parse(readFileSync(resolve(cwd,'package.json'),'utf8'));
   const s=pkg.scripts;
   if(s['check:syntax']!=='node scripts/check-syntax.mjs'||
-     s.build!=='npm run check:syntax && npm run check:m1 && node scripts/build.mjs'||
+     s.build!=='npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs'||
      ['prebuild','postbuild','precheck:syntax','postcheck:syntax'].some(k=>Object.hasOwn(s,k)))return null;
   const paths=trackedJavaScript(cwd);
   if(!paths.length)return null;
@@ -58,7 +58,7 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
   if(syntaxBlocked){results.push({stage:name,status:'NOT_RUN',exitCode:null,durationMs:0,error:'Blocked by failed syntax prerequisite'});continue;}
   const start=Date.now(),before=standard&&name==='syntax'?snapshot():null;
   const shared=standard&&name==='build'&&syntaxReceipt!==null&&snapshot()===syntaxReceipt;
-  const calls=shared?[['npm',['run','check:m1']],['node',['scripts/build.mjs']]]:[[cmd,args]];
+  const calls=shared?[['npm',['run','check:m1']],['node',['scripts/build-current.mjs']]]:[[cmd,args]];
   let r;
   for(const [command,argv] of calls){
    r=execute(command,argv);
