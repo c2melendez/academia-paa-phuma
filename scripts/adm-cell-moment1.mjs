@@ -17,6 +17,43 @@ import {assembleFreshStudy,measureFiveSessions} from '../src/certification/fresh
 const levels=['basico','intermedio','avanzado'], objectives=['CE-01','CE-02','CE-03','CE-04'];
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 const row=(q,kind)=>({id:q.id,kind,hash:hash(q),fields:[fingerprintVisible(q.prompt)]});
+// Symmetric current screen: reuse the same projected native references, not a
+// historical subset. Signals from individual observations are held for review;
+// sharing one observation within a distinct local pair is not an entire duplicate.
+export function screenPlayCellSuccessors(play,referenceRows){
+ const successors=play.cell.filter(q=>q.kind==='REPAIRED_CANDIDATE'||q.kind==='CE01_SUCCESSOR');
+ assert.equal(successors.filter(q=>q.kind==='REPAIRED_CANDIDATE').length,75);
+ assert.equal(successors.filter(q=>q.kind==='CE01_SUCCESSOR').length,9);
+ assert.equal(play.cell.length,450);
+ assert.equal(play.reserved.length,31);
+ assert.ok(play.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2));
+ const pairKey=q=>q.individual.map(x=>x.task_sha256).sort().join('|');
+ const records=successors.map(q=>{
+  const parts={...q,fields:q.individual};
+  const local=play.cell.filter(p=>p.id!==q.id).map(p=>{
+   const signal=compareFields(q,p);
+   const shared=q.individual.filter(x=>p.individual.some(y=>y.task_sha256===x.task_sha256)).length;
+   const identical=pairKey(q)===pairKey(p);
+   if(!signal&&!identical)return null;
+   return {id:p.id,shared,identical,exact:!!signal?.exact,compound:!!signal?.compound,near:signal?.near??0,
+    disposition:!identical&&!signal?.exact&&!signal?.compound&&q.individual.length===2&&p.individual.length===2&&shared===1?'CONTROLLED_LOCAL_PAIR':'REVIEW'};
+  }).filter(Boolean);
+  const compare=(peers)=>peers.flatMap(p=>{
+   const whole=compareFields(q,p),part=compareFields(parts,p);
+   return whole||part?[{id:p.id,kind:p.kind,whole,part}]:[];
+  });
+  const reserved=compare(play.reserved),bilateral=compare(referenceRows);
+  const held=local.filter(s=>s.disposition==='REVIEW').length+reserved.length+bilateral.length;
+  return {id:q.id,hash:q.hash,kind:q.kind,local_pairs:local.filter(s=>s.disposition==='CONTROLLED_LOCAL_PAIR').length,
+   local_holds:local.filter(s=>s.disposition==='REVIEW'),reserved,bilateral,
+   status:held?'EXCEPTION_REVIEW':'CURRENT_SCOPE_SCREEN_CLEAR',semantic_status:'REVIEW'};
+ });
+ assert.equal(new Set(records.map(q=>q.id)).size,84);
+ return {authority:'CURRENT_SYMMETRIC_SCREEN_NO_PASS',reference_rows:referenceRows.length,
+  construction:75,classification:9,repaso:31,play:450,
+  clear:records.filter(q=>q.status==='CURRENT_SCOPE_SCREEN_CLEAR').length,
+  held:records.filter(q=>q.status==='EXCEPTION_REVIEW').length,records,new_pass:0};
+}
 export function prepareCellProposal({play=null}={}){
  const cohort=[...cellStudyCandidates,...cellExamCandidates],audit=auditIdentities(cohort),activeIds=new Set(BANK.map(q=>q.id));
  assert.equal(audit.records,168);assert.equal(audit.distinctStimuli,168);assert.equal(audit.duplicateIds.length,0);
@@ -48,6 +85,17 @@ export function prepareCellProposal({play=null}={}){
   return {id:q.id,hash:q.hash,role:cohort[i].bankRole,level:cohort[i].level,objective:cohort[i].objective,signals,decision:'REVIEW',oracle_status:'PENDING_INDEPENDENT',new_pass:0};
  });
  const summary={study:150,simulacro:18,legacy:legacy.length,reference_rows:oldRows.length,play:play?.cell.length??null,repaso:play?.reserved.length??null,ids_with_signals:records.filter(r=>r.signals.length).length,exact_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.exact).length,0),near_signals:records.reduce((n,r)=>n+r.signals.filter(s=>s.near>=.45).length,0),new_pass:0};
+ // Moment 1 continues to accept its smaller historical export. Moment 2
+ // supplies visible subdecisions and the complete 31-stimulus Repaso inventory.
+ if(play?.cell.every(q=>Array.isArray(q.individual)&&q.individual.length>=2)&&play.reserved.length===31){
+  const screen=screenPlayCellSuccessors(play,[...oldRows,...projected]);
+  // Negative control on actual inputs: a reserved duplicate of the first
+  // successor must be identified, never silently admitted.
+  const sample=play.cell.find(q=>q.kind==='REPAIRED_CANDIDATE');
+  const hit=compareFields({...sample,fields:sample.individual},{...sample,fields:[sample.individual[0]]});
+  assert.ok(hit?.exact,'individual reserved duplicate not detected');
+  summary.play_successor_screen=screen;
+ }
  return {authority:'MOMENT_1_CONTENT_PROPOSAL_NO_PASS',scope:'NATURALES-01',coverage,legacyReview,records,summary,play_checkout:play?.checkout??null,limits:'Candidate inventory and lexical screening only. Full independent B, A–H, material exclusivity, C09 and published browser evidence required in moment 2. No shared-bank import or activation.'};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
