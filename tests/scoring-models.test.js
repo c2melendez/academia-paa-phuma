@@ -45,3 +45,5 @@ test('comparison UI and legacy history: no invented models, literal labels, stat
  assert.match(renderModelResults(evaluarAprobacion(typical(70,14))),/Resultado exitoso/);
  const source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8'),out=integrateScoring(source);assert.match(out,/evaluation=evaluateExam\(exam.questions,exam.answers\)/);assert.match(out,/renderModelResults\(r.evaluation\)/);assert.match(out,/state.exams.push\(result\)/);assert.throws(()=>integrateScoring(out),/Deriva/);
 });
+
+test('legacy practice is visibly distinct and cannot assert contractual activation',()=>{const src=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');const projected=integrateScoring(src);assert.match(projected,/id="contractual-status" role="status"/);assert.match(projected,/disabled aria-describedby="contractual-status"/);assert.match(projected,/bankRole:"legacy-shared-practice",contractual:false/);assert.match(projected,/Resultados de práctica provisional/);});
