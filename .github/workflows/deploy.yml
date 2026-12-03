@@ -68,6 +68,12 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-adm-r184-published-browser.mjs
+      - name: Apply reviewed Study successor projection and observe actual public selector
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: |
+          node scripts/publish-study-c09.mjs
+          node scripts/audit-operations-study-c09-publication.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,6 +89,8 @@ jobs:
           path: |
             reports/adm-r146-published-browser.json
             reports/adm-r146-live-projection.json
+            reports/adm-operations-study-c09-projection.json
+            reports/adm-operations-study-c09-published-browser.json
             reports/adm-operations-study-c09-browser.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
