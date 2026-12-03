@@ -10,17 +10,24 @@ import {cellR177Quiz,cellR177Construction} from '../src/lib/science-cell-r177-fe
 import {cellR212Repairs} from '../src/lib/science-cell-r212-c-repair.ts';
 import {REVIEW_CANDIDATE_ROUTES} from '../src/lib/rdg/reading-cell-candidates.ts';
 import {fingerprintVisible} from '../../scripts/adm-r140-bilateral-g.mjs';
+const current=process.env.ADM_CELL_MOMENT2==='1';
+const ce=current?await import('../src/lib/science-cell-ce01-classification.ts'):null;
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 const fields=q=>[...new Set([q.prompt,q.passage,q.question,[q.passage,q.question].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()))].map(fingerprintVisible);
 const row=(q,scope,kind)=>{
  const m=typeof q.prompt==='string'&&/^Registro A: (.+)\. Registro B: (.+)\. Construye dos conclusiones independientes\.$/.exec(q.prompt);
- return {id:q.id,scope,kind,hash:hash(q),fields:fields(q),...(m?{pair:[fingerprintVisible(m[1]).task_sha256,fingerprintVisible(m[2]).task_sha256]}:{})};
+ const classification=typeof q.prompt==='string'&&/^Tres registros independientes de .+?: A\) (.+); B\) (.+); C\) (.+)\. Clasifica cada atribución como verdadera o falsa\.$/.exec(q.prompt);
+ const quiz=typeof q.prompt==='string'&&/^Caso A: (.+)\. Caso B: (.+)\. ¿Qué interpretación explica cada caso, en ese orden\?$/.exec(q.prompt);
+ const individual=current?(m||classification||quiz)?.slice(1).map(fingerprintVisible)??[]:[];
+ return {id:q.id,scope,kind,hash:hash(q),fields:fields(q),...(current?{individual}:{}),...(m?{pair:[fingerprintVisible(m[1]).task_sha256,fingerprintVisible(m[2]).task_sha256]}:{})};
 };
 const math=['Porcentajes','Fracciones'].flatMap(scope=>MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3LivePool('Aritmética',scope,l,m).map(q=>row(q,scope,'PLAY_GAME')))));
 for(const scope of ['Porcentajes','Fracciones'])assert.equal(math.filter(q=>q.scope===scope).length,450);
 const repairs=SCIENCE_LEVELS.flatMap(cellR212Repairs),byId=new Map(repairs.map(r=>[r.id,r.successor]));
 assert.equal(byId.size,75);
-const cell=SCIENCE_LEVELS.flatMap(l=>[...cellR147Classification(l),...cellR177Quiz(l),...cellR177Construction(l)]).map(q=>row(byId.get(q.id)??q,'NATURALES-01',byId.has(q.id)?'REPAIRED_CANDIDATE':'RETAINED_CANDIDATE'));
+const classificationById=new Map(ce?SCIENCE_LEVELS.flatMap(ce.cellCE01ClassificationCandidates).map(r=>[r.id,r.successor]):[]);
+assert.equal(classificationById.size,current?9:0);
+const cell=SCIENCE_LEVELS.flatMap(l=>[...cellR147Classification(l),...cellR177Quiz(l),...cellR177Construction(l)]).map(q=>row(byId.get(q.id)??classificationById.get(q.id)??q,'NATURALES-01',byId.has(q.id)?'REPAIRED_CANDIDATE':classificationById.has(q.id)?'CE01_SUCCESSOR':'RETAINED_CANDIDATE'));
 assert.equal(cell.length,450);assert.equal(new Set(cell.map(q=>q.id)).size,450);
 const reserved=REVIEW_CANDIDATE_ROUTES.filter(r=>r.id==='NATURALES-01').flatMap(r=>[...r.lessons,...r.transfer]).map(q=>row(q,'NATURALES-01','RESERVED'));
 assert.ok(reserved.length>0);
