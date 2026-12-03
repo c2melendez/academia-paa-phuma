@@ -63,6 +63,7 @@ jobs:
           node scripts/audit-operations-exam-browser.mjs
           node scripts/audit-exclusive-controller-browser.mjs
           node scripts/audit-adm-r146-published-browser.mjs
+          node scripts/audit-operations-study-c09-browser.mjs
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
@@ -82,6 +83,7 @@ jobs:
           path: |
             reports/adm-r146-published-browser.json
             reports/adm-r146-live-projection.json
+            reports/adm-operations-study-c09-browser.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
