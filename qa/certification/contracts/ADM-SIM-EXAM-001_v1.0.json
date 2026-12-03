@@ -1,0 +1,1248 @@
+{
+  "contract_id": "ADM-SIM-EXAM-001",
+  "version": "1.0",
+  "date": "2026-12-02",
+  "status": "DEFINED_PENDING_RUNTIME_INTEGRATION",
+  "catalog_ref": "c2melendez/academia-paa-phuma/src/catalog.js@0e027068c828a016cfd5606921e6c88d48bc8eaf",
+  "policy": "ADM v1.5; criterios 7.11 tras validación nativa",
+  "levels": [
+    "basico",
+    "intermedio",
+    "avanzado"
+  ],
+  "forms_per_level": 5,
+  "questions_per_form": 120,
+  "duration_minutes": 170,
+  "alternatives": 4,
+  "correct_answers": 1,
+  "bank_role": "simulacro",
+  "excluded_roles": [
+    "estudio",
+    "play",
+    "repaso"
+  ],
+  "subtopic_count": 90,
+  "per_level": 600,
+  "total": 1800,
+  "study_total": 13500,
+  "play_total": 40500,
+  "combined_unique_target": 55800,
+  "reference_forms_role": "constructive feasibility witness; not mandatory fixed forms",
+  "areas": [
+    {
+      "id": "matematicas",
+      "label": "Matemáticas",
+      "per_form": 30,
+      "per_level": 150,
+      "total": 450,
+      "subtopics": [
+        {
+          "topic": "Aritmética",
+          "subtopic": "Operaciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Aritmética",
+          "subtopic": "Fracciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Aritmética",
+          "subtopic": "Porcentajes",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "topic": "Aritmética",
+          "subtopic": "Proporciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Aritmética",
+          "subtopic": "Potencias",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Aritmética",
+          "subtopic": "MCD y MCM",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Ecuaciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Sistemas de ecuaciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Sucesiones",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Funciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Ecuaciones cuadráticas",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Inecuaciones",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Álgebra",
+          "subtopic": "Patrones algebraicos",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Geometría",
+          "subtopic": "Áreas y perímetros",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Geometría",
+          "subtopic": "Ángulos",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Geometría",
+          "subtopic": "Pitágoras",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Geometría",
+          "subtopic": "Sólidos: área y volumen",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Geometría",
+          "subtopic": "Semejanza",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Estadística y probabilidad",
+          "subtopic": "Promedios",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Estadística y probabilidad",
+          "subtopic": "Probabilidad",
+          "per_level": 5,
+          "total": 15,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Estadística y probabilidad",
+          "subtopic": "Dispersión de datos",
+          "per_level": 8,
+          "total": 24,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Estadística y probabilidad",
+          "subtopic": "Tablas y gráficas",
+          "per_level": 7,
+          "total": 21,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espanol",
+      "label": "Comunicación y Español",
+      "per_form": 30,
+      "per_level": 150,
+      "total": 450,
+      "subtopics": [
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Idea principal",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Inferencias",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            2,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Lectura crítica",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Vocabulario en contexto",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Análisis de textos",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Lectura comparada",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Comprensión lectora",
+          "subtopic": "Lenguaje figurado",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Categorías gramaticales",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Sinónimos y antónimos",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Cohesión y coherencia",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            2,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Morfosintaxis",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Homonimia y polisemia",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Hiperonimia",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Gramática y semántica",
+          "subtopic": "Adecuación y referente",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Redacción",
+          "subtopic": "Corrección",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Redacción",
+          "subtopic": "Conectores",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Redacción",
+          "subtopic": "Organización textual",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Redacción",
+          "subtopic": "Elisión y adición",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Redacción",
+          "subtopic": "Generalización e integración",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Literatura",
+          "subtopic": "Figuras retóricas",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Literatura",
+          "subtopic": "Géneros literarios",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naturales",
+      "label": "Ciencias Naturales",
+      "per_form": 20,
+      "per_level": 100,
+      "total": 300,
+      "subtopics": [
+        {
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Genética",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Ecología",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Cuerpo humano",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Biomoléculas",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "División celular",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Fotosíntesis",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Método científico",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Biología",
+          "subtopic": "Clasificación biológica",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Química",
+          "subtopic": "Materia",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "topic": "Química",
+          "subtopic": "Reacciones",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "topic": "Química",
+          "subtopic": "Tabla periódica",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Química",
+          "subtopic": "Compuestos inorgánicos",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Química",
+          "subtopic": "Contaminación y agroquímicos",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Física",
+          "subtopic": "Movimiento",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Física",
+          "subtopic": "Fuerzas y energía",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "topic": "Física",
+          "subtopic": "Magnitudes y conversiones",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Física",
+          "subtopic": "Trabajo mecánico",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Física",
+          "subtopic": "Fuentes de energía",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sociales",
+      "label": "Ciencias Sociales",
+      "per_form": 20,
+      "per_level": 100,
+      "total": 300,
+      "subtopics": [
+        {
+          "topic": "Historia de Honduras",
+          "subtopic": "Independencia",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "topic": "Historia de Honduras",
+          "subtopic": "Historia contemporánea",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Historia de Honduras",
+          "subtopic": "Culturas hondureñas",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "topic": "Historia de Honduras",
+          "subtopic": "Enclave bananero",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Historia de Honduras",
+          "subtopic": "Neoliberalismo",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Historia universal",
+          "subtopic": "Civilizaciones",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Historia universal",
+          "subtopic": "Revoluciones",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Historia universal",
+          "subtopic": "Conflictos contemporáneos",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Geografía",
+          "subtopic": "Geografía humana",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Geografía",
+          "subtopic": "Geografía física",
+          "per_level": 3,
+          "total": 9,
+          "reference_forms": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "topic": "Geografía",
+          "subtopic": "Husos horarios",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "topic": "Geografía",
+          "subtopic": "Indicadores sociodemográficos",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Civismo",
+          "subtopic": "Constitución y derechos",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Sociología",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Filosofía",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Antropología",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Estratificación social",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Instituciones sociales",
+          "per_level": 4,
+          "total": 12,
+          "reference_forms": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Sociología política",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Ciencias sociales",
+          "subtopic": "Origen humano",
+          "per_level": 3,
+          "total": 9,
+          "reference_forms": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blandas",
+      "label": "Habilidades Blandas",
+      "per_form": 20,
+      "per_level": 100,
+      "total": 300,
+      "subtopics": [
+        {
+          "topic": "Toma de decisiones",
+          "subtopic": "Pensamiento crítico",
+          "per_level": 16,
+          "total": 48,
+          "reference_forms": [
+            4,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "topic": "Toma de decisiones",
+          "subtopic": "Resolución de problemas",
+          "per_level": 15,
+          "total": 45,
+          "reference_forms": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "topic": "Convivencia",
+          "subtopic": "Colaboración",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Convivencia",
+          "subtopic": "Comunicación asertiva",
+          "per_level": 15,
+          "total": 45,
+          "reference_forms": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "topic": "Convivencia",
+          "subtopic": "Respeto",
+          "per_level": 6,
+          "total": 18,
+          "reference_forms": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "topic": "Autogestión",
+          "subtopic": "Responsabilidad",
+          "per_level": 9,
+          "total": 27,
+          "reference_forms": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "topic": "Autogestión",
+          "subtopic": "Regulación emocional",
+          "per_level": 15,
+          "total": 45,
+          "reference_forms": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "topic": "Autogestión",
+          "subtopic": "Ética",
+          "per_level": 15,
+          "total": 45,
+          "reference_forms": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}
