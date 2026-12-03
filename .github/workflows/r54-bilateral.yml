@@ -110,6 +110,17 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-r214.json
           cd ..
           node scripts/adm-r214-bilateral.mjs play-r214.json r214-result.json
+      - name: Screen exclusive Operations candidates against current Play and Repaso
+        run: |
+          cp scripts/adm-operations-exam-play-export.mjs play-reference/scripts/adm-operations-exam-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 358f0328c67cb8537c0ccc1f9a99224eb3faa248
+          git checkout --detach FETCH_HEAD
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-operations-exam-play-export.mjs > ../play-operations-exam.json
+          cd ..
+          node scripts/adm-operations-exam-bilateral.mjs play-operations-exam.json operations-exam-g.json
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -125,4 +136,5 @@ jobs:
             r174-result.json
             r187-result.json
             r214-result.json
+            operations-exam-g.json
           if-no-files-found: error

@@ -125,3 +125,7 @@ Los niveles de práctica existentes se mapean de forma provisional: básico → 
 El historial local conserva los valores, umbrales y resultado de los ocho modelos con versión; los intentos antiguos sin respuestas/parametrización suficiente conservan sus cifras originales sin estimar datos faltantes. La sección se muestra solo al finalizar o consultar historial. El build vigente agrega la capa después de las proyecciones históricas R128/R191, sin alterar sus fuentes fijadas; npm run dev sirve la proyección vigente. Este cambio no implementa la separación de bancos de ADM-SIM-EXAM-001 ni adjudica reactivos. El selector legado conserva sus límites hasta esa migración; no se acredita capacidad contractual. No equivale a la escala oficial de UNAH, no predice ingreso por carrera y requiere calibración empírica para uso psicométrico.
 
 La práctica de examen compartida queda identificada explícitamente como provisional. El acceso al Simulacro contractual aparece deshabilitado hasta implementar y demostrar el banco exclusivo y su selector; la práctica anterior y su historial se conservan. No se cuentan intentos legados como formas contractuales.
+
+
+### Operaciones — banco exclusivo candidato
+24 reactivos reservados (8 por nivel, 2 por objetivo OP-01–04), fuera del BANK compartido. Oráculo independiente de estímulo visible y control de cuotas e identidad local; revisión semántica, comparación bilateral, selector y publicación contractual pendientes. No computar candidatos como PASS.
