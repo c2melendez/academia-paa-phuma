@@ -47,3 +47,27 @@ test('comparison UI and legacy history: no invented models, literal labels, stat
 });
 
 test('legacy practice is visibly distinct and cannot assert contractual activation',()=>{const src=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');const projected=integrateScoring(src);assert.match(projected,/id="contractual-status" role="status"/);assert.match(projected,/disabled aria-describedby="contractual-status"/);assert.match(projected,/bankRole:"legacy-shared-practice",contractual:false/);assert.match(projected,/Resultados de práctica provisional/);});
+
+test('same 70 academic and 14 soft skills: percentages necessary, not sufficient',()=>{
+ const favorable=evaluarAprobacion(typical(70,14));
+ const harder=Array(120).fill(0);
+ for(const i of order.slice(-70))harder[i]=1;
+ for(let i=100;i<114;i++)harder[i]=1;
+ const adverse=evaluarAprobacion(harder);
+ assert.equal(favorable.aprobado,true);
+ assert.equal(adverse.detalle.porcentaje_100.valor,70);
+ assert.equal(adverse.detalle.porcentaje_120.valor,70);
+ assert.equal(adverse.detalle.rasch.valor,favorable.detalle.rasch.valor);
+ assert.equal(adverse.detalle['3pl'].cumple,false);
+ assert.equal(adverse.aprobado,false);
+ console.log('ADM_SCORING_PATTERN '+JSON.stringify({academic:70,soft:14,rasch:adverse.detalle.rasch.valor,threePL:adverse.detalle['3pl'].valor,approved:adverse.aprobado}));
+});
+test('actual form rejects corrupt answer maps rather than assigning student errors',()=>{
+ const qs=generateExam('intermedio',[]).questions,id=qs[0].id;
+ for(const value of [undefined,null,[],1,'responses',new Date()])assert.throws(()=>evaluateExam(qs,value),/Mapa de respuestas inválido/);
+ for(const value of [undefined,NaN,Infinity,-1,4,.5,'0',true])assert.throws(()=>evaluateExam(qs,{[id]:value}),/Respuesta de opción inválida/);
+ assert.throws(()=>evaluateExam(qs,{foreign_id:0}),/fuera de la forma/);
+ assert.deepEqual(evaluateExam(qs,{[id]:null}),evaluateExam(qs,{}));
+ const valid=Object.create(null);valid[id]=qs[0].correct;
+ assert.equal(evaluateExam(qs,valid).aciertos_totales,1);
+});
