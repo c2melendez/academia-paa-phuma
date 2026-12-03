@@ -13,3 +13,16 @@ test('Cell first moment 150/18 distinct candidate payloads and 15 strict study s
  assert.ok(cellExamCandidates.every(q=>q.bankRole==='simulacro'));
  assert.equal(new Set([...cellStudyCandidates,...cellExamCandidates].map(q=>q.id)).size,168);
 });
+
+import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
+test('Cell proposed witness agrees on all visible answers, key order is balanced, and mutations are rejected',()=>{
+ const candidates=[...cellStudyCandidates,...cellExamCandidates];
+ assert.equal(verifyCellProposedWitness(candidates).length,168);
+ for(const role of ['estudio','simulacro'])for(const level of ['basico','intermedio','avanzado']){
+  const counts=[0,0,0,0];for(const q of candidates.filter(q=>q.bankRole===role&&q.level===level))counts[q.correct]++;
+  assert.ok(Math.max(...counts)-Math.min(...counts)<=1);
+ }
+ const changed=candidates.map((q,i)=>i===0?{...q,correct:(q.correct+1)%4}:q);
+ assert.throws(()=>verifyCellProposedWitness(changed),/proposed key differs/);
+ assert.throws(()=>verifyCellProposedWitness(candidates,()=>Buffer.from('changed')),/stale authored stimulus source/);
+});
