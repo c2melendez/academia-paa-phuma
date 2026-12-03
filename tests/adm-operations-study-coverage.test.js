@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {operationsStudyCoverageCandidates as candidates} from '../data/operationsStudyCoverageCandidates.js';
+import {operationsStudyCoverageCandidates as candidates} from '../qa/certification/operations-study-coverage-candidates.mjs';
 import {BANK} from '../data/questionBank.js';
 import {activateReviewedR128,readActivation} from '../qa/certification/r128-admission.mjs';
 import {prepareExclusivePublication} from '../qa/certification/exclusive-operations-admission.mjs';
