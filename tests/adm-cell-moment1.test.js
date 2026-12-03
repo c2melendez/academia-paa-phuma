@@ -32,6 +32,13 @@ test('R3 reserved scope is 58 exact identities, with 21 new examples/decisions; 
  assert.equal(cellReservedCount(undefined),31);
  assert.equal(cellReservedCount('CELL_R2_COMBINED_CANDIDATE'),37);
  assert.equal(cellReservedCount('CELL_R3_COMBINED_CANDIDATE'),58);
+ assert.equal(cellReservedCount('CELL_R3_NATIVE_CANDIDATE'),58);
  const cell=Array.from({length:450},(_,i)=>({id:'p'+i,kind:i<75?'REPAIRED_CANDIDATE':i<84?'CE01_SUCCESSOR':'RETAINED_CANDIDATE',individual:[{},{}]}));
  assert.throws(()=>screenPlayCellSuccessors({revision:'CELL_R3_COMBINED_CANDIDATE',cell,reserved:Array(37).fill({})},[]),/37 !== 58/);
+});
+
+import {observeCellMoment2} from '../scripts/adm-cell-moment2.mjs';
+test('native R3 rejects unexpected checkouts and synthetic overlays before comparison',()=>{
+ assert.throws(()=>observeCellMoment2({revision:'CELL_R3_NATIVE_CANDIDATE',checkout:'0'.repeat(40)}),/unexpected Play checkout/);
+ assert.throws(()=>observeCellMoment2({revision:'CELL_R3_NATIVE_CANDIDATE',checkout:'e6a618cc4880362b09589b3882ba45ff194e829d',successor_checkout:'e6a618cc4880362b09589b3882ba45ff194e829d'}),/native R3 must not claim synthetic overlay/);
 });
