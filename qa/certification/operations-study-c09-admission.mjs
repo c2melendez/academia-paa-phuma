@@ -45,7 +45,7 @@ export function prepareStudyC09Publication({admission=readNativeAdmissionSegment
  });
  const admissions=reconcileStudyC09Publication(successors,a.publication,reader);
  const publishedById=new Map(admissions.map(r=>[r.id,r]));
- return {authority:admissions.length?'NATIVE_STUDY_C09_PROJECTION_PUBLISHED':'NATIVE_STUDY_C09_PROJECTION_PENDING_PUBLICATION',bank,capacity,retained:keep.map(q=>({id:q.id,content_hash:digest(q)})),held:held.map(q=>({id:q.id,content_hash:digest(q)})),successors:successors.map(r=>({id:r.id,reviewed_content_hash:r.reviewed_content_hash,content_hash:r.content_hash,bank_role:'estudio',oracle_status:'VERIFIED',semantic_status:publishedById.has(r.id)?'PASS_SEMANTIC':'REVIEW'})),admissions,historical_admissions:150,active_study_semantic_pass:keep.length+admissions.length,new_pass:admissions.length};
+ return {authority:admissions.length?'NATIVE_STUDY_C09_PROJECTION_PUBLISHED':'NATIVE_STUDY_C09_PROJECTION_PENDING_PUBLICATION',bank,capacity,retained:keep.map(q=>({id:q.id,content_hash:digest(q)})),held:held.map(q=>({id:q.id,content_hash:digest(q)})),successors:successors.map(r=>({id:r.id,reviewed_content_hash:r.reviewed_content_hash,content_hash:r.content_hash,bank_role:'estudio',oracle_status:'VERIFIED',semantic_status:publishedById.has(r.id)?'PASS_SEMANTIC':'REVIEW'})),admissions,historical_admissions:150,active_study_semantic_pass:keep.length+admissions.length,successor_semantic_pass:admissions.length,new_pass:0};
 }
 // Native publication uses the same exact-checkout evidence rule as Sim.
 // Tests may exercise this function, but an actual receipt is only written
