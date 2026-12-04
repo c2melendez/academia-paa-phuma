@@ -67,7 +67,11 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
  if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
   const build=await import('../dist/data/contractualPublished.js');
-  continuity.exclusive_publication=exclusiveObservation(report.checkout,build);
+  const {observeCellPublication}=await import('./publish-cell-exclusive.mjs');
+  continuity.exclusive_cell_pending=observeCellPublication(build);
+  const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
+  continuity.exclusive_publication=exclusiveObservation(report.checkout,oldBuild);
+  console.log('ADM_CELL_PENDING_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_cell_pending.inventory,pending:continuity.exclusive_cell_pending.cell_pending,semantic_pass:0,new_pass:0}));
   console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
  }
  if(existsSync(new URL('../dist/data/operationsStudyPublished.js',import.meta.url))){

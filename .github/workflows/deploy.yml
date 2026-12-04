@@ -21,6 +21,8 @@ jobs:
       # each actual stage and elapsed time. Do not duplicate those commands.
       - name: Exercise fail-closed M0 QA runner
         run: npm run qa:m0
+      - name: Append exact Cell partial projection after historical M0 build
+        run: node scripts/publish-cell-exclusive.mjs
       - name: Measure PHUMA pair baseline without granting semantic PASS
         run: node scripts/phuma-pair-baseline.mjs
       - name: Upload M0 verification evidence
@@ -64,6 +66,28 @@ jobs:
           node scripts/audit-exclusive-controller-browser.mjs
           node scripts/audit-adm-r146-published-browser.mjs
           node scripts/audit-operations-study-c09-browser.mjs
+      - name: Verify repaired Cell exclusive controller in real browser (isolated candidate)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-cell-repaired-exclusive-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        with:
+          name: adm-cell-repaired-exclusive-browser-h
+          path: reports/adm-cell-repaired-exclusive-browser.json
+          if-no-files-found: error
+      - name: Verify repaired Cell Study through actual UI (isolated candidate)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-cell-study-repaired-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        with:
+          name: adm-cell-repaired-study-browser-h
+          path: reports/adm-cell-repaired-study-browser.json
+          if-no-files-found: error
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
@@ -74,6 +98,14 @@ jobs:
         run: |
           node scripts/publish-study-c09.mjs
           node scripts/audit-operations-study-c09-publication.mjs
+      - name: Verify exact final Cell partial publication projection
+        run: node scripts/publish-cell-exclusive.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-cell-partial-publication
+          path: reports/adm-cell-partial-publication.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
