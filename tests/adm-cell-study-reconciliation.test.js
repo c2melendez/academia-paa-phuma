@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reconcileCellStudyDossiers,reviewCellStudyFocusedG} from '../qa/certification/cell-study-reconciliation.mjs';
+import {reconcileCellStudyDossiers,reviewCellStudyFocusedG,projectCellStudyFocusedRepairs} from '../qa/certification/cell-study-reconciliation.mjs';
 import {projectCellRepairs} from '../qa/certification/cell-repaired-projection.mjs';
 const reader=p=>readFileSync(new URL('../'+p,import.meta.url));
 test('150 current Cell Study dossiers recover A-F and candidate H individually, G remains pending',()=>{
@@ -32,4 +32,37 @@ test('focused G resolves explicit pairs without granting semantic PASS or overlo
  const altered={...original,rows:original.rows.map(x=>x.id==='adm-simulacro-celula-avanzado-001'?{...x,prompt:x.prompt+' alterado'}:x)};
  assert.throws(()=>reviewCellStudyFocusedG({projection:altered}),/stale reserved comparator/);
  console.log('ADM_CELL_STUDY_FOCUSED_G '+JSON.stringify(r.summary));
+});
+
+test('R233 repairs only six held Study identities and preserves all reserved and unaffected payloads',()=>{
+ const p=projectCellRepairs(),r=projectCellStudyFocusedRepairs();
+ assert.deepEqual(r.summary,{study:150,simulacro:18,changed:6,unchanged_study:144,unchanged_exam:18,full_G_pending:150,new_pass:0});
+ assert.equal(r.publication_authorized,false);
+ const changes=new Map(r.changes.map(x=>[x.id,x]));
+ const expected=new Map([
+ ['intermedio-035','Respiración aerobia mitocondrial'],
+ ['intermedio-045','Una célula de raíz de origen vegetal confirmado sin cloroplastos, verificado estructuralmente'],
+ ['avanzado-006','La síntesis de esa proteína depende de la maquinaria ribosomal añadida; no se demuestra multiplicación viral completa'],
+ ['avanzado-020','Solo Y delimita el compartimento nuclear; X delimita la célula completa'],
+ ['avanzado-030','El aporte respiratorio requiere sustrato utilizable además de oxígeno; el ensayo no mide otras fuentes celulares de ATP'],
+ ['avanzado-045','Limitar la conclusión al tejido analizado y examinar otros tejidos antes de generalizar a toda la planta']
+ ].map(([s,a])=>['adm-estudio-celula-'+s,a]));
+ for(const [i,q] of r.rows.entries()){
+  const old=p.rows[i],c=changes.get(q.id);
+  assert.equal(q.id,old.id);
+  if(!expected.has(q.id)){assert.deepEqual(q,old);assert.equal(c,undefined);continue;}
+  assert.ok(c);assert.notEqual(c.content_hash,c.predecessor_hash);
+  assert.deepEqual(c.invalidated,[...'ABCDEFGH']);assert.equal(c.decision,'REVIEW');
+  assert.equal(q.bankRole,'estudio');assert.equal(q.level,old.level);assert.equal(q.objective,old.objective);
+  assert.equal(q.correct,old.correct);assert.equal(q.options[q.correct],expected.get(q.id));
+  assert.equal(q.bankVersion,old.bankVersion+1);assert.equal(q.candidateOnly,true);
+  assert.equal(new Set(q.options).size,4);assert.equal(Object.keys(q.optionExplanations).length,4);
+  assert.ok(q.options.every((_,j)=>q.optionExplanations[j]?.trim()));
+  assert.notEqual(q.prompt,old.prompt);
+ }
+ assert.equal(changes.size,expected.size);
+ assert.equal(new Set(r.rows.map(q=>q.prompt.normalize('NFC').trim())).size,168);
+ // Old executed receipts cannot certify the new stimulus.
+ assert.throws(()=>reconcileCellStudyDossiers({projection:r}),/stale A-F|stale H/);
+ console.log('ADM_CELL_STUDY_FOCUSED_REPAIR '+JSON.stringify(r.summary));
 });
