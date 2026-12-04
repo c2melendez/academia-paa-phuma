@@ -69,3 +69,43 @@ export function reconcileCellStudyDossiers({read=reader,projection=projectCellRe
  assert.ok(rows.every(r=>r.pending.join('')==='G'&&r.decision==='COMPLETE_CRITERIA'&&r.new_pass===0));
  return {authority:'NATIVE_DOSSIER_RECONCILIATION_NO_PASS',records:rows,summary:{study:rows.length,reused_exact:130,repaired_revalidated:20,verified_B:150,complete_A_F_H:150,hold_G:150,focused_G:rows.filter(r=>r.g_focus_risk).length,new_pass:0},publication_authorized:false};
 }
+
+// Pair-level decisions for the eleven explicit G risks, not a complete G
+// adjudication. The bilateral screen is necessary but cannot settle these pairs.
+const focusedStudyPairs=[
+ ['basico-045',['estudio:intermedio-045','estudio:avanzado-045'],'DISTINCT_PAIR','Reconocer el modelo de una sola célula a partir de pared y plastidios no exige comparar dos tejidos ni evaluar una generalización.'],
+ ['intermedio-008',['estudio:avanzado-009'],'DISTINCT_PAIR','Comparar dos trayectorias de crecimiento y descendencia frente a contrastar linaje celular marcado con un agente dependiente del hospedero; práctica de consolidación, no identidad del caso.'],
+ ['intermedio-035',['estudio:avanzado-026','estudio:avanzado-030'],'HOLD_LEVEL_COMPARISON','La inhibición respiratoria con glucólisis conservada coincide con la decisión del caso 026; comprobar utilidad y progresión respecto de 026, no solo el balance adicional de 030.'],
+ ['intermedio-045',['estudio:basico-045','estudio:avanzado-045'],'HOLD_LEVEL_COMPARISON','Los casos 045 intermedio y avanzado comparan hoja y reserva sin cloroplastos y corrigen la misma generalización; no se ha demostrado diferenciación suficiente entre niveles.'],
+ ['avanzado-006',['simulacro:avanzado-001'],'HOLD_RESERVED_CONFLICT','Estudio proporciona explícitamente viabilidad e integridad durante toda la medición, precisamente el control que debe elegir el alumno en el estímulo reservado. No autorizar el par.'],
+ ['avanzado-009',['estudio:intermedio-008'],'DISTINCT_PAIR','La marca de membrana, organización de hijas y agente Y introducen evidencia de linaje y contraste con dependencia hospedera no presentes en las dos trayectorias de Estudio intermedio.'],
+ ['avanzado-020',['simulacro:intermedio-002'],'HOLD_RESERVED_CONFLICT','Los dos casos usan tres registros, tamaño discordante y nucleoide/envoltura como regla para formar grupos; cambiar el grupo mayoritario no demuestra independencia del estímulo reservado.'],
+ ['avanzado-030',['simulacro:avanzado-004'],'HOLD_RESERVED_CONFLICT','Ambos casos dan aportes respiratorios y restantes antes/después, con otras vías constantes; Estudio reproduce el modelo de balance reservado aunque cambien valores y tejido.'],
+ ['avanzado-037',['estudio:avanzado-043'],'DISTINCT_PAIR','Dos tejidos responden a inhibición y solo uno conserva fijación; la decisión es una propiedad fisiológica compartida. El caso 043 refuta una regla taxonómica mediante un contraejemplo vegetal.'],
+ ['avanzado-043',['estudio:avanzado-037'],'DISTINCT_PAIR','El informe de exclusividad animal es la hipótesis que se debe refutar; el caso 037 exige integrar el control comparado de dos tejidos. No son el mismo estímulo ni decisión.'],
+ ['avanzado-045',['estudio:intermedio-045'],'HOLD_LEVEL_COMPARISON','La afirmación de pérdida de origen vegetal y la generalización de cloroplastos universales se resuelven con el mismo contraste hoja/reserva; verificar una aportación diferenciada antes de cerrar.']
+];
+export function reviewCellStudyFocusedG({read=reader,projection=projectCellRepairs()}={}){
+ const review=reconcileCellStudyDossiers({read,projection});
+ const h=JSON.parse(read(hPath));
+ const study=new Map(review.records.map(r=>[r.id,r]));
+ const exam=new Map(h.exam.records.map(r=>[r.id,r]));
+ const rows=new Map(projection.rows.map(q=>[q.id,q]));
+ const risks=new Set(review.records.filter(r=>r.g_focus_risk).map(r=>r.id));
+ assert.equal(focusedStudyPairs.length,risks.size);
+ const decisions=focusedStudyPairs.map(([suffix,comparators,decision,reason])=>{
+  const id='adm-estudio-celula-'+suffix,d=study.get(id);
+  assert.ok(risks.delete(id)&&d?.criteria.G.status==='PARTIAL','unobserved G risk '+id);
+  const comparisons=comparators.map(ref=>{
+   const [role,s]=ref.split(':'),otherId='adm-'+role+'-celula-'+s,q=rows.get(otherId);
+   assert.ok(q&&q.bankRole===role&&otherId!==id,'missing G comparator '+otherId);
+   const hash=digest(q);
+   if(role==='estudio')assert.equal(hash,study.get(otherId)?.content_hash,'stale Study comparator '+otherId);
+   else assert.equal(sha(JSON.stringify(q)),exam.get(otherId)?.visible_sha,'stale reserved comparator '+otherId);
+   return {id:otherId,bank_role:role,content_hash:hash};
+  });
+  return {id,content_hash:d.content_hash,comparisons,decision,reason,scope:'FOCUSED_PAIRS_ONLY',screen_artifact:h.screen.artifact,semantic_status:'REVIEW',new_pass:0};
+ });
+ assert.equal(risks.size,0);
+ return {authority:'FOCUSED_G_PAIR_REVIEW_NO_PASS',decisions,summary:{focused:decisions.length,distinct_pairs:decisions.filter(x=>x.decision==='DISTINCT_PAIR').length,held_reserved:decisions.filter(x=>x.decision==='HOLD_RESERVED_CONFLICT').length,held_levels:decisions.filter(x=>x.decision==='HOLD_LEVEL_COMPARISON').length,full_G_pending:review.records.length,new_pass:0}};
+}
