@@ -88,17 +88,6 @@ jobs:
           name: adm-cell-repaired-study-browser-h
           path: reports/adm-cell-repaired-study-browser.json
           if-no-files-found: error
-      - name: Observe all four response paths of six focused Cell Study successors
-        if: github.event_name == 'pull_request' && github.head_ref == 'adm/r233-cell-study-g-repair'
-        env:
-          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-cell-study-focused-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/r233-cell-study-g-repair'
-        with:
-          name: adm-cell-focused-study-browser-h
-          path: reports/adm-cell-focused-study-browser.json
-          if-no-files-found: error
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
