@@ -55,12 +55,12 @@ export function screenPlayCellSuccessors(play,referenceRows){
   clear:records.filter(q=>q.status==='CURRENT_SCOPE_SCREEN_CLEAR').length,
   held:records.filter(q=>q.status==='EXCEPTION_REVIEW').length,records,new_pass:0};
 }
-export function prepareCellProposal({play=null}={}){
- const cohort=[...cellStudyCandidates,...cellExamCandidates],audit=auditIdentities(cohort),activeIds=new Set(BANK.map(q=>q.id));
+export function prepareCellProposal({play=null,cohort=[...cellStudyCandidates,...cellExamCandidates]}={}){
+ const audit=auditIdentities(cohort),activeIds=new Set(BANK.map(q=>q.id));
  assert.equal(audit.records,168);assert.equal(audit.distinctStimuli,168);assert.equal(audit.duplicateIds.length,0);
  assert.ok(cohort.every(q=>!activeIds.has(q.id)&&q.candidateOnly&&q.reviewStatus==='REVIEW'&&q.semantic_status==='REVIEW'&&q.options.length===4&&new Set(q.options).size===4&&q.correct>=0&&q.correct<4&&Object.keys(q.optionExplanations).length===4&&q.options.every((_,i)=>q.optionExplanations[i]?.length>20)));
  const coverage=levels.map(level=>{
-  const study=cellStudyCandidates.filter(q=>q.level===level),exam=cellExamCandidates.filter(q=>q.level===level);
+  const study=cohort.filter(q=>q.bankRole==='estudio'&&q.level===level),exam=cohort.filter(q=>q.bankRole==='simulacro'&&q.level===level);
   assert.equal(study.length,50);assert.equal(exam.length,6);
   assert.equal(new Set(study.map(q=>q.familyId)).size,10);
   assert.equal(new Set(exam.map(q=>q.familyId)).size,6);
