@@ -1,4 +1,5 @@
 // Native dossier work batching: no ledger writes, no semantic promotion.
+import {decideNativeDossier as decideCurrent} from './native-dossier-gate-current.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
@@ -43,6 +44,17 @@ export function simBatches(index,dossiers,bank){
   need(e&&q&&!seen.has(r.id)&&r.content_hash===e.content_hash&&r.semantic_status==='REVIEW'&&e.semantic_status==='REVIEW','invalid native dossier');
   seen.add(r.id);
   const scope=JSON.stringify([q.area,q.topic,q.subtopic,q.level]);
+  // Only explicitly versioned criterion-level evidence uses current routing.
+  // The legacy projection keeps its exact historic decisions.
+  if(r.criteria_revision==='7.11'&&Object.hasOwn(r,'stale_criteria')){
+   const stale=r.stale_criteria;
+   need(Array.isArray(stale)&&new Set(stale).size===stale.length&&stale.every(k=>criteria.includes(k)),'invalid current stale criteria');
+   const hold=e.reasons?.includes('STIMULUS_COLLISION')||r.decision==='ADJUDICATE_IDENTITY_SIGNAL';
+   const current=decideCurrent(r,{identityHold:hold,staleCriteria:stale});
+   const stage=current.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':current.decision==='REPAIR'?'REPAIR':e.technical_check==='REVALIDATE_CHECK'||stale.length?'REVALIDATE':current.decision;
+   const affected=stage==='RESOLVE_BLOCKERS'?['G']:stage==='REPAIR'?current.insufficient:stage==='REVALIDATE'?[...new Set([...stale,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])]:current.pending;
+   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:affected};
+  }
   const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':r.decision==='SUBMIT_NATIVE_ADJUDICATION'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA';
   need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR','SUBMIT_NATIVE_ADJUDICATION'].includes(r.decision),'unknown native decision');
   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:stage==='RESOLVE_BLOCKERS'?['G']:stage==='REVALIDATE'?['B']:stage==='REPAIR'?r.insufficient:r.pending};
