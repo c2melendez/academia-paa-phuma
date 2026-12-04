@@ -63,6 +63,8 @@ test('R233 repairs only six held Study identities and preserves all reserved and
  assert.equal(changes.size,expected.size);
  assert.equal(new Set(r.rows.map(q=>q.prompt.normalize('NFC').trim())).size,168);
  // Old executed receipts cannot certify the new stimulus.
- assert.throws(()=>reconcileCellStudyDossiers({projection:r}),/stale A-F|stale H/);
+ assert.throws(()=>reconcileCellStudyDossiers({projection:r}),e=>e.code==='ERR_ASSERTION'&&e.actual===6&&e.expected===20);
+ // Preserve the original lineage metadata to reach the actual identity gate.
+ assert.throws(()=>reconcileCellStudyDossiers({projection:{...p,rows:r.rows}}),/stale A-F|stale H/);
  console.log('ADM_CELL_STUDY_FOCUSED_REPAIR '+JSON.stringify(r.summary));
 });
