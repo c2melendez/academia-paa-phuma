@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildBatches} from '../qa/certification/production-batches.mjs';
+import {buildBatches,simBatches} from '../qa/certification/production-batches.mjs';
 const scope=(sub,level='basico')=>JSON.stringify(['naturales','Biología',sub,level]);
 const task=(id,sub,stage,criteria,level)=>({id,hash:'a'.repeat(64),scope:scope(sub,level),stage,criteria});
 test('ADM v1.8 prioritizes admission, retains exceptions and counts subtopics rather than levels',()=>{
@@ -11,3 +11,24 @@ test('ADM v1.8 prioritizes admission, retains exceptions and counts subtopics ra
  const next=buildBatches(tasks.slice(1)).adm_operational;assert.equal(next.admission_candidates,0);assert.equal(next.proposal_allowed_in_observed_scope,true);assert.equal(next.first_wave.length,3);
 });
 test('ADM v1.8 cannot schedule incomplete submission as ready',()=>assert.throws(()=>buildBatches([task('x','Célula','SUBMIT_NATIVE_ADJUDICATION',['B'])]),/incomplete submission/));
+
+test('DEP-04 routes explicitly stale criteria to localized revalidation without altering historical routing',()=>{
+ const hash='a'.repeat(64);
+ const bank=[{id:'x',area:'naturales',topic:'Biología',subtopic:'Célula',level:'basico'}];
+ const entry={id:'x',content_hash:hash,semantic_status:'REVIEW',technical_check:'NOT_APPLICABLE_TO_PILOT',reasons:[]};
+ const index={semanticPromotionAuthorized:false,entries:[entry]};
+ const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ rubric.H={...rubric.H,status:'ASSESSED_INSUFFICIENT',score:2};
+ const record={id:'x',content_hash:hash,semantic_status:'REVIEW',decision:'REPAIR',criteria:rubric,pending:['H'],insufficient:['H']};
+ const report={authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,records:[record]};
+ const dispatch=r=>simBatches(index,{...report,records:[r]},bank);
+ assert.equal(dispatch(record).batches[0].stage,'REPAIR');
+ const current={...record,criteria_revision:'7.11',stale_criteria:['H']};
+ const result=dispatch(current);assert.equal(result.batches[0].stage,'REVALIDATE');assert.deepEqual(result.batches[0].criteria,['H']);assert.equal(result.new_pass,0);
+ assert.equal(result.adm_operational.admission_candidates,0);
+ const mixed={...current,criteria:{...rubric,C:{...rubric.C,status:'ASSESSED_INSUFFICIENT',score:2}}};
+ assert.equal(dispatch(mixed).batches[0].stage,'REPAIR');assert.deepEqual(dispatch(mixed).batches[0].criteria,['C']);
+ entry.reasons=['STIMULUS_COLLISION'];assert.equal(dispatch(current).batches[0].stage,'RESOLVE_BLOCKERS');entry.reasons=[];
+ entry.technical_check='REVALIDATE_CHECK';assert.deepEqual(dispatch(current).batches[0].criteria,['B','H']);
+ assert.throws(()=>dispatch({...current,stale_criteria:['Z']}),/invalid current stale criteria/);
+});
