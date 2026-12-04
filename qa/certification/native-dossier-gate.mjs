@@ -4,8 +4,10 @@
 const criteria=[...'ABCDEFGH'];
 export function decideNativeDossier(d,{identityHold=false,staleCriteria=[]}={}){
  if(!d?.id||!d.criteria||!Array.isArray(staleCriteria)||staleCriteria.some(k=>!criteria.includes(k)))throw Error('Invalid dossier');
- const insufficient=criteria.filter(k=>d.criteria[k]?.status==='ASSESSED_INSUFFICIENT');
- const pending=criteria.filter(k=>{const c=d.criteria[k];return staleCriteria.includes(k)||c?.status!=='ASSESSED_SUFFICIENT'||!Number.isInteger(c.score)||c.score<3||c.score>4||!String(c.reason??'').trim()||!Array.isArray(c.evidence)||c.evidence.length===0||(k==='B'&&c.oracle_status!=='VERIFIED');});
+ // A stale negative verdict is not a current repair instruction. Revalidate
+ // only that criterion; preserve current insufficient findings independently.
+ const insufficient=criteria.filter(k=>!staleCriteria.includes(k)&&d.criteria[k]?.status==='ASSESSED_INSUFFICIENT');
+ const pending=criteria.filter(k=>{const c=d.criteria[k];return staleCriteria.includes(k)||c?.status!=='ASSESSED_SUFFICIENT'||!Number.isInteger(c.score)||c.score<3||c.score>4||typeof c.reason!=='string'||!c.reason.trim()||!Array.isArray(c.evidence)||c.evidence.length===0||(k==='B'&&c.oracle_status!=='VERIFIED');});
  return {pending,insufficient,decision:identityHold?'ADJUDICATE_IDENTITY_SIGNAL':insufficient.length?'REPAIR':pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION',semantic_status:'REVIEW',new_pass:0};
 }
 // Near signals need a documented decision, not a fixed cohort size or novelty
