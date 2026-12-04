@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reconcileCellStudyDossiers} from '../qa/certification/cell-study-reconciliation.mjs';
+import {reconcileCellStudyDossiers,reviewCellStudyFocusedG} from '../qa/certification/cell-study-reconciliation.mjs';
 import {projectCellRepairs} from '../qa/certification/cell-repaired-projection.mjs';
 const reader=p=>readFileSync(new URL('../'+p,import.meta.url));
 test('150 current Cell Study dossiers recover A-F and candidate H individually, G remains pending',()=>{
@@ -20,4 +20,16 @@ test('reject altered evidence, dependency, successor and duplicate ID without pr
  assert.throws(()=>reconcileCellStudyDossiers({projection:alter}),/stale A-F/);
  const dup={...p,rows:p.rows.map((x,i)=>i===1?p.rows[0]:x)};
  assert.throws(()=>reconcileCellStudyDossiers({projection:dup}));
+});
+
+test('focused G resolves explicit pairs without granting semantic PASS or overlooking reserved risk',()=>{
+ const r=reviewCellStudyFocusedG();
+ assert.deepEqual(r.summary,{focused:11,distinct_pairs:5,held_reserved:3,held_levels:3,full_G_pending:150,new_pass:0});
+ assert.equal(new Set(r.decisions.map(x=>x.id)).size,11);
+ assert.ok(r.decisions.every(x=>x.semantic_status==='REVIEW'&&x.new_pass===0&&x.comparisons.length&&x.reason.trim()));
+ assert.deepEqual(r.decisions.filter(x=>x.decision==='HOLD_RESERVED_CONFLICT').map(x=>x.id),['adm-estudio-celula-avanzado-006','adm-estudio-celula-avanzado-020','adm-estudio-celula-avanzado-030']);
+ const original=projectCellRepairs();
+ const altered={...original,rows:original.rows.map(x=>x.id==='adm-simulacro-celula-avanzado-001'?{...x,prompt:x.prompt+' alterado'}:x)};
+ assert.throws(()=>reviewCellStudyFocusedG({projection:altered}),/stale reserved comparator/);
+ console.log('ADM_CELL_STUDY_FOCUSED_G '+JSON.stringify(r.summary));
 });
