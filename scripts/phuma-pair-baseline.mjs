@@ -14,7 +14,7 @@ import {projectDossiers} from '../qa/certification/adjudication.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
-import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
+import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -69,6 +69,12 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
   const build=await import('../dist/data/contractualPublished.js');
   continuity.exclusive_publication=exclusiveObservation(report.checkout,build);
   console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
+ }
+ if(existsSync(new URL('../dist/data/operationsStudyPublished.js',import.meta.url))){
+  const {OPERATIONS_STUDY_PUBLISHED}=await import('../dist/data/operationsStudyPublished.js');
+  continuity.study_publication=studyObservation(report.checkout,OPERATIONS_STUDY_PUBLISHED,published,continuity.exclusive_publication);
+  const {records,held_ids,...summary}=continuity.study_publication;
+  console.log('STEM_STUDY_SELECTOR_OBSERVATION '+JSON.stringify(summary));
  }
  continuity.macro.active_inventory=published.inventory;
  continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
