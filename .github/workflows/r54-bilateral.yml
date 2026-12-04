@@ -147,13 +147,13 @@ jobs:
           if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
           ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
           cd ..
-          node scripts/adm-cell-moment2.mjs play-cell-moment2.json cell-moment2.json
+          node scripts/adm-cell-moment2.mjs play-cell-moment2.json cell-repaired-moment2.json --repaired
       - name: Preserve Cell current pair evidence
         if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
         uses: actions/upload-artifact@v4
         with:
-          name: cell-moment2
-          path: cell-moment2.json
+          name: cell-repaired-moment2
+          path: cell-repaired-moment2.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
