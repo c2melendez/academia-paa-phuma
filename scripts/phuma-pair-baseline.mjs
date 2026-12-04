@@ -68,10 +68,15 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
   const build=await import('../dist/data/contractualPublished.js');
   const {observeCellPublication}=await import('./publish-cell-exclusive.mjs');
-  continuity.exclusive_cell_pending=observeCellPublication(build);
-  const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
-  continuity.exclusive_publication=exclusiveObservation(report.checkout,oldBuild);
-  console.log('ADM_CELL_PENDING_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_cell_pending.inventory,pending:continuity.exclusive_cell_pending.cell_pending,semantic_pass:0,new_pass:0}));
+  continuity.exclusive_cell_publication=observeCellPublication(build);
+  const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-')),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
+  const operations=exclusiveObservation(report.checkout,oldBuild);
+  const cell=continuity.exclusive_cell_publication;
+  const cellRecords=cell.records.map(r=>{const q=build.EXCLUSIVE_BANK.find(x=>x.id===r.id),a=build.EXCLUSIVE_ADMISSIONS.find(x=>x.id===r.id);return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},criteria_revision:r.criteria_revision,semantic_status:r.semantic_status,oracle_status:r.oracle_status,scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),publication:r.publication,teacher_status:r.teacher_status,empirical_status:r.empirical_status};});
+  const exclusiveRecords=[...operations.records,...cellRecords];
+  if(new Set(exclusiveRecords.map(x=>x.id)).size!==33)throw Error('exclusive scope collision');
+  continuity.exclusive_publication={...operations,scope:'MULTI_SCOPE',inventory:build.EXCLUSIVE_BANK.length,semantic_pass:exclusiveRecords.length,records:exclusiveRecords,by_scope:{'MAT-ARIT-01':24,'NATURALES-01':9}};
+  console.log('ADM_CELL_E1_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:cell.inventory,pending:cell.cell_pending,semantic_pass:cell.cell_semantic_pass,new_pass:0}));
   console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
  }
  if(existsSync(new URL('../dist/data/operationsStudyPublished.js',import.meta.url))){
