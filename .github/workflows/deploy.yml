@@ -64,16 +64,16 @@ jobs:
           node scripts/audit-exclusive-controller-browser.mjs
           node scripts/audit-adm-r146-published-browser.mjs
           node scripts/audit-operations-study-c09-browser.mjs
-      - name: Verify Cell exclusive controller in real browser (isolated candidate)
+      - name: Verify repaired Cell exclusive controller in real browser (isolated candidate)
         if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-cell-exclusive-browser.mjs
+        run: node scripts/audit-cell-repaired-exclusive-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
         with:
-          name: adm-cell-exclusive-browser-h
-          path: reports/adm-cell-exclusive-browser.json
+          name: adm-cell-repaired-exclusive-browser-h
+          path: reports/adm-cell-repaired-exclusive-browser.json
           if-no-files-found: error
       - name: Verify repaired Cell Study through actual UI (isolated candidate)
         if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
