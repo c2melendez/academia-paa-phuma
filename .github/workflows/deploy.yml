@@ -75,6 +75,17 @@ jobs:
           name: adm-cell-exclusive-browser-h
           path: reports/adm-cell-exclusive-browser.json
           if-no-files-found: error
+      - name: Verify repaired Cell Study through actual UI (isolated candidate)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-cell-study-repaired-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        with:
+          name: adm-cell-repaired-study-browser-h
+          path: reports/adm-cell-repaired-study-browser.json
+          if-no-files-found: error
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
