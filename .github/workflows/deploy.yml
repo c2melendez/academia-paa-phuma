@@ -21,6 +21,8 @@ jobs:
       # each actual stage and elapsed time. Do not duplicate those commands.
       - name: Exercise fail-closed M0 QA runner
         run: npm run qa:m0
+      - name: Append exact Cell partial projection after historical M0 build
+        run: node scripts/publish-cell-exclusive.mjs
       - name: Measure PHUMA pair baseline without granting semantic PASS
         run: node scripts/phuma-pair-baseline.mjs
       - name: Upload M0 verification evidence
