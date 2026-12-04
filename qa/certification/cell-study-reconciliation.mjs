@@ -109,3 +109,56 @@ export function reviewCellStudyFocusedG({read=reader,projection=projectCellRepai
  assert.equal(risks.size,0);
  return {authority:'FOCUSED_G_PAIR_REVIEW_NO_PASS',decisions,summary:{focused:decisions.length,distinct_pairs:decisions.filter(x=>x.decision==='DISTINCT_PAIR').length,held_reserved:decisions.filter(x=>x.decision==='HOLD_RESERVED_CONFLICT').length,held_levels:decisions.filter(x=>x.decision==='HOLD_LEVEL_COMPARISON').length,full_G_pending:review.records.length,new_pass:0}};
 }
+
+// R233: repair only the six held Study identities. Keep the historical
+// projection and its executed A-F/H receipts untouched. New hashes need A-H.
+const focusedRepairs=[
+ ['intermedio-035','En células de una raíz mantenida sin luz se detecta ATP recién formado en mitocondrias y consumo de oxígeno en esas mismas estructuras. ¿Qué proceso explica conjuntamente las dos observaciones?', 'Respiración aerobia mitocondrial','La localización conjunta de producción de ATP y consumo de oxígeno en mitocondrias sustenta respiración aerobia; no se requiere iluminación.',[
+ ['Fotosíntesis en cloroplastos','La muestra está sin luz y las señales se localizaron en mitocondrias, no cloroplastos.'],
+ ['Traducción ribosomal','La traducción ensambla polipéptidos; no explica el consumo respiratorio de oxígeno asociado con producción de ATP.'],
+ ['Transporte selectivo de membrana plasmática','La selectividad regula intercambio con el medio, no explica la producción de ATP localizada en mitocondrias.']],'Localizar función por dos observaciones simultáneas, sin inhibición ni balance de ATP.'],
+ ['intermedio-045','Una afirmación de una ficha dice: «Todas las células de una planta contienen cloroplastos». ¿Cuál registro basta para refutarla?', 'Una célula de raíz de origen vegetal confirmado sin cloroplastos, verificado estructuralmente','Una sola célula vegetal comprobada sin cloroplastos contradice una afirmación universal; no se necesita comparar todos los tejidos.',[
+ ['Una célula de hoja con cloroplastos funcionales','Es compatible con la afirmación y no constituye un contraejemplo.'],
+ ['Una célula de epitelio animal sin cloroplastos','No pertenece al conjunto de células vegetales al que se refiere la afirmación.'],
+ ['Una muestra de origen desconocido sin señal de un marcador de cloroplastos','No se confirma origen vegetal ni ausencia real de la estructura.']],'Seleccionar evidencia que refuta una afirmación universal, no clasificar un modelo ni interpretar dos tejidos.'],
+ ['avanzado-006','Un sistema acelular de estudio contiene ARN viral que permanece intacto. Se comparan dos muestras: P incorpora aminoácidos a una proteína codificada por ese ARN cuando se añade una fracción de ribosomas celulares; Q, sin la fracción, no incorpora aminoácidos. No se investigó ensamblaje de partículas. ¿Qué conclusión se limita a la evidencia?', 'La síntesis de esa proteína depende de la maquinaria ribosomal añadida; no se demuestra multiplicación viral completa','La incorporación de aminoácidos ocurre solo al añadir ribosomas celulares con ARN viral conservado. El ensayo informa sobre traducción, no sobre ensamblaje de partículas.',[
+ ['El ARN viral se divide como una célula y origina descendientes','No se observó división ni unidades celulares hijas.'],
+ ['La ausencia de proteína en Q demuestra destrucción del ARN viral','El enunciado establece que el ARN permanece intacto.'],
+ ['P demuestra producción de partículas virales completas','Solo se registró síntesis de proteína, no ensamblaje de partículas.']],'Separar traducción de multiplicación en evidencia acelular; no seleccionar ni revelar controles de viabilidad de cultivos infectados.'],
+ ['avanzado-020','En una reconstrucción de una célula se marcan dos límites: X rodea todo el citoplasma y Y forma un compartimento cerrado alrededor de los cromosomas. Al retirar Y del dibujo, X y los ribosomas permanecen visibles. ¿Qué corrección debe hacerse si la leyenda afirma que ambos límites delimitan el genoma nuclear?', 'Solo Y delimita el compartimento nuclear; X delimita la célula completa','X es la frontera de la célula, mientras Y encierra los cromosomas. Suprimir Y de la representación no cambia la función de X ni demuestra ausencia real del núcleo.',[
+ ['X delimita el núcleo y Y regula el intercambio con el exterior celular','Invierte los límites descritos.'],
+ ['Los ribosomas reemplazan Y y forman la envoltura nuclear','Los ribosomas traducen proteínas; no constituyen una envoltura nuclear.'],
+ ['Retirar Y de un dibujo demuestra que la célula real carece de núcleo','Omitir un elemento de una representación no es evidencia de ausencia en la célula.']],'Corregir relaciones espaciales y límites de una representación, sin comparar tamaños ni agrupar tres registros.'],
+ ['avanzado-030','Dos cámaras contienen mitocondrias aisladas funcionales bajo condiciones idénticas con oxígeno disponible. P recibe un sustrato respiratorio utilizable y Q no recibe sustrato. Se confirma producción de ATP en P, pero no en Q. ¿Qué conclusión explica la diferencia sin extenderla a toda la célula?', 'El aporte respiratorio requiere sustrato utilizable además de oxígeno; el ensayo no mide otras fuentes celulares de ATP','El oxígeno está disponible en ambas cámaras; el sustrato es la condición diferenciadora. El resultado concierne a las mitocondrias aisladas y no determina el ATP de una célula completa.',[
+ ['El oxígeno por sí solo garantiza producción de ATP en ambas cámaras','Q tiene oxígeno pero carece de sustrato y no produjo ATP medible.'],
+ ['La diferencia demuestra que Q carece de mitocondrias','Ambas cámaras contienen mitocondrias funcionales.'],
+ ['La ausencia de ATP en Q demuestra que toda célula sin ese sustrato carece de cualquier vía energética','No se estudiaron otras vías de una célula completa.']],'Inferir condición necesaria y límite de alcance en un ensayo de organelos; no calcular balance de aportes antes/después.'],
+ ['avanzado-045','Un informe de anatomía vegetal estudia únicamente células maduras de un tejido de almacenamiento. La técnica distingue plastidios de reserva y cloroplastos con controles válidos; no observa cloroplastos en las células analizadas. El informe concluye que ninguna célula de esa planta posee cloroplastos. ¿Qué revisión es rigurosa?', 'Limitar la conclusión al tejido analizado y examinar otros tejidos antes de generalizar a toda la planta','Los controles permiten interpretar la ausencia en la muestra, pero la selección de un único tejido no representa todas las células de la planta.',[
+ ['Aceptar la conclusión universal porque la técnica tuvo controles válidos','Validar la medición no elimina la limitación de muestreo.'],
+ ['Declarar que el tejido dejó de ser vegetal por falta de cloroplastos','La presencia de cloroplastos no es universal en los tejidos vegetales.'],
+ ['Afirmar que todos los plastidios de reserva son cloroplastos funcionales','La técnica distinguió ambas estructuras y no detectó cloroplastos en la muestra.']],'Evaluar alcance de una inferencia por muestreo con control válido, no seleccionar un contraejemplo observado.']
+];
+export function projectCellStudyFocusedRepairs({read=reader,projection=projectCellRepairs()}={}){
+ const focused=reviewCellStudyFocusedG({read,projection});
+ const holds=new Map(focused.decisions.filter(x=>x.decision!=='DISTINCT_PAIR').map(x=>[x.id,x]));
+ assert.equal(holds.size,6);
+ const specs=new Map(focusedRepairs.map(x=>['adm-estudio-celula-'+x[0],x]));
+ assert.equal(specs.size,holds.size);
+ const changes=[];
+ const rows=projection.rows.map(q=>{
+  const spec=specs.get(q.id);if(!spec)return q;
+  const hold=holds.get(q.id);
+  assert.ok(hold&&hold.content_hash===digest(q)&&q.bankRole==='estudio','invalid focused repair '+q.id);
+  const [,prompt,answer,explanation,wrong,reason]=spec;
+  const options=wrong.map(x=>x[0]);options.splice(q.correct,0,answer);
+  const feedback=new Map(wrong);
+  const next={...q,prompt,options,explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(options.map((o,i)=>[i,o===answer?explanation:feedback.get(o)+' '+explanation])),bankVersion:q.bankVersion+1,variationClass:'REPAIRED_CANDIDATE'};
+  assert.equal(new Set(options).size,4);assert.equal(options[q.correct],answer);
+  assert.notEqual(digest(next),hold.content_hash);
+  assert.equal(next.candidateOnly,true);assert.equal(next.semantic_status,'REVIEW');
+  changes.push({id:q.id,bank_role:q.bankRole,predecessor_hash:hold.content_hash,content_hash:digest(next),reason,prior_decision:hold.decision,invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0});
+  return next;
+ });
+ assert.equal(changes.length,6);assert.equal(new Set(rows.map(q=>q.id)).size,168);
+ return {authority:'FOCUSED_G_REPAIR_PROJECTION_NO_PASS',rows,changes,summary:{study:150,simulacro:18,changed:6,unchanged_study:144,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+}
