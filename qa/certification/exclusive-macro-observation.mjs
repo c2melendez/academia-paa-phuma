@@ -19,6 +19,14 @@ export function combineExclusiveObservations(checkout,build,segments){
   assert.ok(contract.areas.some(a=>a.id===area&&a.subtopics.some(s=>s.topic===topic&&s.subtopic===subtopic)),'scope outside exam contract');
   curricula.add(key);byScope.set(scope,0);
   for(const row of rows){
+   // Only the native observation schema may enter the shared report.
+   // A caller must not attach reserved question payloads or arbitrary evidence.
+   assert.deepEqual(Object.keys(row).sort(),[
+    'id','content_hash','reviewed_content_hash','bank_role','scope','criteria_revision',
+    'semantic_status','oracle_status','scores','publication','teacher_status','empirical_status'
+   ].sort(),'unexpected or missing exclusive observation field');
+   assert.ok(typeof row.reviewed_content_hash==='string'&&/^[a-f0-9]{64}$/.test(row.reviewed_content_hash),'invalid reviewed content hash');
+   assert.ok(typeof row.criteria_revision==='string'&&row.criteria_revision.trim(),'missing criteria revision');
    const q=byId.get(row.id),a=accepted.get(row.id);
    assert.ok(q&&a&&!seen.has(row.id),'unobserved or duplicate exclusive admission');
    assert.deepEqual(row.scope,{area,topic,subtopic,level:q.level},'exclusive curricular scope mismatch');
