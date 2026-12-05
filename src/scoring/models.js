@@ -71,6 +71,15 @@ export function evaluateExam(questions,answers){
  if(!Array.isArray(questions)||questions.length!==120||new Set(questions.map(q=>q?.id)).size!==120)throw Error('Forma inválida: se requieren 120 IDs únicos.');
  const ordered=BLOCKS.flatMap(([area,n])=>{const qs=questions.filter(q=>q.area===area);if(qs.length!==n)throw Error('Cuota inválida: '+area);return qs;});
  if(ordered.some(q=>typeof q.id!=='string'||!q.id||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correct)||q.correct<0||q.correct>3))throw Error('Reactivo sin cuatro opciones y clave válida.');
+ // A missing key or explicit null is a blank; malformed persisted answers
+ // must not be silently counted as ordinary student errors.
+ if(!answers||typeof answers!=='object'||Array.isArray(answers)||
+    ![Object.prototype,null].includes(Object.getPrototypeOf(answers)))throw Error('Mapa de respuestas inválido.');
+ const ids=new Set(ordered.map(q=>q.id));
+ for(const [id,choice] of Object.entries(answers)){
+  if(!ids.has(id))throw Error('Respuesta fuera de la forma rendida.');
+  if(choice!==null&&(!Number.isInteger(choice)||choice<0||choice>3))throw Error('Respuesta de opción inválida.');
+ }
  const responses=ordered.map(q=>own(answers,q.id)&&answers[q.id]===q.correct?1:0);
  return evaluarAprobacion(responses,ordered.slice(0,100).map(itemDifficulty));
 }
