@@ -42,3 +42,27 @@ test('STEM-06/08 integrated writer lanes and active cursor preserve deferred sam
  assert.deepEqual(next.ids,['b','d','e']);
  assert.equal(next.remaining_native_ids,4);
 });
+
+test('STEM-06: cursor rejects omitted fronts, later same-writer batches and forged lane partitions',()=>{
+ const tasks=[task('a','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),
+  task('b','Célula','COMPLETE_CRITERIA',['G']),
+  task('c','Genética','REPAIR',['B']),task('d','Tejidos','REVALIDATE',['H'])];
+ const plan=buildBatches(tasks,1),wave=plan.adm_operational.first_wave;
+ const withWave=first_wave=>({...plan,adm_operational:{...plan.adm_operational,first_wave}});
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a','c','d']);
+ assert.throws(()=>currentContinuityCursor(withWave(wave.slice(0,2))),/native writer heads/);
+ const later=plan.batches.find(b=>b.items[0].id==='b');
+ assert.throws(()=>currentContinuityCursor(withWave([later,...wave.slice(1)])),/native writer heads/);
+ assert.throws(()=>currentContinuityCursor(withWave([...wave,later])),/native writer heads/);
+ assert.throws(()=>currentContinuityCursor(withWave([...wave].reverse())),/native writer heads/);
+ for(const mutate of [
+  lanes=>lanes.pop(),lanes=>lanes[0].serial_batch_indices.pop(),
+  lanes=>lanes[0].serial_batch_indices.reverse(),
+  lanes=>lanes[0].serial_batch_indices.push(lanes[1].serial_batch_indices[0]),
+  lanes=>lanes[0].writer_scope=lanes[1].writer_scope
+ ]){
+  const copy=structuredClone(plan);mutate(copy.adm_operational.writer_lanes);
+  assert.throws(()=>currentContinuityCursor(copy),/invalid native writer lanes/);
+ }
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a','c','d']);
+});
