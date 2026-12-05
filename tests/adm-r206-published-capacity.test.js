@@ -40,7 +40,7 @@ test('STEM-01/08 aggregates exact current exclusive observations without a fixed
   criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,...(k==='B'?{oracle_status:'VERIFIED'}:{})}])),
   publication:{checkout:sha,ci_run:1,render_deploy:'dep-fixture'},teacher_status:'PENDING',empirical_status:'NOT_RUN'});
  const admissions=bank.map(admission);
- const row=(q,a)=>({id:q.id,content_hash:a.content_hash,bank_role:a.bank_role,semantic_status:a.semantic_status,oracle_status:a.oracle_status,publication:a.publication,
+ const row=(q,a)=>({id:q.id,content_hash:a.content_hash,reviewed_content_hash:digest(q),criteria_revision:'7.11',bank_role:a.bank_role,semantic_status:a.semantic_status,oracle_status:a.oracle_status,publication:a.publication,
   teacher_status:a.teacher_status,empirical_status:a.empirical_status,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,3]))});
  const rows=bank.map((q,i)=>row(q,admissions[i]));
  const segment=(scope,subtopic,records)=>({scope,area:'matematicas',topic:'Aritmética',subtopic,records});
