@@ -72,3 +72,32 @@ test('STEM-05/06 binds every dispatched dossier to the actual bank, not two matc
  const historical={...record};delete historical.criteria_revision;delete historical.stale_criteria;
  assert.throws(()=>simBatches(index,{...report,records:[historical]},[{...q,correct:0}]),/stale native bank identity/);
 });
+
+
+test('STEM-06: first wave has one writer per curricular front even when admissions, families or levels split into several batches',()=>{
+ const tasks=[
+  {...task('a','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),family:'f1'},
+  {...task('b','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),family:'f1'},
+  {...task('c','Célula','SUBMIT_NATIVE_ADJUDICATION',[],'avanzado'),family:'f2'},
+  task('d','Célula','COMPLETE_CRITERIA',['G']),
+  task('e','Genética','COMPLETE_CRITERIA',['F']),
+  task('f','Genética','REPAIR',['B'],'intermedio'),
+  task('g','Tejidos','RESOLVE_BLOCKERS',['G']),
+  task('h','Ecología','REVALIDATE',['H'])
+ ];
+ const report=buildBatches(tasks,1),d=report.adm_operational,lanes=d.writer_lanes;
+ assert.equal(report.unique_ids,8);assert.equal(report.batches.length,8);
+ assert.equal(d.admission_candidates,3);assert.equal(d.first_wave.length,4);
+ assert.equal(new Set(lanes.map(l=>l.writer_scope)).size,4);
+ assert.deepEqual(lanes.flatMap(l=>l.serial_batch_indices).sort((a,b)=>a-b),[0,1,2,3,4,5,6,7]);
+ assert.deepEqual(d.first_wave,lanes.map(l=>report.batches[l.serial_batch_indices[0]]));
+ const cell=lanes.find(l=>JSON.parse(l.writer_scope)[2]==='Célula');
+ assert.deepEqual(cell.serial_batch_indices.map(i=>report.batches[i].stage),['SUBMIT_NATIVE_ADJUDICATION','SUBMIT_NATIVE_ADJUDICATION','SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA']);
+ assert.deepEqual(lanes.flatMap(l=>l.serial_batch_indices.flatMap(i=>report.batches[i].items.map(x=>x.id))).sort(),tasks.map(t=>t.id).sort());
+ assert.deepEqual(buildBatches([...tasks].reverse(),1),report);
+ assert.equal(report.new_pass,0);
+ const next=buildBatches(tasks.filter(t=>t.id!==report.batches[cell.serial_batch_indices[0]].items[0].id),1);
+ assert.equal(next.adm_operational.admission_candidates,2);
+ assert.equal(next.adm_operational.first_wave.filter(b=>JSON.parse(b.scope)[2]==='Célula').length,1);
+ assert.deepEqual(buildBatches([]).adm_operational.writer_lanes,[]);
+});
