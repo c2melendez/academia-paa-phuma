@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {projectCellStudyReservedRepairs} from './cell-study-reserved-repairs.mjs';
 import {observeCurrentCellStudyEvidence} from './cell-study-current-evidence.mjs';
 import {digest} from './incremental-index.mjs';
+import {resolveScopedIdentitySignals} from './native-dossier-gate.mjs';
 import {auditIdentities,stimulusKey} from '../../src/certification/identity.js';
 import {assembleFreshStudy,measureFiveSessions} from '../../src/certification/freshExam.js';
 const root=new URL('../../',import.meta.url),read=p=>readFileSync(new URL(p,root));
@@ -38,7 +39,7 @@ const review={
       "frontera-celular",
       "Clasificar niveles de organización mediante contextos breves, no inventar otra taxonomía.",
       [
-        "R:Unidad con medio interno y metabolismo: contrastar nivel celular reservado B001",
+        "V:Unidad con medio interno y metabolismo: nombrar categoría frente a escoger una unidad concreta en B001; consolidación de criterio común",
         "D:Partículas dependientes de hospedero",
         "D:Epidermis: tejido cooperante",
         "D:Compartimento aislado: parte subcelular",
@@ -362,7 +363,7 @@ const review={
 const reservedReview=[
   [
     "basico-001",
-    "Comparar reconocimiento de nivel celular con Estudio básico006: rasgos y decisión muy próximos; conservar revisión focal, no declarar duplicado por familia."
+    "Estudio básico006 nombra la categoría de una muestra descrita; B001 exige seleccionar una unidad concreta entre escalas. Mismo fundamento, distinta operación de selección y opciones; no se transfiere el caso reservado."
   ],
   [
     "basico-002",
@@ -433,11 +434,34 @@ const reservedReview=[
     "Predicción tras eliminar luz en hoja y raíz; Estudio intermedio033 interpreta registros de una célula y avanzado028 intervenciones selectivas distintas."
   ]
 ];
+// R244: the final local near pair is a curricular recurrence, not an automatic
+// material duplicate. Verify both visible tasks and reconstruct their answers
+// independently of the stored indices. This is scoped to the pair, not full G.
+export function reviewCellReservedFocus(projection=projectCellStudyReservedRepairs()){
+ const by=new Map(projection.rows.map(q=>[q.id,q]));
+ const study=by.get('adm-estudio-celula-basico-006'),exam=by.get('adm-simulacro-celula-basico-001');
+ const canonical=new Map(projectCellStudyReservedRepairs().rows.map(q=>[q.id,q]));
+ assert.ok(study&&exam);for(const q of [study,exam])assert.equal(digest(q),digest(canonical.get(q.id)),'stale focused reserved identity '+q.id);
+ assert.deepEqual([study.bankRole,exam.bankRole,study.objective,exam.objective,study.level,exam.level],['estudio','simulacro','CE-01','CE-01','basico','basico']);
+ assert.match(study.prompt,/medio interno, ribosomas y actividad metabólica.*Qué describe esa organización/);
+ assert.match(exam.prompt,/preparación de tejido.*cuál de las siguientes unidades corresponde al nivel celular/);
+ assert.notEqual(stimulusKey(study),stimulusKey(exam));
+ assert.deepEqual(study.options.slice().sort(),['Organelo','Organización celular','Organización viral','Tejido'].sort());
+ assert.deepEqual(exam.options.flatMap((o,i)=>/^Una unidad delimitada con citoplasma y maquinaria metabólica$/.test(o)?[i]:[]),[exam.correct]);
+ assert.deepEqual(study.options.flatMap((o,i)=>o==='Organización celular'?[i]:[]),[study.correct]);
+ assert.ok(exam.options.every(o=>!study.options.includes(o)));
+ const decision={decision:'DISTINCT_PEDAGOGICAL_STIMULUS',peer_id:exam.id,item_hash:digest(study),peer_hash:digest(exam),reason:'La práctica identifica una categoría a partir de rasgos dados; la pregunta reservada selecciona una unidad concreta frente a tejido, molécula y componente. No hay estímulo idéntico, opciones compartidas ni traslado de la respuesta reservada. El conocimiento celular común se conserva como consolidación curricular CE-01; no se exige una regla nueva.',evidence_ref:'qa/certification/cell-study-local-g-review.mjs#reviewCellReservedFocus'};
+ const result=resolveScopedIdentitySignals({exact:[],compound:[],near:[exam.id]},new Map([[exam.id,decision]]),{itemHash:digest(study),peerHashes:new Map([[exam.id,digest(exam)]])});
+ assert.equal(result.hold,false);
+ return {id:study.id,content_hash:digest(study),...decision,local_decision:'CONTROLLED_VARIANT_LOCAL',semantic_status:'REVIEW',new_pass:0};
+}
+
 export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReservedRepairs(),reader=read}={}){
  for(const [p,h] of Object.entries(pins))assert.equal(blob(reader(p)),h,'stale R243 review dependency '+p);
  const canonical=projectCellStudyReservedRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale local G identity '+q.id);
+ const reserved_focus=reviewCellReservedFocus(projection);
  const evidence=observeCurrentCellStudyEvidence({projection});
  const obs=new Map(evidence.records.map(x=>[x.id,x]));
  const audit=auditIdentities(projection.rows);assert.equal(audit.distinctStimuli,168);assert.deepEqual(audit.duplicateIds,[]);assert.deepEqual(audit.stimulusCollisions,[]);
@@ -463,8 +487,8 @@ export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReserve
   const ids=m.forms.flat();assert.equal(new Set(ids).size,50);assert.equal(new Set(ids.map(id=>stimulusKey(by.get(id)))).size,50);
   capacity.push({level,sessions:m.forms.map(ids=>({ids,family_counts:Object.fromEntries(groups.map(([f])=>[f,ids.filter(id=>by.get(id).familyId==='cell-study-'+f).length]))})),distinct:50,fixture_only:true});
  }
- const reserved=reservedReview.map(([suffix,reason])=>{const q=by.get('adm-simulacro-celula-'+suffix);assert.ok(q&&q.bankRole==='simulacro');return {id:q.id,content_hash:digest(q),reason,decision:suffix==='basico-001'?'REVIEW_RESERVED_FOCUS':'DISTINCT_CONCEPTUAL_SCOPE',new_pass:0};});
+ const reserved=reservedReview.map(([suffix,reason])=>{const q=by.get('adm-simulacro-celula-'+suffix);assert.ok(q&&q.bankRole==='simulacro');return {id:q.id,content_hash:digest(q),reason,decision:suffix==='basico-001'?'DISTINCT_PEDAGOGICAL_STIMULUS':'DISTINCT_CONCEPTUAL_SCOPE',new_pass:0};});
  assert.equal(reserved.length,18);assert.equal(new Set(reserved.map(x=>x.id)).size,18);
  assert.equal(records.length,150);assert.equal(new Set(records.map(x=>x.id)).size,150);
- return {authority:'CURRENT_STUDY_LOCAL_G_REVIEW_NO_PASS',records,families,reserved,capacity,summary:{study:150,families:families.length,local_distinct:records.filter(r=>r.local_decision==='DISTINCT_TASK_LOCAL').length,local_controlled:records.filter(r=>r.local_decision==='CONTROLLED_VARIANT_LOCAL').length,local_reserved_focus:records.filter(r=>r.local_decision==='REVIEW_RESERVED_FOCUS').length,reserved_reviewed:18,fixture_sessions:15,exact_AF_H:evidence.summary.exact_AF_H,full_G_pending:150,new_pass:0},publication_authorized:false};
+ return {authority:'CURRENT_STUDY_LOCAL_G_REVIEW_NO_PASS',records,families,reserved,reserved_focus,capacity,summary:{study:150,families:families.length,local_distinct:records.filter(r=>r.local_decision==='DISTINCT_TASK_LOCAL').length,local_controlled:records.filter(r=>r.local_decision==='CONTROLLED_VARIANT_LOCAL').length,local_reserved_focus:records.filter(r=>r.local_decision==='REVIEW_RESERVED_FOCUS').length,reserved_reviewed:18,fixture_sessions:15,exact_AF_H:evidence.summary.exact_AF_H,full_G_pending:150,new_pass:0},publication_authorized:false};
 }
