@@ -174,6 +174,25 @@ jobs:
           name: cell-repaired-moment2
           path: cell-repaired-moment2.json
           if-no-files-found: error
+      - name: R236 isolated native Cell pair witness (not for integration)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/r236-cell-live-g-witness'
+        run: |
+          cp scripts/adm-cell-live-play-export.mjs play-reference/scripts/adm-cell-live-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 416b8a69e3342f549e4a97f24ad3ccbe241c4319
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 416b8a69e3342f549e4a97f24ad3ccbe241c4319
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-live-play-export.mjs > ../play-cell-live.json
+          cd ..
+          node scripts/adm-cell-live-screen.mjs play-cell-live.json cell-live-screen.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/r236-cell-live-g-witness'
+        with:
+          name: cell-live-screen
+          path: cell-live-screen.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
