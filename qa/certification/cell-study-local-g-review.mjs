@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {projectCellStudyReservedRepairs} from './cell-study-reserved-repairs.mjs';
-import {observeCurrentCellStudyEvidence} from './cell-study-current-evidence.mjs';
+import {observeCurrentCellStudyEvidence} from './cell-study-reserved-evidence.mjs';
 import {digest} from './incremental-index.mjs';
 import {resolveScopedIdentitySignals} from './native-dossier-gate.mjs';
 import {auditIdentities,stimulusKey} from '../../src/certification/identity.js';
