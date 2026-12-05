@@ -45,14 +45,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: dc4dfbcbcdc981cc692b7cbff581ab1c3c7f3adb
+          ref: 747578d7c625db884f7a55e6fde42fc28e28dd46
           path: play-reference
           persist-credentials: false
       - name: Export exact R3 candidate without public activation
         run: |
           cp scripts/adm-cell-r246-play-export.mjs play-reference/scripts/adm-cell-r246-play-export.mjs
           cd play-reference
-          test "$(git rev-parse HEAD)" = dc4dfbcbcdc981cc692b7cbff581ab1c3c7f3adb
+          test "$(git rev-parse HEAD)" = 747578d7c625db884f7a55e6fde42fc28e28dd46
           bun install --frozen-lockfile
           ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../cell-r249-r3.json
       - name: Execute complete bidirectional screen

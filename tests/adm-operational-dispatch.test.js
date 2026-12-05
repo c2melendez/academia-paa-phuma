@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildBatches,simBatches} from '../qa/certification/production-batches.mjs';
+import {digest,buildIndex} from '../qa/certification/incremental-index.mjs';
+import {auditIdentities} from '../src/certification/identity.js';
 const scope=(sub,level='basico')=>JSON.stringify(['naturales','Biología',sub,level]);
 const task=(id,sub,stage,criteria,level)=>({id,hash:'a'.repeat(64),scope:scope(sub,level),stage,criteria});
 test('ADM v1.8 prioritizes admission, retains exceptions and counts subtopics rather than levels',()=>{
@@ -28,8 +30,8 @@ test('STEM-06: admission does not serialize independent fronts, but preserves sa
 test('ADM v1.8 cannot schedule incomplete submission as ready',()=>assert.throws(()=>buildBatches([task('x','Célula','SUBMIT_NATIVE_ADJUDICATION',['B'])]),/incomplete submission/));
 
 test('DEP-04 routes explicitly stale criteria to localized revalidation without altering historical routing',()=>{
- const hash='a'.repeat(64);
  const bank=[{id:'x',area:'naturales',topic:'Biología',subtopic:'Célula',level:'basico'}];
+ const hash=digest(bank[0]);
  const entry={id:'x',content_hash:hash,semantic_status:'REVIEW',technical_check:'NOT_APPLICABLE_TO_PILOT',reasons:[]};
  const index={semanticPromotionAuthorized:false,entries:[entry]};
  const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
@@ -46,4 +48,27 @@ test('DEP-04 routes explicitly stale criteria to localized revalidation without 
  entry.reasons=['STIMULUS_COLLISION'];assert.equal(dispatch(current).batches[0].stage,'RESOLVE_BLOCKERS');entry.reasons=[];
  entry.technical_check='REVALIDATE_CHECK';assert.deepEqual(dispatch(current).batches[0].criteria,['B','H']);
  assert.throws(()=>dispatch({...current,stale_criteria:['Z']}),/invalid current stale criteria/);
+});
+
+
+test('STEM-05/06 binds every dispatched dossier to the actual bank, not two matching stale hashes',()=>{
+ const q={id:'qa-live',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Sumar.'};
+ const bank=[q],idx=b=>buildIndex(b,auditIdentities(b),[],digest('fixture dependencies'));
+ const index=idx(bank),entry=index.entries[0];
+ const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ const record={id:q.id,content_hash:entry.content_hash,semantic_status:'REVIEW',decision:'SUBMIT_NATIVE_ADJUDICATION',criteria_revision:'7.11',stale_criteria:[],criteria:rubric,pending:[],insufficient:[]};
+ const report={authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,records:[record]};
+ const ready=simBatches(index,report,bank);
+ assert.equal(ready.adm_operational.admission_candidates,1);
+ assert.equal(ready.new_pass,0);
+ for(const patch of [{correct:0},{prompt:'3 + 3'},{explanation:'Changed feedback'},{level:'avanzado'},{options:['4','5','6','8']}]){
+  const changed=[{...q,...patch}];
+  assert.throws(()=>simBatches(index,report,changed),/stale native bank identity/);
+  assert.throws(()=>simBatches(idx(changed),report,changed),/invalid native dossier/);
+ }
+ // Changing property order alone preserves canonical native identity.
+ const reordered=Object.fromEntries(Object.entries(q).reverse());
+ assert.deepEqual(simBatches(index,report,[reordered]),ready);
+ const historical={...record};delete historical.criteria_revision;delete historical.stale_criteria;
+ assert.throws(()=>simBatches(index,{...report,records:[historical]},[{...q,correct:0}]),/stale native bank identity/);
 });
