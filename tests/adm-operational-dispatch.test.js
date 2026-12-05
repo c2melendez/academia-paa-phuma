@@ -7,8 +7,23 @@ test('ADM v1.8 prioritizes admission, retains exceptions and counts subtopics ra
  const tasks=[task('a','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),task('b','Célula','COMPLETE_CRITERIA',['G'],'avanzado'),task('c','Genética','REPAIR',['B']),task('d','Tejidos','RESOLVE_BLOCKERS',['G'])];
  const result=buildBatches(tasks);const d=result.adm_operational;
  assert.equal(d.admission_candidates,1);assert.equal(d.proposal_allowed_in_observed_scope,false);assert.equal(d.eligible_fronts,2);assert.equal(d.front_gap,3);
- assert.deepEqual(d.first_wave.flatMap(b=>b.items.map(i=>i.id)),['a']);assert.equal(result.unique_ids,4);assert.equal(result.new_pass,0);
+ assert.deepEqual(d.first_wave.flatMap(b=>b.items.map(i=>i.id)),['a','c','d']);assert.equal(result.unique_ids,4);assert.equal(result.new_pass,0);
  const next=buildBatches(tasks.slice(1)).adm_operational;assert.equal(next.admission_candidates,0);assert.equal(next.proposal_allowed_in_observed_scope,true);assert.equal(next.first_wave.length,3);
+});
+test('STEM-06: admission does not serialize independent fronts, but preserves same-subtopic writer exclusion',()=>{
+ const tasks=[task('a','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),task('b','Célula','COMPLETE_CRITERIA',['G'],'avanzado'),task('c','Genética','REPAIR',['B']),task('d','Tejidos','REVALIDATE',['H']),task('e','Genética','SUBMIT_NATIVE_ADJUDICATION',[],'intermedio'),task('f','Ecología','COMPLETE_CRITERIA',['F'])];
+ const report=buildBatches(tasks),d=report.adm_operational;
+ assert.equal(d.admission_candidates,2);
+ assert.equal(d.proposal_allowed_in_observed_scope,false);
+ assert.deepEqual(d.first_wave.flatMap(b=>b.items.map(i=>i.id)),['a','e','f','d']);
+ assert.deepEqual([...report.batches.flatMap(b=>b.items.map(i=>i.id))].sort(),['a','b','c','d','e','f']);
+ assert.deepEqual(buildBatches([...tasks].reverse()).adm_operational.first_wave,d.first_wave);
+ assert.equal(report.new_pass,0);
+ assert.equal(report.authority,'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE');
+ // Once existing admissions are recovered, no deferred task is lost.
+ const remaining=buildBatches(tasks.filter(t=>t.stage!=='SUBMIT_NATIVE_ADJUDICATION'));
+ assert.equal(remaining.adm_operational.first_wave.length,4);
+ assert.equal(remaining.unique_ids,4);
 });
 test('ADM v1.8 cannot schedule incomplete submission as ready',()=>assert.throws(()=>buildBatches([task('x','Célula','SUBMIT_NATIVE_ADJUDICATION',['B'])]),/incomplete submission/));
 

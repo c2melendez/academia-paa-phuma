@@ -31,8 +31,12 @@ export function buildBatches(tasks,limit=450){
  // scope is area/topic/subtopic/level in the native Sim adapter; levels are not fronts.
  const front=b=>{try{const s=JSON.parse(b.scope);if(Array.isArray(s)&&s.length===4)return JSON.stringify(s.slice(0,3));}catch{}return b.scope;};
  const eligible=new Set(batches.filter(b=>['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR'].includes(b.stage)).map(front));
+ // Prioritize existing admissions within their curricular front, not across unrelated fronts.
+ // The same subtopic across levels is one writer scope; leave its pending tasks in batches.
+ const admissionFronts=new Set(ready.map(front));
+ const firstWave=[...ready,...pending.filter(b=>!admissionFronts.has(front(b)))];
  return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0,
-  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:ready.length?ready:pending,scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
+  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
 }
 
 export function simBatches(index,dossiers,bank){
