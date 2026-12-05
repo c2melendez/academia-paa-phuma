@@ -27,6 +27,20 @@ export function currentContinuityCursor(plan,limit=80){
   }
  }
  need(all.size===0||ordered.length>0,'missing current first wave');
+ // Reconstruct the writer partition independently from the complete ordered
+ // native batches. Matching IDs alone cannot prove exclusion or completeness.
+ const writers=new Map();
+ for(const [i,batch] of plan.batches.entries()){
+  need(typeof batch.scope==='string'&&batch.scope.length>0,'invalid native writer scope');
+  let front=batch.scope;
+  try{const s=JSON.parse(front);if(Array.isArray(s)&&s.length===4)front=JSON.stringify(s.slice(0,3));}catch{}
+  if(!writers.has(front))writers.set(front,[]);
+  writers.get(front).push(i);
+ }
+ const lanes=[...writers].map(([writer_scope,serial_batch_indices])=>({writer_scope,serial_batch_indices}));
+ need(isDeepStrictEqual(plan.adm_operational.writer_lanes,lanes),'invalid native writer lanes');
+ const expected=lanes.map(l=>plan.batches[l.serial_batch_indices[0]]);
+ need(isDeepStrictEqual(first,expected),'first wave does not match native writer heads');
  return {action:ordered.length?'RECOVER_NATIVE_FIRST_WAVE':'RECONCILE_NATIVE_CONTINUITY',
   ids:ordered.slice(0,limit),initial_limit:limit,
   initial_eligible_ids:ordered.length,remaining_native_ids:all.size,

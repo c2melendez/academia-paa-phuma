@@ -3,6 +3,49 @@ import assert from 'node:assert/strict';
 import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js';
 import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
 const all=[...cellStudyCandidates,...cellExamCandidates];
+
+ // Scoped dependency compatibility for the historical local-route observation.
+ // The only accepted delta is this exact validation of malformed answer maps.
+ // For plain maps of form IDs to null or 0..3 the guard is non-mutating and
+ // leaves every calculation byte identical to the pinned historical program.
+ // Never change the historical receipt, assert a new H run or transfer PASS.
+ const SCORING_GUARD=" // A missing key or explicit null is a blank; malformed persisted answers\n // must not be silently counted as ordinary student errors.\n if(!answers||typeof answers!=='object'||Array.isArray(answers)||\n    ![Object.prototype,null].includes(Object.getPrototypeOf(answers)))throw Error('Mapa de respuestas inválido.');\n const ids=new Set(ordered.map(q=>q.id));\n for(const [id,choice] of Object.entries(answers)){\n  if(!ids.has(id))throw Error('Respuesta fuera de la forma rendida.');\n  if(choice!==null&&(!Number.isInteger(choice)||choice<0||choice>3))throw Error('Respuesta de opción inválida.');\n }\n";
+ const SCORING_PIN='e0fa131638fbdd388944a93faf4d55d943e1c249';
+ function pinnedScoringBytes(bytes,expected,blob){
+  assert.equal(expected,SCORING_PIN,'unexpected historical scoring dependency');
+  if(blob(bytes)===expected)return bytes;
+  const source=bytes.toString('utf8');
+  assert.equal(source.split(SCORING_GUARD).length,2,'unreviewed scoring delta');
+  const prior=Buffer.from(source.replace(SCORING_GUARD,''));
+  assert.equal(blob(prior),expected,'unreviewed scoring delta outside input guard');
+  return prior;
+ }
+ test('STEM DEP-04: exact input-guard delta preserves historical scoring for valid real forms',async()=>{
+  const {readFileSync}=await import('node:fs'),{createHash}=await import('node:crypto');
+  const {generateExam}=await import('../data/questionBank.js');
+  const {evaluateExam}=await import('../src/scoring/models.js');
+  const blob=b=>createHash('sha1').update('blob '+b.length+'\\0').update(b).digest('hex');
+  const bytes=readFileSync('src/scoring/models.js'),prior=pinnedScoringBytes(bytes,SCORING_PIN,blob);
+  assert.equal(blob(prior),SCORING_PIN);
+  const historical=await import('data:text/javascript;base64,'+prior.toString('base64'));
+  for(const level of ['basico','intermedio','avanzado']){
+   const qs=generateExam(level,[]).questions;
+   const maps=[{},Object.fromEntries(qs.map(q=>[q.id,q.correct])),
+    Object.fromEntries(qs.map(q=>[q.id,(q.correct+1)%4])),
+    Object.fromEntries(qs.filter((_,i)=>i%3===0).map((q,i)=>[q.id,i%2?null:q.correct]))];
+   for(const answers of maps){
+    assert.deepEqual(evaluateExam(qs,answers),historical.evaluateExam(qs,answers));
+    assert.deepEqual(evaluateExam(qs.slice().reverse(),answers),historical.evaluateExam(qs.slice().reverse(),answers));
+   }
+  }
+  for(const altered of [Buffer.concat([bytes,Buffer.from('\\n// unrelated')]),
+    Buffer.from(bytes.toString('utf8').replace('900+200*theta','900+201*theta')),
+    Buffer.from(bytes.toString('utf8').replace('choice>3','choice>4'))]){
+   assert.throws(()=>pinnedScoringBytes(altered,SCORING_PIN,blob),/unreviewed scoring delta/);
+  }
+  assert.throws(()=>pinnedScoringBytes(bytes,'0'.repeat(40),blob),/unexpected historical/);
+ });
+
 // Recovered E1 from successful GitHub job logs, exact PR merge checkout.
 // Artifact metadata/digest identifies the associated ZIP; ZIP bytes were not
 // independently downloaded here. This receipt is component-scoped, not PASS.
@@ -450,8 +493,11 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  const routeRows=new Map(route.records.map(row=>[row.id,row]));
  assert.equal(routeRows.size,18);
  assert.equal(route.records.length,18);
- for(const [path,expected] of Object.entries(route.git_blobs))
-  assert.equal(blob(readFileSync(path)),expected,'stale local route observation '+path);
+ for(const [path,expected] of Object.entries(route.git_blobs)){
+  const bytes=readFileSync(path);
+  if(path==='src/scoring/models.js')pinnedScoringBytes(bytes,expected,blob);
+  else assert.equal(blob(bytes),expected,'stale local route observation '+path);
+ }
  const deferredRows=verifyDeferredH(cellDeferredH,bank,readFileSync,blob,sha);
  const rows=native.records.map(d=>{
   const q=by.get(d.id),n=Number(q.id.split('-').at(-1))-1,[objective,answer,contrast,depth]=reviews[q.level][n],w=witness.get(q.id);
