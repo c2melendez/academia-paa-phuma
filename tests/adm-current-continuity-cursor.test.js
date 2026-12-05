@@ -66,3 +66,28 @@ test('STEM-06: cursor rejects omitted fronts, later same-writer batches and forg
  }
  assert.deepEqual(currentContinuityCursor(plan).ids,['a','c','d']);
 });
+
+test('STEM-08: a large admission batch cannot hide independent first-wave writer heads',()=>{
+ const large=Array.from({length:150},(_,i)=>task('cell-'+String(i).padStart(3,'0'),'Célula','SUBMIT_NATIVE_ADJUDICATION',[]));
+ const tasks=[...large,task('gen','Genética','REPAIR',['B']),task('tej','Tejidos','REVALIDATE',['H']),task('later','Célula','COMPLETE_CRITERIA',['G'])];
+ const plan=buildBatches(tasks),before=structuredClone(plan),cursor=currentContinuityCursor(plan);
+ const old=plan.adm_operational.first_wave.flatMap(b=>b.items.map(x=>x.id)).slice(0,80);
+ assert.equal(old.filter(x=>x==='gen'||x==='tej').length,0);
+ assert.deepEqual(cursor.ids,[...large.slice(0,78).map(x=>x.id),'gen','tej']);
+ assert.equal(cursor.initial_fronts,3);assert.equal(cursor.eligible_writer_fronts,3);
+ assert.equal(cursor.deferred_writer_fronts,0);assert.equal(cursor.initial_eligible_ids,152);
+ assert.equal(cursor.remaining_native_ids,153);assert.ok(!cursor.ids.includes('later'));
+ assert.deepEqual(currentContinuityCursor(buildBatches([...tasks].reverse())),cursor);
+ assert.deepEqual(plan,before);assert.equal(plan.new_pass,0);
+});
+test('STEM-08: cursor capacity reports deferred writer fronts explicitly without discarding native work',()=>{
+ const tasks=Array.from({length:90},(_,i)=>task('id-'+String(i).padStart(3,'0'),'scope-'+String(i).padStart(3,'0'),'COMPLETE_CRITERIA',['G']));
+ const plan=buildBatches(tasks),cursor=currentContinuityCursor(plan);
+ assert.equal(cursor.initial_fronts,80);assert.equal(cursor.eligible_writer_fronts,90);assert.equal(cursor.deferred_writer_fronts,10);
+ assert.equal(cursor.remaining_native_ids,90);assert.equal(cursor.initial_eligible_ids,90);
+ assert.deepEqual(cursor.ids,tasks.slice(0,80).map(t=>t.id));
+ assert.equal(currentContinuityCursor(plan,1).deferred_writer_fronts,89);
+ assert.equal(currentContinuityCursor(buildBatches([])).eligible_writer_fronts,0);
+ const smaller=currentContinuityCursor(buildBatches(tasks.slice(0,3)));
+ assert.deepEqual(smaller.ids,tasks.slice(0,3).map(t=>t.id));assert.equal(smaller.deferred_writer_fronts,0);
+});

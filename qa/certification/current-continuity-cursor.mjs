@@ -41,10 +41,18 @@ export function currentContinuityCursor(plan,limit=80){
  need(isDeepStrictEqual(plan.adm_operational.writer_lanes,lanes),'invalid native writer lanes');
  const expected=lanes.map(l=>plan.batches[l.serial_batch_indices[0]]);
  need(isDeepStrictEqual(first,expected),'first wave does not match native writer heads');
+ // Reserve one visible head per independent writer where capacity permits.
+ // Fill remaining positions in native priority order, then preserve that order
+ // in the returned IDs. This is a pointer, not a new scheduling authority.
+ const selected=new Set(first.slice(0,limit).map(b=>b.items[0].id));
+ for(const id of ordered){if(selected.size>=limit)break;selected.add(id);}
+ const ids=ordered.filter(id=>selected.has(id));
+ const initialFronts=first.filter(b=>selected.has(b.items[0].id)).length;
  return {action:ordered.length?'RECOVER_NATIVE_FIRST_WAVE':'RECONCILE_NATIVE_CONTINUITY',
-  ids:ordered.slice(0,limit),initial_limit:limit,
+  ids,initial_limit:limit,initial_fronts:initialFronts,eligible_writer_fronts:first.length,
+  deferred_writer_fronts:first.length-initialFronts,
   initial_eligible_ids:ordered.length,remaining_native_ids:all.size,
   authority:'CURRENT_NATIVE_CURSOR_ONLY_NO_PASS_NO_REUSE',
   source:'production_batches.adm_operational.first_wave',
-  limitation:'Initial cursor only. Full native batches and independent fronts remain visible; recheck current state before writing. Not a stop condition, lock, acceptance or global proposal permission.'};
+  limitation:'Initial cursor only. One head per independent writer when capacity permits; native order and full batches remain authoritative; recheck current state before writing. Not a stop condition, lock, acceptance or global proposal permission.'};
 }
