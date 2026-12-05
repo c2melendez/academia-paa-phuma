@@ -1,4 +1,4 @@
-// R234 lexical/visible subdecision screen of the complete revised candidate pool.
+// R238 lexical/visible subdecision screen of the local successor.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -28,6 +28,6 @@ const records=base.records.map((r,i)=>{
 });
 assert.equal(records.length,168);
 assert.equal(records.filter(r=>r.changed).length,1);
-const result={authority:'LOCAL_SUCCESSOR_LIVE_SCREEN_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),play_checkout:play.checkout,revision:play.revision,summary:{study:150,exam:18,play:450,repaso:37,reference_rows:base.summary.reference_rows,changed:6,whole_signal_ids:records.filter(r=>r.signals.length).length,subdecision_signal_ids:records.filter(r=>r.subdecisionSignals.length).length,changed_signal_ids:records.filter(r=>r.changed&&(r.signals.length||r.subdecisionSignals.length)).length,new_pass:0},records,limits:'Exact native provider and frozen selection; R2 public route stimulus scope. Lexical screen, not semantic G adjudication or public C09.'};
+const result={authority:'LOCAL_SUCCESSOR_LIVE_SCREEN_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),play_checkout:play.checkout,revision:play.revision,summary:{study:150,exam:18,play:450,repaso:37,reference_rows:base.summary.reference_rows,changed:changed.size,whole_signal_ids:records.filter(r=>r.signals.length).length,subdecision_signal_ids:records.filter(r=>r.subdecisionSignals.length).length,changed_signal_ids:records.filter(r=>r.changed&&(r.signals.length||r.subdecisionSignals.length)).length,new_pass:0},records,limits:'Exact native provider and frozen selection; R2 public route stimulus scope. Lexical screen, not semantic G adjudication or public C09.'};
 writeFileSync(out,JSON.stringify(result,null,2)+'\n');
 console.log('ADM_CELL_LOCAL_LIVE_SCREEN '+JSON.stringify(result.summary));
