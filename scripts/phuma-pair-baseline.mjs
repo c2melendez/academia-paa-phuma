@@ -12,6 +12,7 @@ import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
+import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
@@ -56,6 +57,10 @@ const continuity=buildIndex(BANK,audit,ledger.receipts,checkDependencies());
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDependencies());
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
+// The index pointer is a historical diagnostic, not the current dispatcher.
+continuity.historical_next=continuity.next;
+continuity.next=currentContinuityCursor(continuity.production_batches);
+console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,new_pass:0}));
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 continuity.exclusive_exam=projectOperationsExamReview();
 continuity.macro=macroCoverage(continuity.entries,capacity);
