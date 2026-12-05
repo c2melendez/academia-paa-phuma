@@ -15,6 +15,7 @@ import {simBatches} from '../qa/certification/production-batches.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
+import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -73,9 +74,13 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
   const operations=exclusiveObservation(report.checkout,oldBuild);
   const cell=continuity.exclusive_cell_publication;
   const cellRecords=cell.records.map(r=>{const q=build.EXCLUSIVE_BANK.find(x=>x.id===r.id),a=build.EXCLUSIVE_ADMISSIONS.find(x=>x.id===r.id);return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},criteria_revision:r.criteria_revision,semantic_status:r.semantic_status,oracle_status:r.oracle_status,scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),publication:r.publication,teacher_status:r.teacher_status,empirical_status:r.empirical_status};});
-  const exclusiveRecords=[...operations.records,...cellRecords];
-  if(new Set(exclusiveRecords.map(x=>x.id)).size!==33)throw Error('exclusive scope collision');
-  continuity.exclusive_publication={...operations,scope:'MULTI_SCOPE',inventory:build.EXCLUSIVE_BANK.length,semantic_pass:exclusiveRecords.length,records:exclusiveRecords,by_scope:{'MAT-ARIT-01':24,'NATURALES-01':9}};
+  // Aggregate only exact scoped native observations; do not freeze the macro
+  // cardinality to the two historical cohorts.
+  continuity.exclusive_publication=combineExclusiveObservations(report.checkout,build,[
+   {scope:'MAT-ARIT-01',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',records:operations.records},
+   {scope:'NATURALES-01',area:'naturales',topic:cellRecords[0]?.scope.topic,subtopic:'Célula',records:cellRecords}
+  ]);
+  console.log('STEM_EXCLUSIVE_MACRO '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,contract_target:continuity.exclusive_publication.contract_target,by_scope:continuity.exclusive_publication.by_scope,pending:continuity.exclusive_publication.pending,new_pass:0}));
   console.log('ADM_CELL_E1_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:cell.inventory,pending:cell.cell_pending,semantic_pass:cell.cell_semantic_pass,new_pass:0}));
   console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
  }
