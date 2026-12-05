@@ -73,8 +73,8 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
  if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
   const build=await import('../dist/data/contractualPublished.js');
-  const {observeCellPublication}=await import('./publish-cell-exclusive.mjs');
-  continuity.exclusive_cell_publication=observeCellPublication(build);
+  const {observeCurrentCellPublication}=await import('./publish-cell-exclusive.mjs');
+  continuity.exclusive_cell_publication=observeCurrentCellPublication(build);
   const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-')),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
   const operations=exclusiveObservation(report.checkout,oldBuild);
   const cell=continuity.exclusive_cell_publication;
