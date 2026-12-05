@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
+import {publishedCapacity,exclusivePublicationObservation} from '../qa/certification/published-capacity.mjs';
+import {digest} from '../qa/certification/incremental-index.mjs';
 const q=i=>({id:'fixture-'+i,area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level:'basico',prompt:'Calcule el valor proporcional del dato '+i,options:['a','b','c','d'],answer:0});
 const approved=item=>({id:item.id,semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:3}]))});
 test('R206 measures real five-session study capacity and keeps published/certified populations separate',()=>{
@@ -27,4 +28,18 @@ test('R206 fails closed on duplicate admission, missing ID, missing B or candida
  assert.throws(()=>publishedCapacity([item],[approved(q(1))]),/invalid native admission/);
  assert.throws(()=>publishedCapacity([item],[{...r,oracle_status:'REVIEW'}]),/invalid native admission/);
  assert.throws(()=>publishedCapacity([{...item,candidateOnly:true}],[r]),/candidate in certified projection/);
+});
+
+test('exclusive observation distinguishes native admissions from legacy and projects no answer content',()=>{
+ const item={...q(0),bankRole:'simulacro'},receipt={...approved(item),bank_role:'simulacro',content_hash:digest(item),criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3}])),publication:{checkout:'a'.repeat(40),ci_run:1,render_deploy:'dep-fixture'}};
+ const expected={bank:[item],admissions:[receipt]},sha='b'.repeat(40);
+ const report=exclusivePublicationObservation(expected.bank,expected.admissions,expected,[q(1)],sha);
+ assert.equal(report.semantic_pass,1);assert.equal(report.contract_target,1800);assert.equal(report.new_pass,0);
+ assert.equal(report.records[0].content_hash,digest(item));assert.equal(Object.hasOwn(report.records[0],'criteria'),false);
+ assert.throws(()=>exclusivePublicationObservation(expected.bank,[],expected,[],sha),/projection mismatch/);
+ assert.throws(()=>exclusivePublicationObservation(expected.bank,expected.admissions,expected,[item],sha),/legacy identity overlap/);
+ const bad={bank:[item],admissions:[{...receipt,content_hash:'0'.repeat(64)}]};
+ assert.throws(()=>exclusivePublicationObservation(bad.bank,bad.admissions,bad,[],sha),/invalid exclusive admission/);
+ const pending={bank:[item],admissions:[]};
+ assert.equal(exclusivePublicationObservation(pending.bank,[],pending,[],sha).semantic_pass,0);
 });
