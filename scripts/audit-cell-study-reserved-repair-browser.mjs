@@ -12,13 +12,14 @@ once('const p=projectCellRepairs(),study=', 'const p=projectCellStudyReservedRep
 once('const queue=study.slice(),records=[];','const changed=new Set(p.changes.map(c=>c.id));\nassert.equal(changed.size,2);\nconst queue=study.filter(q=>changed.has(q.id)),records=[];\nassert.equal(queue.length,2);');
 once('choices=[q.correct,(q.correct+1)%4]','choices=[q.correct,(q.correct+1)%4,(q.correct+2)%4,(q.correct+3)%4]');
 once('correct_path:true,distractor_path:true,','correct_path:true,distractor_path:true,all_distractors:true,');
-once('assert.equal(records.length,20);assert.equal(new Set(records.map(q=>q.id)).size,150);','assert.equal(records.length,15);assert.equal(new Set(records.map(q=>q.id )).size,2);');
+once('assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);','assert.equal(records.length,changed.size);assert.equal(new Set(records.map(q=>q.id)).size,changed.size);');
 once('CELL_REPAIRED_STUDY_BROWSER_SUBCHECK_NO_PASS','CELL_RESERVED_REPAIR_STUDY_BROWSER_SUBCHECK_NO_PASS');
-once('ids:150,response_paths:300,correct:150,distractor:150','ids:2,response_paths:8,correct:2,distractor:6');
+once('ids:150,response_paths:300,correct:150,distractor:150','ids:changed.size,response_paths:changed.size*4,correct:changed.size,distractor:changed.size*3');
 once('Not publication; no full selector count reconciliation or all distractors exercised.','All four alternatives exercised for two successors; not publication or full selector capacity.');
 once('reports/adm-cell-repaired-study-browser.json','reports/adm-cell-reserved-repair-study-browser.json');
 once('ADM_CELL_REPAIRED_STUDY_H_ID','ADM_CELL_RESERVED_REPAIR_STUDY_H_ID');
 once('ADM_CELL_REPAIRED_STUDY_H_SUMMARY','ADM_CELL_RESERVED_REPAIR_STUDY_H_SUMMARY');
+if(process.argv.includes('--preflight')){assert.ok(s.includes('records.length,changed.size'));console.log('CELL_RESERVED_H_PREFLIGHT_OK');process.exit(0);}
 const temporary=new URL('./.focused-browser-'+randomUUID()+'.mjs',import.meta.url);
 writeFileSync(temporary,s,{flag:'wx'});
 try{await import(temporary.href);}finally{unlinkSync(temporary);}
