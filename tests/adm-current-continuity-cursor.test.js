@@ -29,3 +29,16 @@ test('initial limit never truncates native work, no promotion and invalid plans 
  assert.throws(()=>currentContinuityCursor({...plan,adm_operational:{...plan.adm_operational,first_wave:[wave[0],wave[0]]}}),/overlapping/);
  assert.throws(()=>currentContinuityCursor({...plan,adm_operational:{...plan.adm_operational,first_wave:[]}}),/missing current/);
 });
+
+
+test('STEM-06/08 integrated writer lanes and active cursor preserve deferred same-front batches',()=>{
+ const tasks=[task('a','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),task('b','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),task('c','Célula','COMPLETE_CRITERIA',['G']),task('d','Genética','REPAIR',['B']),task('e','Tejidos','REVALIDATE',['H'])];
+ const plan=buildBatches(tasks,1),cursor=currentContinuityCursor(plan);
+ assert.equal(plan.adm_operational.writer_lanes.length,3);
+ assert.deepEqual(cursor.ids,['a','d','e']);
+ assert.equal(cursor.initial_eligible_ids,3);assert.equal(cursor.remaining_native_ids,5);
+ assert.deepEqual(plan.batches.flatMap(b=>b.items.map(x=>x.id)).sort(),tasks.map(t=>t.id).sort());
+ const next=currentContinuityCursor(buildBatches(tasks.filter(t=>t.id!=='a'),1));
+ assert.deepEqual(next.ids,['b','d','e']);
+ assert.equal(next.remaining_native_ids,4);
+});
