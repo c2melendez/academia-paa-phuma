@@ -1,3 +1,4 @@
+import {geneticsCoverageCase} from './geneticsStudyCoverage.js';
 // ADM Genética: 150 candidatos de Estudio, no importados en BANK.
 // 15 diseños de práctica, 10 variantes controladas por diseño. El contenido
 // finito justifica repetir operaciones con datos/condiciones distintos.
@@ -20,6 +21,8 @@ function item(level,j,k){
  const u=allele[k],v=u.toLowerCase(),n=4*(k+3),h=2*(k+2);
  let prompt,key,wrong,why,objective='GE-02';
  const w=(x,r)=>[x,r];
+ const coverage=geneticsCoverageCase(level,j,k);
+ if(coverage){({prompt,key,wrong,why,objective}=coverage);}else 
  if(level==='basico'){
   if(j===0){const g=gen(u,k%3),N=12+4*k,prob=[1,.5,0][k%3];key=N*prob;prompt='En un modelo de segregación, un individuo '+g+' produce '+N+' gametos. ¿Cuántos se esperan con el alelo '+u+'?';wrong=prob===0?[w(N,'Contaste todos los gametos aunque el individuo no posee '+u+'.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:prob===1?[w(0,'Confundiste el alelo solicitado con el alternativo.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:[w(N,'Supusiste que todos reciben '+u+'.'),w(0,'Ignoraste el alelo '+u+'.'),w(2*N,'Contaste dos alelos por gameto.')];why='Cada gameto recibe un alelo; '+g+' aporta '+u+' con probabilidad '+prob+'. Multiplica '+N+' por esa probabilidad.';}
   if(j===1){const a=k+3,b=2*k+8,c=k+2;key=b;prompt='Una muestra diploide tiene '+a+' individuos '+gen(u,0)+', '+b+' '+gen(u,1)+' y '+c+' '+gen(u,2)+'. ¿Cuántos son heterocigotos para ese gen?';wrong=[w(a,'Contaste homocigotos del primer tipo.'),w(c,'Contaste homocigotos del segundo tipo.'),w(a+c,'Sumaste ambos grupos homocigotos.')];why='Un heterocigoto tiene dos alelos diferentes: '+gen(u,1)+'. Solo cuentan los '+b+' de ese grupo.';}
@@ -43,6 +46,6 @@ function item(level,j,k){
  const explanation=why+' Resultado: '+fmt(key)+'.';
  const feedback=[explanation,...wrong.map(x=>x[1]+' '+explanation)];
  const order=[0,1,2,3].map(i=>(i+j+k+levels.indexOf(level))%4);
- return {id:'adm-estudio-genetica-'+level+'-'+String(j*10+k+1).padStart(3,'0'),area:'naturales',topic:'Biología',subtopic:'Genética',level,objective,familyId:'genetica-estudio-'+families[levels.indexOf(level)][j],prompt,options:order.map(i=>values[i]),correct:order.indexOf(0),explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(order.map((v,i)=>[i,feedback[v]])),source:'Original ADM; Guía PRE-U UNAH 2026 p. impresa 7; calibración cualitativa.',anchorPrintedPage:7,bankVersion:1,bankRole:'estudio',candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW',variationClass:k===0?'ORIGINAL_DESIGN_CANDIDATE':'CONSOLIDACION_PARAMETRICA',reasoningDepth:level==='avanzado'?'multi-step':level==='intermedio'?'applied':'recognition'};
+ return {id:'adm-estudio-genetica-'+level+'-'+String(j*10+k+1).padStart(3,'0'),area:'naturales',topic:'Biología',subtopic:'Genética',level,objective,familyId:'genetica-estudio-'+(coverage?.family??families[levels.indexOf(level)][j]),prompt,options:order.map(i=>values[i]),correct:order.indexOf(0),explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(order.map((v,i)=>[i,feedback[v]])),source:'Original ADM; Guía PRE-U UNAH 2026 p. impresa 7; calibración cualitativa.',anchorPrintedPage:7,bankVersion:coverage?2:1,bankRole:'estudio',candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW',variationClass:k===0?'ORIGINAL_DESIGN_CANDIDATE':coverage?'CONSOLIDACION_CONTROLADA_CANDIDATE':'CONSOLIDACION_PARAMETRICA',reasoningDepth:level==='avanzado'?'multi-step':level==='intermedio'?'applied':'recognition'};
 }
 export const geneticsStudyCandidates=levels.flatMap(l=>families[levels.indexOf(l)].flatMap((_,j)=>Array.from({length:10},(_,k)=>item(l,j,k))));
