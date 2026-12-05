@@ -1,0 +1,33 @@
+// R234 lexical/visible subdecision screen of the complete revised candidate pool.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {projectCellStudyLocalRepair} from '../qa/certification/cell-study-local-repair.mjs';
+import {prepareCellProposal} from './adm-cell-moment1.mjs';
+import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
+import {compareFields} from './adm-operations-c09-current.mjs';
+import {digest} from '../qa/certification/incremental-index.mjs';
+const [input,out]=process.argv.slice(2);
+assert.ok(input&&out);
+const play=JSON.parse(readFileSync(input,'utf8'));
+assert.equal(play.checkout,'416b8a69e3342f549e4a97f24ad3ccbe241c4319','unexpected production Play');
+assert.equal(play.revision,'CELL_R2_LIVE');
+assert.equal(play.reserved.length,37);assert.equal(play.provider,'scienceCE01FullCandidatePool');assert.equal(play.selection_count,450);
+assert.equal(play.cell.length,450);
+assert.ok(play.cell.every(q=>q.individual?.length>=2));
+const p=projectCellStudyLocalRepair();
+const base=prepareCellProposal({play:{...play,revision:'CELL_R2_COMBINED_CANDIDATE'},cohort:p.rows});
+assert.equal(base.summary.play_successor_screen.records.length,84);
+const changed=new Set(p.changes.map(r=>r.id));
+const records=base.records.map((r,i)=>{
+ const q=p.rows[i];
+ assert.equal(r.id,q.id);
+ const stimulus={id:q.id,kind:q.bankRole,fields:[fingerprintVisible(q.prompt)]};
+ const subdecisionSignals=play.cell.flatMap(peer=>{const hit=compareFields(stimulus,{...peer,fields:peer.individual});return hit?[hit]:[];});
+ return {...r,content_hash:digest(q),changed:changed.has(q.id),subdecisionSignals,decision:'REVIEW'};
+});
+assert.equal(records.length,168);
+assert.equal(records.filter(r=>r.changed).length,1);
+const result={authority:'LOCAL_SUCCESSOR_LIVE_SCREEN_NO_PASS',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),play_checkout:play.checkout,revision:play.revision,summary:{study:150,exam:18,play:450,repaso:37,reference_rows:base.summary.reference_rows,changed:6,whole_signal_ids:records.filter(r=>r.signals.length).length,subdecision_signal_ids:records.filter(r=>r.subdecisionSignals.length).length,changed_signal_ids:records.filter(r=>r.changed&&(r.signals.length||r.subdecisionSignals.length)).length,new_pass:0},records,limits:'Exact native provider and frozen selection; R2 public route stimulus scope. Lexical screen, not semantic G adjudication or public C09.'};
+writeFileSync(out,JSON.stringify(result,null,2)+'\n');
+console.log('ADM_CELL_LOCAL_LIVE_SCREEN '+JSON.stringify(result.summary));
