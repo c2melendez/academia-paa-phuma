@@ -48,6 +48,7 @@ test('comparison UI and legacy history: no invented models, literal labels, stat
 
 test('legacy practice is visibly distinct and cannot assert contractual activation',()=>{const src=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');const projected=integrateScoring(src);assert.match(projected,/id="contractual-status" role="status"/);assert.match(projected,/disabled aria-describedby="contractual-status"/);assert.match(projected,/bankRole:"legacy-shared-practice",contractual:false/);assert.match(projected,/Resultados de práctica provisional/);});
 
+
 test('same 70 academic and 14 soft skills: percentages necessary, not sufficient',()=>{
  const favorable=evaluarAprobacion(typical(70,14));
  const harder=Array(120).fill(0);

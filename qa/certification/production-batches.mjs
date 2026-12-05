@@ -1,4 +1,6 @@
 // Native dossier work batching: no ledger writes, no semantic promotion.
+import {decideNativeDossier as decideCurrent} from './native-dossier-gate-current.mjs';
+import {digest} from './incremental-index.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
@@ -25,7 +27,25 @@ export function buildBatches(tasks,limit=450){
   const out=[];for(let i=0;i<g.items.length;i+=limit)out.push({...g,items:g.items.slice(i,i+limit)});
   return out;
  });
- return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0};
+ const ready=batches.filter(b=>b.stage==='SUBMIT_NATIVE_ADJUDICATION');
+ // Scope is area/topic/subtopic/level in the native Sim adapter; levels and
+ // family labels do not create independent writer scopes.
+ const front=b=>{try{const s=JSON.parse(b.scope);if(Array.isArray(s)&&s.length===4)return JSON.stringify(s.slice(0,3));}catch{}return b.scope;};
+ const eligible=new Set(batches.filter(b=>['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR'].includes(b.stage)).map(front));
+ // All batches remain in the native inventory. Expose just one initial batch
+ // per curricular writer, including same-stage, same-family split batches.
+ // The ordered indices identify the rest of its serial work without copying
+ // tasks or introducing a second ledger. Independent fronts remain eligible.
+ const writers=new Map();
+ for(let i=0;i<batches.length;i++){
+  const key=front(batches[i]);
+  if(!writers.has(key))writers.set(key,[]);
+  writers.get(key).push(i);
+ }
+ const writerLanes=[...writers].map(([writer_scope,serial_batch_indices])=>({writer_scope,serial_batch_indices}));
+ const firstWave=writerLanes.map(l=>batches[l.serial_batch_indices[0]]);
+ return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0,
+  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,writer_lanes:writerLanes,writer_lane_contract:'One writer per curricular scope; process listed batch indices serially, recheck current native state after each write. Independent fronts may proceed. No actual lock or concurrency authorization.',scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
 }
 
 export function simBatches(index,dossiers,bank){
@@ -35,8 +55,22 @@ export function simBatches(index,dossiers,bank){
  return buildBatches(dossiers.records.map(r=>{
   const e=rows.get(r.id),q=items.get(r.id);
   need(e&&q&&!seen.has(r.id)&&r.content_hash===e.content_hash&&r.semantic_status==='REVIEW'&&e.semantic_status==='REVIEW','invalid native dossier');
+  // Index and dossier agreement alone does not establish current bank identity.
+  // Do not dispatch an old task or admission candidate against a changed item.
+  need(digest(q)===e.content_hash,'stale native bank identity: '+r.id);
   seen.add(r.id);
   const scope=JSON.stringify([q.area,q.topic,q.subtopic,q.level]);
+  // Only explicitly versioned criterion-level evidence uses current routing.
+  // The legacy projection keeps its exact historic decisions.
+  if(r.criteria_revision==='7.11'&&Object.hasOwn(r,'stale_criteria')){
+   const stale=r.stale_criteria;
+   need(Array.isArray(stale)&&new Set(stale).size===stale.length&&stale.every(k=>criteria.includes(k)),'invalid current stale criteria');
+   const hold=e.reasons?.includes('STIMULUS_COLLISION')||r.decision==='ADJUDICATE_IDENTITY_SIGNAL';
+   const current=decideCurrent(r,{identityHold:hold,staleCriteria:stale});
+   const stage=current.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':current.decision==='REPAIR'?'REPAIR':e.technical_check==='REVALIDATE_CHECK'||stale.length?'REVALIDATE':current.decision;
+   const affected=stage==='RESOLVE_BLOCKERS'?['G']:stage==='REPAIR'?current.insufficient:stage==='REVALIDATE'?[...new Set([...stale,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])]:current.pending;
+   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:affected};
+  }
   const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':r.decision==='SUBMIT_NATIVE_ADJUDICATION'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA';
   need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR','SUBMIT_NATIVE_ADJUDICATION'].includes(r.decision),'unknown native decision');
   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:stage==='RESOLVE_BLOCKERS'?['G']:stage==='REVALIDATE'?['B']:stage==='REPAIR'?r.insufficient:r.pending};
