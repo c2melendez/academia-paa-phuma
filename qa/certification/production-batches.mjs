@@ -1,5 +1,6 @@
 // Native dossier work batching: no ledger writes, no semantic promotion.
 import {decideNativeDossier as decideCurrent} from './native-dossier-gate-current.mjs';
+import {digest} from './incremental-index.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
@@ -46,6 +47,9 @@ export function simBatches(index,dossiers,bank){
  return buildBatches(dossiers.records.map(r=>{
   const e=rows.get(r.id),q=items.get(r.id);
   need(e&&q&&!seen.has(r.id)&&r.content_hash===e.content_hash&&r.semantic_status==='REVIEW'&&e.semantic_status==='REVIEW','invalid native dossier');
+  // Index and dossier agreement alone does not establish current bank identity.
+  // Do not dispatch an old task or admission candidate against a changed item.
+  need(digest(q)===e.content_hash,'stale native bank identity: '+r.id);
   seen.add(r.id);
   const scope=JSON.stringify([q.area,q.topic,q.subtopic,q.level]);
   // Only explicitly versioned criterion-level evidence uses current routing.
