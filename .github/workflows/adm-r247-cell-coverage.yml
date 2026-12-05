@@ -1,0 +1,48 @@
+name: ADM R247 Cell curricular coverage witness
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    if: github.head_ref == 'adm/r247-cell-curricular-coverage'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: a771394fa39f84c527c6e296043a3aa1875ba8b4
+          path: play-reference
+          persist-credentials: false
+      - name: Export exact native current R2 curricular links
+        run: |
+          cp scripts/adm-cell-r247-objective-export.mjs play-reference/scripts/adm-cell-r247-objective-export.mjs
+          cd play-reference
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r247-objective-export.mjs > ../cell-r247-r2.json
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 747578d7c625db884f7a55e6fde42fc28e28dd46
+          path: play-reference
+          persist-credentials: false
+      - name: Export exact R3 candidate curricular links
+        run: |
+          cp scripts/adm-cell-r247-objective-export.mjs play-reference/scripts/adm-cell-r247-objective-export.mjs
+          cd play-reference
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r247-objective-export.mjs > ../cell-r247-r3.json
+      - name: Reconcile objective, level and family coverage
+        run: node scripts/adm-cell-r247-coverage.mjs cell-r247-r2.json cell-r247-r3.json cell-r247-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-r247-coverage-no-pass
+          path: cell-r247-coverage.json
+          if-no-files-found: error

@@ -12,15 +12,25 @@ const stages=[
  ['inventory','node',['scripts/m0-reconcile.mjs']],
  ['build','npm',['run','build']]
 ];
+// Recognize complete, explicitly reviewed chains only. Preserve every tail
+// command (including the current post-build Study projection) and order.
+export function sharedBuildCommands(cwd=process.cwd()){
+ try{
+  const s=JSON.parse(readFileSync(resolve(cwd,'package.json'),'utf8')).scripts;
+  const base='npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs';
+  if(s['check:syntax']!=='node scripts/check-syntax.mjs'||
+     ['prebuild','postbuild','precheck:syntax','postcheck:syntax'].some(k=>Object.hasOwn(s,k)))return null;
+  const calls=[['npm',['run','check:m1']],['node',['scripts/build-current.mjs']]];
+  if(s.build===base)return calls;
+  if(s.build===base+' && node scripts/publish-study-c09.mjs')return [...calls,['node',['scripts/publish-study-c09.mjs']]];
+  return null;
+ }catch{return null;}
+}
 // Only consolidate the exact known npm chain in this in-process M0 runner.
 // Any uncertainty or changed source/configuration restores the original build.
 export function syntaxFingerprint(cwd=process.cwd()){
  try{
-  const pkg=JSON.parse(readFileSync(resolve(cwd,'package.json'),'utf8'));
-  const s=pkg.scripts;
-  if(s['check:syntax']!=='node scripts/check-syntax.mjs'||
-     s.build!=='npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs'||
-     ['prebuild','postbuild','precheck:syntax','postcheck:syntax'].some(k=>Object.hasOwn(s,k)))return null;
+  if(!sharedBuildCommands(cwd))return null;
   const paths=trackedJavaScript(cwd);
   if(!paths.length)return null;
   const configs=new Set(['package.json','.npmrc']);
@@ -57,8 +67,9 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
  for(const [name,cmd,args] of stagesToRun){
   if(syntaxBlocked){results.push({stage:name,status:'NOT_RUN',exitCode:null,durationMs:0,error:'Blocked by failed syntax prerequisite'});continue;}
   const start=Date.now(),before=standard&&name==='syntax'?snapshot():null;
-  const shared=standard&&name==='build'&&syntaxReceipt!==null&&snapshot()===syntaxReceipt;
-  const calls=shared?[['npm',['run','check:m1']],['node',['scripts/build-current.mjs']]]:[[cmd,args]];
+  const sharedPlan=standard&&name==='build'&&syntaxReceipt!==null&&snapshot()===syntaxReceipt?sharedBuildCommands():null;
+  const shared=sharedPlan!==null;
+  const calls=shared?sharedPlan:[[cmd,args]];
   let r;
   for(const [command,argv] of calls){
    r=execute(command,argv);

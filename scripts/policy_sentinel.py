@@ -44,6 +44,32 @@ def tracked(root):
     p = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True)
     return sorted(set(x.decode("utf-8") for x in p.stdout.split(b"\0") if x))
 
+def head_source_blobs(root, head):
+    # Resolve committed source identity once, independently of index/stat cache.
+    p = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "-z", head],
+                       check=True, capture_output=True)
+    result = {}
+    for record in p.stdout.split(b"\0"):
+        if not record:
+            continue
+        header, name = record.split(b"\t", 1)
+        mode, kind, oid = header.decode("ascii").split()
+        path = name.decode("utf-8")
+        if source_path(path):
+            result[path] = (mode, kind, oid)
+    return result
+
+def committed_blob_matches(data, identity, mode):
+    if not identity or identity[0] != mode or identity[1] != "blob":
+        return False
+    oid = identity[2]
+    if len(oid) not in (40, 64):
+        return False
+    h = hashlib.sha1() if len(oid) == 40 else hashlib.sha256()
+    h.update(("blob %d\0" % len(data)).encode("ascii"))
+    h.update(data)
+    return h.hexdigest() == oid
+
 def source_path(path):
     p = Path(path)
     return (path.startswith(PREFIXES) and p.suffix in EXTENSIONS
@@ -92,12 +118,15 @@ def repair_known(root, apply=False):
 
 def scan(root, apply=False):
     root = Path(root).resolve()
+    head = subprocess.run(["git","-C",str(root),"rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()
     files = tracked(root)
     repair = repair_known(root, apply)
+    committed = head_source_blobs(root, head)
+    indexed = {name for name in files if source_path(name)}
+    # Report deleted or newly indexed source too; no silent shrinking of scope.
+    source_changes = set(committed) ^ indexed
     findings, errors, hashes = [], [], {}
-    for name in files:
-        if not source_path(name):
-            continue
+    for name in sorted(set(committed) | indexed):
         try:
             p = root / name
             if p.is_symlink() or p.resolve() != p:
@@ -105,15 +134,25 @@ def scan(root, apply=False):
             data = p.read_bytes()
             text = data.decode("utf-8")
             hashes[name] = sha(data)
+            mode = "100755" if p.stat().st_mode & 0o100 else "100644"
+            if not committed_blob_matches(data, committed.get(name), mode):
+                source_changes.add(name)
             findings.extend(signals(name, text))
         except (OSError, ValueError, UnicodeError):
             errors.append(name)
-    head = subprocess.run(["git","-C",str(root),"rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()
+            source_changes.add(name)
+    end_head = subprocess.run(["git","-C",str(root),"rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()
+    end_indexed = {name for name in tracked(root) if source_path(name)}
+    source_changes.update(indexed ^ end_indexed)
+    matches_head = head == end_head and not source_changes and not errors
     return {"authority": "ADVISORY_NO_PASS_NO_GATE_REMOVAL", "head": head,
+            "end_head": end_head, "checkout_matches_head": matches_head,
+            "source_changes": sorted(source_changes),
             "tracked": len(files), "scanned": len(hashes), "unreadable": errors,
-            "scope_complete": not errors, "source_digest": sha(json.dumps(hashes,sort_keys=True).encode()),
+            "scope_complete": not errors and head == end_head and indexed == end_indexed,
+            "source_digest": sha(json.dumps(hashes,sort_keys=True).encode()),
             "findings": findings, "known_repair": repair,
-            "limits": "Heuristic line-level signals, not a semantic proof. Review every signal; validate all changes in native CI."}
+            "limits": "Heuristic line-level signals over observed source bytes, not a semantic proof. Untracked files are excluded; a modified checkout is not evidence for HEAD. Review every signal; validate all changes in native CI."}
 
 def main():
     p = argparse.ArgumentParser()

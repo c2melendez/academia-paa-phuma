@@ -1,0 +1,33 @@
+{
+  "authority": "EXECUTED_CURRENT_PAIR_EQUIVALENCE_NO_PASS",
+  "review_head": "a27216da4122fab005d19642af69326a15922e48",
+  "run": 47291078819,
+  "job": 144899369136,
+  "conclusion": "success",
+  "artifact": 15820356969,
+  "artifact_digest": "sha256:ae19a632940a237382deb78b3aed526146de8f3e311e4d07f3004f745e6e7940",
+  "proof": {
+    "authority": "CURRENT_PAIR_IDENTICAL_EXPORT_NO_PASS",
+    "previous_play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+    "current_play_checkout": "6971ec4496da900be6745dc3a62cf3d36dace98f",
+    "screen_checkout": "1d2ba57288311e060987979b66eda2a792754163",
+    "visible_export_sha256": "a6086be913d2bbb6f473f2273058e8d0ea424bb5c5a5c5674ba0e7a6d6a29af7",
+    "games": 450,
+    "repaso": 64,
+    "study": 150,
+    "exam": 18,
+    "screen_records_sha256": "6093b96333446fde33d2140cbb9f9a00ac5b604680d28caa09227df46ed25b0a",
+    "new_pass": 0,
+    "limitations": "Exact export equivalence only; no new semantic decision, public activation, M4/RDG or full contractual capacity.",
+    "checkout": "1d2ba57288311e060987979b66eda2a792754163"
+  },
+  "pins": {
+    "scripts/adm-cell-pair-equivalence.mjs": "16b9a7a90f20900c2f0bfe2d41b48b7a15655642",
+    ".github/workflows/r54-bilateral.yml": "c48697f8c59b10a0119cf10483f28a31d103e3f0",
+    "qa/certification/evidence/ADM-NATURALES-01-simulacro-native-admissions.json": "6fced9c1197e27e18b0aec86be098d2f5fc053c8",
+    "qa/certification/exclusive-cell-admission.mjs": "fe9df428d40f00215c766d85263a948ca411c16c",
+    "scripts/adm-r214-play-export.mjs": "2898942ee70d92804a52183d22c47d7f749e5000",
+    "scripts/build.mjs": "b257337a1630b52655286a92e157295a5324c388"
+  },
+  "new_pass": 0
+}

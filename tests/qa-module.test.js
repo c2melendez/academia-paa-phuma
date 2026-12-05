@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluate,run,syntaxFingerprint} from '../scripts/qa-module.mjs';
+import {evaluate,run,syntaxFingerprint,sharedBuildCommands} from '../scripts/qa-module.mjs';
 test('etapa obligatoria ausente bloquea cierre',()=>{
  const gate=evaluate([{stage:'syntax',status:'PASS'}],['syntax','tests']);
  assert.equal(gate.ok,false);assert.deepEqual(gate.missing,['tests']);
@@ -47,8 +47,9 @@ test('STEM-04 preserves all seven obligations with one equivalent syntax invocat
  }});
  assert.equal(report.ok,true);
  assert.equal(report.results.length,7);
- assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run check:m1','node scripts/build-current.mjs']);
+ assert.deepEqual(calls,['npm run check:syntax','npm test','npm run audit','npm run audit:quality','npm run audit:games','node scripts/m0-reconcile.mjs','npm run check:m1','node scripts/build-current.mjs','node scripts/publish-study-c09.mjs']);
  assert.equal(report.results.at(-1).sharedSyntaxFrom,'syntax');
+ assert.deepEqual(report.results.at(-1).buildCommands,sharedBuildCommands());
 });
 test('changed or unavailable fingerprint restores full original build',()=>{
  for(const fingerprints of [['a','a','b'],['a','b','b'],[null,null,null]]){
@@ -58,7 +59,7 @@ test('changed or unavailable fingerprint restores full original build',()=>{
  }
 });
 test('shared build fails closed on M1 or build failure',()=>{
- for(const fail of ['npm run check:m1','node scripts/build-current.mjs']){
+ for(const fail of ['npm run check:m1','node scripts/build-current.mjs','node scripts/publish-study-c09.mjs']){
   const calls=[],r=run({fingerprint:()=> 'a'.repeat(64),execute:(cmd,args)=>{const c=[cmd,...args].join(' ');calls.push(c);return {status:c===fail?7:0}}});
   assert.equal(r.ok,false);assert.equal(r.results.at(-1).status,'FAIL');
   assert.equal(calls.at(-1),fail);
@@ -81,7 +82,12 @@ test('real tracked bytes and package semantics invalidate consolidation',()=>{
   writeFileSync(join(cwd,'src/a.js'),'export const x=2;');assert.notEqual(syntaxFingerprint(cwd),a);
   writeFileSync(join(cwd,'src/a.js'),'export const x=1;');assert.equal(syntaxFingerprint(cwd),a);
   writeFileSync(join(cwd,'src/package.json'),'{"type":"commonjs"}');assert.notEqual(syntaxFingerprint(cwd),a);
-  pkg.scripts.build+=' && node scripts/publish-study-c09.mjs';write();assert.equal(syntaxFingerprint(cwd),null);
+  pkg.scripts.build+=' && node scripts/publish-study-c09.mjs';write();
+  assert.match(syntaxFingerprint(cwd),/^[a-f0-9]{64}$/);
+  assert.notEqual(syntaxFingerprint(cwd),a);
+  assert.deepEqual(sharedBuildCommands(cwd).at(-1),['node',['scripts/publish-study-c09.mjs']]);
+  pkg.scripts.build+=' && node scripts/unknown.mjs';write();assert.equal(syntaxFingerprint(cwd),null);
+  assert.equal(sharedBuildCommands(cwd),null);
   pkg.scripts.build='npm run check:syntax && npm run check:m1 && node scripts/build-current.mjs';write();
   pkg.scripts.prebuild='echo extra';write();assert.equal(syntaxFingerprint(cwd),null);
  }finally{rmSync(cwd,{recursive:true,force:true})}

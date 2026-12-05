@@ -1,0 +1,1708 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_CELL_ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "NATURALES-01",
+  "criteria_revision": "7.11",
+  "base_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  },
+  "source_review_blob": "2b51700fc24e5825d3bd71f3aa322b12b016d0ff",
+  "source_h_blob": "d4e0f3b276a05b822bd00919af6e7ba286dba9da",
+  "review": {
+    "head": "ec9418167dff10c119ed8ebf58c492aa95388737",
+    "checkout": "4c8f8fd19042375e35219c6b840d2d6f60755584",
+    "run": 47287735737,
+    "validate_job": 144888386690,
+    "browser_job": 144888387098,
+    "conclusion": "success",
+    "tests": 247,
+    "bilateral_run": 47287735912,
+    "bilateral_job": 144888387050,
+    "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+    "artifact": 15818545606,
+    "artifact_digest": "sha256:592b52011942fac59d0bc3348daf59d9ff86de8103c37d7eb9c83db30bc84a66"
+  },
+  "records": [
+    {
+      "id": "adm-simulacro-celula-basico-001",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-basico-001",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "basico"
+        },
+        "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-01; guía UNAH PRE-U 2026 p. impresa 7; Distingue célula completa de tejido, molécula y organelo.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Distingue célula completa de tejido, molécula y organelo.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Distingue célula completa de tejido, molécula y organelo. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: Una unidad delimitada con citoplasma y maquinaria metabólica",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Distingue célula completa de tejido, molécula y organelo. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reconocimiento de cuatro escalas; las tres alternativas no son células completas. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La nueva básica-002 juzga un enunciado erróneo sobre órgano; no selecciona una unidad observada entre cuatro escalas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "check_hash": "caf991afcdffececca63f6848048d7c78bad05d25c228a3715fcedf822b60313",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "9d5c3a40f237229e5b21d02f1af5f62ffaaf7c849824b4b9bf5f753a6ebd5c7f",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-basico-005",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-basico-005",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "basico"
+        },
+        "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-03; guía UNAH PRE-U 2026 p. impresa 7; Celulosa exterior aporta soporte; bicapa interior regula paso. Alternativas invierten funciones o las asignan a estructuras ajenas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Celulosa exterior aporta soporte; bicapa interior regula paso. Alternativas invierten funciones o las asignan a estructuras ajenas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Celulosa exterior aporta soporte; bicapa interior regula paso. Alternativas invierten funciones o las asignan a estructuras ajenas. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: X: resistencia mecánica; Y: intercambio selectivo",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Celulosa exterior aporta soporte; bicapa interior regula paso. Alternativas invierten funciones o las asignan a estructuras ajenas. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Asignar dos funciones a dos rótulos. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Los sucesores de Estudio avanzado-035 tratan recuperación de flujo con pared intacta, no rotular dos cubiertas. Se conserva contraste previo con límites-soporte.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "check_hash": "e4109854776944329dddb12253d4f21c873038e22f792c41d214e7bb84a05ab5",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "f419f32952d3dfb188df7fd882c634f5b5142442e7f3c608e4b1172b9e5b6b0a",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-basico-006",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-basico-006",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "basico"
+        },
+        "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-04; guía UNAH PRE-U 2026 p. impresa 7; Hoja y epitelio típicos comparten membrana y mitocondrias; los distractores incluyen pared o cloroplastos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Hoja y epitelio típicos comparten membrana y mitocondrias; los distractores incluyen pared o cloroplastos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Hoja y epitelio típicos comparten membrana y mitocondrias; los distractores incluyen pared o cloroplastos. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: Membrana plasmática y mitocondrias",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Hoja y epitelio típicos comparten membrana y mitocondrias; los distractores incluyen pared o cloroplastos. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reconocer par estructural compartido. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Intermedio-005 nuevo cruza estructura compartida y función exclusiva, no el par de estructuras comunes. Las reparaciones sobre origen vegetal y respiración no piden esta pareja.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "check_hash": "39d7b5f4921cf3a4b5e5d08862b237678c763efe9c33070c73fe31fa593442aa",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "ada420c91c15cfdb546e58982be19ceef47bed0f367d498f30b56b2c8d077ef3",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-003",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-intermedio-003",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "intermedio"
+        },
+        "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-03; guía UNAH PRE-U 2026 p. impresa 7; Primera medición prueba síntesis; segunda detecta retención de carga en Golgi.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Primera medición prueba síntesis; segunda detecta retención de carga en Golgi.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Primera medición prueba síntesis; segunda detecta retención de carga en Golgi. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: Cantidad de cadenas recién fabricadas y localización de la carga en Golgi",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Primera medición prueba síntesis; segunda detecta retención de carga en Golgi. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Diseñar dos mediciones para distinguir causas, no localizar defecto observado. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reparaciones avanzado-022/024 y Sim avanzado-003 presentan datos de fallos ya observados; este pide seleccionar mediciones aún no realizadas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "check_hash": "d11b31e420a20e362ca6108c07041be0dcaac97a7b1ce2ee01c831f92449f4e4",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "e19cc01af8e7f1e4488c9daa4c902df4f9f5d5297e84695da25bf93ce1a35b76",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-004",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-intermedio-004",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "intermedio"
+        },
+        "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-03; guía UNAH PRE-U 2026 p. impresa 7; La resistencia mide soporte de pared y el paso mide selectividad de membrana; diámetro y ribosomas no separan hipótesis.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La resistencia mide soporte de pared y el paso mide selectividad de membrana; diámetro y ribosomas no separan hipótesis.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La resistencia mide soporte de pared y el paso mide selectividad de membrana; diámetro y ribosomas no separan hipótesis. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: Medir resistencia a una fuerza controlada y paso selectivo de un soluto",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La resistencia mide soporte de pared y el paso mide selectividad de membrana; diámetro y ribosomas no separan hipótesis. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Diseñar dos mediciones. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estudio avanzado-035 presenta mediciones de trazador y rescate con firmeza constante; no selecciona plan mecánico y de flujo entre hipótesis previas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "check_hash": "6c4c0b234cc90af53e1da53a4fd3be319e105bc12437a05620216513eeeefced",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "84da0303f6207f473b38c024b45cf37d5465c594bda3227c0c398231b0d41bff",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-006",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-intermedio-006",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "intermedio"
+        },
+        "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-04; guía UNAH PRE-U 2026 p. impresa 7; Raíz y músculo poseen organelos respiratorios; solo la raíz tiene pared.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Raíz y músculo poseen organelos respiratorios; solo la raíz tiene pared.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Raíz y músculo poseen organelos respiratorios; solo la raíz tiene pared. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: Ambas tienen mitocondrias, pero solo 2 tiene pared de celulosa",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Raíz y músculo poseen organelos respiratorios; solo la raíz tiene pared. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Comparar dos fichas de tres y dos rasgos. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estudio reparado avanzado-037 compara inhibición en hoja y epitelio; otros reparados comparan hoja y reserva sin cloroplastos. No piden comparar raíz/músculo mediante dos rasgos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "check_hash": "0be8075537cdd3d809389a8b9e2697f2e4499ad564d28cb9b2b28f2130df336d",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "1dca46a1fe9778a2d91086288ff6c529e5cbf5b50657e4443b9009b836e1c97b",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-avanzado-002",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-02; guía UNAH PRE-U 2026 p. impresa 7; Control positivo y muestra negativa con resolución insuficiente no prueban ausencia nuclear; localizar genoma discrimina.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Control positivo y muestra negativa con resolución insuficiente no prueban ausencia nuclear; localizar genoma discrimina.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Control positivo y muestra negativa con resolución insuficiente no prueban ausencia nuclear; localizar genoma discrimina. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: La organización sigue sin resolverse hasta localizar el genoma y determinar si existe una envoltura nuclear",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Control positivo y muestra negativa con resolución insuficiente no prueban ausencia nuclear; localizar genoma discrimina. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Evaluar marcador negativo y elegir prueba discriminante. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estudio avanzado-013 nuevo tiene diferencia de traducción sin localización, no un marcador nuclear con control positivo; avanzado-020 usa localización ya conocida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "check_hash": "0baf82978572842bf77082ad75c515cd56c369cd865c09520cd50d5e1c67371e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "ec486af2855c5b6abed83c97e891fe9c4fe57f5d781f373c96895a53d644c541",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-avanzado-005",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-04; guía UNAH PRE-U 2026 p. impresa 7; Rehidratar A aborda pérdida de agua; restaurar transportador B aborda flujo con firmeza normal.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Rehidratar A aborda pérdida de agua; restaurar transportador B aborda flujo con firmeza normal.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Rehidratar A aborda pérdida de agua; restaurar transportador B aborda flujo con firmeza normal. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: A puede recuperar turgencia; B puede recuperar flujo selectivo sin que sea necesario reparar celulosa",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Rehidratar A aborda pérdida de agua; restaurar transportador B aborda flujo con firmeza normal. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Predecir dos rescates independientes. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estudio avanzado-035 nuevo trata un solo flujo y rescate cuantificado con firmeza conservada, no la predicción conjunta hídrica y de transporte en dos células.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "check_hash": "88792598db6395eb9bbb2665bacf3db5ed11108937113f67d8e2fdbc08f4e52e",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "dcf345640da3ff4e912aeb837c868ee100519baac10b0440d7bb8da139682b1f",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "bank_role": "simulacro",
+      "reviewed_content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "dossier": {
+        "id": "adm-simulacro-celula-avanzado-006",
+        "bank_role": "simulacro",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE CE-04; guía UNAH PRE-U 2026 p. impresa 7; Retirar luz disminuye fijación de hoja; respiración puede persistir si sustratos y oxígeno están disponibles.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Retirar luz disminuye fijación de hoja; respiración puede persistir si sustratos y oxígeno están disponibles.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Retirar luz disminuye fijación de hoja; respiración puede persistir si sustratos y oxígeno están disponibles. Se descartan las opciones incompatibles con el registro.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente y respuesta única por texto: La fijación fotosintética de la hoja disminuirá y ambas pueden seguir respirando",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Retirar luz disminuye fijación de hoja; respiración puede persistir si sustratos y oxígeno están disponibles. Retroalimentación vinculada a opciones y revisión diferida.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Predecir efectos de retirar luz sobre dos tejidos y procesos. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estudio avanzado-028 nuevo separa dos intervenciones sobre una célula; avanzado-037 inhibe mitocondrias, no luz. La predicción comparativa de retirada de luz es distinta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-reconciled-dossiers.test.js",
+                "source_sha256": "f98e6652425c57c561deb20f045c3ac19cfe986180b39793ab1ecb3686a97ae4",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "check_hash": "ea1ee0deeaf9e1418ded9f8629acbe2f9c00223790ab2b69d490864ed5bad7de",
+                "criteria_revision": "7.11",
+                "scope": "NATURALES-01",
+                "authority": "ASSISTED_CURRENT_EXAM_ADJUDICATION_NO_PASS"
+              },
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "play_checkout": "e6a618cc4880362b09589b3882ba45ff194e829d",
+                "run": 47285194666,
+                "job": 144880071046,
+                "artifact": 15817916088,
+                "artifact_digest": "sha256:6d6ea078eded5ddf652d1c0ee92575ac04ba92a36e1a489d9208e802ba8071eb",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "screen_only": true
+              },
+              {
+                "source_ref": "qa/certification/cell-exam-r3-g-review.mjs",
+                "run": 47163617032,
+                "job": 144457558757,
+                "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+                "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+                "visible_hash": "64ec959ee4d45ee6d7eec66334c1952a81620ed001fe12b020e87bd8723fba6e",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807"
+              }
+            ]
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Controlador exclusivo compilado: opciones, respuesta, reanudación, calificación y revisión causal diferida. Forma con rellenos QA; no certifica capacidad contractual completa.",
+            "evidence": [
+              {
+                "source_ref": "qa/certification/evidence/ADM-cell-repaired-executed-h.json",
+                "source_sha256": "518bcfde3d317a1240b93f24e33a95ea44a0b122986a790bc8b7b3aa0dda2492",
+                "checkout": "09efef51f4d0eacf35a0faf6c56abbfb2b3d901b",
+                "run": 47285194701,
+                "job": 144880071137,
+                "artifact": 15816489129,
+                "artifact_digest": "sha256:d5c18c2307700909baa0a2e230109851ce4f696c69f08c23492bc6f3f05f8d3b",
+                "content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+                "fixture_only": true
+              }
+            ]
+          }
+        },
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    }
+  ],
+  "held": [
+    {
+      "id": "adm-simulacro-celula-basico-002",
+      "content_hash": "c0231e663fdfc70c7c0cc4c415988c71edeaa4340b87207fde3e118113a9a8f1",
+      "reason": "Nuevo caso de escalas próximo a básica-001; falta contraste individual con inventario Play y Repaso vigente.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-003",
+      "content_hash": "47a46cdd2764dfca46ed3f9699abc16a98a8000f05f666dbdaea53970f3db6f7",
+      "reason": "Combina decisiones de Estudio básico-013/014; requiere revisión de los pares de Play y modelos R3, no solo huella textual.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-004",
+      "content_hash": "9cf362be54a48a50c6450b2cf5fb928c1ce78a837ed05f606bc50e16952f1c23",
+      "reason": "Estudio básico-023 pide precisamente clasificación según destino; el cambio de formato no resuelve equivalencia.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-001",
+      "content_hash": "833ec36ae097f638076459e6c4121801e0d19455e6ade6c5f10aef0689e3a65f",
+      "reason": "Estudio intermedio-004 y -005 ya evalúan cortes comparados y falta de seguimiento; requiere resolver materialmente la combinación.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-002",
+      "content_hash": "5ecd1ddba1cab0d3f914e51ca194738983607aaa1d2b2fdcaf313ee6cf82e0e5",
+      "reason": "Estudio avanzado-020 reparado vuelve a comparar tres registros con tamaño discordante y la misma decisión diagnóstica; se revoca la suficiencia G anterior.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-005",
+      "content_hash": "4d44d946c63a5140ca48020ab6929c66ea2dd15a0f5760beb6e08d9b69d0bb17",
+      "reason": "No repite raíz sin cloroplastos, pero falta cotejo individual de los pares Play y las fichas de modelos R3.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "content_hash": "c0d4b93779970e9f2d77eca53f6df00ffb2c353fe182bfdff76902c64a3540bb",
+      "reason": "Estudio avanzado-006 reparado incorpora exactamente control de viabilidad antes y durante medición para dependencia de traducción. Se reabre G pese a diferencia de pregunta.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-003",
+      "content_hash": "aed3995dc1e8a4324d061ecc963b52a8253226eca243f29d628bd51f479e6df4",
+      "reason": "Estudio avanzado-023 y -050 ya infieren clasificación errónea tras síntesis normal; balance añade información pero requiere adjudicación de materialidad.",
+      "decision": "REVIEW"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "content_hash": "d34609cda8d6926867039697912be72e6584b3009dfaea0c43e7dede5e1500b1",
+      "reason": "Estudio avanzado-030 reparado usa el mismo balance por dos vías con reducción mitocondrial y otras vías constantes. Se reabre G.",
+      "decision": "REVIEW"
+    }
+  ],
+  "publication": null,
+  "full_exam_enabled": false,
+  "new_pass": 0
+}

@@ -71,3 +71,41 @@ test('Sim full B adjudicates actual visible model, refuses changed wording, dupl
  assert.equal(assessOperation(changed,entry(changed)),null);
  assert.throws(()=>assessOperation(q,entry(wrong)),/identity drift/);
 });
+
+
+import {routeCurrentDossier,projectDossiers as projectCurrentDossiers} from '../qa/certification/adjudication-current.mjs';
+test('STEM-01/05 recovers R219 current routing without historical cohort veto or inferred PASS',()=>{
+ const bank=[q],i=index(bank),entry={...i.entries[0],reasons:['COSMETIC_REFRAME','STRUCTURAL_REVIEW'],technical_check:'NOT_APPLICABLE_TO_PILOT'};
+ const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'individual exact evidence',evidence:[{source:'fixture'}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ const original={id:q.id,content_hash:entry.content_hash,criteria:rubric,semantic_status:'REVIEW',decision:'ADJUDICATE_IDENTITY_SIGNAL',pending:[],insufficient:[]};
+ const route=(e=entry,r=original)=>routeCurrentDossier(e,r);
+ const ready=route();
+ assert.equal(ready.decision,'SUBMIT_NATIVE_ADJUDICATION');assert.equal(ready.semantic_status,'REVIEW');
+ assert.equal(ready.criteria,rubric);assert.deepEqual(ready.pending,[]);
+ const dispatch=(e,r)=>simBatches({...i,entries:[e]},{authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,records:[r]},bank);
+ assert.equal(dispatch(entry,ready).batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
+ const exact={...entry,reasons:['STIMULUS_COLLISION']};
+ assert.equal(route(exact).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+ assert.equal(dispatch(exact,route(exact)).batches[0].stage,'RESOLVE_BLOCKERS');
+ const missingG={...original,criteria:{...rubric,G:{status:'PARTIAL',score:null,evidence:[]}}};
+ assert.equal(route(entry,missingG).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+ const failedB={...original,criteria:{...rubric,B:{...rubric.B,oracle_status:'FAILED'}}};
+ assert.deepEqual(route(entry,failedB).pending,['B']);assert.equal(dispatch(entry,route(entry,failedB)).batches[0].stage,'COMPLETE_CRITERIA');
+ const repair={...original,criteria:{...rubric,E:{...rubric.E,score:2,status:'ASSESSED_INSUFFICIENT'}}};
+ assert.equal(route(entry,repair).decision,'REPAIR');
+ const stale={...entry,technical_check:'REVALIDATE_CHECK'},s=route(stale);
+ assert.equal(s.decision,'REVALIDATE_B_SUBCHECK');assert.deepEqual(s.stale_criteria,['B']);assert.deepEqual(dispatch(stale,s).batches[0].criteria,['B']);
+ assert.throws(()=>route({...entry,content_hash:'0'.repeat(64)}),/routing identity/);
+ assert.equal(original.decision,'ADJUDICATE_IDENTITY_SIGNAL');
+});
+test('STEM-01/05 current native consumer preserves actual bank evidence and routes every ID once',()=>{
+ const receipts=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url))).receipts;
+ const dep=checkDependencies(),i=buildIndex(BANK,auditIdentities(BANK),receipts,dep);
+ const old=projectDossiers(i,BANK,receipts,dep),now=projectCurrentDossiers(i,BANK,receipts,dep);
+ assert.equal(now.new_pass,0);assert.equal(now.activation_authorized,false);assert.equal(now.inventory,old.inventory);
+ assert.deepEqual(now.records.map(r=>[r.id,r.content_hash,r.criteria,r.semantic_status]),old.records.map(r=>[r.id,r.content_hash,r.criteria,r.semantic_status]));
+ const p=simBatches(i,now,BANK);assert.equal(p.unique_ids,BANK.length);assert.equal(p.new_pass,0);
+ assert.equal(new Set(p.batches.flatMap(b=>b.items.map(x=>x.id))).size,BANK.length);
+ assert.ok(now.records.filter(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION').every(r=>r.pending.length===0&&r.criteria.B.oracle_status==='VERIFIED'));
+ console.log('STEM_CURRENT_NATIVE_ROUTING '+JSON.stringify({inventory:now.inventory,routing_changes:now.routing_changes,admission_candidates:p.adm_operational.admission_candidates,new_pass:0}));
+});
