@@ -1,0 +1,1084 @@
+{
+  "authority": "EXECUTED_FOCUSED_CELL_SUBCHECKS_NO_PASS",
+  "head": "12dfdd1528c3af724b1356e2d67e6f0141de41ca",
+  "checkout": "92b8c97cfae6a937e14a9aa2fb8419d3852d8834",
+  "base": "4b37e9ad576bd1807c17750404625ef596b321d6",
+  "af": {
+    "run": 47446077179,
+    "job": 145435747362,
+    "job_conclusion": "failure",
+    "subcheck": "success",
+    "records": [
+      {
+        "id": "adm-estudio-celula-intermedio-035",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "intermedio"
+        },
+        "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-03: Coinciden síntesis de ATP y uso de oxígeno en el mismo organelo respiratorio.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Coinciden síntesis de ATP y uso de oxígeno en el mismo organelo respiratorio.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Fotosíntesis usa luz; ribosomas fabrican proteínas; membrana regula intercambio.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: Coinciden síntesis de ATP y uso de oxígeno en el mismo organelo respiratorio.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Coinciden síntesis de ATP y uso de oxígeno en el mismo organelo respiratorio. Fotosíntesis usa luz; ribosomas fabrican proteínas; membrana regula intercambio.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Relacionar dos mediciones y su localización. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+                "check_hash": "b13e05b441cb634d467f33a8fc15304f901b45806788d56534dd597fcc4fe85c",
+                "predecessor_hash": "94af8fa9b32b687c3197f8b1b1fd8a13ee7da1bdfec8f0f3ca5d969b8cf5ac72",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-intermedio-045",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "intermedio"
+        },
+        "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-04: Una instancia perteneciente al conjunto vegetal que carece del rasgo refuta el cuantificador universal.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Una instancia perteneciente al conjunto vegetal que carece del rasgo refuta el cuantificador universal.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Hoja positiva no refuta; epitelio no pertenece al conjunto; marcador sin identidad ni ausencia confirmadas no basta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: Una instancia perteneciente al conjunto vegetal que carece del rasgo refuta el cuantificador universal.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Una instancia perteneciente al conjunto vegetal que carece del rasgo refuta el cuantificador universal. Hoja positiva no refuta; epitelio no pertenece al conjunto; marcador sin identidad ni ausencia confirmadas no basta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Aplicar el criterio de contraejemplo a cuatro registros. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+                "check_hash": "3600aec74ebd434fd46fb30d786e4a801f9b73bdf1e8cdcfb133b62aef7371bf",
+                "predecessor_hash": "38369009e4042129afe63ddc9b3b2c57386bcf4f9d0e5f9a72823c9edc107cac",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-006",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-01: Con el ARN conservado y los demás componentes iguales, añadir ribosomas permite traducción; el resultado no mide formación de nuevas partículas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Con el ARN conservado y los demás componentes iguales, añadir ribosomas permite traducción; el resultado no mide formación de nuevas partículas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "División, pérdida de ARN y partículas completas no se observaron.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: Con el ARN conservado y los demás componentes iguales, añadir ribosomas permite traducción; el resultado no mide formación de nuevas partículas.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Con el ARN conservado y los demás componentes iguales, añadir ribosomas permite traducción; el resultado no mide formación de nuevas partículas. División, pérdida de ARN y partículas completas no se observaron.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Aislar variable experimental y distinguir proceso medido de inferencia no medida. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+                "check_hash": "4e5c55f193fbe4902ee0b2bf76888466cd72a794d5bfe91d19122dc7a11c8b5c",
+                "predecessor_hash": "625be45d7ac82116a5509262162be70b6396571a7e6890f1618d2a39b2d86d93",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-020",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-02: Por inclusión espacial, X delimita el citoplasma completo y Y rodea cromosomas; borrar una marca no cambia la organización real.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Por inclusión espacial, X delimita el citoplasma completo y Y rodea cromosomas; borrar una marca no cambia la organización real.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "No invertir límites, sustituir envoltura por ribosomas ni confundir omisión gráfica con ausencia biológica.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: Por inclusión espacial, X delimita el citoplasma completo y Y rodea cromosomas; borrar una marca no cambia la organización real.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Por inclusión espacial, X delimita el citoplasma completo y Y rodea cromosomas; borrar una marca no cambia la organización real. No invertir límites, sustituir envoltura por ribosomas ni confundir omisión gráfica con ausencia biológica.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Interpretar una representación parcial y corregir una afirmación espacial. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+                "check_hash": "da0116c4db6512cc6eda9f94b9c8465e85309e0aa2fd5b938324ee7c8ef075b7",
+                "predecessor_hash": "58a60f23235751c868d3d2a7a52b16861e145abbb2ae160366cf27bc0d1fd827",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-030",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-03: La única variable comparada es el combustible respiratorio; sin él no se detecta ATP en estas mitocondrias. La glucólisis citosólica no forma parte de la preparación.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La única variable comparada es el combustible respiratorio; sin él no se detecta ATP en estas mitocondrias. La glucólisis citosólica no forma parte de la preparación.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Oxígeno no basta; Q contiene organelos; no se evaluó ATP de toda una célula.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: La única variable comparada es el combustible respiratorio; sin él no se detecta ATP en estas mitocondrias. La glucólisis citosólica no forma parte de la preparación.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La única variable comparada es el combustible respiratorio; sin él no se detecta ATP en estas mitocondrias. La glucólisis citosólica no forma parte de la preparación. Oxígeno no basta; Q contiene organelos; no se evaluó ATP de toda una célula.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Aislar una condición y delimitar el alcance de la inferencia. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+                "check_hash": "65b4234a4226027020412508b532bc410f030e514f45727880e7ffa33787de15",
+                "predecessor_hash": "cf78c12788b5aa053149d63c758edbf06cc1e9eacdc0549caa5b18fa6ba10844",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-045",
+        "bank_role": "estudio",
+        "scope": {
+          "area": "naturales",
+          "topic": "Biología",
+          "subtopic": "Célula",
+          "level": "avanzado"
+        },
+        "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "CE-04: Validez analítica no equivale a representatividad: una observación negativa en un tejido no permite afirmar ausencia en toda la planta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Validez analítica no equivale a representatividad: una observación negativa en un tejido no permite afirmar ausencia en toda la planta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ],
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "No extrapolar por controles válidos ni inferir pérdida de origen o identidad de plastidios.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Estímulo autosuficiente: Validez analítica no equivale a representatividad: una observación negativa en un tejido no permite afirmar ausencia en toda la planta.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Validez analítica no equivale a representatividad: una observación negativa en un tejido no permite afirmar ausencia en toda la planta. No extrapolar por controles válidos ni inferir pérdida de origen o identidad de plastidios.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Evaluar validez de medición frente a alcance de muestreo. Calibración cualitativa.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "G": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente contraste vigente de la nueva huella con todos los bancos.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          },
+          "H": {
+            "status": "PARTIAL",
+            "score": null,
+            "reason": "Pendiente navegador de la nueva huella.",
+            "evidence": [
+              {
+                "source_ref": "tests/adm-cell-study-focused-oracle.test.js",
+                "source_sha256": "424df9055303839825190bef47343a7ffe2340b7011a8e37ff6b35a70d2bfad1",
+                "repair_blob": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+                "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+                "check_hash": "56ba20bf8affa8834ff47235668d724cb6f1b37c5e3cf10cc6b4fed70f51b760",
+                "predecessor_hash": "4d922a5f6e1890b9fc9c66f1f79c87105c46975cca24a861d0625905927e6415",
+                "criteria_revision": "7.11",
+                "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+              }
+            ]
+          }
+        },
+        "pending": [
+          "G",
+          "H"
+        ],
+        "insufficient": [],
+        "decision": "COMPLETE_CRITERIA",
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      }
+    ]
+  },
+  "h": {
+    "run": 47446077179,
+    "job": 145435746729,
+    "job_conclusion": "failure",
+    "subcheck": "success",
+    "artifact": 15901385753,
+    "artifact_digest": "sha256:34c330be554475e480002ee3d64097dab8b80117deee736156edd184b9e0548a",
+    "records": [
+      {
+        "id": "adm-estudio-celula-avanzado-006",
+        "content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-020",
+        "content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-intermedio-045",
+        "content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-intermedio-035",
+        "content_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+        "level": "intermedio",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-030",
+        "content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      },
+      {
+        "id": "adm-estudio-celula-avanzado-045",
+        "content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4",
+        "level": "avanzado",
+        "bank_role": "estudio",
+        "correct_path": true,
+        "distractor_path": true,
+        "all_distractors": true,
+        "fixture_only": true,
+        "semantic_status": "REVIEW",
+        "new_pass": 0
+      }
+    ]
+  },
+  "g": {
+    "run": 47446077174,
+    "job": 145435747156,
+    "conclusion": "success",
+    "artifact": 15901140277,
+    "artifact_digest": "sha256:505221106a8f1e8c4490818b9020d86444b3683baa8484fd44050aa2356cec0b",
+    "play_checkout": "6971ec4496da900be6745dc3a62cf3d36dace98f",
+    "summary": {
+      "study": 150,
+      "exam": 18,
+      "play": 450,
+      "repaso": 64,
+      "reference_rows": 1420,
+      "changed": 6,
+      "whole_signal_ids": 0,
+      "subdecision_signal_ids": 0,
+      "changed_signal_ids": 0,
+      "new_pass": 0
+    }
+  },
+  "historical_workflow_blobs": {
+    ".github/workflows/deploy.yml": "959e67c2114e81f3bc2b2b359bda3b156af2355c",
+    ".github/workflows/r54-bilateral.yml": "d00bfe51acede0027d7f1881e54d36340ce3ec82"
+  },
+  "pins": {
+    "qa/certification/cell-study-reconciliation.mjs": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+    "tests/adm-cell-study-focused-oracle.test.js": "b1bead408c1c7888e4a4ed08a0dc8eb9a2c005d3",
+    "scripts/audit-cell-study-focused-browser.mjs": "465628f8a38105cf13ce495c77f61108cb31c14e",
+    "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
+    "scripts/adm-cell-focused-screen.mjs": "16e5fa2114e34d54cf6481dc0ee06b188d790170",
+    "scripts/adm-cell-moment1.mjs": "3ce9b80d58ff08d9c815d6dfe5476e1c33c38bb0",
+    "scripts/adm-r214-play-export.mjs": "2898942ee70d92804a52183d22c47d7f749e5000",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "qa/certification/cell-repaired-projection.mjs": "3f168f0eb887099988aaf50c9f212674420d6659"
+  },
+  "new_pass": 0,
+  "limitations": "Successful subchecks in failed overall CI; browser fixture only, lexical screen against candidate R3 only, no full G or E1 publication. Logs extracted by exact ID and hash; artifact digest from GitHub metadata, ZIP not independently downloaded."
+}
