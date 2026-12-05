@@ -28,16 +28,24 @@ export function buildBatches(tasks,limit=450){
   return out;
  });
  const ready=batches.filter(b=>b.stage==='SUBMIT_NATIVE_ADJUDICATION');
- const pending=batches.filter(b=>b.stage!=='SUBMIT_NATIVE_ADJUDICATION');
- // scope is area/topic/subtopic/level in the native Sim adapter; levels are not fronts.
+ // Scope is area/topic/subtopic/level in the native Sim adapter; levels and
+ // family labels do not create independent writer scopes.
  const front=b=>{try{const s=JSON.parse(b.scope);if(Array.isArray(s)&&s.length===4)return JSON.stringify(s.slice(0,3));}catch{}return b.scope;};
  const eligible=new Set(batches.filter(b=>['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR'].includes(b.stage)).map(front));
- // Prioritize existing admissions within their curricular front, not across unrelated fronts.
- // The same subtopic across levels is one writer scope; leave its pending tasks in batches.
- const admissionFronts=new Set(ready.map(front));
- const firstWave=[...ready,...pending.filter(b=>!admissionFronts.has(front(b)))];
+ // All batches remain in the native inventory. Expose just one initial batch
+ // per curricular writer, including same-stage, same-family split batches.
+ // The ordered indices identify the rest of its serial work without copying
+ // tasks or introducing a second ledger. Independent fronts remain eligible.
+ const writers=new Map();
+ for(let i=0;i<batches.length;i++){
+  const key=front(batches[i]);
+  if(!writers.has(key))writers.set(key,[]);
+  writers.get(key).push(i);
+ }
+ const writerLanes=[...writers].map(([writer_scope,serial_batch_indices])=>({writer_scope,serial_batch_indices}));
+ const firstWave=writerLanes.map(l=>batches[l.serial_batch_indices[0]]);
  return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0,
-  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
+  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,writer_lanes:writerLanes,writer_lane_contract:'One writer per curricular scope; process listed batch indices serially, recheck current native state after each write. Independent fronts may proceed. No actual lock or concurrency authorization.',scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
 }
 
 export function simBatches(index,dossiers,bank){
