@@ -1,0 +1,195 @@
+{
+  "authority": "EXECUTED_LOCAL_CELL_SUCCESSOR_NO_PASS",
+  "head": "cab1adc98de5e2f9dad824028c94bbf414076e2f",
+  "checkout": "78c728b10d02b78823997e63aefec63022eb3ffa",
+  "run": 47473438441,
+  "job": 145527209825,
+  "conclusion": "success",
+  "af": {
+    "id": "adm-estudio-celula-intermedio-035",
+    "bank_role": "estudio",
+    "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+    "criteria": {
+      "A": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "CE-03: relacionar función mitocondrial con disponibilidad energética para procesos celulares.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "B": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "La producción permanece; la entrega disminuye y no hay compensación. El proceso dependiente puede disminuir.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ],
+        "oracle_status": "VERIFIED"
+      },
+      "C": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "Los distractores confunden producción con entrega, contradicen producción conservada o inventan compensación.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "D": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "El modelo explicita las condiciones y la dependencia; no requiere calcular cantidades ni asumir ausencia de glucólisis.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "E": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "Explica causalmente por qué mantener producción no garantiza suministro y descarta cada distractor.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "F": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "Predicción condicional en dos compartimentos, distinta de reconocer respiración; calibración cualitativa.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "G": {
+        "status": "PARTIAL",
+        "score": null,
+        "reason": "Nuevo contraste de la huella y adjudicación material integral.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      },
+      "H": {
+        "status": "PARTIAL",
+        "score": null,
+        "reason": "Nueva observación de cuatro alternativas en navegador.",
+        "evidence": [
+          {
+            "source_ref": "tests/adm-cell-study-local-repair.test.js",
+            "source_sha256": "5ccedd7334846313a0440d4e02e4fa5be9112908f14f05c345ab3055e54f6ec7",
+            "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+            "check_hash": "aa8fb4cffe44d33cddabef3b23b21e3ec918169fb6e55acaf744e2a4ff605807",
+            "predecessor_hash": "6fbeaf3959154b27ce05710cbd4a08209c4456cf10f1b89c3f27a14f19de3184",
+            "criteria_revision": "7.11",
+            "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+          }
+        ]
+      }
+    },
+    "pending": [
+      "G",
+      "H"
+    ],
+    "insufficient": [],
+    "decision": "COMPLETE_CRITERIA",
+    "semantic_status": "REVIEW",
+    "new_pass": 0
+  },
+  "h": {
+    "id": "adm-estudio-celula-intermedio-035",
+    "content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+    "level": "intermedio",
+    "bank_role": "estudio",
+    "correct_path": true,
+    "distractor_path": true,
+    "all_distractors": true,
+    "fixture_only": true,
+    "semantic_status": "REVIEW",
+    "new_pass": 0
+  },
+  "screen": {
+    "study": 150,
+    "exam": 18,
+    "play": 450,
+    "repaso": 37,
+    "reference_rows": 1420,
+    "changed": 1,
+    "whole_signal_ids": 0,
+    "subdecision_signal_ids": 0,
+    "changed_signal_ids": 0,
+    "new_pass": 0
+  },
+  "artifacts": {
+    "h": {
+      "id": 15912343129,
+      "digest": "sha256:fc09b8105929418f334dab5bf3cad21abd81461a97fbd86bb580f0e650749c18"
+    },
+    "g": {
+      "id": 15912183807,
+      "digest": "sha256:94789bbae6aa79cd20b3aabf958ae6715bf13b89da025caafe32e40d9b2951ba"
+    }
+  },
+  "pins": {
+    "qa/certification/cell-study-local-repair.mjs": "ee95f0e5fb75fd1eac67233d80c84316b52c5927",
+    "tests/adm-cell-study-local-repair.test.js": "c70a3ff81bfa282f79adfcb06d734c66c804a970",
+    "scripts/audit-cell-study-local-browser.mjs": "4dd6605c8b22ce851e585d7a981b17f01276d2f7",
+    "scripts/adm-cell-local-live-screen.mjs": "9c6cbb387a0e2bbef09a05a881c62f38412ed592",
+    ".github/workflows/adm-r238-cell-local-witness.yml": "ee819606f4806e4e5dba6fdeedb6a5fb5aa85993"
+  },
+  "new_pass": 0,
+  "limitations": "Exact records from successful job log; artifact digests from GitHub metadata, ZIP not downloaded. H fixture; G screen only."
+}
