@@ -24,7 +24,7 @@ const all=[...cellStudyCandidates,...cellExamCandidates];
   const {readFileSync}=await import('node:fs'),{createHash}=await import('node:crypto');
   const {generateExam}=await import('../data/questionBank.js');
   const {evaluateExam}=await import('../src/scoring/models.js');
-  const blob=b=>createHash('sha1').update('blob '+b.length+'\\0').update(b).digest('hex');
+  const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
   const bytes=readFileSync('src/scoring/models.js'),prior=pinnedScoringBytes(bytes,SCORING_PIN,blob);
   assert.equal(blob(prior),SCORING_PIN);
   const historical=await import('data:text/javascript;base64,'+prior.toString('base64'));
@@ -38,7 +38,7 @@ const all=[...cellStudyCandidates,...cellExamCandidates];
     assert.deepEqual(evaluateExam(qs.slice().reverse(),answers),historical.evaluateExam(qs.slice().reverse(),answers));
    }
   }
-  for(const altered of [Buffer.concat([bytes,Buffer.from('\\n// unrelated')]),
+  for(const altered of [Buffer.concat([bytes,Buffer.from('\n// unrelated')]),
     Buffer.from(bytes.toString('utf8').replace('900+200*theta','900+201*theta')),
     Buffer.from(bytes.toString('utf8').replace('choice>3','choice>4'))]){
    assert.throws(()=>pinnedScoringBytes(altered,SCORING_PIN,blob),/unreviewed scoring delta/);
