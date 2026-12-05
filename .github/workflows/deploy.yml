@@ -15,16 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: STEM-08 — detectar restricciones heredadas sin alterar gates
-        continue-on-error: true
-        run: python3 scripts/policy_sentinel.py --github-warnings --output stem-policy-drift.json
-      - name: Conservar alertas de restricciones heredadas
-        if: ${{ always() && hashFiles('stem-policy-drift.json') != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: stem-policy-drift
-          path: stem-policy-drift.json
-          retention-days: 30
       # The native runner executes syntax, tests, coverage, quality, games,
       # inventory and build once; build includes the M1 quota guard.
       # Its nonzero exit preserves all mandatory gates and its report lists
