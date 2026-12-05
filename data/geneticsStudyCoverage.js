@@ -212,4 +212,4 @@ const designs=[
     ]
   }
 ];
-export function geneticsCoverageCase(level,j,k){const d=designs.find(x=>x.level===level&&x.j===j);if(!d)return null;const [prompt,index,why]=d.cases[k];return {prompt,key:d.labels[index],wrong:d.labels.flatMap((value,i)=>i===index?[]:[[value,d.rules[i]+' '+why]]),why,objective:d.objective,family:d.family};}
+export function geneticsCoverageCase(level,j,k){const d=designs.find(x=>x.level===level&&x.j===j);if(!d)return null;const [prompt,index,why]=d.cases[k];return {prompt,key:d.labels[index],wrong:d.labels.flatMap((value,i)=>i===index?[]:[[value,d.rules[i]]]),why,objective:d.objective,family:d.family};}
