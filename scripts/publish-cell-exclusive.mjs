@@ -33,6 +33,23 @@ export function observeCurrentCellPublication(build,p=prepareCellPublication()){
  const historical=observeCellPublication({...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.slice(0,p.bank.length)},p);
  return {...historical,inventory:build.EXCLUSIVE_BANK.length,cell_pending:next.records.length,pending_records:next.records.map(({live,...r})=>r),held_ids:next.remaining.map(x=>x.id)};
 }
+// Reusable E1 witness for exact pending identities observed in the built bank.
+// No questions, options, feedback or keys leave the native build report.
+// Scope and cardinality are derived from the actual pending projection.
+export function pendingPublicationIdentities(build,report){
+ const rows=report.pending_records,byId=new Map(build.EXCLUSIVE_BANK.map(q=>[q.id,q])),admitted=new Set(build.EXCLUSIVE_ADMISSIONS.map(a=>a.id));
+ assert.ok(Array.isArray(rows));assert.equal(rows.length,report.cell_pending);
+ assert.equal(byId.size,build.EXCLUSIVE_BANK.length);
+ assert.equal(new Set(rows.map(x=>x.id)).size,rows.length);
+ return rows.map(r=>{
+  const q=byId.get(r.id);
+  assert.ok(q&&!admitted.has(r.id),'pending publication identity absent or already admitted '+r.id);
+  assert.equal(q.bankRole,'simulacro');assert.equal(r.bank_role,q.bankRole);assert.equal(r.level,q.level);
+  assert.equal(r.content_hash,digest(q));assert.match(r.reviewed_content_hash,/^[a-f0-9]{64}$/);
+  assert.equal(r.semantic_status,'REVIEW');assert.equal(r.oracle_status,'VERIFIED');assert.equal(r.publication_pending,true);
+  return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,level:r.level,semantic_status:r.semantic_status,oracle_status:r.oracle_status,publication_pending:true,new_pass:0};
+ });
+}
 export async function publishCellExclusive(dist='dist'){
  const p=prepareCellPublication(),path=join(dist,'data/contractualPublished.js');
  const url=pathToFileURL(fileURLToPath(new URL('../'+path,import.meta.url))).href;
@@ -47,6 +64,7 @@ export async function publishCellExclusive(dist='dist'){
  console.log('ADM_CELL_PARTIAL_PUBLICATION '+JSON.stringify({inventory:report.inventory,operations_certified:24,cell_pending:report.cell_pending,cell_semantic_pass:9,full_exam_enabled:false,new_pass:0}));
  console.log('ADM_CELL_R250_NATIVE_ADMISSION '+JSON.stringify({adjudicated_pending_publication:report.cell_pending,held:report.held_ids.length,prior_pass:report.cell_semantic_pass,new_pass:0,ids:report.pending_records.map(x=>x.id)}));
  for(const record of report.records)console.log('ADM_CELL_PARTIAL_PUBLICATION_ID '+JSON.stringify(record));
+ for(const record of pendingPublicationIdentities(actual,report))console.log('ADM_NATIVE_PENDING_PUBLICATION_ID '+JSON.stringify(record));
  return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await publishCellExclusive();
