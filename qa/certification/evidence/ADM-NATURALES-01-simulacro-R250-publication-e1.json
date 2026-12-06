@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_CELL_CONTINUATION_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "NATURALES-01",
+  "bank_role": "simulacro",
+  "checkout": "547ca6b1c55387ab25f4175ff86aeb5c387201f3",
+  "ci": {
+    "checkout": "547ca6b1c55387ab25f4175ff86aeb5c387201f3",
+    "event": "push",
+    "conclusion": "success",
+    "run": 47583035796,
+    "validate_job": 145871642095,
+    "browser_job": 145871642196,
+    "bilateral_run": 47583035864,
+    "artifact": 15959108351,
+    "artifact_digest": "sha256:7421d23fc2f8feb57c561c7cf760563712db5ff1681a484b7a50cbdc839fba93"
+  },
+  "render": {
+    "checkout": "547ca6b1c55387ab25f4175ff86aeb5c387201f3",
+    "id": "dep-dca9udbbc2fs73eafb30",
+    "service": "srv-dbthiauc6qcc73987gng",
+    "status": "live",
+    "finished_at": "2026-12-05T23:35:23.730172Z"
+  },
+  "git_blob_dependencies": {
+    "qa/certification/cell-exam-continuation-admission.mjs": "6b801a1b485348e4b8dec4b70b560fbee5bdf81c",
+    "qa/certification/evidence/ADM-NATURALES-01-simulacro-R250-continuation.json": "dfd66bd06addaea9d065564e586650c1e2eb7204"
+  },
+  "records": [
+    {
+      "id": "adm-simulacro-celula-intermedio-002",
+      "content_hash": "bd3230a326b907f6aa7e9085414f0e96092170aef07c5937bd0078189d0ac770",
+      "reviewed_content_hash": "5ecd1ddba1cab0d3f914e51ca194738983607aaa1d2b2fdcaf313ee6cf82e0e5",
+      "bank_role": "simulacro",
+      "level": "intermedio",
+      "semantic_status": "REVIEW",
+      "oracle_status": "VERIFIED",
+      "publication_pending": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "content_hash": "edf53d394e46703eb2a5f899db7cc06a944a0cf372292f5e41085cbbef8ed0f9",
+      "reviewed_content_hash": "c0d4b93779970e9f2d77eca53f6df00ffb2c353fe182bfdff76902c64a3540bb",
+      "bank_role": "simulacro",
+      "level": "avanzado",
+      "semantic_status": "REVIEW",
+      "oracle_status": "VERIFIED",
+      "publication_pending": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "content_hash": "09c8a6d827eb3facf6d81898d48b211141c1724135e86dcf24e7646aa2ef6fb8",
+      "reviewed_content_hash": "d34609cda8d6926867039697912be72e6584b3009dfaea0c43e7dede5e1500b1",
+      "bank_role": "simulacro",
+      "level": "avanzado",
+      "semantic_status": "REVIEW",
+      "oracle_status": "VERIFIED",
+      "publication_pending": true,
+      "new_pass": 0
+    }
+  ],
+  "full_exam_enabled": false
+}
