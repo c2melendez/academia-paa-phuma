@@ -37,3 +37,38 @@ test('native publication receipt rejects changed material dependencies and misma
  const stale=structuredClone(a);stale.publication.git_blob_dependencies['scripts/build-current.mjs']='0'.repeat(40);
  assert.throws(()=>prepareExclusivePublication({admission:stale}),/Stale publication dependency/);
 });
+
+import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
+test('STEM exclusive observation exports only actual native admission IDs and hashes, never keys',()=>{
+ const p=prepareExclusivePublication(),build={EXCLUSIVE_BANK:p.bank,EXCLUSIVE_ADMISSIONS:p.admissions},sha='1'.repeat(40);
+ const r=exclusiveObservation(sha,build);
+ assert.equal(r.semantic_pass,24);assert.equal(r.new_pass,0);assert.equal(r.full_exam_enabled,false);
+ assert.ok(r.records.every(x=>x.semantic_status==='PASS_SEMANTIC'&&x.scores.B>=3&&x.bank_role==='simulacro'));
+ assert.ok(r.records.every(x=>!('correct' in x)&&!('prompt' in x)&&!('criteria' in x)&&!('live' in x)));
+ assert.throws(()=>exclusiveObservation(sha,{...build,EXCLUSIVE_ADMISSIONS:[]}),/deep-equal/);
+ const changed=structuredClone(build);changed.EXCLUSIVE_BANK[0].correct=(changed.EXCLUSIVE_BANK[0].correct+1)%4;
+ assert.throws(()=>exclusiveObservation(sha,changed),/deep-equal/);
+});
+
+import {studyObservation} from '../qa/certification/exclusive-observation.mjs';
+import {prepareStudyC09Publication} from '../qa/certification/operations-study-c09-admission.mjs';
+import {activateReviewedR128,readActivation,reconcileR128Publication} from '../qa/certification/r128-admission.mjs';
+import {BANK} from '../data/questionBank.js';
+test('DEP-08: current Study observation counts retained and admitted successors, never held IDs',()=>{
+ const sha='1'.repeat(40),p=prepareStudyC09Publication(),sim=prepareExclusivePublication();
+ const legacy=reconcileR128Publication(readActivation(),[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)]);
+ const exclusive=exclusiveObservation(sha,{EXCLUSIVE_BANK:sim.bank,EXCLUSIVE_ADMISSIONS:sim.admissions});
+ const r=studyObservation(sha,p.bank,legacy,exclusive,p);
+ assert.equal(r.inventory,150);assert.equal(r.semantic_pass,150);assert.equal(r.retained,105);assert.equal(r.successors,45);assert.equal(r.held,45);
+ assert.equal(r.new_pass,0);assert.equal(r.exclusive_union_verified,false);
+ assert.ok(r.records.every(q=>q.bank_role==='estudio'&&!r.held_ids.includes(q.id)&&!('correct' in q)&&!('prompt' in q)&&!('criteria' in q)));
+ const pending={...p,admissions:[],active_study_semantic_pass:105};
+ assert.equal(studyObservation(sha,p.bank,legacy,exclusive,pending).semantic_pass,105);
+ const changed=structuredClone(p.bank);changed[0].correct=(changed[0].correct+1)%4;
+ assert.throws(()=>studyObservation(sha,changed,legacy,exclusive,p),/Study build differs/);
+ assert.throws(()=>studyObservation(sha,p.bank,legacy,{...exclusive,checkout:'2'.repeat(40)},p));
+ const overlap={...exclusive,records:[...exclusive.records,{id:p.bank[0].id}]};
+ assert.throws(()=>studyObservation(sha,p.bank,legacy,overlap,p),/Sim overlap/);
+ const bad=structuredClone(legacy);bad.records[0].content_hash='0'.repeat(64);
+ assert.throws(()=>studyObservation(sha,p.bank,bad,exclusive,p),/Historical Study identity mismatch/);
+});

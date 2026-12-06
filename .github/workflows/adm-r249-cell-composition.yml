@@ -1,0 +1,64 @@
+name: ADM R249 exact Cell bilateral R2 and R3 witness
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contrast:
+    if: github.head_ref == 'adm/r249-cell-reserved-composition-repair'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute successor A-F and all four browser trajectories
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: |
+          node --test tests/adm-cell-study-composition-repair.test.js
+          node scripts/build-current.mjs
+          npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
+          /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
+          node scripts/audit-cell-study-composition-repair-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-r249-study-browser
+          path: reports/adm-cell-composition-repair-study-browser.json
+          if-no-files-found: error
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 288bf9deae31f80e7d25e1009ef46d4e4bc7526e
+          path: play-reference
+          persist-credentials: false
+      - name: Export current public R2 and exact current Play
+        run: |
+          cp scripts/adm-cell-r246-play-export.mjs play-reference/scripts/adm-cell-r246-play-export.mjs
+          cd play-reference
+          test "$(git rev-parse HEAD)" = 288bf9deae31f80e7d25e1009ef46d4e4bc7526e
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../cell-r249-r2.json
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 747578d7c625db884f7a55e6fde42fc28e28dd46
+          path: play-reference
+          persist-credentials: false
+      - name: Export exact R3 candidate without public activation
+        run: |
+          cp scripts/adm-cell-r246-play-export.mjs play-reference/scripts/adm-cell-r246-play-export.mjs
+          cd play-reference
+          test "$(git rev-parse HEAD)" = 747578d7c625db884f7a55e6fde42fc28e28dd46
+          bun install --frozen-lockfile
+          ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../cell-r249-r3.json
+      - name: Execute complete bidirectional screen
+        run: node scripts/adm-cell-r249-bilateral.mjs cell-r249-r2.json cell-r249-r3.json cell-r249-bilateral.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-r249-bilateral-no-pass
+          path: cell-r249-bilateral.json
+          if-no-files-found: error

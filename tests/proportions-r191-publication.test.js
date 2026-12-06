@@ -18,3 +18,9 @@ test('R191 rejects wrong published SHA, stale dependency, partial browser covera
  const b=bank();for(const change of [r=>r.ci.checkout='0'.repeat(40),r=>r.git_blob_dependencies['scripts/build.mjs']='0'.repeat(40),r=>r.records[0].study_paths=3,r=>r.records.pop()]){const r=receipt();change(r);assert.throws(()=>reconcileProportionsPublication(b,{receipt:r}));}
  const m=b.map(q=>q.id===receipt().records[0].id?{...q,prompt:q.prompt+' alteración'}:q);assert.throws(()=>reconcileProportionsPublication(m));
 });
+
+test('R191 retains only the exact historical build after excluding Cell candidates; unrelated drift fails closed',()=>{
+ const b=bank(),actual=readFileSync('scripts/build.mjs');
+ assert.equal(reconcileProportionsPublication(b).semantic_pass,150);
+ assert.throws(()=>reconcileProportionsPublication(b,{read:p=>p==='scripts/build.mjs'?Buffer.concat([actual,Buffer.from('\n// unrelated drift')]):readFileSync(p)}),/stale publication dependency scripts\/build\.mjs/);
+});

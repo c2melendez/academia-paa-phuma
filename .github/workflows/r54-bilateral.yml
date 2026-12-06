@@ -132,6 +132,48 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../play-operations-r5.json
           cd ..
           node scripts/adm-operations-r5-exclusivity.mjs play-operations-r5.json operations-r5-exclusivity.json
+      - name: Screen Study C09 successors and map native exclusive Sim objectives
+        run: node scripts/adm-operations-study-c09-bilateral.mjs play-operations-r5.json operations-study-c09-result.json
+      - name: Cell moment 2 R3 current pair comparison (candidate branch only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        run: |
+          cp scripts/adm-r214-play-export.mjs play-reference/scripts/adm-r214-play-export.mjs
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          # Use exact native candidate checkout; no transplanted Play source files.
+          git fetch --depth=1 origin e6a618cc4880362b09589b3882ba45ff194e829d
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = e6a618cc4880362b09589b3882ba45ff194e829d
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-moment2.json
+          cd ..
+          node scripts/adm-cell-moment2.mjs play-cell-moment2.json cell-repaired-moment2.json --repaired
+      - name: Reconcile exact latest Play R3 candidate export (candidate branch only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        run: |
+          cd play-reference
+          old_lock=$(git hash-object bun.lock)
+          git fetch --depth=1 origin 6971ec4496da900be6745dc3a62cf3d36dace98f
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 6971ec4496da900be6745dc3a62cf3d36dace98f
+          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
+          ADM_CELL_MOMENT2=1 ADM_CELL_R3=1 ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-r214-play-export.mjs > ../play-cell-current.json
+          cd ..
+          node scripts/adm-cell-pair-equivalence.mjs play-cell-moment2.json play-cell-current.json cell-repaired-moment2.json cell-current-pair-equivalence.json
+      - name: Preserve latest pair reconciliation
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cell-current-pair-equivalence
+          path: cell-current-pair-equivalence.json
+          if-no-files-found: error
+      - name: Preserve Cell current pair evidence
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cell-repaired-moment2
+          path: cell-repaired-moment2.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: r54-bilateral-screen
@@ -149,4 +191,5 @@ jobs:
             r214-result.json
             operations-exam-g.json
             operations-r5-exclusivity.json
+            operations-study-c09-result.json
           if-no-files-found: error

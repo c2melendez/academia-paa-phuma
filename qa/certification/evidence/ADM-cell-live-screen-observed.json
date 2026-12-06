@@ -1,0 +1,50 @@
+{
+  "authority": "EXECUTED_LIVE_CELL_PAIR_SCREEN_NO_PASS",
+  "head": "c8683b3528203de3a7609ace69fe32f013e5bc2d",
+  "base": "7d1d71b10e02340be4c1806d6cac7e84299d1309",
+  "checkout": "7b9efb2ad5605119e1601e34b06f917e6e0e5a07",
+  "run": 47460824151,
+  "job": 145485655078,
+  "conclusion": "success",
+  "artifact": 15907240776,
+  "zip_sha256": "17648981dccb5ec50d9dd045072e77e92d2a55eaaeca23e31b1a40dfccd1d0b3",
+  "json_sha256": "dbbd1ea5e38c7a90e8d0bba3ba982f8f551f09925f0ca1a49ca19a59526b365c",
+  "identity_sha256": "21e123b0df93d5904a39ef55859a354bc0e0ad8d64aaa10a08efe9a029e7a240",
+  "study_identity_sha256": "01e0e8f57815bdbb29cfe7df6f3a02d60a793cd3d210b714734408268475dd75",
+  "play_checkout": "416b8a69e3342f549e4a97f24ad3ccbe241c4319",
+  "revision": "CELL_R2_LIVE",
+  "play_production": {
+    "ci": 47336960681,
+    "render": "dep-dc9bb28m7kps73fp7ntg"
+  },
+  "sim_production": {
+    "checkout": "7d1d71b10e02340be4c1806d6cac7e84299d1309",
+    "ci": 47460428877,
+    "bilateral": 47460428838,
+    "render": "dep-dc9mckc0916s73cq6hpg"
+  },
+  "summary": {
+    "study": 150,
+    "exam": 18,
+    "play": 450,
+    "repaso": 37,
+    "reference_rows": 1420,
+    "changed": 6,
+    "whole_signal_ids": 0,
+    "subdecision_signal_ids": 0,
+    "changed_signal_ids": 0,
+    "new_pass": 0
+  },
+  "historical_workflow_blob": "c75dccaf73b68c223c7c9948290ac6e39fe2fc24",
+  "pins": {
+    "scripts/adm-cell-live-play-export.mjs": "835ebc8afdc97f20fb08b40c284ce69d65e7a734",
+    "scripts/adm-cell-live-screen.mjs": "b83fc458707b052c6d26af5f9d0a8e963088feeb",
+    "scripts/adm-cell-moment1.mjs": "3ce9b80d58ff08d9c815d6dfe5476e1c33c38bb0",
+    "qa/certification/cell-study-reconciliation.mjs": "2b80a86aba9a112d817d5043b3c551dc9caa1bbb",
+    "qa/certification/evidence/ADM-cell-focused-executed-subchecks.json": "8fb64f9146f2798665649801bdcbb7ed07676508",
+    "data/cellStudyIntermediateDesigns.js": "83451d3f2846e7323d68da19151dbd4bf2790bad",
+    "data/cellStudyAdvancedDesigns.js": "9a68e08cc837c4eba020ff27acb12ce288f4b063",
+    "data/cellExamDesigns.js": "43fdc7eebce3f4bd1313f219e58af49c47f92b8d"
+  },
+  "limitations": "Downloaded ZIP SHA-256 checked against GitHub metadata; all 168 IDs, raw and content hashes unique; every whole and subdecision signal array empty. Lexical/visible screen only; G requires individual material review; no public Study or C09."
+}

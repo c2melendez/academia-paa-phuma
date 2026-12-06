@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publishedCapacity,exclusivePublicationObservation} from '../qa/certification/published-capacity.mjs';
-import {digest} from '../qa/certification/incremental-index.mjs';
+import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 const q=i=>({id:'fixture-'+i,area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level:'basico',prompt:'Calcule el valor proporcional del dato '+i,options:['a','b','c','d'],answer:0});
 const approved=item=>({id:item.id,semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:3}]))});
 test('R206 measures real five-session study capacity and keeps published/certified populations separate',()=>{
@@ -30,16 +29,53 @@ test('R206 fails closed on duplicate admission, missing ID, missing B or candida
  assert.throws(()=>publishedCapacity([{...item,candidateOnly:true}],[r]),/candidate in certified projection/);
 });
 
-test('exclusive observation distinguishes native admissions from legacy and projects no answer content',()=>{
- const item={...q(0),bankRole:'simulacro'},receipt={...approved(item),bank_role:'simulacro',content_hash:digest(item),criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3}])),publication:{checkout:'a'.repeat(40),ci_run:1,render_deploy:'dep-fixture'}};
- const expected={bank:[item],admissions:[receipt]},sha='b'.repeat(40);
- const report=exclusivePublicationObservation(expected.bank,expected.admissions,expected,[q(1)],sha);
- assert.equal(report.semantic_pass,1);assert.equal(report.contract_target,1800);assert.equal(report.new_pass,0);
- assert.equal(report.records[0].content_hash,digest(item));assert.equal(Object.hasOwn(report.records[0],'criteria'),false);
- assert.throws(()=>exclusivePublicationObservation(expected.bank,[],expected,[],sha),/projection mismatch/);
- assert.throws(()=>exclusivePublicationObservation(expected.bank,expected.admissions,expected,[item],sha),/legacy identity overlap/);
- const bad={bank:[item],admissions:[{...receipt,content_hash:'0'.repeat(64)}]};
- assert.throws(()=>exclusivePublicationObservation(bad.bank,bad.admissions,bad,[],sha),/invalid exclusive admission/);
- const pending={bank:[item],admissions:[]};
- assert.equal(exclusivePublicationObservation(pending.bank,[],pending,[],sha).semantic_pass,0);
+
+import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
+import {digest} from '../qa/certification/incremental-index.mjs';
+test('STEM-01/08 aggregates exact current exclusive observations without a fixed historical cohort count',()=>{
+ const sha='a'.repeat(40),contract={bank_role:'simulacro',total:1800,levels:['basico'],areas:[{id:'matematicas',subtopics:[{topic:'Aritmética',subtopic:'Proporciones'},{topic:'Aritmética',subtopic:'Operaciones'}]}]};
+ const item=(i,subtopic='Proporciones')=>({...q(i),subtopic,bankRole:'simulacro'});
+ const bank=[item(0),item(1,'Operaciones'),item(2,'Operaciones')];
+ const admission=q=>({id:q.id,content_hash:digest(q),bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',
+  criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,...(k==='B'?{oracle_status:'VERIFIED'}:{})}])),
+  publication:{checkout:sha,ci_run:1,render_deploy:'dep-fixture'},teacher_status:'PENDING',empirical_status:'NOT_RUN'});
+ const admissions=bank.map(admission);
+ const row=(q,a)=>({id:q.id,content_hash:a.content_hash,reviewed_content_hash:digest(q),criteria_revision:'7.11',bank_role:a.bank_role,semantic_status:a.semantic_status,oracle_status:a.oracle_status,publication:a.publication,
+  teacher_status:a.teacher_status,empirical_status:a.empirical_status,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,3]))});
+ const rows=bank.map((q,i)=>row(q,admissions[i]));
+ const segment=(scope,subtopic,records)=>({scope,area:'matematicas',topic:'Aritmética',subtopic,records});
+ const segments=[segment('p','Proporciones',[rows[0]]),segment('o','Operaciones',rows.slice(1))];
+ const build={EXCLUSIVE_BANK:bank,EXCLUSIVE_ADMISSIONS:admissions,CONTRACT:contract};
+ const report=combineExclusiveObservations(sha,build,segments);
+ assert.equal(report.semantic_pass,3);assert.deepEqual(report.by_scope,{p:1,o:2});assert.equal(report.contract_target,1800);assert.equal(report.new_pass,0);assert.equal(report.full_exam_enabled,false);
+ const partial=combineExclusiveObservations(sha,{...build,EXCLUSIVE_ADMISSIONS:admissions.slice(0,2)},[segments[0],segment('o','Operaciones',[rows[1]])]);
+ assert.equal(partial.semantic_pass,2);assert.equal(partial.pending,1);
+ assert.throws(()=>combineExclusiveObservations(sha,build,[segments[0]]),/unobserved native/);
+ assert.throws(()=>combineExclusiveObservations(sha,build,[segments[0],segment('o','Operaciones',[rows[1],rows[1]])]),/duplicate exclusive admission/);
+ assert.throws(()=>combineExclusiveObservations(sha,build,[segment('p','Proporciones',[{...rows[0],content_hash:'0'.repeat(64)}]),segments[1]]),/observed hash/);
+ assert.throws(()=>combineExclusiveObservations(sha,build,[segment('p','Proporciones',[{...rows[0],scores:{...rows[0].scores,H:4}}]),segments[1]]),/observed rubric/);
+ assert.throws(()=>combineExclusiveObservations(sha,build,[segment('p','Operaciones',[rows[0]]),segments[1]]),/scope mismatch/);
+ assert.throws(()=>combineExclusiveObservations(sha,{...build,EXCLUSIVE_BANK:[...bank,bank[0]]},segments),/duplicate exclusive inventory/);
+});
+
+import {observeExclusiveIdentity} from '../qa/certification/exclusive-macro-observation.mjs';
+test('STEM DEP-07/08: exact legacy overlap screen distinguishes IDs, normalized stimuli and unobserved inventory',()=>{
+ const a={...q(0),bankRole:'simulacro'},b={...q(1),bankRole:'simulacro'};
+ const unknown=observeExclusiveIdentity([a,b]);
+ assert.equal(unknown.status,'UNKNOWN');assert.equal(unknown.legacy_id_overlaps,null);
+ const clean=observeExclusiveIdentity([a,b],[q(3)]);
+ assert.equal(clean.status,'NO_EXACT_OVERLAP_OBSERVED');assert.equal(clean.legacy_inventory,1);
+ assert.equal(clean.legacy_id_overlaps,0);assert.equal(clean.legacy_stimulus_overlaps,0);
+ const alias={...a,id:'legacy-alias',prompt:'  '+a.prompt.toUpperCase()+'  '};
+ const idOnly={...q(4),id:b.id};
+ const overlap=observeExclusiveIdentity([a,b],[alias,idOnly]);
+ assert.equal(overlap.status,'REVIEW');assert.equal(overlap.legacy_id_overlaps,1);assert.equal(overlap.legacy_stimulus_overlaps,1);
+ const duplicate=observeExclusiveIdentity([a,{...a,id:'exclusive-alias'}],[]);
+ assert.equal(duplicate.exclusive_duplicate_stimuli,1);assert.equal(duplicate.status,'REVIEW');
+ for(const result of [unknown,clean,overlap,duplicate]){
+  assert.equal(result.exclusive_union_verified,false);
+  assert.ok(!Object.hasOwn(result,'records')&&!Object.hasOwn(result,'stimuli'));
+ }
+ assert.throws(()=>observeExclusiveIdentity([a],null),/invalid legacy identity inventory/);
+ assert.throws(()=>observeExclusiveIdentity([a],[{prompt:'missing ID'}]),/invalid legacy identity inventory/);
 });
