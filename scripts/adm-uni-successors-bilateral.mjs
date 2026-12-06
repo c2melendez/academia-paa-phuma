@@ -139,7 +139,9 @@ if(mode==='--export'){
  const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),opExam=prepareExclusivePublication().bank.map(q=>projected(q,'SIMULACRO'));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
- const cells=repair.rows,ceStudy=cells.filter(q=>q.bankRole==='estudio').map(q=>projected(q,'STUDY_CANDIDATE')),ceExam=cells.filter(q=>q.bankRole==='simulacro').map(q=>projected(q,'SIMULACRO_COHORT'));
+ const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const coverageRepair=projectCellUniCoverageRepairs({projection:repair});
+ const cells=coverageRepair.rows,ceStudy=cells.filter(q=>q.bankRole==='estudio').map(q=>projected(q,'STUDY_CANDIDATE')),ceExam=cells.filter(q=>q.bankRole==='simulacro').map(q=>projected(q,'SIMULACRO_COHORT'));
  assert.deepEqual([opStudy.length,opExam.length,ceStudy.length,ceExam.length],[150,24,150,18]);
  const games={operations:exp.r5.rows.filter(q=>q.kind==='PLAY'),cell:exp.r3.cell};
  const historical={operations:exp.r5.rows.filter(q=>q.kind!=='PLAY'),cell:exp.r3.reserved};
@@ -162,8 +164,8 @@ if(mode==='--export'){
  // The exact six retained reserved records and the corrected Study item get
  // their own exhaustive comparisons, including individual Play decisions.
  const heldSet=new Set(repair.held.map(q=>q.id));
- const focus=[...ceExam.filter(q=>heldSet.has(q.id)),...ceStudy.filter(q=>q.id===repair.changes[0].id)];
- assert.equal(focus.length,7);
+ const focus=[...ceExam.filter(q=>heldSet.has(q.id)),...ceStudy.filter(q=>[repair.changes[0].id,...coverageRepair.coverage_changes.map(x=>x.id)].includes(q.id))];
+ assert.equal(focus.length,9);
  const focused=focus.map(q=>{
   const peers=[...games.cell,...historical.cell,...exp.delta.filter(d=>d.scope==='cell'),...banks.cell.filter(p=>p.id!==q.id)];
   assert.equal(new Set(peers.map(p=>p.id)).size,peers.length);
@@ -206,7 +208,7 @@ if(mode==='--export'){
  }
  assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
  const {cellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
- const procedureLinks=cellProcedureLinks({projection:repair,nodes:n.nodes});
+ const procedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});
  for(const link of procedureLinks.records){
   const q=forward.find(x=>x.id===link.id);assert.ok(q&&q.hash===link.content_hash&&q.objective_ids.includes(link.objective));
   q.procedure_links??=[];q.procedure_links.push({node:link.node,status:link.status,procedure:link.procedure,limit:link.limit});
@@ -218,6 +220,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:repair.changes,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
- writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length,c09:report.c09,new_pass:0}));
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');

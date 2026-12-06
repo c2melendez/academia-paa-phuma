@@ -6,6 +6,8 @@ on:
       - 'scripts/adm-uni-successors-bilateral.mjs'
       - 'qa/certification/cell-uni-local-repair.mjs'
       - 'qa/certification/cell-uni-procedure-links.mjs'
+      - 'qa/certification/cell-uni-coverage-repairs.mjs'
+      - 'tests/adm-cell-uni-coverage-repairs.test.js'
       - 'tests/adm-cell-uni-procedure-links.test.js'
       - 'qa/certification/cell-uni-focused-review.mjs'
       - 'tests/adm-cell-uni-focused-review.test.js'
@@ -39,7 +41,7 @@ jobs:
           ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../uni-r3-current.json
           node --import ./scripts/ts-resolve.mjs scripts/adm-uni-successors-bilateral.mjs --export ../uni-r5-current.json ../uni-r3-current.json ../uni-successor-fingerprints.json
           cd ..
-          node --test tests/adm-cell-uni-local-repair.test.js tests/adm-cell-uni-focused-review.test.js tests/adm-cell-uni-procedure-links.test.js
+          node --test tests/adm-cell-uni-local-repair.test.js tests/adm-cell-uni-focused-review.test.js tests/adm-cell-uni-procedure-links.test.js tests/adm-cell-uni-coverage-repairs.test.js
           node scripts/adm-uni-successors-bilateral.mjs --compare uni-successor-fingerprints.json uni-successor-bilateral.json
       - name: Preserve candidate evidence
         uses: actions/upload-artifact@v4

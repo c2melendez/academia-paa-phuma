@@ -1,11 +1,13 @@
 // Explicit focal procedure associations, not lexical equivalence or new PASS.
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
-import {projectCellUniLocalRepair} from './cell-uni-local-repair.mjs';
+import {projectCellUniCoverageRepairs} from './cell-uni-coverage-repairs.mjs';
 const sid=s=>'adm-estudio-celula-'+s,eid=s=>'adm-simulacro-celula-'+s;
 // Each anchor describes the actual stimulus, not merely the objective label.
 // Keep the rationale and the limit of the shared procedure explicit.
 const specs=[
+ ['CE-R2-APP-0','CE-01','study','intermedio-001',/recuento pasa de 20 a 40/,'Distinguir crecimiento individual y proliferación mediante dos variables y seguimiento.','Compara dos cultivos con seguimiento; no repite los dos dibujos del guiado.'],
+ ['CE-T6-R4','CE-03','study','avanzado-026',/Una medición independiente confirma igual aporte mitocondrial/,'Reconstruir contribuciones faltantes mediante resta y una igualdad medida.','Compara cultivos y localiza una diferencia no mitocondrial; no repite la intervención antes/después.'],
  ['CE-R2-LINAGE','CE-01','study','avanzado-001',/seguimiento del primero identifica todas las unidades hijas/,'Distinguir seguimiento de descendencia frente a recuento aislado.','El caso avanzado exige interpretar dos cultivos; el guiado compara dos observaciones.'],
  ['CE-R2-APP-1','CE-01','study','basico-001',/alga de una sola célula capta nutrientes/,'Relacionar actividad celular con unidad funcional.','El ejercicio básico aborda organismo unicelular, no pérdida funcional de un tejido; vínculo parcial.','PARTIAL'],
  ['CE-R2-APP-2','CE-01','study','intermedio-007',/partículas aumentan solo cuando hay células susceptibles/,'Distinguir dependencia de maquinaria hospedera y organización celular.','El ejercicio interpreta producción viral bajo intervención, no identifica un rótulo aislado.'],
@@ -21,8 +23,8 @@ const specs=[
  ['CE-T4','CE-04','study','basico-045',/célula de raíz confirmada no tiene cloroplastos/,'Reconocer excepciones fotosintéticas en tejidos vegetales.','Estudio pregunta por funciones conservadas; transferencia interpreta la organización de raíz.'],
  ['CE-T5-R4','CE-01','study','avanzado-007',/cultivo infectado frío con otro no infectado caliente/,'Detectar variables confundidas para aislar una causa.','La práctica detecta un confusor, la transferencia selecciona un control de salinidad.']
 ];
-export function cellProcedureLinks({projection=projectCellUniLocalRepair(),nodes}={}){
- const canonical=projectCellUniLocalRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
+export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),nodes}={}){
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale procedure identity '+q.id);
  const records=[],unmatched=[];
  for(const [node,objective,role,suffix,anchor,procedure,limit,status='PROCEDURE_REVIEW'] of specs){
@@ -34,9 +36,6 @@ export function cellProcedureLinks({projection=projectCellUniLocalRepair(),nodes
   if(nodes)assert.ok(nodes.some(n=>n.id===node&&n.objective_ids.includes(objective)),'missing native Repaso node '+node);
   records.push({node,id:item.id,content_hash:digest(item),objective,family:item.familyId,level:item.level,role:item.bankRole,procedure,limit,status,new_pass:0});
  }
- const gaps=[
-  {node:'CE-R2-APP-0',reason:'No se ha verificado un caso de separación de tamaño individual y número celular en banco nativo; no sustituir por recuento aislado.'},
-  {node:'CE-T6-R4',reason:'El balance directo de dos aportes no demuestra reconstrucción de contribuciones faltantes por resta; requiere caso independiente.'}
- ];
+ const gaps=unmatched.filter(q=>['CE-R2-APP-0','CE-T6-R4'].includes(q.node));
  return {authority:'CELL_NATIVE_PROCEDURE_ASSOCIATIONS_NO_PASS',records,unmatched,gaps,new_pass:0,c09:'REVIEW'};
 }

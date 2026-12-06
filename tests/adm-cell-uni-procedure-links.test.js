@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cellProcedureLinks} from '../qa/certification/cell-uni-procedure-links.mjs';
-import {projectCellUniLocalRepair} from '../qa/certification/cell-uni-local-repair.mjs';
+import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';
 test('procedure links require exact current identities and do not convert shared objectives into PASS',()=>{
- const r=cellProcedureLinks();assert.equal(r.records.length+r.unmatched.length,14);
+ const r=cellProcedureLinks();assert.equal(r.records.length+r.unmatched.length,16);
  assert.ok(r.records.length>=8,'too few native anchors verified');
  assert.ok(r.records.every(q=>q.content_hash.length===64&&q.procedure&&q.limit&&q.new_pass===0));
- assert.deepEqual(r.gaps.map(q=>q.node),['CE-R2-APP-0','CE-T6-R4']);
+ assert.deepEqual(r.gaps,[]);assert.ok(r.records.some(q=>q.node==='CE-R2-APP-0'));assert.ok(r.records.some(q=>q.node==='CE-T6-R4'));
  assert.equal(r.c09,'REVIEW');assert.equal(r.new_pass,0);
- const stale=structuredClone(projectCellUniLocalRepair());stale.rows[0].prompt+=' alterado';
+ const stale=structuredClone(projectCellUniCoverageRepairs());stale.rows[0].prompt+=' alterado';
  assert.throws(()=>cellProcedureLinks({projection:stale}),/stale procedure identity/);
 });
