@@ -1,0 +1,43 @@
+name: ADM UNI successor bilateral candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/adm-uni-successors-bilateral.mjs'
+      - '.github/workflows/adm-uni-successor-bilateral.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.head_ref == 'adm/uni-r6-r4-bilateral-20261205'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 1b81bff41ef83441ffb72284d51787ebb0754a1a
+          path: play-reference
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - name: Verify immutable historical workflow and compare native successor stimuli
+        run: |
+          test "$(git hash-object .github/workflows/r54-bilateral.yml)" = c48697f8c59b10a0119cf10483f28a31d103e3f0
+          cp scripts/adm-operations-r5-play-export.mjs scripts/adm-cell-r246-play-export.mjs scripts/adm-uni-successors-bilateral.mjs play-reference/scripts/
+          cd play-reference
+          test "$(git rev-parse HEAD)" = 1b81bff41ef83441ffb72284d51787ebb0754a1a
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../uni-r5-current.json
+          ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../uni-r3-current.json
+          node --import ./scripts/ts-resolve.mjs scripts/adm-uni-successors-bilateral.mjs --export ../uni-r5-current.json ../uni-r3-current.json ../uni-successor-fingerprints.json
+          cd ..
+          node scripts/adm-uni-successors-bilateral.mjs --compare uni-successor-fingerprints.json uni-successor-bilateral.json
+      - name: Preserve candidate evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: uni-successor-bilateral
+          path: uni-successor-bilateral.json
+          if-no-files-found: error

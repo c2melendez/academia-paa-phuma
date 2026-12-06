@@ -84,8 +84,8 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
   continuity.exclusive_publication=combineExclusiveObservations(report.checkout,build,[
    {scope:'MAT-ARIT-01',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',records:operations.records},
    {scope:'NATURALES-01',area:'naturales',topic:cellRecords[0]?.scope.topic,subtopic:'Célula',records:cellRecords}
-  ]);
-  console.log('STEM_EXCLUSIVE_MACRO '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,contract_target:continuity.exclusive_publication.contract_target,by_scope:continuity.exclusive_publication.by_scope,pending:continuity.exclusive_publication.pending,new_pass:0}));
+  ],liveBank);
+  console.log('STEM_EXCLUSIVE_MACRO '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,contract_target:continuity.exclusive_publication.contract_target,by_scope:continuity.exclusive_publication.by_scope,pending:continuity.exclusive_publication.pending,identity_screen:continuity.exclusive_publication.identity_screen,new_pass:0}));
   console.log('ADM_CELL_E1_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:cell.inventory,pending:cell.cell_pending,semantic_pass:cell.cell_semantic_pass,new_pass:0}));
   console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
  }

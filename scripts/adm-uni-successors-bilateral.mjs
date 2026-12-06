@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='921d673a01be442d9d8da31b1d857e5b82e075b3';
+const expectedPlay='1b81bff41ef83441ffb72284d51787ebb0754a1a';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
