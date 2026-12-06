@@ -35,3 +35,21 @@ export function reconcileCellE1(cell,{proof=JSON.parse(read(evidencePath)),reade
   return {id:d.id,content_hash:d.content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:d.criteria,teacher_status:d.teacher_status,empirical_status:d.empirical_status,publication:{checkout:p.checkout,ci_run:c.run,render_deploy:r.id}};
  });
 }
+
+export const continuationEvidencePath='qa/certification/evidence/ADM-NATURALES-01-simulacro-R250-publication-e1.json';
+// Same native adjudication rule as the first nine; exact published pending IDs only.
+export function reconcileCellContinuationE1(next,{proof=JSON.parse(read(continuationEvidencePath)),reader=read}={}){
+ const p=proof;
+ assert.equal(p.schema,1);assert.equal(p.authority,'E1_NATIVE_CELL_CONTINUATION_PUBLICATION');assert.equal(p.repository,'c2melendez/academia-paa-phuma');assert.equal(p.scope,'NATURALES-01');assert.equal(p.bank_role,'simulacro');assert.equal(p.full_exam_enabled,false);
+ assert.equal(p.checkout,'547ca6b1c55387ab25f4175ff86aeb5c387201f3');assert.deepEqual(p.ci,{"checkout":"547ca6b1c55387ab25f4175ff86aeb5c387201f3","event":"push","conclusion":"success","run":47583035796,"validate_job":145871642095,"browser_job":145871642196,"bilateral_run":47583035864,"artifact":15959108351,"artifact_digest":"sha256:7421d23fc2f8feb57c561c7cf760563712db5ff1681a484b7a50cbdc839fba93"});assert.deepEqual(p.render,{"checkout":"547ca6b1c55387ab25f4175ff86aeb5c387201f3","id":"dep-dca9udbbc2fs73eafb30","service":"srv-dbthiauc6qcc73987gng","status":"live","finished_at":"2026-12-05T23:35:23.730172Z"});
+ assert.deepEqual(p.git_blob_dependencies,{"qa/certification/cell-exam-continuation-admission.mjs":"6b801a1b485348e4b8dec4b70b560fbee5bdf81c","qa/certification/evidence/ADM-NATURALES-01-simulacro-R250-continuation.json":"dfd66bd06addaea9d065564e586650c1e2eb7204"});
+ for(const [path,h] of Object.entries(p.git_blob_dependencies))assert.equal(blob(reader(path)),h,'stale continuation evidence '+path);
+ assert.equal(p.records.length,next.records.length);const byId=new Map(p.records.map(x=>[x.id,x]));assert.equal(byId.size,p.records.length);
+ return next.records.map(d=>{
+  const x=byId.get(d.id);assert.ok(x&&!next.remaining.some(h=>h.id===d.id));
+  assert.deepEqual(x,{id:d.id,content_hash:d.content_hash,reviewed_content_hash:d.reviewed_content_hash,bank_role:'simulacro',level:d.level,semantic_status:'REVIEW',oracle_status:'VERIFIED',publication_pending:true,new_pass:0});
+  assert.equal(digest(d.live),d.content_hash);assert.equal(d.oracle_status,'VERIFIED');assert.equal(d.semantic_status,'REVIEW');assert.equal(d.teacher_status,'PENDING');assert.equal(d.empirical_status,'NOT_RUN');
+  assert.equal(decideNativeDossier({id:d.id,criteria:d.criteria}).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  return {id:d.id,content_hash:d.content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria:d.criteria,teacher_status:d.teacher_status,empirical_status:d.empirical_status,publication:{checkout:p.checkout,ci_run:p.ci.run,render_deploy:p.render.id}};
+ });
+}
