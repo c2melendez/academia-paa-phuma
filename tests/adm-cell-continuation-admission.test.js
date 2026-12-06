@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {prepareCellPublication,observeCurrentCellPublication,pendingPublicationIdentities} from '../scripts/publish-cell-exclusive.mjs';
+import {reconcileCellContinuationE1,continuationEvidencePath} from '../qa/certification/cell-publication-e1.mjs';
 import {prepareCellContinuation} from '../qa/certification/cell-exam-continuation-admission.mjs';
-test('three formerly held exact reserved dossiers enter native partial publication, no unobserved PASS',()=>{
+test('three exact E1-observed reserved dossiers enter native admission; historical PASS preserved',()=>{
  const old=prepareCellPublication(),p=prepareCellContinuation({historical:old});
  assert.equal(old.admissions.length,33);assert.equal(p.records.length,3);assert.equal(p.remaining.length,6);assert.ok(p.records.every(r=>r.publication_pending&&r.semantic_status==='REVIEW'));
- const CONTRACT=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8')),build={CONTRACT,EXCLUSIVE_BANK:[...old.bank,...p.bank],EXCLUSIVE_ADMISSIONS:old.admissions};
- const report=observeCurrentCellPublication(build,old);assert.equal(report.inventory,36);assert.equal(report.cell_semantic_pass,9);assert.equal(report.cell_pending,3);assert.equal(report.new_pass,0);
+ const CONTRACT=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8')),build={CONTRACT,EXCLUSIVE_BANK:[...old.bank,...p.bank],EXCLUSIVE_ADMISSIONS:[...old.admissions,...reconcileCellContinuationE1(p)]};
+ const report=observeCurrentCellPublication(build,old);assert.equal(report.inventory,36);assert.equal(report.cell_semantic_pass,12);assert.equal(report.cell_pending,0);assert.equal(report.new_pass,0);
  assert.throws(()=>observeCurrentCellPublication({...build,EXCLUSIVE_ADMISSIONS:[...old.admissions,p.records[0]]},old));
  const r=JSON.parse(readFileSync('qa/certification/evidence/ADM-NATURALES-01-simulacro-R250-continuation.json','utf8'));r.records[0].content_hash='0'.repeat(64);assert.throws(()=>prepareCellContinuation({historical:old,receipt:r}));
 });
@@ -15,7 +16,7 @@ test('three formerly held exact reserved dossiers enter native partial publicati
 test('native pending publication emits exact public-build identities without granting admission or exposing answer keys',()=>{
  const old=prepareCellPublication(),p=prepareCellContinuation({historical:old});
  const CONTRACT=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8'));
- const build={CONTRACT,EXCLUSIVE_BANK:[...old.bank,...p.bank],EXCLUSIVE_ADMISSIONS:old.admissions},report=observeCurrentCellPublication(build,old);
+ const build={CONTRACT,EXCLUSIVE_BANK:[...old.bank,...p.bank],EXCLUSIVE_ADMISSIONS:old.admissions},report={cell_pending:p.records.length,pending_records:p.records.map(({live,...r})=>r)};
  const rows=pendingPublicationIdentities(build,report);
  assert.equal(rows.length,3);
  assert.deepEqual(rows.map(r=>r.id),p.records.map(r=>r.id));
@@ -36,4 +37,10 @@ test('native pending publication emits exact public-build identities without gra
  // Reuse across a smaller eligible subset; no fixed historic count in the witness.
  const partial={...report,pending_records:report.pending_records.slice(0,1),cell_pending:1};
  assert.equal(pendingPublicationIdentities(build,partial).length,1);
+});
+
+test('continuation E1 rejects stale, forged, missing and duplicate publication identities',()=>{
+ const p=prepareCellContinuation({historical:prepareCellPublication()}),proof=JSON.parse(readFileSync(continuationEvidencePath));
+ const a=reconcileCellContinuationE1(p);assert.equal(a.length,3);assert.ok(a.every(x=>x.semantic_status==='PASS_SEMANTIC'&&x.oracle_status==='VERIFIED'));
+ for(const mutate of [x=>x.records.pop(),x=>x.records[0].content_hash='0'.repeat(64),x=>x.records[1]=x.records[0],x=>x.render.status='failed',x=>x.ci.checkout='0'.repeat(40),x=>x.full_exam_enabled=true]){const copy=structuredClone(proof);mutate(copy);assert.throws(()=>reconcileCellContinuationE1(p,{proof:copy}));}
 });

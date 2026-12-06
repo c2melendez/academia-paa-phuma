@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {prepareCellPublication as preparePending} from './publish-cell-exclusive-pending.mjs';
-import {reconcileCellE1} from '../qa/certification/cell-publication-e1.mjs';
+import {reconcileCellE1,reconcileCellContinuationE1} from '../qa/certification/cell-publication-e1.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {prepareCellContinuation} from '../qa/certification/cell-exam-continuation-admission.mjs';
 import {prepareContractualPlan} from '../src/certification/contractualExam.js';
@@ -29,9 +29,11 @@ export function observeCellPublication(build,p=prepareCellPublication()){
 // Extend the existing native projection without adding unobserved PASS.
 export function observeCurrentCellPublication(build,p=prepareCellPublication()){
  const next=prepareCellContinuation({historical:p});
- assert.deepEqual(build.EXCLUSIVE_BANK,[...p.bank,...next.bank]);assert.deepEqual(build.EXCLUSIVE_ADMISSIONS,p.admissions);
- const historical=observeCellPublication({...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.slice(0,p.bank.length)},p);
- return {...historical,inventory:build.EXCLUSIVE_BANK.length,cell_pending:next.records.length,pending_records:next.records.map(({live,...r})=>r),held_ids:next.remaining.map(x=>x.id)};
+ const admissions=reconcileCellContinuationE1(next);
+ assert.deepEqual(build.EXCLUSIVE_BANK,[...p.bank,...next.bank]);assert.deepEqual(build.EXCLUSIVE_ADMISSIONS,[...p.admissions,...admissions]);
+ const historical=observeCellPublication({...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.slice(0,p.bank.length),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.slice(0,p.admissions.length)},p);
+ const records=next.records.map((r,i)=>({id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,level:r.level,bank_role:'simulacro',semantic_status:admissions[i].semantic_status,oracle_status:admissions[i].oracle_status,criteria_revision:'7.11',teacher_status:r.teacher_status,empirical_status:r.empirical_status,publication:admissions[i].publication,publication_pending:false}));
+ return {...historical,records:[...historical.records,...records],inventory:build.EXCLUSIVE_BANK.length,cell_semantic_pass:historical.cell_semantic_pass+records.length,cell_pending:0,pending_records:[],held_ids:next.remaining.map(x=>x.id)};
 }
 // Reusable E1 witness for exact pending identities observed in the built bank.
 // No questions, options, feedback or keys leave the native build report.
@@ -56,12 +58,12 @@ export async function publishCellExclusive(dist='dist'){
  const existing=await import(url);
  assert.deepEqual(existing.EXCLUSIVE_BANK,p.old.bank);assert.deepEqual(existing.EXCLUSIVE_ADMISSIONS,p.old.admissions);assert.deepEqual(existing.CONTRACT,contract);
  const continuation=prepareCellContinuation({historical:p});
- const next={CONTRACT:contract,EXCLUSIVE_BANK:[...p.bank,...continuation.bank],EXCLUSIVE_ADMISSIONS:p.admissions};
+ const next={CONTRACT:contract,EXCLUSIVE_BANK:[...p.bank,...continuation.bank],EXCLUSIVE_ADMISSIONS:[...p.admissions,...reconcileCellContinuationE1(continuation)]};
  writeFileSync(path,Object.entries(next).map(([k,v])=>'export const '+k+'='+JSON.stringify(v)+';\n').join(''));
  const actual=await import(url+'?cell=2'),report=observeCurrentCellPublication(actual,p);
  await assert.rejects(()=>prepareContractualPlan(actual.EXCLUSIVE_BANK,actual.CONTRACT,actual.EXCLUSIVE_ADMISSIONS),/Déficit/);
  mkdirSync('reports',{recursive:true});writeFileSync('reports/adm-cell-partial-publication.json',JSON.stringify(report,null,2)+'\n');
- console.log('ADM_CELL_PARTIAL_PUBLICATION '+JSON.stringify({inventory:report.inventory,operations_certified:24,cell_pending:report.cell_pending,cell_semantic_pass:9,full_exam_enabled:false,new_pass:0}));
+ console.log('ADM_CELL_PARTIAL_PUBLICATION '+JSON.stringify({inventory:report.inventory,operations_certified:24,cell_pending:report.cell_pending,cell_semantic_pass:report.cell_semantic_pass,full_exam_enabled:false,new_pass:0}));
  console.log('ADM_CELL_R250_NATIVE_ADMISSION '+JSON.stringify({adjudicated_pending_publication:report.cell_pending,held:report.held_ids.length,prior_pass:report.cell_semantic_pass,new_pass:0,ids:report.pending_records.map(x=>x.id)}));
  for(const record of report.records)console.log('ADM_CELL_PARTIAL_PUBLICATION_ID '+JSON.stringify(record));
  for(const record of pendingPublicationIdentities(actual,report))console.log('ADM_NATIVE_PENDING_PUBLICATION_ID '+JSON.stringify(record));
