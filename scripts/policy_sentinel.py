@@ -44,6 +44,21 @@ def tracked(root):
     p = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True)
     return sorted(set(x.decode("utf-8") for x in p.stdout.split(b"\0") if x))
 
+def index_source_blobs(root):
+    # The index can differ from HEAD even when worktree bytes equal HEAD.
+    p = subprocess.run(["git", "-C", str(root), "ls-files", "--stage", "-z"],
+                       check=True, capture_output=True)
+    result = {}
+    for record in p.stdout.split(b"\0"):
+        if not record:
+            continue
+        header, name = record.split(b"\t", 1)
+        mode, oid, stage = header.decode("ascii").split()
+        path = name.decode("utf-8")
+        if source_path(path):
+            result.setdefault(path, []).append((mode, oid, stage))
+    return result
+
 def head_source_blobs(root, head):
     # Resolve committed source identity once, independently of index/stat cache.
     p = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "-z", head],
@@ -124,7 +139,12 @@ def scan(root, apply=False):
     committed = head_source_blobs(root, head)
     indexed = {name for name in files if source_path(name)}
     # Report deleted or newly indexed source too; no silent shrinking of scope.
+    index_before = index_source_blobs(root)
     source_changes = set(committed) ^ indexed
+    for name, entries in index_before.items():
+        identity = committed.get(name)
+        if not identity or entries != [(identity[0], identity[2], '0')]:
+            source_changes.add(name)
     findings, errors, hashes = [], [], {}
     for name in sorted(set(committed) | indexed):
         try:
@@ -144,12 +164,15 @@ def scan(root, apply=False):
     end_head = subprocess.run(["git","-C",str(root),"rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()
     end_indexed = {name for name in tracked(root) if source_path(name)}
     source_changes.update(indexed ^ end_indexed)
+    index_after = index_source_blobs(root)
+    source_changes.update(name for name in set(index_before) | set(index_after)
+                          if index_before.get(name) != index_after.get(name))
     matches_head = head == end_head and not source_changes and not errors
     return {"authority": "ADVISORY_NO_PASS_NO_GATE_REMOVAL", "head": head,
             "end_head": end_head, "checkout_matches_head": matches_head,
             "source_changes": sorted(source_changes),
             "tracked": len(files), "scanned": len(hashes), "unreadable": errors,
-            "scope_complete": not errors and head == end_head and indexed == end_indexed,
+            "scope_complete": not errors and head == end_head and indexed == end_indexed and index_before == index_after,
             "source_digest": sha(json.dumps(hashes,sort_keys=True).encode()),
             "findings": findings, "known_repair": repair,
             "limits": "Heuristic line-level signals over observed source bytes, not a semantic proof. Untracked files are excluded; a modified checkout is not evidence for HEAD. Review every signal; validate all changes in native CI."}
