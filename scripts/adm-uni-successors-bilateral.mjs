@@ -205,9 +205,16 @@ if(mode==='--export'){
   forward.push({id:q.id,hash:digest(q),role:q.bankRole,family:q.familyId,level:q.level,procedure:q.reasoningDepth,procedure_status:'DEPTH_ONLY_REVIEW',objective_ids:[q.objective],links:[q.objective,...links],link_status:'NATIVE_BRIDGE_REVIEW'});
  }
  assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
- const reverse=n.nodes.map(q=>({id:q.id,hash:q.hash,kind:q.kind,objective_ids:q.objective_ids,explicit_ids:forward.filter(x=>x.links.includes(q.id)).map(x=>x.id),objective_ids_related:forward.filter(x=>x.objective_ids.some(o=>q.objective_ids.includes(o))).map(x=>x.id),status:'REVIEW'}));
+ const {cellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const procedureLinks=cellProcedureLinks({projection:repair,nodes:n.nodes});
+ for(const link of procedureLinks.records){
+  const q=forward.find(x=>x.id===link.id);assert.ok(q&&q.hash===link.content_hash&&q.objective_ids.includes(link.objective));
+  q.procedure_links??=[];q.procedure_links.push({node:link.node,status:link.status,procedure:link.procedure,limit:link.limit});
+ }
+ console.log('ADM_CELL_PROCEDURE_LINKS '+JSON.stringify({verified:procedureLinks.records.map(q=>({node:q.node,id:q.id,status:q.status})),unmatched:procedureLinks.unmatched,gaps:procedureLinks.gaps,c09:'REVIEW',new_pass:0}));
+ const reverse=n.nodes.map(q=>({id:q.id,hash:q.hash,kind:q.kind,objective_ids:q.objective_ids,explicit_ids:forward.filter(x=>x.links.includes(q.id)).map(x=>x.id),objective_ids_related:forward.filter(x=>x.objective_ids.some(o=>q.objective_ids.includes(o))).map(x=>x.id),procedure_ids:procedureLinks.records.filter(x=>x.node===q.id).map(x=>x.id),status:'REVIEW'}));
  for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
- const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&x.explicit_ids.length===0).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Objective associations and native Study/Exam bridge metadata only; procedure-specific mapping of all guided/transfer nodes and material semantic G remain open.'};
+ const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Objective associations and native Study/Exam bridge metadata only; procedure-specific mapping of all guided/transfer nodes and material semantic G remain open.'};
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
