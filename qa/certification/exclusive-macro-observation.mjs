@@ -2,8 +2,25 @@
 // No new admission, no extension of their historical evidence, no exam activation.
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
+import {stimulusKey} from '../../src/certification/identity.js';
 
-export function combineExclusiveObservations(checkout,build,segments){
+// Exact normalized visible identity screen only. Historical admissions remain
+// historical; the screen does not adjudicate G, certify the union or grant PASS.
+export function observeExclusiveIdentity(bank,legacyBank){
+ const result={authority:'EXACT_IDENTITY_SCREEN_ONLY_NO_PASS',exclusive_inventory:bank.length,
+  legacy_inventory:null,exclusive_duplicate_stimuli:bank.length-new Set(bank.map(stimulusKey)).size,
+  legacy_id_overlaps:null,legacy_stimulus_overlaps:null,status:'UNKNOWN',exclusive_union_verified:false};
+ if(legacyBank===undefined)return result;
+ assert.ok(Array.isArray(legacyBank)&&legacyBank.every(q=>typeof q?.id==='string'&&q.id),'invalid legacy identity inventory');
+ const ids=new Set(legacyBank.map(q=>q.id)),stimuli=new Set(legacyBank.map(stimulusKey));
+ result.legacy_inventory=legacyBank.length;
+ result.legacy_id_overlaps=bank.filter(q=>ids.has(q.id)).length;
+ result.legacy_stimulus_overlaps=bank.filter(q=>stimuli.has(stimulusKey(q))).length;
+ result.status=result.exclusive_duplicate_stimuli||result.legacy_id_overlaps||result.legacy_stimulus_overlaps?'REVIEW':'NO_EXACT_OVERLAP_OBSERVED';
+ return result;
+}
+
+export function combineExclusiveObservations(checkout,build,segments,legacyBank){
  assert.match(checkout,/^[a-f0-9]{40}$/);
  const {EXCLUSIVE_BANK:bank,EXCLUSIVE_ADMISSIONS:admissions,CONTRACT:contract}=build;
  assert.ok(Array.isArray(bank)&&Array.isArray(admissions)&&Array.isArray(segments),'invalid exclusive observation');
@@ -45,5 +62,5 @@ export function combineExclusiveObservations(checkout,build,segments){
  assert.equal(seen.size,accepted.size,'unobserved native exclusive admissions');
  return {schema:1,authority:'NATIVE_EXCLUSIVE_BUILD_OBSERVATION_NO_NEW_PASS',repository:'c2melendez/academia-paa-phuma',checkout,scope:'MULTI_SCOPE',
   inventory:bank.length,semantic_pass:records.length,pending:bank.length-records.length,contract_target:contract.total,
-  records,by_scope:Object.fromEntries(byScope),full_exam_enabled:false,new_pass:0};
+  records,by_scope:Object.fromEntries(byScope),identity_screen:observeExclusiveIdentity(bank,legacyBank),full_exam_enabled:false,new_pass:0};
 }

@@ -1,5 +1,6 @@
 import {assembleFreshExam,assembleFreshStudy,measureFiveSessions} from '../../src/certification/freshExam.js';
 import {stimulusKey} from '../../src/certification/identity.js';
+import {digest} from './incremental-index.mjs';
 import {AREAS,LEVELS} from '../../src/catalog.js';
 
 const rngFor=()=>{let seed=206;return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);};
@@ -35,7 +36,13 @@ export function publishedCapacity(liveBank,nativeRecords){
  need(byId.size===liveBank.length,'duplicate live ID');
  need(new Set(nativeRecords.map(r=>r.id)).size===nativeRecords.length,'duplicate native admission');
  const accepted=nativeRecords.filter(r=>r.semantic_status==='PASS_SEMANTIC');
- need(accepted.every(r=>byId.has(r.id)&&r.oracle_status==='VERIFIED'&&[...'ABCDEFGH'].every(k=>r.criteria?.[k]?.score>=3)),'invalid native admission');
+ // The reconciled native receipt must still bind to this exact live payload.
+ // Preserve the native A-H scale and independent B; do not infer a PASS.
+ need(accepted.every(r=>byId.has(r.id)&&r.content_hash===digest(byId.get(r.id))&&
+  r.oracle_status==='VERIFIED'&&r.criteria?.B?.oracle_status==='VERIFIED'&&
+  [...'ABCDEFGH'].every(k=>r.criteria?.[k]?.status==='ASSESSED_SUFFICIENT'&&
+   Number.isInteger(r.criteria[k].score)&&r.criteria[k].score>=3&&r.criteria[k].score<=4)),
+ 'invalid native admission');
  const certified=accepted.map(r=>byId.get(r.id));
  need(certified.every(q=>!q.candidateOnly&&!q.reviewStatus),'candidate in certified projection');
  return {authority:'CAPACITY_OBSERVATION_ONLY_NO_NEW_PASS',catalog_subtopics:scopes.length,exam_target_positions:1800,selector_limit:'strict candidate selector; bounded search, no assertion of impossibility or UI activation',published:project(liveBank),native_certified_minimum:project(certified)};
