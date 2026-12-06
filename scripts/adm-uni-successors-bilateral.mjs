@@ -51,7 +51,31 @@ if(mode==='--export'){
  for(const [name,id] of [['EvidenceModel','CE-01'],['EnergyModel','CE-03']]){
   const fn=bridge.statements.filter(ts.isFunctionDeclaration).find(x=>x.name?.text===name);assert.ok(fn?.body);
   const fragments=[];
-  function walk(n){if(ts.isJsxText(n)||ts.isStringLiteral(n)) {const t=n.text.trim();if(t.length>=12)fragments.push(t);}ts.forEachChild(n,walk);}
+  // Only rendered prose, conditional text and accessible names are stimuli.
+  // CSS classes, ids, role/type and non-rendered implementation literals are not.
+  const collect=(node)=>{
+   const visible=[];
+   function walk(n){
+    if(ts.isJsxAttribute(n)){
+     const attr=n.name.getText();
+     if(!['aria-label','title','alt'].includes(attr))return;
+    }
+    if(ts.isJsxText(n)){
+     const t=n.text.trim();if(t.length>=12)visible.push(t);
+    }else if(ts.isStringLiteral(n)){
+     let p=n.parent;
+     while(p&&!ts.isJsxExpression(p)&&!ts.isJsxAttribute(p)&&!ts.isStatement(p))p=p.parent;
+     if(p&&(ts.isJsxExpression(p)||ts.isJsxAttribute(p))){
+      const t=n.text.trim();if(t.length>=12)visible.push(t);
+     }
+    }
+    ts.forEachChild(n,walk);
+   }
+   walk(node);return visible;
+  };
+  const probe=ts.createSourceFile('probe.tsx','const x=<section className="space-y-2 rounded border p-3" aria-label="Nombre accesible real"><p>Texto visible real</p>{true?"Condición visible real":"Alternativa visible real"}</section>;',ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  assert.deepEqual(collect(probe),['Nombre accesible real','Texto visible real','Condición visible real','Alternativa visible real'],'visible fragment extraction regression');
+  function walk(n){fragments.push(...collect(n));}
   walk(fn.body);assert.ok(fragments.length>=4);
   delta.push(project(id+'-UNI-'+name,'cell','MODEL_STATIC_FRAGMENTS',id,[fragments.join(' '),...fragments]));
  }
@@ -93,6 +117,7 @@ if(mode==='--export'){
  const q=exp.delta.find(x=>x.kind==='TRANSFER');assert.ok(q);
  assert.ok(compareFields(q,{...q,id:'NEGATIVE_CONTROL'})?.exact);
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
+ for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
  const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
