@@ -11,7 +11,7 @@ export function currentContinuityCursor(plan,limit=80){
  for(const batch of plan.batches){
   need(Array.isArray(batch.items)&&batch.items.length>0,'invalid native batch');
   for(const row of batch.items){
-   need(typeof row.id==='string'&&row.id&&!all.has(row.id)&&/^[a-f0-9]{64}$/.test(row.content_sha256),'invalid native cursor identity');
+   need(typeof row.id==='string'&&row.id&&!all.has(row.id)&&typeof row.content_sha256==='string'&&/^[a-f0-9]{64}$/.test(row.content_sha256),'invalid native cursor identity');
    all.set(row.id,batch);
   }
  }
