@@ -165,7 +165,7 @@ if(mode==='--export'){
  // their own exhaustive comparisons, including individual Play decisions.
  const heldSet=new Set(repair.held.map(q=>q.id));
  const focus=[...ceExam.filter(q=>heldSet.has(q.id)),...ceStudy.filter(q=>[repair.changes[0].id,...coverageRepair.coverage_changes.map(x=>x.id)].includes(q.id))];
- assert.equal(focus.length,9);
+ assert.equal(focus.length,6+1+coverageRepair.coverage_changes.length);
  const focused=focus.map(q=>{
   const peers=[...games.cell,...historical.cell,...exp.delta.filter(d=>d.scope==='cell'),...banks.cell.filter(p=>p.id!==q.id)];
   assert.equal(new Set(peers.map(p=>p.id)).size,peers.length);
@@ -215,8 +215,9 @@ if(mode==='--export'){
  }
  console.log('ADM_CELL_PROCEDURE_LINKS '+JSON.stringify({verified:procedureLinks.records.map(q=>({node:q.node,id:q.id,status:q.status})),unmatched:procedureLinks.unmatched,gaps:procedureLinks.gaps,c09:'REVIEW',new_pass:0}));
  const reverse=n.nodes.map(q=>({id:q.id,hash:q.hash,kind:q.kind,objective_ids:q.objective_ids,explicit_ids:forward.filter(x=>x.links.includes(q.id)).map(x=>x.id),objective_ids_related:forward.filter(x=>x.objective_ids.some(o=>q.objective_ids.includes(o))).map(x=>x.id),procedure_ids:procedureLinks.records.filter(x=>x.node===q.id).map(x=>x.id),status:'REVIEW'}));
+ for(const q of forward)for(const link of q.procedure_links??[])assert.ok(reverse.some(x=>x.id===link.node&&x.procedure_ids.includes(q.id)),'missing reverse procedure link');
  for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
- const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Objective associations and native Study/Exam bridge metadata only; procedure-specific mapping of all guided/transfer nodes and material semantic G remain open.'};
+ const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
