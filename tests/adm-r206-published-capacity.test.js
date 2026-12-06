@@ -26,7 +26,9 @@ test('R206 fails closed on duplicate admission, missing ID, missing B or candida
  assert.throws(()=>publishedCapacity([item],[r,r]),/duplicate native admission/);
  assert.throws(()=>publishedCapacity([item],[approved(q(1))]),/invalid native admission/);
  assert.throws(()=>publishedCapacity([item],[{...r,oracle_status:'REVIEW'}]),/invalid native admission/);
- assert.throws(()=>publishedCapacity([{...item,candidateOnly:true}],[r]),/candidate in certified projection/);
+ const candidate={...item,candidateOnly:true};
+ assert.throws(()=>publishedCapacity([candidate],[r]),/invalid native admission/);
+ assert.throws(()=>publishedCapacity([candidate],[approved(candidate)]),/candidate in certified projection/);
 });
 
 
