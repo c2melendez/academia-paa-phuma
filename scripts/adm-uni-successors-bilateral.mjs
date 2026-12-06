@@ -80,7 +80,48 @@ if(mode==='--export'){
   delta.push(project(id+'-UNI-'+name,'cell','MODEL_STATIC_FRAGMENTS',id,[fragments.join(' '),...fragments]));
  }
  assert.equal(delta.length,28);assert.equal(new Set(delta.map(x=>x.id)).size,28);
- writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,new_pass:0},null,2)+'\n');
+ // C09 metadata is derived from the exact provider, not inferred from ID or
+ // allocated by an objective quota. Keep the prior native exporter immutable.
+ const {scienceCE01FullCandidatePool}=await import('../src/lib/science-cell-ce01-provider.ts');
+ const {SCIENCE_LEVELS,SCIENCE_MODES}=await import('../src/lib/science-m1.ts');
+ const {CELL_CHAPTERS,CELL_R2_LESSONS,CELL_R2_TRANSFER}=await import('../src/lib/rdg/cell-review-r2.ts');
+ const selectionPaths=['qa/certification/rdg/selections/NATURALES-01-CE01.json','qa/certification/rdg/selections/NATURALES-01-R230.json'];
+ const selections=selectionPaths.flatMap(p=>read(p).items),selected=new Map(selections.map(x=>[x.id,x]));
+ assert.equal(selected.size,450);assert.equal(selections.length,450);
+ const exportedGames=new Map(r3.cell.map(x=>[x.id,x]));
+ const nativeGames=SCIENCE_LEVELS.flatMap(level=>SCIENCE_MODES.flatMap(mode=>scienceCE01FullCandidatePool('Biología','Célula',level,mode).map(q=>{
+  const h=sha(JSON.stringify(q)),s=selected.get(q.id),e=exportedGames.get(q.id);
+  assert.ok(s&&e&&h===s.content_sha256&&h===e.hash,'native identity drift '+q.id);
+  assert.equal(q.level,level);assert.equal(q.mode,mode);
+  assert.ok(typeof q.family==='string'&&q.family&&typeof q.operation==='string'&&q.operation);
+  const objective_ids=[...new Set(s.objective_ids)];assert.ok(objective_ids.length&&objective_ids.every(o=>objectives.includes(o)&&o.startsWith('CE-')));
+  return {id:q.id,hash:h,level,mode,family:q.family,procedure:q.operation,objective_ids};
+ })));
+ assert.equal(nativeGames.length,450);assert.equal(new Set(nativeGames.map(q=>q.id)).size,450);
+ const planPath='qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json',plan=read(planPath).route_specs[0];
+ assert.equal(plan.activities.length,14);assert.equal(plan.transfer_tasks.length,6);
+ const reserved=new Map(r3.reserved.map(x=>[x.id,x]));
+ const nodes=plan.activities.map(a=>{
+  const lab=/^CE-R2-APP-(\d+)$/.exec(a.id),nativeId=lab?'CE-LAB-'+(Number(lab[1])+1):a.id;
+  const r=reserved.get(nativeId),p=fingerprintVisible(a.prompt);
+  assert.ok(r&&r.fields.some(x=>x.task_sha256===p.task_sha256),'guided native prompt mismatch '+a.id);
+  const objective_ids=a.objective_ids;assert.ok(objective_ids.length===1);
+  const owner=CELL_CHAPTERS.find(ch=>ch.id===objective_ids[0]);assert.ok(owner);
+  if(lab)assert.ok(owner.applications.includes(Number(lab[1])));else assert.ok(CELL_R2_LESSONS.some(q=>q.id===a.id&&q.objectiveIds.includes(owner.id)));
+  return {id:a.id,hash:r.hash,kind:'GUIDED',objective_ids};
+ });
+ const nativeTransfers=[...CELL_R2_TRANSFER.map(q=>({id:q.id,objective:q.objectiveIds[0],hash:reserved.get(q.id)?.hash,fields:reserved.get(q.id)?.fields})),...transfers];
+ assert.equal(nativeTransfers.length,6);
+ for(const [i,q] of nativeTransfers.entries()){
+  const t=plan.transfer_tasks[i],f=fingerprintVisible(t.prompt);assert.ok(q.hash&&q.fields.some(x=>x.task_sha256===f.task_sha256),'transfer native prompt mismatch '+q.id);
+  assert.deepEqual(t.objective_ids,[q.objective]);
+  nodes.push({id:q.id,hash:q.hash,kind:'TRANSFER',objective_ids:[q.objective]});
+ }
+ assert.equal(new Set(nodes.map(q=>q.id)).size,20);
+ const chapterNodes=CELL_CHAPTERS.map(q=>({id:q.id,hash:sha(JSON.stringify(q)),kind:'CHAPTER',objective_ids:[q.id]}));
+ const nativeCell={games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts'].map(p=>[p,sha(readFileSync(p))]))};
+
+ writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,new_pass:0},null,2)+'\n');
 }else if(mode==='--compare'){
  const [input,out]=args,exp=read(input);
  const {compareFields}=await import('./adm-operations-c09-current.mjs');
@@ -138,8 +179,38 @@ if(mode==='--export'){
  for(const q of focused)console.log('ADM_CELL_UNI_FOCUS '+JSON.stringify(q));
  const prior=original.find(q=>q.id===repair.changes[0].id),successor=cells.find(q=>q.id===prior.id);
  assert.equal(digest(prior),repair.changes[0].predecessor_hash);assert.equal(digest(successor),repair.changes[0].content_hash);
+
+ const {reviewCellUniLocalPairs}=await import('../qa/certification/cell-uni-focused-review.mjs');
+ const localReview=reviewCellUniLocalPairs({projection:repair});
+ for(const q of localReview.records){
+  const f=focused.find(x=>x.id===q.id);assert.ok(f&&f.hash===q.content_hash);
+  console.log('ADM_CELL_UNI_LOCAL_REVIEW '+JSON.stringify(q));
+ }
+ // Structural bidirectional C09 crosswalk. Family and level are preserved
+ // from native payloads. A chapter link is a candidate association, not a
+ // statement of procedure-specific equivalence. No automatic closure.
+ const n=exp.nativeCell;assert.equal(n.games.length,450);assert.equal(n.nodes.length,24);
+ const nativeHashes=new Map(games.cell.map(q=>[q.id,q.hash]));
+ const chapterSet=new Set(n.nodes.filter(q=>q.kind==='CHAPTER').map(q=>q.id));
+ assert.equal(chapterSet.size,4);assert.equal(new Set(n.nodes.map(q=>q.id)).size,24);
+ const forward=n.games.map(q=>{
+  assert.equal(nativeHashes.get(q.id),q.hash,'crosswalk game hash drift');
+  assert.ok(q.objective_ids.every(o=>chapterSet.has(o)));
+  return {...q,role:'juegos',links:q.objective_ids,link_status:'OBJECTIVE_ASSOCIATION_REVIEW'};
+ });
+ for(const q of cells){
+  const links=[...new Set(q.repasoBridge)];
+  assert.ok(links.length&&links.every(id=>n.nodes.some(v=>v.id===id&&v.objective_ids.includes(q.objective))),'unmapped native bridge '+q.id);
+  assert.ok(q.familyId&&q.reasoningDepth&&chapterSet.has(q.objective));
+  forward.push({id:q.id,hash:digest(q),role:q.bankRole,family:q.familyId,level:q.level,procedure:q.reasoningDepth,procedure_status:'DEPTH_ONLY_REVIEW',objective_ids:[q.objective],links:[q.objective,...links],link_status:'NATIVE_BRIDGE_REVIEW'});
+ }
+ assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
+ const reverse=n.nodes.map(q=>({id:q.id,hash:q.hash,kind:q.kind,objective_ids:q.objective_ids,explicit_ids:forward.filter(x=>x.links.includes(q.id)).map(x=>x.id),objective_ids_related:forward.filter(x=>x.objective_ids.some(o=>q.objective_ids.includes(o))).map(x=>x.id),status:'REVIEW'}));
+ for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
+ const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&x.explicit_ids.length===0).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Objective associations and native Study/Exam bridge metadata only; procedure-specific mapping of all guided/transfer nodes and material semantic G remain open.'};
+ console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,study_repair:repair.changes,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:repair.changes,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
