@@ -16,16 +16,18 @@ function expression(s){
  function sum(){let x=product();while(['+','−'].includes(tokens[i])){const op=tokens[i++],y=product();x=op==='+'?plus(x,y):minus(x,y);}return x;}
  const result=sum();if(i!==tokens.length)throw Error('unconsumed expression');return result;
 }
+// Contextual parts must be within their whole; arithmetic expressions retain their full rational domain.
+const part=(n,d)=>{const a=R(n,d);if(BigInt(n)>BigInt(d))throw Error('part exceeds whole');return a;};
 export function reconstructFraction(prompt){
  let m;
  if((m=/^Calcula (?:la diferencia )?(.+)\.$/.exec(prompt)))return canon(expression(m[1]));
- if((m=/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/.exec(prompt)))return canon(R(m[2],m[1]));
+ if((m=/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/.exec(prompt)))return canon(part(m[2],m[1]));
  if((m=/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/.exec(prompt)))return canon(mul(R(m[1],m[2]),R(m[3])));
  if((m=/^Reduce (\d+)\/(\d+) a su mínima expresión\.$/.exec(prompt)))return canon(R(m[1],m[2]));
  if((m=/^¿Qué fracción es mayor: (\d+)\/(\d+) o (\d+)\/(\d+)\?$/.exec(prompt))){const a=R(m[1],m[2]),b=R(m[3],m[4]);const delta=minus(a,b)[0];if(delta===0n)throw Error('equal comparison');return canon(delta>0n?a:b);}
- if((m=/^Una bodega contiene (\d+) sacos\. Se despachan (\d+)\/(\d+) del total\. ¿Cuántos sacos se despachan\?$/.exec(prompt)))return canon(mul(R(m[1]),R(m[2],m[3])));
- if((m=/^Hay (\d+) litros de agua\. Se consume (\d+)\/(\d+) del total y después (\d+)\/(\d+) de lo que queda\. ¿Cuántos litros quedan al final\?$/.exec(prompt)))return canon(mul(mul(R(m[1]),minus(R(1),R(m[2],m[3]))),minus(R(1),R(m[4],m[5]))));
- if((m=/^De un fondo se usa (\d+)\/(\d+) del total y después (\d+)\/(\d+) del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/.exec(prompt)))return canon(div(R(m[5]),mul(minus(R(1),R(m[1],m[2])),minus(R(1),R(m[3],m[4])))));
+ if((m=/^Una bodega contiene (\d+) sacos\. Se despachan (\d+)\/(\d+) del total\. ¿Cuántos sacos se despachan\?$/.exec(prompt)))return canon(mul(R(m[1]),part(m[2],m[3])));
+ if((m=/^Hay (\d+) litros de agua\. Se consume (\d+)\/(\d+) del total y después (\d+)\/(\d+) de lo que queda\. ¿Cuántos litros quedan al final\?$/.exec(prompt)))return canon(mul(mul(R(m[1]),minus(R(1),part(m[2],m[3]))),minus(R(1),part(m[4],m[5]))));
+ if((m=/^De un fondo se usa (\d+)\/(\d+) del total y después (\d+)\/(\d+) del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/.exec(prompt)))return canon(div(R(m[5]),mul(minus(R(1),part(m[1],m[2])),minus(R(1),part(m[3],m[4])))));
  throw Error('unsupported visible prompt');
 }
 export function checkFraction(q){
