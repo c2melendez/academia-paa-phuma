@@ -10,8 +10,13 @@ import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
-import {projectDossiers} from '../qa/certification/adjudication.mjs';
+import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
+import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
+import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
+import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
+import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
+import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -52,7 +57,12 @@ const continuity=buildIndex(BANK,audit,ledger.receipts,checkDependencies());
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDependencies());
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
+// The index pointer is a historical diagnostic, not the current dispatcher.
+continuity.historical_next=continuity.next;
+continuity.next=currentContinuityCursor(continuity.production_batches);
+console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,new_pass:0}));
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+continuity.exclusive_exam=projectOperationsExamReview();
 continuity.macro=macroCoverage(continuity.entries,capacity);
 // Keep historical source evidence unchanged; reconcile the actual build separately.
 if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
@@ -61,29 +71,36 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  const proportions=reconcileProportionsPublication(liveBank);
  const all=[...published.records,...proportions.records];if(new Set(all.map(r=>r.id)).size!==all.length)throw Error('duplicate native admission');
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
- // Measure certified-only capacity using the exact published records, not the legacy bank.
- const certified=new Map(all.filter(r=>r.semantic_status==='PASS_SEMANTIC').map(r=>[r.id,r]));
- const eligible=liveBank.filter(q=>certified.has(q.id));
- if(eligible.length!==certified.size)throw Error('missing certified live ID');
- const publishedCapacity=[];
- for(const {id:level} of LEVELS){
-  const history=[],seen=new Set();let forms=0,block=null;
-  let state=711;const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
-  for(let n=0;n<5;n++){
-   try{
-    const {questions}=assembleFreshExam(eligible,AREAS,level,history,random);
-    if(questions.length!==120||questions.some(q=>!certified.has(q.id)||seen.has(stimulusKey(q))))throw Error('Certified fresh invariant violated');
-    if(new Set(questions.map(stimulusKey)).size!==120)throw Error('duplicate within certified form');
-    for(const q of questions){history.push(q.id);seen.add(stimulusKey(q));}forms++;
-   }catch(e){if(!(e instanceof ExamCapacityError))throw e;block={area:e.area,reason:e.reason};break;}
-  }
-  publishedCapacity.push({level,forms,distinctQuestions:history.length,requiredForms:5,remainingForms:5-forms,block});
+ if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
+  const build=await import('../dist/data/contractualPublished.js');
+  const {observeCurrentCellPublication}=await import('./publish-cell-exclusive.mjs');
+  continuity.exclusive_cell_publication=observeCurrentCellPublication(build);
+  const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-')),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
+  const operations=exclusiveObservation(report.checkout,oldBuild);
+  const cell=continuity.exclusive_cell_publication;
+  const cellRecords=cell.records.map(r=>{const q=build.EXCLUSIVE_BANK.find(x=>x.id===r.id),a=build.EXCLUSIVE_ADMISSIONS.find(x=>x.id===r.id);return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},criteria_revision:r.criteria_revision,semantic_status:r.semantic_status,oracle_status:r.oracle_status,scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),publication:r.publication,teacher_status:r.teacher_status,empirical_status:r.empirical_status};});
+  // Aggregate only exact scoped native observations; do not freeze the macro
+  // cardinality to the two historical cohorts.
+  continuity.exclusive_publication=combineExclusiveObservations(report.checkout,build,[
+   {scope:'MAT-ARIT-01',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',records:operations.records},
+   {scope:'NATURALES-01',area:'naturales',topic:cellRecords[0]?.scope.topic,subtopic:'Célula',records:cellRecords}
+  ],liveBank);
+  console.log('STEM_EXCLUSIVE_MACRO '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,contract_target:continuity.exclusive_publication.contract_target,by_scope:continuity.exclusive_publication.by_scope,pending:continuity.exclusive_publication.pending,identity_screen:continuity.exclusive_publication.identity_screen,new_pass:0}));
+  console.log('ADM_CELL_E1_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:cell.inventory,pending:cell.cell_pending,semantic_pass:cell.cell_semantic_pass,new_pass:0}));
+  console.log('STEM_EXCLUSIVE_NATIVE_OBSERVATION '+JSON.stringify({checkout:report.checkout,inventory:continuity.exclusive_publication.inventory,semantic_pass:continuity.exclusive_publication.semantic_pass,full_exam_enabled:false,new_pass:0}));
  }
- continuity.macro.certified_exam_capacity=publishedCapacity;
- console.log('ADM_CERTIFIED_EXAM_CAPACITY '+JSON.stringify(publishedCapacity));
+ if(existsSync(new URL('../dist/data/operationsStudyPublished.js',import.meta.url))){
+  const {OPERATIONS_STUDY_PUBLISHED}=await import('../dist/data/operationsStudyPublished.js');
+  continuity.study_publication=studyObservation(report.checkout,OPERATIONS_STUDY_PUBLISHED,published,continuity.exclusive_publication);
+  const {records,held_ids,...summary}=continuity.study_publication;
+  console.log('STEM_STUDY_SELECTOR_OBSERVATION '+JSON.stringify(summary));
+ }
  continuity.macro.active_inventory=published.inventory;
  continuity.macro.published_semantic_pass=continuity.published_native_admissions.semantic_pass;
  continuity.macro.published_pending_admission=continuity.published_native_admissions.activated-continuity.published_native_admissions.semantic_pass;
+ continuity.macro.published_capacity=publishedCapacity(liveBank,all);
+ const pc=continuity.macro.published_capacity;
+ console.log('ADM_R206_CAPACITY '+JSON.stringify({catalog_subtopics:pc.catalog_subtopics,study_target:pc.published.study_target,published:{inventory:pc.published.inventory,exam:pc.published.exam.map(({form_ids,...x})=>x),study_missing_at_least:pc.published.study_missing_at_least},native_certified_minimum:{inventory:pc.native_certified_minimum.inventory,exam:pc.native_certified_minimum.exam.map(({form_ids,...x})=>x),study_missing_at_least:pc.native_certified_minimum.study_missing_at_least}}));
  console.log('ADM_R191_NATIVE_PUBLICATION '+JSON.stringify({inventory:liveBank.length,semantic_pass:continuity.macro.published_semantic_pass,by_scope:continuity.published_native_admissions.by_scope}));
  console.log('ADM_R150_NATIVE_PUBLICATION '+JSON.stringify({authority:published.authority,active_inventory:published.inventory,activated:published.activated,semantic_pass:published.semantic_pass}));
 }

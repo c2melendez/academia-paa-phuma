@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_EXCLUSIVE_CELL_PARTIAL_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "NATURALES-01",
+  "bank_role": "simulacro",
+  "criteria_revision": "7.11",
+  "checkout": "a0342aab415e28ee38fcc7325e757be4fea2fa44",
+  "ci": {
+    "checkout": "a0342aab415e28ee38fcc7325e757be4fea2fa44",
+    "event": "push",
+    "conclusion": "success",
+    "run": 47306630856,
+    "validate_job": 144951199168,
+    "browser_job": 144951198707,
+    "tests": 251,
+    "failed": 0,
+    "artifact": 15827367172,
+    "artifact_digest": "sha256:a858e8007419a8c9de8a430e06e6bfd38ff55fad83428ce0d428f640cc89bbb2",
+    "bilateral_run": 47306630869,
+    "bilateral_job": 144951198525,
+    "bilateral_conclusion": "success"
+  },
+  "render": {
+    "checkout": "a0342aab415e28ee38fcc7325e757be4fea2fa44",
+    "id": "dep-dc98iqk9v7es739iv5d0",
+    "service": "srv-dbthiauc6qcc73987gng",
+    "status": "live",
+    "finished_at": "2026-12-04T09:36:13.419101Z",
+    "build_command": "npm test && npm run build && node scripts/publish-cell-exclusive.mjs",
+    "identity_source": "Owner supplied production build log, lines 239–250; same nine hashes observed in both CI jobs"
+  },
+  "git_blob_dependencies": {
+    "scripts/publish-cell-exclusive-pending.mjs": "8a7952ada1b36b74c5ac8018da82ddc55f3bbce1",
+    "qa/certification/evidence/ADM-NATURALES-01-simulacro-native-admissions.json": "6fced9c1197e27e18b0aec86be098d2f5fc053c8",
+    "qa/certification/evidence/ADM-cell-current-pair-equivalence.json": "3a29d8becd8a7e2bf3d98d0c0ed28310e1d69c9e",
+    "qa/certification/exclusive-cell-admission.mjs": "fe9df428d40f00215c766d85263a948ca411c16c",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/publish-reviewed-exclusive.mjs": "47320516d0d4b2e799ab74d47567b7bea659a7c2",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+    "render.yaml": "90c550af60f88b462c227bcfa9a6a12de3222103",
+    "src/certification/contractualExam.js": "6c5c53ee01317f057ab71b40b5b907e75112bfcf",
+    ".github/workflows/deploy.yml": "a88e26c0668275d9a0fbb120ab878931a62dfc9f"
+  },
+  "records": [
+    {
+      "id": "adm-simulacro-celula-basico-001",
+      "content_hash": "b910902110c6502270b91966986903ed93ecf83bfc9558d44203e46d9f00645e",
+      "reviewed_content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-basico-005",
+      "content_hash": "6fa5ec5556489bb0b31a109b47c2e48befd4a4f191b5b586e2968ae5a9b39c95",
+      "reviewed_content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-basico-006",
+      "content_hash": "9108e597ce4a4c16bbf4d8f9f0bdcba01b6c54850f7e43158ef1739edcb9d2b5",
+      "reviewed_content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-003",
+      "content_hash": "86e8629375700d9f930f0cc2a70f10e4d5db37d1d4c3dc8809257407dc7aff66",
+      "reviewed_content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-004",
+      "content_hash": "308bbe8bfe589aa17581896ce331a2cb37df0ba76d9c6bfbc8d290fe2a2fcc94",
+      "reviewed_content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-006",
+      "content_hash": "eca3feb1aa52e5c8541ccf89950cecbda5e376bd9e73eb9d83374f4289aa331e",
+      "reviewed_content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "content_hash": "6d6c9567200e7c8559d4bdb012dc1feb8e80158dea4730271c138ee52125641e",
+      "reviewed_content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "content_hash": "0bcceaf97cad06838399d48e0d5a22af9b0c67c9d6fc81408c1415e394416f04",
+      "reviewed_content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "content_hash": "55fa1fc7b76d5f0c43b20fd0409cce4fac32d4e8d25c190e5b15f4d7879d6346",
+      "reviewed_content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "semantic_status": "REVIEW",
+      "publication_pending": true
+    }
+  ],
+  "full_exam_enabled": false
+}

@@ -1,0 +1,58 @@
+{
+  "authority": "HISTORICAL_NATIVE_ROLE_RECONCILIATION_NO_NEW_PASS",
+  "scope": "MAT-ARIT-01",
+  "bank_role": "estudio",
+  "source_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6",
+    "segment": "semantic_admissions"
+  },
+  "publication": {
+    "checkout": "589cc278311966bc0da16cebb4ca510a0c211576",
+    "ci": {
+      "checkout": "589cc278311966bc0da16cebb4ca510a0c211576",
+      "run": 47045772991,
+      "validate_job": 144045046814,
+      "browser_job": 144045046569,
+      "conclusion": "success"
+    },
+    "render": {
+      "checkout": "589cc278311966bc0da16cebb4ca510a0c211576",
+      "id": "dep-dc8g77ivcj2c73907ih0",
+      "status": "live"
+    }
+  },
+  "observed_study": [
+    {
+      "level": "basico",
+      "forms": 5,
+      "distinct": 50,
+      "recycles": 0
+    },
+    {
+      "level": "intermedio",
+      "forms": 5,
+      "distinct": 50,
+      "recycles": 0
+    },
+    {
+      "level": "avanzado",
+      "forms": 5,
+      "distinct": 50,
+      "recycles": 0
+    }
+  ],
+  "observed_browser": {
+    "ids": 150,
+    "paths": 1200
+  },
+  "exclusive_sim": {
+    "inventory": 24,
+    "eligible": 24,
+    "full_exam_enabled": false
+  },
+  "new_pass": 0,
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "limits": "Reconciles existing native admissions to the intended Study destination; legacy provisional practice remains separately labelled, never eligible for contractual Sim. Cross-product pedagogical C09 remains open."
+}

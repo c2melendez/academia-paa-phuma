@@ -1,0 +1,213 @@
+{
+  "authority": "LOCAL_CELL_EXAM_BROWSER_OBSERVATION_NO_PASS",
+  "checkout": "b29e39a88653fb1e9d41dee1b03203c8bf7d16b6",
+  "scope": "NATURALES-01",
+  "role": "simulacro",
+  "environment": "Chromium 143 headless, Playwright, disposable localhost fixture",
+  "forms": 15,
+  "real_candidates": 18,
+  "synthetic_fillers": 1782,
+  "distinct": 1800,
+  "semantic_pass": 0,
+  "checks": [
+    "visible_prompt",
+    "exact_draft_options",
+    "no_key_during_attempt",
+    "space_selects_answer",
+    "aria_pressed",
+    "reload_restores_exposure_answers_timer",
+    "score_matches_selected_answers"
+  ],
+  "git_blobs": {
+    "data/cellCandidates.js": "f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2",
+    "data/cellExamDesigns.js": "43fdc7eebce3f4bd1313f219e58af49c47f92b8d",
+    "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+    "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "b26b3e523c7f1bae63496100a7c8799870192a21",
+    "scripts/audit-exclusive-controller-browser.mjs": "868f8553bd299380299dc622553bf27a6d180c8e",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+    "src/certification/candidateIsolation.js": "2a14df0cc8e23547c51aca0d36da4ec6d5bbb455",
+    "src/certification/contractualExam.js": "6c5c53ee01317f057ab71b40b5b907e75112bfcf",
+    "src/certification/exclusiveController.js": "2b94586674f46ca6ece731777e9d3c40ae355745",
+    "src/certification/exclusiveSubtopic.js": "ae64ac4e4885251099c72212b8464e773d4de76b",
+    "src/certification/exclusiveView.js": "5fdfcd81994618ecb322a53f5bc160176a403482",
+    "src/certification/freshExam.js": "7a5460bcb2693d281a3e0ee84eaaeae44775e5c8",
+    "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "src/games.js": "e18426cd8a626433902495f9b981a13a5180f1d1",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/metrics.js": "6d584ab6308d2b9a0ec84dc92dee6532dcfbb1b5",
+    "src/reporting.js": "b46877f222d98a848b8f68c77f4c124f7da94ee1",
+    "src/scoring.js": "f516b8b3f40a05dc5881eb5f4291c2ee908bf0f1",
+    "src/scoring/models.js": "e0fa131638fbdd388944a93faf4d55d943e1c249",
+    "src/scoring/view.js": "01157042ddd65788efe035d7f127080e319079f1",
+    "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+    "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
+  },
+  "harness_diff": "--- a/scripts/audit-exclusive-controller-browser.mjs\n+++ b/scripts/audit-exclusive-controller-browser.mjs\n@@ -1,4 +1,4 @@\n-// Browser-only QA: exact visible Operations candidates + synthetic fillers.\n+// Browser-only QA: exact visible Cell candidates + synthetic fillers.\n // Receipts below are fixtures, never an admission ledger or production projection.\n import {createRequire} from 'node:module';\n import {createServer} from 'node:http';\n@@ -6,7 +6,7 @@\n import {resolve,extname,sep} from 'node:path';\n import {createHash} from 'node:crypto';\n import assert from 'node:assert/strict';\n-import {operationsExamCandidates as actual} from '../data/operationsExamCandidates.js';\n+import {cellExamCandidates as actual} from '../data/cellCandidates.js';\n import {contentDigest} from '../src/certification/contractualExam.js';\n const contract=JSON.parse(await readFile('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8'));\n const require=createRequire(import.meta.url),{chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright');\n@@ -20,15 +20,15 @@\n await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;\n const strip=q=>{const {candidateOnly,reviewStatus,semantic_status,...rest}=q;return rest};\n const real=actual.map(strip);\n-const fillers=contract.levels.flatMap(level=>contract.areas.flatMap(a=>a.subtopics.flatMap(s=>a.id==='matematicas'&&s.subtopic==='Operaciones'?[]:Array.from({length:s.per_level},(_,i)=>{\n+const fillers=contract.levels.flatMap(level=>contract.areas.flatMap(a=>a.subtopics.flatMap(s=>a.id==='naturales'&&s.subtopic==='Célula'?[]:Array.from({length:s.per_level},(_,i)=>{\n  const id=['QA-FIXTURE',level,a.id,s.topic,s.subtopic,i].join('|');\n  return {id,bankRole:'simulacro',area:a.id,topic:s.topic,subtopic:s.subtopic,level,prompt:'QA ONLY '+id,options:['1','2','3','4'],correct:0,explanation:'QA fixture; not educational content.'};\n }))));\n-const bank=[...real,...fillers];assert.equal(bank.length,1800);assert.equal(fillers.length,1776);\n+const bank=[...real,...fillers];assert.equal(bank.length,1800);assert.equal(fillers.length,1782);\n const admissions=await Promise.all(bank.map(async q=>({id:q.id,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',content_hash:await contentDigest(q),criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:3}]))})));\n const mock='export const CONTRACT='+JSON.stringify(contract)+';\\nexport const EXCLUSIVE_BANK='+JSON.stringify(bank)+';\\nexport const EXCLUSIVE_ADMISSIONS='+JSON.stringify(admissions)+';';\n try{\n- browser=await chromium.launch({headless:true});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());\n+ browser=await chromium.launch({headless:true,executablePath:process.env.ADM_CHROMIUM_PATH});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());\n  const origin='http://127.0.0.1:'+server.address().port,action=a=>page.locator('button[data-action=\"'+a+'\"]');\n  const stored=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{}'),key);\n  await page.goto(origin);await action('exam').first().click();\n@@ -53,7 +53,7 @@\n     const answer=(form+i)%4;await action('exam-answer').nth(answer).focus();await page.keyboard.press('Space');\n     assert.equal(await action('exam-answer').nth(answer).getAttribute('aria-pressed'),'true');\n     assert.equal(await page.locator('.question-panel .feedback,.question-panel .correct').count(),0);\n-    observed.add(q.id);console.log('ADM_EXCLUSIVE_ROUTE_ID '+JSON.stringify({id:q.id,visible_sha:createHash('sha256').update(JSON.stringify(original)).digest('hex'),level,form,answer,fixture_only:true,new_pass:0}));\n+    observed.add(q.id);console.log('ADM_CELL_EXCLUSIVE_ROUTE_ID '+JSON.stringify({id:q.id,visible_sha:createHash('sha256').update(JSON.stringify(original)).digest('hex'),level,form,answer,fixture_only:true,new_pass:0}));\n    }\n    const before=(await stored()).contractualProgress;\n    await page.reload();await action('exam').first().click();await action('resume-contractual').waitFor();await action('resume-contractual').click();\n@@ -66,6 +66,6 @@\n   }\n   assert.ok(await action('reset-contractual').filter({hasText:'Reiniciar ciclo'}).count()>=1);\n  }\n- assert.equal(seen.size,1800);assert.equal(observed.size,24);assert.deepEqual(errors,[]);\n- console.log('ADM_EXCLUSIVE_ROUTE_BROWSER '+JSON.stringify({forms:15,actual_visible_candidates:24,qa_fillers:1776,distinct:1800,real_public_adapter:true,fixture_only:true,semantic_pass:0}));\n+ assert.equal(seen.size,1800);assert.equal(observed.size,18);assert.deepEqual(errors,[]);\n+ console.log('ADM_CELL_EXCLUSIVE_ROUTE_BROWSER '+JSON.stringify({forms:15,actual_visible_candidates:18,qa_fillers:1782,distinct:1800,real_public_adapter:true,fixture_only:true,semantic_pass:0}));\n }finally{await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}\n",
+  "records": [
+    {
+      "id": "adm-simulacro-celula-basico-001",
+      "visible_sha": "9d5c3a40f237229e5b21d02f1af5f62ffaaf7c849824b4b9bf5f753a6ebd5c7f",
+      "level": "basico",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-basico-002",
+      "visible_sha": "90e8a4303660428f7f8c33e71e6d7f1a9d78302ef5e2c5789af16ab9ac805d37",
+      "level": "basico",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-basico-003",
+      "visible_sha": "c5df30efad0da4352c3b90aff4287857b5dfff4e1ae088fdd5dced9002319015",
+      "level": "basico",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-basico-004",
+      "visible_sha": "0f7e61b87774e64168a76a8e68fbf4ecb21de3a513a0b785e403f5c7def8c6fc",
+      "level": "basico",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-basico-005",
+      "visible_sha": "f419f32952d3dfb188df7fd882c634f5b5142442e7f3c608e4b1172b9e5b6b0a",
+      "level": "basico",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-basico-006",
+      "visible_sha": "ada420c91c15cfdb546e58982be19ceef47bed0f367d498f30b56b2c8d077ef3",
+      "level": "basico",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-001",
+      "visible_sha": "03f550946b430892e89cc8b0a3fda2ff39a25d18523799eb4f578b43cdf372ad",
+      "level": "intermedio",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-002",
+      "visible_sha": "09e1d0721d55a4362256933cfd3b2d4db2f4c1f834dcccd2245ecf486a2fcd6c",
+      "level": "intermedio",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-003",
+      "visible_sha": "e19cc01af8e7f1e4488c9daa4c902df4f9f5d5297e84695da25bf93ce1a35b76",
+      "level": "intermedio",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-004",
+      "visible_sha": "84da0303f6207f473b38c024b45cf37d5465c594bda3227c0c398231b0d41bff",
+      "level": "intermedio",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-005",
+      "visible_sha": "7bf6cfa4f7e370ca9dc7bfec30d2307bb8f6cffdf2840f1e9a07e65831a171e9",
+      "level": "intermedio",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-006",
+      "visible_sha": "1dca46a1fe9778a2d91086288ff6c529e5cbf5b50657e4443b9009b836e1c97b",
+      "level": "intermedio",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "visible_sha": "77b863117925c75b9fdd50d8cc0c7c7cf6a166ecf63c51639b0ccc3054fcb95a",
+      "level": "avanzado",
+      "form": 0,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "visible_sha": "ec486af2855c5b6abed83c97e891fe9c4fe57f5d781f373c96895a53d644c541",
+      "level": "avanzado",
+      "form": 0,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-003",
+      "visible_sha": "610d3be76569a49de361937a2fe5d5868c884e796969aee5160630b48f1d33e9",
+      "level": "avanzado",
+      "form": 1,
+      "answer": 1,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "visible_sha": "e125a65bfc6fe47aaaea32fd342d59be0ad0ce3dc4ae8ef9f0234bd9c57902ce",
+      "level": "avanzado",
+      "form": 2,
+      "answer": 2,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "visible_sha": "dcf345640da3ff4e912aeb837c868ee100519baac10b0440d7bb8da139682b1f",
+      "level": "avanzado",
+      "form": 3,
+      "answer": 3,
+      "fixture_only": true,
+      "new_pass": 0
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "visible_sha": "64ec959ee4d45ee6d7eec66334c1952a81620ed001fe12b020e87bd8723fba6e",
+      "level": "avanzado",
+      "form": 4,
+      "answer": 0,
+      "fixture_only": true,
+      "new_pass": 0
+    }
+  ]
+}
