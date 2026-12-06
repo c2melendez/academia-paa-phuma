@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
+import {combineExclusiveObservations,observeExclusiveIdentity} from '../qa/certification/exclusive-macro-observation.mjs';
 import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
 import {prepareCellPublication,observeCellPublication} from '../scripts/publish-cell-exclusive.mjs';
 
@@ -42,4 +42,22 @@ test('STEM DEP-07/08: reject injected payload, missing provenance fields and inv
   const copy=structuredClone(segments);mutate(copy[0].records[0]);
   assert.throws(()=>combineExclusiveObservations(checkout,build,copy),/exclusive observation field|reviewed content hash|criteria revision/);
  }
+});
+
+test('STEM DEP-07/08: reject duplicate legacy IDs rather than reporting a clean identity screen',()=>{
+ const {build}=native();
+ const q={...build.EXCLUSIVE_BANK[0],id:'legacy-only'};
+ assert.throws(()=>observeExclusiveIdentity(build.EXCLUSIVE_BANK,[q,{...q}]),/duplicate legacy identity ID/);
+ assert.equal(observeExclusiveIdentity(build.EXCLUSIVE_BANK,[]).legacy_inventory,0);
+});
+test('STEM DEP-07/08: matching publication copies cannot hide coercible provenance types',()=>{
+ const {checkout,build,segments}=native();
+ for(const field of ['checkout','render_deploy']){
+  const b=structuredClone(build),s=structuredClone(segments),row=s[0].records[0];
+  const a=b.EXCLUSIVE_ADMISSIONS.find(x=>x.id===row.id);
+  const invalid=[a.publication[field]];
+  a.publication[field]=invalid;row.publication[field]=structuredClone(invalid);
+  assert.throws(()=>combineExclusiveObservations(checkout,b,s),/missing exclusive publication provenance/);
+ }
+ assert.equal(combineExclusiveObservations(checkout,build,segments).new_pass,0);
 });
