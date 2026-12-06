@@ -20,6 +20,11 @@ test('STEM-05/07: reused native detector reports committed and changed source wi
   assert.equal(dirty.head,clean.head);assert.equal(dirty.checkout_matches_head,false);
   assert.deepEqual(dirty.source_changes,['scripts/probe.js']);assert.notEqual(dirty.source_digest,clean.source_digest);
   git('add','.');assert.equal(scan().checkout_matches_head,false);
+  // Staged changes hidden by restoring only working-tree bytes must not match HEAD.
+  writeFileSync(source,'const count = 1;\n');const stagedOnly=scan();
+  assert.equal(stagedOnly.source_digest,clean.source_digest);
+  assert.equal(stagedOnly.checkout_matches_head,false);
+  assert.deepEqual(stagedOnly.source_changes,['scripts/probe.js']);
   git('reset','--hard','HEAD');assert.equal(scan().checkout_matches_head,true);
   writeFileSync(join(cwd,'scripts','new.js'),'const count = 3;\n');git('add','.');
   assert.deepEqual(scan().source_changes,['scripts/new.js']);
