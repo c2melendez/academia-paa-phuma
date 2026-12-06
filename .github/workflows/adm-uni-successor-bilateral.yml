@@ -4,12 +4,13 @@ on:
     branches: [main]
     paths:
       - 'scripts/adm-uni-successors-bilateral.mjs'
+      - 'qa/certification/cell-uni-local-repair.mjs'
+      - 'tests/adm-cell-uni-local-repair.test.js'
       - '.github/workflows/adm-uni-successor-bilateral.yml'
 permissions:
   contents: read
 jobs:
   compare:
-    if: github.head_ref == 'adm/uni-r6-r4-bilateral-20261205'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +35,7 @@ jobs:
           ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../uni-r3-current.json
           node --import ./scripts/ts-resolve.mjs scripts/adm-uni-successors-bilateral.mjs --export ../uni-r5-current.json ../uni-r3-current.json ../uni-successor-fingerprints.json
           cd ..
+          node --test tests/adm-cell-uni-local-repair.test.js
           node scripts/adm-uni-successors-bilateral.mjs --compare uni-successor-fingerprints.json uni-successor-bilateral.json
       - name: Preserve candidate evidence
         uses: actions/upload-artifact@v4

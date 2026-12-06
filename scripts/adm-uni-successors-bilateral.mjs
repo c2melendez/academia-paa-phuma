@@ -96,7 +96,9 @@ if(mode==='--export'){
  assert.equal(exp.delta.length,28);assert.equal(new Set(exp.delta.map(x=>x.id)).size,28);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
  const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),opExam=prepareExclusivePublication().bank.map(q=>projected(q,'SIMULACRO'));
- const cells=projectCellCompositionRepair().rows,ceStudy=cells.filter(q=>q.bankRole==='estudio').map(q=>projected(q,'STUDY_CANDIDATE')),ceExam=cells.filter(q=>q.bankRole==='simulacro').map(q=>projected(q,'SIMULACRO_COHORT'));
+ const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
+ const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
+ const cells=repair.rows,ceStudy=cells.filter(q=>q.bankRole==='estudio').map(q=>projected(q,'STUDY_CANDIDATE')),ceExam=cells.filter(q=>q.bankRole==='simulacro').map(q=>projected(q,'SIMULACRO_COHORT'));
  assert.deepEqual([opStudy.length,opExam.length,ceStudy.length,ceExam.length],[150,24,150,18]);
  const games={operations:exp.r5.rows.filter(q=>q.kind==='PLAY'),cell:exp.r3.cell};
  const historical={operations:exp.r5.rows.filter(q=>q.kind!=='PLAY'),cell:exp.r3.reserved};
@@ -116,8 +118,28 @@ if(mode==='--export'){
  // Actual native fingerprint duplicated into negative control must be detected.
  const q=exp.delta.find(x=>x.kind==='TRANSFER');assert.ok(q);
  assert.ok(compareFields(q,{...q,id:'NEGATIVE_CONTROL'})?.exact);
+ // The exact six retained reserved records and the corrected Study item get
+ // their own exhaustive comparisons, including individual Play decisions.
+ const heldSet=new Set(repair.held.map(q=>q.id));
+ const focus=[...ceExam.filter(q=>heldSet.has(q.id)),...ceStudy.filter(q=>q.id===repair.changes[0].id)];
+ assert.equal(focus.length,7);
+ const focused=focus.map(q=>{
+  const peers=[...games.cell,...historical.cell,...exp.delta.filter(d=>d.scope==='cell'),...banks.cell.filter(p=>p.id!==q.id)];
+  assert.equal(new Set(peers.map(p=>p.id)).size,peers.length);
+  const signals=peers.flatMap(p=>{
+   const whole=compareFields(q,p),part=p.individual?.length?compareFields(q,{...p,fields:p.individual}):null;
+   return whole||part?[{peer:p.id,peer_hash:p.hash,kind:p.kind,whole,part}]:[];
+  });
+  const expected=450+64+exp.delta.filter(d=>d.scope==='cell').length+167;
+  assert.equal(peers.length,expected);
+  return {id:q.id,hash:q.hash,role:q.kind,objective:q.objective,level:q.level,compared:peers.length,individual_play_peers:games.cell.filter(p=>p.individual?.length).length,signals,decision:'REVIEW_MATERIAL',new_pass:0};
+ });
+ assert.equal(focused.filter(q=>heldSet.has(q.id)).length,6);
+ for(const q of focused)console.log('ADM_CELL_UNI_FOCUS '+JSON.stringify(q));
+ const prior=original.find(q=>q.id===repair.changes[0].id),successor=cells.find(q=>q.id===prior.id);
+ assert.equal(digest(prior),repair.changes[0].predecessor_hash);assert.equal(digest(successor),repair.changes[0].content_hash);
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
- writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,c09:report.c09,new_pass:0}));
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,study_repair:repair.changes,new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
