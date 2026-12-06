@@ -31,3 +31,16 @@ test('R208 parser respects precedence, rejects invalid expressions and equivalen
  assert.throws(()=>checkFraction({...q,options}),/equivalent/);
  assert.throws(()=>checkFraction({...q,correct:(q.correct+1)%4}),/incorrect/);
 });
+
+test('STEM-02: contextual fractions reject impossible parts, preserve legitimate rational arithmetic',()=>{
+ assert.equal(reconstructFraction('Calcula 5/3 + 1/3.'),'2');
+ assert.equal(reconstructFraction('Una caja contiene 7 fichas y 7 son azules. ¿Qué fracción del total es azul?'),'1');
+ assert.equal(reconstructFraction('Hay 80 litros de agua. Se consume 1/4 del total y después 1/2 de lo que queda. ¿Cuántos litros quedan al final?'),'30');
+ for(const prompt of [
+  'Una caja contiene 4 fichas y 5 son azules. ¿Qué fracción del total es azul?',
+  'Una bodega contiene 12 sacos. Se despachan 5/4 del total. ¿Cuántos sacos se despachan?',
+  'Hay 80 litros de agua. Se consume 5/4 del total y después 1/2 de lo que queda. ¿Cuántos litros quedan al final?',
+  'Hay 80 litros de agua. Se consume 1/4 del total y después 3/2 de lo que queda. ¿Cuántos litros quedan al final?',
+  'De un fondo se usa 3/2 del total y después 3/2 del saldo. Quedan L 20. ¿Cuántos lempiras había inicialmente?'
+ ])assert.throws(()=>reconstructFraction(prompt),/part exceeds whole/);
+});
