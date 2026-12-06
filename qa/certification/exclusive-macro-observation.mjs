@@ -13,6 +13,7 @@ export function observeExclusiveIdentity(bank,legacyBank){
  if(legacyBank===undefined)return result;
  assert.ok(Array.isArray(legacyBank)&&legacyBank.every(q=>typeof q?.id==='string'&&q.id),'invalid legacy identity inventory');
  const ids=new Set(legacyBank.map(q=>q.id)),stimuli=new Set(legacyBank.map(stimulusKey));
+ assert.equal(ids.size,legacyBank.length,'duplicate legacy identity ID');
  result.legacy_inventory=legacyBank.length;
  result.legacy_id_overlaps=bank.filter(q=>ids.has(q.id)).length;
  result.legacy_stimulus_overlaps=bank.filter(q=>stimuli.has(stimulusKey(q))).length;
@@ -54,7 +55,7 @@ export function combineExclusiveObservations(checkout,build,segments,legacyBank)
    assert.ok([...'ABCDEFGH'].every(k=>a.criteria?.[k]?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(a.criteria[k].score)&&a.criteria[k].score>=3&&a.criteria[k].score<=4)&&a.criteria.B.oracle_status==='VERIFIED','invalid exclusive rubric');
    assert.deepEqual(row.scores,Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),'exclusive observed rubric mismatch');
    assert.deepEqual(row.publication,a.publication,'exclusive publication mismatch');
-   assert.ok(/^[a-f0-9]{40}$/.test(a.publication?.checkout??'')&&Number.isSafeInteger(a.publication.ci_run)&&a.publication.ci_run>0&&/^dep-[a-z0-9]+$/.test(a.publication.render_deploy??''),'missing exclusive publication provenance');
+   assert.ok(typeof a.publication?.checkout==='string'&&/^[a-f0-9]{40}$/.test(a.publication.checkout)&&Number.isSafeInteger(a.publication.ci_run)&&a.publication.ci_run>0&&typeof a.publication.render_deploy==='string'&&/^dep-[a-z0-9]+$/.test(a.publication.render_deploy),'missing exclusive publication provenance');
    assert.equal(row.teacher_status,a.teacher_status);assert.equal(row.empirical_status,a.empirical_status);
    seen.add(row.id);records.push(row);byScope.set(scope,byScope.get(scope)+1);
   }
