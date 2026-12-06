@@ -91,3 +91,15 @@ test('STEM-08: cursor capacity reports deferred writer fronts explicitly without
  const smaller=currentContinuityCursor(buildBatches(tasks.slice(0,3)));
  assert.deepEqual(smaller.ids,tasks.slice(0,3).map(t=>t.id));assert.equal(smaller.deferred_writer_fronts,0);
 });
+
+test('STEM-05/06: native cursor rejects coercible non-string hashes even when first wave agrees',()=>{
+ const plan=buildBatches([task('a','Célula','COMPLETE_CRITERIA',['B'])]);
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
+ for(const bad of [['a'.repeat(64)],null,{},64,'A'.repeat(64)]){
+  const forged=structuredClone(plan);
+  forged.batches[0].items[0].content_sha256=bad;
+  forged.adm_operational.first_wave[0].items[0].content_sha256=bad;
+  assert.throws(()=>currentContinuityCursor(forged),/invalid native cursor identity/);
+ }
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
+});
