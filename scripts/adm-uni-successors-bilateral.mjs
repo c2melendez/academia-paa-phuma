@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='f59e3e9c15eca7a36662b4447009d7dc54c87831';
+const expectedPlay='066ae36180efd4e90f47067310f645e6501862fb';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -61,6 +61,11 @@ if(mode==='--export'){
  const {R5_LESSONS}=await import('../src/lib/rdg/operations-r5.ts');
  const opSupport=opPlan.activities.map(a=>{const task=R5_LESSONS.find(q=>q.id===a.id);assert.ok(task,'missing native Operations guided '+a.id);assert.equal(task.prompt,a.prompt,'Operations plan drift '+a.id);assert.deepEqual([...task.objectiveIds],[...a.objective_ids]);assert.ok(task.explanation&&task.options.length===4);return {id:a.id,objective_ids:a.objective_ids,hash:sha(JSON.stringify(task))};});
  assert.equal(opSupport.length,25);assert.equal(new Set(opSupport.map(q=>q.id)).size,25);
+ const op3=props(bs.get('OP-03')),inverseRule=str(op3.get('rule')),inverseExample=str(op3.get('example'));
+ assert.match(inverseRule,/Si el divisor es desconocido y el cociente es distinto de cero/);
+ assert.match(inverseRule,/verifica que el divisor obtenido no sea cero/);
+ assert.match(inverseExample,/56 ÷ \(6 \+ 2\) = 7/);assert.match(inverseExample,/Si el cociente es cero, no uses esa división inversa/);
+ opSupport.push({id:'OP-03-UNI-inverse-divisor',objective_ids:['OP-03'],hash:sha(JSON.stringify([inverseRule,inverseExample]))});
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
@@ -165,11 +170,14 @@ if(mode==='--export'){
  assert.ok(Object.values(exp.dependencies).every(x=>/^[a-f0-9]{64}$/.test(x)));
  assert.equal(exp.delta.length,33);assert.equal(new Set(exp.delta.map(x=>x.id)).size,33);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
- const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),reservedOperations=prepareExclusivePublication().bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
- const {reviewOperationsV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const studyOperations=prepareStudyC09Publication().bank,opStudy=studyOperations.map(q=>projected(q,'STUDY')),reservedOperations=prepareExclusivePublication().bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
+ const {reviewOperationsV111Parity,reviewOperationsStudyV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const operationsParity=reviewOperationsV111Parity({bank:reservedOperations,support:exp.opSupport,play_checkout:exp.checkout});
  for(const q of operationsParity.records)console.log('ADM_OPERATIONS_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_V111_SUMMARY '+JSON.stringify({...operationsParity,records:undefined}));
+ const studyParity=reviewOperationsStudyV111Parity({bank:studyOperations,support:exp.opSupport,play_checkout:exp.checkout});
+ for(const q of studyParity.records)console.log('ADM_OPERATIONS_STUDY_V111_PARITY '+JSON.stringify(q));
+ console.log('ADM_OPERATIONS_STUDY_V111_SUMMARY '+JSON.stringify({...studyParity,records:undefined}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
  const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
@@ -258,6 +266,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,operations_study_parity_v111:studyParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');

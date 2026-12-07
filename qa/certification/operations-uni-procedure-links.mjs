@@ -1,6 +1,8 @@
 // v1.11: exact reserved Operations cohort; no new PASS or historical receipt edits.
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
+import {evaluateR128Visible} from './operations-adjudication.mjs';
+import {reconstructStudyCoverage} from './operations-study-coverage-oracle.mjs';
 const specs=[
   {
     "id": "adm-sim-exam-operaciones-basico-01",
@@ -556,8 +558,13 @@ const specs=[
   }
 ];
 const guide={file:'GUIA-PRE-U-UNAH-2026.pdf',sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',curriculum_printed_page:6,format_printed_page:4};
+function inverseSupport(support){
+ const node=support.find(n=>n.id==='OP-03-UNI-inverse-divisor');
+ assert.ok(node&&node.objective_ids.length===1&&node.objective_ids[0]==='OP-03'&&/^[a-f0-9]{64}$/.test(node.hash),'missing native inverse divisor support');
+ return node;
+}
 export function reviewOperationsV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'f59e3e9c15eca7a36662b4447009d7dc54c87831');
+ assert.equal(play_checkout,'066ae36180efd4e90f47067310f645e6501862fb');
  assert.equal(bank.length,24);const by=new Map(bank.map(q=>[q.id,q]));assert.equal(by.size,24);
  assert.equal(new Set(support.map(x=>x.id)).size,support.length);
  const records=specs.map(s=>{
@@ -567,7 +574,73 @@ export function reviewOperationsV111Parity({bank,support,play_checkout}){
   assert.equal(new Set(q.options).size,4);
   const evidence=s.nodes.map(id=>{const node=support.find(n=>n.id===id);assert.ok(node&&/^[a-f0-9]{64}$/.test(node.hash),'missing native taught node '+id);return {id,hash:node.hash,objective_ids:node.objective_ids};});
   assert.ok(evidence.some(e=>e.objective_ids.includes(s.objective)),'no relevant native node '+s.id);
-  return {id:s.id,content_hash:digest(q),objective:s.objective,family:s.family,level:s.level,role:'simulacro',pc:{status:s.pcGap?'PROCEDURE_GAP_REVIEW':'CANDIDATE_SUPPORT_REVIEW',procedure:s.procedure,evidence,play_checkout},pf:{status:s.form==='FORM_DEPTH_REVIEW'?'FORM_DEPTH_REVIEW':'FORM_ANALOGUE_REVIEW',source:guide,printed_page:s.page,physical_page:s.page+1,example:s.example,comparison:s.comparison},new_pass:0};
+  if(s.pcGap)evidence.push(inverseSupport(support));
+  return {id:s.id,content_hash:digest(q),objective:s.objective,family:s.family,level:s.level,role:'simulacro',pc:{status:'CANDIDATE_SUPPORT_REVIEW',procedure:s.pcGap?s.procedure.replace('; no hay ejemplo explícito de incógnita como divisor.','.').replace('; falta ejemplo explícito de incógnita como divisor.','.')+' Nuevo puente: recuperar divisor no nulo y comprobar.':s.procedure,evidence,play_checkout},pf:{status:s.form==='FORM_DEPTH_REVIEW'?'FORM_DEPTH_REVIEW':'FORM_ANALOGUE_REVIEW',source:guide,printed_page:s.page,physical_page:s.page+1,example:s.example,comparison:s.comparison},new_pass:0};
  });
  return {authority:'OPERATIONS_V111_RESERVED_PC_PF_REVIEW_NO_PASS',records,pc_candidate_support:records.filter(x=>x.pc.status==='CANDIDATE_SUPPORT_REVIEW').length,pc_gap:records.filter(x=>x.pc.status==='PROCEDURE_GAP_REVIEW').length,pf_analogue:records.filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,pf_depth_review:records.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,c09:'REVIEW',new_pass:0};
+}
+
+// A family is a reusable pedagogical explanation, not a decision. Match each
+// visible expression to its own level-specific grammar and independent oracle.
+const legacyFamilies={
+ basico:[
+ ['signos',/^−\d+ \+ \d+$/,'A1','Sumar enteros de signos opuestos.'],
+ ['prioridad',/^\d+ − \d+$/,'A1','Restar cantidades en el orden pedido.'],
+ ['agrupacion',/^\d+ × \d+$/,'A12','Producto como grupos iguales, sin exigir un grupo escrito.'],
+ ['division',/^\d+ ÷ \d+$/,'A3','División como cociente de cantidades, divisor no nulo.'],
+ ['combinadas',/^\d+ \+ \d+$/,'A1','Suma directa de cantidades.']],
+ intermedio:[
+ ['signos',/^−\d+ − \(−\d+\) \+ \d+$/,'A11','Restar negativo como sumar opuesto y continuar.'],
+ ['prioridad',/^\d+ \+ \d+ × \d+$/,'A2','Producto antes de suma.'],
+ ['agrupacion',/^\d+ × \(\d+ \+ \d+\)$/,'A2','Evaluar grupo antes de producto.'],
+ ['division',/^\d+ ÷ \d+ × \d+$/,'A3','Igual prioridad de izquierda a derecha.'],
+ ['combinadas',/^\d+ − \d+ × \d+$/,'A12','Producto antes de resta.']],
+ avanzado:[
+ ['signos',/^−\d+ × \(\d+ − \d+\) \+ \d+$/,'A12','Grupo, producto negativo y suma.'],
+ ['prioridad',/^\d+ − \(\d+ − \d+ × \(\d+ \+ \d+\)\)$/,'A13','Grupos anidados y resta exterior.'],
+ ['agrupacion',/^\d+ × \(\d+ \+ \d+\) − \d+ × \d+$/,'A2','Grupo y dos productos antes de diferencia.'],
+ ['division',/^\d+ ÷ \d+ × \d+ − \d+ × \d+$/,'A3','Cociente y producto de izquierda a derecha, luego diferencia.'],
+ ['combinadas',/^\d+ × \d+ − \d+ × \(\d+ − \d+\) \+ \d+$/,'A13','Grupo, productos y operaciones aditivas.']]
+};
+const studyFamilies={
+ 'basico/OP-02':['costo-unidades',53,23,'Multiplicar cantidad por precio unitario.','CONTEXT_ANALOGUE','La fuente combina longitud total, precio unitario y cargo fijo; aquí solo producto.'],
+ 'intermedio/OP-02':['descuento-envio',53,23,'Aplicar descuento por unidad, multiplicar, sumar cargo fijo una vez.','CONTEXT_ANALOGUE','La fuente combina costo variable y fijo; descuento agrega una resta pertinente.'],
+ 'avanzado/OP-02':['comparacion-descuento',53,23,'Comparar dos costos completos en orden solicitado.','CONTEXT_ANALOGUE','La fuente documenta costo compuesto; comparar dos tarifas incrementa la carga, no demuestra equivalencia psicométrica.'],
+ 'basico/OP-03':['termino-distributivo',56,38,'Distribuir y recuperar término faltante por diferencia.','FORM_DEPTH_REVIEW','La fuente solicita incógnita contextual; casilla simbólica no demostrada.'],
+ 'intermedio/OP-03':['factor-igualdad',56,38,'Extraer factor no nulo y aislar incógnita.','FORM_DEPTH_REVIEW','La fuente solicita incógnita contextual; igualdad simbólica no demostrada.'],
+ 'avanzado/OP-03':['igualdad-dos-miembros',56,38,'Distribuir, reunir incógnitas y comprobar por sustitución.','FORM_DEPTH_REVIEW','La fuente presenta dos relaciones en contexto; forma simbólica aislada y carga no demostradas.'],
+ 'basico/OP-04':['raiz-suma-fraccion',57,39,'Raíz principal exacta y sumar fracciones equivalentes.','DIRECT_CALC','Mismo esquema de cálculo de raíz y fracciones con menor carga.'],
+ 'intermedio/OP-04':['raiz-diferencia-producto',57,39,'Raíz principal, resta racional y producto de grupo.','DIRECT_CALC','Cálculo combinado de radical y fracciones con producto adicional.'],
+ 'avanzado/OP-04':['raices-cociente',57,39,'Raíces exactas y división por fracción no nula.','DIRECT_CALC','Cálculo combinado con carga adicional; no equivalencia psicométrica.']
+};
+export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
+ assert.equal(play_checkout,'066ae36180efd4e90f47067310f645e6501862fb');
+ assert.equal(bank.length,150);assert.equal(new Set(bank.map(q=>q.id)).size,150);
+ assert.equal(new Set(bank.map(q=>q.prompt)).size,150);
+ const counts=new Map();
+ const records=bank.map(q=>{
+  assert.equal(q.area,'matematicas');assert.equal(q.topic,'Aritmética');assert.equal(q.subtopic,'Operaciones');
+  assert.ok(q.bankRole===undefined||q.bankRole==='estudio');assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);
+  let nodes,procedure,page,example,form,comparison,key,depth;
+  const legacy=legacyFamilies[q.level]?.find(([family,pattern])=>q.familyId==='r128-'+family&&pattern.test(q.prompt.replace(/^Determina el valor exacto de /,'').replace(/\.$/,'')));
+  if(q.objective==='OP-01'){
+   assert.ok(legacy&&/^Determina el valor exacto de .+\.$/.test(q.prompt),'unmapped Study expression '+q.id);
+   const calc=evaluateR128Visible(q.prompt.slice('Determina el valor exacto de '.length,-1));key=String(calc.value).replace('-','−');
+   assert.equal(calc.binary>=3?'avanzado':calc.binary===2?'intermedio':'basico',q.level,'relative depth mismatch '+q.id);
+   nodes=[legacy[2]];procedure=legacy[3];page=60;example=50;form='DIRECT_CALC';comparison='Valor exacto de expresión, cuatro alternativas numéricas como el ancla de operación combinada; básico usa un paso, niveles superiores añaden carga pertinente.';depth={binary:calc.binary,maxDepth:calc.maxDepth};
+  }else{
+   const s=studyFamilies[q.level+'/'+q.objective];assert.ok(s,'unmapped Study family '+q.id);
+   const result=reconstructStudyCoverage(q.prompt);assert.equal(q.familyId,'study-c09-'+s[0]);assert.equal(result.objective,q.objective);assert.equal(result.level,q.level);
+   assert.deepEqual(q.repasoBridge,result.bridges);assert.ok(result.errors.every(v=>q.options.includes(v)),'visible distractor mismatch '+q.id);
+   key=result.correct;nodes=result.bridges.filter(id=>id!==q.objective);
+   [,page,example,procedure,form,comparison]=s;depth={level:q.level,qualitative:true};
+  }
+  assert.equal(q.options[q.correct],key,'visible oracle mismatch '+q.id);
+  const evidence=nodes.map(id=>{const n=support.find(n=>n.id===id);assert.ok(n&&/^[a-f0-9]{64}$/.test(n.hash),'missing native Study node '+id);return n;});
+  assert.ok(evidence.some(n=>n.objective_ids.includes(q.objective)),'missing relevant Study support '+q.id);
+  const bucket=q.level+'/'+q.familyId;counts.set(bucket,(counts.get(bucket)??0)+1);
+  return {id:q.id,content_hash:digest(q),objective:q.objective,family:q.familyId,level:q.level,role:'estudio',pc:{status:'CANDIDATE_SUPPORT_REVIEW',procedure,evidence,play_checkout},pf:{status:form==='FORM_DEPTH_REVIEW'?form:'FORM_ANALOGUE_REVIEW',source:guide,printed_page:page,physical_page:page+1,example,comparison},relative_depth:depth,variation_class:q.variationClass,new_pass:0};
+ });
+ assert.equal(counts.size,24);for(const [bucket,n] of counts)assert.equal(n,bucket.includes('/r128-')?7:5,'incomplete Study family '+bucket);
+ return {authority:'OPERATIONS_V111_STUDY_PC_PF_REVIEW_NO_PASS',records,families:counts.size,pc_candidate_support:records.length,pf_analogue:records.filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,pf_depth_review:records.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,c09:'REVIEW',new_pass:0};
 }
