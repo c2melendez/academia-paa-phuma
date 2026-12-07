@@ -53,6 +53,38 @@ export function recoverCurrentStudyHContinuation({projection=projectCellUniCover
   return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current:true,criterion:{status:'ASSESSED_SUFFICIENT',score:3,reason:'Nueva ejecución real aislada de las cuatro opciones de la identidad corregida; conserva los cinco recibos compatibles. No acredita publicación.',evidence:[{source_ref:hContinuationPath,source_sha256:sha(reader(hContinuationPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}};
  });
 }
+const materialComparisons = new Map([
+  ['adm-estudio-celula-basico-023', {
+    peer: 'adm-simulacro-celula-basico-004',
+    peerHash: '9cf362be54a48a50c6450b2cf5fb928c1ce78a837ed05f606bc50e16952f1c23',
+    reasoning: 'La adición de azúcares permite reconocer modificación química. El reservado pide dirigir dos cargas a destinos diferentes. Comparten organelo, pero se resuelven con propiedades diferentes.',
+  }],
+  ['adm-estudio-celula-intermedio-001', {
+    peer: 'adm-estudio-celula-intermedio-005',
+    peerHash: '9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6',
+    reasoning: 'El primero distingue crecimiento individual y proliferación mediante volumen y recuento. El segundo explica un recuento constante compensando divisiones y pérdidas. Contar divisiones por sí solo no resuelve ambos.',
+  }],
+  ['adm-estudio-celula-intermedio-002', {
+    peer: 'adm-estudio-celula-intermedio-001',
+    peerHash: '73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8',
+    reasoning: 'Conservar el número de células es un control en el ensayo de contracción. En el otro caso, número y volumen son las dos mediciones que permiten distinguir crecimiento y proliferación.',
+  }],
+  ['adm-estudio-celula-intermedio-034', {
+    peer: 'adm-estudio-celula-intermedio-048',
+    peerHash: 'fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735',
+    reasoning: 'La separación en fracciones ya se ejecutó y limita qué puede inferirse sobre la célula intacta. El otro reactivo entrega solo el ATP total y exige seleccionar las mediciones que aún faltan.',
+  }],
+  ['adm-estudio-celula-intermedio-048', {
+    peer: 'adm-estudio-celula-avanzado-026',
+    peerHash: '6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848',
+    reasoning: 'Seleccionar una medición discriminante exige reconocer dos explicaciones compatibles con el mismo total. En el contraste cuantitativo ya se conoce la igualdad de aportes mitocondriales y debe calcularse el resto.',
+  }],
+  ['adm-estudio-celula-avanzado-026', {
+    peer: 'adm-estudio-celula-intermedio-034',
+    peerHash: 'd33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018',
+    reasoning: 'El balance 72 − 24 = 48 y 60 − 48 = 12 depende de una igualdad medida entre cultivos. El ensayo con fracciones no permite inferir esos aportes cuantitativos en células intactas.',
+  }],
+]);
 const gPath='qa/certification/evidence/ADM-cell-uni-current-study-g-screen.json';
 // The observed run is immutable historical evidence, not a fresh scan of all peers.
 // A zero-signal screen cannot resolve material originality by itself.
@@ -68,7 +100,15 @@ export function recoverCurrentStudyGScreen({projection=projectCellUniCoverageRep
  return r.records.map(x=>{
   const q=by.get(x.id);assert.ok(q&&expected.has(x.id));assert.equal(x.hash,expected.get(x.id));assert.equal(x.hash,digest(q));
   assert.equal(x.role,'STUDY_CANDIDATE');assert.equal(x.level,q.level);assert.equal(x.objective,q.objective);assert.equal(x.compared,697);assert.equal(x.individual_play_peers,450);assert.deepEqual(x.signals,[]);assert.equal(x.decision,'REVIEW_MATERIAL');assert.equal(x.new_pass,0);
-  return {id:x.id,criterion:{status:'PARTIAL',score:null,reason:'Cribado histórico de 697 pares sin señales, incluidas subdecisiones de 450 Juegos, para esta huella exacta. La revisión de materialidad, vigencia de todos los pares y admisión siguen abiertas.',evidence:[{source_ref:gPath,source_sha256:sha(reader(gPath)),content_hash:x.hash,run:r.run,job:r.job,checkout:r.checkout,play_checkout:r.play_checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,compared:x.compared,signals:0,authority:'SCREEN_ONLY_NO_PASS'}]}};
+  const comparison = materialComparisons.get(x.id);
+  const peer = by.get(comparison.peer);
+  assert.ok(peer && digest(peer) === comparison.peerHash, 'stale material comparison ' + comparison.peer);
+  const localReview = {
+    source_ref: source, source_sha256: sourceHash, content_hash: x.hash,
+    peer_id: peer.id, peer_content_hash: comparison.peerHash, reasoning: comparison.reasoning,
+    authority: 'ASSISTED_PAIR_REVIEW_ONLY',
+  };
+  return {id:x.id,criterion:{status:'PARTIAL',score:null,reason:'Cribado histórico de 697 pares sin señales, incluidas subdecisiones de 450 Juegos, para esta huella exacta. Se contrastó la decisión pedagógica de un par identificado. Continúan pendientes los demás pares y la admisión.',evidence:[{source_ref:gPath,source_sha256:sha(reader(gPath)),content_hash:x.hash,run:r.run,job:r.job,checkout:r.checkout,play_checkout:r.play_checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,compared:x.compared,signals:0,authority:'SCREEN_ONLY_NO_PASS'},localReview]}};
  });
 }
 const cases=[
