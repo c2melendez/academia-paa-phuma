@@ -122,7 +122,7 @@ test('STEM-05/06: current batching cannot downgrade to legacy routing or replay 
  const missing={...ready};delete missing.stale_criteria;
  assert.throws(()=>dispatch(entry,missing),/incomplete current routing/);
  assert.throws(()=>dispatch(entry,original),/incomplete current routing/);
- assert.throws(()=>dispatch({...entry,technical_check:'REVALIDATE_CHECK'},ready),/omitted stale B/);
+ assert.deepEqual(dispatch({...entry,technical_check:'REVALIDATE_CHECK'},ready).batches[0].criteria,['B']);
  const staleEntry={...entry,technical_check:'REVALIDATE_CHECK'};
  assert.deepEqual(dispatch(staleEntry,routeCurrentDossier(staleEntry,original)).batches[0].criteria,['B']);
  const exact={...entry,reasons:['STIMULUS_COLLISION']};

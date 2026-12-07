@@ -64,9 +64,10 @@ export function simBatches(index,dossiers,bank){
   // The legacy projection keeps its exact historic decisions.
   if(r.criteria_revision==='7.11'||dossiers.criteria_revision==='7.11'||Object.hasOwn(r,'stale_criteria')){
    need(r.criteria_revision==='7.11'&&Object.hasOwn(r,'stale_criteria'),'incomplete current routing projection');
-   const stale=r.stale_criteria;
-   need(Array.isArray(stale)&&new Set(stale).size===stale.length&&stale.every(k=>criteria.includes(k)),'invalid current stale criteria');
-   need(e.technical_check!=='REVALIDATE_CHECK'||stale.includes('B'),'current routing omitted stale B');
+   const declared=r.stale_criteria;
+   need(Array.isArray(declared)&&new Set(declared).size===declared.length&&declared.every(k=>criteria.includes(k)),'invalid current stale criteria');
+   // Combine independent native invalidation signals before assessing any criterion.
+   const stale=[...new Set([...declared,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])];
    need(Array.isArray(e.reasons),'invalid current identity reasons');
    // Derive the hold from current evidence, never an obsolete decision label.
    const assessed=decideCurrent(r,{staleCriteria:stale});
@@ -74,7 +75,7 @@ export function simBatches(index,dossiers,bank){
     (e.reasons.includes('COSMETIC_REFRAME')&&assessed.pending.includes('G'));
    const current=decideCurrent(r,{identityHold:hold,staleCriteria:stale});
    const stage=current.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':current.decision==='REPAIR'?'REPAIR':e.technical_check==='REVALIDATE_CHECK'||stale.length?'REVALIDATE':current.decision;
-   const affected=stage==='RESOLVE_BLOCKERS'?['G']:stage==='REPAIR'?current.insufficient:stage==='REVALIDATE'?[...new Set([...stale,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])]:current.pending;
+   const affected=stage==='RESOLVE_BLOCKERS'?['G']:stage==='REPAIR'?current.insufficient:stage==='REVALIDATE'?stale:current.pending;
    return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:affected};
   }
   const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':r.decision==='SUBMIT_NATIVE_ADJUDICATION'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA';
