@@ -109,3 +109,25 @@ test('STEM-01/05 current native consumer preserves actual bank evidence and rout
  assert.ok(now.records.filter(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION').every(r=>r.pending.length===0&&r.criteria.B.oracle_status==='VERIFIED'));
  console.log('STEM_CURRENT_NATIVE_ROUTING '+JSON.stringify({inventory:now.inventory,routing_changes:now.routing_changes,admission_candidates:p.adm_operational.admission_candidates,new_pass:0}));
 });
+
+
+test('STEM-05/06: current batching cannot downgrade to legacy routing or replay a stale identity decision',()=>{
+ const bank=[q],i=index(bank),entry={...i.entries[0],reasons:['COSMETIC_REFRAME'],technical_check:'NOT_APPLICABLE_TO_PILOT'};
+ const rubric=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'individual fixture',evidence:[{source:'fixture'}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ const original={id:q.id,content_hash:entry.content_hash,criteria:rubric,semantic_status:'REVIEW',decision:'ADJUDICATE_IDENTITY_SIGNAL',pending:[],insufficient:[]};
+ const ready=routeCurrentDossier(entry,original);
+ const dispatch=(e,r,revision='7.11')=>simBatches({...i,entries:[e]},{authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,criteria_revision:revision,records:[r]},bank);
+ assert.equal(dispatch(entry,ready).batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
+ assert.equal(dispatch(entry,{...ready,decision:'ADJUDICATE_IDENTITY_SIGNAL'}).batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
+ const missing={...ready};delete missing.stale_criteria;
+ assert.throws(()=>dispatch(entry,missing),/incomplete current routing/);
+ assert.throws(()=>dispatch(entry,original),/incomplete current routing/);
+ assert.throws(()=>dispatch({...entry,technical_check:'REVALIDATE_CHECK'},ready),/omitted stale B/);
+ const staleEntry={...entry,technical_check:'REVALIDATE_CHECK'};
+ assert.deepEqual(dispatch(staleEntry,routeCurrentDossier(staleEntry,original)).batches[0].criteria,['B']);
+ const exact={...entry,reasons:['STIMULUS_COLLISION']};
+ assert.equal(dispatch(exact,ready).batches[0].stage,'RESOLVE_BLOCKERS');
+ const missingG={...ready,criteria:{...rubric,G:{status:'PARTIAL',score:null,evidence:[]}}};
+ assert.equal(dispatch(entry,missingG).batches[0].stage,'RESOLVE_BLOCKERS');
+ assert.equal(dispatch(entry,ready).new_pass,0);
+});

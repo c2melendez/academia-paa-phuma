@@ -62,10 +62,16 @@ export function simBatches(index,dossiers,bank){
   const scope=JSON.stringify([q.area,q.topic,q.subtopic,q.level]);
   // Only explicitly versioned criterion-level evidence uses current routing.
   // The legacy projection keeps its exact historic decisions.
-  if(r.criteria_revision==='7.11'&&Object.hasOwn(r,'stale_criteria')){
+  if(r.criteria_revision==='7.11'||dossiers.criteria_revision==='7.11'||Object.hasOwn(r,'stale_criteria')){
+   need(r.criteria_revision==='7.11'&&Object.hasOwn(r,'stale_criteria'),'incomplete current routing projection');
    const stale=r.stale_criteria;
    need(Array.isArray(stale)&&new Set(stale).size===stale.length&&stale.every(k=>criteria.includes(k)),'invalid current stale criteria');
-   const hold=e.reasons?.includes('STIMULUS_COLLISION')||r.decision==='ADJUDICATE_IDENTITY_SIGNAL';
+   need(e.technical_check!=='REVALIDATE_CHECK'||stale.includes('B'),'current routing omitted stale B');
+   need(Array.isArray(e.reasons),'invalid current identity reasons');
+   // Derive the hold from current evidence, never an obsolete decision label.
+   const assessed=decideCurrent(r,{staleCriteria:stale});
+   const hold=e.reasons.includes('STIMULUS_COLLISION')||
+    (e.reasons.includes('COSMETIC_REFRAME')&&assessed.pending.includes('G'));
    const current=decideCurrent(r,{identityHold:hold,staleCriteria:stale});
    const stage=current.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':current.decision==='REPAIR'?'REPAIR':e.technical_check==='REVALIDATE_CHECK'||stale.length?'REVALIDATE':current.decision;
    const affected=stage==='RESOLVE_BLOCKERS'?['G']:stage==='REPAIR'?current.insufficient:stage==='REVALIDATE'?[...new Set([...stale,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])]:current.pending;
