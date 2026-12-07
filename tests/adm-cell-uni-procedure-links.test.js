@@ -86,6 +86,14 @@ test('game PC is decision-specific, PF is not required and no full-item PASS is 
  const input={games,native,support,play_checkout:'9875ed6e2884e4be3fabff3fb6b4bd94a04579cb'};
  const r=reviewOperationsGameV111Parity(input);assert.equal(r.inventory,450);assert.equal(r.focal_ids,30);assert.equal(r.unreviewed_ids,420);assert.equal(r.basic_intermediate_claims,45);assert.equal(r.all_classification_decisions_linked,15);assert.equal(r.full_item_pc,0);assert.equal(r.pf,'NOT_APPLICABLE_GAMES');assert.equal(r.new_pass,0);
  assert.throws(()=>reviewOperationsGameV111Parity({...input,support:support.slice(1)}),/missing game procedure support/);
+ const unknownGame=structuredClone(games);
+ unknownGame[0].id='absent-from-native-inventory';
+ delete unknownGame[0].hash;
+ assert.throws(()=>reviewOperationsGameV111Parity({...input,games:unknownGame}),/native game identity mismatch/);
+ const unsigned=native.map((row,i)=>i===0?{id:row.id}:row);
+ const noHash=structuredClone(games);
+ delete noHash[0].hash;
+ assert.throws(()=>reviewOperationsGameV111Parity({...input,games:noHash,native:unsigned}),/native game identity mismatch/);
  const stale=structuredClone(games);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewOperationsGameV111Parity({...input,games:stale}),/native game identity mismatch/);
  const missing=structuredClone(games);missing.find(q=>q.level==='principiante'&&q.decisions.length).decisions.pop();assert.throws(()=>reviewOperationsGameV111Parity({...input,games:missing}));
  const wrongSupport=support.map(n=>n.id==='A2'?{...n,objective_ids:['OP-04']}:n);assert.throws(()=>reviewOperationsGameV111Parity({...input,support:wrongSupport}),/game support objective mismatch/);
