@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 066ae36180efd4e90f47067310f645e6501862fb
+          ref: 486d383b1f3ffc8025ff4a7b67075339767c859c
           path: play-reference
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
@@ -36,7 +36,7 @@ jobs:
           test "$(git hash-object .github/workflows/r54-bilateral.yml)" = c48697f8c59b10a0119cf10483f28a31d103e3f0
           cp scripts/adm-operations-r5-play-export.mjs scripts/adm-cell-r246-play-export.mjs scripts/adm-uni-successors-bilateral.mjs play-reference/scripts/
           cd play-reference
-          test "$(git rev-parse HEAD)" = 066ae36180efd4e90f47067310f645e6501862fb
+          test "$(git rev-parse HEAD)" = 486d383b1f3ffc8025ff4a7b67075339767c859c
           bun install --frozen-lockfile
           node --import ./scripts/ts-resolve.mjs scripts/adm-operations-r5-play-export.mjs > ../uni-r5-current.json
           ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../uni-r3-current.json
