@@ -1,0 +1,136 @@
+{
+  "authority": "EXECUTED_CELL_UNI_CURRENT_STUDY_H_CONTINUATION_NO_PASS",
+  "run": 47727284813,
+  "job": 146328355414,
+  "head": "dd671e43bb9a4da5feed5355c19f8e4666524632",
+  "checkout": "83ee586307eedb09eae0c35a0b710cc93a83ed48",
+  "conclusion": "success",
+  "artifact": 16019978149,
+  "artifact_digest": "sha256:020f9be85c7f72650f47da52b075e83568bc080bd6b17f6823439b34a842b5cb",
+  "pins": {
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
+    "scripts/audit-cell-uni-current-browser.mjs": "dc6c9afddbc7b98c6ab94157820c41b073278cae",
+    ".github/workflows/adm-cell-uni-current-h.yml": "2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "content_hash": "d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "content_hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "content_hash": "fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "content_hash": "6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "summary": {
+    "ids": 6,
+    "response_paths": 24,
+    "correct": 6,
+    "distractor": 18,
+    "new_pass": 0
+  },
+  "fixture_only": true,
+  "publication_authorized": false,
+  "new_pass": 0,
+  "prior_receipt": "qa/certification/evidence/ADM-cell-uni-current-study-h-observed.json"
+}

@@ -1,0 +1,124 @@
+// Independent, identity-bound assisted review for the six new Study successors.
+ // Reopen A-F, never inherit predecessor scores. G and H remain separately gated.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {digest,fingerprint} from './incremental-index.mjs';
+import {projectCellUniCoverageRepairs} from './cell-uni-coverage-repairs.mjs';
+import {decideNativeDossier} from './native-dossier-gate.mjs';
+const source='qa/certification/cell-uni-current-study-dossiers.mjs';
+const sourceHash=createHash('sha256').update(readFileSync(new URL('../../'+source,import.meta.url))).digest('hex');
+const hPath='qa/certification/evidence/ADM-cell-uni-current-study-h-observed.json';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+export function recoverCurrentStudyH({projection=projectCellUniCoverageRepairs(),reader=read,receipt=JSON.parse(reader(hPath))}={}){
+ const r=receipt;assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_H_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.conclusion,r.artifact,r.artifact_digest],[47722978002,146314663959,'13f3081adb7d4e1f7d7e97890230b61b3ea459ce','2f7bf6f202c7c8b9fbf35b126d38c750fd93c13b','success',16018213471,'sha256:42b282c5fcae707380e83c687006611b73928b25775f5a696dd476a048e87b1e']);
+ assert.deepEqual(r.pins,{"src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/publish-r128.mjs":"efb7293096fb874ac3344c51197b2de48f170e54","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","scripts/audit-cell-study-repaired-browser.mjs":"d968f700686f993d9f972e411e525a61e75b3069"});
+ for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale browser dependency '+p);
+ assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
+ assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
+ const expected=new Map([...projection.changes,...projection.coverage_changes].map(q=>[q.id,q]));
+ const by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(expected.size,6);assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id),change=expected.get(x.id);assert.ok(q&&change);assert.equal(digest(q),change.content_hash);
+  assert.equal(x.bank_role,'estudio');assert.equal(x.level,q.level);assert.equal(x.correct_path,true);assert.equal(x.distractor_path,true);
+  assert.equal(x.fixture_only,true);assert.equal(x.semantic_status,'REVIEW');assert.equal(x.new_pass,0);
+  assert.deepEqual([...x.all_option_paths].sort(),[0,1,2,3]);assert.equal(x.all_option_paths[0],q.correct);
+  const current=x.content_hash===digest(q);
+  if(!current){assert.equal(x.id,'adm-estudio-celula-intermedio-002');assert.equal(x.content_hash,change.prior_candidate_hash);}
+  return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current,criterion:current?{status:'ASSESSED_SUFFICIENT',score:3,reason:'Ejecución real aislada en UI compilada de las cuatro respuestas, opciones, foco y retroalimentación; no acredita selector público ni publicación.',evidence:[{source_ref:hPath,source_sha256:sha(reader(hPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}:{status:'PARTIAL',score:null,reason:'El recibo corresponde a la versión anterior; no transferir H a la huella corregida.',evidence:[{source_ref:hPath,content_hash:digest(q),observed_content_hash:x.content_hash,run:r.run,artifact:r.artifact}]}};
+ });
+}
+const hContinuationPath='qa/certification/evidence/ADM-cell-uni-current-study-h-continuation.json';
+export function recoverCurrentStudyHContinuation({projection=projectCellUniCoverageRepairs(),reader=read,receipt=JSON.parse(reader(hContinuationPath))}={}){
+ const previous=recoverCurrentStudyH({projection,reader}),r=receipt;
+ assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_H_CONTINUATION_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.conclusion,r.artifact,r.artifact_digest],[47727284813,146328355414,'dd671e43bb9a4da5feed5355c19f8e4666524632','83ee586307eedb09eae0c35a0b710cc93a83ed48','success',16019978149,'sha256:020f9be85c7f72650f47da52b075e83568bc080bd6b17f6823439b34a842b5cb']);
+ assert.equal(r.prior_receipt,hPath);assert.deepEqual(r.pins,{"src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/publish-r128.mjs":"efb7293096fb874ac3344c51197b2de48f170e54","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","scripts/audit-cell-study-repaired-browser.mjs":"d968f700686f993d9f972e411e525a61e75b3069","scripts/audit-cell-uni-current-browser.mjs":"dc6c9afddbc7b98c6ab94157820c41b073278cae",".github/workflows/adm-cell-uni-current-h.yml":"2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430"});
+ for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale continuation browser dependency '+p);
+ assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
+ assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
+ const by=new Map(projection.rows.map(q=>[q.id,q])),prior=new Map(previous.map(q=>[q.id,q]));
+ assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id),p=prior.get(x.id);assert.ok(q&&p);
+  assert.equal(x.content_hash,digest(q),'stale continued H '+x.id);
+  assert.equal(x.bank_role,'estudio');assert.equal(x.level,q.level);assert.equal(x.correct_path,true);assert.equal(x.distractor_path,true);assert.equal(x.fixture_only,true);assert.equal(x.semantic_status,'REVIEW');assert.equal(x.new_pass,0);
+  assert.deepEqual([...x.all_option_paths].sort(),[0,1,2,3]);assert.equal(x.all_option_paths[0],q.correct);
+  if(p.current)return p;
+  assert.equal(x.id,'adm-estudio-celula-intermedio-002');assert.equal(x.content_hash,'5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765');
+  return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current:true,criterion:{status:'ASSESSED_SUFFICIENT',score:3,reason:'Nueva ejecución real aislada de las cuatro opciones de la identidad corregida; conserva los cinco recibos compatibles. No acredita publicación.',evidence:[{source_ref:hContinuationPath,source_sha256:sha(reader(hContinuationPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}};
+ });
+}
+const cases=[
+ ['basico-023','CE-03','basico','Modificar químicamente una proteína que ya se ha fabricado',
+  'La cadena polipeptídica ya existe; añadir una cadena de azúcares modifica su estructura química, sin demostrar cambio de destino.',
+  ['Fabricar por primera vez la cadena de aminoácidos','Copiar la información del ADN nuclear','Producir ATP mediante respiración aerobia'],
+  ['El registro comienza después de traducción.','No se describe replicación de ADN.','La incorporación de azúcares no demuestra producción respiratoria.'],
+  'Reconocer una función por una observación directa, no reconstruir la vía secretora.',
+  'Estructura y funciones celulares; proteínas ya sintetizadas.'],
+ ['intermedio-001','CE-01','intermedio','A muestra crecimiento individual sin aumento del número; B muestra proliferación aunque el volumen medio no aumente',
+  'En A el recuento y las identidades se conservan y aumenta volumen. En B 40/20=2 y se observan divisiones aunque el volumen medio final no cambie.',
+  ['A y B muestran proliferación porque aumenta alguna medida','Solo A prolifera porque sus células aumentan de volumen','B no puede mostrar proliferación mientras el volumen medio permanezca igual'],
+  ['El seguimiento descarta unidades nuevas en A.','La medida de volumen no sustituye el recuento y B registra divisiones.','La estabilidad de volumen medio es compatible con más unidades.'],
+  'Aplicar dos criterios observables a dos cultivos, distinguiendo cantidad y tamaño.',
+  'Teoría celular y división; no pretende identificar fases de mitosis o meiosis.'],
+ ['intermedio-002','CE-01','intermedio','La función del tejido depende de la actividad de sus células; conservar su organización no garantiza conservar su función',
+  'Número y organización permanecen constantes; fuerza y contracción disminuyen y se recuperan conjuntamente. Se respalda la dependencia de la función tisular respecto de actividad celular; no se infiere el mecanismo de coordinación.',
+  ['La fuerza disminuye porque desaparecen las células del fragmento','Una célula aislada puede realizar por sí sola toda la función del músculo','La organización conservada garantiza fuerza constante'],
+  ['El enunciado conserva el número celular.','No se observa un fragmento reemplazado por una célula aislada.','La fuerza varía con organización conservada.'],
+  'Interpretar intervención reversible y control estructural, sin inferir suficiencia de una célula.',
+  'Teoría celular, sistemas biológicos y tejidos animales.'],
+ ['intermedio-034','CE-03','intermedio','Las fracciones aportan ATP mediante procesos diferenciables; el ensayo no permite calcular su contribución dentro de la célula intacta',
+  'La inhibición selectiva afecta la producción medida en la fracción mitocondrial pero no en citosol. La separación muestra procesos distinguibles, no sus proporciones en la célula intacta.',
+  ['Todo ATP de las dos fracciones depende de la cadena respiratoria','La producción citosólica demuestra que allí hay mitocondrias intactas','Cada fracción aporta exactamente la mitad del ATP celular'],
+  ['El citosol conserva producción medida.','La glucólisis puede producir ATP sin mitocondrias.','No se proporcionan cantidades ni recuperación de fracciones.'],
+  'Aplicar contraste experimental y reconocer el límite de inferencia del modelo.',
+  'Estructura, funciones y obtención de energía celular.'],
+ ['intermedio-048','CE-03','intermedio','Medir por separado el aporte respiratorio mitocondrial y el aporte glucolítico antes y después del tratamiento, con condiciones comparables',
+  'Una disminución agregada no identifica una vía. Medir ambos aportes antes y después con condiciones comparables permite discriminar la alteración observada, sin atribuir causalidad molecular no medida.',
+  ['Medir únicamente el ATP total después del tratamiento','Medir solo la cantidad de ADN nuclear','Cambiar simultáneamente los sustratos y la temperatura de los cultivos'],
+  ['Un total posterior no separa aportes.','El ADN no mide el aporte de cada vía.','Cambiar otras condiciones impide atribuir diferencias a una sola variable.'],
+  'Elegir mediciones discriminantes ante dos hipótesis, no predecir un bloqueo ya identificado.',
+  'Funciones celulares y obtención de energía.'],
+ ['avanzado-026','CE-03','avanzado','El aporte mitocondrial es 48 en ambos; las otras vías aportan 12 en B, por lo que no son iguales entre cultivos',
+  'Con dos aportes medidos, 72−24=48 para A; la igualdad experimental fija 48 para B; 60−48=12. La diferencia de 12 está en las otras vías medidas, no en el aporte mitocondrial.',
+  ['El aporte mitocondrial es 36 en B porque el total es menor en 12','Las otras vías aportan 24 en ambos y el aporte mitocondrial también es igual','B carece de producción mitocondrial y sus 60 unidades provienen de otras vías'],
+  ['La igualdad medida excluye 36.','Dos sumandos iguales producirían totales iguales.','El aporte de B es 48, no cero.'],
+  'Reconstruir dos incógnitas mediante resta e igualdad, y descartar una explicación incompatible.',
+  'Funciones celulares y obtención de energía; cálculo sobre datos hipotéticos.']
+];
+export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs()}={}){
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(projection.rows.length,168);assert.equal(by.size,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current study dossier '+q.id);
+ const changes=[...canonical.changes,...canonical.coverage_changes],expected=new Map(changes.map(q=>[q.id,q.content_hash]));
+ assert.equal(expected.size,6);
+ const observedH=new Map(recoverCurrentStudyHContinuation({projection}).map(x=>[x.id,x]));
+ const records=cases.map(([suffix,objective,level,answer,reason,wrong,why,depth,curriculum])=>{
+  const id='adm-estudio-celula-'+suffix,q=by.get(id);assert.ok(q);
+  assert.equal(digest(q),expected.get(id));assert.equal(q.objective,objective);assert.equal(q.level,level);assert.equal(q.bankRole,'estudio');
+  assert.equal(q.anchorPrintedPage,7);assert.equal(q.options[q.correct],answer);assert.equal(q.options.filter(o=>o===answer).length,1);
+  assert.deepEqual(q.options.filter((_,i)=>i!==q.correct).sort(),[...wrong].sort());
+  assert.equal(new Set(q.options).size,4);assert.equal(Object.keys(q.optionExplanations).length,4);
+  const distractors=wrong.map((option,i)=>{const index=q.options.indexOf(option);assert.ok(index>=0&&index!==q.correct&&q.optionExplanations[index].trim());return {index,reason:why[i]};});
+  const ev={source_ref:source,source_sha256:sourceHash,content_hash:digest(q),check_hash:fingerprint(q),authority:'ASSISTED_CURRENT_STUDY_REVIEW_NO_PASS'};
+  const assessed=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ev],...extra});
+  const partial=(reason)=>({status:'PARTIAL',score:null,reason,evidence:[ev]});
+  const criteria={A:assessed('CE '+objective+'; Guía PRE-U UNAH 2026, p. física 8 / impresa 7: '+curriculum),
+   B:assessed(reason,{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_ASSISTED_DISCIPLINARY_REASONING',distractors}),
+   C:assessed(why.join(' ')),
+   D:assessed('Se contrastaron las cuatro opciones exactas con los datos del estímulo; la opción sustentada es única.'),
+   E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
+   F:assessed(depth+' Calibración cualitativa, no empírica.'),
+   G:partial('El cotejo bilateral no sustituye adjudicación material integral y admisión.'),
+   H:observedH.get(id).criterion};
+  const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
+  return {...dossier,...decideNativeDossier(dossier)};
+ });
+ assert.deepEqual(records.map(x=>x.id).sort(),[...expected.keys()].sort());
+ return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,new_pass:0},publication_authorized:false};
+}
