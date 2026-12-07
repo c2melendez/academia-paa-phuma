@@ -1,0 +1,91 @@
+{
+  "authority": "EXECUTED_CELL_UNI_CURRENT_STUDY_G_SCREEN_NO_PASS",
+  "run": 47752007531,
+  "job": 146406771277,
+  "head": "90e14a9842a25e38bfdfe64dd4e4c7ec8ae485c8",
+  "checkout": "33ad98a48ab5d69d58aad21b8bf16982403fb689",
+  "play_checkout": "faea731f2fa24ad86b0afb92a79e708bffac5615",
+  "conclusion": "success",
+  "artifact": 16030843346,
+  "artifact_digest": "sha256:5e8a913b7112db6afcab2119320e7eeb1a6d13691aa6b1d1b1dd7585171472e4",
+  "observed_pins": {
+    "scripts/adm-uni-successors-bilateral.mjs": "d0d480771160d721788964e0ab8abd8f3ac180d2",
+    ".github/workflows/adm-uni-successor-bilateral.yml": "69c152dc4d0444ecac3f852938c4945d24470a66"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-03",
+      "level": "basico",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-01",
+      "level": "intermedio",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-01",
+      "level": "intermedio",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "hash": "d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-03",
+      "level": "intermedio",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "hash": "fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-03",
+      "level": "intermedio",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "hash": "6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848",
+      "role": "STUDY_CANDIDATE",
+      "objective": "CE-03",
+      "level": "avanzado",
+      "compared": 697,
+      "individual_play_peers": 450,
+      "signals": [],
+      "decision": "REVIEW_MATERIAL",
+      "new_pass": 0
+    }
+  ],
+  "scope": "Historical lexical/exact and structural screen; identity of focal successor checked, freshness of every peer and full material adjudication not asserted.",
+  "new_pass": 0
+}
