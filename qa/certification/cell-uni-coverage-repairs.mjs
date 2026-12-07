@@ -73,9 +73,15 @@ export function projectCellUniCoverageRepairs({projection=projectCellUniLocalRep
   assert.equal(q.bankRole,'estudio');assert.equal(q.objective,s.objective);assert.equal(q.level,s.level);assert.match(q.prompt,s.predecessor);
   const options=s.wrong.map(x=>x[0]);options.splice(q.correct,0,s.answer);
   const feedback=new Map(s.wrong);assert.equal(new Set(options).size,4);
-  const successor={...q,familyId:s.family,prompt:s.prompt,options,explanation:s.explanation,wrongExplanation:s.explanation,optionExplanations:Object.fromEntries(options.map((o,i)=>[i,o===s.answer?s.explanation:feedback.get(o)+' '+s.explanation])),bankVersion:q.bankVersion+1,variationClass:'REPAIRED_CANDIDATE'};
+  const successor={...q,familyId:s.family,prompt:s.prompt,options,explanation:s.explanation,wrongExplanation:s.explanation,optionExplanations:Object.fromEntries(options.map((o,i)=>[i,o===s.answer?s.explanation:feedback.get(o)+' '+s.explanation])),bankVersion:q.bankVersion+(q.id.endsWith('intermedio-002')?2:1),variationClass:'REPAIRED_CANDIDATE'};
   assert.equal(successor.candidateOnly,true);assert.equal(successor.semantic_status,'REVIEW');assert.notEqual(stimulusKey(q),stimulusKey(successor));
-  changes.push({id:q.id,node:s.node,predecessor_hash:digest(q),content_hash:digest(successor),previous_family:q.familyId,family:successor.familyId,reason:s.reason,invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0});
+  let prior_candidate_hash;
+  if(q.id.endsWith('intermedio-002')){
+   const priorOptions=[...options];priorOptions[q.correct]='La función del tejido depende de la actividad coordinada de sus células; conservar su organización no garantiza conservar su función';
+   prior_candidate_hash=digest({...successor,options:priorOptions,bankVersion:q.bankVersion+1});
+   assert.equal(prior_candidate_hash,'f26f026127cee40923d3ecd6bd66ff044d733f4318f581c0165bc026df02dbfe','muscle predecessor identity changed');
+  }
+  changes.push({...(prior_candidate_hash?{prior_candidate_hash}:{}),id:q.id,node:s.node,predecessor_hash:digest(q),content_hash:digest(successor),previous_family:q.familyId,family:successor.familyId,reason:s.reason,invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0});
   return successor;
  });
  assert.equal(changes.length,specs.length);assert.equal(rows.filter(q=>digest(q)!==digest(by.get(q.id))).length,specs.length);

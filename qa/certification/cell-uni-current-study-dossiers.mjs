@@ -8,6 +8,30 @@ import {projectCellUniCoverageRepairs} from './cell-uni-coverage-repairs.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
 const source='qa/certification/cell-uni-current-study-dossiers.mjs';
 const sourceHash=createHash('sha256').update(readFileSync(new URL('../../'+source,import.meta.url))).digest('hex');
+const hPath='qa/certification/evidence/ADM-cell-uni-current-study-h-observed.json';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+export function recoverCurrentStudyH({projection=projectCellUniCoverageRepairs(),reader=read,receipt=JSON.parse(reader(hPath))}={}){
+ const r=receipt;assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_H_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.conclusion,r.artifact,r.artifact_digest],[47722978002,146314663959,'13f3081adb7d4e1f7d7e97890230b61b3ea459ce','2f7bf6f202c7c8b9fbf35b126d38c750fd93c13b','success',16018213471,'sha256:42b282c5fcae707380e83c687006611b73928b25775f5a696dd476a048e87b1e']);
+ assert.deepEqual(r.pins,{"src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/publish-r128.mjs":"efb7293096fb874ac3344c51197b2de48f170e54","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","scripts/audit-cell-study-repaired-browser.mjs":"d968f700686f993d9f972e411e525a61e75b3069"});
+ for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale browser dependency '+p);
+ assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
+ assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
+ const expected=new Map([...projection.changes,...projection.coverage_changes].map(q=>[q.id,q]));
+ const by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(expected.size,6);assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id),change=expected.get(x.id);assert.ok(q&&change);assert.equal(digest(q),change.content_hash);
+  assert.equal(x.bank_role,'estudio');assert.equal(x.level,q.level);assert.equal(x.correct_path,true);assert.equal(x.distractor_path,true);
+  assert.equal(x.fixture_only,true);assert.equal(x.semantic_status,'REVIEW');assert.equal(x.new_pass,0);
+  assert.deepEqual([...x.all_option_paths].sort(),[0,1,2,3]);assert.equal(x.all_option_paths[0],q.correct);
+  const current=x.content_hash===digest(q);
+  if(!current){assert.equal(x.id,'adm-estudio-celula-intermedio-002');assert.equal(x.content_hash,change.prior_candidate_hash);}
+  return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current,criterion:current?{status:'ASSESSED_SUFFICIENT',score:3,reason:'Ejecución real aislada en UI compilada de las cuatro respuestas, opciones, foco y retroalimentación; no acredita selector público ni publicación.',evidence:[{source_ref:hPath,source_sha256:sha(reader(hPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}:{status:'PARTIAL',score:null,reason:'El recibo corresponde a la versión anterior; no transferir H a la huella corregida.',evidence:[{source_ref:hPath,content_hash:digest(q),observed_content_hash:x.content_hash,run:r.run,artifact:r.artifact}]}};
+ });
+}
 const cases=[
  ['basico-023','CE-03','basico','Modificar químicamente una proteína que ya se ha fabricado',
   'La cadena polipeptídica ya existe; añadir una cadena de azúcares modifica su estructura química, sin demostrar cambio de destino.',
@@ -52,6 +76,7 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current study dossier '+q.id);
  const changes=[...canonical.changes,...canonical.coverage_changes],expected=new Map(changes.map(q=>[q.id,q.content_hash]));
  assert.equal(expected.size,6);
+ const observedH=new Map(recoverCurrentStudyH({projection}).map(x=>[x.id,x]));
  const records=cases.map(([suffix,objective,level,answer,reason,wrong,why,depth,curriculum])=>{
   const id='adm-estudio-celula-'+suffix,q=by.get(id);assert.ok(q);
   assert.equal(digest(q),expected.get(id));assert.equal(q.objective,objective);assert.equal(q.level,level);assert.equal(q.bankRole,'estudio');
@@ -69,10 +94,10 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
    E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
    F:assessed(depth+' Calibración cualitativa, no empírica.'),
    G:partial('El cotejo bilateral no sustituye adjudicación material integral y admisión.'),
-   H:partial('Requiere recibo de ejecución actual de las cuatro opciones con esta misma huella.')};
+   H:observedH.get(id).criterion};
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
  });
  assert.deepEqual(records.map(x=>x.id).sort(),[...expected.keys()].sort());
- return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:6,new_pass:0},publication_authorized:false};
+ return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,new_pass:0},publication_authorized:false};
 }
