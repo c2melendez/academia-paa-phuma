@@ -6,6 +6,7 @@ const sid=s=>'adm-estudio-celula-'+s,eid=s=>'adm-simulacro-celula-'+s;
 // Each anchor describes the actual stimulus, not merely the objective label.
 // Keep the rationale and the limit of the shared procedure explicit.
 const specs=[
+ ['CE-03','CE-03','study','basico-023',/proteína ya fabricada pasa por el aparato de Golgi.*cadena de azúcares/,'Distinguir modificación de una proteína existente de síntesis y clasificación.','El ejemplo resuelto de CE-03 diferencia fabricar, modificar y transportar; Estudio reconoce la modificación observada, sin anticipar el destino de una carga reservada.','PROCEDURE_REVIEW'],
  ['CE-A1','CE-01','study','avanzado-003',/ausencia de citoplasma y ribosomas propios/,'Distinguir organización celular y dependencia de hospedero.','Integra dos observaciones, sin copiar la pregunta guiada sobre una partícula.'],
  ['CE-A2','CE-02','study','intermedio-011',/A contiene cromatina encerrada por doble membrana/,'Clasificar a partir de evidencia nuclear, no solo rasgos compartidos.','El caso compara evidencia cromosómica y ribosomas; exige identificar cuál modelo queda respaldado.'],
  ['CE-A3','CE-03','study','intermedio-046',/inactiva un componente que une aminoácidos/,'Relacionar maquinaria de traducción con su efecto directo.','El estímulo describe la función sin nombrar el organelo; se conserva el principio y se revisa la materialidad.'],
@@ -37,9 +38,34 @@ export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),n
   if(!item||item.objective!==objective||!anchor.test(item.prompt)){
    unmatched.push({node,expected_id:role==='study'?sid(suffix):eid(suffix),reason:'CURRENT_STIMULUS_ANCHOR_NOT_VERIFIED'});continue;
   }
-  if(nodes)assert.ok(nodes.some(n=>n.id===node&&n.objective_ids.includes(objective)),'missing native Repaso node '+node);
+  if(nodes){
+   const n=nodes.find(n=>n.id===node&&n.objective_ids.includes(objective));assert.ok(n,'missing native Repaso node '+node);
+   if(node==='CE-03')assert.ok(n.worked_example_hash&&/^[a-f0-9]{64}$/.test(n.worked_example_hash),'missing native CE-03 worked support');
+  }
   records.push({node,id:item.id,content_hash:digest(item),objective,family:item.familyId,level:item.level,role:item.bankRole,procedure,limit,status,new_pass:0});
  }
- const gaps=unmatched.filter(q=>['CE-R2-APP-0','CE-T6-R4'].includes(q.node));
+ const gaps=unmatched.filter(q=>['CE-03','CE-R2-APP-0','CE-T6-R4'].includes(q.node));
+ assert.equal(new Set(records.map(q=>q.node+'|'+q.id)).size,records.length,'duplicate procedure association');
  return {authority:'CELL_NATIVE_PROCEDURE_ASSOCIATIONS_NO_PASS',records,unmatched,gaps,new_pass:0,c09:'REVIEW'};
+}
+
+// Diagnose both directions: a node may be covered while individual native families
+// remain unlinked. Preserve exact IDs, do not infer a procedural link from depth or topic.
+export function summarizeCellProcedureCoverage(forward,links){
+ const by=new Map(forward.map(q=>[q.id,q]));assert.equal(by.size,forward.length,'duplicate forward identity');
+ const linked=new Set();
+ for(const p of links){
+  const q=by.get(p.id);assert.ok(q&&q.hash===p.content_hash,'stale procedure association '+p.id);
+  assert.equal(q.role,p.role);assert.equal(q.family,p.family);assert.equal(q.level,p.level);
+  assert.ok(q.objective_ids.includes(p.objective));
+  if(p.status==='PROCEDURE_REVIEW')linked.add(q.id);
+ }
+ const buckets=new Map();
+ for(const q of forward){
+  assert.ok(typeof q.family==='string'&&q.family&&typeof q.level==='string'&&q.level);
+  const key=JSON.stringify([q.role,q.family,q.level,q.mode??null]);
+  if(!buckets.has(key))buckets.set(key,{role:q.role,family:q.family,level:q.level,mode:q.mode??null,ids:[],linked_ids:[],unlinked_ids:[]});
+  const b=buckets.get(key);b.ids.push(q.id);(linked.has(q.id)?b.linked_ids:b.unlinked_ids).push(q.id);
+ }
+ return {linked:linked.size,total:forward.length,unlinked_ids:forward.filter(q=>!linked.has(q.id)).map(q=>q.id),buckets:[...buckets.values()],authority:'PROCEDURE_ASSOCIATION_DIAGNOSTIC_NO_PASS',c09:'REVIEW',new_pass:0};
 }
