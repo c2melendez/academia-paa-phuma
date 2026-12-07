@@ -69,3 +69,21 @@ test('DEP-04: a non-text reason cannot satisfy any native criterion',()=>{
   }
  }
 });
+
+
+test('STEM-05: native segment reader preserves both reviewed identity contracts and rejects malformed records',()=>{
+ for(const [scope,role] of [['MAT-ARIT-01','estudio'],['MAT-ARIT-01','simulacro'],['NATURALES-01','simulacro']]){
+  const path='qa/certification/evidence/ADM-'+scope+'-'+role+'-native-admissions.json';
+  const valid=readNativeAdmissionSegment(scope,role);
+  assert.ok(valid.records.length>0);
+  assert.throws(()=>readNativeAdmissionSegment([scope],role),/Invalid segment scope/);
+  for(const mutate of [
+   r=>r.id=null,r=>r.id=' ',r=>r.oracle_status='INCONCLUSIVE',r=>r.decision='PASS_SEMANTIC',
+   r=>{const k=Object.hasOwn(r,'reviewed_visible_hash')?'reviewed_visible_hash':'reviewed_content_hash';r[k]=[r[k]];},
+   r=>{delete r.reviewed_visible_hash;delete r.reviewed_content_hash;}
+  ]){
+   const altered=structuredClone(valid);mutate(altered.records[0]);
+   assert.throws(()=>readNativeAdmissionSegment(scope,role,p=>p===path?Buffer.from(JSON.stringify(altered)):readFileSync(p)),/Invalid native segment/);
+  }
+ }
+});
