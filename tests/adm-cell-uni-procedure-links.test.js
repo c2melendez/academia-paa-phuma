@@ -40,7 +40,7 @@ test('v1.11 requires an exact content and taught bridge witness per focal ID; fo
  const specs=[['modification','CE-03','foundation'],['growth','CE-01','rule'],['tissue','CE-01','rule'],['fraction','CE-03','rule'],['separate','CE-03','rule'],['balance','CE-03','example']];
  const support=specs.map(([id,objective,key])=>({id,objective,bridge_id:objective+'-UNI-'+key,hash:'a'.repeat(64)}));
  const delta=support.map(x=>({id:x.bridge_id,objective:x.objective,hash:x.hash}));
- const input={projection,links,support,delta,play_checkout:'f59e3e9c15eca7a36662b4447009d7dc54c87831'};
+ const input={projection,links,support,delta,play_checkout:'066ae36180efd4e90f47067310f645e6501862fb'};
  const r=reviewCellV111Parity(input);assert.equal(r.pc_candidate_support,6);assert.equal(r.pf_analogue,3);assert.equal(r.pf_depth_review,3);assert.equal(r.new_pass,0);assert.equal(r.c09,'REVIEW');
  assert.ok(r.records.every(x=>x.pc.status==='CANDIDATE_SUPPORT_REVIEW'&&x.pf.physical_page===x.pf.printed_page+1));
  const stale=structuredClone(support);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewCellV111Parity({...input,support:stale}),/stale taught support/);
@@ -48,14 +48,29 @@ test('v1.11 requires an exact content and taught bridge witness per focal ID; fo
  assert.throws(()=>reviewCellV111Parity({...input,play_checkout:'0'.repeat(40)}));
 });
 
-test('v1.11 reserved Operations: 24 exact cases, two procedure gaps and four form depth reviews, no PASS',async()=>{
+test('v1.11 reserved Operations: 24 exact cases, repaired divisor support and four form depth reviews, no PASS',async()=>{
  const {reviewOperationsV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const {operationsExamCandidates}=await import('../data/operationsExamCandidates.js');
  const by=new Map();const entries=[["OP-01","A11","A12"],["OP-01","A3","A2"],["OP-02","A1","A18"],["OP-02","A7","A19"],["OP-03","A5","A14"],["OP-03","A16","A23-R5"],["OP-04","A6","A9"],["OP-04","A20","A12"],["OP-01","A13","A11"],["OP-01","A3","A13"],["OP-02","A18","A19"],["OP-02","A19","A7"],["OP-03","A14","A5"],["OP-03","A25-R5","A16"],["OP-04","A6","A9"],["OP-04","A9","A20"],["OP-01","A13","A3"],["OP-01","A13","A12"],["OP-02","A18","A7"],["OP-02","A19","A18"],["OP-03","A8","A14"],["OP-03","A25-R5","A23-R5"],["OP-04","A6","A9"],["OP-04","A20","A9"]];
  for(const [objective,...ids] of entries)for(const id of ids){const n=by.get(id)??{id,objective_ids:[],hash:'a'.repeat(64)};if(!n.objective_ids.includes(objective))n.objective_ids.push(objective);by.set(id,n);}
- const input={bank:operationsExamCandidates,support:[...by.values()],play_checkout:'f59e3e9c15eca7a36662b4447009d7dc54c87831'};
- const r=reviewOperationsV111Parity(input);assert.equal(r.records.length,24);assert.equal(r.pc_candidate_support,22);assert.equal(r.pc_gap,2);assert.equal(r.pf_analogue,20);assert.equal(r.pf_depth_review,4);assert.equal(r.new_pass,0);
+ by.set('OP-03-UNI-inverse-divisor',{id:'OP-03-UNI-inverse-divisor',objective_ids:['OP-03'],hash:'b'.repeat(64)});
+ const input={bank:operationsExamCandidates,support:[...by.values()],play_checkout:'066ae36180efd4e90f47067310f645e6501862fb'};
+ const r=reviewOperationsV111Parity(input);assert.equal(r.records.length,24);assert.equal(r.pc_candidate_support,24);assert.equal(r.pc_gap,0);assert.equal(r.pf_analogue,20);assert.equal(r.pf_depth_review,4);assert.equal(r.new_pass,0);
  const stale=structuredClone(input.bank);stale[0].prompt+=' alterado';assert.throws(()=>reviewOperationsV111Parity({...input,bank:stale}),/stale reserved stimulus/);
  assert.throws(()=>reviewOperationsV111Parity({...input,support:input.support.filter(x=>x.id!=='A11')}),/missing native taught node/);
+ assert.throws(()=>reviewOperationsV111Parity({...input,support:input.support.filter(x=>x.id!=='OP-03-UNI-inverse-divisor')}),/missing native inverse divisor support/);
  const options=structuredClone(input.bank);options[0].options.reverse();assert.throws(()=>reviewOperationsV111Parity({...input,bank:options}),/stale reserved alternatives/);
+});
+
+test('v1.11 150 Study rows use visible reconstruction, family level and native nodes without automatic PASS',async()=>{
+ const {reviewOperationsStudyV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const {prepareStudyC09Publication}=await import('../qa/certification/operations-study-c09-admission.mjs');
+ const bank=prepareStudyC09Publication().bank;
+ const groups={'OP-01':['A1','A11','A12','A2','A3','A13'],'OP-02':['A4','A10','A17','A19'],'OP-03':['A5','A14','A16','A21-R5','A23-R5'],'OP-04':['A6','A9','A20']};
+ const support=Object.entries(groups).flatMap(([objective,ids])=>ids.map(id=>({id,objective_ids:[objective],hash:'a'.repeat(64)})));
+ const input={bank,support,play_checkout:'066ae36180efd4e90f47067310f645e6501862fb'};
+ const r=reviewOperationsStudyV111Parity(input);assert.equal(r.records.length,150);assert.equal(r.families,24);assert.equal(r.pf_analogue,135);assert.equal(r.pf_depth_review,15);assert.equal(r.new_pass,0);assert.equal(r.c09,'REVIEW');
+ const stale=structuredClone(bank);stale[0].correct=(stale[0].correct+1)%4;assert.throws(()=>reviewOperationsStudyV111Parity({...input,bank:stale}),/visible oracle mismatch/);
+ const wrong=structuredClone(bank);wrong[0].familyId='r128-division';assert.throws(()=>reviewOperationsStudyV111Parity({...input,bank:wrong}),/unmapped Study expression/);
+ assert.throws(()=>reviewOperationsStudyV111Parity({...input,support:support.filter(x=>x.id!=='A1')}),/missing native Study node/);
 });
