@@ -69,3 +69,37 @@ export function summarizeCellProcedureCoverage(forward,links){
  }
  return {linked:linked.size,total:forward.length,unlinked_ids:forward.filter(q=>!linked.has(q.id)).map(q=>q.id),buckets:[...buckets.values()],authority:'PROCEDURE_ASSOCIATION_DIAGNOSTIC_NO_PASS',c09:'REVIEW',new_pass:0};
 }
+
+// v1.11: focal review of actual conceptual requirements and official form
+// analogues, not a new gate or a decision on historical A/H receipts.
+// Source inspected: GUIA-PRE-U-UNAH-2026.pdf, sha256 below, printed pages 4,7,27,28,74.
+// Each comparison specifies what matches and what is not established.
+const phumaGuide={name:'GUIA-PRE-U-UNAH-2026.pdf',sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',curriculum_printed_page:7,format_printed_page:4};
+const focalParity=[
+ ['basico-023','modification','CE-03',27,'Biología ejemplo 1','Caso breve que identifica el mecanismo biológico de una observación; cuatro alternativas categóricas. El tema concreto no es el del ejemplo.','FORM_ANALOGUE_REVIEW'],
+ ['intermedio-001','growth','CE-01',27,'Biología ejemplo 1','Contexto experimental y selección de una interpretación; dos registros y dos variables incrementan la carga respecto del ejemplo.','FORM_ANALOGUE_REVIEW'],
+ ['intermedio-002','tissue','CE-01',27,'Biología ejemplo 1','Interpretar relación biológica respaldada por observaciones; recuperación y control estructural añaden condiciones.','FORM_ANALOGUE_REVIEW'],
+ ['intermedio-034','fraction','CE-03',28,'Biología ejemplo 2','Situación experimental e interpretación de mediciones; el ejemplo identifica una variable, no evalúa el límite de extrapolación de fracciones.','FORM_DEPTH_REVIEW'],
+ ['intermedio-048','separate','CE-03',28,'Biología ejemplo 2','Selección única sobre variables de un ensayo; elegir mediciones discriminantes excede la identificación directa del ejemplo.','FORM_DEPTH_REVIEW'],
+ ['avanzado-026','balance','CE-03',74,'Ciencias Naturales práctica 99','Integra datos para una conclusión en selección única; la práctica 99 combina información conceptual, no reconstruye dos cantidades de ATP. No demuestra por sí sola esta carga numérica.','FORM_DEPTH_REVIEW']
+];
+export function reviewCellV111Parity({projection=projectCellUniCoverageRepairs(),links,support,delta,play_checkout}){
+ assert.equal(play_checkout,'f59e3e9c15eca7a36662b4447009d7dc54c87831');
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(by.size,168);assert.equal(projection.rows.length,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale PC/PF identity '+q.id);
+ assert.equal(support.length,6);assert.equal(new Set(support.map(q=>q.id)).size,6);
+ const changes=new Map([...canonical.changes,...canonical.coverage_changes].map(q=>[q.id,q.content_hash]));
+ const records=focalParity.map(([suffix,feature,objective,page,example,comparison,status])=>{
+  const id=sid(suffix),q=by.get(id),h=digest(q);assert.equal(h,changes.get(id));assert.equal(q.objective,objective);assert.equal(q.bankRole,'estudio');
+  assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);
+  const p=links.find(l=>l.id===id&&l.content_hash===h&&l.objective===objective&&l.status==='PROCEDURE_REVIEW');
+  assert.ok(p,'missing procedure link '+id);assert.equal(p.level,q.level);assert.equal(p.family,q.familyId);
+  const witness=support.find(x=>x.id===feature);assert.ok(witness&&witness.objective===objective,'missing taught support '+feature);
+  const d=delta.find(x=>x.id===witness.bridge_id&&x.objective===objective);
+  assert.ok(d&&d.hash===witness.hash&&/^[a-f0-9]{64}$/.test(witness.hash),'stale taught support '+feature);
+  return {id,content_hash:h,objective,family:q.familyId,level:q.level,role:q.bankRole,pc:{status:'CANDIDATE_SUPPORT_REVIEW',node:p.node,procedure:p.procedure,bridge_id:witness.bridge_id,bridge_hash:witness.hash,play_checkout},pf:{status,source:phumaGuide,printed_page:page,physical_page:page+1,example,comparison},new_pass:0};
+ });
+ assert.equal(records.length,changes.size);
+ return {authority:'CELL_V111_FOCAL_PC_PF_REVIEW_NO_PASS',records,pc_candidate_support:records.length,pf_analogue:records.filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,pf_depth_review:records.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,c09:'REVIEW',new_pass:0};
+}
