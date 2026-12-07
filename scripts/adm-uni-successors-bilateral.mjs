@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='066ae36180efd4e90f47067310f645e6501862fb';
+const expectedPlay='486d383b1f3ffc8025ff4a7b67075339767c859c';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -66,6 +66,32 @@ if(mode==='--export'){
  assert.match(inverseRule,/verifica que el divisor obtenido no sea cero/);
  assert.match(inverseExample,/56 ÷ \(6 \+ 2\) = 7/);assert.match(inverseExample,/Si el cociente es cero, no uses esa división inversa/);
  opSupport.push({id:'OP-03-UNI-inverse-divisor',objective_ids:['OP-03'],hash:sha(JSON.stringify([inverseRule,inverseExample]))});
+ const identityFoundation=str(op3.get('foundation'));
+ assert.match(identityFoundation,/Una identidad conserva el mismo valor para cualquier número permitido/);
+ assert.match(inverseRule,/Probar un solo número no demuestra una identidad/);
+ assert.match(inverseExample,/basta probar □ = 0 para detectar el error/);
+ opSupport.push({id:'OP-03-UNI-identity',objective_ids:['OP-03'],hash:sha(JSON.stringify([identityFoundation,inverseRule,inverseExample]))});
+ const {mathM3R197CandidatePool}=await import('../src/lib/math-m3.ts');
+ const {MATH_LEVELS,MATH_MODES}=await import('../src/lib/math-m1.ts');
+ const {R123_IDS}=await import('../src/lib/math-operations-r123-candidate.ts');
+ const {R119_IDS}=await import('../src/lib/math-operations-r119-candidate.ts');
+ const priorOp=new Map(r5.rows.filter(q=>q.kind==='PLAY').map(q=>[q.id,q.hash]));
+ const opGames=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3R197CandidatePool('Aritmética','Operaciones',level,mode).map(q=>{
+  const hash=sha(JSON.stringify(q));assert.equal(priorOp.get(q.id),hash,'native game drift '+q.id);
+  assert.equal(q.level,level);assert.equal(q.mode,mode);assert.ok(q.family);
+  const decisions=[];
+  if(R123_IDS.includes(q.id)){
+   const claims=q.assertions.filter(a=>a.text.includes(' equivale para todo entero □ a '));
+   if(claims.length){assert.equal(claims.length,1);assert.equal(level,'avanzado');assert.equal(mode,'clasificar');assert.match(claims[0].text,/^En otro cálculo, la expresión .+ equivale para todo entero □ a .+\.$/);
+    decisions.push({kind:'UNIVERSAL_EQUIVALENCE_ASSERTION',hash:sha(claims[0].text),node:'OP-03-UNI-identity'});}
+  }
+  if(R119_IDS.includes(q.id)){
+   assert.equal(level,'avanzado');assert.match(q.prompt,/^Completa .+\. El mismo entero sustituye ambos cuadros\. ¿Cuál es\?$/);
+   decisions.push({kind:'EQUATION_PRIMARY_PROMPT',hash:sha(q.prompt),node:'A23-R5'});
+  }
+  return {id:q.id,hash,level,mode,family:q.family,operation:q.operation??null,decisions};
+ })));
+ assert.equal(opGames.length,450);assert.equal(new Set(opGames.map(q=>q.id)).size,450);
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
@@ -155,7 +181,7 @@ if(mode==='--export'){
  assert.equal(pc_support.length,6);
  const nativeCell={pc_support,games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts','src/lib/rdg/cell-review-r3.ts'].map(p=>[p,sha(readFileSync(p))]))};
 
- writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,opSupport,new_pass:0},null,2)+'\n');
+ writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,opSupport,opGames,new_pass:0},null,2)+'\n');
 }else if(mode==='--compare'){
  const [input,out]=args,exp=read(input);
  const {compareFields}=await import('./adm-operations-c09-current.mjs');
@@ -171,13 +197,15 @@ if(mode==='--export'){
  assert.equal(exp.delta.length,33);assert.equal(new Set(exp.delta.map(x=>x.id)).size,33);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
  const studyOperations=prepareStudyC09Publication().bank,opStudy=studyOperations.map(q=>projected(q,'STUDY')),reservedOperations=prepareExclusivePublication().bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
- const {reviewOperationsV111Parity,reviewOperationsStudyV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const {reviewOperationsV111Parity,reviewOperationsStudyV111Parity,reviewOperationsGameV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const operationsParity=reviewOperationsV111Parity({bank:reservedOperations,support:exp.opSupport,play_checkout:exp.checkout});
  for(const q of operationsParity.records)console.log('ADM_OPERATIONS_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_V111_SUMMARY '+JSON.stringify({...operationsParity,records:undefined}));
  const studyParity=reviewOperationsStudyV111Parity({bank:studyOperations,support:exp.opSupport,play_checkout:exp.checkout});
  for(const q of studyParity.records)console.log('ADM_OPERATIONS_STUDY_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_STUDY_V111_SUMMARY '+JSON.stringify({...studyParity,records:undefined}));
+ const gameParity=reviewOperationsGameV111Parity({games:exp.opGames,native:exp.r5.rows.filter(q=>q.kind==='PLAY'),support:exp.opSupport,play_checkout:exp.checkout});
+ console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
  const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
@@ -266,6 +294,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,operations_study_parity_v111:studyParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,operations_study_parity_v111:studyParity,operations_game_parity_v111:gameParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
