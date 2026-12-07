@@ -53,6 +53,24 @@ export function recoverCurrentStudyHContinuation({projection=projectCellUniCover
   return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current:true,criterion:{status:'ASSESSED_SUFFICIENT',score:3,reason:'Nueva ejecución real aislada de las cuatro opciones de la identidad corregida; conserva los cinco recibos compatibles. No acredita publicación.',evidence:[{source_ref:hContinuationPath,source_sha256:sha(reader(hContinuationPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}};
  });
 }
+const gPath='qa/certification/evidence/ADM-cell-uni-current-study-g-screen.json';
+// The observed run is immutable historical evidence, not a fresh scan of all peers.
+// A zero-signal screen cannot resolve material originality by itself.
+export function recoverCurrentStudyGScreen({projection=projectCellUniCoverageRepairs(),reader=read,receipt=JSON.parse(reader(gPath))}={}){
+ const r=receipt;assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_G_SCREEN_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.play_checkout,r.conclusion,r.artifact,r.artifact_digest,r.new_pass],[47752007531,146406771277,'90e14a9842a25e38bfdfe64dd4e4c7ec8ae485c8','33ad98a48ab5d69d58aad21b8bf16982403fb689','faea731f2fa24ad86b0afb92a79e708bffac5615','success',16030843346,'sha256:5e8a913b7112db6afcab2119320e7eeb1a6d13691aa6b1d1b1dd7585171472e4',0]);
+ assert.deepEqual(r.observed_pins,{"scripts/adm-uni-successors-bilateral.mjs":"d0d480771160d721788964e0ab8abd8f3ac180d2",".github/workflows/adm-uni-successor-bilateral.yml":"69c152dc4d0444ecac3f852938c4945d24470a66"});
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(projection.rows.length,168);assert.equal(by.size,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current Study G scope '+q.id);
+ const expected=new Map([...canonical.changes,...canonical.coverage_changes].map(q=>[q.id,q.content_hash]));
+ assert.equal(expected.size,6);assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id);assert.ok(q&&expected.has(x.id));assert.equal(x.hash,expected.get(x.id));assert.equal(x.hash,digest(q));
+  assert.equal(x.role,'STUDY_CANDIDATE');assert.equal(x.level,q.level);assert.equal(x.objective,q.objective);assert.equal(x.compared,697);assert.equal(x.individual_play_peers,450);assert.deepEqual(x.signals,[]);assert.equal(x.decision,'REVIEW_MATERIAL');assert.equal(x.new_pass,0);
+  return {id:x.id,criterion:{status:'PARTIAL',score:null,reason:'Cribado histórico de 697 pares sin señales, incluidas subdecisiones de 450 Juegos, para esta huella exacta. La revisión de materialidad, vigencia de todos los pares y admisión siguen abiertas.',evidence:[{source_ref:gPath,source_sha256:sha(reader(gPath)),content_hash:x.hash,run:r.run,job:r.job,checkout:r.checkout,play_checkout:r.play_checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,compared:x.compared,signals:0,authority:'SCREEN_ONLY_NO_PASS'}]}};
+ });
+}
 const cases=[
  ['basico-023','CE-03','basico','Modificar químicamente una proteína que ya se ha fabricado',
   'La cadena polipeptídica ya existe; añadir una cadena de azúcares modifica su estructura química, sin demostrar cambio de destino.',
@@ -98,6 +116,7 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
  const changes=[...canonical.changes,...canonical.coverage_changes],expected=new Map(changes.map(q=>[q.id,q.content_hash]));
  assert.equal(expected.size,6);
  const observedH=new Map(recoverCurrentStudyHContinuation({projection}).map(x=>[x.id,x]));
+ const observedG=new Map(recoverCurrentStudyGScreen({projection}).map(x=>[x.id,x.criterion]));
  const records=cases.map(([suffix,objective,level,answer,reason,wrong,why,depth,curriculum])=>{
   const id='adm-estudio-celula-'+suffix,q=by.get(id);assert.ok(q);
   assert.equal(digest(q),expected.get(id));assert.equal(q.objective,objective);assert.equal(q.level,level);assert.equal(q.bankRole,'estudio');
@@ -107,14 +126,13 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
   const distractors=wrong.map((option,i)=>{const index=q.options.indexOf(option);assert.ok(index>=0&&index!==q.correct&&q.optionExplanations[index].trim());return {index,reason:why[i]};});
   const ev={source_ref:source,source_sha256:sourceHash,content_hash:digest(q),check_hash:fingerprint(q),authority:'ASSISTED_CURRENT_STUDY_REVIEW_NO_PASS'};
   const assessed=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ev],...extra});
-  const partial=(reason)=>({status:'PARTIAL',score:null,reason,evidence:[ev]});
   const criteria={A:assessed('CE '+objective+'; Guía PRE-U UNAH 2026, p. física 8 / impresa 7: '+curriculum),
    B:assessed(reason,{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_ASSISTED_DISCIPLINARY_REASONING',distractors}),
    C:assessed(why.join(' ')),
    D:assessed('Se contrastaron las cuatro opciones exactas con los datos del estímulo; la opción sustentada es única.'),
    E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
    F:assessed(depth+' Calibración cualitativa, no empírica.'),
-   G:partial('El cotejo bilateral no sustituye adjudicación material integral y admisión.'),
+   G:observedG.get(id),
    H:observedH.get(id).criterion};
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
