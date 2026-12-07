@@ -32,7 +32,7 @@ const specs=[
   predecessor:/Se mantienen células de un tejido en un medio nutritivo/,
   family:'cell-study-funcion-tejido',
   prompt:'Dos fragmentos equivalentes de tejido muscular conservan su número de células y organización. En uno, un tratamiento reversible reduce la capacidad de contracción de sus células; la fuerza del fragmento disminuye. Al retirar el tratamiento se recuperan ambas mediciones. ¿Qué relación está respaldada por este ensayo?',
-  answer:'La función del tejido depende de la actividad coordinada de sus células; conservar su organización no garantiza conservar su función',
+  answer:'La función del tejido depende de la actividad de sus células; conservar su organización no garantiza conservar su función',
   explanation:'La estructura y el número de células se mantienen. La disminución y recuperación de la actividad celular acompañan la disminución y recuperación de fuerza del tejido. El ensayo respalda la contribución funcional de las células al tejido sin demostrar que una sola célula pueda sustituir al tejido completo.',
   wrong:[
    ['La fuerza disminuye porque desaparecen las células del fragmento','El registro conserva el número y organización de las células.'],

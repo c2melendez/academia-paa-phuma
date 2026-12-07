@@ -21,8 +21,8 @@ const cases=[
   ['El seguimiento descarta unidades nuevas en A.','La medida de volumen no sustituye el recuento y B registra divisiones.','La estabilidad de volumen medio es compatible con más unidades.'],
   'Aplicar dos criterios observables a dos cultivos, distinguiendo cantidad y tamaño.',
   'Teoría celular y división; no pretende identificar fases de mitosis o meiosis.'],
- ['intermedio-002','CE-01','intermedio','La función del tejido depende de la actividad coordinada de sus células; conservar su organización no garantiza conservar su función',
-  'Número y organización permanecen constantes; fuerza y contracción disminuyen y se recuperan conjuntamente. Se respalda la dependencia de la función tisular respecto de actividad celular; no se mide directamente el mecanismo de coordinación.',
+ ['intermedio-002','CE-01','intermedio','La función del tejido depende de la actividad de sus células; conservar su organización no garantiza conservar su función',
+  'Número y organización permanecen constantes; fuerza y contracción disminuyen y se recuperan conjuntamente. Se respalda la dependencia de la función tisular respecto de actividad celular; no se infiere el mecanismo de coordinación.',
   ['La fuerza disminuye porque desaparecen las células del fragmento','Una célula aislada puede realizar por sí sola toda la función del músculo','La organización conservada garantiza fuerza constante'],
   ['El enunciado conserva el número celular.','No se observa un fragmento reemplazado por una célula aislada.','La fuerza varía con organización conservada.'],
   'Interpretar intervención reversible y control estructural, sin inferir suficiencia de una célula.',
@@ -70,12 +70,6 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
    F:assessed(depth+' Calibración cualitativa, no empírica.'),
    G:partial('El cotejo bilateral no sustituye adjudicación material integral y admisión.'),
    H:partial('Requiere recibo de ejecución actual de las cuatro opciones con esta misma huella.')};
-  // The muscle case claims coordination not directly measured: do not mark
-  // sufficiency of stimulus or key until the precise wording is adjudicated.
-  if(suffix==='intermedio-002'){
-   criteria.B=partial(reason+' La coordinación no se aisló experimentalmente; revisar si debe acotarse la conclusión a actividad celular.');
-   criteria.D=partial('La respuesta correcta añade coordinación, que no se mide de forma independiente; revisar alcance de la conclusión.');
-  }
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
  });
