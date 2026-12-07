@@ -653,6 +653,7 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
  const by=new Map(native.map(q=>[q.id,q.hash]));assert.equal(by.size,450);
  assert.equal(new Set(games.map(q=>q.id)).size,450);
  const buckets=new Map();const records=games.map(q=>{
+  assert.match(q.hash ?? '', /^[a-f0-9]{64}$/, 'native game identity mismatch '+q.id);
   assert.equal(by.get(q.id),q.hash,'native game identity mismatch '+q.id);
   assert.ok(q.family&&['principiante','intermedio','avanzado'].includes(q.level)&&['clasificar','quiz','construir'].includes(q.mode));
   const key=q.level+'/'+q.mode; buckets.set(key,(buckets.get(key)??0)+1);

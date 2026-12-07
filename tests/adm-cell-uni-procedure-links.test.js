@@ -86,5 +86,13 @@ test('game PC is decision-specific, PF is not required and no full-item PASS is 
  const input={games,native,support,play_checkout:'486d383b1f3ffc8025ff4a7b67075339767c859c'};
  const r=reviewOperationsGameV111Parity(input);assert.equal(r.inventory,450);assert.equal(r.focal_ids,15);assert.equal(r.unreviewed_ids,435);assert.equal(r.full_item_pc,0);assert.equal(r.pf,'NOT_APPLICABLE_GAMES');assert.equal(r.new_pass,0);
  assert.throws(()=>reviewOperationsGameV111Parity({...input,support:support.slice(1)}),/missing game procedure support/);
+ const missing=structuredClone(games);
+ missing[0].id='absent-from-native-inventory';
+ delete missing[0].hash;
+ assert.throws(()=>reviewOperationsGameV111Parity({...input,games:missing}),/native game identity mismatch/);
+ const unsigned=native.map((row,i)=>i===0?{id:row.id}:row);
+ const noHash=structuredClone(games);
+ delete noHash[0].hash;
+ assert.throws(()=>reviewOperationsGameV111Parity({...input,games:noHash,native:unsigned}),/native game identity mismatch/);
  const stale=structuredClone(games);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewOperationsGameV111Parity({...input,games:stale}),/native game identity mismatch/);
 });
