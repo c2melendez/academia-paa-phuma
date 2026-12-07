@@ -130,8 +130,10 @@ if(mode==='--export'){
   nodes.push({id:q.id,hash:q.hash,kind:'TRANSFER',objective_ids:[q.objective]});
  }
  assert.equal(new Set(nodes.map(q=>q.id)).size,20);
- const chapterNodes=CELL_CHAPTERS.map(q=>({id:q.id,hash:sha(JSON.stringify(q)),kind:'CHAPTER',objective_ids:[q.id]}));
- const nativeCell={games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts'].map(p=>[p,sha(readFileSync(p))]))};
+ const {CELL_R3_WORKED}=await import('../src/lib/rdg/cell-review-r3.ts');
+ const worked=CELL_R3_WORKED['CE-03'];assert.ok(worked.steps.some(([label,detail])=>label==='Golgi'&&/modifica y clasifica/.test(detail)));assert.match(worked.rule,/Fabricar, modificar y transportar son procesos distintos/);
+ const chapterNodes=CELL_CHAPTERS.map(q=>({id:q.id,hash:sha(JSON.stringify(q)),kind:'CHAPTER',objective_ids:[q.id],...(q.id==='CE-03'?{worked_example_hash:sha(JSON.stringify(worked))}:{})}));
+ const nativeCell={games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts','src/lib/rdg/cell-review-r3.ts'].map(p=>[p,sha(readFileSync(p))]))};
 
  writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,new_pass:0},null,2)+'\n');
 }else if(mode==='--compare'){
@@ -219,7 +221,7 @@ if(mode==='--export'){
   forward.push({id:q.id,hash:digest(q),role:q.bankRole,family:q.familyId,level:q.level,procedure:q.reasoningDepth,procedure_status:'DEPTH_ONLY_REVIEW',objective_ids:[q.objective],links:[q.objective,...links],link_status:'NATIVE_BRIDGE_REVIEW'});
  }
  assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
- const {cellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const {cellProcedureLinks,summarizeCellProcedureCoverage}=await import('../qa/certification/cell-uni-procedure-links.mjs');
  const procedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});
  for(const link of procedureLinks.records){
   const q=forward.find(x=>x.id===link.id);assert.ok(q&&q.hash===link.content_hash&&q.objective_ids.includes(link.objective));
@@ -229,8 +231,10 @@ if(mode==='--export'){
  const reverse=n.nodes.map(q=>({id:q.id,hash:q.hash,kind:q.kind,objective_ids:q.objective_ids,explicit_ids:forward.filter(x=>x.links.includes(q.id)).map(x=>x.id),objective_ids_related:forward.filter(x=>x.objective_ids.some(o=>q.objective_ids.includes(o))).map(x=>x.id),procedure_ids:procedureLinks.records.filter(x=>x.node===q.id).map(x=>x.id),status:'REVIEW'}));
  for(const q of forward)for(const link of q.procedure_links??[])assert.ok(reverse.some(x=>x.id===link.node&&x.procedure_ids.includes(q.id)),'missing reverse procedure link');
  for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
- const crosswalk={authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
- console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
+ const forwardProcedureCoverage=summarizeCellProcedureCoverage(forward,procedureLinks.records);
+ const repairedStudyIds=[...repair.changes,...coverageRepair.coverage_changes].map(q=>q.id);assert.equal(repairedStudyIds.length,6);const repairedStudyMissing=repairedStudyIds.filter(id=>forwardProcedureCoverage.unlinked_ids.includes(id));assert.deepEqual(repairedStudyMissing,[],'repaired Study procedure gap');
+ const crosswalk={forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
+ console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
  const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
