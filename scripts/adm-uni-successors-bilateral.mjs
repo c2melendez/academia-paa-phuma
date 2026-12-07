@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='9875ed6e2884e4be3fabff3fb6b4bd94a04579cb';
+const expectedPlay='9de926d81d3f14fc83daf36b35940060c28dec87';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -76,7 +76,7 @@ if(mode==='--export'){
  const {R123_IDS}=await import('../src/lib/math-operations-r123-candidate.ts');
  const {R119_IDS}=await import('../src/lib/math-operations-r119-candidate.ts');
  const {R37_IDS}=await import('../src/lib/math-operations-r37-candidate.ts');
- const {reconstructOperationsGameBasicIntermediate}=await import('../src/lib/rdg/operations-game-pc.ts');
+ const {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation}=await import('../src/lib/rdg/operations-game-pc.ts');
  const op2=props(bs.get('OP-02')),operandRule=str(op2.get('rule')),operandExample=str(op2.get('example'));
  assert.match(operandRule,/si aumenta el sustraendo, disminuye la diferencia/);
  assert.match(operandRule,/si retiras del total, descuéntalo una sola vez/);
@@ -109,9 +109,27 @@ if(mode==='--export'){
     decisions.push({kind:'BASIC_INTERMEDIATE_ASSERTION',hash:sha(a.text),index,objective:x.objective,nodes:x.nodes,procedure:x.procedure,review_source_hash:opGameReviewSource});
    }
   }
+  if(level!=='avanzado'&&mode!=='clasificar'){
+   const x=reconstructOperationsGameCalculation(q.prompt);
+   if(x){
+    assert.equal(q.options[q.answerIndex],String(x.value),'visible calculation '+q.id);
+    const witness={objective:x.objective,nodes:[x.node],procedure:x.procedure,review_source_hash:opGameReviewSource};
+    decisions.push({kind:'CALCULATION_RESULT',hash:sha(q.prompt),...witness});
+    if(mode==='construir'){
+     assert.equal(q.steps.length,2);assert.equal(q.steps[1].label,'Resultado final');
+     assert.equal(q.steps[1].choices[q.steps[1].answerIndex],String(x.value),'visible final step '+q.id);
+     if(q.steps[0].label===x.stepLabel){
+      assert.equal(q.steps[0].choices[q.steps[0].answerIndex],String(x.intermediate),'visible intermediate step '+q.id);
+      decisions.push({kind:'CALCULATION_INTERMEDIATE',hash:sha(JSON.stringify([q.prompt,q.steps[0].label])),...witness});
+     }
+    }
+   }
+  }
   return {id:q.id,hash,level,mode,family:q.family,operation:q.operation??null,decisions};
  })));
  assert.equal(opGames.length,450);assert.equal(new Set(opGames.map(q=>q.id)).size,450);
+ const calculations=opGames.filter(q=>q.decisions.some(d=>d.kind==='CALCULATION_RESULT'));
+ assert.ok(calculations.length>=30);assert.equal(new Set(calculations.map(q=>q.level+'/'+q.mode)).size,4);
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
@@ -225,7 +243,7 @@ if(mode==='--export'){
  for(const q of studyParity.records)console.log('ADM_OPERATIONS_STUDY_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_STUDY_V111_SUMMARY '+JSON.stringify({...studyParity,records:undefined}));
  const gameParity=reviewOperationsGameV111Parity({games:exp.opGames,native:exp.r5.rows.filter(q=>q.kind==='PLAY'),support:exp.opSupport,play_checkout:exp.checkout});
- console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,basic_ids:gameParity.basic_ids,intermediate_ids:gameParity.intermediate_ids,basic_intermediate_claims:gameParity.basic_intermediate_claims,all_classification_decisions_linked:gameParity.all_classification_decisions_linked,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
+ console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,basic_ids:gameParity.basic_ids,intermediate_ids:gameParity.intermediate_ids,basic_intermediate_claims:gameParity.basic_intermediate_claims,all_classification_decisions_linked:gameParity.all_classification_decisions_linked,calculation_ids:gameParity.calculation_ids,construction_intermediate:gameParity.construction_intermediate,calculation_buckets:gameParity.calculation_buckets,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
  const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
