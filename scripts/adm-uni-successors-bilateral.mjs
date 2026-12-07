@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='1b81bff41ef83441ffb72284d51787ebb0754a1a';
+const expectedPlay='faea731f2fa24ad86b0afb92a79e708bffac5615';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -46,6 +46,18 @@ if(mode==='--export'){
  assert.ok(ts.isSpreadElement(arr.elements[1])&&ts.isArrayLiteralExpression(arr.elements[1].expression));
  const transfers=arr.elements[1].expression.elements.map(n=>{const p=props(n),ids=p.get('objectiveIds');assert.ok(ts.isArrayLiteralExpression(ids)&&ids.elements.length===1);return project(str(p.get('id')),'cell','TRANSFER',str(ids.elements[0]),[str(p.get('prompt'))]);});
  assert.deepEqual(transfers.map(x=>x.id),['CE-T5-R4','CE-T6-R4']);delta.push(...transfers);
+ // R6 candidate adds four independent transfer prompts to the R5 prefix.
+ // Bind them to the exact native plan; do not export answer options or keys.
+ const operations=source(paths[2]),opArr=declaration(operations,'R6_TRANSFER');
+ assert.ok(ts.isArrayLiteralExpression(opArr));assert.equal(opArr.elements.length,5);
+ assert.ok(ts.isSpreadElement(opArr.elements[0]));assert.equal(opArr.elements[0].expression.getText(operations),'R5_TRANSFER');
+ const opTransfers=opArr.elements.slice(1).map(n=>{const p=props(n),ids=p.get('objectiveIds');assert.ok(ts.isArrayLiteralExpression(ids)&&ids.elements.length===1);return project(str(p.get('id')),'operations','TRANSFER',str(ids.elements[0]),[str(p.get('prompt'))]);});
+ assert.deepEqual(opTransfers.map(x=>[x.id,x.objective]),[['T35-R6','OP-02'],['T36-R6','OP-01'],['T37-R6','OP-03'],['T38-R6','OP-04']]);
+ const opPlanPath='qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json',opPlan=read(opPlanPath).route_specs[0];
+ assert.equal(opPlan.transfer_tasks.length,17);
+ for(const [i,q] of opTransfers.entries()){const t=opPlan.transfer_tasks[13+i];assert.deepEqual(t.objective_ids,[q.objective]);assert.equal(q.fields[0].task_sha256,fingerprintVisible(t.prompt).task_sha256,'R6 native prompt drift '+q.id);}
+ dependencies[opPlanPath]=sha(readFileSync(opPlanPath));delta.push(...opTransfers);
+
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
  for(const [name,id] of [['EvidenceModel','CE-01'],['EnergyModel','CE-03']]){
@@ -79,7 +91,7 @@ if(mode==='--export'){
   walk(fn.body);assert.ok(fragments.length>=4);
   delta.push(project(id+'-UNI-'+name,'cell','MODEL_STATIC_FRAGMENTS',id,[fragments.join(' '),...fragments]));
  }
- assert.equal(delta.length,28);assert.equal(new Set(delta.map(x=>x.id)).size,28);
+ assert.equal(delta.length,32);assert.equal(new Set(delta.map(x=>x.id)).size,32);
  // C09 metadata is derived from the exact provider, not inferred from ID or
  // allocated by an objective quota. Keep the prior native exporter immutable.
  const {scienceCE01FullCandidatePool}=await import('../src/lib/science-cell-ce01-provider.ts');
@@ -132,9 +144,9 @@ if(mode==='--export'){
  const {projectCellCompositionRepair}=await import('../qa/certification/cell-study-composition-repair.mjs');
  assert.equal(exp.authority,'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS');assert.equal(exp.checkout,expectedPlay);
  assert.equal(exp.r5.checkout,expectedPlay);assert.equal(exp.r3.checkout,expectedPlay);
- assert.equal(exp.new_pass,0);assert.equal(Object.keys(exp.dependencies).length,3);
+ assert.equal(exp.new_pass,0);assert.equal(Object.keys(exp.dependencies).length,4);
  assert.ok(Object.values(exp.dependencies).every(x=>/^[a-f0-9]{64}$/.test(x)));
- assert.equal(exp.delta.length,28);assert.equal(new Set(exp.delta.map(x=>x.id)).size,28);
+ assert.equal(exp.delta.length,32);assert.equal(new Set(exp.delta.map(x=>x.id)).size,32);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
  const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),opExam=prepareExclusivePublication().bank.map(q=>projected(q,'SIMULACRO'));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
@@ -221,6 +233,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and two transfers. Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
