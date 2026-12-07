@@ -1,0 +1,52 @@
+// Execute current changed Study candidates on the existing compiled UI.
+ // Historical browser harness is pinned and untouched; no public candidate writes.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,unlinkSync,existsSync,rmSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {spawnSync,execFileSync} from 'node:child_process';
+import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';
+import {digest} from '../qa/certification/incremental-index.mjs';
+const p=projectCellUniCoverageRepairs(),changes=[...p.changes,...p.coverage_changes];
+const ids=new Set(changes.map(x=>x.id)),expected=new Map(p.rows.filter(q=>ids.has(q.id)).map(q=>[q.id,q]));
+assert.equal(ids.size,6);assert.equal(expected.size,6);
+for(const c of changes)assert.equal(digest(expected.get(c.id)),c.content_hash);
+const bytes=readFileSync(new URL('./audit-cell-study-repaired-browser.mjs',import.meta.url));
+const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+assert.equal(blob,'d968f700686f993d9f972e411e525a61e75b3069','historical H harness drift');
+const replace=(s,from,to)=>{assert.equal(s.split(from).length,2,'missing unique H anchor '+from);return s.replace(from,to)};
+let code=replace(bytes.toString('utf8'),"import {projectCellRepairs} from '../qa/certification/cell-repaired-projection.mjs';","import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';");
+code=replace(code,'const p=projectCellRepairs(),study=p.rows.filter(q=>q.bankRole===\'estudio\');',"const p=projectCellUniCoverageRepairs(),study=p.rows.filter(q=>q.bankRole==='estudio');");
+code=replace(code,'const queue=study.slice(),records=[];','const target=new Set('+JSON.stringify([...ids])+');const queue=study.filter(q=>target.has(q.id)),records=[];');
+code=replace(code,'choices=[q.correct,(q.correct+1)%4]','choices=[q.correct,...[0,1,2,3].filter(i=>i!==q.correct)]');
+code=replace(code,'correct_path:true,distractor_path:true,fixture_only:true','correct_path:true,distractor_path:true,all_option_paths:[...choices],fixture_only:true');
+code=replace(code,'assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);','assert.equal(records.length,6);assert.equal(new Set(records.map(q=>q.id)).size,6);');
+code=replace(code,"authority:'CELL_REPAIRED_STUDY_BROWSER_SUBCHECK_NO_PASS'","authority:'CELL_UNI_CURRENT_STUDY_BROWSER_SUBCHECK_NO_PASS'");
+code=replace(code,'summary:{ids:150,response_paths:300,correct:150,distractor:150,new_pass:0}','summary:{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0}');
+code=replace(code,'Not publication; no full selector count reconciliation or all distractors exercised.','All four response paths for six exact changed candidates. Not publication; no full selector count reconciliation or unchanged cohort H renewal.');
+code=replace(code,'reports/adm-cell-repaired-study-browser.json','reports/adm-cell-uni-current-study-browser.json');
+code=replace(code,'ADM_CELL_REPAIRED_STUDY_H_ID ','ADM_CELL_UNI_CURRENT_STUDY_H_ID ');
+code=replace(code,'ADM_CELL_REPAIRED_STUDY_H_SUMMARY ','ADM_CELL_UNI_CURRENT_STUDY_H_SUMMARY ');
+const temp=fileURLToPath(new URL('./.adm-cell-uni-current-'+process.pid+'.mjs',import.meta.url)),reportPath='reports/adm-cell-uni-current-study-browser.json';
+try{
+ rmSync(reportPath,{force:true});writeFileSync(temp,code,{flag:'wx'});
+ const run=spawnSync(process.execPath,[temp],{stdio:'inherit',env:process.env});
+ if(run.error)throw run.error;assert.equal(run.status,0,'current H browser harness failed');
+ const report=JSON.parse(readFileSync(reportPath,'utf8'));
+ assert.equal(report.authority,'CELL_UNI_CURRENT_STUDY_BROWSER_SUBCHECK_NO_PASS');
+ assert.equal(report.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
+ assert.equal(report.fixture_only,true);assert.deepEqual(report.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
+ assert.equal(report.records.length,6);assert.equal(new Set(report.records.map(q=>q.id)).size,6);
+ for(const q of report.records){
+  const native=expected.get(q.id);assert.ok(native);
+  assert.equal(q.content_hash,digest(native));assert.equal(q.level,native.level);
+  assert.equal(q.correct_path,true);assert.equal(q.distractor_path,true);
+  assert.deepEqual([...q.all_option_paths].sort(),[0,1,2,3]);
+  assert.equal(q.all_option_paths[0],native.correct);assert.equal(q.fixture_only,true);
+  assert.equal(q.semantic_status,'REVIEW');assert.equal(q.new_pass,0);
+ }
+ report.run_id=process.env.GITHUB_RUN_ID??null;
+ report.harness_blob=blob;report.publication_authorized=false;report.new_pass=0;
+ writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
+ console.log('ADM_CELL_UNI_CURRENT_H '+JSON.stringify({checkout:report.checkout,run_id:report.run_id,...report.summary,fixture_only:true,publication_authorized:false}));
+}finally{if(existsSync(temp))unlinkSync(temp)}
