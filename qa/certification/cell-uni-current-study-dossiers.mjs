@@ -32,6 +32,27 @@ export function recoverCurrentStudyH({projection=projectCellUniCoverageRepairs()
   return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current,criterion:current?{status:'ASSESSED_SUFFICIENT',score:3,reason:'Ejecución real aislada en UI compilada de las cuatro respuestas, opciones, foco y retroalimentación; no acredita selector público ni publicación.',evidence:[{source_ref:hPath,source_sha256:sha(reader(hPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}:{status:'PARTIAL',score:null,reason:'El recibo corresponde a la versión anterior; no transferir H a la huella corregida.',evidence:[{source_ref:hPath,content_hash:digest(q),observed_content_hash:x.content_hash,run:r.run,artifact:r.artifact}]}};
  });
 }
+const hContinuationPath='qa/certification/evidence/ADM-cell-uni-current-study-h-continuation.json';
+export function recoverCurrentStudyHContinuation({projection=projectCellUniCoverageRepairs(),reader=read,receipt=JSON.parse(reader(hContinuationPath))}={}){
+ const previous=recoverCurrentStudyH({projection,reader}),r=receipt;
+ assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_H_CONTINUATION_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.conclusion,r.artifact,r.artifact_digest],[47727284813,146328355414,'dd671e43bb9a4da5feed5355c19f8e4666524632','83ee586307eedb09eae0c35a0b710cc93a83ed48','success',16019978149,'sha256:020f9be85c7f72650f47da52b075e83568bc080bd6b17f6823439b34a842b5cb']);
+ assert.equal(r.prior_receipt,hPath);assert.deepEqual(r.pins,{"src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/publish-r128.mjs":"efb7293096fb874ac3344c51197b2de48f170e54","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","scripts/audit-cell-study-repaired-browser.mjs":"d968f700686f993d9f972e411e525a61e75b3069","scripts/audit-cell-uni-current-browser.mjs":"dc6c9afddbc7b98c6ab94157820c41b073278cae",".github/workflows/adm-cell-uni-current-h.yml":"2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430"});
+ for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale continuation browser dependency '+p);
+ assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
+ assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
+ const by=new Map(projection.rows.map(q=>[q.id,q])),prior=new Map(previous.map(q=>[q.id,q]));
+ assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id),p=prior.get(x.id);assert.ok(q&&p);
+  assert.equal(x.content_hash,digest(q),'stale continued H '+x.id);
+  assert.equal(x.bank_role,'estudio');assert.equal(x.level,q.level);assert.equal(x.correct_path,true);assert.equal(x.distractor_path,true);assert.equal(x.fixture_only,true);assert.equal(x.semantic_status,'REVIEW');assert.equal(x.new_pass,0);
+  assert.deepEqual([...x.all_option_paths].sort(),[0,1,2,3]);assert.equal(x.all_option_paths[0],q.correct);
+  if(p.current)return p;
+  assert.equal(x.id,'adm-estudio-celula-intermedio-002');assert.equal(x.content_hash,'5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765');
+  return {id:x.id,content_hash:digest(q),observed_content_hash:x.content_hash,current:true,criterion:{status:'ASSESSED_SUFFICIENT',score:3,reason:'Nueva ejecución real aislada de las cuatro opciones de la identidad corregida; conserva los cinco recibos compatibles. No acredita publicación.',evidence:[{source_ref:hContinuationPath,source_sha256:sha(reader(hContinuationPath)),content_hash:digest(q),run:r.run,job:r.job,checkout:r.checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,fixture_only:true}]}};
+ });
+}
 const cases=[
  ['basico-023','CE-03','basico','Modificar químicamente una proteína que ya se ha fabricado',
   'La cadena polipeptídica ya existe; añadir una cadena de azúcares modifica su estructura química, sin demostrar cambio de destino.',
@@ -76,7 +97,7 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current study dossier '+q.id);
  const changes=[...canonical.changes,...canonical.coverage_changes],expected=new Map(changes.map(q=>[q.id,q.content_hash]));
  assert.equal(expected.size,6);
- const observedH=new Map(recoverCurrentStudyH({projection}).map(x=>[x.id,x]));
+ const observedH=new Map(recoverCurrentStudyHContinuation({projection}).map(x=>[x.id,x]));
  const records=cases.map(([suffix,objective,level,answer,reason,wrong,why,depth,curriculum])=>{
   const id='adm-estudio-celula-'+suffix,q=by.get(id);assert.ok(q);
   assert.equal(digest(q),expected.get(id));assert.equal(q.objective,objective);assert.equal(q.level,level);assert.equal(q.bankRole,'estudio');
