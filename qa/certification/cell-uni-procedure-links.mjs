@@ -84,7 +84,7 @@ const focalParity=[
  ['avanzado-026','balance','CE-03',74,'Ciencias Naturales práctica 99','Integra datos para una conclusión en selección única; la práctica 99 combina información conceptual, no reconstruye dos cantidades de ATP. No demuestra por sí sola esta carga numérica.','FORM_DEPTH_REVIEW']
 ];
 export function reviewCellV111Parity({projection=projectCellUniCoverageRepairs(),links,support,delta,play_checkout}){
- assert.equal(play_checkout,'f59e3e9c15eca7a36662b4447009d7dc54c87831');
+ assert.equal(play_checkout,'066ae36180efd4e90f47067310f645e6501862fb');
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale PC/PF identity '+q.id);
