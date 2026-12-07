@@ -1,14 +1,13 @@
 // One logical native ledger: immutable historical root + append-only scoped
 // segments. Segments are not duplicate ledgers; each contains only new decisions.
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 const root=new URL('../../',import.meta.url);
 const defaultRead=p=>readFileSync(new URL(p,root));
-const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+import {readNativeAdmissionSegment as readHistoricalSegment} from './native-admission-segment.mjs';
 export function readNativeAdmissionSegment(scope,role,read=defaultRead){
  if(typeof scope!=='string'||!/^[A-Z]+(?:-[A-Z0-9]+)+$/.test(scope)||!['estudio','simulacro'].includes(role))throw Error('Invalid segment scope');
- const a=JSON.parse(read('qa/certification/evidence/ADM-'+scope+'-'+role+'-native-admissions.json'));
- if(a.scope!==scope||a.repository!=='c2melendez/academia-paa-phuma'||a.base_ledger?.path!=='qa/certification/verified-checks.json'||blob(read(a.base_ledger.path))!==a.base_ledger.git_blob||!Array.isArray(a.records)||a.records.some(r=>!r||typeof r.id!=='string'||!r.id.trim()||r.bank_role!==role)||new Set(a.records.map(r=>r.id)).size!==a.records.length)throw Error('Invalid native segment or historical base');
+ const a=readHistoricalSegment(scope,role,read);
+ if(a.records.some(r=>!r||typeof r.id!=='string'||!r.id.trim()))throw Error('Invalid native segment record ID');
  // Validate the record identity using the native field, not a coerced hash.
  for(const r of a.records){
   const fields=['reviewed_visible_hash','reviewed_content_hash'].filter(k=>Object.hasOwn(r,k));
@@ -16,8 +15,23 @@ export function readNativeAdmissionSegment(scope,role,read=defaultRead){
      r.oracle_status!=='VERIFIED'||!['ACTIVATION_APPROVED_PENDING_PUBLICATION','ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION'].includes(r.decision))
    throw Error('Invalid native segment record evidence');
  }
- const base=JSON.parse(read(a.base_ledger.path));
- const old=new Set((base.semantic_admissions?.records??[]).map(r=>r.id));
- if(a.records.some(r=>old.has(r.id)))throw Error('Duplicate native admission across segments');
  return a;
+}
+
+/** Read-only validation of explicitly registered segment set, not a publication gate. */
+export function observeNativeSegments(registry,read=defaultRead){
+ if(!Array.isArray(registry)||!registry.length)throw Error('Invalid native segment registry');
+ const scopes=new Set(),ids=new Set(),segments=[];
+ for(const {scope,role} of registry){
+  const key=JSON.stringify([scope,role]);
+  if(scopes.has(key))throw Error('Duplicate native segment scope');
+  scopes.add(key);
+  const a=readNativeAdmissionSegment(scope,role,read);
+  for(const row of a.records){
+   if(ids.has(row.id))throw Error('Duplicate native admission across registered segments');
+   ids.add(row.id);
+  }
+  segments.push({scope,role,records:a.records.length});
+ }
+ return {authority:'REGISTERED_SEGMENT_OBSERVATION_ONLY_NO_PASS_NO_REUSE',segments,distinct_ids:ids.size,new_pass:0};
 }
