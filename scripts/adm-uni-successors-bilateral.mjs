@@ -57,6 +57,10 @@ if(mode==='--export'){
  assert.equal(opPlan.transfer_tasks.length,17);
  for(const [i,q] of opTransfers.entries()){const t=opPlan.transfer_tasks[13+i];assert.deepEqual(t.objective_ids,[q.objective]);assert.equal(q.fields[0].task_sha256,fingerprintVisible(t.prompt).task_sha256,'R6 native prompt drift '+q.id);}
  dependencies[opPlanPath]=sha(readFileSync(opPlanPath));delta.push(...opTransfers);
+ // Native procedure support, including worked/guided task bytes, not objective labels alone.
+ const {R5_LESSONS}=await import('../src/lib/rdg/operations-r5.ts');
+ const opSupport=opPlan.activities.map(a=>{const task=R5_LESSONS.find(q=>q.id===a.id);assert.ok(task,'missing native Operations guided '+a.id);assert.equal(task.prompt,a.prompt,'Operations plan drift '+a.id);assert.deepEqual([...task.objectiveIds],[...a.objective_ids]);assert.ok(task.explanation&&task.options.length===4);return {id:a.id,objective_ids:a.objective_ids,hash:sha(JSON.stringify(task))};});
+ assert.equal(opSupport.length,25);assert.equal(new Set(opSupport.map(q=>q.id)).size,25);
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
@@ -146,7 +150,7 @@ if(mode==='--export'){
  assert.equal(pc_support.length,6);
  const nativeCell={pc_support,games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts','src/lib/rdg/cell-review-r3.ts'].map(p=>[p,sha(readFileSync(p))]))};
 
- writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,new_pass:0},null,2)+'\n');
+ writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,opSupport,new_pass:0},null,2)+'\n');
 }else if(mode==='--compare'){
  const [input,out]=args,exp=read(input);
  const {compareFields}=await import('./adm-operations-c09-current.mjs');
@@ -161,7 +165,11 @@ if(mode==='--export'){
  assert.ok(Object.values(exp.dependencies).every(x=>/^[a-f0-9]{64}$/.test(x)));
  assert.equal(exp.delta.length,33);assert.equal(new Set(exp.delta.map(x=>x.id)).size,33);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
- const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),opExam=prepareExclusivePublication().bank.map(q=>projected(q,'SIMULACRO'));
+ const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),reservedOperations=prepareExclusivePublication().bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
+ const {reviewOperationsV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const operationsParity=reviewOperationsV111Parity({bank:reservedOperations,support:exp.opSupport,play_checkout:exp.checkout});
+ for(const q of operationsParity.records)console.log('ADM_OPERATIONS_V111_PARITY '+JSON.stringify(q));
+ console.log('ADM_OPERATIONS_V111_SUMMARY '+JSON.stringify({...operationsParity,records:undefined}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
  const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
@@ -250,6 +258,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');

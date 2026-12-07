@@ -1,0 +1,573 @@
+// v1.11: exact reserved Operations cohort; no new PASS or historical receipt edits.
+import assert from 'node:assert/strict';
+import {digest} from './incremental-index.mjs';
+const specs=[
+  {
+    "id": "adm-sim-exam-operaciones-basico-01",
+    "objective": "OP-01",
+    "family": "exam-op-signos",
+    "level": "basico",
+    "prompt": "Calcula −27 − (−9).",
+    "options": [
+      "−36",
+      "18",
+      "−9",
+      "−18"
+    ],
+    "nodes": [
+      "A11",
+      "A12"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Restar un negativo como suma del opuesto; signo del resultado.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo breve de selección única; menor carga que el ejemplo combinado.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-02",
+    "objective": "OP-01",
+    "family": "exam-op-precedencia",
+    "level": "basico",
+    "prompt": "Calcula 84 ÷ 7 × 3 + 2.",
+    "options": [
+      "38",
+      "6",
+      "14",
+      "36"
+    ],
+    "nodes": [
+      "A3",
+      "A2"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Productos y cocientes de igual prioridad, después suma.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado con cuatro resultados; misma demanda de orden.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-03",
+    "objective": "OP-02",
+    "family": "exam-op-saldo",
+    "level": "basico",
+    "prompt": "Una cuenta tiene saldo de −36 lempiras. Se depositan 19 lempiras y se retiran 8 lempiras. ¿Cuál es el saldo final en lempiras?",
+    "options": [
+      "−63",
+      "−25",
+      "−17",
+      "−9"
+    ],
+    "nodes": [
+      "A1",
+      "A18"
+    ],
+    "page": 55,
+    "example": 33,
+    "procedure": "Saldo con signo; entrada suma, salida resta.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Modelo aritmético de cantidad restante en contexto; el ejemplo fuente usa capacidad y peso, no saldo negativo.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-04",
+    "objective": "OP-02",
+    "family": "exam-op-reconstruccion",
+    "level": "basico",
+    "prompt": "Se empacan 7 bolsas con 14 fichas cada una y sobran 5 fichas. ¿Cuántas fichas había al inicio?",
+    "options": [
+      "93",
+      "26",
+      "103",
+      "98"
+    ],
+    "nodes": [
+      "A7",
+      "A19"
+    ],
+    "page": 53,
+    "example": 23,
+    "procedure": "Cantidad por grupo por número de grupos más sobrante.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Problema breve de costo compuesto: producto más cantidad fija; aquí el resultado es cantidad, no precio.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-05",
+    "objective": "OP-03",
+    "family": "exam-op-distributiva",
+    "level": "basico",
+    "prompt": "Calcula 17 × (9 + 4) − 17 × 9.",
+    "options": [
+      "221",
+      "153",
+      "4",
+      "68"
+    ],
+    "nodes": [
+      "A5",
+      "A14"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Distribuir y cancelar productos opuestos; se acepta cálculo directo.",
+    "form": "DIRECT_CALC",
+    "comparison": "Pide valor numérico, no una demostración; el ejemplo fuente no exige factorizar.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-06",
+    "objective": "OP-03",
+    "family": "exam-op-igualdad",
+    "level": "basico",
+    "prompt": "¿Qué número completa 6 × □ + 11 = 59?",
+    "options": [
+      "8",
+      "48",
+      "7",
+      "10"
+    ],
+    "nodes": [
+      "A16",
+      "A23-R5"
+    ],
+    "page": 56,
+    "example": 38,
+    "procedure": "Aislar incógnita mediante inversas y comprobar.",
+    "form": "FORM_DEPTH_REVIEW",
+    "comparison": "La fuente plantea incógnitas en contexto; no demuestra la casilla simbólica aislada.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-07",
+    "objective": "OP-04",
+    "family": "exam-op-raiz-fraccion",
+    "level": "basico",
+    "prompt": "Calcula √(49/64) − 1/8.",
+    "options": [
+      "3/8",
+      "3/4",
+      "7/8",
+      "1"
+    ],
+    "nodes": [
+      "A6",
+      "A9"
+    ],
+    "page": 57,
+    "example": 39,
+    "procedure": "Raíz principal de fracción y resta en unidad común.",
+    "form": "DIRECT_CALC",
+    "comparison": "Operación combinada de raíz y fracciones, menor carga.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-basico-08",
+    "objective": "OP-04",
+    "family": "exam-op-raiz-signo",
+    "level": "basico",
+    "prompt": "Calcula √121 + (−15).",
+    "options": [
+      "−26",
+      "4",
+      "−4",
+      "26"
+    ],
+    "nodes": [
+      "A20",
+      "A12"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Raíz principal y suma de signo negativo.",
+    "form": "DIRECT_CALC",
+    "comparison": "Evaluación de radical y signo; menos pasos que la combinación fuente.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-01",
+    "objective": "OP-01",
+    "family": "exam-op-grupo-negativo",
+    "level": "intermedio",
+    "prompt": "Calcula −(18 − 5 × 7) + 4.",
+    "options": [
+      "−13",
+      "−87",
+      "17",
+      "21"
+    ],
+    "nodes": [
+      "A13",
+      "A11"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Resolver grupo interior y cambiar signo exterior.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado; añade agrupación y signo exterior.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-02",
+    "objective": "OP-01",
+    "family": "exam-op-precedencia-grupos",
+    "level": "intermedio",
+    "prompt": "Calcula 150 ÷ (11 − 5) × (4 + 3) − 13.",
+    "options": [
+      "162",
+      "12",
+      "175",
+      "−66/7"
+    ],
+    "nodes": [
+      "A3",
+      "A13"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Calcular grupos antes de cociente y producto de izquierda a derecha.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado; mayor agrupación que el ejemplo fuente.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-03",
+    "objective": "OP-02",
+    "family": "exam-op-flujos",
+    "level": "intermedio",
+    "prompt": "Un tanque contiene 140 litros. Se extraen 4 recipientes de 13 litros y se agregan 3 recipientes de 9 litros. ¿Cuántos litros quedan?",
+    "options": [
+      "165",
+      "115",
+      "61",
+      "88"
+    ],
+    "nodes": [
+      "A18",
+      "A19"
+    ],
+    "page": 55,
+    "example": 33,
+    "procedure": "Modelar retiradas y entradas por cantidad por grupo.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Problema con cantidades por grupo y operaciones sobre total; la fuente usa límite de capacidad.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-04",
+    "objective": "OP-02",
+    "family": "exam-op-reparto",
+    "level": "intermedio",
+    "prompt": "Se compran 6 paquetes de 18 unidades; se descartan 12 unidades y se reparten las restantes entre 8 personas por igual. ¿Cuántas unidades recibe cada persona?",
+    "options": [
+      "96",
+      "15",
+      "12",
+      "27/2"
+    ],
+    "nodes": [
+      "A19",
+      "A7"
+    ],
+    "page": 55,
+    "example": 33,
+    "procedure": "Descontar primero y repartir el resto por igual.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Restar cantidad no disponible y dividir por cantidad por grupo, como el modelo aritmético de capacidad.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-05",
+    "objective": "OP-03",
+    "family": "exam-op-factor-comun",
+    "level": "intermedio",
+    "prompt": "Calcula 29 × 18 − 29 × 11 + 7 × 18 − 7 × 11.",
+    "options": [
+      "154",
+      "1044",
+      "203",
+      "252"
+    ],
+    "nodes": [
+      "A14",
+      "A5"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Agrupar factor común o calcular directamente productos y diferencia.",
+    "form": "DIRECT_CALC",
+    "comparison": "Selección de valor numérico; más productos que ejemplo fuente, no exige método único.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-06",
+    "objective": "OP-03",
+    "family": "exam-op-divisor-faltante",
+    "level": "intermedio",
+    "prompt": "¿Qué número completa (25 × (14 + 6) − 25 × 14) ÷ □ = 30?",
+    "options": [
+      "5",
+      "150",
+      "30",
+      "6"
+    ],
+    "nodes": [
+      "A25-R5",
+      "A16"
+    ],
+    "page": 56,
+    "example": 38,
+    "procedure": "Simplificar numerador y recuperar divisor desconocido; no hay ejemplo explícito de incógnita como divisor.",
+    "form": "FORM_DEPTH_REVIEW",
+    "comparison": "La fuente evalúa incógnita contextual, no divisor simbólico desconocido.",
+    "pcGap": true
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-07",
+    "objective": "OP-04",
+    "family": "exam-op-racionales",
+    "level": "intermedio",
+    "prompt": "Calcula √(81/100) − 3/5 + 1/2.",
+    "options": [
+      "7/5",
+      "4/5",
+      "−1/5",
+      "3/10"
+    ],
+    "nodes": [
+      "A6",
+      "A9"
+    ],
+    "page": 57,
+    "example": 39,
+    "procedure": "Raíz racional exacta y denominador común.",
+    "form": "DIRECT_CALC",
+    "comparison": "Mismo esquema de combinación de raíz y fracciones.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-intermedio-08",
+    "objective": "OP-04",
+    "family": "exam-op-producto-racional",
+    "level": "intermedio",
+    "prompt": "Calcula (−3/4 + 5/8) × 16.",
+    "options": [
+      "4",
+      "−1/8",
+      "−2",
+      "22"
+    ],
+    "nodes": [
+      "A9",
+      "A20"
+    ],
+    "page": 57,
+    "example": 39,
+    "procedure": "Operar fracciones con signo y multiplicar el grupo.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado racional; añade producto y signo.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-01",
+    "objective": "OP-01",
+    "family": "exam-op-grupo-anidado",
+    "level": "avanzado",
+    "prompt": "Calcula 92 − [18 − 7 × (15 − 9)] + 24 ÷ (−6).",
+    "options": [
+      "64",
+      "116",
+      "120",
+      "112"
+    ],
+    "nodes": [
+      "A13",
+      "A3"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Resolver anidación, signos y cociente separado antes de suma/resta.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado con más agrupaciones; no atribuir equivalencia psicométrica.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-02",
+    "objective": "OP-01",
+    "family": "exam-op-signo-compuesto",
+    "level": "avanzado",
+    "prompt": "Calcula −(48 ÷ (−6) + 3 × (5 − 11)) − 2 × 9.",
+    "options": [
+      "8",
+      "−44",
+      "44",
+      "26"
+    ],
+    "nodes": [
+      "A13",
+      "A12"
+    ],
+    "page": 60,
+    "example": 50,
+    "procedure": "Evaluar signos de productos/cocientes y aplicar signo exterior.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado con negativos y agrupación; mayor carga.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-03",
+    "objective": "OP-02",
+    "family": "exam-op-inversion-inventario",
+    "level": "avanzado",
+    "prompt": "Un inventario termina con 73 piezas después de retirar 5 grupos de 9 piezas y agregar 4 grupos de 7 piezas. ¿Cuántas piezas tenía inicialmente?",
+    "options": [
+      "45",
+      "90",
+      "56",
+      "118"
+    ],
+    "nodes": [
+      "A18",
+      "A7"
+    ],
+    "page": 55,
+    "example": 33,
+    "procedure": "Reconstruir inventario invirtiendo entradas y salidas de grupos.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Modelo aritmético contextual de total y cantidades por grupo; la fuente usa capacidad, no reconstrucción inversa.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-04",
+    "objective": "OP-02",
+    "family": "exam-op-reserva-reparto",
+    "level": "avanzado",
+    "prompt": "Una cooperativa recibe 11 cajas de 16 cuadernos. Reserva 3 cajas completas, entrega 14 cuadernos y reparte el resto entre 6 equipos por igual. ¿Cuántos cuadernos recibe cada equipo?",
+    "options": [
+      "64/3",
+      "71/3",
+      "19",
+      "27"
+    ],
+    "nodes": [
+      "A19",
+      "A18"
+    ],
+    "page": 55,
+    "example": 33,
+    "procedure": "Retirar grupos completos y unidades sueltas antes del reparto.",
+    "form": "CONTEXT_ANALOGUE",
+    "comparison": "Problema breve de disponibilidad y división; más restricciones que el ejemplo.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-05",
+    "objective": "OP-03",
+    "family": "exam-op-equivalencia-orientada",
+    "level": "avanzado",
+    "prompt": "¿Qué número completa 14 × (26 − 9) + □ = 14 × (26 + 8)?",
+    "options": [
+      "−14",
+      "476",
+      "17",
+      "238"
+    ],
+    "nodes": [
+      "A8",
+      "A14"
+    ],
+    "page": 56,
+    "example": 38,
+    "procedure": "Igualdad: diferencia entre lado derecho y parte conocida.",
+    "form": "FORM_DEPTH_REVIEW",
+    "comparison": "La fuente pide incógnita de un sistema contextual, no casilla simbólica con productos.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-06",
+    "objective": "OP-03",
+    "family": "exam-op-divisor-desplazado",
+    "level": "avanzado",
+    "prompt": "¿Qué número completa (32 × (17 + 13) − 32 × 17) ÷ (□ − 3) = 52?",
+    "options": [
+      "11",
+      "8",
+      "5",
+      "416"
+    ],
+    "nodes": [
+      "A25-R5",
+      "A23-R5"
+    ],
+    "page": 56,
+    "example": 38,
+    "procedure": "Simplificar numerador y recuperar divisor desplazado; falta ejemplo explícito de incógnita como divisor.",
+    "form": "FORM_DEPTH_REVIEW",
+    "comparison": "No se documenta esta forma simbólica ni su carga adicional en el ejemplo fuente.",
+    "pcGap": true
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-07",
+    "objective": "OP-04",
+    "family": "exam-op-raices-producto",
+    "level": "avanzado",
+    "prompt": "Calcula √(144/169) × (−13/6) + √(25/49) − 2/7.",
+    "options": [
+      "−3",
+      "−11/7",
+      "17/7",
+      "−9/7"
+    ],
+    "nodes": [
+      "A6",
+      "A9"
+    ],
+    "page": 57,
+    "example": 39,
+    "procedure": "Raíces racionales, producto con signo y suma/resta de fracciones.",
+    "form": "DIRECT_CALC",
+    "comparison": "Operación combinada con raíces y fracciones; más pasos que el ejemplo.",
+    "pcGap": false
+  },
+  {
+    "id": "adm-sim-exam-operaciones-avanzado-08",
+    "objective": "OP-04",
+    "family": "exam-op-raiz-racional-anidada",
+    "level": "avanzado",
+    "prompt": "Calcula (√225 − 7) × (−5/6 + 1/3) − √(4/9).",
+    "options": [
+      "−4",
+      "−10/3",
+      "−14/3",
+      "31/3"
+    ],
+    "nodes": [
+      "A20",
+      "A9"
+    ],
+    "page": 57,
+    "example": 39,
+    "procedure": "Raíz exacta, grupo racional, producto y resta final.",
+    "form": "DIRECT_CALC",
+    "comparison": "Cálculo combinado con raíces y racionales; mayor carga, sin prueba empírica.",
+    "pcGap": false
+  }
+];
+const guide={file:'GUIA-PRE-U-UNAH-2026.pdf',sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',curriculum_printed_page:6,format_printed_page:4};
+export function reviewOperationsV111Parity({bank,support,play_checkout}){
+ assert.equal(play_checkout,'f59e3e9c15eca7a36662b4447009d7dc54c87831');
+ assert.equal(bank.length,24);const by=new Map(bank.map(q=>[q.id,q]));assert.equal(by.size,24);
+ assert.equal(new Set(support.map(x=>x.id)).size,support.length);
+ const records=specs.map(s=>{
+  const q=by.get(s.id);assert.ok(q,'missing reserved identity '+s.id);
+  assert.equal(q.bankRole,'simulacro');assert.equal(q.objective,s.objective);assert.equal(q.level,s.level);assert.equal(q.familyId,s.family);
+  assert.equal(q.prompt,s.prompt,'stale reserved stimulus '+s.id);assert.deepEqual(q.options,s.options,'stale reserved alternatives '+s.id);
+  assert.equal(new Set(q.options).size,4);
+  const evidence=s.nodes.map(id=>{const node=support.find(n=>n.id===id);assert.ok(node&&/^[a-f0-9]{64}$/.test(node.hash),'missing native taught node '+id);return {id,hash:node.hash,objective_ids:node.objective_ids};});
+  assert.ok(evidence.some(e=>e.objective_ids.includes(s.objective)),'no relevant native node '+s.id);
+  return {id:s.id,content_hash:digest(q),objective:s.objective,family:s.family,level:s.level,role:'simulacro',pc:{status:s.pcGap?'PROCEDURE_GAP_REVIEW':'CANDIDATE_SUPPORT_REVIEW',procedure:s.procedure,evidence,play_checkout},pf:{status:s.form==='FORM_DEPTH_REVIEW'?'FORM_DEPTH_REVIEW':'FORM_ANALOGUE_REVIEW',source:guide,printed_page:s.page,physical_page:s.page+1,example:s.example,comparison:s.comparison},new_pass:0};
+ });
+ return {authority:'OPERATIONS_V111_RESERVED_PC_PF_REVIEW_NO_PASS',records,pc_candidate_support:records.filter(x=>x.pc.status==='CANDIDATE_SUPPORT_REVIEW').length,pc_gap:records.filter(x=>x.pc.status==='PROCEDURE_GAP_REVIEW').length,pf_analogue:records.filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,pf_depth_review:records.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,c09:'REVIEW',new_pass:0};
+}

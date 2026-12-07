@@ -6,6 +6,7 @@ on:
       - 'scripts/adm-uni-successors-bilateral.mjs'
       - 'qa/certification/cell-uni-local-repair.mjs'
       - 'qa/certification/cell-uni-procedure-links.mjs'
+      - 'qa/certification/operations-uni-procedure-links.mjs'
       - 'qa/certification/cell-uni-coverage-repairs.mjs'
       - 'tests/adm-cell-uni-coverage-repairs.test.js'
       - 'tests/adm-cell-uni-procedure-links.test.js'
