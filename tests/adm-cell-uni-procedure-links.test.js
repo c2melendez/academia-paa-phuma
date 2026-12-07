@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cellProcedureLinks,summarizeCellProcedureCoverage} from '../qa/certification/cell-uni-procedure-links.mjs';
+import {cellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity} from '../qa/certification/cell-uni-procedure-links.mjs';
 import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';
 test('procedure links require exact current identities and do not convert shared objectives into PASS',()=>{
  const r=cellProcedureLinks();assert.equal(r.records.length+r.unmatched.length,21);
@@ -33,4 +33,17 @@ test('reverse coverage cannot hide unlinked native IDs, including other levels a
  assert.throws(()=>summarizeCellProcedureCoverage([{...a,hash:'b'.repeat(64)}],[p]),/stale procedure association/);
  assert.throws(()=>summarizeCellProcedureCoverage([a,a],[p]),/duplicate forward identity/);
  assert.throws(()=>summarizeCellProcedureCoverage([{...a,level:'avanzado'}],[p]),/Expected values/);
+});
+
+test('v1.11 requires an exact content and taught bridge witness per focal ID; form analogy is not a PASS',()=>{
+ const projection=projectCellUniCoverageRepairs(),links=cellProcedureLinks({projection}).records;
+ const specs=[['modification','CE-03','foundation'],['growth','CE-01','rule'],['tissue','CE-01','rule'],['fraction','CE-03','rule'],['separate','CE-03','rule'],['balance','CE-03','example']];
+ const support=specs.map(([id,objective,key])=>({id,objective,bridge_id:objective+'-UNI-'+key,hash:'a'.repeat(64)}));
+ const delta=support.map(x=>({id:x.bridge_id,objective:x.objective,hash:x.hash}));
+ const input={projection,links,support,delta,play_checkout:'f59e3e9c15eca7a36662b4447009d7dc54c87831'};
+ const r=reviewCellV111Parity(input);assert.equal(r.pc_candidate_support,6);assert.equal(r.pf_analogue,3);assert.equal(r.pf_depth_review,3);assert.equal(r.new_pass,0);assert.equal(r.c09,'REVIEW');
+ assert.ok(r.records.every(x=>x.pc.status==='CANDIDATE_SUPPORT_REVIEW'&&x.pf.physical_page===x.pf.printed_page+1));
+ const stale=structuredClone(support);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewCellV111Parity({...input,support:stale}),/stale taught support/);
+ assert.throws(()=>reviewCellV111Parity({...input,links:links.filter(x=>!x.id.endsWith('basico-023'))}),/missing procedure link/);
+ assert.throws(()=>reviewCellV111Parity({...input,play_checkout:'0'.repeat(40)}));
 });

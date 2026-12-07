@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='faea731f2fa24ad86b0afb92a79e708bffac5615';
+const expectedPlay='f59e3e9c15eca7a36662b4447009d7dc54c87831';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -60,7 +60,7 @@ if(mode==='--export'){
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
- for(const [name,id] of [['EvidenceModel','CE-01'],['EnergyModel','CE-03']]){
+ for(const [name,id] of [['EvidenceModel','CE-01'],['EnergyModel','CE-03'],['FractionEvidence','CE-03']]){
   const fn=bridge.statements.filter(ts.isFunctionDeclaration).find(x=>x.name?.text===name);assert.ok(fn?.body);
   const fragments=[];
   // Only rendered prose, conditional text and accessible names are stimuli.
@@ -91,7 +91,7 @@ if(mode==='--export'){
   walk(fn.body);assert.ok(fragments.length>=4);
   delta.push(project(id+'-UNI-'+name,'cell','MODEL_STATIC_FRAGMENTS',id,[fragments.join(' '),...fragments]));
  }
- assert.equal(delta.length,32);assert.equal(new Set(delta.map(x=>x.id)).size,32);
+ assert.equal(delta.length,33);assert.equal(new Set(delta.map(x=>x.id)).size,33);
  // C09 metadata is derived from the exact provider, not inferred from ID or
  // allocated by an objective quota. Keep the prior native exporter immutable.
  const {scienceCE01FullCandidatePool}=await import('../src/lib/science-cell-ce01-provider.ts');
@@ -133,7 +133,18 @@ if(mode==='--export'){
  const {CELL_R3_WORKED}=await import('../src/lib/rdg/cell-review-r3.ts');
  const worked=CELL_R3_WORKED['CE-03'];assert.ok(worked.steps.some(([label,detail])=>label==='Golgi'&&/modifica y clasifica/.test(detail)));assert.match(worked.rule,/Fabricar, modificar y transportar son procesos distintos/);
  const chapterNodes=CELL_CHAPTERS.map(q=>({id:q.id,hash:sha(JSON.stringify(q)),kind:'CHAPTER',objective_ids:[q.id],...(q.id==='CE-03'?{worked_example_hash:sha(JSON.stringify(worked))}:{})}));
- const nativeCell={games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts','src/lib/rdg/cell-review-r3.ts'].map(p=>[p,sha(readFileSync(p))]))};
+ // Bind actual taught prose, not chapter labels. Export only a feature witness and hash.
+ const supportChecks=[
+ ['growth','CE-01','rule',/Crecimiento individual es aumento de tamaño; proliferación es aumento del número de células/],
+ ['tissue','CE-01','rule',/función de un tejido depende de la actividad de sus células/],
+ ['modification','CE-03','foundation',/Golgi puede modificar químicamente proteínas ya fabricadas/],
+ ['fraction','CE-03','rule',/fracción aislada.*no cuantifica su contribución en la célula intacta/],
+ ['separate','CE-03','rule',/Compara cada aporte antes y después en condiciones equivalentes/],
+ ['balance','CE-03','example',/recupera el otro por resta/]
+ ];
+ const pc_support=supportChecks.map(([id,objective,key,anchor])=>{const text=str(props(bs.get(objective)).get(key));assert.match(text,anchor);const d=delta.find(x=>x.id===objective+'-UNI-'+key);assert.ok(d);return {id,objective,bridge_id:d.id,hash:d.hash};});
+ assert.equal(pc_support.length,6);
+ const nativeCell={pc_support,games:nativeGames,nodes:[...chapterNodes,...nodes],source_dependencies:Object.fromEntries([...selectionPaths,planPath,'src/lib/science-cell-ce01-provider.ts','src/lib/rdg/cell-review-r2.ts','src/lib/rdg/cell-review-r3.ts'].map(p=>[p,sha(readFileSync(p))]))};
 
  writeFileSync(out,JSON.stringify({authority:'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS',checkout:head,dependencies,delta,r5,r3,nativeCell,new_pass:0},null,2)+'\n');
 }else if(mode==='--compare'){
@@ -148,7 +159,7 @@ if(mode==='--export'){
  assert.equal(exp.r5.checkout,expectedPlay);assert.equal(exp.r3.checkout,expectedPlay);
  assert.equal(exp.new_pass,0);assert.equal(Object.keys(exp.dependencies).length,4);
  assert.ok(Object.values(exp.dependencies).every(x=>/^[a-f0-9]{64}$/.test(x)));
- assert.equal(exp.delta.length,32);assert.equal(new Set(exp.delta.map(x=>x.id)).size,32);
+ assert.equal(exp.delta.length,33);assert.equal(new Set(exp.delta.map(x=>x.id)).size,33);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
  const opStudy=prepareStudyC09Publication().bank.map(q=>projected(q,'STUDY')),opExam=prepareExclusivePublication().bank.map(q=>projected(q,'SIMULACRO'));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
@@ -221,7 +232,7 @@ if(mode==='--export'){
   forward.push({id:q.id,hash:digest(q),role:q.bankRole,family:q.familyId,level:q.level,procedure:q.reasoningDepth,procedure_status:'DEPTH_ONLY_REVIEW',objective_ids:[q.objective],links:[q.objective,...links],link_status:'NATIVE_BRIDGE_REVIEW'});
  }
  assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
- const {cellProcedureLinks,summarizeCellProcedureCoverage}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const {cellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity}=await import('../qa/certification/cell-uni-procedure-links.mjs');
  const procedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});
  for(const link of procedureLinks.records){
   const q=forward.find(x=>x.id===link.id);assert.ok(q&&q.hash===link.content_hash&&q.objective_ids.includes(link.objective));
@@ -233,7 +244,9 @@ if(mode==='--export'){
  for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
  const forwardProcedureCoverage=summarizeCellProcedureCoverage(forward,procedureLinks.records);
  const repairedStudyIds=[...repair.changes,...coverageRepair.coverage_changes].map(q=>q.id);assert.equal(repairedStudyIds.length,6);const repairedStudyMissing=repairedStudyIds.filter(id=>forwardProcedureCoverage.unlinked_ids.includes(id));assert.deepEqual(repairedStudyMissing,[],'repaired Study procedure gap');
- const crosswalk={forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
+ const parity=reviewCellV111Parity({projection:coverageRepair,links:procedureLinks.records,support:n.pc_support,delta:exp.delta,play_checkout:exp.checkout});
+ for(const q of parity.records)console.log('ADM_CELL_V111_PARITY '+JSON.stringify(q));
+ const crosswalk={parity_v111:parity,forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
