@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {decideNativeDossier,resolveScopedIdentitySignals} from '../qa/certification/native-dossier-gate.mjs';
 import {decideNativeDossier as decideCurrent} from '../qa/certification/native-dossier-gate-current.mjs';
 import {readNativeAdmissionSegment} from '../qa/certification/native-admission-segment.mjs';
+import {readNativeAdmissionSegment as readCurrentSegment,observeNativeSegments} from '../qa/certification/native-admission-segment-current.mjs';
 // Synthetic negative/positive protocol tests only; no content or admissions for other areas.
 const rubric=()=>Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'QA fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
 test('complete evidence qualifies any area for submission; no R128 prefix or fixed family quota',()=>{
@@ -68,4 +69,35 @@ test('DEP-04: a non-text reason cannot satisfy any native criterion',()=>{
    assert.equal(r.new_pass,0);
   }
  }
+});
+
+
+test('STEM-05: native segment reader preserves both reviewed identity contracts and rejects malformed records',()=>{
+ for(const [scope,role] of [['MAT-ARIT-01','estudio'],['MAT-ARIT-01','simulacro'],['NATURALES-01','simulacro']]){
+  const path='qa/certification/evidence/ADM-'+scope+'-'+role+'-native-admissions.json';
+  const valid=readCurrentSegment(scope,role);
+  assert.ok(valid.records.length>0);
+  assert.throws(()=>readCurrentSegment([scope],role),/Invalid segment scope/);
+  for(const mutate of [
+   r=>r.id=null,r=>r.id=' ',r=>r.oracle_status='INCONCLUSIVE',r=>r.decision='PASS_SEMANTIC',
+   r=>{const k=Object.hasOwn(r,'reviewed_visible_hash')?'reviewed_visible_hash':'reviewed_content_hash';r[k]=[r[k]];},
+   r=>{delete r.reviewed_visible_hash;delete r.reviewed_content_hash;}
+  ]){
+   const altered=structuredClone(valid);mutate(altered.records[0]);
+   assert.throws(()=>readCurrentSegment(scope,role,p=>p===path?Buffer.from(JSON.stringify(altered)):readFileSync(p)),/Invalid native segment/);
+  }
+ }
+});
+
+test('STEM-05/07: registered segment observation reconciles existing IDs without granting new admissions',()=>{
+ const registry=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
+ const report=observeNativeSegments(registry);
+ assert.equal(report.distinct_ids,report.segments.reduce((n,s)=>n+s.records,0));
+ assert.equal(report.new_pass,0);
+ assert.throws(()=>observeNativeSegments([...registry,registry[0]]),/Duplicate native segment scope/);
+ const first=readCurrentSegment('MAT-ARIT-01','estudio');
+ const second=readCurrentSegment('MAT-ARIT-01','simulacro');
+ second.records[0].id=first.records[0].id;
+ const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
+ assert.throws(()=>observeNativeSegments(registry,p=>p===path?Buffer.from(JSON.stringify(second)):readFileSync(p)),/Duplicate native admission across registered segments/);
 });
