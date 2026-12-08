@@ -110,3 +110,17 @@ test('v1.11 consumes executed H/G of the single corrected hash and preserves fiv
  assert.throws(()=>reviewSingleDecisionCellStudy({g:{hash:advanced.content_hash,signals:[]}}),/altered executed G/);
  console.log('ADM_CELL_V111_SINGLE_DECISION_DOSSIERS '+JSON.stringify(r.summary));
 });
+
+test('native Cell Study segment records six exact accepted adjudications without publishing candidates',async()=>{
+ const {prepareCellStudyNativeAdjudication}=await import('../qa/certification/cell-uni-current-study-dossiers.mjs');
+ const {readNativeAdmissionSegment,observeNativeSegments}=await import('../qa/certification/native-admission-segment-current.mjs');
+ const a=readNativeAdmissionSegment('NATURALES-01','estudio'),r=prepareCellStudyNativeAdjudication();
+ assert.equal(r.accepted,6);assert.equal(r.held_study,144);assert.equal(r.semantic_pass,0);assert.equal(r.new_pass,0);assert.equal(r.publication_authorized,false);
+ assert.ok(r.records.every(x=>x.semantic_status==='REVIEW'&&x.publication_pending&&x.oracle_status==='VERIFIED'));
+ const registry=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'},{scope:'NATURALES-01',role:'estudio'}];
+ const observed=observeNativeSegments(registry);assert.equal(observed.segments.at(-1).records,6);assert.equal(observed.new_pass,0);
+ for(const mutate of [a=>a.records[0].reviewed_content_hash='0'.repeat(64),a=>a.records.pop(),a=>a.records[0].oracle_status='PENDING',a=>a.records[0].decision='PASS_SEMANTIC',a=>a.publication={status:'live'},a=>a.review.run=1]){
+  const bad=structuredClone(a);mutate(bad);assert.throws(()=>prepareCellStudyNativeAdjudication({admission:bad}));
+ }
+ console.log('ADM_CELL_STUDY_NATIVE_ADJUDICATED '+JSON.stringify({accepted:r.accepted,held:r.held_study,publication_authorized:r.publication_authorized,semantic_pass:r.semantic_pass,new_pass:r.new_pass,blockers:r.blockers}));
+});

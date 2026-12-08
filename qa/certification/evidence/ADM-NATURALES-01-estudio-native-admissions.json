@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_CELL_STUDY_ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "NATURALES-01",
+  "criteria_revision": "7.11",
+  "base_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  },
+  "review": {
+    "head": "76073c127b51248e6735d8c297e073571a1f9b77",
+    "checkout": "ce5806ef315da4a7629b365b31ba9a9b30d682ef",
+    "run": 47998766477,
+    "validate_job": 147248475745,
+    "browser_job": 147248476327,
+    "conclusion": "success",
+    "tests": 340,
+    "source_review_blob": "e16811c417fc68c44af31db67e41df07bf5ee519"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    }
+  ],
+  "publication": null,
+  "full_exam_enabled": false,
+  "new_pass": 0
+}

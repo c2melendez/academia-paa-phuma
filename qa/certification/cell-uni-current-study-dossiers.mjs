@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {digest,fingerprint} from './incremental-index.mjs';
 import {projectCellUniCoverageRepairs,projectCellUniSingleDecisionRepair} from './cell-uni-coverage-repairs.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
+import {readNativeAdmissionSegment as readCurrentNativeSegment} from './native-admission-segment-current.mjs';
 const source='qa/certification/cell-uni-current-study-dossiers.mjs';
 const sourceHash=createHash('sha256').update(readFileSync(new URL('../../'+source,import.meta.url))).digest('hex');
 const hPath='qa/certification/evidence/ADM-cell-uni-current-study-h-observed.json';
@@ -342,4 +343,32 @@ export function reviewSingleDecisionCellStudy({projection=projectCellUniSingleDe
  });
  assert.equal(records.length,6);assert.ok(records.every(d=>d.pending.length===0&&d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&d.semantic_status==='REVIEW'&&d.new_pass===0));
  return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,submission_ready:6,unchanged_payloads:5,changed_payloads:1,renewed_peer_G:1,new_pass:0},publication_authorized:false};
+}
+
+// Native scoped Study adjudications, distinct from a public activation.
+// The current R4 route is a candidate; this segment accepts only the reviewed
+// individual dossiers, with publication still blocked on current RDG/C09.
+export function prepareCellStudyNativeAdjudication({reader=read,admission}={}){
+ const a=admission??readCurrentNativeSegment('NATURALES-01','estudio',reader);
+ assert.equal(a.schema,1);assert.equal(a.authority,'NATIVE_CELL_STUDY_ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION');
+ assert.equal(a.repository,'c2melendez/academia-paa-phuma');assert.equal(a.scope,'NATURALES-01');assert.equal(a.criteria_revision,'7.11');
+ assert.deepEqual(a.base_ledger,{path:'qa/certification/verified-checks.json',git_blob:'3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6'});
+ assert.equal(blob(reader(a.base_ledger.path)),a.base_ledger.git_blob);
+ assert.deepEqual(a.review,{"head":"76073c127b51248e6735d8c297e073571a1f9b77","checkout":"ce5806ef315da4a7629b365b31ba9a9b30d682ef","run":47998766477,"validate_job":147248475745,"browser_job":147248476327,"conclusion":"success","tests":340,"source_review_blob":"e16811c417fc68c44af31db67e41df07bf5ee519"});
+ // Prior executed source is immutable. The original review remains reproducible
+ // in this module; the precise historical bytes are available at its checkout.
+ assert.equal(a.publication,null);assert.equal(a.full_exam_enabled,false);assert.equal(a.new_pass,0);
+ const r=reviewSingleDecisionCellStudy(),p=projectCellUniSingleDecisionRepair(),by=new Map(p.rows.map(q=>[q.id,q])),decisions=new Map(a.records.map(x=>[x.id,x]));
+ assert.equal(a.records.length,6);assert.equal(decisions.size,6);
+ const records=r.records.map(d=>{
+  const x=decisions.get(d.id),q=by.get(d.id);assert.ok(x&&q);
+  assert.deepEqual(x,{id:d.id,bank_role:'estudio',reviewed_content_hash:d.content_hash,decision:'ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION',oracle_status:'VERIFIED',teacher_status:'PENDING',empirical_status:'NOT_RUN'});
+  assert.equal(digest(q),d.content_hash);assert.equal(q.bankRole,'estudio');assert.equal(q.candidateOnly,true);
+  assert.deepEqual(d.pending,[]);assert.equal(decideNativeDossier(d).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  assert.equal(d.criteria.B.oracle_status,'VERIFIED');assert.equal(d.semantic_status,'REVIEW');
+  return {...x,level:q.level,objective:q.objective,family:q.familyId,criteria:d.criteria,semantic_status:'REVIEW',publication_pending:true};
+ });
+ // No projection into the public bank before the accepted route and local
+ // pair publication requirements are reconciled. Global C09 is not a quota.
+ return {authority:a.authority,records,accepted:records.length,held_study:150-records.length,publication:null,publication_authorized:false,full_exam_enabled:false,semantic_pass:0,new_pass:0,blockers:['CURRENT_RDG_ROUTE_ACCEPTANCE','SCOPED_PAIR_PUBLICATION','E1_PUSH_CI_AND_RENDER_SAME_SHA']};
 }
