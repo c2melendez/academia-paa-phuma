@@ -89,3 +89,35 @@ export function projectCellUniCoverageRepairs({projection=projectCellUniLocalRep
  assert.ok(rows.filter(q=>q.bankRole==='simulacro').every(q=>digest(q)===digest(by.get(q.id))));
  return {...projection,authority:'CELL_UNI_COVERAGE_SUCCESSORS_NO_PASS',rows,coverage_changes:changes,coverage_summary:{study:150,exam:18,changed:specs.length,unchanged_study:150-specs.length,unchanged_exam:18,new_pass:0},publication_authorized:false};
 }
+
+// ADM v1.11: replace the one residual compound-form question, not the five
+// compatible dossiers. Keep projectCellUniCoverageRepairs() immutable in
+// output so historical H/G receipts remain bound to their original payloads.
+// This new successor is candidate-only and needs fresh individual A-H.
+export function projectCellUniSingleDecisionRepair({projection=projectCellUniCoverageRepairs()}={}){
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(projection.rows.length,168);assert.equal(by.size,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale single-decision repair scope '+q.id);
+ const id='adm-estudio-celula-avanzado-026',before=by.get(id);
+ assert.equal(digest(before),'6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848');
+ assert.equal(before.bankRole,'estudio');assert.equal(before.objective,'CE-03');assert.equal(before.level,'avanzado');
+ const oldQuestion='¿Qué conclusión cuantitativa se obtiene y qué afirmación debe descartarse?';
+ assert.ok(before.prompt.endsWith(oldQuestion));
+ const prompt=before.prompt.slice(0,-oldQuestion.length)+'¿Cuántas unidades de ATP aportan las otras vías en el cultivo B?';
+ const answer='12 unidades',wrong=[
+  ['24 unidades','La igualdad medida corresponde al aporte mitocondrial, no a las otras vías.'],
+  ['36 unidades','Restar 24 a 60 supone que las otras vías aportan 24 en B; la igualdad medida fija el aporte mitocondrial.'],
+  ['48 unidades','Ese es el aporte mitocondrial común; se pregunta por las otras vías de B.']
+ ];
+ const options=wrong.map(x=>x[0]);options.splice(before.correct,0,answer);
+ const explanation='Primero se calcula el aporte mitocondrial de A: 72 − 24 = 48 unidades. La medición independiente establece 48 también en B. Por tanto, las otras vías de B aportan 60 − 48 = 12 unidades. No se identifica una vía específica ni su causa con estos datos.';
+ const feedback=new Map(wrong);
+ const successor={...before,prompt,options,explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(options.map((o,i)=>[i,o===answer?explanation:feedback.get(o)+' '+explanation])),bankVersion:before.bankVersion+1,variationClass:'REPAIRED_CANDIDATE'};
+ assert.equal(successor.candidateOnly,true);assert.equal(successor.semantic_status,'REVIEW');assert.equal(successor.reviewStatus,'REVIEW');
+ assert.notEqual(stimulusKey(before),stimulusKey(successor));
+ const rows=projection.rows.map(q=>q.id===id?successor:q);
+ const audit=auditIdentities(rows);assert.deepEqual(audit.duplicateIds,[]);assert.deepEqual(audit.stimulusCollisions,[]);
+ assert.equal(rows.filter(q=>digest(q)!==digest(by.get(q.id))).length,1);
+ const change={id,node:'CE-T6-R4',predecessor_hash:digest(before),content_hash:digest(successor),previous_family:before.familyId,family:successor.familyId,reason:'ADM v1.11: una sola cantidad solicitada, forma de cálculo contextual de Guía PHUMA 2026 p. impresa 72 práctica 88; conserva la reconstrucción de dos pasos y la igualdad medida, sin pedir una segunda afirmación.',invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0};
+ return {...projection,authority:'CELL_UNI_SINGLE_DECISION_SUCCESSOR_NO_PASS',rows,single_decision_changes:[change],publication_authorized:false,new_pass:0};
+}
