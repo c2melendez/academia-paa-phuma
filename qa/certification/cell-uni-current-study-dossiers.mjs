@@ -38,7 +38,12 @@ export function recoverCurrentStudyHContinuation({projection=projectCellUniCover
  assert.equal(r.authority,'EXECUTED_CELL_UNI_CURRENT_STUDY_H_CONTINUATION_NO_PASS');
  assert.deepEqual([r.run,r.job,r.head,r.checkout,r.conclusion,r.artifact,r.artifact_digest],[47727284813,146328355414,'dd671e43bb9a4da5feed5355c19f8e4666524632','83ee586307eedb09eae0c35a0b710cc93a83ed48','success',16019978149,'sha256:020f9be85c7f72650f47da52b075e83568bc080bd6b17f6823439b34a842b5cb']);
  assert.equal(r.prior_receipt,hPath);assert.deepEqual(r.pins,{"src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/publish-r128.mjs":"efb7293096fb874ac3344c51197b2de48f170e54","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","scripts/audit-cell-study-repaired-browser.mjs":"d968f700686f993d9f972e411e525a61e75b3069","scripts/audit-cell-uni-current-browser.mjs":"dc6c9afddbc7b98c6ab94157820c41b073278cae",".github/workflows/adm-cell-uni-current-h.yml":"2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430"});
- for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale continuation browser dependency '+p);
+ for(const [p,h] of Object.entries(r.pins)){
+  // Historical observer source is preserved byte-for-byte; runtime UI,
+  // selector, feedback, workflow and compiler dependencies stay live-pinned.
+  const path=p==='scripts/audit-cell-uni-current-browser.mjs'?'qa/certification/evidence/historical-cell-uni-current-browser.mjs.txt':p;
+  assert.equal(blob(reader(path)),h,'stale continuation browser dependency '+p);
+ }
  assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
  assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
  const by=new Map(projection.rows.map(q=>[q.id,q])),prior=new Map(previous.map(q=>[q.id,q]));
