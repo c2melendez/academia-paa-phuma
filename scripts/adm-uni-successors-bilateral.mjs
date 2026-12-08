@@ -296,9 +296,9 @@ if(mode==='--export'){
  const {BANK}=await import('../data/questionBank.js');
  const activation=readActivation(),legacy=activateReviewedR128(activation),legacyPublished=reconcileR128Publication(activation,[...BANK,...legacy.map(q=>q.live)]);
  const retainedIds=new Set(studyPublication.retained.map(q=>q.id));
- const historical=[...legacyPublished.records.filter(q=>retainedIds.has(q.id)),...studyPublication.admissions,...examPublication.admissions];
- assert.deepEqual([legacyPublished.semantic_pass,studyPublication.admissions.length,examPublication.admissions.length,historical.length],[150,45,24,174]);
- const impact=revalidateOperationsV111({bank:[...studyOperations,...reservedOperations],parity:[...studyParity.records,...operationsParity.records],historical,play_checkout:exp.checkout});
+ const historicalAdmissions=[...legacyPublished.records.filter(q=>retainedIds.has(q.id)),...studyPublication.admissions,...examPublication.admissions];
+ assert.deepEqual([legacyPublished.semantic_pass,studyPublication.admissions.length,examPublication.admissions.length,historicalAdmissions.length],[150,45,24,174]);
+ const impact=revalidateOperationsV111({bank:[...studyOperations,...reservedOperations],parity:[...studyParity.records,...operationsParity.records],historical:historicalAdmissions,play_checkout:exp.checkout});
  for(const q of impact.records)console.log('ADM_OPERATIONS_V111_IMPACT '+JSON.stringify({id:q.id,hash:q.content_hash,pending:q.pending,decision:q.decision,previous:q.historical_semantic_status,new_pass:q.new_pass}));
  console.log('ADM_OPERATIONS_V111_IMPACT_SUMMARY '+JSON.stringify({...impact,records:undefined}));
  const gameParity=reviewOperationsGameV111Parity({games:exp.opGames,native:exp.r5.rows.filter(q=>q.kind==='PLAY'),support:exp.opSupport,play_checkout:exp.checkout});
