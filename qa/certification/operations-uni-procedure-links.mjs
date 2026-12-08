@@ -909,3 +909,59 @@ export function projectOperationsV111FormRepairs({bank,impact}){
  assert.equal(new Set(rows.map(q=>q.prompt)).size,174);
  return {authority:'OPERATIONS_V111_FORM_REPAIR_CANDIDATE_NO_PASS',rows,changes,new_pass:0,publication_authorized:false};
 }
+
+
+// Local adjudication of the observed family signals, not a global G receipt.
+// A repeated template is permitted by v1.11 only when the actual numerical
+// task changes, the learner must calculate anew and the result is checked.
+function studyContextDecision(q){
+ const patterns={
+  basico:/^En un pedido de (\d+) artículos a L (\d+) cada uno ya se cobró el importe de (\d+) artículos\. ¿Cuánto falta cobrar, en lempiras\?$/,
+  intermedio:/^Hay (\d+) cajas con (\d+) piezas en cada una\. Se agregan por igual más piezas a cada caja hasta tener (\d+) piezas en total\. ¿Cuántas se agregaron a cada caja\?$/,
+  avanzado:/^Dos bodegas llenan la misma cantidad de cajas\. La primera llena además (\d+) cajas; todas llevan (\d+) piezas cada una y se retiran (\d+) piezas sueltas\. La segunda coloca (\d+) piezas por caja y agrega (\d+) piezas sueltas\. Si quedan iguales cantidades de piezas, ¿cuántas cajas llenan en común\?$/
+ };
+ const m=patterns[q.level]?.exec(q.prompt);assert.ok(m,'unsupported controlled study decision '+q.id);
+ const data=m.slice(1).map(Number),[a,b,c,d,e]=data;
+ const operands=q.level==='basico'?[a-c,b]:q.level==='intermedio'?[c,a,b]:[b-d,e-a*b+c];
+ const result=q.level==='basico'?operands[0]*operands[1]:q.level==='intermedio'?c/a-b:operands[1]/operands[0];
+ assert.ok(Number.isSafeInteger(result)&&result>0);
+ const oracle=reconstructOperationsContextualForm(q.prompt);
+ assert.equal(String(result),oracle.answer);assert.equal(q.options.filter(v=>v===oracle.answer).length,1);assert.equal(q.options[q.correct],oracle.answer);
+ assert.deepEqual(q.options.filter((_,i)=>i!==q.correct).sort(),oracle.wrong.map(x=>x[0]).sort());
+ return {data,operands,result,operation:q.level==='basico'?'RESTO_POR_PRECIO':q.level==='intermedio'?'TOTAL_ENTRE_CAJAS_MENOS_ANTERIOR':'IGUALDAD_DE_DOS_TOTALES'};
+}
+export function reviewOperationsV111LocalVariants({projection,screen}){
+ assert.equal(projection.changes.length,19);assert.equal(projection.rows.length,174);
+ const changes=new Map(projection.changes.map(x=>[x.id,x])),bank=new Map(projection.rows.map(x=>[x.id,x]));
+ const observations=new Map(screen.map(x=>[x.id,x]));
+ assert.equal(screen.length,19);assert.equal(observations.size,19);
+ const records=[],pairs=new Set();
+ for(const r of screen){
+  const q=bank.get(r.id),change=changes.get(r.id);assert.ok(q&&change);
+  assert.equal(r.hash,digest(q));assert.equal(change.content_hash,r.hash);assert.equal(r.compared,685);
+  assert.equal(q.candidateOnly,true);assert.equal(q.objective,'OP-03');assert.equal(q.semantic_status,'REVIEW');
+  if(q.bankRole==='simulacro'){
+   assert.deepEqual(r.signals,[]);records.push({id:q.id,hash:r.hash,role:q.bankRole,decision:'NO_SCREEN_SIGNAL_NOT_G_PASS',peers:[],new_pass:0});continue;
+  }
+  assert.equal(q.bankRole,'estudio');const decision=studyContextDecision(q);
+  const family=projection.rows.filter(p=>changes.has(p.id)&&p.bankRole==='estudio'&&p.level===q.level);
+  assert.equal(family.length,5);
+  assert.deepEqual(r.signals.map(s=>s.peer).sort(),family.filter(p=>p.id!==q.id).map(p=>p.id).sort());
+  const peers=r.signals.map(s=>{
+   const p=bank.get(s.peer),other=observations.get(s.peer);assert.ok(p&&other);
+   assert.equal(s.peer_hash,digest(p));assert.equal(s.peer_hash,other.hash);
+   assert.equal(s.exact,false);assert.equal(s.compound,false);assert.equal(s.part,null);assert.ok(s.near>0&&s.near<1);
+   assert.ok(other.signals.some(x=>x.peer===q.id&&x.peer_hash===r.hash),'missing reciprocal screen');
+   const comparison=studyContextDecision(p);
+   assert.equal(comparison.operation,decision.operation);
+   assert.notDeepEqual(comparison.data,decision.data,'same visible data');
+   // A change in a merely decorative input cannot be used to resolve G.
+   assert.notDeepEqual(comparison.operands,decision.operands,'same operative quantities');
+   pairs.add([q.id,p.id].sort().join('|'));
+   return {id:p.id,hash:s.peer_hash,operation:decision.operation,operands:comparison.operands,decision:'CONTROLLED_CONSOLIDATION_DISTINCT_OPERANDS',reason:'Misma relación aritmética y carga cualitativa; cambian los operandos que el alumno debe reconstruir y calcular. No es permutación de opciones.'};
+  });
+  records.push({id:q.id,hash:r.hash,role:q.bankRole,level:q.level,decision:'LOCAL_SIGNAL_ADJUDICATED_CONTROLLED_VARIANT',operation:decision.operation,operands:decision.operands,peers,full_G_pending:true,new_pass:0});
+ }
+ assert.equal(pairs.size,30);assert.equal(records.filter(x=>x.peers.length===4).length,15);
+ return {authority:'OPERATIONS_V111_LOCAL_VARIANT_REVIEW_NO_PASS',records,distinct_pairs:pairs.size,screen_only_exam:4,full_G_pending:19,new_pass:0};
+}
