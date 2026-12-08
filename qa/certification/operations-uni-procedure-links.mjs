@@ -564,7 +564,7 @@ function inverseSupport(support){
  return node;
 }
 export function reviewOperationsV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
+ assert.equal(play_checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
  assert.equal(bank.length,24);const by=new Map(bank.map(q=>[q.id,q]));assert.equal(by.size,24);
  assert.equal(new Set(support.map(x=>x.id)).size,support.length);
  const records=specs.map(s=>{
@@ -614,7 +614,7 @@ const studyFamilies={
  'avanzado/OP-04':['raices-cociente',57,39,'Raíces exactas y división por fracción no nula.','DIRECT_CALC','Cálculo combinado con carga adicional; no equivalencia psicométrica.']
 };
 export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
+ assert.equal(play_checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
  assert.equal(bank.length,150);assert.equal(new Set(bank.map(q=>q.id)).size,150);
  assert.equal(new Set(bank.map(q=>q.prompt)).size,150);
  const counts=new Map();
@@ -648,7 +648,7 @@ export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
 // Native game inventory plus focal *decision* associations; never treat a linked
 // assertion as full-item PC. PF is deliberately not required in Juegos.
 export function reviewOperationsGameV111Parity({games,native,support,play_checkout}){
- assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
+ assert.equal(play_checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
  assert.equal(games.length,450);assert.equal(native.length,450);
  const by=new Map(native.map(q=>[q.id,q.hash]));assert.equal(by.size,450);
  assert.equal(new Set(games.map(q=>q.id)).size,450);
