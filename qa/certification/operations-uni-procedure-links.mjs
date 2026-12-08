@@ -564,7 +564,7 @@ function inverseSupport(support){
  return node;
 }
 export function reviewOperationsV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'9de926d81d3f14fc83daf36b35940060c28dec87');
+ assert.equal(play_checkout,'e061302ff9a22e13af2ecaf9f768925dafd44353');
  assert.equal(bank.length,24);const by=new Map(bank.map(q=>[q.id,q]));assert.equal(by.size,24);
  assert.equal(new Set(support.map(x=>x.id)).size,support.length);
  const records=specs.map(s=>{
@@ -614,7 +614,7 @@ const studyFamilies={
  'avanzado/OP-04':['raices-cociente',57,39,'Raíces exactas y división por fracción no nula.','DIRECT_CALC','Cálculo combinado con carga adicional; no equivalencia psicométrica.']
 };
 export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'9de926d81d3f14fc83daf36b35940060c28dec87');
+ assert.equal(play_checkout,'e061302ff9a22e13af2ecaf9f768925dafd44353');
  assert.equal(bank.length,150);assert.equal(new Set(bank.map(q=>q.id)).size,150);
  assert.equal(new Set(bank.map(q=>q.prompt)).size,150);
  const counts=new Map();
@@ -648,7 +648,7 @@ export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
 // Native game inventory plus focal *decision* associations; never treat a linked
 // assertion as full-item PC. PF is deliberately not required in Juegos.
 export function reviewOperationsGameV111Parity({games,native,support,play_checkout}){
- assert.equal(play_checkout,'9de926d81d3f14fc83daf36b35940060c28dec87');
+ assert.equal(play_checkout,'e061302ff9a22e13af2ecaf9f768925dafd44353');
  assert.equal(games.length,450);assert.equal(native.length,450);
  const by=new Map(native.map(q=>[q.id,q.hash]));assert.equal(by.size,450);
  assert.equal(new Set(games.map(q=>q.id)).size,450);
@@ -657,20 +657,36 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
   assert.equal(by.get(q.id),q.hash,'native game identity mismatch '+q.id);
   assert.ok(q.family&&['principiante','intermedio','avanzado'].includes(q.level)&&['clasificar','quiz','construir'].includes(q.mode));
   const key=q.level+'/'+q.mode; buckets.set(key,(buckets.get(key)??0)+1);
-  assert.ok(Array.isArray(q.decisions)&&q.decisions.length<=(q.level==='avanzado'?1:3));
+  assert.ok(Array.isArray(q.decisions)&&q.decisions.length<=3);
+  if(q.decisions[0]?.kind==='RATIONAL_ASSERTION'){
+   assert.equal(q.mode,'clasificar');assert.ok(['intermedio','avanzado'].includes(q.level));
+   assert.equal(q.decisions.length,3);assert.ok(q.decisions.every(d=>d.kind==='RATIONAL_ASSERTION'));
+   assert.deepEqual(q.decisions.map(d=>d.index).sort(),[0,1,2]);
+   assert.equal(new Set(q.decisions.map(d=>d.hash)).size,3);
+  }else if(q.level==='avanzado')assert.ok(q.decisions.length<=1);
   if(q.level!=='avanzado'&&q.mode==='clasificar'&&q.decisions.length){
    assert.equal(q.decisions.length,3);
    assert.deepEqual(q.decisions.map(d=>d.index).sort(),[0,1,2]);
    assert.equal(new Set(q.decisions.map(d=>d.hash)).size,3);
   }
   if(q.level!=='avanzado'&&q.mode!=='clasificar'&&q.decisions.length){
-   assert.equal(q.decisions[0].kind,'CALCULATION_RESULT');
-   assert.ok(q.decisions.length===(q.mode==='quiz'?1:q.decisions.length===2?2:1));
-   if(q.decisions.length===2){assert.equal(q.mode,'construir');assert.equal(q.decisions[1].kind,'CALCULATION_INTERMEDIATE');assert.notEqual(q.decisions[0].hash,q.decisions[1].hash);}
+   const rational=q.decisions[0].kind==='RATIONAL_RESULT';
+   assert.ok(rational||q.decisions[0].kind==='CALCULATION_RESULT');
+   if(rational){assert.equal(q.level,'intermedio');assert.equal(q.decisions.length,q.mode==='construir'?2:1);}
+   else assert.ok(q.decisions.length===(q.mode==='quiz'?1:q.decisions.length===2?2:1));
+   if(q.decisions.length===2){assert.equal(q.mode,'construir');assert.equal(q.decisions[1].kind,rational?'RATIONAL_INTERMEDIATE':'CALCULATION_INTERMEDIATE');assert.notEqual(q.decisions[0].hash,q.decisions[1].hash);}
    assert.ok(q.decisions.length<=2);
   }
   const decisions=q.decisions.map(d=>{
    assert.ok(/^[a-f0-9]{64}$/.test(d.hash));
+   if(['RATIONAL_RESULT','RATIONAL_INTERMEDIATE','RATIONAL_ASSERTION'].includes(d.kind)){
+    assert.ok(d.kind==='RATIONAL_ASSERTION'?q.mode==='clasificar'&&['intermedio','avanzado'].includes(q.level):q.mode!=='clasificar'&&q.level==='intermedio');
+    assert.equal(d.objective,'OP-04');assert.ok(/^[a-f0-9]{64}$/.test(d.review_source_hash)&&typeof d.procedure==='string'&&d.procedure.length>10);
+    assert.ok(Array.isArray(d.nodes)&&d.nodes.length>=2&&new Set(d.nodes).size===d.nodes.length&&d.nodes.every(id=>['A6','A9','A20'].includes(id)));
+    const nodes=d.nodes.map(id=>{const n=support.find(x=>x.id===id);assert.ok(n&&/^[a-f0-9]{64}$/.test(n.hash),'missing game procedure support '+q.id+' '+id);return n;});
+    assert.ok(nodes.every(n=>n.objective_ids.includes('OP-04')),'game support objective mismatch '+q.id);
+    return {...d,support_hashes:Object.fromEntries(nodes.map(n=>[n.id,n.hash])),status:'CANDIDATE_DECISION_SUPPORT_REVIEW'};
+   }
    if(['CALCULATION_RESULT','CALCULATION_INTERMEDIATE'].includes(d.kind)){
     assert.ok(q.level!=='avanzado'&&q.mode!=='clasificar');
     assert.ok(['OP-01','OP-02'].includes(d.objective));
@@ -712,6 +728,11 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
  assert.equal(basic_ids,4);assert.equal(intermediate_ids,11);
  const basic_intermediate_claims=focal.flatMap(q=>q.decisions).filter(d=>d.kind==='BASIC_INTERMEDIATE_ASSERTION').length;
  assert.equal(basic_intermediate_claims,45);
- const all_classification_decisions_linked=basic_ids+intermediate_ids;
- return {authority:'OPERATIONS_GAME_FOCAL_PC_REVIEW_NO_PASS',inventory:records.length,focal_ids:focal.length,identity_claims,equation_prompts,basic_ids,intermediate_ids,basic_intermediate_claims,all_classification_decisions_linked,calculation_ids,construction_intermediate,calculation_buckets,unreviewed_ids:records.length-focal.length,full_item_pc:0,pf:'NOT_APPLICABLE_GAMES',records,c09:'REVIEW',new_pass:0};
+ const rationalCalculations=focal.filter(q=>q.decisions[0].kind==='RATIONAL_RESULT'),rationalClassification=focal.filter(q=>q.decisions[0].kind==='RATIONAL_ASSERTION');
+ const rational_calculation_ids=rationalCalculations.length,rational_construction_intermediate=rationalCalculations.filter(q=>q.decisions.length===2).length;
+ const rational_classification_ids=rationalClassification.length,rational_classification_decisions=rationalClassification.flatMap(q=>q.decisions).length;
+ assert.equal(rational_calculation_ids,18);assert.equal(rational_construction_intermediate,9);assert.equal(rational_classification_ids,9);assert.equal(rational_classification_decisions,27);
+ const all_calculation_buckets=Object.fromEntries(Object.keys(calculation_buckets).map(k=>[k,calculation_buckets[k]+rationalCalculations.filter(q=>q.level+'/'+q.mode===k).length]));
+ const all_classification_decisions_linked=basic_ids+intermediate_ids+rational_classification_ids;
+ return {authority:'OPERATIONS_GAME_FOCAL_PC_REVIEW_NO_PASS',inventory:records.length,focal_ids:focal.length,identity_claims,equation_prompts,basic_ids,intermediate_ids,basic_intermediate_claims,all_classification_decisions_linked,calculation_ids,construction_intermediate,calculation_buckets,rational_calculation_ids,rational_construction_intermediate,rational_classification_ids,rational_classification_decisions,all_calculation_buckets,unreviewed_ids:records.length-focal.length,full_item_pc:0,pf:'NOT_APPLICABLE_GAMES',records,c09:'REVIEW',new_pass:0};
 }
