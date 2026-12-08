@@ -814,3 +814,98 @@ export function revalidateOperationsV111({bank,parity,historical,play_checkout})
  });
  return {authority:'OPERATIONS_V111_IMPACT_ADJUDICATION_NO_NEW_PASS',records,reviewed:records.length,a_sufficient:records.filter(q=>q.criteria.A.status==='ASSESSED_SUFFICIENT').length,f_sufficient:records.filter(q=>q.criteria.F.status==='ASSESSED_SUFFICIENT').length,h_sufficient:records.filter(q=>q.criteria.H.status==='ASSESSED_SUFFICIENT').length,h_pending:records.filter(q=>q.pending.includes('H')).length,all_criteria_ready:records.filter(q=>q.decision==='SUBMIT_NATIVE_ADJUDICATION').length,historical_pass_preserved:records.length,new_pass:0,c09:'REVIEW'};
 }
+
+// Minimal PF repair: change only the 19 unsupported symbolic stems, preserving
+// the historical bank and its receipt. Same arithmetic demand, newly visible
+// context and causal feedback. No publication from this projection.
+function contextualForm(q){
+ const n=q.prompt.match(/\d+/g).map(Number);
+ if(q.bankRole==='estudio'){
+  if(q.level==='basico'){
+   const [a,b,c]=n;
+   return 'En un pedido de '+(b+c)+' artículos a L '+a+' cada uno ya se cobró el importe de '+b+' artículos. ¿Cuánto falta cobrar, en lempiras?';
+  }
+  if(q.level==='intermedio'){
+   const [a,b,,,c]=n;
+   return 'Hay '+a+' cajas con '+b+' piezas en cada una. Se agregan por igual más piezas a cada caja hasta tener '+a*c+' piezas en total. ¿Cuántas se agregaron a cada caja?';
+  }
+  const [a,b,c,d,e]=n;
+  return 'Dos bodegas llenan la misma cantidad de cajas. La primera llena además '+b+' cajas; todas llevan '+a+' piezas cada una y se retiran '+c+' piezas sueltas. La segunda coloca '+d+' piezas por caja y agrega '+e+' piezas sueltas. Si quedan iguales cantidades de piezas, ¿cuántas cajas llenan en común?';
+ }
+ const suffix=q.id.slice('adm-sim-exam-operaciones-'.length);
+ switch(suffix){
+  case 'basico-06':return 'Para una actividad se paga una inscripción de L 11 y L 6 por cada boleto. Si el pago total fue L 59, ¿cuántos boletos se compraron?';
+  case 'intermedio-06':return 'Se preparan 25 bolsas con 20 fichas cada una. Se retiran 14 fichas de cada bolsa y se reparten las restantes en grupos de 30 fichas. ¿Cuántos grupos completos se forman?';
+  case 'avanzado-05':return 'Se preparan 14 bandejas de 26 piezas. Se retiran 9 piezas de cada bandeja. Para alcanzar un nuevo total equivalente a 14 bandejas de 34 piezas, ¿cuántas piezas deben agregarse al conjunto?';
+  case 'avanzado-06':return 'Un centro recibe 32 cajas de 30 cuadernos. Se apartan 17 cuadernos de cada caja. De los equipos inscritos, 3 se retiran; cada equipo restante recibe 52 cuadernos y no sobran. ¿Cuántos equipos estaban inscritos inicialmente?';
+  default:throw Error('unsupported PF repair '+q.id);
+ }
+}
+// Independent reconstruction reads only the *new* visible statement, never the
+// old expression, generator parameters, key or the candidate's explanations.
+export function reconstructOperationsContextualForm(prompt){
+ const parsed=re=>re.exec(prompt)?.slice(1).map(Number);
+ let n,answer,wrong,solution,page,example;
+ const out=()=>({answer:String(answer).replace('-','−'),wrong:wrong.map(([v,reason])=>[String(v).replace('-','−'),reason]),solution,printed_page:page,example});
+ if(n=parsed(/^En un pedido de (\d+) artículos a L (\d+) cada uno ya se cobró el importe de (\d+) artículos\. ¿Cuánto falta cobrar, en lempiras\?$/)){
+  const [total,price,paid]=n;assert.ok(total>paid&&paid>0&&price>0);
+  answer=(total-paid)*price;wrong=[[total-paid,'Confundiste cantidad de artículos con su importe.'],[paid*price,'Calculaste el importe ya cobrado.'],[total*price,'Calculaste todo el pedido sin descontar lo cobrado.']];
+  solution='El pedido cuesta '+total+' × '+price+' = '+total*price+' lempiras y se cobraron '+paid*price+'. Falta '+total*price+' − '+paid*price+' = '+answer+' lempiras.';page=53;example=23;return out();
+ }
+ if(n=parsed(/^Hay (\d+) cajas con (\d+) piezas en cada una\. Se agregan por igual más piezas a cada caja hasta tener (\d+) piezas en total\. ¿Cuántas se agregaron a cada caja\?$/)){
+  const [boxes,old,total]=n;assert.ok(boxes>0&&total%boxes===0&&total>boxes*old);const current=total/boxes;
+  answer=current-old;wrong=[[current+old,'Sumaste el contenido anterior en vez de restarlo.'],[current,'Calculaste el contenido final, no el aumento por caja.'],[total-boxes*old,'Calculaste el aumento de todas las cajas, no de una.']];
+  solution='Cada caja termina con '+total+' ÷ '+boxes+' = '+current+' piezas. Resta las '+old+' que ya tenía: '+answer+'.';page=55;example=33;return out();
+ }
+ if(n=parsed(/^Dos bodegas llenan la misma cantidad de cajas\. La primera llena además (\d+) cajas; todas llevan (\d+) piezas cada una y se retiran (\d+) piezas sueltas\. La segunda coloca (\d+) piezas por caja y agrega (\d+) piezas sueltas\. Si quedan iguales cantidades de piezas, ¿cuántas cajas llenan en común\?$/)){
+  const [extra,rateA,remove,rateB,add]=n;assert.ok(rateA>rateB);
+  const match=Array.from({length:1000},(_,x)=>x).filter(x=>(x+extra)*rateA-remove===x*rateB+add);assert.equal(match.length,1);answer=match[0];
+  const raw=(v,d)=>{assert.ok(d>0);const g=(a,b)=>b?g(b,a%b):Math.abs(a)||1;const k=g(v,d);return d/k===1?String(v/k):v/k+'/'+d/k;};
+  wrong=[[raw(add-extra*rateA-remove,rateA-rateB),'Restaste nuevamente las piezas retiradas al aislar la cantidad.'],[(rateA-rateB)*answer,'Aislaste el producto, pero no dividiste por la diferencia de piezas por caja.'],[add,'Confundiste las piezas sueltas de la segunda bodega con el número de cajas.']];
+  solution='Si x es el número común de cajas, la igualdad es '+rateA+'(x + '+extra+') − '+remove+' = '+rateB+'x + '+add+'. Al reunir términos, '+(rateA-rateB)+'x = '+(add-extra*rateA+remove)+', de donde x = '+answer+'. Ambas bodegas quedan con '+(rateB*answer+add)+' piezas.';page=56;example=38;return out();
+ }
+ if(n=parsed(/^Para una actividad se paga una inscripción de L (\d+) y L (\d+) por cada boleto\. Si el pago total fue L (\d+), ¿cuántos boletos se compraron\?$/)){
+  const [fixed,price,total]=n;assert.ok(price>0&&(total-fixed)%price===0);answer=(total-fixed)/price;
+  wrong=[[total-fixed,'Descontaste la inscripción, pero faltó dividir por el precio de cada boleto.'],[answer-1,'Con esa cantidad se paga menos que el total indicado.'],[answer+2,'Con esa cantidad se paga más que el total indicado.']];
+  solution='Se pagaron '+total+' − '+fixed+' = '+(total-fixed)+' lempiras por los boletos. Divide entre '+price+': '+answer+' boletos.';page=53;example=23;return out();
+ }
+ if(n=parsed(/^Se preparan (\d+) bolsas con (\d+) fichas cada una\. Se retiran (\d+) fichas de cada bolsa y se reparten las restantes en grupos de (\d+) fichas\. ¿Cuántos grupos completos se forman\?$/)){
+  const [bags,size,remove,group]=n;assert.ok(group>0&&size>remove&&(bags*(size-remove))%group===0);const remaining=bags*(size-remove);answer=remaining/group;
+  wrong=[[remaining,'Calculaste todas las fichas restantes, no el número de grupos.'],[group,'Confundiste las fichas por grupo con el número de grupos.'],[size-remove,'Calculaste las fichas restantes de una sola bolsa.']];
+  solution='Quedan '+size+' − '+remove+' = '+(size-remove)+' fichas por bolsa, '+remaining+' en total. Forma grupos de '+group+': '+remaining+' ÷ '+group+' = '+answer+'.';page=55;example=33;return out();
+ }
+ if(n=parsed(/^Se preparan (\d+) bandejas de (\d+) piezas\. Se retiran (\d+) piezas de cada bandeja\. Para alcanzar un nuevo total equivalente a (\d+) bandejas de (\d+) piezas, ¿cuántas piezas deben agregarse al conjunto\?$/)){
+  const [count,initial,remove,targetCount,target]=n;assert.equal(count,targetCount);assert.ok(initial>remove&&target>initial);
+  const current=count*(initial-remove),desired=count*target;answer=desired-current;
+  wrong=[[count*(target-initial-remove),'Restaste la pérdida al incremento en lugar de recuperarla.'],[desired,'Calculaste el total deseado, no lo que falta agregar.'],[target-initial+remove,'Calculaste la diferencia por bandeja, no la del conjunto.']];
+  solution='El total actual es '+count+' × ('+initial+' − '+remove+') = '+current+'. La meta es '+count+' × '+target+' = '+desired+'. Deben agregarse '+desired+' − '+current+' = '+answer+' piezas.';page=53;example=23;return out();
+ }
+ if(n=parsed(/^Un centro recibe (\d+) cajas de (\d+) cuadernos\. Se apartan (\d+) cuadernos de cada caja\. De los equipos inscritos, (\d+) se retiran; cada equipo restante recibe (\d+) cuadernos y no sobran\. ¿Cuántos equipos estaban inscritos inicialmente\?$/)){
+  const [boxes,size,remove,withdraw,perTeam]=n;assert.ok(perTeam>0&&size>remove&&(boxes*(size-remove))%perTeam===0);
+  const remaining=boxes*(size-remove),teams=remaining/perTeam;answer=teams+withdraw;
+  wrong=[[teams,'Calculaste los equipos que permanecen, sin recuperar los retirados.'],[teams-withdraw,'Restaste los equipos retirados en vez de sumarlos.'],[remaining,'Confundiste la cantidad de cuadernos con el número de equipos.']];
+  solution='Quedan '+boxes+' × ('+size+' − '+remove+') = '+remaining+' cuadernos. Se reparten entre '+remaining+' ÷ '+perTeam+' = '+teams+' equipos. Antes del retiro había '+teams+' + '+withdraw+' = '+answer+' equipos.';page=55;example=33;return out();
+ }
+ throw Error('unsupported contextual PF stem');
+}
+export function projectOperationsV111FormRepairs({bank,impact}){
+ assert.equal(bank.length,174);assert.equal(impact.records.length,174);
+ const affected=new Map(impact.records.filter(q=>q.pending.includes('H')).map(q=>[q.id,q]));
+ assert.equal(affected.size,19);
+ const changes=[];
+ const rows=bank.map(q=>{
+  const a=affected.get(q.id);if(!a)return q;
+  assert.deepEqual(a.pending,['H']);assert.equal(digest(q),a.content_hash);assert.equal(q.objective,'OP-03');
+  const prompt=contextualForm(q),o=reconstructOperationsContextualForm(prompt);
+  assert.equal(q.options[q.correct],o.answer,'changed arithmetic key '+q.id);
+  assert.deepEqual([...q.options.filter((_,i)=>i!==q.correct)].sort(),o.wrong.map(x=>x[0]).sort(),'changed distractor model '+q.id);
+  const reasons=new Map(o.wrong);
+  const candidate={...q,prompt,explanation:o.solution,wrongExplanation:o.solution,optionExplanations:Object.fromEntries(q.options.map((v,i)=>[i,v===o.answer?o.solution:reasons.get(v)+' '+o.solution])),bankVersion:q.bankVersion+1,candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW',variationClass:'REPAIRED_CANDIDATE'};
+  assert.notEqual(digest(q),digest(candidate));assert.notEqual(q.prompt,candidate.prompt);
+  changes.push({id:q.id,role:q.bankRole,level:q.level,predecessor_hash:digest(q),content_hash:digest(candidate),source:guide,printed_page:o.printed_page,physical_page:o.printed_page+1,example:o.example,reason:'Reparación de forma: relación aritmética contextual, cuatro opciones y cantidad única solicitada. Misma clave y tres errores de procedimiento reconstruidos desde el nuevo contexto. Sin equivalencia psicométrica.',invalidated:[...'ABCDEFGH'],oracle_subcheck:'VISIBLE_EXACT_RECONSTRUCTION',decision:'REVIEW',new_pass:0});
+  return candidate;
+ });
+ assert.equal(changes.length,19);assert.equal(changes.filter(q=>q.role==='estudio').length,15);assert.equal(changes.filter(q=>q.role==='simulacro').length,4);
+ assert.equal(new Set(rows.map(q=>q.prompt)).size,174);
+ return {authority:'OPERATIONS_V111_FORM_REPAIR_CANDIDATE_NO_PASS',rows,changes,new_pass:0,publication_authorized:false};
+}
