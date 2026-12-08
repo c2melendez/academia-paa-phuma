@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {decideNativeDossier,resolveScopedIdentitySignals} from '../qa/certification/native-dossier-gate.mjs';
 import {decideNativeDossier as decideCurrent} from '../qa/certification/native-dossier-gate-current.mjs';
 import {readNativeAdmissionSegment} from '../qa/certification/native-admission-segment.mjs';
-import {readNativeAdmissionSegment as readCurrentSegment,observeNativeSegments} from '../qa/certification/native-admission-segment-current.mjs';
+import {readNativeAdmissionSegment as readCurrentSegment,observeNativeSegments,observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
 // Synthetic negative/positive protocol tests only; no content or admissions for other areas.
 const rubric=()=>Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'QA fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
 test('complete evidence qualifies any area for submission; no R128 prefix or fixed family quota',()=>{
@@ -100,4 +100,21 @@ test('STEM-05/07: registered segment observation reconciles existing IDs without
  second.records[0].id=first.records[0].id;
  const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
  assert.throws(()=>observeNativeSegments(registry,p=>p===path?Buffer.from(JSON.stringify(second)):readFileSync(p)),/Duplicate native admission across registered segments/);
+});
+
+test('STEM-05/06: advisory segment failure preserves siblings without claiming complete union',()=>{
+ const registry=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
+ const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
+ const ok=observeNativeSegmentsIsolated(registry);
+ assert.equal(ok.scope_complete,true);assert.equal(ok.distinct_ids,78);assert.equal(ok.new_pass,0);
+ const bad=observeNativeSegmentsIsolated(registry,p=>p===path?Buffer.from('{}'):readFileSync(p));
+ assert.equal(bad.status,'PARTIAL_UNKNOWN');assert.equal(bad.distinct_ids,null);
+ assert.equal(bad.observed_nonconflicting_records,54);assert.equal(bad.segments[1].records,null);
+ assert.equal(bad.new_pass,0);
+ const second=readCurrentSegment('MAT-ARIT-01','simulacro');
+ second.records[0].id=readCurrentSegment('MAT-ARIT-01','estudio').records[0].id;
+ const collision=observeNativeSegmentsIsolated(registry,p=>p===path?Buffer.from(JSON.stringify(second)):readFileSync(p));
+ assert.equal(collision.distinct_ids,null);assert.equal(collision.observed_nonconflicting_records,9);
+ assert.deepEqual(collision.segments.map(x=>x.status),['UNKNOWN','UNKNOWN','OBSERVED']);
+ assert.throws(()=>observeNativeSegmentsIsolated([...registry,registry[0]]),/Duplicate native segment scope/);
 });

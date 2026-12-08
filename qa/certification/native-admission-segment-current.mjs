@@ -35,3 +35,36 @@ export function observeNativeSegments(registry,read=defaultRead){
  }
  return {authority:'REGISTERED_SEGMENT_OBSERVATION_ONLY_NO_PASS_NO_REUSE',segments,distinct_ids:ids.size,new_pass:0};
 }
+
+
+// Advisory consumer: isolate malformed scopes and cross-scope collisions.
+// The strict reader above remains available for callers requiring complete evidence.
+export function observeNativeSegmentsIsolated(registry,read=defaultRead){
+ if(!Array.isArray(registry)||!registry.length)throw Error('Invalid native segment registry');
+ const keys=new Set(),owners=new Map(),rows=[];
+ for(const {scope,role} of registry){
+  const key=JSON.stringify([scope,role]);
+  if(keys.has(key))throw Error('Duplicate native segment scope');
+  keys.add(key);
+  const row={scope,role,status:'UNKNOWN',records:null};
+  rows.push(row);
+  try{
+   const segment=readNativeAdmissionSegment(scope,role,read);
+   row.status='OBSERVED';row.records=segment.records.length;
+   for(const record of segment.records){
+    const list=owners.get(record.id)??[];
+    list.push(row);owners.set(record.id,list);
+   }
+  }catch(error){
+   row.reason='Native segment evidence unavailable or invalid';
+  }
+ }
+ for(const list of owners.values())if(list.length>1)for(const row of list){
+  row.status='UNKNOWN';row.records=null;row.reason='Cross-segment identity collision';
+ }
+ const complete=rows.every(row=>row.status==='OBSERVED');
+ return {authority:'REGISTERED_SEGMENT_OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  status:complete?'OBSERVED':'PARTIAL_UNKNOWN',scope_complete:complete,segments:rows,
+  distinct_ids:complete?owners.size:null,
+  observed_nonconflicting_records:rows.filter(row=>row.status==='OBSERVED').reduce((n,row)=>n+row.records,0),new_pass:0};
+}

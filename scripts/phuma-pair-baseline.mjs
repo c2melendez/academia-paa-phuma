@@ -17,7 +17,7 @@ import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
-import {observeNativeSegments} from '../qa/certification/native-admission-segment-current.mjs';
+import {observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -64,7 +64,7 @@ continuity.next=currentContinuityCursor(continuity.production_batches);
 console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,new_pass:0}));
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 // Advisory registered-scope observation; historical publication readers remain unchanged.
-continuity.native_segment_observation=observeNativeSegments([
+continuity.native_segment_observation=observeNativeSegmentsIsolated([
  {scope:'MAT-ARIT-01',role:'estudio'},
  {scope:'MAT-ARIT-01',role:'simulacro'},
  {scope:'NATURALES-01',role:'simulacro'}
