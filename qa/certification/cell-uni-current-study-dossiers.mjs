@@ -292,12 +292,53 @@ const singlePins={
  '.github/workflows/adm-cell-uni-current-h.yml':'2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430',
  '.github/workflows/adm-uni-successor-bilateral.yml':'1b7f828520843c2157b668b68b661bcdacf5a79f'
 };
+// Exact inverse of the C09-current change. Do not re-pin historical receipts.
+// The inverse is accepted only if it reconstructs the original Git blob.
+const singleWitnessInverse={
+  "scripts/adm-uni-successors-bilateral.mjs": [
+    [
+      " for(const q of single.rows){\n",
+      " for(const q of cells){\n"
+    ],
+    [
+      " const {cellProcedureLinks,currentCellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity}=await import('../qa/certification/cell-uni-procedure-links.mjs');\n const historicalProcedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});\n const procedureLinks=currentCellProcedureLinks({historical:coverageRepair,projection:single,nodes:n.nodes,scaleRoot:process.env.ADM_CELL_R4_SCALE_ROOT});\n if(process.env.ADM_CELL_R4_SCALE_ROOT)assert.equal(procedureLinks.reserved_pending.length,0);\n",
+      " const {cellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity}=await import('../qa/certification/cell-uni-procedure-links.mjs');\n const procedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});\n"
+    ],
+    [
+      " const parity=reviewCellV111Parity({projection:coverageRepair,links:historicalProcedureLinks.records,support:n.pc_support,delta:exp.delta,play_checkout:exp.checkout});\n for(const q of parity.records)console.log('ADM_CELL_V111_PARITY '+JSON.stringify(q));\n const crosswalk={parity_v111:parity,parity_v111_scope:'HISTORICAL_COVERAGE_REPAIR_PROJECTION_NOT_CURRENT_SINGLE_DECISION',current_study_projection:'SINGLE_DECISION_REPAIR',forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};\n",
+      " const parity=reviewCellV111Parity({projection:coverageRepair,links:procedureLinks.records,support:n.pc_support,delta:exp.delta,play_checkout:exp.checkout});\n for(const q of parity.records)console.log('ADM_CELL_V111_PARITY '+JSON.stringify(q));\n const crosswalk={parity_v111:parity,forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};\n"
+    ]
+  ],
+  ".github/workflows/adm-uni-successor-bilateral.yml": [
+    [
+      "      - uses: actions/checkout@v4\n        with:\n          repository: c2melendez/desafio-gramatical\n          ref: a27f85c714e2415feccb367749a222505408f6af\n          path: play-r4-current\n          persist-credentials: false\n",
+      ""
+    ],
+    [
+      "        env:\n          ADM_CELL_R4_SCALE_ROOT: ${{ github.workspace }}/play-r4-current\n",
+      ""
+    ]
+  ]
+};
+export function historicalSingleWitness(path,bytes){
+ const pin=singlePins[path];assert.ok(pin,'unknown single-decision witness '+path);
+ if(blob(bytes)===pin)return bytes;
+ const changes=singleWitnessInverse[path];assert.ok(changes,'stale single-decision witness '+path);
+ let value=bytes.toString('utf8');
+ for(const [after,before] of changes){
+  assert.equal(value.split(after).length,2,'stale single-decision witness '+path);
+  value=value.replace(after,before);
+ }
+ const restored=Buffer.from(value,'utf8');
+ assert.equal(blob(restored),pin,'stale single-decision witness '+path);
+ return restored;
+}
 export function reviewSingleDecisionCellStudy({projection=projectCellUniSingleDecisionRepair(),h=structuredClone(singleH),g=structuredClone(singleG),reader=read}={}){
  const canonical=projectCellUniSingleDecisionRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale single-decision dossier '+q.id);
  assert.deepEqual(h,singleH,'altered executed H observation');assert.deepEqual(g,singleG,'altered executed G observation');
- for(const [p,pin] of Object.entries(singlePins))assert.equal(blob(reader(p)),pin,'stale single-decision witness '+p);
+ for(const [p,pin] of Object.entries(singlePins))assert.equal(blob(historicalSingleWitness(p,reader(p))),pin,'stale single-decision witness '+p);
  const q=by.get(singleId),c=canonical.single_decision_changes[0];
  assert.equal(c.content_hash,singleHash);assert.equal(c.predecessor_hash,singlePredecessor);assert.equal(digest(q),singleHash);
  const m=/A produce (\d+) unidades en total, (\d+) de otras vías; B produce (\d+) unidades en total\. Una medición independiente confirma igual aporte mitocondrial en ambos\. ¿Cuántas unidades de ATP aportan las otras vías en el cultivo B\?$/.exec(q.prompt);

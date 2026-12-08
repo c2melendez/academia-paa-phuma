@@ -124,3 +124,18 @@ test('native Cell Study segment records six exact accepted adjudications without
  }
  console.log('ADM_CELL_STUDY_NATIVE_ADJUDICATED '+JSON.stringify({accepted:r.accepted,held:r.held_study,publication_authorized:r.publication_authorized,semantic_pass:r.semantic_pass,new_pass:r.new_pass,blockers:r.blockers}));
 });
+
+test('current C09 revisions preserve the exact historical G witness, but reject unrelated drift',async()=>{
+ const {historicalSingleWitness}=await import('../qa/certification/cell-uni-current-study-dossiers.mjs');
+ const {readFileSync}=await import('node:fs');
+ const {createHash}=await import('node:crypto');
+ const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ for(const [path,pin] of [['scripts/adm-uni-successors-bilateral.mjs','b013ab04b907696721e3dbfcdaa23881abac8804'],['.github/workflows/adm-uni-successor-bilateral.yml','1b7f828520843c2157b668b68b661bcdacf5a79f']]){
+  const current=readFileSync(new URL('../'+path,import.meta.url));
+  const restored=historicalSingleWitness(path,current);
+  assert.equal(gitBlob(restored),pin);
+  assert.deepEqual(historicalSingleWitness(path,restored),restored);
+  assert.throws(()=>historicalSingleWitness(path,Buffer.concat([current,Buffer.from('\n')])),/stale single-decision witness/);
+  assert.throws(()=>historicalSingleWitness(path,Buffer.from(current.toString().replace('name:','name: unexpected ')+ ' drift')),/stale single-decision witness/);
+ }
+});

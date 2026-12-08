@@ -1,7 +1,11 @@
 // Explicit focal procedure associations, not lexical equivalence or new PASS.
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
-import {projectCellUniCoverageRepairs} from './cell-uni-coverage-repairs.mjs';
+import {projectCellUniCoverageRepairs,projectCellUniSingleDecisionRepair} from './cell-uni-coverage-repairs.mjs';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
 const sid=s=>'adm-estudio-celula-'+s,eid=s=>'adm-simulacro-celula-'+s;
 // Each anchor describes the actual stimulus, not merely the objective label.
 // Keep the rationale and the limit of the shared procedure explicit.
@@ -74,6 +78,65 @@ export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),n
  const scale=by.get(scalePending.id);assert.ok(scale&&scale.bankRole==='simulacro'&&scale.objective==='CE-01');
  assert.equal(digest(scale),scalePending.content_hash,'stale scale reserved identity');
  return {authority:'CELL_NATIVE_PROCEDURE_ASSOCIATIONS_NO_PASS',records,unmatched,gaps,reserved_pending:[scalePending],new_pass:0,c09:'REVIEW'};
+}
+
+// Current candidate crosswalk: historical observers above retain their exact
+// inputs. The following consumes the already executed R4 browser witness
+// and the actual current Study payload instead of transferring old decisions.
+function readScaleSupport(root){
+ const revision='a27f85c714e2415feccb367749a222505408f6af';
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),revision,'wrong current R4 checkout');
+ const pins={
+  'src/components/review/CellReviewR4.tsx':'35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34',
+  'scripts/audit-uni-successors-browser.mjs':'456c78bc4ab5937cf33402e5ebb8d337046230f11bc50072925d53495fb68aff',
+  'src/components/review/LearningBridge.tsx':'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
+  'src/routes/index.tsx':'278d29c45f3d76d977148491e2e63729664d31915db3b0b59eb680952adb17f7'
+ };
+ const files={};
+ for(const [p,h] of Object.entries(pins)){
+  const bytes=readFileSync(resolve(root,p));assert.equal(createHash('sha256').update(bytes).digest('hex'),h,'stale executed R4 dependency '+p);files[p]=bytes.toString('utf8');
+ }
+ const ui=files['src/components/review/CellReviewR4.tsx'],audit=files['scripts/audit-uni-successors-browser.mjs'];
+ assert.ok(ui.includes('chapter.id==="CE-01"&&<CellOrganizationScale/>'));
+ for(const text of ['Una célula muscular del estómago','Distintos tejidos, entre ellos muscular y epitelial','Una levadura unicelular'])assert.ok(ui.includes(text));
+ assert.ok(audit.includes("name:'Niveles de organización biológica'")&&audit.includes("page.keyboard.press('Enter')")&&audit.includes("getByRole('status').innerText()"));
+ // Observed successful job: compiled candidate, not live route approval.
+ return {authority:'EXECUTED_R4_SCALE_CANDIDATE_SUPPORT_NO_PASS',head:revision,checkout:'ede98e405a8102825826870e97596cefc2f4eecb',run:48025984842,job:147338817677,conclusion:'success',profiles:['chromium:desktop','chromium:mobile','firefox:desktop','firefox:mobile'],dependencies:pins};
+}
+export function currentCellProcedureLinks({historical=projectCellUniCoverageRepairs(),projection=projectCellUniSingleDecisionRepair({projection:historical}),nodes,scaleRoot}={}){
+ const previous=cellProcedureLinks({projection:historical,nodes});
+ const expected=projectCellUniSingleDecisionRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(projection.rows.length,168);assert.equal(by.size,168);
+ for(const q of expected.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current procedure identity '+q.id);
+ const id=sid('avanzado-026'),q=by.get(id),h=digest(q);
+ assert.equal(h,'805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9');
+ const m=/A produce (\d+) unidades en total, (\d+) de otras vías; B produce (\d+) unidades en total\. Una medición independiente confirma igual aporte mitocondrial en ambos\. ¿Cuántas unidades de ATP aportan las otras vías en el cultivo B\?$/.exec(q.prompt);
+ assert.ok(m,'current single decision not verified');const [a,other,b]=m.slice(1).map(Number),result=b-(a-other);
+ assert.equal(result,12);assert.equal(q.options.filter(x=>x===result+' unidades').length,1);assert.equal(q.options[q.correct],result+' unidades');
+ const records=previous.records.map(x=>{
+  if(x.id===id){assert.equal(x.content_hash,'6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848');
+   return {...x,content_hash:h,previous_content_hash:x.content_hash,procedure:'Recuperar una contribución faltante mediante dos restas y una igualdad medida.',limit:'Una respuesta numérica; la reconstrucción se comprueba desde el enunciado. Reutiliza CE-T6-R4 sin heredar la forma compuesta anterior.'};
+  }
+  assert.equal(x.content_hash,digest(by.get(x.id)));
+  // Use direct comparisons of form; the old observations stay immutable.
+  if(x.id===eid('basico-003'))return {...x,pf:{...x.pf,printed_page:74,physical_page:75,example:'Práctica 99',comparison:'Cuatro alternativas compuestas por dos elementos; el ancla identifica dos ramas de química, el reactivo relaciona dos funciones con sus estructuras. No implica equivalencia de dificultad ni valida orden por sí sola.'}};
+  if(x.id===eid('intermedio-001'))return {...x,pf:{...x.pf,example:'Práctica 81',comparison:'Observaciones contextuales seguidas de una inferencia de selección única. El reservado contrasta dos postulados; el ancla pide una explicación causal y no prueba la misma carga inferencial.'}};
+  return x;
+ });
+ assert.equal(records.filter(x=>x.id===id).length,1);
+ let reserved_pending=previous.reserved_pending;
+ if(scaleRoot){
+  const evidence=readScaleSupport(scaleRoot),scale=by.get(scalePending.id);
+  assert.equal(digest(scale),scalePending.content_hash);
+  assert.match(scale.prompt,/ficha de teoría celular.*confunde un nivel de organización/);
+  assert.equal(scale.level,'basico');assert.equal(scale.options.length,4);assert.equal(new Set(scale.options).size,4);
+  const answer='Un órgano completo es una única célula porque realiza una función';
+  assert.equal(scale.options.filter(x=>x===answer).length,1);assert.equal(scale.options[scale.correct],answer);
+  if(nodes)assert.ok(nodes.some(x=>x.id==='CE-01'&&x.objective_ids.includes('CE-01')));
+  records.push({id:scale.id,content_hash:digest(scale),node:'CE-01',objective:'CE-01',family:scale.familyId,level:scale.level,role:scale.bankRole,status:'PROCEDURE_REVIEW',procedure:'Distinguir célula, tejido y órgano según organización y función, no tamaño.',limit:'El nuevo organizador enseña el caso estómago y contraste unicelular; la pregunta reservada detecta una generalización incorrecta, no reproduce el ejemplo.',support:evidence,pf:{status:'FORM_ANALOGUE_REVIEW',source:{name:'GUIA-PRE-U-UNAH-2026.pdf',sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0'},printed_page:72,physical_page:73,example:'Práctica 89',comparison:'Seleccionar una excepción entre cuatro enunciados conceptuales. El ancla identifica una aplicación que no pertenece a biología; el reservado detecta un error de nivel. Analogía de forma, no equivalencia psicométrica.'},new_pass:0});
+  reserved_pending=[];
+ }
+ return {...previous,authority:'CELL_CURRENT_PROCEDURE_ASSOCIATIONS_NO_PASS',records,reserved_pending,study_current_reconciled:1,new_pass:0,c09:'REVIEW'};
 }
 
 // Diagnose both directions: a node may be covered while individual native families
