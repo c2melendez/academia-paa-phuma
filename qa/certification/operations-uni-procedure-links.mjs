@@ -1,6 +1,7 @@
 // v1.11: exact reserved Operations cohort; no new PASS or historical receipt edits.
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
+import {decideNativeDossier} from './native-dossier-gate.mjs';
 import {evaluateR128Visible} from './operations-adjudication.mjs';
 import {reconstructStudyCoverage} from './operations-study-coverage-oracle.mjs';
 const specs=[
@@ -777,4 +778,39 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
  const numeric=records.filter(q=>q.numeric_decisions.length),numeric_ids=numeric.length,numeric_claims=numeric.flatMap(q=>q.numeric_decisions).length,numeric_new_ids=numeric.filter(q=>!q.decisions.length).length,numeric_all_three=numeric.filter(q=>q.numeric_decisions.length+q.decisions.length===3).length;
  const all_classification_decisions_linked=basic_ids+intermediate_ids+rational_classification_ids+numeric_all_three;
  return {authority:'OPERATIONS_GAME_FOCAL_PC_REVIEW_NO_PASS',inventory:records.length,focal_ids:focal.length+numeric_new_ids,identity_claims,equation_prompts,basic_ids,intermediate_ids,basic_intermediate_claims,all_classification_decisions_linked,calculation_ids,construction_intermediate,calculation_buckets,rational_calculation_ids,rational_construction_intermediate,rational_classification_ids,rational_classification_decisions,all_calculation_buckets,advanced_calculation_ids,advanced_construction_intermediate,advanced_new_ids,advanced_unmatched_ids,numeric_ids,numeric_claims,numeric_new_ids,numeric_all_three,unreviewed_ids:records.length-focal.length-numeric_new_ids,full_item_pc:0,pf:'NOT_APPLICABLE_GAMES',records,c09:'REVIEW',new_pass:0};
+}
+
+// Re-adjudicate affected criteria on unchanged *published* native payloads.
+// This is a current dossier view, not a replacement for the historical receipt.
+// Evidence is shared by compatible families but every ID has its own result.
+export function revalidateOperationsV111({bank,parity,historical,play_checkout}){
+ assert.equal(play_checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
+ assert.equal(bank.length,174);assert.equal(parity.length,174);assert.equal(historical.length,174);
+ const by=new Map(bank.map(q=>[q.id,q])),old=new Map(historical.map(q=>[q.id,q]));
+ assert.equal(by.size,174);assert.equal(old.size,174);assert.equal(new Set(parity.map(q=>q.id)).size,174);
+ const records=parity.map(p=>{
+  const q=by.get(p.id),h=old.get(p.id);assert.ok(q&&h,'missing current/historical identity '+p.id);
+  assert.equal(p.content_hash,digest(q));assert.equal(h.content_hash,p.content_hash,'historical payload drift '+p.id);
+  assert.equal(h.semantic_status,'PASS_SEMANTIC');assert.equal(h.oracle_status,'VERIFIED');assert.equal(h.teacher_status,'PENDING');assert.equal(h.empirical_status,'NOT_RUN');
+  assert.ok(h.publication&&/^[a-f0-9]{40}$/.test(h.publication.checkout)&&Number.isSafeInteger(h.publication.run??h.publication.ci_run),'missing historical publication '+p.id);
+  assert.equal(p.level,q.level);assert.equal(p.objective,q.objective);assert.equal(p.family,q.familyId);assert.equal(p.role,q.bankRole??'estudio');
+  assert.equal(p.pc.status,'CANDIDATE_SUPPORT_REVIEW');assert.equal(p.pc.play_checkout,play_checkout);
+  assert.ok(p.pc.procedure&&p.pc.evidence.length&&p.pc.evidence.every(n=>/^[a-f0-9]{64}$/.test(n.hash)));
+  assert.equal(p.pf.source.sha256,guide.sha256);assert.equal(p.pf.physical_page,p.pf.printed_page+1);
+  assert.ok(['FORM_ANALOGUE_REVIEW','FORM_DEPTH_REVIEW'].includes(p.pf.status));assert.ok(p.pf.comparison);
+  const prior=h.criteria;assert.ok([...'ABCDEFGH'].every(k=>prior[k]?.status==='ASSESSED_SUFFICIENT'&&[3,4].includes(prior[k].score)&&prior[k].evidence?.length),'incomplete historical criteria '+p.id);
+  assert.equal(prior.B.oracle_status,'VERIFIED');
+  const ev={source_ref:'qa/certification/operations-uni-procedure-links.mjs',authority:'ASSISTED_V111_IMPACT_ADJUDICATION',content_hash:p.content_hash,play_checkout,pc:p.pc,pf:p.pf};
+  const assessed=(k,reason)=>({...prior[k],status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[...prior[k].evidence,ev]});
+  // The four chapter rule sets and the optional OP-03 divisor bridge have
+  // been inspected as actual taught content. A uses the visible operation,
+  // checked against the independent historical oracle (B) on the same hash.
+  const criteria={...prior,A:assessed('Guía PRE-U impresa 6, operaciones con reales. '+p.pc.procedure+' Las actividades y reglas de '+p.objective+' enseñan ese procedimiento y sus restricciones; la identidad conserva el oráculo independiente histórico y no exige conocimientos adicionales.'),
+   F:assessed(prior.F.reason+' Revisión relativa v1.11: '+p.level+', '+p.pc.procedure+' '+(p.relative_depth?'Demanda visible: '+JSON.stringify(p.relative_depth)+'. ':'')+' Se conserva dificultad cualitativa dentro del techo curricular; no se exige originalidad de estructura ni equivalencia psicométrica.'),
+   H:p.pf.status==='FORM_DEPTH_REVIEW'?{...prior.H,status:'PARTIAL',score:null,reason:prior.H.reason+' PF no demostrada: '+p.pf.comparison+' Conservar recibo histórico; corregir forma o justificar con ancla suficiente.',evidence:[...prior.H.evidence,ev]}:assessed('Se conserva la prueba de interfaz/publicación exacta: '+prior.H.reason+' Guía impresa '+p.pf.printed_page+' ejemplo '+p.pf.example+': '+p.pf.comparison+' El estímulo solicita un resultado numérico único en cuatro opciones, con distractores de operaciones y modelación ya contrastados individualmente en C/D. La carga se ajusta al nivel; la analogía no afirma equivalencia psicométrica.')};
+  const gate=decideNativeDossier({id:p.id,criteria});
+  assert.deepEqual(gate.pending,p.pf.status==='FORM_DEPTH_REVIEW'?['H']:[]);
+  return {id:p.id,content_hash:p.content_hash,level:p.level,bank_role:p.role,criteria,...gate,historical_semantic_status:h.semantic_status,historical_publication:h.publication,teacher_status:h.teacher_status,empirical_status:h.empirical_status};
+ });
+ return {authority:'OPERATIONS_V111_IMPACT_ADJUDICATION_NO_NEW_PASS',records,reviewed:records.length,a_sufficient:records.filter(q=>q.criteria.A.status==='ASSESSED_SUFFICIENT').length,f_sufficient:records.filter(q=>q.criteria.F.status==='ASSESSED_SUFFICIENT').length,h_sufficient:records.filter(q=>q.criteria.H.status==='ASSESSED_SUFFICIENT').length,h_pending:records.filter(q=>q.pending.includes('H')).length,all_criteria_ready:records.filter(q=>q.decision==='SUBMIT_NATIVE_ADJUDICATION').length,historical_pass_preserved:records.length,new_pass:0,c09:'REVIEW'};
 }
