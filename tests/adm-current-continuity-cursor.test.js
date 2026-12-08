@@ -103,3 +103,31 @@ test('STEM-05/06: native cursor rejects coercible non-string hashes even when fi
  }
  assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
 });
+
+test('STEM-06: mutually consistent forged batches and wave cannot bypass native stage and criterion contracts',()=>{
+ const plan=buildBatches([task('a','Célula','COMPLETE_CRITERIA',['B','G'])]);
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
+ for(const mutate of [
+  b=>b.stage='UNKNOWN',
+  b=>b.stage='SUBMIT_NATIVE_ADJUDICATION',
+  b=>b.criteria=[],
+  b=>b.criteria=['B','B'],
+  b=>b.criteria=['X'],
+  b=>b.criteria=['G','B'],
+  b=>b.family=[],
+  b=>b.family=' '
+ ]){
+  const x=structuredClone(plan);
+  mutate(x.batches[0]);x.adm_operational.first_wave=[structuredClone(x.batches[0])];
+  assert.throws(()=>currentContinuityCursor(x),/invalid native batch/);
+ }
+ for(const limit of [0,451,1.5,'450']){
+  assert.throws(()=>currentContinuityCursor({...plan,batch_limit:limit}),/invalid native batch limit/);
+ }
+ const x=structuredClone(plan);x.adm_operational.admission_candidates=1;
+ assert.throws(()=>currentContinuityCursor(x),/inconsistent native admission priority/);
+ const y=structuredClone(plan);y.adm_operational.proposal_allowed_in_observed_scope=false;
+ assert.throws(()=>currentContinuityCursor(y),/inconsistent native admission priority/);
+ const ready=buildBatches([task('r','Célula','SUBMIT_NATIVE_ADJUDICATION',[])]);
+ assert.deepEqual(currentContinuityCursor(ready).ids,['r']);
+});
