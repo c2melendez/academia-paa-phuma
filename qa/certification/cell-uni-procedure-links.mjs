@@ -27,7 +27,24 @@ const specs=[
  ['CE-T3','CE-03','study','intermedio-048',/Qué mediciones permitirían distinguir ambas explicaciones/,'Distinguir aportes energéticos y localizar una alteración con evidencia diferenciada.','Estudio selecciona mediciones ante causa desconocida; transferencia predice efecto de una alteración ya localizada.'],
  ['CE-T4','CE-04','study','basico-045',/célula de raíz confirmada no tiene cloroplastos/,'Reconocer excepciones fotosintéticas en tejidos vegetales.','Estudio pregunta por funciones conservadas; transferencia interpreta la organización de raíz.'],
  ['CE-T5-R4','CE-01','study','avanzado-007',/cultivo infectado frío con otro no infectado caliente/,'Detectar variables confundidas para aislar una causa.','La práctica detecta un confusor, la transferencia selecciona un control de salinidad.']
+ // v1.11: held reserved cases. A concrete taught procedure, not structural
+ // novelty, is the basis of the link; G and final A/H are not inherited.
+ ,['CE-02','CE-02','exam','basico-003',/leyenda para dos esquemas.*complejo que fabrica polipéptidos.*límite que regula intercambio/,'Relacionar dos funciones con las estructuras compartidas en modelos celulares.','CE-02 enseña membrana y ribosomas; CE-03 y el explorador explican sus funciones. El reservado rotula dos señales en orden; no es el diagnóstico de envoltura del ejemplo.']
+ ,['CE-R2-APP-4','CE-03','exam','basico-004',/destinos diferentes después del procesamiento inicial/,'Distinguir síntesis, modificación y clasificación según destino.','El ejemplo de la vía secretora y la actividad APP-4 enseñan la clasificación posterior; el reservado selecciona una función en un nuevo caso de dos cargas.']
+ ,['CE-R2-LINAGE','CE-01','exam','intermedio-001',/cortes de tres organismos tomados al mismo tiempo/,'Distinguir composición observada de procedencia que requiere seguimiento temporal.','CE-01 enseña unidad estructural y procedencia; el guiado contrasta seguimiento con resultado aislado. El examen aplica la distinción a dos conclusiones ante cortes simultáneos.']
+ ,['CE-R2-APP-7','CE-04','exam','intermedio-005',/ficha P describe célula de hoja.*estructura compartida y una función exclusiva/,'Cruzar una estructura común con una función diferencial de los modelos.','CE-04 enseña membrana compartida y fotosíntesis del modelo de hoja; APP-7 enseña que un rasgo compartido no discrimina. No universaliza la función a todas las células vegetales.']
+ ,['CE-R2-APP-4','CE-03','exam','avanzado-003',/75 moléculas de B fueron enviadas a otro destino/,'Localizar un defecto selectivo de destino con fabricación, entrada y entrega de otra carga conservadas.','El ejemplo de la vía secretora separa etapas; el puente CE-03 enseña identificar qué cambia y qué permanece. Los recuentos y destino alternativo son datos del caso, no bioquímica extra; revisar carga y forma avanzada.']
 ];
+// Exact held hashes from the native reserved admission segment. These are
+// comparisons of form and conceptual support, not an additional gate.
+const heldReservedV111=new Map([
+ ['basico-003',['47a46cdd2764dfca46ed3f9699abc16a98a8000f05f666dbdaea53970f3db6f7',73,'Práctica 96','Selección única de una combinación ordenada. El ancla ordena etapas; aquí dos funciones se asocian a rótulos. La carga es breve, pero la equivalencia de forma debe adjudicarse.','FORM_ANALOGUE_REVIEW']],
+ ['basico-004',['9cf362be54a48a50c6450b2cf5fb928c1ce78a837ed05f606bc50e16952f1c23',27,'Biología ejemplo 1','Situación breve seguida de elección de mecanismo biológico entre cuatro alternativas. El caso demanda reconocimiento de función, no reconstruir toda la vía.','FORM_ANALOGUE_REVIEW']],
+ ['intermedio-001',['833ec36ae097f638076459e6c4121801e0d19455e6ade6c5f10aef0689e3a65f',71,'Práctica 84','Seleccionar una conclusión vinculada a evidencia. El reservado contrasta dos postulados ante un registro; una única alternativa interpreta ambos. La carga inferencial excede el reconocimiento directo.','FORM_DEPTH_REVIEW']],
+ ['intermedio-005',['4d44d946c63a5140ca48020ab6929c66ea2dd15a0f5760beb6e08d9b69d0bb17',74,'Práctica 99','Seleccionar una combinación conceptual entre cuatro alternativas. El caso relaciona dos rasgos biológicos, no disciplinas químicas; analogía cualitativa, no calibración psicométrica.','FORM_ANALOGUE_REVIEW']],
+ ['avanzado-003',['aed3995dc1e8a4324d061ecc963b52a8253226eca243f29d628bd51f479e6df4',28,'Biología ejemplo 2','Interpretar datos de un ensayo para seleccionar una variable o explicación. El reservado compara dos cargas, controles y destino alternativo; el ancla no demuestra por sí sola esa carga.','FORM_DEPTH_REVIEW']]
+]);
+const scalePending={id:eid('basico-002'),content_hash:'c0231e663fdfc70c7c0cc4c415988c71edeaa4340b87207fde3e118113a9a8f1',reason:'La jerarquía célula–tejido–órgano requiere el organizador CE-01 del sucesor R4 y evidencia de su revisión exacta; no atribuir a la exportación histórica.',pc:'REVIEW',pf:'REVIEW',new_pass:0};
 export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),nodes}={}){
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale procedure identity '+q.id);
@@ -42,11 +59,21 @@ export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),n
    const n=nodes.find(n=>n.id===node&&n.objective_ids.includes(objective));assert.ok(n,'missing native Repaso node '+node);
    if(node==='CE-03')assert.ok(n.worked_example_hash&&/^[a-f0-9]{64}$/.test(n.worked_example_hash),'missing native CE-03 worked support');
   }
-  records.push({node,id:item.id,content_hash:digest(item),objective,family:item.familyId,level:item.level,role:item.bankRole,procedure,limit,status,new_pass:0});
+  const reserved=role==='exam'?heldReservedV111.get(suffix):null;
+  let pf;
+  if(reserved){
+   const [hash,page,example,comparison,formStatus]=reserved;
+   assert.equal(digest(item),hash,'stale held reserved identity '+item.id);
+   assert.equal(item.options.length,4);assert.equal(new Set(item.options).size,4);
+   pf={status:formStatus,source:{name:'GUIA-PRE-U-UNAH-2026.pdf',sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0'},printed_page:page,physical_page:page+1,example,comparison};
+  }
+  records.push({node,id:item.id,content_hash:digest(item),objective,family:item.familyId,level:item.level,role:item.bankRole,procedure,limit,status,...(pf?{pf}:{}),new_pass:0});
  }
  const gaps=unmatched.filter(q=>['CE-03','CE-R2-APP-0','CE-T6-R4'].includes(q.node));
  assert.equal(new Set(records.map(q=>q.node+'|'+q.id)).size,records.length,'duplicate procedure association');
- return {authority:'CELL_NATIVE_PROCEDURE_ASSOCIATIONS_NO_PASS',records,unmatched,gaps,new_pass:0,c09:'REVIEW'};
+ const scale=by.get(scalePending.id);assert.ok(scale&&scale.bankRole==='simulacro'&&scale.objective==='CE-01');
+ assert.equal(digest(scale),scalePending.content_hash,'stale scale reserved identity');
+ return {authority:'CELL_NATIVE_PROCEDURE_ASSOCIATIONS_NO_PASS',records,unmatched,gaps,reserved_pending:[scalePending],new_pass:0,c09:'REVIEW'};
 }
 
 // Diagnose both directions: a node may be covered while individual native families

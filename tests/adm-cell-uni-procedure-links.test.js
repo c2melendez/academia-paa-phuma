@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {cellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity} from '../qa/certification/cell-uni-procedure-links.mjs';
 import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';
 test('procedure links require exact current identities and do not convert shared objectives into PASS',()=>{
- const r=cellProcedureLinks();assert.equal(r.records.length+r.unmatched.length,21);
+ const r=cellProcedureLinks();assert.equal(r.records.length+r.unmatched.length,26);
  assert.ok(r.records.length>=16,'too few native anchors verified');
  assert.ok(['CE-R2-APP-1','CE-R2-APP-5','CE-T3'].every(id=>r.records.some(q=>q.node===id&&q.status==='PROCEDURE_REVIEW')));
  assert.ok(r.records.every(q=>q.content_hash.length===64&&q.procedure&&q.limit&&q.new_pass===0));
@@ -140,4 +140,20 @@ test('contextual PF repairs preserve all 19 historical keys and produce exact ca
  assert.equal(result.rows.filter(q=>digest(q)!==digest(bank.find(p=>p.id===q.id))).length,19);
  assert.throws(()=>reconstructOperationsContextualForm('Hay 2 cajas con 1 piezas en cada una. Se agregan por igual más piezas a cada caja hasta tener 7 piezas en total. ¿Cuántas se agregaron a cada caja?'));
  const stale=structuredClone(bank);stale.find(affected).prompt+=' alterado';assert.throws(()=>projectOperationsV111FormRepairs({bank:stale,impact}));
+});
+
+test('v1.11 advances five held reserved procedures while the scale case stays open on historical R4 evidence',()=>{
+ const projection=projectCellUniCoverageRepairs(),r=cellProcedureLinks({projection});
+ const rows=r.records.filter(x=>x.pf);
+ assert.equal(rows.length,5);
+ assert.deepEqual(rows.map(x=>x.id).sort(),['basico-003','basico-004','intermedio-001','intermedio-005','avanzado-003'].map(x=>'adm-simulacro-celula-'+x).sort());
+ assert.equal(rows.filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,3);
+ assert.equal(rows.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,2);
+ assert.ok(rows.every(x=>x.role==='simulacro'&&x.new_pass===0&&x.pf.physical_page===x.pf.printed_page+1));
+ assert.equal(r.reserved_pending.length,1);assert.equal(r.reserved_pending[0].id,'adm-simulacro-celula-basico-002');
+ assert.ok(!r.records.some(x=>x.id===r.reserved_pending[0].id));assert.equal(r.c09,'REVIEW');
+ const nodes=r.records.map(x=>({id:x.node,objective_ids:[x.objective],worked_example_hash:'a'.repeat(64)}));
+ assert.equal(cellProcedureLinks({projection,nodes}).records.filter(x=>x.pf).length,5);
+ assert.throws(()=>cellProcedureLinks({projection,nodes:nodes.filter(x=>x.id!=='CE-02')}),/missing native Repaso node/);
+ console.log('ADM_CELL_V111_HELD_RESERVED '+JSON.stringify({linked:rows.length,form_analogue:3,form_depth_review:2,scale_pending:1,new_pass:0}));
 });
