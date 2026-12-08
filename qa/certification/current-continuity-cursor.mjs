@@ -7,15 +7,28 @@ export function currentContinuityCursor(plan,limit=80){
   plan.adm_operational?.new_pass===0&&Array.isArray(plan.batches)&&
   Array.isArray(plan.adm_operational.first_wave),'invalid current cursor authority');
  need(Number.isSafeInteger(limit)&&limit>0&&limit<=80,'invalid initial cursor limit');
+ // Independently validate the batch contract before exposing any work pointer.
+ const stages=['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR','RESOLVE_CONFLICT','RESOLVE_BLOCKERS','REVALIDATE','RECONCILE_CANDIDATE'];
+ need(Number.isSafeInteger(plan.batch_limit)&&plan.batch_limit>0&&plan.batch_limit<=450,'invalid native batch limit');
+ need(Number.isSafeInteger(plan.unique_ids)&&plan.unique_ids>=0,'invalid native cursor inventory');
  const all=new Map();
  for(const batch of plan.batches){
-  need(Array.isArray(batch.items)&&batch.items.length>0,'invalid native batch');
+  need(batch&&Array.isArray(batch.items)&&batch.items.length>0&&batch.items.length<=plan.batch_limit,'invalid native batch');
+  need(stages.includes(batch.stage)&&Array.isArray(batch.criteria)&&
+   new Set(batch.criteria).size===batch.criteria.length&&batch.criteria.every(k=>typeof k==='string'&&/^[A-H]$/.test(k))&&
+   isDeepStrictEqual(batch.criteria,[...batch.criteria].sort())&&
+   (batch.stage!=='COMPLETE_CRITERIA'||batch.criteria.length>0)&&
+   (batch.stage!=='SUBMIT_NATIVE_ADJUDICATION'||batch.criteria.length===0),'invalid native batch criteria/stage');
+  need(batch.family===null||(typeof batch.family==='string'&&!!batch.family.trim()),'invalid native batch family');
   for(const row of batch.items){
    need(typeof row.id==='string'&&row.id&&!all.has(row.id)&&typeof row.content_sha256==='string'&&/^[a-f0-9]{64}$/.test(row.content_sha256),'invalid native cursor identity');
    all.set(row.id,batch);
   }
  }
  need(all.size===plan.unique_ids,'incomplete native cursor inventory');
+ const admissions=plan.batches.filter(b=>b.stage==='SUBMIT_NATIVE_ADJUDICATION').reduce((n,b)=>n+b.items.length,0);
+ need(plan.adm_operational.admission_candidates===admissions&&
+  plan.adm_operational.proposal_allowed_in_observed_scope===(admissions===0),'inconsistent native admission priority');
  const first=plan.adm_operational.first_wave,seen=new Set(),ordered=[];
  for(const batch of first){
   need(Array.isArray(batch.items)&&batch.items.length>0,'invalid initial batch');
