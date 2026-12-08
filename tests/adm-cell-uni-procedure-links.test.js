@@ -113,3 +113,16 @@ test('game PC is decision-specific, PF is not required and no full-item PASS is 
  const rationalWrong=structuredClone(games);rationalWrong.find(q=>q.decisions[0]?.kind==='RATIONAL_RESULT').decisions[0].objective='OP-01';assert.throws(()=>reviewOperationsGameV111Parity({...input,games:rationalWrong}));
  const wrongSupport=support.map(n=>n.id==='A2'?{...n,objective_ids:['OP-04']}:n);assert.throws(()=>reviewOperationsGameV111Parity({...input,support:wrongSupport}),/game support objective mismatch/);
 });
+
+test('v1.11 impact adjudication preserves historical receipts and fails closed on exact identity drift',async()=>{
+ const {revalidateOperationsV111}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const play_checkout='9edbb4d3add1921b70774e7c05deae72de5a45e2',bank=Array.from({length:174},(_,i)=>({id:'fixture-'+i,level:'basico',objective:'OP-01',familyId:'fixture',bankRole:i<150?'estudio':'simulacro'}));
+ const historical=bank.map(q=>({id:q.id,content_hash:digest(q),semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',teacher_status:'PENDING',empirical_status:'NOT_RUN',publication:{checkout:'a'.repeat(40),run:1},criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]))}));
+ const parity=bank.map((q,i)=>({id:q.id,content_hash:digest(q),level:q.level,objective:q.objective,family:q.familyId,role:q.bankRole,pc:{status:'CANDIDATE_SUPPORT_REVIEW',play_checkout,procedure:'Calcular el valor visible.',evidence:[{id:'A1',hash:'b'.repeat(64)}]},pf:{status:i<19?'FORM_DEPTH_REVIEW':'FORM_ANALOGUE_REVIEW',source:{sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0'},printed_page:60,physical_page:61,example:50,comparison:'fixture form'}}));
+ const input={bank,historical,parity,play_checkout},before=structuredClone(historical);
+ const a=revalidateOperationsV111(input);assert.equal(a.reviewed,174);assert.equal(a.all_criteria_ready,155);assert.equal(a.h_pending,19);assert.equal(a.new_pass,0);assert.deepEqual(historical,before);
+ assert.ok(a.records.every(q=>q.semantic_status==='REVIEW'&&q.historical_semantic_status==='PASS_SEMANTIC'));
+ const stale=structuredClone(historical);stale[0].content_hash='f'.repeat(64);assert.throws(()=>revalidateOperationsV111({...input,historical:stale}),/historical payload drift/);
+ const bad=structuredClone(historical);bad[0].criteria.B.oracle_status='PENDING';assert.throws(()=>revalidateOperationsV111({...input,historical:bad}));
+});
