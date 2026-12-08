@@ -126,3 +126,18 @@ test('v1.11 impact adjudication preserves historical receipts and fails closed o
  const stale=structuredClone(historical);stale[0].content_hash='f'.repeat(64);assert.throws(()=>revalidateOperationsV111({...input,historical:stale}),/historical payload drift/);
  const bad=structuredClone(historical);bad[0].criteria.B.oracle_status='PENDING';assert.throws(()=>revalidateOperationsV111({...input,historical:bad}));
 });
+
+test('contextual PF repairs preserve all 19 historical keys and produce exact candidate successors',async()=>{
+ const {projectOperationsV111FormRepairs,reconstructOperationsContextualForm}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const {prepareStudyC09Publication}=await import('../qa/certification/operations-study-c09-admission.mjs');
+ const {prepareExclusivePublication}=await import('../qa/certification/exclusive-operations-admission.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const bank=[...prepareStudyC09Publication().bank,...prepareExclusivePublication().bank],prior=structuredClone(bank);
+ const affected=q=>q.objective==='OP-03'&&(q.bankRole==='estudio'||q.id.endsWith('-06')||q.id.endsWith('avanzado-05'));
+ const impact={records:bank.map(q=>({id:q.id,content_hash:digest(q),pending:affected(q)?['H']:[]}))};
+ const result=projectOperationsV111FormRepairs({bank,impact});assert.equal(result.changes.length,19);assert.equal(result.new_pass,0);assert.deepEqual(bank,prior);
+ for(const q of result.rows.filter(affected)){assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.options[q.correct],reconstructOperationsContextualForm(q.prompt).answer);}
+ assert.equal(result.rows.filter(q=>digest(q)!==digest(bank.find(p=>p.id===q.id))).length,19);
+ assert.throws(()=>reconstructOperationsContextualForm('Hay 2 cajas con 1 piezas en cada una. Se agregan por igual más piezas a cada caja hasta tener 7 piezas en total. ¿Cuántas se agregaron a cada caja?'));
+ const stale=structuredClone(bank);stale.find(affected).prompt+=' alterado';assert.throws(()=>projectOperationsV111FormRepairs({bank:stale,impact}));
+});
