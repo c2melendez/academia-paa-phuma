@@ -149,6 +149,29 @@ const cases=[
   'Reconstruir dos incógnitas mediante resta e igualdad, y descartar una explicación incompatible.',
   'Funciones celulares y obtención de energía; cálculo sobre datos hipotéticos.']
 ];
+// Current v1.11 criteria consume the observed parity evidence; old UI and
+// curriculum receipts are retained, not interpreted as complete current A/H.
+const v111Path='qa/certification/evidence/ADM-cell-uni-current-study-v111-pc-pf-observed.json';
+export function recoverCurrentStudyV111({projection=projectCellUniCoverageRepairs(),reader=read,receipt}={}){
+ const bytes=reader(v111Path);assert.equal(blob(bytes),'524d860e6ab75207c167432d15bb81a3af3de61b','stale v1.11 parity receipt');
+ const recorded=JSON.parse(bytes),r=receipt??recorded;assert.deepEqual(r,recorded,'altered v1.11 parity receipt');
+ assert.equal(r.authority,'EXECUTED_CELL_V111_PC_PF_OBSERVATION_NO_PASS');
+ assert.deepEqual([r.run,r.job,r.head,r.checkout,r.play_checkout,r.conclusion,r.artifact,r.artifact_digest],[47945242887,147068907740,'2c8d081c45ac183c5fb13583740fda0503a4511b','879a2151fba25a1db52f3355cb4090a0d2a75030','9de926d81d3f14fc83daf36b35940060c28dec87','success',16116361140,'sha256:0c135cb58b69f7921cd861f1ab55d1c4d3f4415cb0f64ad87519eef3b64368fd']);
+ assert.deepEqual(r.observed_pins,{"scripts/adm-uni-successors-bilateral.mjs":"fc0f50316b17f9160fe388075b5f4a5aff383835","qa/certification/cell-uni-procedure-links.mjs":"4b8a025350498ae759fd525f57518cfefeeabb5e",".github/workflows/adm-uni-successor-bilateral.yml":"896a266b4c39483aca51f9b40a483f96e22a1b9f"});
+ assert.deepEqual(r.summary,{ids:6,pc_candidate_support:6,pf_analogue:3,pf_depth_review:3,new_pass:0});assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
+ const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(by.size,168);assert.equal(projection.rows.length,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale v1.11 parity identity '+q.id);
+ const expected=new Map([...canonical.changes,...canonical.coverage_changes].map(q=>[q.id,q.content_hash]));
+ assert.equal(r.records.length,6);assert.equal(new Set(r.records.map(q=>q.id)).size,6);
+ return r.records.map(x=>{
+  const q=by.get(x.id);assert.ok(q&&expected.has(x.id));assert.equal(x.content_hash,expected.get(x.id));assert.equal(x.content_hash,digest(q));
+  assert.equal(x.role,'estudio');assert.equal(x.objective,q.objective);assert.equal(x.family,q.familyId);assert.equal(x.level,q.level);assert.equal(x.new_pass,0);
+  assert.equal(x.pc.status,'CANDIDATE_SUPPORT_REVIEW');assert.equal(x.pc.play_checkout,r.play_checkout);assert.ok(x.pc.procedure&&x.pc.node&&/^[a-f0-9]{64}$/.test(x.pc.bridge_hash));
+  assert.ok(['FORM_ANALOGUE_REVIEW','FORM_DEPTH_REVIEW'].includes(x.pf.status));assert.equal(x.pf.source.sha256,'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0');assert.equal(x.pf.physical_page,x.pf.printed_page+1);
+  return {...x,evidence:{source_ref:v111Path,source_sha256:sha(bytes),content_hash:x.content_hash,run:r.run,job:r.job,checkout:r.checkout,play_checkout:r.play_checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,authority:r.authority}};
+ });
+}
 export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs()}={}){
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
@@ -157,6 +180,7 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
  assert.equal(expected.size,6);
  const observedH=new Map(recoverCurrentStudyHContinuation({projection}).map(x=>[x.id,x]));
  const observedG=new Map(recoverCurrentStudyGScreen({projection}).map(x=>[x.id,x.criterion]));
+ const observedParity=new Map(recoverCurrentStudyV111({projection}).map(x=>[x.id,x]));
  const records=cases.map(([suffix,objective,level,answer,reason,wrong,why,depth,curriculum])=>{
   const id='adm-estudio-celula-'+suffix,q=by.get(id);assert.ok(q);
   assert.equal(digest(q),expected.get(id));assert.equal(q.objective,objective);assert.equal(q.level,level);assert.equal(q.bankRole,'estudio');
@@ -166,17 +190,21 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
   const distractors=wrong.map((option,i)=>{const index=q.options.indexOf(option);assert.ok(index>=0&&index!==q.correct&&q.optionExplanations[index].trim());return {index,reason:why[i]};});
   const ev={source_ref:source,source_sha256:sourceHash,content_hash:digest(q),check_hash:fingerprint(q),authority:'ASSISTED_CURRENT_STUDY_REVIEW_NO_PASS'};
   const assessed=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ev],...extra});
-  const criteria={A:assessed('CE '+objective+'; Guía PRE-U UNAH 2026, p. física 8 / impresa 7: '+curriculum),
+  const parity=observedParity.get(id),ui=observedH.get(id).criterion;assert.ok(parity&&ui);
+  const evidence={...parity.evidence,pc:parity.pc,pf:parity.pf};
+  const depthGap=parity.pf.status==='FORM_DEPTH_REVIEW';
+  const criteria={A:{status:'PARTIAL',score:null,reason:'Currículo inspeccionado: '+curriculum+' PC candidata: '+parity.pc.procedure+'; requiere adjudicación del fundamento y transferencia, no solo la asociación técnica.',evidence:[ev,evidence]},
    B:assessed(reason,{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_ASSISTED_DISCIPLINARY_REASONING',distractors}),
    C:assessed(why.join(' ')),
    D:assessed('Se contrastaron las cuatro opciones exactas con los datos del estímulo; la opción sustentada es única.'),
    E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
-   F:assessed(depth+' Calibración cualitativa, no empírica.'),
+   F:depthGap?{status:'PARTIAL',score:null,reason:depth+' La profundidad evaluativa requiere contraste adicional: '+parity.pf.comparison,evidence:[ev,evidence]}:assessed(depth+' Calibración cualitativa, no empírica.',{evidence:[ev,evidence]}),
    G:observedG.get(id),
-   H:observedH.get(id).criterion};
+   H:{status:'PARTIAL',score:null,reason:ui.reason+' PF '+parity.pf.status+': '+parity.pf.comparison+' No inferir paridad evaluativa completa de una prueba de interfaz.',evidence:[...ui.evidence,evidence]}};
+
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
  });
  assert.deepEqual(records.map(x=>x.id).sort(),[...expected.keys()].sort());
- return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,new_pass:0},publication_authorized:false};
+ return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,browser_H_compatible:[...observedH.values()].filter(x=>x.current).length,current_PC_candidate_support:observedParity.size,current_PF_analogue:[...observedParity.values()].filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,current_PF_depth_review:[...observedParity.values()].filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,new_pass:0},publication_authorized:false};
 }
