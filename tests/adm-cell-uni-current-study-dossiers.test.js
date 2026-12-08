@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewCurrentCellStudy,recoverCurrentStudyH,recoverCurrentStudyHContinuation,recoverCurrentStudyGScreen} from '../qa/certification/cell-uni-current-study-dossiers.mjs';
+import {reviewCurrentCellStudy,recoverCurrentStudyH,recoverCurrentStudyHContinuation,recoverCurrentStudyGScreen,recoverCurrentStudyV111} from '../qa/certification/cell-uni-current-study-dossiers.mjs';
 import {projectCellUniCoverageRepairs} from '../qa/certification/cell-uni-coverage-repairs.mjs';
-test('six current Study dossiers reopen exact A-F; tissue inference is bounded, all H current, G remains pending',()=>{
- const r=reviewCurrentCellStudy();assert.deepEqual(r.summary,{ids:6,complete_A_F:6,partial_A_F:0,full_G_pending:6,current_H_pending:0,current_H_compatible:6,new_pass:0});
+test('six current Study dossiers preserve prior browser evidence and reopen A/F/H by v1.11 impact',()=>{
+ const r=reviewCurrentCellStudy();assert.deepEqual(r.summary,{ids:6,complete_A_F:0,partial_A_F:6,full_G_pending:6,current_H_pending:6,current_H_compatible:0,browser_H_compatible:6,current_PC_candidate_support:6,current_PF_analogue:3,current_PF_depth_review:3,new_pass:0});
  for(const x of r.records){assert.equal(x.semantic_status,'REVIEW');assert.equal(x.decision,'COMPLETE_CRITERIA');assert.ok(x.pending.includes('G'));assert.equal(x.new_pass,0);}
  assert.equal(recoverCurrentStudyH().filter(x=>x.current).length,5);
  assert.equal(recoverCurrentStudyHContinuation().filter(x=>x.current).length,6);
- assert.deepEqual(r.records.find(q=>q.id.endsWith('intermedio-002')).pending,['G']);
- assert.ok(r.records.every(q=>q.pending.join('')==='G'));
+ assert.deepEqual(r.records.find(q=>q.id.endsWith('intermedio-002')).pending,['A','G','H']);
+ assert.equal(r.records.filter(q=>q.pending.join('')==='AGH').length,3);assert.equal(r.records.filter(q=>q.pending.join('')==='AFGH').length,3);
+ assert.ok(r.records.every(q=>q.criteria.H.evidence.some(e=>e.fixture_only===true)&&q.criteria.H.evidence.some(e=>e.pf)));
  const renewed=recoverCurrentStudyHContinuation();assert.equal(renewed.find(x=>x.id.endsWith('intermedio-002')).criterion.evidence[0].artifact,16019978149);assert.ok(renewed.filter(x=>!x.id.endsWith('intermedio-002')).every(x=>x.criterion.evidence[0].artifact===16018213471));
  const muscle=projectCellUniCoverageRepairs().rows.find(q=>q.id.endsWith('intermedio-002')&&q.bankRole==='estudio');
  assert.ok(!muscle.options[muscle.correct].includes('coordinada'));
@@ -29,4 +30,16 @@ test('rejects altered G screen identity, stale focal payload and fabricated coun
   const bad=structuredClone(receipt);mutate(bad);assert.throws(()=>recoverCurrentStudyGScreen({receipt:bad}));
  }
  const projection=structuredClone(projectCellUniCoverageRepairs());projection.rows[0].prompt+=' alterado';assert.throws(()=>recoverCurrentStudyGScreen({projection}),/stale current Study G scope/);
+});
+
+test('current parity evidence is exact, never treated as admission, and rejects mutation',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const receipt=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-cell-uni-current-study-v111-pc-pf-observed.json',import.meta.url),'utf8'));
+ const rows=recoverCurrentStudyV111();assert.equal(rows.length,6);
+ assert.equal(rows.filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,3);
+ for(const x of rows){assert.equal(x.pc.status,'CANDIDATE_SUPPORT_REVIEW');assert.equal(x.new_pass,0);assert.equal(x.evidence.artifact,16116361140);}
+ for(const mutate of [r=>r.records[0].content_hash='a'.repeat(64),r=>r.records[0].pc.bridge_hash='b'.repeat(64),r=>r.records[3].pf.status='FORM_ANALOGUE_REVIEW',r=>r.records.pop(),r=>r.new_pass=1]){
+  const bad=structuredClone(receipt);mutate(bad);assert.throws(()=>recoverCurrentStudyV111({receipt:bad}),/altered v1.11 parity receipt/);
+ }
+ const projection=structuredClone(projectCellUniCoverageRepairs());projection.rows[0].prompt+=' alterado';assert.throws(()=>recoverCurrentStudyV111({projection}),/stale v1.11 parity identity/);
 });

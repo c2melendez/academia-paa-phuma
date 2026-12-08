@@ -1,0 +1,207 @@
+{
+  "authority": "EXECUTED_CELL_V111_PC_PF_OBSERVATION_NO_PASS",
+  "run": 47945242887,
+  "job": 147068907740,
+  "head": "2c8d081c45ac183c5fb13583740fda0503a4511b",
+  "checkout": "879a2151fba25a1db52f3355cb4090a0d2a75030",
+  "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87",
+  "conclusion": "success",
+  "artifact": 16116361140,
+  "artifact_digest": "sha256:0c135cb58b69f7921cd861f1ab55d1c4d3f4415cb0f64ad87519eef3b64368fd",
+  "observed_pins": {
+    "scripts/adm-uni-successors-bilateral.mjs": "fc0f50316b17f9160fe388075b5f4a5aff383835",
+    "qa/certification/cell-uni-procedure-links.mjs": "4b8a025350498ae759fd525f57518cfefeeabb5e",
+    ".github/workflows/adm-uni-successor-bilateral.yml": "896a266b4c39483aca51f9b40a483f96e22a1b9f"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "objective": "CE-03",
+      "family": "cell-study-ruta-proteina",
+      "level": "basico",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-03",
+        "procedure": "Distinguir modificación de una proteína existente de síntesis y clasificación.",
+        "bridge_id": "CE-03-UNI-foundation",
+        "bridge_hash": "290a2f0dea25290609249f22d901e0b55cd6e94ae627ae015f5e1d1aed5e3950",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_ANALOGUE_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 27,
+        "physical_page": 28,
+        "example": "Biología ejemplo 1",
+        "comparison": "Caso breve que identifica el mecanismo biológico de una observación; cuatro alternativas categóricas. El tema concreto no es el del ejemplo."
+      },
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "objective": "CE-01",
+      "family": "cell-study-crecimiento-proliferacion",
+      "level": "intermedio",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-R2-APP-0",
+        "procedure": "Distinguir crecimiento individual y proliferación mediante dos variables y seguimiento.",
+        "bridge_id": "CE-01-UNI-rule",
+        "bridge_hash": "3c8cea0cd4620f1a785f55b9c06a07820381b2f65d7cf275a8298bdd0b39771e",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_ANALOGUE_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 27,
+        "physical_page": 28,
+        "example": "Biología ejemplo 1",
+        "comparison": "Contexto experimental y selección de una interpretación; dos registros y dos variables incrementan la carga respecto del ejemplo."
+      },
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "content_hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+      "objective": "CE-01",
+      "family": "cell-study-funcion-tejido",
+      "level": "intermedio",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-R2-APP-1",
+        "procedure": "Relacionar actividad celular con función tisular bajo estructura conservada.",
+        "bridge_id": "CE-01-UNI-rule",
+        "bridge_hash": "3c8cea0cd4620f1a785f55b9c06a07820381b2f65d7cf275a8298bdd0b39771e",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_ANALOGUE_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 27,
+        "physical_page": 28,
+        "example": "Biología ejemplo 1",
+        "comparison": "Interpretar relación biológica respaldada por observaciones; recuperación y control estructural añaden condiciones."
+      },
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "content_hash": "d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018",
+      "objective": "CE-03",
+      "family": "cell-study-fracciones-energeticas",
+      "level": "intermedio",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-R2-APP-5",
+        "procedure": "Distinguir aportes energéticos por fracciones y límites de medición.",
+        "bridge_id": "CE-03-UNI-rule",
+        "bridge_hash": "2d9b61ce1bebc135d49e232392f84c28a9eba0d71b1517da3d15c960c5baf96a",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_DEPTH_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 28,
+        "physical_page": 29,
+        "example": "Biología ejemplo 2",
+        "comparison": "Situación experimental e interpretación de mediciones; el ejemplo identifica una variable, no evalúa el límite de extrapolación de fracciones."
+      },
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "content_hash": "fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735",
+      "objective": "CE-03",
+      "family": "cell-study-control-aporte-oxidativo",
+      "level": "intermedio",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-T3",
+        "procedure": "Distinguir aportes energéticos y localizar una alteración con evidencia diferenciada.",
+        "bridge_id": "CE-03-UNI-rule",
+        "bridge_hash": "2d9b61ce1bebc135d49e232392f84c28a9eba0d71b1517da3d15c960c5baf96a",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_DEPTH_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 28,
+        "physical_page": 29,
+        "example": "Biología ejemplo 2",
+        "comparison": "Selección única sobre variables de un ensayo; elegir mediciones discriminantes excede la identificación directa del ejemplo."
+      },
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "content_hash": "6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848",
+      "objective": "CE-03",
+      "family": "cell-study-balance-reconstruccion",
+      "level": "avanzado",
+      "role": "estudio",
+      "pc": {
+        "status": "CANDIDATE_SUPPORT_REVIEW",
+        "node": "CE-T6-R4",
+        "procedure": "Reconstruir contribuciones faltantes mediante resta y una igualdad medida.",
+        "bridge_id": "CE-03-UNI-example",
+        "bridge_hash": "51cddca2839d2440fbf05da4156053ec007c262ac14733c51215cc0b0bce7897",
+        "play_checkout": "9de926d81d3f14fc83daf36b35940060c28dec87"
+      },
+      "pf": {
+        "status": "FORM_DEPTH_REVIEW",
+        "source": {
+          "name": "GUIA-PRE-U-UNAH-2026.pdf",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "curriculum_printed_page": 7,
+          "format_printed_page": 4
+        },
+        "printed_page": 74,
+        "physical_page": 75,
+        "example": "Ciencias Naturales práctica 99",
+        "comparison": "Integra datos para una conclusión en selección única; la práctica 99 combina información conceptual, no reconstruye dos cantidades de ATP. No demuestra por sí sola esta carga numérica."
+      },
+      "new_pass": 0
+    }
+  ],
+  "summary": {
+    "ids": 6,
+    "pc_candidate_support": 6,
+    "pf_analogue": 3,
+    "pf_depth_review": 3,
+    "new_pass": 0
+  },
+  "publication_authorized": false,
+  "new_pass": 0
+}
