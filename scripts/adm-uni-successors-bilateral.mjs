@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='9de926d81d3f14fc83daf36b35940060c28dec87';
+const expectedPlay='e061302ff9a22e13af2ecaf9f768925dafd44353';
 const objectives=['OP-01','OP-02','OP-03','OP-04','CE-01','CE-02','CE-03','CE-04'];
 const [mode,...args]=process.argv.slice(2);
 if(mode==='--export'){
@@ -76,7 +76,7 @@ if(mode==='--export'){
  const {R123_IDS}=await import('../src/lib/math-operations-r123-candidate.ts');
  const {R119_IDS}=await import('../src/lib/math-operations-r119-candidate.ts');
  const {R37_IDS}=await import('../src/lib/math-operations-r37-candidate.ts');
- const {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation}=await import('../src/lib/rdg/operations-game-pc.ts');
+ const {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion}=await import('../src/lib/rdg/operations-game-pc.ts');
  const op2=props(bs.get('OP-02')),operandRule=str(op2.get('rule')),operandExample=str(op2.get('example'));
  assert.match(operandRule,/si aumenta el sustraendo, disminuye la diferencia/);
  assert.match(operandRule,/si retiras del total, descuéntalo una sola vez/);
@@ -125,11 +125,36 @@ if(mode==='--export'){
     }
    }
   }
+  if(level==='intermedio'&&mode!=='clasificar'&&!decisions.length){
+   const x=reconstructOperationsGameRational(q.prompt);assert.ok(x,'unmapped intermediate calculation '+q.id);
+   assert.equal(q.options[q.answerIndex],x.value,'visible rational calculation '+q.id);
+   const witness={objective:x.objective,nodes:x.nodes,procedure:x.procedure,review_source_hash:opGameReviewSource};
+   decisions.push({kind:'RATIONAL_RESULT',hash:sha(q.prompt),...witness});
+   if(mode==='construir'){
+    assert.equal(q.steps.length,2);assert.equal(q.steps[0].label,x.stepLabel);assert.equal(q.steps[1].label,x.finalLabel);
+    assert.equal(q.steps[0].choices[q.steps[0].answerIndex],x.intermediate,'visible rational intermediate '+q.id);
+    assert.equal(q.steps[1].choices[q.steps[1].answerIndex],x.value,'visible rational final '+q.id);
+    decisions.push({kind:'RATIONAL_INTERMEDIATE',hash:sha(JSON.stringify([q.prompt,q.steps[0].label])),...witness});
+   }
+  }
+  if(mode==='clasificar'&&(q.modeOperation==='evaluar-tres-decisiones-racionales-r17'||(level==='intermedio'&&q.operation==='cociente-de-diferencia-racional-con-raiz'))){
+   assert.equal(decisions.length,0);assert.equal(q.assertions.length,3);
+   for(const [index,a] of q.assertions.entries()){
+    const x=reconstructOperationsGameRationalAssertion(q.prompt,a.text);assert.ok(x,'unmapped rational assertion '+q.id+' '+index);
+    assert.equal(x.truth,a.truth,'visible rational truth '+q.id+' '+index);
+    decisions.push({kind:'RATIONAL_ASSERTION',hash:sha(JSON.stringify([q.prompt,a.text])),index,objective:x.objective,nodes:x.nodes,procedure:x.procedure,review_source_hash:opGameReviewSource});
+   }
+  }
   return {id:q.id,hash,level,mode,family:q.family,operation:q.operation??null,decisions};
  })));
  assert.equal(opGames.length,450);assert.equal(new Set(opGames.map(q=>q.id)).size,450);
  const calculations=opGames.filter(q=>q.decisions.some(d=>d.kind==='CALCULATION_RESULT'));
- assert.ok(calculations.length>=30);assert.equal(new Set(calculations.map(q=>q.level+'/'+q.mode)).size,4);
+ assert.equal(calculations.length,142);assert.equal(new Set(calculations.map(q=>q.level+'/'+q.mode)).size,4);
+ const rationalCalculations=opGames.filter(q=>q.decisions[0]?.kind==='RATIONAL_RESULT');
+ const rationalAssertions=opGames.filter(q=>q.decisions[0]?.kind==='RATIONAL_ASSERTION');
+ assert.equal(rationalCalculations.length,18);assert.equal(rationalAssertions.length,9);
+ assert.equal(rationalCalculations.filter(q=>q.mode==='construir'&&q.decisions.length===2).length,9);
+ assert.equal(rationalAssertions.flatMap(q=>q.decisions).length,27);
 
  // Observe source-bound visible static fragments of the two new models. Dynamic
  // values and semantic equivalence still require the existing M4 and review.
@@ -243,7 +268,7 @@ if(mode==='--export'){
  for(const q of studyParity.records)console.log('ADM_OPERATIONS_STUDY_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_STUDY_V111_SUMMARY '+JSON.stringify({...studyParity,records:undefined}));
  const gameParity=reviewOperationsGameV111Parity({games:exp.opGames,native:exp.r5.rows.filter(q=>q.kind==='PLAY'),support:exp.opSupport,play_checkout:exp.checkout});
- console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,basic_ids:gameParity.basic_ids,intermediate_ids:gameParity.intermediate_ids,basic_intermediate_claims:gameParity.basic_intermediate_claims,all_classification_decisions_linked:gameParity.all_classification_decisions_linked,calculation_ids:gameParity.calculation_ids,construction_intermediate:gameParity.construction_intermediate,calculation_buckets:gameParity.calculation_buckets,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
+ console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,basic_ids:gameParity.basic_ids,intermediate_ids:gameParity.intermediate_ids,basic_intermediate_claims:gameParity.basic_intermediate_claims,all_classification_decisions_linked:gameParity.all_classification_decisions_linked,calculation_ids:gameParity.calculation_ids,construction_intermediate:gameParity.construction_intermediate,calculation_buckets:gameParity.calculation_buckets,rational_calculation_ids:gameParity.rational_calculation_ids,rational_construction_intermediate:gameParity.rational_construction_intermediate,rational_classification_ids:gameParity.rational_classification_ids,rational_classification_decisions:gameParity.rational_classification_decisions,all_calculation_buckets:gameParity.all_calculation_buckets,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
  const original=projectCellCompositionRepair().rows,repair=projectCellUniLocalRepair();
  const {projectCellUniCoverageRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
