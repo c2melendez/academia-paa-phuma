@@ -157,3 +157,32 @@ test('v1.11 advances five held reserved procedures while the scale case stays op
  assert.throws(()=>cellProcedureLinks({projection,nodes:nodes.filter(x=>x.id!=='CE-02')}),/missing native Repaso node/);
  console.log('ADM_CELL_V111_HELD_RESERVED '+JSON.stringify({linked:rows.length,form_analogue:3,form_depth_review:2,scale_pending:1,new_pass:0}));
 });
+
+test('current C09 uses the single-decision successor hash and preserves the historical comparison',async()=>{
+ const {currentCellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const {projectCellUniSingleDecisionRepair}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const projection=projectCellUniSingleDecisionRepair(),old=cellProcedureLinks();
+ const current=currentCellProcedureLinks({projection});
+ const id='adm-estudio-celula-avanzado-026';
+ assert.equal(current.records.find(x=>x.id===id).content_hash,'805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9');
+ assert.equal(old.records.find(x=>x.id===id).content_hash,'6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848');
+ assert.equal(current.study_current_reconciled,1);assert.equal(current.reserved_pending.length,1);
+ assert.equal(current.records.find(x=>x.id.endsWith('basico-003')&&x.role==='simulacro').pf.example,'Práctica 99');
+ assert.equal(current.records.find(x=>x.id.endsWith('intermedio-001')&&x.role==='simulacro').pf.example,'Práctica 81');
+ assert.throws(()=>currentCellProcedureLinks({projection:projectCellUniCoverageRepairs()}),/stale current procedure identity/);
+ const changed=structuredClone(projection);changed.rows.find(x=>x.id===id).prompt+=' alterado';
+ assert.throws(()=>currentCellProcedureLinks({projection:changed}),/stale current procedure identity/);
+ assert.equal(current.new_pass,0);
+});
+test('current scale association is conditional on the exact previously executed R4 UI and audit bytes',async()=>{
+ const {currentCellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ assert.throws(()=>currentCellProcedureLinks({scaleRoot:'./not-a-real-r4-checkout'}));
+ if(process.env.ADM_CELL_R4_SCALE_ROOT){
+  const r=currentCellProcedureLinks({scaleRoot:process.env.ADM_CELL_R4_SCALE_ROOT});
+  const scale=r.records.find(x=>x.id==='adm-simulacro-celula-basico-002');
+  assert.ok(scale);assert.equal(scale.support.run,48025984842);assert.equal(scale.support.profiles.length,4);
+  assert.equal(scale.pf.example,'Práctica 89');assert.equal(r.records.filter(x=>x.pf).length,6);assert.equal(r.reserved_pending.length,0);
+  assert.equal(r.c09,'REVIEW');assert.equal(r.new_pass,0);
+  console.log('ADM_CELL_CURRENT_RESERVED_PC_PF '+JSON.stringify({linked:6,scale_witness:scale.support.checkout,current_study_hash:1,new_pass:0}));
+ }
+});

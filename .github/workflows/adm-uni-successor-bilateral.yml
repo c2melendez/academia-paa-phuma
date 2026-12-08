@@ -30,8 +30,16 @@ jobs:
           ref: 9edbb4d3add1921b70774e7c05deae72de5a45e2
           path: play-reference
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: a27f85c714e2415feccb367749a222505408f6af
+          path: play-r4-current
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - name: Verify immutable historical workflow and compare native successor stimuli
+        env:
+          ADM_CELL_R4_SCALE_ROOT: ${{ github.workspace }}/play-r4-current
         run: |
           test "$(git hash-object .github/workflows/r54-bilateral.yml)" = c48697f8c59b10a0119cf10483f28a31d103e3f0
           cp scripts/adm-operations-r5-play-export.mjs scripts/adm-cell-r246-play-export.mjs scripts/adm-uni-successors-bilateral.mjs play-reference/scripts/

@@ -390,15 +390,17 @@ if(mode==='--export'){
   assert.ok(q.objective_ids.every(o=>chapterSet.has(o)));
   return {...q,role:'juegos',links:q.objective_ids,link_status:'OBJECTIVE_ASSOCIATION_REVIEW'};
  });
- for(const q of cells){
+ for(const q of single.rows){
   const links=[...new Set(q.repasoBridge)];
   assert.ok(links.length&&links.every(id=>n.nodes.some(v=>v.id===id&&v.objective_ids.includes(q.objective))),'unmapped native bridge '+q.id);
   assert.ok(q.familyId&&q.reasoningDepth&&chapterSet.has(q.objective));
   forward.push({id:q.id,hash:digest(q),role:q.bankRole,family:q.familyId,level:q.level,procedure:q.reasoningDepth,procedure_status:'DEPTH_ONLY_REVIEW',objective_ids:[q.objective],links:[q.objective,...links],link_status:'NATIVE_BRIDGE_REVIEW'});
  }
  assert.equal(forward.length,618);assert.equal(new Set(forward.map(q=>q.id)).size,618);
- const {cellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity}=await import('../qa/certification/cell-uni-procedure-links.mjs');
- const procedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});
+ const {cellProcedureLinks,currentCellProcedureLinks,summarizeCellProcedureCoverage,reviewCellV111Parity}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const historicalProcedureLinks=cellProcedureLinks({projection:coverageRepair,nodes:n.nodes});
+ const procedureLinks=currentCellProcedureLinks({historical:coverageRepair,projection:single,nodes:n.nodes,scaleRoot:process.env.ADM_CELL_R4_SCALE_ROOT});
+ if(process.env.ADM_CELL_R4_SCALE_ROOT)assert.equal(procedureLinks.reserved_pending.length,0);
  for(const link of procedureLinks.records){
   const q=forward.find(x=>x.id===link.id);assert.ok(q&&q.hash===link.content_hash&&q.objective_ids.includes(link.objective));
   q.procedure_links??=[];q.procedure_links.push({node:link.node,status:link.status,procedure:link.procedure,limit:link.limit});
@@ -409,9 +411,9 @@ if(mode==='--export'){
  for(const q of forward)for(const link of q.links)assert.ok(reverse.some(x=>x.id===link&&x.explicit_ids.includes(q.id)),'missing reverse link');
  const forwardProcedureCoverage=summarizeCellProcedureCoverage(forward,procedureLinks.records);
  const repairedStudyIds=[...repair.changes,...coverageRepair.coverage_changes].map(q=>q.id);assert.equal(repairedStudyIds.length,6);const repairedStudyMissing=repairedStudyIds.filter(id=>forwardProcedureCoverage.unlinked_ids.includes(id));assert.deepEqual(repairedStudyMissing,[],'repaired Study procedure gap');
- const parity=reviewCellV111Parity({projection:coverageRepair,links:procedureLinks.records,support:n.pc_support,delta:exp.delta,play_checkout:exp.checkout});
+ const parity=reviewCellV111Parity({projection:coverageRepair,links:historicalProcedureLinks.records,support:n.pc_support,delta:exp.delta,play_checkout:exp.checkout});
  for(const q of parity.records)console.log('ADM_CELL_V111_PARITY '+JSON.stringify(q));
- const crosswalk={parity_v111:parity,forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
+ const crosswalk={parity_v111:parity,parity_v111_scope:'HISTORICAL_COVERAGE_REPAIR_PROJECTION_NOT_CURRENT_SINGLE_DECISION',current_study_projection:'SINGLE_DECISION_REPAIR',forward_procedure_coverage:forwardProcedureCoverage,repaired_study_missing:repairedStudyMissing,authority:'CELL_R4_NATIVE_IDENTITY_CROSSWALK_NO_PASS',source_dependencies:n.source_dependencies,forward,reverse,procedure_links:procedureLinks,counts:{games:450,study:150,exam:18,repaso_nodes:24},missing_procedure_specific_reverse:reverse.filter(x=>x.kind!=='CHAPTER'&&!procedureLinks.records.some(p=>p.node===x.id&&p.status==='PROCEDURE_REVIEW')).map(x=>x.id),c09:'REVIEW',new_pass:0,limits:'Native objective associations and focal procedure links; full per-item material adjudication and cross-mode admission remain open.'};
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
