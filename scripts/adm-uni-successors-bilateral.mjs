@@ -284,14 +284,23 @@ if(mode==='--export'){
  assert.ok(Object.values(exp.dependencies).every(x=>/^[a-f0-9]{64}$/.test(x)));
  assert.equal(exp.delta.length,33);assert.equal(new Set(exp.delta.map(x=>x.id)).size,33);
  const projected=(q,kind)=>({id:q.id,kind,hash:digest(q),objective:q.objective,level:q.level,fields:[fingerprintVisible(q.prompt)]});
- const studyOperations=prepareStudyC09Publication().bank,opStudy=studyOperations.map(q=>projected(q,'STUDY')),reservedOperations=prepareExclusivePublication().bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
- const {reviewOperationsV111Parity,reviewOperationsStudyV111Parity,reviewOperationsGameV111Parity}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const studyPublication=prepareStudyC09Publication(),examPublication=prepareExclusivePublication(),studyOperations=studyPublication.bank,opStudy=studyOperations.map(q=>projected(q,'STUDY')),reservedOperations=examPublication.bank,opExam=reservedOperations.map(q=>projected(q,'SIMULACRO'));
+ const {reviewOperationsV111Parity,reviewOperationsStudyV111Parity,reviewOperationsGameV111Parity,revalidateOperationsV111,projectOperationsV111FormRepairs}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const operationsParity=reviewOperationsV111Parity({bank:reservedOperations,support:exp.opSupport,play_checkout:exp.checkout});
  for(const q of operationsParity.records)console.log('ADM_OPERATIONS_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_V111_SUMMARY '+JSON.stringify({...operationsParity,records:undefined}));
  const studyParity=reviewOperationsStudyV111Parity({bank:studyOperations,support:exp.opSupport,play_checkout:exp.checkout});
  for(const q of studyParity.records)console.log('ADM_OPERATIONS_STUDY_V111_PARITY '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_STUDY_V111_SUMMARY '+JSON.stringify({...studyParity,records:undefined}));
+ const {activateReviewedR128,readActivation,reconcileR128Publication}=await import('../qa/certification/r128-admission.mjs');
+ const {BANK}=await import('../data/questionBank.js');
+ const activation=readActivation(),legacy=activateReviewedR128(activation),legacyPublished=reconcileR128Publication(activation,[...BANK,...legacy.map(q=>q.live)]);
+ const retainedIds=new Set(studyPublication.retained.map(q=>q.id));
+ const historicalAdmissions=[...legacyPublished.records.filter(q=>retainedIds.has(q.id)),...studyPublication.admissions,...examPublication.admissions];
+ assert.deepEqual([legacyPublished.semantic_pass,studyPublication.admissions.length,examPublication.admissions.length,historicalAdmissions.length],[150,45,24,174]);
+ const impact=revalidateOperationsV111({bank:[...studyOperations,...reservedOperations],parity:[...studyParity.records,...operationsParity.records],historical:historicalAdmissions,play_checkout:exp.checkout});
+ for(const q of impact.records)console.log('ADM_OPERATIONS_V111_IMPACT '+JSON.stringify({id:q.id,hash:q.content_hash,pending:q.pending,decision:q.decision,previous:q.historical_semantic_status,new_pass:q.new_pass}));
+ console.log('ADM_OPERATIONS_V111_IMPACT_SUMMARY '+JSON.stringify({...impact,records:undefined}));
  const gameParity=reviewOperationsGameV111Parity({games:exp.opGames,native:exp.r5.rows.filter(q=>q.kind==='PLAY'),support:exp.opSupport,play_checkout:exp.checkout});
  console.log('ADM_OPERATIONS_GAME_V111_SUMMARY '+JSON.stringify({inventory:gameParity.inventory,focal_ids:gameParity.focal_ids,identity_claims:gameParity.identity_claims,equation_prompts:gameParity.equation_prompts,basic_ids:gameParity.basic_ids,intermediate_ids:gameParity.intermediate_ids,basic_intermediate_claims:gameParity.basic_intermediate_claims,all_classification_decisions_linked:gameParity.all_classification_decisions_linked,calculation_ids:gameParity.calculation_ids,construction_intermediate:gameParity.construction_intermediate,calculation_buckets:gameParity.calculation_buckets,rational_calculation_ids:gameParity.rational_calculation_ids,rational_construction_intermediate:gameParity.rational_construction_intermediate,rational_classification_ids:gameParity.rational_classification_ids,rational_classification_decisions:gameParity.rational_classification_decisions,all_calculation_buckets:gameParity.all_calculation_buckets,advanced_calculation_ids:gameParity.advanced_calculation_ids,advanced_construction_intermediate:gameParity.advanced_construction_intermediate,advanced_new_ids:gameParity.advanced_new_ids,advanced_unmatched_ids:gameParity.advanced_unmatched_ids,numeric_ids:gameParity.numeric_ids,numeric_claims:gameParity.numeric_claims,numeric_new_ids:gameParity.numeric_new_ids,numeric_all_three:gameParity.numeric_all_three,unreviewed_ids:gameParity.unreviewed_ids,full_item_pc:0,pf:gameParity.pf,new_pass:0,c09:'REVIEW'}));
  const {projectCellUniLocalRepair}=await import('../qa/certification/cell-uni-local-repair.mjs');
@@ -304,6 +313,17 @@ if(mode==='--export'){
  const historical={operations:exp.r5.rows.filter(q=>q.kind!=='PLAY'),cell:exp.r3.reserved};
  assert.deepEqual([games.operations.length,games.cell.length,historical.operations.length,historical.cell.length],[450,450,46,64]);
  const banks={operations:[...opStudy,...opExam],cell:[...ceStudy,...ceExam]};
+ const formRepairs=projectOperationsV111FormRepairs({bank:[...studyOperations,...reservedOperations],impact});
+ const formIds=new Set(formRepairs.changes.map(q=>q.id));
+ const formBank=formRepairs.rows.map(q=>projected(q,q.bankRole==='simulacro'?'SIMULACRO':'STUDY'));
+ const formScreen=formBank.filter(q=>formIds.has(q.id)).map(q=>{
+  const peers=[...games.operations,...historical.operations,...exp.delta.filter(d=>d.scope==='operations'),...formBank.filter(p=>p.id!==q.id)];
+  const signals=peers.flatMap(p=>{const whole=compareFields(q,p),part=p.individual?.length?compareFields(q,{...p,fields:p.individual}):null;return whole||part?[{peer:p.id,peer_hash:p.hash,whole,part}]:[];});
+  return {id:q.id,hash:q.hash,compared:peers.length,signals,decision:'REVIEW_MATERIAL',new_pass:0};
+ });
+ assert.equal(formScreen.length,19);
+ for(const q of formScreen)console.log('ADM_OPERATIONS_V111_FORM_REPAIR '+JSON.stringify(q));
+ console.log('ADM_OPERATIONS_V111_FORM_REPAIR_SUMMARY '+JSON.stringify({study:15,simulacro:4,changed:19,oracle_subchecks:19,signal_ids:formScreen.filter(x=>x.signals.length).length,new_pass:0}));
  const result=exp.delta.map(d=>{
   assert.ok(objectives.includes(d.objective)&&d.fields.length&&/^[a-f0-9]{64}$/.test(d.hash));
   const peers=[...games[d.scope],...banks[d.scope],...historical[d.scope],...exp.delta.filter(x=>x.scope===d.scope&&x.id!==d.id)];
@@ -382,6 +402,6 @@ if(mode==='--export'){
  console.log('ADM_CELL_UNI_C09_MAP '+JSON.stringify({counts:crosswalk.counts,missing_procedure_specific_reverse:crosswalk.missing_procedure_specific_reverse,forward_procedure_linked:forwardProcedureCoverage.linked,forward_procedure_total:forwardProcedureCoverage.total,repaired_study_missing:repairedStudyMissing,c09:crosswalk.c09,new_pass:0}));
  const coverage=Object.fromEntries(Object.entries(banks).map(([scope,rows])=>[scope,Object.fromEntries(objectives.filter(o=>o.startsWith(scope==='cell'?'CE':'OP')).map(o=>[o,rows.filter(q=>q.objective===o).length]))]));
  for(const row of result.filter(x=>x.signals.length))console.log('ADM_UNI_BILATERAL_SIGNAL '+JSON.stringify(row));
- const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,operations_study_parity_v111:studyParity,operations_game_parity_v111:gameParity,study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
+ const report={authority:'UNI_SUCCESSOR_INCREMENTAL_BILATERAL_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,counts:{operations:{games:450,study:150,simulacro:24,prior_repaso:46},cell:{games:450,study:150,simulacro:18,prior_repaso:64},new_review_stimuli:result.length},coverage,signal_ids:result.filter(x=>x.signals.length).length,records:result,focused_cell:focused,local_review:localReview,c09_crosswalk:crosswalk,operations_parity_v111:operationsParity,operations_study_parity_v111:studyParity,operations_game_parity_v111:gameParity,operations_impact_v111:impact,operations_form_repairs_v111:{changes:formRepairs.changes,screen:formScreen,publication_authorized:false,new_pass:0},study_repair:[...repair.changes,...coverageRepair.coverage_changes],new_pass:0,c09:'REVIEW',limits:'Candidate-only lexical/exact screen of new static foundations, rules, examples, model fragments and six transfers (four Operations, two Cell). Cell cohort contains candidates and already admitted items. Dynamic model states, material adjudication, full objective-family-level coverage and public route acceptance require native evidence. No answer keys exported or PASS transferred.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_UNI_BILATERAL '+JSON.stringify({play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,counts:report.counts,signal_ids:report.signal_ids,focused_ids:focused.length,focused_signal_ids:focused.filter(q=>q.signals.length).length,study_changed:repair.changes.length+coverageRepair.coverage_changes.length,c09:report.c09,new_pass:0}));
 }else throw Error('usage: --export r5 r3 out | --compare input out');
