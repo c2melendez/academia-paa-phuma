@@ -85,3 +85,28 @@ test('v1.11 repairs the single remaining compound question without modifying 167
  assert.throws(()=>projectCellUniSingleDecisionRepair({projection:stale}),/stale single-decision repair scope/);
  console.log('ADM_CELL_V111_SINGLE_DECISION_REPAIR '+JSON.stringify({changed:1,unchanged:167,study:150,exam:18,previous_submission_ready:5,successor_hash:digest(q),new_pass:0}));
 });
+
+test('v1.11 consumes executed H/G of the single corrected hash and preserves five submissions',async()=>{
+ const {reviewSingleDecisionCellStudy}=await import('../qa/certification/cell-uni-current-study-dossiers.mjs');
+ const {projectCellUniSingleDecisionRepair}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const r=reviewSingleDecisionCellStudy(),old=reviewCurrentCellStudy();
+ assert.deepEqual(r.summary,{ids:6,submission_ready:6,unchanged_payloads:5,changed_payloads:1,renewed_peer_G:1,new_pass:0});
+ assert.equal(r.publication_authorized,false);
+ for(const d of r.records){assert.equal(d.semantic_status,'REVIEW');assert.equal(d.new_pass,0);assert.deepEqual(d.pending,[]);assert.equal(d.criteria.B.oracle_status,'VERIFIED');}
+ const advanced=r.records.find(x=>x.id.endsWith('avanzado-026'));
+ assert.equal(advanced.content_hash,'805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9');
+ assert.equal(advanced.criteria.H.evidence.find(e=>e.fixture_only).artifact,16138648185);
+ assert.equal(advanced.criteria.G.evidence.find(e=>e.authority==='SCREEN_ONLY_NO_PASS').compared,698);
+ assert.equal(advanced.criteria.G.evidence.find(e=>e.authority==='SCREEN_ONLY_NO_PASS').artifact,16138736745);
+ assert.equal(advanced.criteria.B.oracle_kind,'INDEPENDENT_VISIBLE_INTEGER_RECONSTRUCTION');
+ for(const q of r.records.filter(x=>!x.id.endsWith('avanzado-026'))){
+  const p=old.records.find(x=>x.id===q.id);assert.equal(q.content_hash,p.content_hash);
+  if(q.id.endsWith('intermedio-048')){for(const k of 'ABCDEFH')assert.deepEqual(q.criteria[k],p.criteria[k]);assert.equal(q.criteria.G.evidence.at(-1).peer_content_hash,advanced.content_hash);}
+  else assert.deepEqual(q,p);
+ }
+ const stale=structuredClone(projectCellUniSingleDecisionRepair());stale.rows.find(q=>q.id===advanced.id).prompt+=' alterado';
+ assert.throws(()=>reviewSingleDecisionCellStudy({projection:stale}),/stale single-decision dossier/);
+ assert.throws(()=>reviewSingleDecisionCellStudy({h:{content_hash:advanced.content_hash}}),/altered executed H/);
+ assert.throws(()=>reviewSingleDecisionCellStudy({g:{hash:advanced.content_hash,signals:[]}}),/altered executed G/);
+ console.log('ADM_CELL_V111_SINGLE_DECISION_DOSSIERS '+JSON.stringify(r.summary));
+});
