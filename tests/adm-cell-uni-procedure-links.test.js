@@ -40,7 +40,7 @@ test('v1.11 requires an exact content and taught bridge witness per focal ID; fo
  const specs=[['modification','CE-03','foundation'],['growth','CE-01','rule'],['tissue','CE-01','rule'],['fraction','CE-03','rule'],['separate','CE-03','rule'],['balance','CE-03','example']];
  const support=specs.map(([id,objective,key])=>({id,objective,bridge_id:objective+'-UNI-'+key,hash:'a'.repeat(64)}));
  const delta=support.map(x=>({id:x.bridge_id,objective:x.objective,hash:x.hash}));
- const input={projection,links,support,delta,play_checkout:'4ce2b417336f9b337e7903d399d602e42d7d31e3'};
+ const input={projection,links,support,delta,play_checkout:'e1f6b28592aa41865b6beeabc5b267b2b54189f3'};
  const r=reviewCellV111Parity(input);assert.equal(r.pc_candidate_support,6);assert.equal(r.pf_analogue,3);assert.equal(r.pf_depth_review,3);assert.equal(r.new_pass,0);assert.equal(r.c09,'REVIEW');
  assert.ok(r.records.every(x=>x.pc.status==='CANDIDATE_SUPPORT_REVIEW'&&x.pf.physical_page===x.pf.printed_page+1));
  const stale=structuredClone(support);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewCellV111Parity({...input,support:stale}),/stale taught support/);
@@ -54,7 +54,7 @@ test('v1.11 reserved Operations: 24 exact cases, repaired divisor support and fo
  const by=new Map();const entries=[["OP-01","A11","A12"],["OP-01","A3","A2"],["OP-02","A1","A18"],["OP-02","A7","A19"],["OP-03","A5","A14"],["OP-03","A16","A23-R5"],["OP-04","A6","A9"],["OP-04","A20","A12"],["OP-01","A13","A11"],["OP-01","A3","A13"],["OP-02","A18","A19"],["OP-02","A19","A7"],["OP-03","A14","A5"],["OP-03","A25-R5","A16"],["OP-04","A6","A9"],["OP-04","A9","A20"],["OP-01","A13","A3"],["OP-01","A13","A12"],["OP-02","A18","A7"],["OP-02","A19","A18"],["OP-03","A8","A14"],["OP-03","A25-R5","A23-R5"],["OP-04","A6","A9"],["OP-04","A20","A9"]];
  for(const [objective,...ids] of entries)for(const id of ids){const n=by.get(id)??{id,objective_ids:[],hash:'a'.repeat(64)};if(!n.objective_ids.includes(objective))n.objective_ids.push(objective);by.set(id,n);}
  by.set('OP-03-UNI-inverse-divisor',{id:'OP-03-UNI-inverse-divisor',objective_ids:['OP-03'],hash:'b'.repeat(64)});
- const input={bank:operationsExamCandidates,support:[...by.values()],play_checkout:'4ce2b417336f9b337e7903d399d602e42d7d31e3'};
+ const input={bank:operationsExamCandidates,support:[...by.values()],play_checkout:'e1f6b28592aa41865b6beeabc5b267b2b54189f3'};
  const r=reviewOperationsV111Parity(input);assert.equal(r.records.length,24);assert.equal(r.pc_candidate_support,24);assert.equal(r.pc_gap,0);assert.equal(r.pf_analogue,20);assert.equal(r.pf_depth_review,4);assert.equal(r.new_pass,0);
  const stale=structuredClone(input.bank);stale[0].prompt+=' alterado';assert.throws(()=>reviewOperationsV111Parity({...input,bank:stale}),/stale reserved stimulus/);
  assert.throws(()=>reviewOperationsV111Parity({...input,support:input.support.filter(x=>x.id!=='A11')}),/missing native taught node/);
@@ -68,7 +68,7 @@ test('v1.11 150 Study rows use visible reconstruction, family level and native n
  const bank=prepareStudyC09Publication().bank;
  const groups={'OP-01':['A1','A11','A12','A2','A3','A13'],'OP-02':['A4','A10','A17','A19'],'OP-03':['A5','A14','A16','A21-R5','A23-R5'],'OP-04':['A6','A9','A20']};
  const support=Object.entries(groups).flatMap(([objective,ids])=>ids.map(id=>({id,objective_ids:[objective],hash:'a'.repeat(64)})));
- const input={bank,support,play_checkout:'4ce2b417336f9b337e7903d399d602e42d7d31e3'};
+ const input={bank,support,play_checkout:'e1f6b28592aa41865b6beeabc5b267b2b54189f3'};
  const r=reviewOperationsStudyV111Parity(input);assert.equal(r.records.length,150);assert.equal(r.families,24);assert.equal(r.pf_analogue,135);assert.equal(r.pf_depth_review,15);assert.equal(r.new_pass,0);assert.equal(r.c09,'REVIEW');
  const stale=structuredClone(bank);stale[0].correct=(stale[0].correct+1)%4;assert.throws(()=>reviewOperationsStudyV111Parity({...input,bank:stale}),/visible oracle mismatch/);
  const wrong=structuredClone(bank);wrong[0].familyId='r128-division';assert.throws(()=>reviewOperationsStudyV111Parity({...input,bank:wrong}),/unmapped Study expression/);
@@ -83,10 +83,10 @@ test('game PC is decision-specific, PF is not required and no full-item PASS is 
   const rational={objective:'OP-04',nodes:['A6','A9'],procedure:'Reconstrucción racional exacta.',review_source_hash:hash};
   if(level==='intermedio'&&mode!=='clasificar'&&i>=10&&i<19)decisions=[{kind:'RATIONAL_RESULT',hash:'c'.repeat(64),...rational},...(mode==='construir'?[{kind:'RATIONAL_INTERMEDIATE',hash:'d'.repeat(64),...rational}]:[])];
   if(mode==='clasificar'&&((level==='intermedio'&&i>=11&&i<17)||(level==='avanzado'&&i>=12&&i<15)))decisions=Array.from({length:3},(_,index)=>({kind:'RATIONAL_ASSERTION',index,hash:String(index).repeat(64),...rational}));
-  games.push({id:level+mode+i,hash,level,mode,family:'fixture',operation:null,decisions});
+  games.push({id:level+mode+i,hash,level,mode,family:'fixture',operation:null,decisions,numeric_decisions:[]});
  }
  const native=games.map(({id,hash})=>({id,hash})),support=[...['OP-03-UNI-identity','A23-R5'].map(id=>({id,hash,objective_ids:['OP-03']})),{id:'A2',hash,objective_ids:['OP-01']},{id:'A4',hash,objective_ids:['OP-02']},{id:'A6',hash,objective_ids:['OP-04']},{id:'A9',hash,objective_ids:['OP-04']}];
- const input={games,native,support,play_checkout:'4ce2b417336f9b337e7903d399d602e42d7d31e3'};
+ const input={games,native,support,play_checkout:'e1f6b28592aa41865b6beeabc5b267b2b54189f3'};
  const r=reviewOperationsGameV111Parity(input);assert.equal(r.inventory,450);assert.equal(r.focal_ids,57);assert.equal(r.unreviewed_ids,393);assert.equal(r.basic_intermediate_claims,45);assert.equal(r.all_classification_decisions_linked,24);assert.equal(r.rational_calculation_ids,18);assert.equal(r.rational_classification_decisions,27);assert.equal(r.full_item_pc,0);assert.equal(r.pf,'NOT_APPLICABLE_GAMES');assert.equal(r.new_pass,0);
  assert.throws(()=>reviewOperationsGameV111Parity({...input,support:support.slice(1)}),/missing game procedure support/);
  const unknownGame=structuredClone(games);
@@ -103,6 +103,8 @@ test('game PC is decision-specific, PF is not required and no full-item PASS is 
  quiz.decisions=[result];construction.decisions=[result,{...result,kind:'CALCULATION_INTERMEDIATE',hash:'d'.repeat(64)}];
  const reviewed=reviewOperationsGameV111Parity({...input,games:calc});assert.equal(reviewed.focal_ids,59);assert.equal(reviewed.calculation_ids,2);assert.equal(reviewed.construction_intermediate,1);assert.equal(reviewed.full_item_pc,0);
  const advanced=structuredClone(calc);const a=advanced.find(q=>q.level==='avanzado'&&q.mode==='construir');const witness={objective:'OP-03',nodes:['A23-R5'],procedure:'Reunir coeficientes y comprobar.',review_source_hash:hash};a.decisions=[{kind:'ADVANCED_RESULT',hash:'c'.repeat(64),...witness},{kind:'ADVANCED_INTERMEDIATE',hash:'d'.repeat(64),...witness}];const ar=reviewOperationsGameV111Parity({...input,games:advanced});assert.equal(ar.focal_ids,60);assert.equal(ar.advanced_calculation_ids,4);assert.equal(ar.advanced_new_ids,1);assert.equal(ar.advanced_construction_intermediate,1);assert.equal(ar.advanced_unmatched_ids.length,136);const broken=structuredClone(advanced);broken.find(q=>q.id===a.id).decisions.pop();assert.throws(()=>reviewOperationsGameV111Parity({...input,games:broken}));
+ const numeric=structuredClone(games),n=numeric.find(q=>q.mode==='clasificar'&&!q.decisions.length);n.numeric_decisions=[{kind:'NUMERIC_ASSERTION',index:0,hash:'d'.repeat(64),objective:'OP-01',nodes:['A2','A3','A13'],procedure:'Resolver operaciones visibles.',review_source_hash:hash}];const numericSupport=[...support,{id:'A3',hash,objective_ids:['OP-01']},{id:'A13',hash,objective_ids:['OP-01']}];const nr=reviewOperationsGameV111Parity({...input,games:numeric,support:numericSupport});assert.equal(nr.numeric_ids,1);assert.equal(nr.numeric_new_ids,1);assert.equal(nr.numeric_claims,1);assert.equal(nr.focal_ids,58);assert.equal(nr.full_item_pc,0);assert.throws(()=>reviewOperationsGameV111Parity({...input,games:numeric}),/missing numeric support/);
+ const duplicate=structuredClone(numeric);duplicate.find(q=>q.id===n.id).numeric_decisions.push(n.numeric_decisions[0]);assert.throws(()=>reviewOperationsGameV111Parity({...input,games:duplicate,support:numericSupport}));
  const unsupported=structuredClone(calc);unsupported.find(q=>q.id===quiz.id).decisions[0].nodes=['absent'];assert.throws(()=>reviewOperationsGameV111Parity({...input,games:unsupported}),/missing game procedure support/);
  const repeated=structuredClone(calc);repeated.find(q=>q.id===construction.id).decisions[1].hash=result.hash;assert.throws(()=>reviewOperationsGameV111Parity({...input,games:repeated}));
  const stale=structuredClone(games);stale[0].hash='b'.repeat(64);assert.throws(()=>reviewOperationsGameV111Parity({...input,games:stale}),/native game identity mismatch/);
