@@ -1,5 +1,5 @@
 // Independent, identity-bound assisted review for the six new Study successors.
- // Reopen A-F, never inherit predecessor scores. G and H remain separately gated.
+ // Reopen A-F, never inherit predecessor scores. F and H are adjudicated independently.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -204,6 +204,27 @@ const adjudications={
     "g": "CE-T6-R4 proporciona un aporte distinto en cada tiempo y pide dos restas. Aquí los dos cultivos comparten una contribución medida igual y el estudiante debe trasladar el valor recuperado, calcular el resto y descartar una hipótesis. No es una permuta de números del modelo anterior. El intermedio-034 es cualitativo y limita extrapolación de fracciones."
   }
 };
+// Reassessment of depth signals under ADM v1.11: source inspected in the
+// original UNAH guide (verified SHA-256), not a replacement for historical CI.
+// A qualitative level is not a psychometric calibration; a form analogue is
+// not a requirement to find a literal question on the same topic.
+const depthAdjudications={
+ 'intermedio-034':{
+  anchors:[{printed_page:27,example:'Biología ejemplo 1',operation:'Elegir explicación biológica de una observación'},{printed_page:28,example:'Biología ejemplo 2',operation:'Identificar variable del estudio'},{printed_page:71,example:'Práctica 84',operation:'Relacionar resultados e hipótesis al concluir'}],
+  f:'Intermedio: contrastar dos fracciones ante una intervención y descartar una inferencia cuantitativa sin mediciones. La glucólisis y el límite de extrapolación se enseñan en CE-03; no se requiere técnica de separación ni bioquímica adicional. Se añade una condición pertinente al reconocimiento directo de p. 27 y a la relación resultados-hipótesis de p. 71.',
+  h:'Caso experimental breve, una pregunta de conclusión, cuatro proposiciones y una respuesta apoyada por el dato. Las alternativas confunden dependencia respiratoria, localización y cuantificación. La p. 27 documenta inferencia biológica a partir de observación y la p. 71 la relación resultados-hipótesis; la p. 28 aporta contexto de ensayo y variable. No se exige un protocolo experimental ni cálculo no enseñado. La forma es análoga, no una réplica literal del ejemplo.'
+ },
+ 'intermedio-048':{
+  anchors:[{printed_page:28,example:'Biología ejemplo 2',operation:'Seleccionar la variable medida en un estudio'},{printed_page:73,example:'Práctica 92',operation:'Identificar elemento faltante de una investigación'},{printed_page:74,example:'Práctica 97',operation:'Seleccionar una medición apropiada según el concepto'}],
+  f:'Intermedio: comparar dos hipótesis ya proporcionadas y seleccionar datos discriminantes en condiciones comparables. Aumenta la carga respecto de identificar una variable aislada, pero no exige formular hipótesis, ejecutar un método instrumental ni conocimiento fuera de CE-03.',
+  h:'Una situación de investigación, una selección de información necesaria y cuatro alternativas mutuamente evaluables: total, ADN, condiciones confundidas o aportes separados. P. 28 identifica la variable pertinente, p. 73 selecciona un dato faltante y p. 74 selecciona una medición apropiada; el reactivo combina esas operaciones sin pedir diseño completo. La carga textual y la selección única son compatibles con Estudio intermedio; no se afirma equivalencia psicométrica.'
+ },
+ 'avanzado-026':{
+  anchors:[{printed_page:72,example:'Práctica 88',operation:'Resolver un caso contextual de cálculo con varios datos y conversión'},{printed_page:74,example:'Práctica 99',operation:'Integrar varios datos para elegir una respuesta conjunta'}],
+  f:'Avanzado relativo: recuperar 72−24=48, trasladar la igualdad medida a B y obtener 60−48=12; integrar resultados para descartar una explicación. P. 72 demuestra cálculo contextual de más de una operación y p. 74 integración de condiciones. El modelo aditivo está enseñado en CE-03; no se requiere química de ATP adicional. No se infiere nivel oficial ni calibración empírica.',
+  h_hold:'Persiste una brecha específica de forma: p. 72 pregunta por una sola cantidad y p. 74 por una selección conceptual conjunta. El enunciado del sucesor pide explícitamente conclusión cuantitativa y afirmación a descartar. Falta demostrar la fidelidad de esa demanda compuesta o reformularla en una sola decisión, sin borrar la evidencia F suficiente.'
+ }
+};
 export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs()}={}){
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
@@ -224,16 +245,21 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
   const assessed=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ev],...extra});
   const parity=observedParity.get(id),ui=observedH.get(id).criterion;assert.ok(parity&&ui);
   const evidence={...parity.evidence,pc:parity.pc,pf:parity.pf};
-  const depthGap=parity.pf.status==='FORM_DEPTH_REVIEW',decision=adjudications[suffix];assert.ok(decision&&decision.pc&&decision.g);assert.equal(Boolean(decision.pf),!depthGap);
+  const depthGap=parity.pf.status==='FORM_DEPTH_REVIEW',decision=adjudications[suffix],reassessed=depthAdjudications[suffix];assert.ok(decision&&decision.pc&&decision.g);assert.equal(Boolean(decision.pf),!depthGap);assert.equal(Boolean(reassessed),depthGap);
+  const depthEvidence=reassessed?{...ev,authority:'ASSISTED_PHUMA_FORM_DEPTH_CONTRAST_NO_PASS',source_ref:parity.pf.source.name,source_sha256:parity.pf.source.sha256,anchors:reassessed.anchors.map(a=>({...a,physical_page:a.printed_page+1})),qualitative_only:true}:null;
+  const fReason=reassessed?.f??(!depthGap?depth+' Calibración cualitativa, no empírica.':null);
+  const hReason=reassessed?.h??decision.pf;
+  const fEvidence=depthEvidence?[ev,evidence,depthEvidence]:[ev,evidence];
+  const hEvidence=depthEvidence?[...ui.evidence,evidence,depthEvidence,ev]:[...ui.evidence,evidence,ev];
   const g=observedG.get(id);assert.ok(g&&g.evidence.some(e=>e.authority==='ASSISTED_PAIR_REVIEW_ONLY'));
   const criteria={A:assessed('Currículo inspeccionado: '+curriculum+' '+decision.pc,{evidence:[ev,evidence]}),
    B:assessed(reason,{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_ASSISTED_DISCIPLINARY_REASONING',distractors}),
    C:assessed(why.join(' ')),
    D:assessed('Se contrastaron las cuatro opciones exactas con los datos del estímulo; la opción sustentada es única.'),
    E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
-   F:depthGap?{status:'PARTIAL',score:null,reason:depth+' La profundidad evaluativa requiere contraste adicional: '+parity.pf.comparison,evidence:[ev,evidence]}:assessed(depth+' Calibración cualitativa, no empírica.',{evidence:[ev,evidence]}),
+   F:fReason?assessed(fReason,{evidence:fEvidence}):{status:'PARTIAL',score:null,reason:depth+' La profundidad evaluativa requiere contraste adicional: '+parity.pf.comparison,evidence:fEvidence},
    G:assessed(decision.g+' Se conserva el cribado de 697 pares y el contraste material exacto; la decisión se funda en la diferencia de operación y finalidad, no en huella distinta ni en cero señales.',{evidence:[...g.evidence,ev]}),
-   H:depthGap?{status:'PARTIAL',score:null,reason:ui.reason+' PF '+parity.pf.status+': '+parity.pf.comparison+' No inferir paridad evaluativa completa de una prueba de interfaz.',evidence:[...ui.evidence,evidence]}:assessed(ui.reason+' '+decision.pf,{evidence:[...ui.evidence,evidence,ev]})};
+   H:hReason?assessed(ui.reason+' '+hReason,{evidence:hEvidence}):{status:'PARTIAL',score:null,reason:ui.reason+' '+(reassessed?.h_hold??parity.pf.comparison)+' No inferir paridad evaluativa completa de una prueba de interfaz.',evidence:hEvidence}};
 
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
