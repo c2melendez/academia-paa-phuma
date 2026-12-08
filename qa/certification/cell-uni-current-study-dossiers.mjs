@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {digest,fingerprint} from './incremental-index.mjs';
-import {projectCellUniCoverageRepairs} from './cell-uni-coverage-repairs.mjs';
+import {projectCellUniCoverageRepairs,projectCellUniSingleDecisionRepair} from './cell-uni-coverage-repairs.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
 const source='qa/certification/cell-uni-current-study-dossiers.mjs';
 const sourceHash=createHash('sha256').update(readFileSync(new URL('../../'+source,import.meta.url))).digest('hex');
@@ -271,4 +271,75 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
  });
  assert.deepEqual(records.map(x=>x.id).sort(),[...expected.keys()].sort());
  return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:records.filter(q=>q.pending.includes('G')).length,submission_ready:records.filter(q=>q.decision==='SUBMIT_NATIVE_ADJUDICATION').length,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,browser_H_compatible:[...observedH.values()].filter(x=>x.current).length,current_PC_candidate_support:observedParity.size,current_PF_analogue:[...observedParity.values()].filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,current_PF_depth_review:[...observedParity.values()].filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,new_pass:0},publication_authorized:false};
+}
+
+ 
+// v1.11: reuse compatible decisions and adjudicate only the changed identity.
+// Observations transcribed from successful GitHub jobs, with artifact metadata;
+// they are not public-route receipts and cannot by themselves create PASS.
+const singleHash='805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9';
+const singlePredecessor='6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848';
+const singleId='adm-estudio-celula-avanzado-026';
+const singleCheckout='42bc99dcd8b2bed6431c0da2f29604f059a56e6f';
+const singlePlay='9edbb4d3add1921b70774e7c05deae72de5a45e2';
+const singleH={id:singleId,content_hash:singleHash,level:'avanzado',bank_role:'estudio',correct_path:true,distractor_path:true,all_option_paths:[3,0,1,2],fixture_only:true,semantic_status:'REVIEW',new_pass:0,checkout:singleCheckout,run:47994961510,job:147235979267,conclusion:'success',artifact:16138648185,artifact_digest:'sha256:60265eb86b5ac6e2dc0c252ac52de95bde8c99e37bec7d71225dbaebfd322ef7'};
+const singleG={id:singleId,hash:singleHash,predecessor_hash:singlePredecessor,compared:698,individual_play_peers:450,signals:[],decision:'REVIEW_MATERIAL',new_pass:0,checkout:singleCheckout,play_checkout:singlePlay,run:47994961514,job:147235979445,conclusion:'success',artifact:16138736745,artifact_digest:'sha256:41b5eb0a92f0d706328c104a92721e5e197c7d0be4d60300fb4ee8639e57714d'};
+const singlePins={
+ 'qa/certification/cell-uni-coverage-repairs.mjs':'1eabf67b60b1e9c64337f56fd97c49e1872e764d',
+ 'scripts/audit-cell-uni-current-browser.mjs':'96c2f77decab713c9ad257fabd83deac228c2ff5',
+ 'scripts/adm-uni-successors-bilateral.mjs':'b013ab04b907696721e3dbfcdaa23881abac8804',
+ '.github/workflows/adm-cell-uni-current-h.yml':'2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430',
+ '.github/workflows/adm-uni-successor-bilateral.yml':'1b7f828520843c2157b668b68b661bcdacf5a79f'
+};
+export function reviewSingleDecisionCellStudy({projection=projectCellUniSingleDecisionRepair(),h=structuredClone(singleH),g=structuredClone(singleG),reader=read}={}){
+ const canonical=projectCellUniSingleDecisionRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(by.size,168);assert.equal(projection.rows.length,168);
+ for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale single-decision dossier '+q.id);
+ assert.deepEqual(h,singleH,'altered executed H observation');assert.deepEqual(g,singleG,'altered executed G observation');
+ for(const [p,pin] of Object.entries(singlePins))assert.equal(blob(reader(p)),pin,'stale single-decision witness '+p);
+ const q=by.get(singleId),c=canonical.single_decision_changes[0];
+ assert.equal(c.content_hash,singleHash);assert.equal(c.predecessor_hash,singlePredecessor);assert.equal(digest(q),singleHash);
+ const m=/A produce (\d+) unidades en total, (\d+) de otras vías; B produce (\d+) unidades en total\. Una medición independiente confirma igual aporte mitocondrial en ambos\. ¿Cuántas unidades de ATP aportan las otras vías en el cultivo B\?$/.exec(q.prompt);
+ assert.ok(m&&q.anchorPrintedPage===7&&q.bankRole==='estudio'&&q.level==='avanzado'&&q.objective==='CE-03');
+ const [a,x,b]=m.slice(1).map(Number),mito=a-x,other=b-mito;assert.equal(other,12);
+ const values=q.options.map(o=>{const v=/^(\d+) unidades$/.exec(o);assert.ok(v);return Number(v[1])});
+ assert.equal(new Set(values).size,4);assert.equal(values.filter(v=>v===other).length,1);assert.equal(values[q.correct],other);assert.equal(h.all_option_paths[0],q.correct);
+ assert.deepEqual([...h.all_option_paths].sort(),[0,1,2,3]);assert.deepEqual(values.filter(v=>v!==other).sort((a,b)=>a-b),[x,b-x,mito].sort((a,b)=>a-b));
+ const wrongReasons=new Map([[x,'Conservar las otras vías en 24 contradice la igualdad mitocondrial y los totales distintos.'],[b-x,'Restar 24 a B presupone el aporte no mitocondrial de A, no el dato medido común.'],[mito,'48 es el aporte mitocondrial, no el residual solicitado.']]);
+ const distractors=values.flatMap((v,index)=>v===other?[]:[{index,reason:wrongReasons.get(v)}]);
+ assert.ok(q.explanation.includes('72 − 24 = 48')&&q.explanation.includes('60 − 48 = 12'));
+ assert.equal(Object.keys(q.optionExplanations).length,4);assert.ok(distractors.every(d=>d.reason&&q.optionExplanations[d.index]?.trim()));
+ const ev={source_ref:source,source_sha256:sourceHash,content_hash:singleHash,check_hash:fingerprint(q),authority:'ASSISTED_CURRENT_STUDY_REVIEW_NO_PASS'};
+ const guide={...ev,source_ref:'GUIA-PRE-U-UNAH-2026.pdf',source_sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',anchors:[{printed_page:7,physical_page:8,operation:'Estructuras y funciones celulares'},{printed_page:72,physical_page:73,example:'Práctica 88',operation:'Cálculo contextual de una cantidad con varios datos y cuatro alternativas'}],qualitative_only:true};
+ const bridge={...ev,source_ref:'src/components/review/LearningBridge.tsx',source_git_blob:'19fed3cbc622dc4f85101d62651e911b07509b7a',repository:'c2melendez/desafio-gramatical',checkout:singlePlay,node:'CE-03',procedure:'ATP total = suma de dos aportes; recuperar el otro por resta. Ejemplo 31−9=22; igualdad medida permite trasladar valor.'};
+ const transfer={...ev,source_ref:'src/components/review/CellReviewR4.tsx',source_git_blob:'fc56057901ccf76d466d8118f476b9a168765c9b',repository:'c2melendez/desafio-gramatical',checkout:singlePlay,node:'CE-T6-R4',procedure:'Reconstruye 54−16=38 y 42−26=16 antes/después. El reactivo nuevo usa cultivos con aporte mitocondrial común medido y solicita un solo residual.'};
+ const screen={...g,content_hash:singleHash,source_ref:'scripts/adm-uni-successors-bilateral.mjs',source_git_blob:singlePins['scripts/adm-uni-successors-bilateral.mjs'],authority:'SCREEN_ONLY_NO_PASS'};
+ const ui={...h,source_ref:'scripts/audit-cell-uni-current-browser.mjs',source_git_blob:singlePins['scripts/audit-cell-uni-current-browser.mjs'],authority:'EXECUTED_FIXTURE_H_NO_PASS'};
+ const p=by.get('adm-estudio-celula-intermedio-034'),p2=by.get('adm-estudio-celula-intermedio-048');
+ assert.equal(digest(p),'d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018');
+ assert.equal(digest(p2),'fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735');
+ assert.match(p.prompt,/fracción citosólica sigue produciendo ATP/);assert.match(p2.prompt,/¿Qué mediciones permitirían distinguir ambas explicaciones/);
+ const peer=(v,reason)=>({...ev,peer_id:v.id,peer_content_hash:digest(v),reason,authority:'ASSISTED_PAIR_REVIEW_ONLY'});
+ const assessed=(reason,evidence=[ev],extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence,...extra});
+ const criteria={
+  A:assessed('CE-03 y CE-T6-R4 enseñan suma de aportes y resta del conocido; el dato común se da en el enunciado. No se requiere mecanismo molecular.',[ev,guide,bridge,transfer]),
+  B:assessed('Desde los datos visibles: '+a+'−'+x+'='+mito+'; '+b+'−'+mito+'='+other+'. Cuatro valores distintos y una sola clave.',[ev],{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_VISIBLE_INTEGER_RECONSTRUCTION',distractors}),
+  C:assessed(distractors.map(x=>x.reason).join(' ')),
+  D:assessed('Dos aportes, mismo intervalo, igualdad mitocondrial medida y una sola cantidad solicitada. No se deduce una vía ni causa específica.'),
+  E:assessed('Se explican ambas restas y por qué los otros tres valores no representan el residual pedido.',[ev,ui]),
+  F:assessed('Avanzado relativo: reconstruir un dato no explícito, trasladarlo por igualdad observada y resolver un segundo balance. P. 72 práctica 88 permite cálculo contextual de varios pasos sin exigir un formato compuesto ni conocimientos externos.',[ev,guide,bridge,transfer]),
+  G:assessed('Consolidación cuantitativa útil en Estudio avanzado: transfiere una contribución común entre cultivos, a diferencia del antes/después de Repaso; no selecciona una medición faltante ni extrapola fracciones. Se revisaron 698 pares y la operación de los dos comparadores, no se concede G por cero señales.',[ev,screen,transfer,peer(p,'Fracciones y límites de extrapolación, no reconstrucción numérica.'),peer(p2,'Elegir mediciones todavía faltantes, no usar una igualdad ya medida.')]),
+  H:assessed('Una decisión de cantidad, cuatro alternativas, carga contextual y cálculo encadenado como práctica 88 p. 72. Navegador compilado aislado verificó las cuatro respuestas y feedback; no acredita selector público ni equivalencia psicométrica.',[ev,guide,ui])
+ };
+ const dossier={id:q.id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},content_hash:singleHash,criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
+ const historical=reviewCurrentCellStudy(),records=historical.records.map(d=>{
+  if(d.id===q.id)return {...dossier,...decideNativeDossier(dossier)};
+  assert.equal(d.content_hash,digest(by.get(d.id)));assert.equal(d.pending.length,0);
+  // The peer of 048 changed, although 048 itself did not. Refresh only G.
+  if(d.id!==p2.id)return d;
+  const gOld=d.criteria.G,updated={...d,criteria:{...d.criteria,G:{...gOld,reason:gOld.reason+' Contraste actualizado: avanzado-026 pide solo un residual con igualdad ya medida; intermedio-048 solicita seleccionar las mediciones discriminantes. La relación material permanece distinta.',evidence:[...gOld.evidence,{...ev,content_hash:d.content_hash,check_hash:fingerprint(p2),peer_id:q.id,peer_content_hash:singleHash,authority:'ASSISTED_PAIR_REVIEW_ONLY',reason:'Medición faltante frente a cálculo con dato común explícito.',screen_run:g.run,screen_job:g.job}]}}};
+  return {...updated,...decideNativeDossier(updated)};
+ });
+ assert.equal(records.length,6);assert.ok(records.every(d=>d.pending.length===0&&d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&d.semantic_status==='REVIEW'&&d.new_pass===0));
+ return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,submission_ready:6,unchanged_payloads:5,changed_payloads:1,renewed_peer_G:1,new_pass:0},publication_authorized:false};
 }
