@@ -172,6 +172,38 @@ export function recoverCurrentStudyV111({projection=projectCellUniCoverageRepair
   return {...x,evidence:{source_ref:v111Path,source_sha256:sha(bytes),content_hash:x.content_hash,run:r.run,job:r.job,checkout:r.checkout,play_checkout:r.play_checkout,artifact:r.artifact,artifact_digest:r.artifact_digest,authority:r.authority}};
  });
 }
+// Assisted adjudication of the actual six payloads, not a new gate or ledger.
+// Shared guide anchors and existing receipts are retained; the reasons below
+// distinguish the concrete operations and the closest practice/assessment peers.
+const adjudications={
+  "basico-023": {
+    "pc": "El puente CE-03 enseña explícitamente incorporación de azúcares a proteínas existentes y diferencia fabricación, modificación y clasificación. El reactivo entrega que la proteína existe y el cambio químico observado; no necesita bioquímica de la glicosilación. CE-R2-APP-4 y el recorrido ribosoma–RER–Golgi–vesícula permiten transferir la distinción.",
+    "g": "La observación de incorporación de azúcar identifica modificación, no el organelo por destino. Los pares de ruta-proteina piden nombrar estructura o etapa de transporte; el reservado básico-004 pide ordenar/seleccionar destinos. El cambio de decisión es material; reconocer una función a partir de una observación breve es consolidación legítima en básico.",
+    "pf": "Guía impresa 27 ejemplo 1 y 71 pregunta 81: observación breve seguida de selección de mecanismo/función con cuatro proposiciones, una compatible con el dato y distractores de procesos diferentes. No exige reconstrucción de ruta, visual ni conocimiento molecular. Carga menor pertinente al básico."
+  },
+  "intermedio-001": {
+    "pc": "CE-01 enseña crecimiento como tamaño y proliferación como número, y CE-R2-APP-0 distingue ambas variables; CE-T1 exige linaje observado. El estímulo proporciona seguimiento y los recuentos 20 y 40, por lo que basta contrastar tamaño y número sin identificar fases de división.",
+    "g": "La actividad guiada CE-R2-APP-0 conserva número y compara dos dibujos; aquí dos cultivos con seguimiento, dos variables y recuentos diferentes permiten elegir una interpretación conjunta. El intermedio-005 trata procedencia no observada; el criterio no se resuelve solo con identificar linaje. No comparte la respuesta reservada ni reproduce el estímulo guiado.",
+    "pf": "Guía impresa 27 ejemplo 1 y 28 ejemplo 2: interpretar observación experimental y elegir conclusión apoyada por variable relevante entre cuatro alternativas. Dos registros breves, una conclusión conjunta; los distractores confunden tamaño y recuento, sin pedir cálculo complejo ni diseño experimental. Carga relativa intermedia."
+  },
+  "intermedio-002": {
+    "pc": "CE-01 enseña dependencia de función tisular respecto de actividad, no solo cantidad o disposición; CE-04 define tejido muscular y contracción; CE-R2-APP-1 trabaja pérdida funcional con estructura conservada. El ensayo aporta recuperación reversible, número y organización constantes; basta relacionar los datos, sin inferir mecanismo de coordinación.",
+    "g": "CE-R2-APP-1 pregunta por postulado ante pérdida de transporte y forma conservada. Este reactivo presenta contracción y fuerza, intervención reversible y control del número y organización; la decisión es qué relación respalda recuperación conjunta, no nombrar el postulado. Intermedio-001 compara recuento y volumen, no actividad funcional. Consolidación con transferencia legítima.",
+    "pf": "Guía impresa 27 ejemplo 1 y 71 pregunta 81: situación experimental breve y elección de explicación biológica respaldada. Cuatro conclusiones excluyentes; se descartan pérdida de células, suficiencia de célula aislada y garantía estructural. La recuperación añade evidencia pero no exige diseñar ensayo ni explicar fisiología muscular especializada."
+  },
+  "intermedio-034": {
+    "pc": "CE-03 enseña citosol/glucólisis, respiración mitocondrial, fracción e inhibidor y límite de cuantificación en célula intacta; CE-R2-APP-5 muestra dos contribuciones. La inhibición selectiva se proporciona, no exige cadena molecular ni protocolo de separación.",
+    "g": "CE-R2-APP-5 reconoce dos fuentes de ATP en fracciones; el sucesor añade inhibición selectiva y límite de extrapolación a célula intacta. Intermedio-048 pregunta qué medición falta, no qué conclusión permite una intervención ya realizada. Se conserva función diagnóstica diferenciada."
+  },
+  "intermedio-048": {
+    "pc": "CE-03 enseña que ATP total no localiza el defecto, comparar cada aporte antes/después en condiciones equivalentes, y CE-T3 distingue contribución mitocondrial de total. El enunciado proporciona las dos hipótesis; elegir medidas separadas es transferencia sin diseñar un método bioquímico.",
+    "g": "Avanzado disociar-energia pregunta si un total permite identificar compartimento; este sucesor exige elegir las dos mediciones discriminantes antes/después, con condiciones comparables. No repite la predicción de una vía bloqueada ni el balance de avanzado-026. La respuesta añade una operación diagnóstica."
+  },
+  "avanzado-026": {
+    "pc": "CE-03 enseña modelo aditivo de dos contribuciones y recuperación por resta; CE-T6-R4 reconstruye aportes antes/después. La igualdad de aporte mitocondrial se entrega como medición, y solo requiere dos restas y trasladar igualdad, sin conocimiento de ruta específica.",
+    "g": "CE-T6-R4 proporciona un aporte distinto en cada tiempo y pide dos restas. Aquí los dos cultivos comparten una contribución medida igual y el estudiante debe trasladar el valor recuperado, calcular el resto y descartar una hipótesis. No es una permuta de números del modelo anterior. El intermedio-034 es cualitativo y limita extrapolación de fracciones."
+  }
+};
 export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs()}={}){
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
@@ -192,19 +224,20 @@ export function reviewCurrentCellStudy({projection=projectCellUniCoverageRepairs
   const assessed=(reason,extra={})=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ev],...extra});
   const parity=observedParity.get(id),ui=observedH.get(id).criterion;assert.ok(parity&&ui);
   const evidence={...parity.evidence,pc:parity.pc,pf:parity.pf};
-  const depthGap=parity.pf.status==='FORM_DEPTH_REVIEW';
-  const criteria={A:{status:'PARTIAL',score:null,reason:'Currículo inspeccionado: '+curriculum+' PC candidata: '+parity.pc.procedure+'; requiere adjudicación del fundamento y transferencia, no solo la asociación técnica.',evidence:[ev,evidence]},
+  const depthGap=parity.pf.status==='FORM_DEPTH_REVIEW',decision=adjudications[suffix];assert.ok(decision&&decision.pc&&decision.g);assert.equal(Boolean(decision.pf),!depthGap);
+  const g=observedG.get(id);assert.ok(g&&g.evidence.some(e=>e.authority==='ASSISTED_PAIR_REVIEW_ONLY'));
+  const criteria={A:assessed('Currículo inspeccionado: '+curriculum+' '+decision.pc,{evidence:[ev,evidence]}),
    B:assessed(reason,{oracle_status:'VERIFIED',oracle_kind:'INDEPENDENT_ASSISTED_DISCIPLINARY_REASONING',distractors}),
    C:assessed(why.join(' ')),
    D:assessed('Se contrastaron las cuatro opciones exactas con los datos del estímulo; la opción sustentada es única.'),
    E:assessed('Cada distractor dispone de razón propia y explicación común; la ejecución visible se comprueba en H.'),
    F:depthGap?{status:'PARTIAL',score:null,reason:depth+' La profundidad evaluativa requiere contraste adicional: '+parity.pf.comparison,evidence:[ev,evidence]}:assessed(depth+' Calibración cualitativa, no empírica.',{evidence:[ev,evidence]}),
-   G:observedG.get(id),
-   H:{status:'PARTIAL',score:null,reason:ui.reason+' PF '+parity.pf.status+': '+parity.pf.comparison+' No inferir paridad evaluativa completa de una prueba de interfaz.',evidence:[...ui.evidence,evidence]}};
+   G:assessed(decision.g+' Se conserva el cribado de 697 pares y el contraste material exacto; la decisión se funda en la diferencia de operación y finalidad, no en huella distinta ni en cero señales.',{evidence:[...g.evidence,ev]}),
+   H:depthGap?{status:'PARTIAL',score:null,reason:ui.reason+' PF '+parity.pf.status+': '+parity.pf.comparison+' No inferir paridad evaluativa completa de una prueba de interfaz.',evidence:[...ui.evidence,evidence]}:assessed(ui.reason+' '+decision.pf,{evidence:[...ui.evidence,evidence,ev]})};
 
   const dossier={id,bank_role:q.bankRole,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level},content_hash:digest(q),criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
   return {...dossier,...decideNativeDossier(dossier)};
  });
  assert.deepEqual(records.map(x=>x.id).sort(),[...expected.keys()].sort());
- return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:6,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,browser_H_compatible:[...observedH.values()].filter(x=>x.current).length,current_PC_candidate_support:observedParity.size,current_PF_analogue:[...observedParity.values()].filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,current_PF_depth_review:[...observedParity.values()].filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,new_pass:0},publication_authorized:false};
+ return {authority:'CELL_UNI_CURRENT_STUDY_ASSISTED_DOSSIERS_NO_PASS',records,summary:{ids:6,complete_A_F:records.filter(q=>!q.pending.some(k=>'ABCDEF'.includes(k))).length,partial_A_F:records.filter(q=>q.pending.some(k=>'ABCDEF'.includes(k))).length,full_G_pending:records.filter(q=>q.pending.includes('G')).length,submission_ready:records.filter(q=>q.decision==='SUBMIT_NATIVE_ADJUDICATION').length,current_H_pending:records.filter(q=>q.pending.includes('H')).length,current_H_compatible:records.filter(q=>!q.pending.includes('H')).length,browser_H_compatible:[...observedH.values()].filter(x=>x.current).length,current_PC_candidate_support:observedParity.size,current_PF_analogue:[...observedParity.values()].filter(x=>x.pf.status==='FORM_ANALOGUE_REVIEW').length,current_PF_depth_review:[...observedParity.values()].filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,new_pass:0},publication_authorized:false};
 }
