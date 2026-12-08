@@ -54,3 +54,34 @@ test('current parity evidence is exact, never treated as admission, and rejects 
  }
  const projection=structuredClone(projectCellUniCoverageRepairs());projection.rows[0].prompt+=' alterado';assert.throws(()=>recoverCurrentStudyV111({projection}),/stale v1.11 parity identity/);
 });
+
+test('v1.11 repairs the single remaining compound question without modifying 167 other identities',async()=>{
+ const {projectCellUniSingleDecisionRepair}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const before=projectCellUniCoverageRepairs(),after=projectCellUniSingleDecisionRepair();
+ const old=new Map(before.rows.map(q=>[q.id,q])),changed=after.rows.filter(q=>digest(q)!==digest(old.get(q.id)));
+ assert.equal(changed.length,1);
+ const q=changed[0];assert.equal(q.id,'adm-estudio-celula-avanzado-026');assert.equal(q.bankRole,'estudio');assert.equal(q.level,'avanzado');assert.equal(q.objective,'CE-03');
+ assert.equal(q.bankVersion,old.get(q.id).bankVersion+1);
+ assert.equal(q.candidateOnly,true);assert.equal(q.semantic_status,'REVIEW');assert.equal(after.publication_authorized,false);assert.equal(after.new_pass,0);
+ // Independently recover the numbers from the visible stimulus, not the key
+ // or generator data. The one question asks for the residual contribution.
+ const m=/A produce (\d+) unidades en total, (\d+) de otras vías; B produce (\d+) unidades en total\. Una medición independiente confirma igual aporte mitocondrial en ambos\. ¿Cuántas unidades de ATP aportan las otras vías en el cultivo B\?$/.exec(q.prompt);
+ assert.ok(m);const [a,otherA,b]=m.slice(1).map(Number),mito=a-otherA,otherB=b-mito;
+ assert.ok(mito>0&&otherB>0);assert.equal(otherB,12);
+ const values=q.options.map(x=>{const n=/^(\d+) unidades$/.exec(x);assert.ok(n);return Number(n[1]);});
+ assert.equal(new Set(values).size,4);assert.equal(values.filter(x=>x===otherB).length,1);assert.equal(values[q.correct],otherB);
+ assert.deepEqual(values.filter((_,i)=>i!==q.correct).sort((a,b)=>a-b),[otherA,b-otherA,mito].sort((a,b)=>a-b));
+ assert.equal(Object.keys(q.optionExplanations).length,4);
+ for(let i=0;i<4;i++)assert.ok(q.optionExplanations[i].trim());
+ assert.deepEqual(after.single_decision_changes,[{...after.single_decision_changes[0],id:q.id,predecessor_hash:digest(old.get(q.id)),content_hash:digest(q),invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0}]);
+ // Old receipts may not silently certify a changed stimulus. The five
+ // earlier complete dossiers retain their exact original payloads.
+ const historical=reviewCurrentCellStudy();
+ assert.equal(historical.summary.submission_ready,5);
+ for(const d of historical.records.filter(x=>x.pending.length===0))assert.equal(d.content_hash,digest(after.rows.find(x=>x.id===d.id)));
+ assert.throws(()=>reviewCurrentCellStudy({projection:after}),/stale current study dossier/);
+ const stale=structuredClone(before);stale.rows[0].prompt+=' alterado';
+ assert.throws(()=>projectCellUniSingleDecisionRepair({projection:stale}),/stale single-decision repair scope/);
+ console.log('ADM_CELL_V111_SINGLE_DECISION_REPAIR '+JSON.stringify({changed:1,unchanged:167,study:150,exam:18,previous_submission_ready:5,successor_hash:digest(q),new_pass:0}));
+});
