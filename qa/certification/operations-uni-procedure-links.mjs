@@ -564,7 +564,7 @@ function inverseSupport(support){
  return node;
 }
 export function reviewOperationsV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'4ce2b417336f9b337e7903d399d602e42d7d31e3');
+ assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
  assert.equal(bank.length,24);const by=new Map(bank.map(q=>[q.id,q]));assert.equal(by.size,24);
  assert.equal(new Set(support.map(x=>x.id)).size,support.length);
  const records=specs.map(s=>{
@@ -614,7 +614,7 @@ const studyFamilies={
  'avanzado/OP-04':['raices-cociente',57,39,'Raíces exactas y división por fracción no nula.','DIRECT_CALC','Cálculo combinado con carga adicional; no equivalencia psicométrica.']
 };
 export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
- assert.equal(play_checkout,'4ce2b417336f9b337e7903d399d602e42d7d31e3');
+ assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
  assert.equal(bank.length,150);assert.equal(new Set(bank.map(q=>q.id)).size,150);
  assert.equal(new Set(bank.map(q=>q.prompt)).size,150);
  const counts=new Map();
@@ -648,7 +648,7 @@ export function reviewOperationsStudyV111Parity({bank,support,play_checkout}){
 // Native game inventory plus focal *decision* associations; never treat a linked
 // assertion as full-item PC. PF is deliberately not required in Juegos.
 export function reviewOperationsGameV111Parity({games,native,support,play_checkout}){
- assert.equal(play_checkout,'4ce2b417336f9b337e7903d399d602e42d7d31e3');
+ assert.equal(play_checkout,'e1f6b28592aa41865b6beeabc5b267b2b54189f3');
  assert.equal(games.length,450);assert.equal(native.length,450);
  const by=new Map(native.map(q=>[q.id,q.hash]));assert.equal(by.size,450);
  assert.equal(new Set(games.map(q=>q.id)).size,450);
@@ -734,7 +734,23 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
    assert.ok(node&&node.objective_ids.includes('OP-03')&&/^[a-f0-9]{64}$/.test(node.hash),'missing game procedure support '+q.id);
    return {...d,procedure:identity?'Distribuir y comparar coeficiente y constante para todo entero.':'Reunir términos, despejar incógnita y comprobar.',support_hash:node.hash,status:'CANDIDATE_DECISION_SUPPORT_REVIEW'};
   });
-  return {id:q.id,content_hash:q.hash,level:q.level,mode:q.mode,family:q.family,operation:q.operation,decisions,pc:'FULL_ITEM_REVIEW_PENDING',pf:'NOT_APPLICABLE_GAMES',new_pass:0};
+  assert.ok(Array.isArray(q.numeric_decisions));
+  if(q.numeric_decisions.length){assert.equal(q.mode,'clasificar');assert.ok(q.decisions.length<3);assert.ok(q.numeric_decisions.length+q.decisions.length<=3);}
+  assert.equal(new Set(q.numeric_decisions.map(d=>d.index)).size,q.numeric_decisions.length);
+  const numeric_decisions=q.numeric_decisions.map(d=>{
+   assert.equal(d.kind,'NUMERIC_ASSERTION');assert.ok(Number.isInteger(d.index)&&d.index>=0&&d.index<3);
+   assert.match(d.hash,/^[a-f0-9]{64}$/);assert.ok(!decisions.some(x=>x.hash===d.hash),'duplicate decision '+q.id);
+   assert.match(d.review_source_hash,/^[a-f0-9]{64}$/);assert.ok(['OP-01','OP-04'].includes(d.objective));
+   assert.ok(typeof d.procedure==='string'&&d.procedure.length>10);
+   assert.ok(Array.isArray(d.nodes)&&d.nodes.length===3&&new Set(d.nodes).size===3);
+   const allowed=d.objective==='OP-01'?['A2','A3','A11','A12','A13']:['A6','A9','A20'];
+   assert.ok(d.nodes.every(id=>allowed.includes(id)));
+   const nodes=d.nodes.map(id=>{const n=support.find(x=>x.id===id);assert.ok(n&&/^[a-f0-9]{64}$/.test(n.hash),'missing numeric support '+q.id+' '+id);return n;});
+   assert.ok(nodes.every(n=>n.objective_ids.includes(d.objective)),'numeric support objective mismatch '+q.id);
+   return {...d,support_hashes:Object.fromEntries(nodes.map(n=>[n.id,n.hash])),status:'CANDIDATE_DECISION_SUPPORT_REVIEW'};
+  });
+  assert.equal(new Set(numeric_decisions.map(d=>d.hash)).size,numeric_decisions.length);
+  return {id:q.id,content_hash:q.hash,level:q.level,mode:q.mode,family:q.family,operation:q.operation,decisions,numeric_decisions,pc:'FULL_ITEM_REVIEW_PENDING',pf:'NOT_APPLICABLE_GAMES',new_pass:0};
  });
  assert.equal(buckets.size,9);for(const [k,n] of buckets)assert.equal(n,{principiante:30,intermedio:50,avanzado:70}[k.split('/')[0]]);
  const focal=records.filter(q=>q.decisions.length);
@@ -758,6 +774,7 @@ export function reviewOperationsGameV111Parity({games,native,support,play_checko
  const advanced_construction_intermediate=advanced.filter(q=>q.mode==='construir'&&q.decisions.length===2).length;
  const advanced_unmatched_ids=records.filter(q=>q.level==='avanzado'&&q.mode!=='clasificar'&&!q.decisions.length).map(q=>q.id);
  assert.equal(advanced_calculation_ids+advanced_unmatched_ids.length,140);assert.equal(advanced_new_ids+equation_prompts,advanced_calculation_ids);
- const all_classification_decisions_linked=basic_ids+intermediate_ids+rational_classification_ids;
- return {authority:'OPERATIONS_GAME_FOCAL_PC_REVIEW_NO_PASS',inventory:records.length,focal_ids:focal.length,identity_claims,equation_prompts,basic_ids,intermediate_ids,basic_intermediate_claims,all_classification_decisions_linked,calculation_ids,construction_intermediate,calculation_buckets,rational_calculation_ids,rational_construction_intermediate,rational_classification_ids,rational_classification_decisions,all_calculation_buckets,advanced_calculation_ids,advanced_construction_intermediate,advanced_new_ids,advanced_unmatched_ids,unreviewed_ids:records.length-focal.length,full_item_pc:0,pf:'NOT_APPLICABLE_GAMES',records,c09:'REVIEW',new_pass:0};
+ const numeric=records.filter(q=>q.numeric_decisions.length),numeric_ids=numeric.length,numeric_claims=numeric.flatMap(q=>q.numeric_decisions).length,numeric_new_ids=numeric.filter(q=>!q.decisions.length).length,numeric_all_three=numeric.filter(q=>q.numeric_decisions.length+q.decisions.length===3).length;
+ const all_classification_decisions_linked=basic_ids+intermediate_ids+rational_classification_ids+numeric_all_three;
+ return {authority:'OPERATIONS_GAME_FOCAL_PC_REVIEW_NO_PASS',inventory:records.length,focal_ids:focal.length+numeric_new_ids,identity_claims,equation_prompts,basic_ids,intermediate_ids,basic_intermediate_claims,all_classification_decisions_linked,calculation_ids,construction_intermediate,calculation_buckets,rational_calculation_ids,rational_construction_intermediate,rational_classification_ids,rational_classification_decisions,all_calculation_buckets,advanced_calculation_ids,advanced_construction_intermediate,advanced_new_ids,advanced_unmatched_ids,numeric_ids,numeric_claims,numeric_new_ids,numeric_all_three,unreviewed_ids:records.length-focal.length-numeric_new_ids,full_item_pc:0,pf:'NOT_APPLICABLE_GAMES',records,c09:'REVIEW',new_pass:0};
 }
