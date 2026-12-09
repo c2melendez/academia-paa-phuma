@@ -295,6 +295,12 @@ test('v1.11 independently reconstructs both Cell Study decisions from their visi
   assert.throws(()=>reviewVisibleCellV111({...visible,prompt:q.prompt+' dato nuevo'}),/unreviewed stimulus/);
   assert.throws(()=>reviewVisibleCellV111({...visible,options:q.options.map((o,i)=>i===0?'opción no revisada':o)}),/unreviewed alternative/);
   assert.throws(()=>reviewVisibleCellV111({...visible,options:[q.options[0],q.options[0],q.options[2],q.options[3]]}),/invalid visible alternatives/);
+  const missingDistractor=[...q.options];
+  delete missingDistractor[(q.correct+1)%4];
+  assert.throws(()=>reviewVisibleCellV111({...visible,options:missingDistractor}),/invalid visible alternatives/);
+  const wrappedAnswer=[...q.options];
+  wrappedAnswer[q.correct]=Object(q.options[q.correct]);
+  assert.throws(()=>reviewVisibleCellV111({...visible,options:wrappedAnswer}),/invalid visible alternatives/);
   assert.equal(q.semantic_status,'REVIEW');assert.equal(q.candidateOnly,true);
   console.log('ADM_CELL_V111_INDEPENDENT_VISIBLE_ORACLE '+JSON.stringify({id,content_hash:hash,...r,semantic_status:'REVIEW',new_pass:0}));
  }
