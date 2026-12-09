@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPairSync} from 'node:crypto';
+import {prepareTeacherBundle} from '../scripts/export-revision-docente.mjs';
+import {sealTeacherBundle} from '../scripts/seal-revision-docente.mjs';
+import {openTeacherEnvelope} from '../src/revision-docente-envelope.js';
+import {validateTeacherBundle} from '../src/revision-docente.js';
+test('encrypted teacher envelope: all 342 native items, correct revision, reject wrong key and tampering',async()=>{
+ const keys=generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});
+ const other=generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'pem'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});
+ const b={...prepareTeacherBundle(),checkout:'a'.repeat(40)};
+ const e=sealTeacherBundle(b,keys.publicKey);
+ assert.equal(Object.hasOwn(e,'rows'),false);
+ assert.equal(JSON.stringify(e).includes(b.rows[0].id),false);
+ const decoded=validateTeacherBundle(await openTeacherEnvelope(e,keys.privateKey,b.checkout));
+ assert.deepEqual(decoded,b);
+ await assert.rejects(openTeacherEnvelope(e,other.privateKey,b.checkout));
+ await assert.rejects(openTeacherEnvelope(e,keys.privateKey,'b'.repeat(40)));
+ const data=Buffer.from(e.ciphertext,'base64');data[0]^=1;
+ await assert.rejects(openTeacherEnvelope({...e,ciphertext:data.toString('base64')},keys.privateKey,b.checkout));
+ assert.notEqual(sealTeacherBundle(b,keys.publicKey).ciphertext,e.ciphertext);
+});
