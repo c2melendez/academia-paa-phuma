@@ -165,3 +165,12 @@ test('STEM-06 DC: serial splits and item order preserve native priority',()=>{
  assert.throws(()=>currentContinuityCursor(cross),/invalid native item order/);
  assert.deepEqual(currentContinuityCursor(buildBatches(tasks.slice(2),2)).ids,['c']);
 });
+
+test('STEM-06 DC: distinct native groups with equal collation remain valid',()=>{
+ const tasks=[task('a','Célula','COMPLETE_CRITERIA',['B']),
+  {...task('b','Célula','COMPLETE_CRITERIA',['B']),family:'null'}];
+ const plan=buildBatches(tasks,2);
+ assert.equal(plan.batches.length,2);
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
+ assert.equal(currentContinuityCursor(plan).remaining_native_ids,2);
+});

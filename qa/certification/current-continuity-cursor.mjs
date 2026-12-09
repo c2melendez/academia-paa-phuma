@@ -31,7 +31,11 @@ export function currentContinuityCursor(plan,limit=80){
   if(previous){
    const order=compare(previous,batch);
    need(order<=0,'invalid native batch priority order');
-   if(order===0){
+   // Collation can compare different group keys as equal (e.g. null
+   // versus the literal family "null"). Split constraints apply only to
+   // the exact producer group, not to a collation tie.
+   if(isDeepStrictEqual([previous.scope,previous.stage,previous.family,previous.criteria],
+                        [batch.scope,batch.stage,batch.family,batch.criteria])){
     need(previous.items.length===plan.batch_limit,'invalid native batch partition');
     need(previous.items.at(-1).id.localeCompare(batch.items[0]?.id??'')<=0,'invalid native item order');
    }
