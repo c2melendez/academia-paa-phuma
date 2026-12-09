@@ -273,3 +273,30 @@ test('v1.11 repairs only two Cell Study distractor sets and preserves the other 
  const stale=structuredClone(base);stale.rows[0].prompt+=' alterado';
  assert.throws(()=>projectCellV111DistractorRepairs({projection:stale}),/stale distractor repair scope/);
 });
+
+test('v1.11 independently reconstructs both Cell Study decisions from their visible stimuli',async()=>{
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const {reviewVisibleCellV111}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const p=projectCellV111DistractorRepairs();
+ const expected=new Map([
+  ['adm-estudio-celula-intermedio-034','f7e4ce1594423c052e80069440f4ab045b714b7ebaca6870dcf511a86e4b5d29'],
+  ['adm-estudio-celula-intermedio-048','c9452e8d9703254845d4c6e88fdab9bd8a406f1089a50fa45334e25fd90dc4f6']
+ ]);
+ for(const [id,hash] of expected){
+  const q=p.rows.find(r=>r.id===id);assert.ok(q);assert.equal(digest(q),hash);
+  const visible={prompt:q.prompt,options:q.options};
+  const r=reviewVisibleCellV111(visible);
+  assert.equal(r.answer_index,q.correct);assert.equal(r.decisions.filter(d=>d.supported).length,1);
+  assert.equal(r.decisions.filter(d=>!d.supported).length,3);
+  const rotated=[...q.options.slice(1),q.options[0]];
+  assert.equal(rotated[reviewVisibleCellV111({prompt:q.prompt,options:rotated}).answer_index],q.options[r.answer_index]);
+  assert.notEqual(r.answer_index,(q.correct+1)%4);
+  assert.throws(()=>reviewVisibleCellV111({...visible,prompt:q.prompt+' dato nuevo'}),/unreviewed stimulus/);
+  assert.throws(()=>reviewVisibleCellV111({...visible,options:q.options.map((o,i)=>i===0?'opción no revisada':o)}),/unreviewed alternative/);
+  assert.throws(()=>reviewVisibleCellV111({...visible,options:[q.options[0],q.options[0],q.options[2],q.options[3]]}),/invalid visible alternatives/);
+  assert.equal(q.semantic_status,'REVIEW');assert.equal(q.candidateOnly,true);
+  console.log('ADM_CELL_V111_INDEPENDENT_VISIBLE_ORACLE '+JSON.stringify({id,content_hash:hash,...r,semantic_status:'REVIEW',new_pass:0}));
+ }
+ assert.equal(p.publication_authorized,false);assert.equal(p.new_pass,0);
+});
