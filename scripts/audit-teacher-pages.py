@@ -12,15 +12,18 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('342 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('492 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
     page.locator('#review-mode').select_option('individual')
     all_ids = set()
-    for scope in ['Operaciones', 'Célula']:
+    for scope in ['Operaciones', 'Célula', 'Proporciones']:
         page.locator('#scope').select_option(scope)
-        for role in ['estudio', 'simulacro']:
+        if scope == 'Proporciones':
+            expect(page.locator('#role option[value=simulacro]')).to_be_disabled()
+            expect(page.locator('#role')).to_have_value('estudio')
+        for role in (['estudio'] if scope == 'Proporciones' else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
@@ -43,7 +46,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 342
+    assert len(all_ids) == 492
     # Observations contain only the current ID, hash, comment and release identity.
     page.locator('#note').fill('Observación de prueba local')
     page.locator('#save').click()
@@ -56,6 +59,9 @@ with sync_playwright() as p:
     assert output['observations'][0]['id'] in all_ids
     assert re.fullmatch('[a-f0-9]{64}', output['observations'][0]['hash'])
     # Sequential simulator retains delayed feedback; individual mode is not an exam.
+    page.locator('#scope').select_option('Célula')
+    page.locator('#role').select_option('simulacro')
+    page.locator('#level').select_option('avanzado')
     page.locator('#review-mode').select_option('session')
     page.locator('#start').click()
     expect(page.locator('#individual-nav')).to_be_hidden()
@@ -74,4 +80,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print('ADM_TEACHER_BROWSER: 342 unique IDs, 12 strata, direct public review, observations, delayed simulator feedback; no semantic PASS')
+print('ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback; no semantic PASS')

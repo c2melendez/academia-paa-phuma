@@ -9,7 +9,8 @@ import {prepareExclusivePublication} from '../qa/certification/exclusive-operati
 import {projectOperationsV111FormRepairs,repairOperationsV111AdvancedExam} from '../qa/certification/operations-uni-procedure-links.mjs';
 import {projectCellV111DistractorRepairs} from '../qa/certification/cell-v111-distractor-repairs.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
-import {validateTeacherBundle} from '../src/revision-docente.js';
+import {validateTeacherBundle,EXPANDED_TEACHER_PROFILE} from '../src/revision-docente.js';
+import {prepareProportions} from '../qa/certification/proportions-r183-admission.mjs';
 // These are the 19 exact affected identities from executed run 48046532537,
 // job 147409034360. This is a selection for review, not a new A-H decision.
 const affected=new Map([
@@ -101,6 +102,22 @@ export function prepareTeacherBundle(){
  const bundle={schema:'ADM_TEACHER_REVIEW_1',authority:'LOCAL_REVIEW_ONLY_NO_ADMISSION',rows};
  validateTeacherBundle(bundle);
  return bundle;
+}
+// Reuse exact previously reviewed and published native Study payload; never add
+// these rows to the exclusive Simulacro bank or create a new semantic decision.
+export function preparePublicTeacherBundle(){
+ const original=prepareTeacherBundle();
+ const reviewed=prepareProportions().records;
+ assert.equal(reviewed.length,150);
+ const proportions=reviewed.map(r=>{
+  const q=r.live;
+  assert.equal(q.subtopic,'Proporciones');
+  assert.equal(digest(q),r.live_content_hash);
+  assert.equal(r.pending.length,0);
+  assert.equal(r.oracle_status,'VERIFIED');
+  return {id:q.id,hash:r.live_content_hash,subtopic:q.subtopic,role:'estudio',level:q.level,objective:q.objective??q.skill??'Proporciones',prompt:q.prompt,options:q.options,correct:q.correct,explanation:q.explanation,optionExplanations:q.optionExplanations??{},review_status:'REVIEW_DOCENTE'};
+ });
+ return validateTeacherBundle({...original,profile:EXPANDED_TEACHER_PROFILE,rows:[...original.rows,...proportions]});
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const target=process.argv[2];assert.ok(target,'Uso: node scripts/export-revision-docente.mjs ../adm-revision-docente.json');
