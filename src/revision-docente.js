@@ -1,5 +1,4 @@
-// Only the public encrypted envelope and its revision marker may be fetched. No private key, plaintext or observations leave this browser.
-import {openTeacherEnvelope} from './revision-docente-envelope.js';
+// Temporary public teacher review authorized by the owner. Observations stay local; no admission or certification.
 const levels=['basico','intermedio','avanzado'];
 const scopes=['Operaciones','Célula'],roles=['estudio','simulacro'];
 export function validateTeacherBundle(b){
@@ -17,31 +16,29 @@ export function validateTeacherBundle(b){
 }
 export function filterTeacherRows(b,scope,role,level){return b.rows.filter(q=>q.subtopic===scope&&q.role===role&&q.level===level)}
 if(typeof document!=='undefined'){
- const by=id=>document.getElementById(id),file=by('bundle'),scope=by('scope'),role=by('role'),level=by('level'),start=by('start'),status=by('status'),card=by('question'),prompt=by('prompt'),answers=by('answers'),feedback=by('feedback'),next=by('next'),note=by('note'),save=by('save'),download=by('download'),idText=by('identity');
+ const by=id=>document.getElementById(id),scope=by('scope'),role=by('role'),level=by('level'),start=by('start'),status=by('status'),card=by('question'),prompt=by('prompt'),answers=by('answers'),feedback=by('feedback'),next=by('next'),note=by('note'),save=by('save'),download=by('download'),idText=by('identity');
  let bundle=null,rows=[],index=0,choice=null,attempts=[],observations=[],finished=false;
- let loadVersion=0; const keyFile=by('teacher-key');
+ let loadVersion=0; const reload=by('reload-review');
  const reviewMode=by('review-mode'),individualNav=by('individual-nav'),itemId=by('item-id'),previous=by('previous'),retry=by('retry');
  const individual=()=>reviewMode.value==='individual';
  const clear=el=>el.replaceChildren();
  function reset(){rows=[];index=0;choice=null;attempts=[];finished=false;card.hidden=true;individualNav.hidden=true;clear(itemId);note.value='';}
- keyFile.addEventListener('change',async()=>{
-  const version=++loadVersion;bundle=null;reset();start.disabled=true;download.disabled=true;status.textContent='';const f=keyFile.files?.[0];if(!f)return;
+ async function loadPublicReview(){
+  const version=++loadVersion;bundle=null;reset();start.disabled=true;reload.disabled=true;download.disabled=true;status.textContent='Cargando 342 reactivos para revisión docente…';
   try{
-   if(f.size>12000)throw Error('Clave demasiado grande.');
-   const [r,m]=await Promise.all([fetch('../revision-docente-cifrada.json',{cache:'no-store',credentials:'same-origin'}),fetch('../revision-docente.txt',{cache:'no-store',credentials:'same-origin'})]);
-   if(!r.ok||!m.ok)throw Error('El paquete cifrado todavía no está disponible.');
-   const [envelope,checkout,pem]=await Promise.all([r.json(),m.text(),f.text()]);
-   const opened=validateTeacherBundle(await openTeacherEnvelope(envelope,pem,checkout.trim()));
+   const [r,m]=await Promise.all([fetch('../revision-docente-publica.json',{cache:'no-store',credentials:'same-origin'}),fetch('../revision-docente.txt',{cache:'no-store',credentials:'same-origin'})]);
+   if(!r.ok||!m.ok)throw Error('La revisión todavía no está disponible.');
+   const [raw,marker]=await Promise.all([r.json(),m.text()]);
+   const checkout=marker.trim();
+   if(!/^[a-f0-9]{40}$/.test(checkout)||raw.checkout!==checkout||raw.access!=='PUBLIC_TEMPORARY_TEACHER_REVIEW')throw Error('La revisión publicada no coincide. Recarga el portal.');
+   const opened=validateTeacherBundle(raw);
    if(version!==loadVersion)return;
-   bundle=opened;observations=[];download.disabled=true;status.textContent='342 reactivos abiertos localmente · '+opened.checkout.slice(0,12)+'. Selecciona subtema, modalidad y nivel.';start.disabled=false;
-  }catch(e){if(version===loadVersion)status.textContent='No se pudo abrir el paquete cifrado. Comprueba la clave y la revisión publicada.';}
-  finally{if(version===loadVersion)keyFile.value='';}
- });
- file.addEventListener('change',async()=>{
-  const version=++loadVersion;bundle=null;reset();start.disabled=true;download.disabled=true;status.textContent='';const f=file.files?.[0];if(!f)return;
-  try{if(f.size>10000000)throw Error('Archivo demasiado grande.');const opened=validateTeacherBundle(JSON.parse(await f.text()));if(version!==loadVersion)return;bundle=opened;observations=[];download.disabled=true;status.textContent='342 reactivos disponibles localmente. Selecciona subtema, modalidad y nivel.';start.disabled=false;}
-  catch(e){if(version===loadVersion)status.textContent='No se pudo cargar: '+e.message;}
- });
+   bundle=opened;observations=[];status.textContent='342 reactivos disponibles · '+checkout.slice(0,12)+'. Selecciona subtema, modalidad y nivel.';start.disabled=false;
+  }catch(e){if(version===loadVersion)status.textContent='No se pudo cargar la revisión: '+e.message;}
+  finally{if(version===loadVersion)reload.disabled=false;}
+ }
+ reload.addEventListener('click',()=>{if(observations.length&&!confirm('Recargar borra las observaciones no exportadas. ¿Continuar?'))return;loadPublicReview();});
+ loadPublicReview();
  function render(){
   card.hidden=false;const q=rows[index];idText.textContent=(index+1)+' de '+rows.length+' · '+q.id+' · '+q.objective;
   prompt.textContent=q.prompt;clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;

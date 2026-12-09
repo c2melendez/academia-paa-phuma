@@ -1,8 +1,7 @@
-"""Exercise the actual static teacher portal with an ephemeral key, not a production credential."""
+"""Exercise the actual published static artifact without credentials."""
 import json
 import os
 import re
-import sys
 from playwright.sync_api import sync_playwright, expect
 
 base = 'http://127.0.0.1:8766/'
@@ -13,10 +12,10 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#start')).to_be_disabled()
-    page.locator('#teacher-key').set_input_files(sys.argv[1])
-    expect(page.locator('#status')).to_contain_text('342 reactivos abiertos localmente', timeout=20000)
-    expect(page.locator('#teacher-key')).to_have_value('')
+    expect(page.locator('#status')).to_contain_text('342 reactivos disponibles', timeout=20000)
+    expect(page.locator('#start')).to_be_enabled()
+    expect(page.locator('input[type=file]')).to_have_count(0)
+    expect(page.locator('#review-mode')).to_have_value('individual')
     page.locator('#review-mode').select_option('individual')
     all_ids = set()
     for scope in ['Operaciones', 'Célula']:
@@ -68,6 +67,11 @@ with sync_playwright() as p:
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'
+    # Fail closed if CDN or release marker ever points to a different revision.
+    page.route('**/revision-docente.txt', lambda route: route.fulfill(status=200, body='0'*40))
+    page.reload()
+    expect(page.locator('#status')).to_contain_text('La revisión publicada no coincide')
+    expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print('ADM_TEACHER_BROWSER: 342 unique IDs, 12 strata, encrypted local access, observations, delayed simulator feedback; no semantic PASS')
+print('ADM_TEACHER_BROWSER: 342 unique IDs, 12 strata, direct public review, observations, delayed simulator feedback; no semantic PASS')

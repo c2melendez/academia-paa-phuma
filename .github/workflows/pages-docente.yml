@@ -6,7 +6,8 @@ on:
       - 'src/revision-docente*'
       - 'scripts/seal-revision-docente.mjs'
       - 'scripts/revision-docente-public.pem'
-      - 'scripts/teacher-browser-fixture.mjs'
+      - 'scripts/publish-revision-docente-publica.mjs'
+      - 'scripts/export-revision-docente.mjs'
       - 'scripts/audit-teacher-pages.py'
   workflow_dispatch:
   workflow_run:
@@ -53,13 +54,14 @@ jobs:
           npm test
           npm run build
           node scripts/publish-cell-exclusive.mjs
-          node scripts/seal-revision-docente.mjs
+          node scripts/publish-revision-docente-publica.mjs
       - name: Verificar salida pública y registrar revisión
         shell: bash
         run: |
           set -euo pipefail
           test -s dist/index.html
-          test -s dist/revision-docente-cifrada.json
+          test -s dist/revision-docente-publica.json
+          test ! -e dist/revision-docente-cifrada.json
           test ! -e dist/ADM_revision_docente_342.json
           test ! -e dist/revision-docente-public.pem
           for file in cellCandidates.js cellExamDesigns.js cellStudyBasicDesigns.js cellStudyIntermediateDesigns.js cellStudyAdvancedDesigns.js operationsExamCandidates.js; do
@@ -68,20 +70,17 @@ jobs:
           printf '%s\n' "$RELEASE_SHA" > dist/revision-docente.txt
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           touch dist/.nojekyll
-      - name: Verificar acceso docente cifrado e inspección por ID en Chromium
+      - name: Verificar acceso docente directo e inspección por ID en Chromium
         shell: bash
         run: |
           set -euo pipefail
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
-          mkdir -p "$RUNNER_TEMP/teacher-browser/site" "$RUNNER_TEMP/teacher-browser/private"
-          cp -a dist/. "$RUNNER_TEMP/teacher-browser/site/"
-          node scripts/teacher-browser-fixture.mjs "$RUNNER_TEMP/teacher-browser/site" "$RUNNER_TEMP/teacher-browser/private"
-          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/teacher-browser/site" &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist &
           server=$!
-          trap 'kill "$server" || true; rm -rf "$RUNNER_TEMP/teacher-browser"' EXIT
+          trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
-          python3 scripts/audit-teacher-pages.py "$RUNNER_TEMP/teacher-browser/private/ephemeral.pem"
+          python3 scripts/audit-teacher-pages.py
       - name: Preparar artefacto Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
