@@ -12,12 +12,14 @@ import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
-import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
+import {currentContinuityCursor,assertContinuitySnapshot} from '../qa/certification/current-continuity-cursor.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
 import {observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
+const checkoutNow=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const checkout=checkoutNow();
 const audit=auditIdentities(BANK);
 let seed=711;
 const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -33,7 +35,7 @@ for(const {id:level} of LEVELS){
  }
  capacity.push({level,forms,distinctQuestions:history.length,block});
 }
-const report={schema:1,checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+const report={schema:1,checkout,
  status:'BASELINE_REVIEW',...audit,capacity,certificationTransfer:false};
 mkdirSync('reports',{recursive:true});writeFileSync('reports/phuma-pair-baseline.json',JSON.stringify(report,null,2)+'\n');
 console.log('PHUMA_PAIR_BASELINE '+JSON.stringify({checkout:report.checkout,records:audit.records,distinctStimuli:audit.distinctStimuli,duplicateIdGroups:audit.duplicateIds.length,stimulusCollisionGroups:audit.stimulusCollisions.length,structuralReviewGroups:audit.structuralReview.length,capacity,semanticPass:0}));
@@ -52,16 +54,19 @@ writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
 },null,2)+'\n');
 console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,checkout:report.checkout}));
 
-const ledger=JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url),'utf8'));
+const ledgerUrl=new URL('../qa/certification/verified-checks.json',import.meta.url);
+const ledgerBytes=readFileSync(ledgerUrl);
+const ledger=JSON.parse(ledgerBytes.toString('utf8'));
+const snapshot={checkout,dependencies:checkDependencies(),ledger:sha(ledgerBytes)};
+const observeSnapshot=()=>({checkout:checkoutNow(),dependencies:checkDependencies(),ledger:sha(readFileSync(ledgerUrl))});
 if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
-const continuity=buildIndex(BANK,audit,ledger.receipts,checkDependencies());
+const continuity=buildIndex(BANK,audit,ledger.receipts,snapshot.dependencies);
 continuity.checkout=report.checkout;
-continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,checkDependencies());
+continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
 // The index pointer is a historical diagnostic, not the current dispatcher.
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
-console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,native_productive_fronts:continuity.next.native_productive_fronts,native_front_gap:continuity.next.native_front_gap,eligible_writer_fronts:continuity.next.eligible_writer_fronts,new_pass:0}));
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 // Advisory registered-scope observation; historical publication readers remain unchanged.
 continuity.native_segment_observation=observeNativeSegmentsIsolated([
@@ -112,6 +117,10 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  console.log('ADM_R191_NATIVE_PUBLICATION '+JSON.stringify({inventory:liveBank.length,semantic_pass:continuity.macro.published_semantic_pass,by_scope:continuity.published_native_admissions.by_scope}));
  console.log('ADM_R150_NATIVE_PUBLICATION '+JSON.stringify({authority:published.authority,active_inventory:published.inventory,activated:published.activated,semantic_pass:published.semantic_pass}));
 }
+// Do not advertise an actionable pointer before all native projections finish.
+// A moved HEAD, changed ledger or changed check dependency invalidates this observation.
+assertContinuitySnapshot(snapshot,observeSnapshot());
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
+console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,native_productive_fronts:continuity.next.native_productive_fronts,native_front_gap:continuity.next.native_front_gap,eligible_writer_fronts:continuity.next.eligible_writer_fronts,initial_fronts:continuity.next.initial_fronts,deferred_writer_fronts:continuity.next.deferred_writer_fronts,new_pass:0}));
 console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));
 console.log('PHUMA_CERTIFICATION_CONTINUITY '+JSON.stringify({checkout:continuity.checkout,counts:continuity.counts,next:continuity.next}));
