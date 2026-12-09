@@ -3,7 +3,8 @@
 // This returns a reasoning observation, never an admission or semantic PASS.
 export function reviewVisibleCellV111({prompt,options}){
  const require=(ok,msg)=>{if(!ok)throw new Error(msg)};
- require(typeof prompt==='string'&&Array.isArray(options)&&options.length===4&&new Set(options).size===4,'invalid visible alternatives');
+ require(typeof prompt==='string'&&Array.isArray(options)&&options.length===4
+  &&Array.from(options).every(option=>typeof option==='string')&&new Set(options).size===4,'invalid visible alternatives');
  // Deliberately no item ID, generator key, expected answer or explanation as input.
  const fraction=/^En un modelo experimental se separa una preparación celular en una fracción de citosol y otra con mitocondrias intactas\. Ambas producen ATP con los sustratos apropiados\. Un inhibidor específico de la cadena respiratoria detiene la producción medida en la fracción mitocondrial, pero la fracción citosólica sigue produciendo ATP\. ¿Qué conclusión está respaldada directamente por estos resultados\?$/.test(prompt);
  const measurement=/^En un cultivo aerobio, después de un tratamiento disminuye el ATP total\. Se proponen dos explicaciones: menor aporte de la respiración mitocondrial o menor aporte de la glucólisis\. ¿Qué diseño de medición permite distinguir si cambia uno de los aportes o ambos\?$/.test(prompt);
