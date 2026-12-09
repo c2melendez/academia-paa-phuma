@@ -245,7 +245,8 @@ test('v1.11: preserve three screened exam candidates; repair only the advanced d
 
 
 test('v1.11 repairs only two Cell Study distractor sets and preserves the other 166 identities',async()=>{
- const {projectCellUniSingleDecisionRepair,projectCellV111DistractorRepairs}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const {projectCellUniSingleDecisionRepair}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
  const {digest}=await import('../qa/certification/incremental-index.mjs');
  const base=projectCellUniSingleDecisionRepair(),r=projectCellV111DistractorRepairs({projection:base});
  const before=new Map(base.rows.map(q=>[q.id,q]));
