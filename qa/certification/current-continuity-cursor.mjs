@@ -100,3 +100,15 @@ export function currentContinuityCursor(plan,limit=80){
   source:'production_batches.adm_operational.first_wave',
   limitation:'Initial cursor only. One head per independent writer when capacity permits; native order and full batches remain authoritative; recheck current state before writing. Not a stop condition, lock, acceptance or global proposal permission.'};
 }
+
+// Bind the operational receipt to one observed checkout and native evidence input.
+// This detects endpoint drift, not arbitrary worktree mutations or authorization.
+export function assertContinuitySnapshot(expected,observed){
+ for(const v of [expected,observed]){
+  need(v&&typeof v.checkout==='string'&&/^[a-f0-9]{40}$/.test(v.checkout)&&
+   typeof v.dependencies==='string'&&/^[a-f0-9]{64}$/.test(v.dependencies)&&
+   typeof v.ledger==='string'&&/^[a-f0-9]{64}$/.test(v.ledger),'invalid native continuity snapshot');
+ }
+ for(const field of ['checkout','dependencies','ledger'])
+  need(expected[field]===observed[field],'native continuity snapshot changed: '+field);
+}

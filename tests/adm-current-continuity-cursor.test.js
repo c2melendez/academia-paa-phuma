@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildBatches} from '../qa/certification/production-batches.mjs';
-import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
+import {currentContinuityCursor,assertContinuitySnapshot} from '../qa/certification/current-continuity-cursor.mjs';
 const task=(id,sub,stage,criteria)=>({id,hash:'a'.repeat(64),scope:JSON.stringify(['naturales','Biología',sub,'basico']),stage,criteria});
 test('current cursor derives admission priority and independent work from actual native batches, not historical index priorities',()=>{
  const tasks=[task('z','Célula','SUBMIT_NATIVE_ADJUDICATION',[]),task('held','Célula','COMPLETE_CRITERIA',['G']),task('a','Genética','COMPLETE_CRITERIA',['H']),task('b','Tejidos','RESOLVE_BLOCKERS',['G'])];
@@ -209,4 +209,14 @@ test('STEM-06 DC: native productive capacity excludes resolution-only writers an
   assert.throws(()=>currentContinuityCursor(forged),/inconsistent native front capacity/);
  }
  assert.equal(currentContinuityCursor(buildBatches([])).native_productive_fronts,0);
+});
+
+test('STEM-06 DC: native continuity snapshot rejects changed HEAD, dependencies or ledger before receipt',()=>{
+ const snapshot={checkout:'a'.repeat(40),dependencies:'b'.repeat(64),ledger:'c'.repeat(64)};
+ assert.doesNotThrow(()=>assertContinuitySnapshot(snapshot,{...snapshot}));
+ for(const field of Object.keys(snapshot)){
+  const changed={...snapshot,[field]:'d'.repeat(snapshot[field].length)};
+  assert.throws(()=>assertContinuitySnapshot(snapshot,changed),new RegExp('snapshot changed: '+field));
+ }
+ assert.throws(()=>assertContinuitySnapshot(snapshot,{...snapshot,ledger:['c'.repeat(64)]}),/invalid native continuity snapshot/);
 });
