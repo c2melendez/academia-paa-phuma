@@ -174,3 +174,39 @@ test('STEM-06 DC: distinct native groups with equal collation remain valid',()=>
  assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
  assert.equal(currentContinuityCursor(plan).remaining_native_ids,2);
 });
+
+test('STEM-06 DC: collation-equivalent groups cannot reorder native serial work by input permutation',()=>{
+ const tasks=[{...task('a','Célula','COMPLETE_CRITERIA',['B']),family:null},
+  {...task('b','Célula','COMPLETE_CRITERIA',['B']),family:'null'},
+  {...task('c','Célula','COMPLETE_CRITERIA',['B']),family:null}];
+ const plan=buildBatches(tasks,1);
+ assert.deepEqual(plan,buildBatches([...tasks].reverse(),1));
+ assert.deepEqual(currentContinuityCursor(plan).ids,['a']);
+ const forged=structuredClone(plan);
+ forged.batches=[forged.batches[1],forged.batches[2],forged.batches[0]];
+ forged.adm_operational.first_wave=[structuredClone(forged.batches[0])];
+ assert.throws(()=>currentContinuityCursor(forged),/invalid native (batch priority|item) order/);
+});
+test('STEM-06 DC: equivalent Unicode collation does not make distinct IDs depend on input order',()=>{
+ const ids=['e\u0301','é'];
+ assert.equal(ids[0].localeCompare(ids[1]),0);
+ const tasks=ids.map(id=>task(id,'Célula','COMPLETE_CRITERIA',['B']));
+ const plan=buildBatches(tasks,1);
+ assert.deepEqual(plan,buildBatches([...tasks].reverse(),1));
+ assert.deepEqual(currentContinuityCursor(plan).ids,[ids[0]]);
+ const forged=structuredClone(plan);
+ forged.batches.reverse();forged.adm_operational.first_wave=[structuredClone(forged.batches[0])];
+ assert.throws(()=>currentContinuityCursor(forged),/invalid native item order/);
+});
+test('STEM-06 DC: native productive capacity excludes resolution-only writers and rejects inconsistent counters',()=>{
+ const plan=buildBatches([task('a','Célula','COMPLETE_CRITERIA',['B']),task('b','Tejidos','RESOLVE_BLOCKERS',['G']),task('c','Genética','REVALIDATE',['H'])]);
+ const cursor=currentContinuityCursor(plan);
+ assert.equal(cursor.eligible_writer_fronts,3);
+ assert.equal(cursor.native_productive_fronts,1);assert.equal(cursor.native_front_gap,4);
+ assert.deepEqual(cursor.ids,['a','b','c']);
+ for(const [field,bad] of [['eligible_fronts',3],['front_gap',0],['front_target',6],['revision','unknown'],['ordinary_moments',1]]){
+  const forged=structuredClone(plan);forged.adm_operational[field]=bad;
+  assert.throws(()=>currentContinuityCursor(forged),/inconsistent native front capacity/);
+ }
+ assert.equal(currentContinuityCursor(buildBatches([])).native_productive_fronts,0);
+});

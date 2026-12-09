@@ -61,7 +61,7 @@ continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK
 // The index pointer is a historical diagnostic, not the current dispatcher.
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
-console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,new_pass:0}));
+console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,native_productive_fronts:continuity.next.native_productive_fronts,native_front_gap:continuity.next.native_front_gap,eligible_writer_fronts:continuity.next.eligible_writer_fronts,new_pass:0}));
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 // Advisory registered-scope observation; historical publication readers remain unchanged.
 continuity.native_segment_observation=observeNativeSegmentsIsolated([

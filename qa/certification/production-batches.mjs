@@ -4,6 +4,9 @@ import {digest} from './incremental-index.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
+// Total order: locale collation may equate distinct group keys or IDs.
+const textOrder=(a,b)=>a.localeCompare(b)||(a<b?-1:a>b?1:0);
+const familyOrder=(a,b)=>String(a).localeCompare(String(b))||(a===b?0:a===null?-1:b===null?1:textOrder(a,b));
 const stages=['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR','RESOLVE_CONFLICT','RESOLVE_BLOCKERS','REVALIDATE','RECONCILE_CANDIDATE'];
 // Each ID has one active task. A batch shares a work operation, not a score.
 // An explicit family label is a scheduling hint only, never acceptance evidence.
@@ -21,9 +24,9 @@ export function buildBatches(tasks,limit=450){
   if(!groups.has(key))groups.set(key,{scope:t.scope,stage:t.stage,family,criteria:[...t.criteria].sort(),items:[]});
   groups.get(key).items.push({id:t.id,content_sha256:t.hash});
  }
- const ordered=[...groups.values()].sort((a,b)=>stages.indexOf(a.stage)-stages.indexOf(b.stage)||a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||a.criteria.join('').localeCompare(b.criteria.join('')));
+ const ordered=[...groups.values()].sort((a,b)=>stages.indexOf(a.stage)-stages.indexOf(b.stage)||textOrder(a.scope,b.scope)||familyOrder(a.family,b.family)||textOrder(a.criteria.join(''),b.criteria.join('')));
  const batches=ordered.flatMap(g=>{
-  g.items.sort((a,b)=>a.id.localeCompare(b.id));
+  g.items.sort((a,b)=>textOrder(a.id,b.id));
   const out=[];for(let i=0;i<g.items.length;i+=limit)out.push({...g,items:g.items.slice(i,i+limit)});
   return out;
  });
