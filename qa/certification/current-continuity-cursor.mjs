@@ -11,7 +11,14 @@ export function currentContinuityCursor(plan,limit=80){
  const stages=['SUBMIT_NATIVE_ADJUDICATION','COMPLETE_CRITERIA','REPAIR','RESOLVE_CONFLICT','RESOLVE_BLOCKERS','REVALIDATE','RECONCILE_CANDIDATE'];
  need(Number.isSafeInteger(plan.batch_limit)&&plan.batch_limit>0&&plan.batch_limit<=450,'invalid native batch limit');
  need(Number.isSafeInteger(plan.unique_ids)&&plan.unique_ids>=0,'invalid native cursor inventory');
+ // Native precedence is part of the producer contract, not just a property
+ // of the supplied writer partition. A self-consistent reordered plan must
+ // not conceal an admission or another earlier batch in a serial lane.
+ const compare=(a,b)=>stages.indexOf(a.stage)-stages.indexOf(b.stage)||
+  a.scope.localeCompare(b.scope)||String(a.family).localeCompare(String(b.family))||
+  a.criteria.join('').localeCompare(b.criteria.join(''));
  const all=new Map();
+ let previous=null;
  for(const batch of plan.batches){
   need(batch&&Array.isArray(batch.items)&&batch.items.length>0&&batch.items.length<=plan.batch_limit,'invalid native batch');
   need(stages.includes(batch.stage)&&Array.isArray(batch.criteria)&&
@@ -20,10 +27,27 @@ export function currentContinuityCursor(plan,limit=80){
    (batch.stage!=='COMPLETE_CRITERIA'||batch.criteria.length>0)&&
    (batch.stage!=='SUBMIT_NATIVE_ADJUDICATION'||batch.criteria.length===0),'invalid native batch criteria/stage');
   need(batch.family===null||(typeof batch.family==='string'&&!!batch.family.trim()),'invalid native batch family');
+  need(typeof batch.scope==='string'&&batch.scope.length>0,'invalid native writer scope');
+  if(previous){
+   const order=compare(previous,batch);
+   need(order<=0,'invalid native batch priority order');
+   // Collation can compare different group keys as equal (e.g. null
+   // versus the literal family "null"). Split constraints apply only to
+   // the exact producer group, not to a collation tie.
+   if(isDeepStrictEqual([previous.scope,previous.stage,previous.family,previous.criteria],
+                        [batch.scope,batch.stage,batch.family,batch.criteria])){
+    need(previous.items.length===plan.batch_limit,'invalid native batch partition');
+    need(previous.items.at(-1).id.localeCompare(batch.items[0]?.id??'')<=0,'invalid native item order');
+   }
+  }
+  let priorId=null;
   for(const row of batch.items){
    need(typeof row.id==='string'&&row.id&&!all.has(row.id)&&typeof row.content_sha256==='string'&&/^[a-f0-9]{64}$/.test(row.content_sha256),'invalid native cursor identity');
+   need(priorId===null||priorId.localeCompare(row.id)<=0,'invalid native item order');
+   priorId=row.id;
    all.set(row.id,batch);
   }
+  previous=batch;
  }
  need(all.size===plan.unique_ids,'incomplete native cursor inventory');
  const admissions=plan.batches.filter(b=>b.stage==='SUBMIT_NATIVE_ADJUDICATION').reduce((n,b)=>n+b.items.length,0);
