@@ -965,3 +965,39 @@ export function reviewOperationsV111LocalVariants({projection,screen}){
  assert.equal(pairs.size,30);assert.equal(records.filter(x=>x.peers.length===4).length,15);
  return {authority:'OPERATIONS_V111_LOCAL_VARIANT_REVIEW_NO_PASS',records,distinct_pairs:pairs.size,screen_only_exam:4,full_G_pending:19,new_pass:0};
 }
+
+
+// Repair only the material defect in the previously screened advanced item.
+// Preserve the predecessor and its evidence; the successor needs fresh review.
+export function repairOperationsV111AdvancedExam({projection}){
+ const id='adm-sim-exam-operaciones-avanzado-05';
+ assert.equal(projection.authority,'OPERATIONS_V111_FORM_REPAIR_CANDIDATE_NO_PASS');
+ assert.equal(projection.rows.length,174);
+ const old=projection.rows.find(q=>q.id===id);
+ assert.ok(old&&old.candidateOnly&&old.semantic_status==='REVIEW');
+ assert.equal(digest(old),'c4a1c15dc9053b3c93bc342605800aba25d58565b022c1fc0b989be09cd07f7f');
+ assert.equal(old.options[old.correct],'238');
+ assert.equal(old.correct,3);
+ // A negative number of added pieces was eliminable without doing the math.
+ // Compare independently sized groups; no new curricular prerequisite.
+ const prompt='Se preparan 14 bandejas de 26 piezas. Se retiran 9 piezas de cada bandeja. Para alcanzar un nuevo total equivalente a 17 bandejas de 28 piezas, ¿cuántas piezas deben agregarse al conjunto?';
+ const parsed=/^Se preparan (\d+) bandejas de (\d+) piezas\. Se retiran (\d+) piezas de cada bandeja\. Para alcanzar un nuevo total equivalente a (\d+) bandejas de (\d+) piezas, ¿cuántas piezas deben agregarse al conjunto\?$/.exec(prompt);
+ assert.ok(parsed);
+ const [count,initial,remove,targetCount,target]=parsed.slice(1).map(Number);
+ const current=count*(initial-remove),desired=targetCount*target,answer=desired-current;
+ const options=[desired-count*initial,desired,targetCount*(target-(initial-remove)),answer].map(String);
+ assert.equal(new Set(options).size,4);
+ assert.ok(options.every(v=>Number.isSafeInteger(Number(v))&&Number(v)>0));
+ assert.equal(options[old.correct],old.options[old.correct]);
+ const explanation='Quedan '+count+' × ('+initial+' − '+remove+') = '+current+' piezas. La meta es '+targetCount+' × '+target+' = '+desired+'. Faltan '+desired+' − '+current+' = '+answer+' piezas.';
+ const optionExplanations={
+  0:'Restaste el total inicial, sin descontar las piezas retiradas. '+explanation,
+  1:'Calculaste el total deseado, no las piezas que faltan. '+explanation,
+  2:'Usaste la cantidad de bandejas de la meta también para el total actual. '+explanation,
+  3:explanation
+ };
+ const candidate={...old,prompt,options,explanation,wrongExplanation:explanation,optionExplanations,bankVersion:old.bankVersion+1};
+ const hash=digest(candidate);
+ assert.notEqual(hash,digest(old));
+ return {rows:projection.rows.map(q=>q.id===id?candidate:q),change:{id,predecessor_hash:digest(old),content_hash:hash,reason:'Distractor negativo eliminable por unidad física; dos totales con distinto número de bandejas requieren modelación y resta, sin añadir conocimientos ajenos a OP-03.',invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0},publication_authorized:false,new_pass:0};
+}
