@@ -31,7 +31,7 @@ export function reconstructPercentage(prompt){
 }
 export function checkPercentage(q){
  const key=reconstructPercentage(q.prompt);
- if(!Array.isArray(q.options)||q.options.length!==4||q.options.some(v=>typeof v!=='string'||!/^[-]?\d+(?:\.\d+)?$/.test(v)))throw Error('invalid numeric options');
+ if(!Array.isArray(q.options)||q.options.length!==4||Array.from(q.options).some(v=>typeof v!=='string'||!/^[-]?\d+(?:\.\d+)?$/.test(v)))throw Error('invalid numeric options');
  const values=q.options.map(Number);
  if(!values.every(Number.isFinite))throw Error('invalid finite numeric options');
  if(new Set(values).size!==4)throw Error('equivalent options');

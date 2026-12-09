@@ -62,3 +62,16 @@ test('STEM-02 R207: bounded contextual percentages, exact reserve consistency an
  const q=cohort[0],options=[...q.options];options[(q.correct+1)%4]='9'.repeat(400);
  assert.throws(()=>checkPercentage({...q,options}),/finite/);
 });
+
+// A four-slot sparse array is not four visible alternatives; each false option must exist.
+test('R207 rejects missing or non-text alternatives at every position for all 150 candidates',()=>{
+ for(const q of cohort){
+  assert.equal(checkPercentage(q).option_index,q.correct);
+  for(let i=0;i<4;i++){
+   const sparse=[...q.options];delete sparse[i];
+   assert.throws(()=>checkPercentage({...q,options:sparse}),/invalid numeric options/,q.id+' missing '+i);
+   const wrapped=[...q.options];wrapped[i]=Object(q.options[i]);
+   assert.throws(()=>checkPercentage({...q,options:wrapped}),/invalid numeric options/,q.id+' non-text '+i);
+  }
+ }
+});
