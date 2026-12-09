@@ -242,3 +242,34 @@ test('v1.11: preserve three screened exam candidates; repair only the advanced d
  assert.throws(()=>repairOperationsV111AdvancedExam({projection:stale}));
  console.log('ADM_OPERATIONS_V111_EXAM_REPAIR '+JSON.stringify(r.change));
 });
+
+
+test('v1.11 repairs only two Cell Study distractor sets and preserves the other 166 identities',async()=>{
+ const {projectCellUniSingleDecisionRepair}=await import('../qa/certification/cell-uni-coverage-repairs.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const base=projectCellUniSingleDecisionRepair(),r=projectCellV111DistractorRepairs({projection:base});
+ const before=new Map(base.rows.map(q=>[q.id,q]));
+ const changes=r.rows.filter(q=>digest(q)!==digest(before.get(q.id)));
+ assert.deepEqual(changes.map(q=>q.id).sort(),['adm-estudio-celula-intermedio-034','adm-estudio-celula-intermedio-048']);
+ assert.equal(r.rows.length,168);assert.equal(r.new_pass,0);assert.equal(r.publication_authorized,false);
+ const expected={
+  'adm-estudio-celula-intermedio-034':'El citosol produce ATP sin la cadena respiratoria; falta cuantificar los aportes en células intactas.',
+  'adm-estudio-celula-intermedio-048':'Medir ambos aportes antes y después del tratamiento, manteniendo comparables las condiciones.'
+ };
+ for(const q of changes){
+  const old=before.get(q.id),record=r.distractor_changes.find(x=>x.id===q.id);
+  assert.equal(q.correct,old.correct);assert.equal(q.options[q.correct],expected[q.id]);
+  assert.equal(q.options.filter(o=>o===expected[q.id]).length,1);assert.equal(new Set(q.options).size,4);
+  assert.equal(q.prompt.slice(0,q.prompt.lastIndexOf('¿')),old.prompt.slice(0,old.prompt.lastIndexOf('¿')));
+  assert.equal(q.familyId,old.familyId);assert.equal(q.objective,old.objective);
+  assert.equal(q.candidateOnly,true);assert.equal(q.semantic_status,'REVIEW');
+  assert.equal(q.bankVersion,old.bankVersion+1);
+  for(let i=0;i<4;i++)assert.ok(q.optionExplanations[i]&&q.optionExplanations[i].includes(q.explanation));
+  assert.equal(record.predecessor_hash,digest(old));assert.equal(record.content_hash,digest(q));
+  assert.deepEqual(record.invalidated,[...'ABCDEFGH']);
+  console.log('ADM_CELL_V111_DISTRACTOR_REPAIR '+JSON.stringify(record));
+ }
+ const stale=structuredClone(base);stale.rows[0].prompt+=' alterado';
+ assert.throws(()=>projectCellV111DistractorRepairs({projection:stale}),/stale distractor repair scope/);
+});
