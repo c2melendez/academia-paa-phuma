@@ -209,3 +209,36 @@ test('v1.11 adjudicates the actual 30 distinct internal Operations signals by op
  for(const q of r.records)console.log('ADM_OPERATIONS_V111_LOCAL_VARIANT '+JSON.stringify(q));
  console.log('ADM_OPERATIONS_V111_LOCAL_VARIANTS '+JSON.stringify({ids:r.records.length,study:15,distinct_pairs:r.distinct_pairs,screen_only_exam:r.screen_only_exam,full_G_pending:r.full_G_pending,new_pass:0}));
 });
+
+
+test('v1.11: preserve three screened exam candidates; repair only the advanced distractor and verify its new visible demand',async()=>{
+ const {projectOperationsV111FormRepairs,repairOperationsV111AdvancedExam}=await import('../qa/certification/operations-uni-procedure-links.mjs');
+ const {prepareStudyC09Publication}=await import('../qa/certification/operations-study-c09-admission.mjs');
+ const {prepareExclusivePublication}=await import('../qa/certification/exclusive-operations-admission.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const bank=[...prepareStudyC09Publication().bank,...prepareExclusivePublication().bank];
+ const ids=new Set([...bank.filter(q=>q.bankRole==='estudio'&&q.objective==='OP-03').map(q=>q.id),...['basico-06','intermedio-06','avanzado-05','avanzado-06'].map(s=>'adm-sim-exam-operaciones-'+s)]);
+ assert.equal(ids.size,19);
+ const projection=projectOperationsV111FormRepairs({bank,impact:{records:bank.map(q=>({id:q.id,content_hash:digest(q),pending:ids.has(q.id)?['H']:[]}))}});
+ const r=repairOperationsV111AdvancedExam({projection}),before=new Map(projection.rows.map(q=>[q.id,q]));
+ const changed=r.rows.filter(q=>digest(q)!==digest(before.get(q.id)));
+ assert.equal(changed.length,1);assert.equal(changed[0].id,'adm-sim-exam-operaciones-avanzado-05');
+ const q=changed[0];assert.equal(q.options[q.correct],String(17*28-14*(26-9)));
+ assert.deepEqual(q.options,['112','476','187','238']);assert.equal(q.correct,3);
+ assert.ok(q.candidateOnly&&q.semantic_status==='REVIEW');assert.equal(r.new_pass,0);assert.equal(r.publication_authorized,false);
+ assert.deepEqual(r.change.invalidated,[...'ABCDEFGH']);
+ const cases=[
+  ['basico-06',8,'62e8461e1d1a427f1ac379dc45e2a9d27e94d5def6a847c750247b1000e067f0','Descontar inscripción y dividir por precio; básico.'],
+  ['intermedio-06',5,'45ec1af0799e00b390d703132dd968012225d4fb67abe05328d15b644335dfda','Retirar por bolsa, calcular total y reagrupar; intermedio.'],
+  ['avanzado-06',11,'b929d007b4a7a752280af9bf9acb09d4b68b660890a5be482aad37b88be42acf','Reconstruir saldo de piezas, equipos restantes e inscritos; avanzado.']
+ ];
+ for(const [suffix,key,hash,reason] of cases){
+  const item=r.rows.find(q=>q.id==='adm-sim-exam-operaciones-'+suffix);
+  assert.equal(digest(item),hash);assert.equal(item.options[item.correct],String(key));
+  assert.equal(item.options.filter(x=>x===String(key)).length,1);
+  console.log('ADM_OPERATIONS_V111_EXAM_INDIVIDUAL '+JSON.stringify({id:item.id,hash,key,reason,decision:'RETAIN_CANDIDATE_REVIEW',new_pass:0}));
+ }
+ const stale=structuredClone(projection);stale.rows.find(x=>x.id===q.id).prompt+=' alterado';
+ assert.throws(()=>repairOperationsV111AdvancedExam({projection:stale}));
+ console.log('ADM_OPERATIONS_V111_EXAM_REPAIR '+JSON.stringify(r.change));
+});
