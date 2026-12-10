@@ -41,6 +41,7 @@ import {digest,fingerprint} from './incremental-index.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
 import {projectCellV111DistractorRepairs} from './cell-v111-distractor-repairs.mjs';
 import assert from 'node:assert/strict';
+import {createHash} from "node:crypto";
 
 const reviewedCellDecisions=new Map([
  ['adm-estudio-celula-intermedio-034',{
@@ -86,4 +87,52 @@ export function reviewCellV111RepairedDossiers({projection=projectCellV111Distra
   return {...dossier,...decideNativeDossier(dossier)};
  });
  return {authority:'CELL_V111_REPAIRED_PARTIAL_DOSSIERS_NO_PASS',records,publication_authorized:false,new_pass:0};
+}
+
+// Match the repaired decisions to the taught procedure and the closest
+// inspected PHUMA form. This records candidate support, not an admission.
+export function reviewCellV111StudyAlignment({readPlay,dossiers}){
+ const pins={
+  'src/components/review/LearningBridge.tsx':'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
+  'src/components/review/CellReviewR4.tsx':['35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34','a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970'],
+  'qa/certification/PDF/GUIA-PRE-U-UNAH-2026.pdf':'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',
+ };
+ const dependencies={};
+ const files=Object.fromEntries(Object.entries(pins).map(([path,pin])=>{
+  const bytes=readPlay(path);
+  const digest=createHash('sha256').update(bytes).digest('hex');
+  assert.ok([pin].flat().includes(digest),'stale Cell alignment dependency '+path);
+  dependencies[path]=digest;
+  return [path,bytes];
+ }));
+ const bridge=files['src/components/review/LearningBridge.tsx'].toString();
+ const route=files['src/components/review/CellReviewR4.tsx'].toString();
+ assert.ok(route.includes('<LearningBridge objectiveIds={[chapter.id]}/>'));
+ assert.ok(route.includes('visual&&!transfer&&<LearningBridge objectiveIds={task.objectiveIds}/>'));
+ assert.ok(bridge.includes('Compara cada aporte antes y después en condiciones equivalentes.'));
+ assert.ok(bridge.includes('La actividad de una fracción aislada muestra qué proceso puede ocurrir allí, pero no cuantifica su contribución en la célula intacta.'));
+ const observations=new Map([
+  ['adm-estudio-celula-intermedio-034',{
+   support:'En CE-03, Interpretar fracciones celulares distingue actividad aislada y aporte en la célula intacta. El reactivo exige aplicar ese límite a una intervención distinta.',
+   form:{status:'FORM_ANALOGUE_REVIEW',printed_pages:[27,71],physical_pages:[28,72],
+    reason:'Un caso biológico breve presenta una observación y pide escoger la inferencia apoyada entre cuatro opciones. El reactivo discrimina extrapolaciones de las fracciones a la célula completa.'}
+  }],
+  ['adm-estudio-celula-intermedio-048',{
+   support:'CE-03 enseña a comparar cada aporte antes y después en condiciones equivalentes. CE-01 modela el control de las demás condiciones. El reactivo pide escoger las mediciones que separan dos hipótesis.',
+   form:{status:'FORM_DEPTH_REVIEW',printed_pages:[28,71],physical_pages:[29,72],
+    reason:'Las anclas reconocen una variable o relacionan evidencia con hipótesis. El reactivo exige elegir un diseño de medición con dos vías y dos momentos. La forma específica requiere contraste adicional.'}
+  }]
+ ]);
+ const reviewedDossiers=dossiers??reviewCellV111RepairedDossiers();
+ assert.equal(reviewedDossiers.records.length,observations.size);
+ const records=reviewedDossiers.records.map(d=>{
+  const reviewed=reviewedCellDecisions.get(d.id);
+  const observation=observations.get(d.id);
+  assert.ok(reviewed&&observation&&d.content_hash===reviewed.hash,'stale Cell alignment dossier '+d.id);
+  assert.equal(d.criteria.B.oracle_status,'VERIFIED');
+  return {id:d.id,content_hash:d.content_hash,objective:'CE-03',pc:{
+   status:'CANDIDATE_SUPPORT_REVIEW',support:observation.support
+  },pf:observation.form,semantic_status:'REVIEW',new_pass:0};
+ });
+ return {authority:'CURRENT_CELL_STUDY_PC_PF_DIAGNOSTIC_NO_PASS',dependencies,records,c09:'REVIEW',new_pass:0};
 }
