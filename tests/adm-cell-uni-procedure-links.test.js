@@ -306,3 +306,23 @@ test('v1.11 independently reconstructs both Cell Study decisions from their visi
  }
  assert.equal(p.publication_authorized,false);assert.equal(p.new_pass,0);
 });
+
+
+test('Cell current repaired dossiers reuse native gate and retain only independently evidenced B C D E',async()=>{
+ const {reviewCellV111RepairedDossiers}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const p=projectCellV111DistractorRepairs(),r=reviewCellV111RepairedDossiers({projection:p});
+ assert.equal(r.records.length,2);assert.equal(r.new_pass,0);assert.equal(r.publication_authorized,false);
+ for(const d of r.records){
+  assert.deepEqual(Object.keys(d.criteria).sort(),['B','C','D','E']);
+  assert.equal(d.criteria.B.oracle_status,'VERIFIED');assert.equal(d.criteria.B.distractors.length,3);
+  assert.deepEqual(d.pending,['A','F','G','H']);assert.equal(d.decision,'COMPLETE_CRITERIA');
+  assert.equal(d.semantic_status,'REVIEW');assert.equal(d.new_pass,0);
+ }
+ for(const field of ['prompt','optionExplanations']){
+  const mutated=structuredClone(p),q=mutated.rows.find(q=>q.id===r.records[0].id);
+  if(field==='prompt')q.prompt+=' alterado';else q.optionExplanations[0]='retroalimentación no revisada';
+  assert.throws(()=>reviewCellV111RepairedDossiers({projection:mutated}),/stale repaired Cell dossier/);
+ }
+ console.log('ADM_CELL_REPAIRED_DOSSIERS '+JSON.stringify(r.records.map(({id,content_hash,pending,decision})=>({id,content_hash,pending,decision,new_pass:0}))));
+});
