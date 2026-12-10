@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {decideNativeDossier,resolveScopedIdentitySignals} from '../qa/certification/native-dossier-gate.mjs';
+import {decideNativeDossier as decideCurrent} from '../qa/certification/native-dossier-gate-current.mjs';
+import {readNativeAdmissionSegment} from '../qa/certification/native-admission-segment.mjs';
+import {readNativeAdmissionSegment as readCurrentSegment,observeNativeSegments,observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
+// Synthetic negative/positive protocol tests only; no content or admissions for other areas.
+const rubric=()=>Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'QA fixture',evidence:[{fixture:true}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+test('complete evidence qualifies any area for submission; no R128 prefix or fixed family quota',()=>{
+ for(const area of ['matematicas','espanol','naturales','sociales','blandas']){
+  const d={id:'QA-'+area,criteria:rubric()};
+  assert.equal(decideNativeDossier(d).decision,'SUBMIT_NATIVE_ADJUDICATION');assert.equal(decideNativeDossier(d).new_pass,0);
+  assert.deepEqual(decideNativeDossier(d,{staleCriteria:['H']}).pending,['H']);
+  assert.equal(decideNativeDossier(d,{identityHold:true}).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+  d.criteria.B.oracle_status='PARTIAL';assert.deepEqual(decideNativeDossier(d).pending,['B']);
+  d.criteria.C.status='ASSESSED_INSUFFICIENT';assert.equal(decideNativeDossier(d).decision,'REPAIR');
+ }
+});
+test('similarity is not material duplication; exact material collision remains blocking',()=>{
+ const near=[{id:'peer'}],decisions=new Map([['peer',{decision:'DISTINCT_PEDAGOGICAL_STIMULUS',peer_id:'peer',item_hash:'a'.repeat(64),peer_hash:'b'.repeat(64),reason:'QA different task',evidence_ref:'QA only'}]]);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near}).hold,true);
+ const identity={itemHash:'a'.repeat(64),peerHashes:new Map([['peer','b'.repeat(64)]])};
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions,identity).hold,false);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions,{...identity,itemHash:'c'.repeat(64)}).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:['peer'],compound:[],near},decisions,identity).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:['peer'],near},decisions,identity).hold,true);
+ assert.equal(resolveScopedIdentitySignals({exact:[],compound:[],near},decisions).new_pass,0);
+});
+test('native segment is distinct from fixed historical base; no alias or mutable base',()=>{
+ const s=readNativeAdmissionSegment('MAT-ARIT-01','simulacro');assert.equal(s.records.length,24);
+ assert.throws(()=>readNativeAdmissionSegment('../x','simulacro'),/Invalid segment/);
+ assert.throws(()=>readNativeAdmissionSegment('MAT-ARIT-01','simulacro',p=>p.endsWith('verified-checks.json')?Buffer.from('{}'):readFileSync(p)),/Invalid native segment/);
+ const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
+ const base=JSON.parse(readFileSync('qa/certification/verified-checks.json'));const duplicate=structuredClone(s);duplicate.records[0].id=base.semantic_admissions.records[0].id;
+ assert.throws(()=>readNativeAdmissionSegment('MAT-ARIT-01','simulacro',p=>p===path?Buffer.from(JSON.stringify(duplicate)):readFileSync(p)),/Duplicate native admission/);
+});
+
+test('DEP-04: stale negative criterion requests revalidation rather than obsolete repair',()=>{
+ for(const k of 'ABCDEFGH'){
+  const d={id:'QA-stale-'+k,criteria:rubric()};
+  d.criteria[k].status='ASSESSED_INSUFFICIENT';
+  d.criteria[k].score=2;
+  assert.equal(decideCurrent(d).decision,'REPAIR');
+  const stale=decideCurrent(d,{staleCriteria:[k]});
+  assert.deepEqual(stale.pending,[k]);
+  assert.deepEqual(stale.insufficient,[]);
+  assert.equal(stale.decision,'COMPLETE_CRITERIA');
+  assert.equal(stale.semantic_status,'REVIEW');
+  assert.equal(stale.new_pass,0);
+  assert.equal(decideCurrent(d,{identityHold:true,staleCriteria:[k]}).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+ }
+ const d={id:'QA-mixed',criteria:rubric()};
+ d.criteria.C.status=d.criteria.H.status='ASSESSED_INSUFFICIENT';
+ const mixed=decideCurrent(d,{staleCriteria:['H']});
+ assert.deepEqual(mixed.pending,['C','H']);
+ assert.deepEqual(mixed.insufficient,['C']);
+ assert.equal(mixed.decision,'REPAIR');
+});
+test('DEP-04: a non-text reason cannot satisfy any native criterion',()=>{
+ for(const k of 'ABCDEFGH'){
+  for(const reason of [123,true,{},['not an authored reason'],'  ']){
+   const d={id:'QA-reason-'+k,criteria:rubric()};
+   d.criteria[k].reason=reason;
+   const r=decideCurrent(d);
+   assert.deepEqual(r.pending,[k]);
+   assert.equal(r.decision,'COMPLETE_CRITERIA');
+   assert.equal(r.new_pass,0);
+  }
+ }
+});
+
+
+test('STEM-05: native segment reader preserves both reviewed identity contracts and rejects malformed records',()=>{
+ for(const [scope,role] of [['MAT-ARIT-01','estudio'],['MAT-ARIT-01','simulacro'],['NATURALES-01','simulacro']]){
+  const path='qa/certification/evidence/ADM-'+scope+'-'+role+'-native-admissions.json';
+  const valid=readCurrentSegment(scope,role);
+  assert.ok(valid.records.length>0);
+  assert.throws(()=>readCurrentSegment([scope],role),/Invalid segment scope/);
+  for(const mutate of [
+   r=>r.id=null,r=>r.id=' ',r=>r.oracle_status='INCONCLUSIVE',r=>r.decision='PASS_SEMANTIC',
+   r=>{const k=Object.hasOwn(r,'reviewed_visible_hash')?'reviewed_visible_hash':'reviewed_content_hash';r[k]=[r[k]];},
+   r=>{delete r.reviewed_visible_hash;delete r.reviewed_content_hash;}
+  ]){
+   const altered=structuredClone(valid);mutate(altered.records[0]);
+   assert.throws(()=>readCurrentSegment(scope,role,p=>p===path?Buffer.from(JSON.stringify(altered)):readFileSync(p)),/Invalid native segment/);
+  }
+ }
+});
+
+test('STEM-05/07: registered segment observation reconciles existing IDs without granting new admissions',()=>{
+ const registry=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
+ const report=observeNativeSegments(registry);
+ assert.equal(report.distinct_ids,report.segments.reduce((n,s)=>n+s.records,0));
+ assert.equal(report.new_pass,0);
+ assert.throws(()=>observeNativeSegments([...registry,registry[0]]),/Duplicate native segment scope/);
+ const first=readCurrentSegment('MAT-ARIT-01','estudio');
+ const second=readCurrentSegment('MAT-ARIT-01','simulacro');
+ second.records[0].id=first.records[0].id;
+ const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
+ assert.throws(()=>observeNativeSegments(registry,p=>p===path?Buffer.from(JSON.stringify(second)):readFileSync(p)),/Duplicate native admission across registered segments/);
+});
+
+test('STEM-05/06: advisory segment failure preserves siblings without claiming complete union',()=>{
+ const registry=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
+ const path='qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json';
+ const ok=observeNativeSegmentsIsolated(registry);
+ assert.equal(ok.scope_complete,true);assert.equal(ok.distinct_ids,78);assert.equal(ok.new_pass,0);
+ const bad=observeNativeSegmentsIsolated(registry,p=>p===path?Buffer.from('{}'):readFileSync(p));
+ assert.equal(bad.status,'PARTIAL_UNKNOWN');assert.equal(bad.distinct_ids,null);
+ assert.equal(bad.observed_nonconflicting_records,54);assert.equal(bad.segments[1].records,null);
+ assert.equal(bad.new_pass,0);
+ const second=readCurrentSegment('MAT-ARIT-01','simulacro');
+ second.records[0].id=readCurrentSegment('MAT-ARIT-01','estudio').records[0].id;
+ const collision=observeNativeSegmentsIsolated(registry,p=>p===path?Buffer.from(JSON.stringify(second)):readFileSync(p));
+ assert.equal(collision.distinct_ids,null);assert.equal(collision.observed_nonconflicting_records,9);
+ assert.deepEqual(collision.segments.map(x=>x.status),['UNKNOWN','UNKNOWN','OBSERVED']);
+ assert.throws(()=>observeNativeSegmentsIsolated([...registry,registry[0]]),/Duplicate native segment scope/);
+});

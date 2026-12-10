@@ -1,0 +1,133 @@
+{
+  "authority": "EXECUTED_CELL_UNI_CURRENT_STUDY_H_NO_PASS",
+  "run": 47722978002,
+  "job": 146314663959,
+  "head": "13f3081adb7d4e1f7d7e97890230b61b3ea459ce",
+  "checkout": "2f7bf6f202c7c8b9fbf35b126d38c750fd93c13b",
+  "conclusion": "success",
+  "artifact": 16018213471,
+  "artifact_digest": "sha256:42b282c5fcae707380e83c687006611b73928b25775f5a696dd476a048e87b1e",
+  "pins": {
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "content_hash": "d33b8d9e70667c68852e43e5241cd0823150598485d2751316b2b131b04d2018",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "content_hash": "f26f026127cee40923d3ecd6bd66ff044d733f4318f581c0165bc026df02dbfe",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "content_hash": "fed0d44489a9e811960ae7ec22a42d47a31323814bfd2b43a0bb5af2348d6735",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "content_hash": "6316641c87c26d7f5e70d588ef7876f3133cad65e0e388f0755b434dd50a5848",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_option_paths": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "summary": {
+    "ids": 6,
+    "response_paths": 24,
+    "correct": 6,
+    "distractor": 18,
+    "new_pass": 0
+  },
+  "fixture_only": true,
+  "publication_authorized": false,
+  "new_pass": 0
+}

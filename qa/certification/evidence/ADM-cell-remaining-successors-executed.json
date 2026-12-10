@@ -1,0 +1,2384 @@
+{
+  "authority": "EXECUTED_FIFTEEN_CELL_REMAINING_SUCCESSORS_NO_PASS",
+  "head": "0ae630c88fcb5f7a747ec184e80dfcc13a1497df",
+  "checkout": "f15acaacd1a46632e9c0900bbbf0606a3fe78352",
+  "run": 47487013940,
+  "job": 145570887032,
+  "conclusion": "success",
+  "af": [
+    {
+      "id": "adm-estudio-celula-basico-005",
+      "bank_role": "estudio",
+      "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-01: Reconocer dependencia ambiental, no identificar postulado de unidad funcional.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Incorporación y expulsión requieren intercambio con el entorno.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Incorporación y expulsión requieren intercambio con el entorno.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Incorporación y expulsión requieren intercambio con el entorno.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Incorporación y expulsión requieren intercambio con el entorno.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer dependencia ambiental, no identificar postulado de unidad funcional.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+              "check_hash": "eb18a33eef0ebc5fad8e4e845c2bf4c0277a7c529aeb059d9eced02a516fb5d5",
+              "predecessor_hash": "216a48f4b4a170a5713fb18c60fde17ed8660c1481232778c573b9c15a304b1b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-010",
+      "bank_role": "estudio",
+      "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-01: Reconocer escala organismo/célula, no identificar unidad por metabolismo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Una unidad celular puede ser el organismo completo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Una unidad celular puede ser el organismo completo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Una unidad celular puede ser el organismo completo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Una unidad celular puede ser el organismo completo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer escala organismo/célula, no identificar unidad por metabolismo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+              "check_hash": "6215189be4bf74910652bf1b793e4056c5966a6317ed37aa0be6d82c027cfd4c",
+              "predecessor_hash": "377647e46ab8c808baaed54fc2e5cb1b1ea3b7c55612d3723e0507f6ad7b620a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-013",
+      "bank_role": "estudio",
+      "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-02: Relacionar maquinaria compartida con organización nuclear, no nombrar estructura.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Traducción en ambos tipos; núcleo delimitado no es necesario.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Traducción en ambos tipos; núcleo delimitado no es necesario.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Traducción en ambos tipos; núcleo delimitado no es necesario.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Traducción en ambos tipos; núcleo delimitado no es necesario.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Relacionar maquinaria compartida con organización nuclear, no nombrar estructura.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+              "check_hash": "f08a7541a76b63f666c44c3be2695a730bee483814d2b69441f6642c4aa07bbd",
+              "predecessor_hash": "842ef9d79186be00269c9925c82b1ec0ceb9f5ee80f41dfb8e762ec3932ec49a",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-014",
+      "bank_role": "estudio",
+      "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-02: Reconocer extensión del límite en dos organizaciones, no nombrar membrana.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Límite externo de ambos tipos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Límite externo de ambos tipos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Límite externo de ambos tipos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Límite externo de ambos tipos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer extensión del límite en dos organizaciones, no nombrar membrana.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+              "check_hash": "24721acf0484949b9ce579652c4f10f4422005a981f081c2248bdde00be196e3",
+              "predecessor_hash": "4c2a8b460f7ec0b093007d24018e88ba65a04570abe9831e3cc02cd50b05378b",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-033",
+      "bank_role": "estudio",
+      "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Reconocer naturaleza de información nuclear, no identificar el núcleo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El ADN cromosómico conserva información genética.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; El ADN cromosómico conserva información genética.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; El ADN cromosómico conserva información genética.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; El ADN cromosómico conserva información genética.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer naturaleza de información nuclear, no identificar el núcleo.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+              "check_hash": "ced56989c9c39d31d828f96325bd698c5f6f02e374c35b473839eee26c1366c5",
+              "predecessor_hash": "2e11afd2d05d25e34e5d6bffb71d2e25028c1035100d84ed542693747ff23e6c",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-034",
+      "bank_role": "estudio",
+      "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Reconocer categoría del producto de traducción, no nombrar ribosoma.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cadena de aminoácidos unidos por enlaces peptídicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Cadena de aminoácidos unidos por enlaces peptídicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Cadena de aminoácidos unidos por enlaces peptídicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Cadena de aminoácidos unidos por enlaces peptídicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer categoría del producto de traducción, no nombrar ribosoma.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+              "check_hash": "a27d9e59c691b12718db473ad33e5810e8e7ad958436818a9a17af29fc560b07",
+              "predecessor_hash": "f7ba0e8f6cda0d05d59ff6a6e5c1f11aa66f5feef74ff6f6721c1b0ddda99cdd",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-039",
+      "bank_role": "estudio",
+      "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-04: Reconocer fuente energética del proceso, no identificar organelo pigmentado.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Fotosíntesis capta energía luminosa.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Fotosíntesis capta energía luminosa.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Fotosíntesis capta energía luminosa.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Fotosíntesis capta energía luminosa.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer fuente energética del proceso, no identificar organelo pigmentado.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+              "check_hash": "8104d4baeb85c993a1a57637187e47f5015810ad1f21bf155ad86d66021fc023",
+              "predecessor_hash": "c053e94808d9dc3442530c89e9f960795419077ed7aa71bc50f40af6b8f80b90",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-045",
+      "bank_role": "estudio",
+      "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-04: Reconocer funciones conservadas, no asignar modelo por ausencia de cloroplastos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Mitocondrias y membrana permiten esas funciones.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Mitocondrias y membrana permiten esas funciones.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Mitocondrias y membrana permiten esas funciones.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Mitocondrias y membrana permiten esas funciones.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Reconocer funciones conservadas, no asignar modelo por ausencia de cloroplastos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+              "check_hash": "371de835c0f450f69c9da59287cc21482544a0a05f9516ab7fde37045ecc93a8",
+              "predecessor_hash": "f9b3feee6d37c221221c4f5d7d7dbe75a8dde5ace4ad5a9994de6ffcc0bfb522",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-048",
+      "bank_role": "estudio",
+      "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Seleccionar componentes incluidos en una región conocida, no identificar región señalada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Citoplasma contiene estructuras extranucleares y citosol.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Citoplasma contiene estructuras extranucleares y citosol.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Citoplasma contiene estructuras extranucleares y citosol.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Citoplasma contiene estructuras extranucleares y citosol.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Seleccionar componentes incluidos en una región conocida, no identificar región señalada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+              "check_hash": "5cf37d398360dadd6b2b74f05d32721d169bb91f1faa4e7297b141745caa0ce2",
+              "predecessor_hash": "6d7ab3b1ed56eb1c55f5b49a1825c9ccfed80b6e3950ef95060b0df2490e1930",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-049",
+      "bank_role": "estudio",
+      "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Relacionar agua con turgencia, no identificar compartimento acuoso.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Agua vacuolar contribuye a turgencia.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Agua vacuolar contribuye a turgencia.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Agua vacuolar contribuye a turgencia.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Agua vacuolar contribuye a turgencia.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Relacionar agua con turgencia, no identificar compartimento acuoso.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+              "check_hash": "82c993be0ea849211c8e36f598c6620b6c7a5297a9e5a1d942e34ed1f5054508",
+              "predecessor_hash": "1d1d272430f3c325f78f09767ff9d943c2cef04a6ee8d7a5f3945d36c3c26b78",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-050",
+      "bank_role": "estudio",
+      "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Interpretar dirección de intercambio, no nombrar frontera.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Exterior a citosol implica entrada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Exterior a citosol implica entrada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Exterior a citosol implica entrada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Exterior a citosol implica entrada.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "basico: Interpretar dirección de intercambio, no nombrar frontera.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+              "check_hash": "8400bd4d6a13a7a14ef75e377ea21c959b559a901e326f2208aa5017dc8c2e30",
+              "predecessor_hash": "a9071323f80100c0bbf938163cb8eca5ab6bb43b23a313970b45011eca4ac5c2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-040",
+      "bank_role": "estudio",
+      "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-04: Evaluar alcance de dos marcadores de subtipos de organelos, no explicar respiración en raíz.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Una señal de subtipo no excluye otros; Y aporta evidencia positiva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Una señal de subtipo no excluye otros; Y aporta evidencia positiva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Una señal de subtipo no excluye otros; Y aporta evidencia positiva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Una señal de subtipo no excluye otros; Y aporta evidencia positiva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "avanzado: Evaluar alcance de dos marcadores de subtipos de organelos, no explicar respiración en raíz.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+              "check_hash": "06627ef96f7b38df87b8c0d57ceb63411225ea829379160b355e71c7f87424d9",
+              "predecessor_hash": "7cf54039f327b7792b8a5475cec37168b931eb6b4f75d008498b8bea9fa5c741",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-043",
+      "bank_role": "estudio",
+      "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-04: Calcular aporte medio y limitar generalización, no refutar exclusividad mediante inhibición.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "90/30=3; 120/60=2; no universalizar muestras.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; 90/30=3; 120/60=2; no universalizar muestras.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; 90/30=3; 120/60=2; no universalizar muestras.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; 90/30=3; 120/60=2; no universalizar muestras.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "avanzado: Calcular aporte medio y limitar generalización, no refutar exclusividad mediante inhibición.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+              "check_hash": "bb0c00ea18d05c3928d40c3fa59bb759c5d849fec82e53ecb963ce2a23449be5",
+              "predecessor_hash": "59b99d45b6f00b7445ef95da7d9b80246cd8a13dcf4f1736a8a6741d3c46da18",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-048",
+      "bank_role": "estudio",
+      "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Inferir necesidad de un componente mediante tres combinaciones, no distinguir dos efectos mecánicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "La vía exige transportador funcional; solo A lo conserva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; La vía exige transportador funcional; solo A lo conserva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; La vía exige transportador funcional; solo A lo conserva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; La vía exige transportador funcional; solo A lo conserva.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "avanzado: Inferir necesidad de un componente mediante tres combinaciones, no distinguir dos efectos mecánicos.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+              "check_hash": "33f8d696aee53c1cabbf11ba08bdb0a41641389b23f044573e3872279870fb16",
+              "predecessor_hash": "2587fa3d3fee0414f38ca9fb3281a1a437e237ffa2b6475ede0dabb7f3fa2a44",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-050",
+      "bank_role": "estudio",
+      "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Distinguir cohortes temporales y no localizar fallo sin evidencia, no inferir clasificación errónea.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Síntesis conservada y menor llegada no localizan el fallo; A no es B.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternativas contradicen condiciones o categorías; Síntesis conservada y menor llegada no localizan el fallo; A no es B.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Condiciones explícitas y respuesta única; Síntesis conservada y menor llegada no localizan el fallo; A no es B.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Retroalimentación causal por alternativa; Síntesis conservada y menor llegada no localizan el fallo; A no es B.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "avanzado: Distinguir cohortes temporales y no localizar fallo sin evidencia, no inferir clasificación errónea.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Nuevo contraste y comparación material integral.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cuatro rutas de respuesta por observar.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-remaining-pairs.test.js",
+              "source_sha256": "4776b47ed736dc515faf45d653adce242ea444000399fe57cf37e2be32168a0c",
+              "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+              "check_hash": "83fcdb267bb4ee6e8b13b7f444e0ccfff5275dbe64d6d2590ebb584e6fa647cb",
+              "predecessor_hash": "e0cb1229995bd7ff67de7bfff94d0e239c65b093377162542a9260f0f731a331",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "h": [
+    {
+      "id": "adm-estudio-celula-basico-010",
+      "content_hash": "b3f380e7286dc1011720097ff6c62bc8c5118238836b2969d405a846c491ca38",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-005",
+      "content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-014",
+      "content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-013",
+      "content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-033",
+      "content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-034",
+      "content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-039",
+      "content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-045",
+      "content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-048",
+      "content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-049",
+      "content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-basico-050",
+      "content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960",
+      "level": "basico",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-040",
+      "content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-043",
+      "content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-048",
+      "content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-050",
+      "content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "screen": {
+    "study": 150,
+    "exam": 18,
+    "play": 450,
+    "repaso": 37,
+    "reference_rows": 1420,
+    "changed": 15,
+    "whole_signal_ids": 0,
+    "subdecision_signal_ids": 0,
+    "changed_signal_ids": 0,
+    "new_pass": 0
+  },
+  "play_checkout": "416b8a69e3342f549e4a97f24ad3ccbe241c4319",
+  "artifacts": {
+    "h": {
+      "id": 15918683090,
+      "digest": "sha256:47bae8596fb8941eca77afeafd9eef4ebf5ca3d31a7ec1b9456db0011cfe3e43"
+    },
+    "g": {
+      "id": 15917919555,
+      "digest": "sha256:9dcd5e11fd58c03d5a682a4ecceb29e93d09e9da8222eddaa206a8e566964b2f"
+    }
+  },
+  "pins": {
+    "qa/certification/cell-study-remaining-pairs.mjs": "b26d7a5eef6f05a7ae8cf0d97e9925d1304c1d86",
+    "tests/adm-cell-study-remaining-pairs.test.js": "1c457c0fb419873851481e494d8cfe8d47c1b9db",
+    "scripts/audit-cell-study-remaining-pair-browser.mjs": "4343875a5c40b6221f1a0dede3b0e8d045d844e7",
+    "scripts/adm-cell-remaining-pair-live-screen.mjs": "236764a29ff87fc94a138729cafe6692f21c0969",
+    ".github/workflows/adm-r241-cell-remaining-witness.yml": "d76d32d7a1f85d753ead591f6890fb56589bbabc"
+  },
+  "new_pass": 0,
+  "limitations": "Exact individual A-F/H records and screen summary from successful job logs; ZIP digests from GitHub metadata, not independently downloaded. H fixture; G not adjudicated."
+}

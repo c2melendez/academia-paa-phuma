@@ -114,3 +114,20 @@ Los indicadores «Reforzar», «Dominado en práctica» y «Revisar tiempo» se 
 Las métricas registran observaciones nuevas; **no reconstruyen tiempos de intentos anteriores**. En el examen se consolida un intento por pregunta respondida únicamente cuando se entrega el simulacro. La media de tiempo es aproximada, con exclusión de pausas conocidas y límite por respuesta. El porcentaje y el puntaje referencial /1600 del simulacro se conservan sin modificación.
 
 Para prevenir regresiones, la compilación requiere la verificación de sintaxis `npm run check:syntax` y la suite incluye una prueba integrada de los recorridos de estudio, examen y estadísticas. Véase el documento [Métricas locales y protocolo de piloto](docs/metricas-locales-y-piloto-2026.md).
+
+
+## Evaluación didáctica por ocho modelos (ADM-SIM-SCORE-001 v1)
+
+Se conserva el porcentaje exacto y el indicador lineal /1600 anterior. Al entregar se calculan los tres lineales, Rasch 1PL, 3PL con a=1 y c=0.25, 2PL con a variable, y porcentajes académico y total. El criterio interno exige simultáneamente ≥1000 en los seis modelos de puntos y ≥70% en los dos porcentajes. Los modelos lineal_100 y lineal_120 admiten 0, como en la fórmula original y el Python; solo TRI y lineal_200_1600 están acotados a [200,1600]. 70 académicos y 84 totales son necesarios, no siempre suficientes con parámetros diferentes. EAP usa 81 puntos de −4 a 4, prior normal estándar, D=1.702 y escala 900+200θ. 3PL es la variante con azar de referencia, no modelo oficial.
+
+Los niveles de práctica existentes se mapean de forma provisional: básico → fácil (b=-1,a=.8), intermedio → intermedia (0,1), avanzado → difícil (1,1.2). Los extremos muy_facil y muy_dificil pueden declararse con scoringDifficulty solo con revisión curricular; no se inventa una calibración ni se cambia el banco. Parámetros unidos al ítem e independientes de la posición; el banco mixto de referencia se usa solo en el API vectorial y las pruebas de paridad Python. Rasch/3PL usan a=1. Blancas/errores=0; habilidades blandas usan la clave existente como afinidad didáctica, incluida solo en lineal_120 y porcentaje_120. Bajo <50%, Medio 50–74%, Alto ≥75%. Se reporta una brecha aproximada por modelo, no garantía de admisión.
+
+El historial local conserva los valores, umbrales y resultado de los ocho modelos con versión; los intentos antiguos sin respuestas/parametrización suficiente conservan sus cifras originales sin estimar datos faltantes. La sección se muestra solo al finalizar o consultar historial. El build vigente agrega la capa después de las proyecciones históricas R128/R191, sin alterar sus fuentes fijadas; npm run dev sirve la proyección vigente. Este cambio no implementa la separación de bancos de ADM-SIM-EXAM-001 ni adjudica reactivos. El selector legado conserva sus límites hasta esa migración; no se acredita capacidad contractual. No equivale a la escala oficial de UNAH, no predice ingreso por carrera y requiere calibración empírica para uso psicométrico.
+
+La práctica de examen compartida queda identificada explícitamente como provisional. El acceso al Simulacro contractual aparece deshabilitado hasta implementar y demostrar el banco exclusivo y su selector; la práctica anterior y su historial se conservan. No se cuentan intentos legados como formas contractuales.
+
+
+### Operaciones — banco exclusivo candidato
+24 reactivos reservados (8 por nivel, 2 por objetivo OP-01–04), fuera del BANK compartido. Oráculo independiente de estímulo visible y control de cuotas e identidad local; revisión semántica, comparación bilateral, selector y publicación contractual pendientes. No computar candidatos como PASS.
+
+El selector contractual reserva cinco formas por nivel y exige huellas de admisión exactas, roles exclusivos y cuotas por estrato. La prueba de Operaciones usa 24 candidatos reales y 1.776 fixtures explícitos solo para verificar el algoritmo; no acredita capacidad del banco ni publica los candidatos. El build elimina el archivo candidato del directorio público hasta su admisión. La UI contractual permanece deshabilitada.

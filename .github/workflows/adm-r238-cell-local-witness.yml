@@ -1,0 +1,53 @@
+name: ADM R238 local Cell successor witness
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  observe:
+    if: github.head_ref == 'adm/r238-cell-study-local-g'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build production base and install isolated browser
+        run: |
+          node scripts/build-current.mjs
+          npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
+          /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Execute independent A-F and four UI paths of successor
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: |
+          node --test tests/adm-cell-study-local-repair.test.js
+          node scripts/audit-cell-study-local-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-local-study-browser
+          path: reports/adm-cell-local-study-browser.json
+          if-no-files-found: error
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 416b8a69e3342f549e4a97f24ad3ccbe241c4319
+          path: play-reference
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - name: Compare all 168 candidate identities with exact live Play and R2
+        run: |
+          cp scripts/adm-cell-live-play-export.mjs play-reference/scripts/adm-cell-live-play-export.mjs
+          cd play-reference
+          test "$(git rev-parse HEAD)" = 416b8a69e3342f549e4a97f24ad3ccbe241c4319
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-live-play-export.mjs > ../play-cell-local.json
+          cd ..
+          node scripts/adm-cell-local-live-screen.mjs play-cell-local.json cell-local-live-screen.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-local-live-screen
+          path: cell-local-live-screen.json
+          if-no-files-found: error

@@ -1,0 +1,62 @@
+// Execute every alternative in Study and Exam/review for all 150 exact
+// R128 candidates using the existing production UI test. No production activation.
+import {cpSync,mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {spawn} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {BANK} from '../data/questionBank.js';
+import {operationsR128Candidates as cohort} from '../data/operationsR128Candidates.js';
+import {digest} from '../qa/certification/incremental-index.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex'),root=process.cwd();
+const temp=mkdtempSync(join(tmpdir(),'adm-r139-'));
+const source=readFileSync('scripts/audit-adm-r92-browser.mjs','utf8');
+const replace=(s,from,to)=>{assert.equal(s.split(from).length,2,'unexpected source fragment '+from);return s.replace(from,to);};
+const levels=['basico','intermedio','avanzado'];
+assert.equal(cohort.length,150);
+assert.equal(new Set([...BANK,...cohort].map(x=>x.id)).size,BANK.length+150);
+const reports=[],failures=[],queue=[...levels];
+try{
+ for(const name of ['data','src','scripts','index.html','package.json'])cpSync(resolve(root,name),join(temp,name),{recursive:true});
+ const path=join(temp,'data/questionBank.js');
+ let bank=readFileSync(path,'utf8');
+ bank=replace(bank,'export const BANK=[','const PREDECESSOR_BANK=[');
+ bank=replace(bank,'export function coverage(){','export const BANK=[...PREDECESSOR_BANK,...operationsR128Candidates];\nexport function coverage(){');
+ writeFileSync(path,'import {operationsR128Candidates} from "./operationsR128Candidates.js";\n'+bank);
+ let runner=replace(source,"q.editorialRevision==='ADM-R92'","q.candidateOnly===true&&q.id.startsWith('adm-r128-operaciones-')&&q.level===process.env.ADM_R139_LEVEL");
+ runner=replace(runner,'assert.equal(cohort.length,20)','assert.equal(cohort.length,50)');
+ runner=replace(runner,'assert.equal(records.length,20)','assert.equal(records.length,50)');
+ runner=replace(runner,'SIM_R92_H_ID ','ADM_R139_H_ID ');
+ runner=replace(runner,"'reports/adm-r92-browser-h.json'","'reports/adm-r139-'+process.env.ADM_R139_LEVEL+'.json'");
+ runner=replace(runner,'ids:20,study_paths:80,exam_review_paths:80','ids:50,study_paths:200,exam_review_paths:200');
+ writeFileSync(join(temp,'scripts/audit-adm-r139-browser.mjs'),runner);
+ async function worker(){
+  while(queue.length){
+   const level=queue.shift(),port=4180+levels.indexOf(level);
+   try{
+    const result=await new Promise((resolve,reject)=>{
+     const child=spawn(process.execPath,['scripts/audit-adm-r139-browser.mjs'],{cwd:temp,env:{...process.env,PORT:String(port),ADM_R139_LEVEL:level},stdio:'inherit'});
+     child.once('error',reject);child.once('close',(code,signal)=>resolve({code,signal}));
+    });
+    assert.equal(result.code,0,JSON.stringify({level,...result}));
+    const report=JSON.parse(readFileSync(join(temp,'reports/adm-r139-'+level+'.json'),'utf8'));
+    assert.equal(report.checkout,process.env.GITHUB_SHA??null);
+    assert.equal(String(report.run_id),String(process.env.GITHUB_RUN_ID??null));
+    assert.equal(report.records.length,50);
+    const expected=new Map(cohort.filter(q=>q.level===level).map(q=>[q.id,q]));
+    assert.equal(new Set(report.records.map(r=>r.id)).size,50);
+    for(const r of report.records){const q=expected.get(r.id);assert.ok(q);assert.equal(r.content_hash,hash(JSON.stringify(q)));assert.equal(r.study_paths,4);assert.equal(r.exam_review_paths,4);assert.equal(r.semantic_status,'REVIEW');r.canonical_content_hash=digest(q);}
+    reports.push({level,records:report.records});
+   }catch(e){failures.push({level,error:String(e)});}
+  }
+ }
+ // Two bounded workers on one installed browser runtime; each owns its
+ // server port and browser storage. Continue other levels on a local failure.
+ await Promise.all([worker(),worker()]);
+ const records=reports.flatMap(r=>r.records).sort((a,b)=>a.id.localeCompare(b.id));
+ mkdirSync('reports',{recursive:true});
+ writeFileSync('reports/adm-r139-browser-h.json',JSON.stringify({authority:'ISOLATED_CANDIDATE_BROWSER_NO_PASS_NO_ACTIVATION',checkout:process.env.GITHUB_SHA??null,run_id:process.env.GITHUB_RUN_ID??null,source_runner_sha256:hash(source),derived_runner_sha256:hash(runner),records,failures,summary:{ids:records.length,study_paths:records.reduce((n,r)=>n+r.study_paths,0),exam_review_paths:records.reduce((n,r)=>n+r.exam_review_paths,0),new_pass:0},limits:'Exact candidate projection; Chromium DOM and keyboard only, not screen reader or production activation.'},null,2)+'\n');
+ console.log('ADM_R139_SUMMARY '+JSON.stringify({ids:records.length,paths:records.length*8,workers:2,failures,new_pass:0}));
+ assert.deepEqual(failures,[]);assert.equal(records.length,150);assert.equal(new Set(records.map(r=>r.id)).size,150);
+}finally{rmSync(temp,{recursive:true,force:true});}

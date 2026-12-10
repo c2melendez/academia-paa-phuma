@@ -1,0 +1,830 @@
+{
+  "authority": "NATIVE_STUDY_C09_REVIEW_E1_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "repository": "c2melendez/academia-paa-phuma",
+  "checkout": "5ddd2d5cd6f40484c6db16641006f38312b878da",
+  "merge_sha": "a82249d2ba8ed9b267c5cd5cae2c270f0afaec56",
+  "git_blob_dependencies": {
+    "qa/certification/operations-study-coverage-candidates.mjs": "bd4f7d3cf9436a07bd313c670e277395a5cb1dd4",
+    "qa/certification/operations-study-coverage-review.mjs": "6b1b2a5358b849cd865fb535b8aeb2ee1b088338",
+    "qa/certification/operations-study-coverage-oracle.mjs": "f712f90925aff7de19a91c70b49113f44c13e531",
+    "qa/certification/native-dossier-gate.mjs": "c0d21d330514eeae4da1e9c559e5504b2794df6b",
+    "scripts/audit-operations-study-c09-browser.mjs": "8400edd7d92bc63e230c6043ebd7603434ed46c5",
+    "scripts/adm-operations-study-c09-bilateral.mjs": "c4aca6a7426198f145e56abcedb6dce4d5080a23",
+    "scripts/adm-operations-r5-play-export.mjs": "380de29f70fc8d090a9af166ee357be63ac866f8",
+    "scripts/adm-r140-bilateral-g.mjs": "0cef12634c741e71c0b1cb812f5e49ef2c01e698",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "src/certification/freshExam.js": "7a5460bcb2693d281a3e0ee84eaaeae44775e5c8",
+    "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462",
+    "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+    "qa/certification/verified-checks.json": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  },
+  "browser": {
+    "run": 47051952986,
+    "job": 144065819920,
+    "conclusion": "success",
+    "fixture_only": true,
+    "paths": 180,
+    "records": [
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-1",
+        "content_hash": "05b90af2f2d0a396e47612cac5a9e4173812306d0b90758b84b9433c966f608c",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-2",
+        "content_hash": "66a55f2e469a7be96488999fd401608964dfe6556194d1b59abdc604ffb1040b",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-3",
+        "content_hash": "150bbde1a4263afc56b7c32cf0602f4db53270ce0e0b63bacdbee6a93999ca2f",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-4",
+        "content_hash": "e6863aaa2c537a035c231d712a5dfb0e8f36983b29d1e8c93a0a042fba98a98a",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-02-5",
+        "content_hash": "cb555c4423e4bf161644ab3fca208fe10936b0559152f35de1ee6215ffc4c24c",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-1",
+        "content_hash": "613f3d52ef3d3ba79fbd62bb8e6fbdd9bc141e6db7b02bf888c491a6fb895333",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-2",
+        "content_hash": "6b9aaae26429aa87ed16b78d00ef1056849b268ef9e92b16339f196de83d4981",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-3",
+        "content_hash": "e4efe84311016007bba9e7b4dd516b3ba176b6382e92c0ca38e338c0a1d16dd5",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-4",
+        "content_hash": "065dddba6124f8623157d6976e651210465d293d3dbb2f7aeacde13d9af3e34f",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-03-5",
+        "content_hash": "4159879d67f5a141577d25b3f11f02b94279026ccd5a6b894205d2e4d7cf8323",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-1",
+        "content_hash": "0b415a84f638b841c7f787502c62342d5fc50420ff84aa0bb4194411e703043a",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-2",
+        "content_hash": "3f4fc833f71c90374e22eb5072e2a4f71a45d20f2c7c6bf8be2425a96c0417ce",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-3",
+        "content_hash": "cca426d15af05a9dce340de4286d10b9b3150584a077361e153953a5b5ee0284",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-4",
+        "content_hash": "bbb982fdfba6d827c540fba36d9a1060a993c1ab60058f050af34725c0034d0d",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-avanzado-op-04-5",
+        "content_hash": "f15a5883689fdf23d5988585691a905b5ef7db8d1501b13cece7a01a2d5a6ef4",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-1",
+        "content_hash": "69d70d0b3921901506f2be36b29e803cba9dc289495b737d7734d76ab5901be8",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-2",
+        "content_hash": "386648a43730c043ede4ee23b5e182e4a0a1c63a3f7833d321e49595929bd139",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-3",
+        "content_hash": "54be8f65b2060c6d7784661b1da1aa415a23203e96cd8f7d245062e3002d207a",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-4",
+        "content_hash": "8f8695ccc5fa1855479f800bffa13cd8b6b0dfd255fffffb97596eb91887022f",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-02-5",
+        "content_hash": "464b407d3cca9e92757cc3028f07e5fffe0e47b6aea7a2920e5add6565f20cd0",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-1",
+        "content_hash": "2414e845723ace02bd8773c9e8130f32914438f52324bcccf6bb13b08ecf2427",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-2",
+        "content_hash": "606a2f9581c39261ceb85c3e0a87a37022bbc3ad5f054def43ab5ac362d4c644",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-3",
+        "content_hash": "5ee1f55a497bc306fa875f7c675d61c6d709e167bca40fda8c757929fcb32500",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-4",
+        "content_hash": "ab1b9d32ce6bd55fd283910764ebd5066984aa5cc814b53b3c67cbaef74ed4f9",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-03-5",
+        "content_hash": "05bcdb9d19c36cc045a2286c16ae8a6d69592242517125b8c9664d16fadb1d4d",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-1",
+        "content_hash": "a2cd81b838e03e304b17006e59a0e4ef0d224d6d275dc789e380f7b0ac14eefa",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-2",
+        "content_hash": "bdb081aa8d2c7d78bce20f0b12d0fa7e96dca49630cb48a5701a5dc947487719",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-3",
+        "content_hash": "778278f15f362e20d888962c584cab7cb85df3fc0bdf36d1ef45dce50562f285",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-4",
+        "content_hash": "1c006b99768e91ad3207c7b670befe978de2158f3335a40e40545e5194fe1bab",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-basico-op-04-5",
+        "content_hash": "5c4cdbbe76c620e846fd5411925f41631d88616bb828a6b8ee1a6f38f03cdbcb",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-1",
+        "content_hash": "95502a0a64f92f195b76f99db532ecef952255d9b34fb1c9d333bf420e6b37e2",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-2",
+        "content_hash": "42935e0487c568e97498f18f4de244a5cfb3c9aafb6315bf2f21a76ec0d00eae",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-3",
+        "content_hash": "e94e5954e843a41a053271c99caf830ee609838f4c928b30acf87f4c8073cd28",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-4",
+        "content_hash": "04561ed619b158f2113ec4ef296a2609a7b975a37969c7819e0851403ef6ae66",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-02-5",
+        "content_hash": "99486ca69f3b2e70dc5c203f9328bee674a1954ee77a1578a375be52e5c282e5",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-1",
+        "content_hash": "3dd2792a35f99f7503e07b5bc1896d9c7aba0299842c87bb23a64f4359be1a43",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-2",
+        "content_hash": "052628ed488281fa56a22edb5a1b474c35ce85e0567969a2ac312712c45b3b80",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-3",
+        "content_hash": "93e781195342f87afac5144f33955de1fbbeedea791c0e63730911dfcd1175ed",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-4",
+        "content_hash": "5629ef35201cbf078af45e55d9d0086fe62346ac77b30f105c3832b8886636c2",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-03-5",
+        "content_hash": "56fbd6633697dc3ea4338cf323e647fe6c86aa3935af36cc83caaa9d8eb0b359",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-1",
+        "content_hash": "739ab809e02db044056c6abb21a6cf65def951f1046817e969257a4721e32fd1",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-2",
+        "content_hash": "fdc145615cba29f826cbe87a248123079018eb26241205b6137d8d005f456868",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-3",
+        "content_hash": "e6179b696f0aa96a6f1e4f5332effe36e97c7ed089f9092c6d73373da7351a94",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-4",
+        "content_hash": "1e7434945a1649aeb4df2cdfb8dc328f068f357b5bcf59afe9d1db19232a28c4",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      },
+      {
+        "id": "adm-study-op-c09-intermedio-op-04-5",
+        "content_hash": "07ba6ba1677e7d72027dd9f47b4f7165de634606beb3bd63759d7f027fa219a4",
+        "study_paths": 4,
+        "checks": [
+          "visible_prompt",
+          "four_choices",
+          "no_premature_feedback",
+          "keyboard_enter",
+          "text_status",
+          "focus_after_study",
+          "disabled_after_study",
+          "per_option_feedback",
+          "no_third_party_requests"
+        ],
+        "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS"
+      }
+    ]
+  },
+  "validate": {
+    "run": 47051952986,
+    "job": 144065820424,
+    "conclusion": "success",
+    "tests": 192
+  },
+  "bilateral": {
+    "run": 47051953074,
+    "job": 144065819980,
+    "artifact": 15692064379,
+    "artifact_digest": "sha256:3efd8fd4f20cf0676ea8e3029e993afc4a74be7ef5cb0d4fa68a05f7db332b13",
+    "conclusion": "success",
+    "play_checkout": "e839225b0e525dec5263496b4afd9d66e6c99278",
+    "counts": {
+      "candidates": 45,
+      "retained": 105,
+      "exam": 24,
+      "games": 450,
+      "repaso": 46
+    },
+    "summary": {
+      "ids_with_signals": 0,
+      "exact": 0,
+      "compound": 0,
+      "near": 0
+    },
+    "limit": "Exhaustive zero-signal summary from same head as H. Individual G raw rows remain in artifact; no fabricated per-ID logs."
+  },
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "new_pass": 0
+}

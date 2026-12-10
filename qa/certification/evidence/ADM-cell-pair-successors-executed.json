@@ -1,0 +1,985 @@
+{
+  "authority": "EXECUTED_SIX_CELL_PAIR_SUCCESSORS_NO_PASS",
+  "head": "68f42ef46715ba7f6d7d1af15496ec4cd1d54188",
+  "checkout": "1579eae9d5edfde4cbe052327f16169790a31d43",
+  "run": 47480445267,
+  "job": 145549845059,
+  "conclusion": "success",
+  "af": [
+    {
+      "id": "adm-estudio-celula-intermedio-005",
+      "bank_role": "estudio",
+      "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-01: Balance of formation and loss, not inference from final snapshot.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "4*(2-1)-4=0; 12+0=12, despite four divisions.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: 4*(2-1)-4=0; 12+0=12, despite four divisions.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: 4*(2-1)-4=0; 12+0=12, despite four divisions.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: 4*(2-1)-4=0; 12+0=12, despite four divisions.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Balance of formation and loss, not inference from final snapshot.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+              "check_hash": "c12ac182911d9c758088ee73497ba27da818dcc34770cb2072475dc280abf09f",
+              "predecessor_hash": "fca8a3ed0bdf4bb670593b3983bd2b2c16a1a6a7c7c78c16b7ee62a5b6a1623d",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-010",
+      "bank_role": "estudio",
+      "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-01: Spatial migration instead of temporal persistence.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Source mark + permeable passage + no host establishes arrival by transport, not local reproduction.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: Source mark + permeable passage + no host establishes arrival by transport, not local reproduction.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: Source mark + permeable passage + no host establishes arrival by transport, not local reproduction.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: Source mark + permeable passage + no host establishes arrival by transport, not local reproduction.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Spatial migration instead of temporal persistence.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+              "check_hash": "cb28b4fcd6cb5e0f3a70b2c044ac578a51b3f20025ecaa95c3110a65535eba63",
+              "predecessor_hash": "fb727d7616356bd44470a503898e57ccef2b3e6bf4c904953cf3b6a30e14f261",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-015",
+      "bank_role": "estudio",
+      "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-02: Classification invariant under functional perturbation.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "A verified nuclear envelope remains; translation rate does not change organization.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: A verified nuclear envelope remains; translation rate does not change organization.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: A verified nuclear envelope remains; translation rate does not change organization.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: A verified nuclear envelope remains; translation rate does not change organization.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Classification invariant under functional perturbation.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+              "check_hash": "a45658186e8dd17dadd3a59c38878b5ad332a7b7e47cee93f4d16c895984b07e",
+              "predecessor_hash": "b849d92c7b5c7ff660887c05458ad36f769fe2023eb7ad56ed52835740bbd4d6",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-030",
+      "bank_role": "estudio",
+      "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Direction and selectivity under reversed gradients.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "P moves down its initial gradient in either direction; Q lacks a path.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: P moves down its initial gradient in either direction; Q lacks a path.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: P moves down its initial gradient in either direction; Q lacks a path.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: P moves down its initial gradient in either direction; Q lacks a path.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Direction and selectivity under reversed gradients.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+              "check_hash": "ce7cd112b31624d6fbdd4007e6a2bffb1ce3b618223b0e370d7040d692b3c8f9",
+              "predecessor_hash": "ad8f726ca269ca1e9bae2b4283090a0958b21c1d84fd9516efbaf9b90dc5772e",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-040",
+      "bank_role": "estudio",
+      "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-04: Preparation artifact rather than classification by static traits.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Removal of one trait during preparation does not change provenance; plastids remain.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: Removal of one trait during preparation does not change provenance; plastids remain.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: Removal of one trait during preparation does not change provenance; plastids remain.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: Removal of one trait during preparation does not change provenance; plastids remain.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Preparation artifact rather than classification by static traits.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+              "check_hash": "2c6d2f79b63971eba426a8036d0879035589f36a96b288f64e2fd596fa24c290",
+              "predecessor_hash": "68c771bb88aaa74571e5a96e43547a84e3c894a415556470c495b61ff2c90221",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-050",
+      "bank_role": "estudio",
+      "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Compare product sequence rather than amount of synthesis.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Both strings have length 3 and equal multiset; the order differs.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Three alternatives contradict an explicit condition or confuse the causal relation: Both strings have length 3 and equal multiset; the order differs.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conditions and task are explicit; the correct inference is unique: Both strings have length 3 and equal multiset; the order differs.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal explanation and separate reason for each distractor: Both strings have length 3 and equal multiset; the order differs.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Applied conditional inference: Compare product sequence rather than amount of synthesis.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New material and visible comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths not yet reconciled.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-pair-repairs.test.js",
+              "source_sha256": "b43a32cf7c33602b9e662ecee8d40b7235b3536d772f6e4c430617d41c109aaa",
+              "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+              "check_hash": "15e6365e4db0cf52da4ecbee9f76fb958160a19092f4693b5aa2cf687eac9268",
+              "predecessor_hash": "45c58d93870b4918f9094f783de5ba6f7fa6da5c15b209973b2907a944047051",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "h": [
+    {
+      "id": "adm-estudio-celula-intermedio-010",
+      "content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-015",
+      "content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-005",
+      "content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-030",
+      "content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-040",
+      "content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-050",
+      "content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "screen": {
+    "study": 150,
+    "exam": 18,
+    "play": 450,
+    "repaso": 37,
+    "reference_rows": 1420,
+    "changed": 6,
+    "whole_signal_ids": 0,
+    "subdecision_signal_ids": 0,
+    "changed_signal_ids": 0,
+    "new_pass": 0
+  },
+  "play_checkout": "416b8a69e3342f549e4a97f24ad3ccbe241c4319",
+  "identity_sha256": "d8a4a149efb035197686657277bc639927c9985df1a02adc5c8619e50c16b09c",
+  "content_identity_sha256": "9afef1ac17228b935309e951a598588cb0acff395c81dd20979cb02214945355",
+  "artifacts": {
+    "h": {
+      "id": 15916071400,
+      "zip_sha256": "1f4d7d9eec8ba5c7742d111a3335372c44aeed7c6e390e6e0c8d3200db8f1637",
+      "json_sha256": "a1218de835d7817dd5eeeaff27b054ca634133039dc722e68ceed192a8a25755"
+    },
+    "g": {
+      "id": 15916096491,
+      "zip_sha256": "150d1a521809d236270f4e076e04a731c5bab757054a826650b0d5d5b2d4398f",
+      "json_sha256": "cef800f5786bf1c60d8feb477f185b3b8c83b2221591e516904d4a1cff836fff"
+    }
+  },
+  "pins": {
+    "qa/certification/cell-study-pair-repairs.mjs": "0024a621e605faac02764f51e75aa8560dd98ec8",
+    "tests/adm-cell-study-pair-repairs.test.js": "0e7371e76250ae4758239b0617cbc99d3b6b8144",
+    "scripts/audit-cell-study-pair-repair-browser.mjs": "f4d67906a86aeab4f1488833369a38cddbd8f198",
+    "scripts/adm-cell-pair-repair-live-screen.mjs": "e6b251c42069652070089b63b2b2576d519b9db0",
+    ".github/workflows/adm-r239-cell-pair-witness.yml": "f4a3f9976590a5476194a659c383de45f10d793e",
+    "scripts/adm-cell-live-play-export.mjs": "835ebc8afdc97f20fb08b40c284ce69d65e7a734"
+  },
+  "new_pass": 0,
+  "limitations": "Both ZIPs downloaded and verified against GitHub artifact digests; 168 distinct IDs, content and raw hashes; all six H fixture records match A-F logs and changed screen records. No G adjudication or public Study admission."
+}

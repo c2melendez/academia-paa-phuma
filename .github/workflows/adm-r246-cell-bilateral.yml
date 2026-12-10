@@ -1,0 +1,50 @@
+name: ADM R246 exact Cell bilateral R2 and R3 witness
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contrast:
+    if: github.head_ref == 'adm/r246-cell-r2-r3-bilateral'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: d24e1a9e0e5325df8b9a67175496aab544cba144
+          path: play-reference
+          persist-credentials: false
+      - name: Export current public R2 and exact current Play
+        run: |
+          cp scripts/adm-cell-r246-play-export.mjs play-reference/scripts/adm-cell-r246-play-export.mjs
+          cd play-reference
+          test "$(git rev-parse HEAD)" = d24e1a9e0e5325df8b9a67175496aab544cba144
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../cell-r246-r2.json
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: dc4dfbcbcdc981cc692b7cbff581ab1c3c7f3adb
+          path: play-reference
+          persist-credentials: false
+      - name: Export exact R3 candidate without public activation
+        run: |
+          cp scripts/adm-cell-r246-play-export.mjs play-reference/scripts/adm-cell-r246-play-export.mjs
+          cd play-reference
+          test "$(git rev-parse HEAD)" = dc4dfbcbcdc981cc692b7cbff581ab1c3c7f3adb
+          bun install --frozen-lockfile
+          ADM_CELL_NATIVE_R3=1 node --import ./scripts/ts-resolve.mjs scripts/adm-cell-r246-play-export.mjs > ../cell-r246-r3.json
+      - name: Execute complete bidirectional screen
+        run: node scripts/adm-cell-r246-bilateral.mjs cell-r246-r2.json cell-r246-r3.json cell-r246-bilateral.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-r246-bilateral-no-pass
+          path: cell-r246-bilateral.json
+          if-no-files-found: error

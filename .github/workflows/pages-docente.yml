@@ -1,0 +1,112 @@
+name: Revisión docente - GitHub Pages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages-docente.yml'
+      - 'src/revision-docente*'
+      - 'scripts/seal-revision-docente.mjs'
+      - 'scripts/revision-docente-public.pem'
+      - 'scripts/publish-revision-docente-publica.mjs'
+      - 'scripts/export-revision-docente.mjs'
+      - 'scripts/audit-teacher-pages.py'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Validate and build Academia PAA PHUMA']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RELEASE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+concurrency:
+  group: pages-docente-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ env.RELEASE_SHA }}
+      - name: Verificar revisión exacta y CI de main
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pruebas y proyección nativa de publicación
+        run: |
+          npm test
+          npm run build
+          node scripts/publish-cell-exclusive.mjs
+          node scripts/publish-revision-docente-publica.mjs
+      - name: Verificar salida pública y registrar revisión
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -s dist/revision-docente-publica.json
+          test ! -e dist/revision-docente-cifrada.json
+          test ! -e dist/ADM_revision_docente_342.json
+          test ! -e dist/revision-docente-public.pem
+          for file in cellCandidates.js cellExamDesigns.js cellStudyBasicDesigns.js cellStudyIntermediateDesigns.js cellStudyAdvancedDesigns.js operationsExamCandidates.js; do
+            test ! -e "dist/data/$file"
+          done
+          printf '%s\n' "$RELEASE_SHA" > dist/revision-docente.txt
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          touch dist/.nojekyll
+      - name: Verificar acceso docente directo e inspección por ID en Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          python3 scripts/audit-teacher-pages.py
+      - name: Preparar artefacto Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reconfirmar main y CI antes de publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+      - name: Publicar revisión docente
+        id: deployment
+        uses: actions/deploy-pages@v4

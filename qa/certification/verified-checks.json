@@ -254,5 +254,2156 @@
       "evidence_kind": "E1_CI_EXECUTED_NUMERIC_CHECK"
     }
   ],
-  "note": "Observed and reconciled from CI run 46118505409, job 140897572511: successful existing numeric assertions, identical emissions across repeated suite execution. Only B.numeric_unique_key.v1, not A-H or semantic PASS."
+  "note": "Observed and reconciled from CI run 46118505409, job 140897572511: successful existing numeric assertions, identical emissions across repeated suite execution. Only B.numeric_unique_key.v1, not A-H or semantic PASS.",
+  "semantic_admissions": {
+    "schema": 1,
+    "authority": "NATIVE_REVIEWED_ACTIVATION_PENDING_PUBLICATION",
+    "repository": "c2melendez/academia-paa-phuma",
+    "criteria_revision": "7.10",
+    "scope": "MAT-ARIT-01",
+    "source_review": {
+      "head": "4b4cf8b668346bbdb9ac8130f4a838a006fc064f",
+      "run": 46793905742,
+      "job": 143163057423,
+      "conclusion": "success",
+      "merge_sha": "93fce15f69546e30290df0f3c013096a9b0eb065"
+    },
+    "projection": "REMOVE_CANDIDATE_METADATA_ONLY",
+    "records": [
+      {
+        "id": "adm-r128-operaciones-avanzado-0-0",
+        "reviewed_content_hash": "beb5b3cfabe6b7647b649dd6d67d1e95636f8da9a425062eda2d79983cd75fd7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-1",
+        "reviewed_content_hash": "43771aed0bd58903a8e31400a6ee91792fc38d32ef0d8e6cdb2693800d5934fe",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-2",
+        "reviewed_content_hash": "7a5f3a0db4972baf74b9e5965a9c11a1c72cc6199a19e547ac702516f5f404e8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-3",
+        "reviewed_content_hash": "a3c769b5ae33849cc380933115a4635cb8d85d33f06a1fb575769c0a13a4d7b7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-4",
+        "reviewed_content_hash": "4b72238fbb7d819fd33e6971cd885702619a422449c1e39a7d1c9fd3aaa414b4",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-5",
+        "reviewed_content_hash": "0b0042719eac8d15338063627146555b5c6b14b2de59487ba03d72e6a09dcf64",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-6",
+        "reviewed_content_hash": "2d70f549f00ed5693cb2175fcf8368a26d84873c61669347113b4f67c1257b26",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-7",
+        "reviewed_content_hash": "c4a8f1ec165b462e4650ba7b44e526bbccb04edf333a36349c66746cf2eb4cce",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-8",
+        "reviewed_content_hash": "762e39f5ee65fd9b880378c463775ffa65f8f35a8ad042f576826e7fd2b77c91",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-0-9",
+        "reviewed_content_hash": "ff48a0e8c24c780ef82c51f213e0689df8c4d11f694166bf95f33a09aa0178a2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-0",
+        "reviewed_content_hash": "19543e550023459f7ffccf88f30c36704a27afa5fe09928afa25fe4839c98e58",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-1",
+        "reviewed_content_hash": "98e9e08341f795080a95f5a4f9d1ad71b2450d32a9898d3830abf8cbfce26c8c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-2",
+        "reviewed_content_hash": "d60578c1522235ca1cd5441423b4def1754e61caa8a15fc67d6b83d9a51806b5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-3",
+        "reviewed_content_hash": "1f1b2928b87ca9f82967ae74b7458e6d54105749cee0ca3d62eb52f005d7ef40",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-4",
+        "reviewed_content_hash": "e41bdba1e4ea7ee1e23b707a5edf6744b97cb829f1f6d204f5cde7440dd0b1a5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-5",
+        "reviewed_content_hash": "181c39255e160c14aa7b3e1e37278ba197f1c62dda37d58e582bc9e9e12959fb",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-6",
+        "reviewed_content_hash": "7ea1693741907ab8d8d6bcebff41820b7313b54174b2cf4cc58b4fb69e4eb2aa",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-7",
+        "reviewed_content_hash": "05c2cb1e63b84b5062f1c8febb08605f60ae3d4a9f6d8a0a51be8527cd262050",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-8",
+        "reviewed_content_hash": "93674ac97c7192dee15a0dc2d56187c902c4f5bee94c98068c8ace36266598ff",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-1-9",
+        "reviewed_content_hash": "cb4b26cb7e276134ddf34e7079543d175df9845e24a5e690ba3d083fd759befd",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-0",
+        "reviewed_content_hash": "4ddc308207c99d33dfab2831405e0785e08d28b6d866b1f8fb11cedc39043d0a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-1",
+        "reviewed_content_hash": "6a9dcad760d256f3fd632efa272414102350849f3f279ee8061fc5f177337c34",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-2",
+        "reviewed_content_hash": "7592f081d94238e5ad6ced26c1548f7097276a955e0db042db44d00b66b53296",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-3",
+        "reviewed_content_hash": "ac6923a91d2f58e3e6f2085cc717cd28349e3f749a12e98bac10c573ad7a2cdb",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-4",
+        "reviewed_content_hash": "d63cfaa21a9c8d8645ec8f1c45d75028b7c2a2e557adc0eefa28bd84c8481917",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-5",
+        "reviewed_content_hash": "21aec202d2087d0b6890f8654855ded3bf27d39f50d6827ece95befa367d9e91",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-6",
+        "reviewed_content_hash": "fe8b22f80e76d38f10e84b351ff42af9e70cc21d08146baaf82736cd95c5834b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-7",
+        "reviewed_content_hash": "f3a6b8bd2300e14e94c69ebebe35f3568a8db0a681dae809a3ff45fdabae1b5c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-8",
+        "reviewed_content_hash": "9e85cdf34d04ca5be37bb3dea857fb166e8499f244ad5909d6a9802230039425",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-2-9",
+        "reviewed_content_hash": "c99c77ffb8522f7641831008ff8cbbd44dfdfe9823e6048dd7b597fa70012e75",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-0",
+        "reviewed_content_hash": "a84b9b8b519513b8a697eb1b8148726fce60b0aff301a6b0efeae5d4d09561d5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-1",
+        "reviewed_content_hash": "2f03b602d066f93776dce3ea3211f2467618fe26cb18cf2680eaa48e88352d77",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-2",
+        "reviewed_content_hash": "d99ae789730560de2e6f7265c9c518dffad403607e05ea71280fa4fcbf249d01",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-3",
+        "reviewed_content_hash": "591b15e5b8bb94b323b63b7df6b19c126f55b913f902870da0f548aac65a7b6a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-4",
+        "reviewed_content_hash": "bd631f70b852997302f9344afada80da45e965d257b87f0ba2325a22f217809d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-5",
+        "reviewed_content_hash": "7b696445716b83300a20c3cf542f57c6d7651173f0621af49faf5f736f9d0014",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-6",
+        "reviewed_content_hash": "ee3786c673c92c87aa0cf5829fc143e874ba147cefbc1d16da97d14d53bdfa20",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-7",
+        "reviewed_content_hash": "95bcc16ab4a5fa92fe3e7c07e79bb8ce2ad24e3e9549d25ceebf6e6657fa919e",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-8",
+        "reviewed_content_hash": "485d9dd34526fcadab2f7b8345ffe8fcc8a9cfaa347eaa9ba131eb676b74cf4f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-3-9",
+        "reviewed_content_hash": "77ca57cca59df60c361e3940107b3d782e4a354c17bcf6d5a92d01fd19e56f46",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-0",
+        "reviewed_content_hash": "8da58e34bccaf132f3e452ffa399a00346933148aca38501a40be4b6aa357a32",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-1",
+        "reviewed_content_hash": "83c6f9525832f71c4a6511fe8b730173a9313316e792f9723b89d73d76b4602b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-2",
+        "reviewed_content_hash": "452392965e96641ad8f86198d0e46a257d7dff5f37928d53a762d9308aa8bd0a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-3",
+        "reviewed_content_hash": "e073a1f3f6296c9d7fd69d934af4f427d05ba76221ca2a538cdb57bee66e78e4",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-4",
+        "reviewed_content_hash": "6f45f974f49311638a21c515f712e8122292c822ac5ab3004f210e36ccaceea2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-5",
+        "reviewed_content_hash": "673d50ec9da6d4409f78ab32f8270e6005a1d087f535f55cf37b2fd07e3a0f4f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-6",
+        "reviewed_content_hash": "197a97afe14529c49feed0d937fb38bcacdcb06c5e3a1f20bc0714b3545ffc7f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-7",
+        "reviewed_content_hash": "3d8b25588a6c103b49aa1bf4adb0f2450029c17c849596a158cd2819337e7fc8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-8",
+        "reviewed_content_hash": "b4b0e3ec2b9d44cc25377a5109a2b2dcdd0149a38aae32484421b936c83161d3",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-avanzado-4-9",
+        "reviewed_content_hash": "38ef5a2966eb4f21a1ee242af7b54e9f7b5a6b11372eac43103021399a113e04",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-0",
+        "reviewed_content_hash": "fe8e5dd85846cdb9b484836604b61ab630104600dfac7c1c32ac7a448ffd0505",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-1",
+        "reviewed_content_hash": "555cd01395a98c4e094829e6480aa478030e0030eab407c792e3e2e58b5dd82b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-2",
+        "reviewed_content_hash": "fc85d92d2cc234b6a7321cc0e4224fe78cca69d93be0cbfebdb2780ee2b2ccd9",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-3",
+        "reviewed_content_hash": "45161a7d95a1240b0b2c49eaa45eb5bd977c32f8ab0f02d4ff0d07426dc2631b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-4",
+        "reviewed_content_hash": "8b44acc4b7130867574b3b07324cf78d9f2911068828d0816e7eb3f8aa8fc0b5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-5",
+        "reviewed_content_hash": "271760eb9bb367be330f871f9c52dc7dc0e6f4ef886a9dd9cd5f190656ddf53a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-6",
+        "reviewed_content_hash": "aea84ef2a465c6d2ccf301e49ddd7987931a43e100e8ce5f00e27976122522e2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-7",
+        "reviewed_content_hash": "0aec07bf40b4d79db12a073b6cf70d9d8a5605722d74b7c6a6904e2eb0d42e3a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-8",
+        "reviewed_content_hash": "1b59765182fb0a3a89e1d600467309aaa3467bcb8a846560044afcc08fe24924",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-0-9",
+        "reviewed_content_hash": "0baa51b55ee36e37ba822bcf289dc4d06e19e757f4090c719da715543b637b0c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-0",
+        "reviewed_content_hash": "227130600a696d2dac9a3d0d72f4925d868809adbf7f325fccd867c84303c1a2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-1",
+        "reviewed_content_hash": "d73816db0013d1755709dea39b638936db2c52ce605f15ce40334a07751d6b5a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-2",
+        "reviewed_content_hash": "3f313b78a4a85adf216079e3b4b78a23bf041cbcd9498fd7141782b70b8352bc",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-3",
+        "reviewed_content_hash": "c000622d8a90481b68998f9093cd666435317d55323599b7450c89102550b917",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-4",
+        "reviewed_content_hash": "f1724fb59b81491acdf7fb048a207c314c8da4ade5b9403205949fab3e74767f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-5",
+        "reviewed_content_hash": "1633d4dd8e1acc86e63e222dc0f0c58abfa3aebd21a505715877e4896185a0de",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-6",
+        "reviewed_content_hash": "2722f91caacc712bf3072c6c26bbdac500fd35ce4b7f6670712234d8eb936ee7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-7",
+        "reviewed_content_hash": "c888a3ce1f04b3dd1471538f395b9c4159b859171986ce7ab6348aa964943dc6",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-8",
+        "reviewed_content_hash": "f2cb80bd9305007d67652d054d0ec6fa9870d69301e8e14f2385078a89b483ce",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-1-9",
+        "reviewed_content_hash": "4e7727e8d6a104eb6cace2a7fd136e1942c31b6f77339d46b47c63bcf06bd05b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-0",
+        "reviewed_content_hash": "057bb525d3edc1fe648b2cb1b706b5ac5fe70d8a719f2b53d578a5cd6ac69abe",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-1",
+        "reviewed_content_hash": "a91c8a234c2977b4fb40a5424be5d3e32d22a729d2cab578394a1b734dd22ff8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-2",
+        "reviewed_content_hash": "b81c921abd977ecd3f492e195d0e140f27f8f7f3e5c36fd7624de714799da9c8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-3",
+        "reviewed_content_hash": "415ca38da70faa77dd740042b4355098939d141d2cf4f4cc613a936b8ba42259",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-4",
+        "reviewed_content_hash": "380e656a79847a7765b432d49ab0abbca6ed8fa11dfd06e27dffd204811cf687",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-5",
+        "reviewed_content_hash": "08e7237bf0b4c0b23907854a6cfafccb4119e01aa9f7ff2149efaed5147bcde1",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-6",
+        "reviewed_content_hash": "1bb9a1189b6aaaca277017a9fd23190dc1823b1a56630b20cb0c0a613ca6bf2b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-7",
+        "reviewed_content_hash": "52e585b009a6021986da3579587088866ea3fc0f005c566ea339e23fc787fda8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-8",
+        "reviewed_content_hash": "45398b219a3de547fcc403233ca223babe929916f30ef5ea507c5b63c065083a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-2-9",
+        "reviewed_content_hash": "d1e61c66f6ab3462d5ce06b3da899474b9bcd17f19d716d8902c1900824e6567",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-0",
+        "reviewed_content_hash": "059fb265cbf950f2689506f43a21672476302b9d6c97f1d6d44daf50e4af93ab",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-1",
+        "reviewed_content_hash": "c422c1fd68a3d4201adf4a8ee8e40182b9ab02d16cde2fe2dbe3ddd797c62496",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-2",
+        "reviewed_content_hash": "114e0ccb293b5feb32f6f13a6493cde763b41dd6285bc4c2533fab5a5b6719a8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-3",
+        "reviewed_content_hash": "31151eea8a475914ec1c73745c775c7da1148271882f864699627d46c72764c8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-4",
+        "reviewed_content_hash": "a148bdca8ada17bde31fb4749bf8bc286825aa2fa024da09e634d77669ca9d1f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-5",
+        "reviewed_content_hash": "f727f2f76a445cce109a652c242039bc21a9452a318321c172f3af06631e9e84",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-6",
+        "reviewed_content_hash": "2b7284e3d667f34bc4c42a2d7352ed8a2e4aa46469e15ac91811f81dda136202",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-7",
+        "reviewed_content_hash": "55161eaf6fb069e89dc7e134d748fe2577f08ae76e75b4dd2735e53e1c6010ef",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-8",
+        "reviewed_content_hash": "c35481b4c070ea4b124e48877abfdb7e692179a522cb68286e620dff878a678f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-3-9",
+        "reviewed_content_hash": "3e9d8819d11f0f43b1fdbb48adfa3588f33b01eb484d9acf85c318b79ebe8683",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-0",
+        "reviewed_content_hash": "4e61cdc0f9e93c87c19ef6c6a80debd8a6c8df7905d7d46fc1eabe58abbfc5ef",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-1",
+        "reviewed_content_hash": "0bca1e3962bb3be4b9936ad177e3ac9318e2b1d11224655976d569952afe0c5c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-2",
+        "reviewed_content_hash": "fdf16247095cd610457b99e5143adf093165de1f08bd3f02e220dd0a6ee9f3ce",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-3",
+        "reviewed_content_hash": "c588f11c2e01a20186b31f88c05e7122102987cf174a246be780ebf1e517e8d3",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-4",
+        "reviewed_content_hash": "329b1144f4119fc8b34e2b93b2df7f5c4a10dda1dacdc81ff51c2c81a3036397",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-5",
+        "reviewed_content_hash": "24e1633b7cee82b8466e2378e51521f029be3ab2b4f91c6bba6dbc50436954b9",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-6",
+        "reviewed_content_hash": "56af2e4f35330b0bd56a13c5609863c92f815a272c59693373ed982007357f1e",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-7",
+        "reviewed_content_hash": "48aa208cd9e46b367635ed99dce7a6433101292ee65af236d2eb6bcb52cbfdc6",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-8",
+        "reviewed_content_hash": "c96a8a4e4bef5b63afced48a3b6eb50f5842ab47e26edd952a6824df350d68d9",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-basico-4-9",
+        "reviewed_content_hash": "ed1f5413dfe1ddc586ca45c7318292ce038b398ebf4d49014c35742510c81578",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-0",
+        "reviewed_content_hash": "477b397456c85e3312f6bd56484eb0ba5bb542d7ff4521f23486a9fca077cd53",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-1",
+        "reviewed_content_hash": "b0874cc23c1fdd3444f635d9ef44872aaf3abe7bd87eae1d041c24881f1c41de",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-2",
+        "reviewed_content_hash": "3346d8071943736184f1053c65f8370b729f56226ee8794a7dc977c7355f51c6",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-3",
+        "reviewed_content_hash": "e69bb352796200362fd691bf3357d5ca98063a810a1bc035f8a19adbd1c2d95a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-4",
+        "reviewed_content_hash": "609ddda522a9a0b81674553b04577e66c1363c1ef7f81ef46cb7f7e08cb16fc7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-5",
+        "reviewed_content_hash": "6215a2eb37aab6decb6cbb85a9c24e902fb090e8b9dff6c7481f672576d6914c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-6",
+        "reviewed_content_hash": "5938354a620491c8df8fa1545c17acd179c6e8cf6f1f2fd8878d18a1f0a59a90",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-7",
+        "reviewed_content_hash": "a2c3944ef5a2e265c7b080ca5aed0b5a933403a8a3f2c0208a11fe9c46035725",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-8",
+        "reviewed_content_hash": "b8c1ef8888392009f556fe4e67988af55800a3c03884765ae85e9d381f794c41",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-0-9",
+        "reviewed_content_hash": "97911872589e088b259e3c35e7cb443fa6f7e0c9b8b666cf181009fdcc8be5e8",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-0",
+        "reviewed_content_hash": "3753931412bc6c71835f3d9d61b62dbbd9cb6aa9583c4a5bafbe3f408c3c16c9",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-1",
+        "reviewed_content_hash": "25fdca1c3d24568d3bc464e378a1a4c0c314617a9fc5730cc42d46b2731489e1",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-2",
+        "reviewed_content_hash": "f281b233cc44bfbbdd5c0c352f7991e145bdec2e57214f54daa2a46f678961d1",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-3",
+        "reviewed_content_hash": "309603138525ed80ba1f79e8fceb167f66c2486044f297e3fecddfe78693cc7f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-4",
+        "reviewed_content_hash": "ec904df456c14ba90a62b986b414c5a7ef3a633c4c04f09c2746eda5c5f705ce",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-5",
+        "reviewed_content_hash": "bc57da741dd683aafe7fc211187133337b444ff578dfbf316a0a37e9ca6faa3d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-6",
+        "reviewed_content_hash": "e6012ea413f39df1e7849562edc347e562205cfe93d24e3939df77550430267e",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-7",
+        "reviewed_content_hash": "df18d3ca13b3cf81d5721f6128da97765653785e36351bd1809d0866e537c8b4",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-8",
+        "reviewed_content_hash": "96a247209eae7077984f5b5b3c149825a32f973b2cf4c1a694b25cfc47ae3481",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-1-9",
+        "reviewed_content_hash": "96d06aefb060112e0ca42522aede147e51673a2cef4c7c262bf8b5457c618c7c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-0",
+        "reviewed_content_hash": "9c80dde490ec749f08a9b79c8e6aebe8aed8db2899fe1bb0392240f01f9742be",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-1",
+        "reviewed_content_hash": "0a507416932fbe7b6f3ffc5765ba2640272629eb7e20bfed29f49de539bf7e23",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-2",
+        "reviewed_content_hash": "a3d152d191ece4d4af92850f5ef0ce04406dff3ec523520d2a25f53d13a3c590",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-3",
+        "reviewed_content_hash": "0e8f30e3afe5c1e209996ea71a7ac6d904dfbf2c6a0f9400e82a6214840684c7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-4",
+        "reviewed_content_hash": "8b3517f5eb850a208c918ba66df36269088082bc5602ecd1bd6b8d2eb165d4e2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-5",
+        "reviewed_content_hash": "f4734b8ca50546c3f5df17486848503c5b76fd44e63ac43bfac6d5a66349f19d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-6",
+        "reviewed_content_hash": "7c32997aad4b4e2d8db0a7434a2d9c91641f69e6a54e58bab1f12467154c550a",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-7",
+        "reviewed_content_hash": "4c080f38d55977379b341638b21847eb9a2d4f38ec914321e8746fa4386d69f2",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-8",
+        "reviewed_content_hash": "65e7e2f29f032d4feea6d3e555a924e45fc7876bf16fab6eb7e87c825a0a617f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-2-9",
+        "reviewed_content_hash": "1725a57dccd82f58109fb527e6f39c9da862f82e463a4ff84ee03b43a4a9b0eb",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-0",
+        "reviewed_content_hash": "ccd8e0c3dea4b83c2266a203f7a519b0809efe8eaf13a1af7ded66944712538e",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-1",
+        "reviewed_content_hash": "9d56e123035c906c14c053b4f85f6d9aa8bd311ae08e8f35cf26dc605157c479",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-2",
+        "reviewed_content_hash": "2f4035e65959807c607a901b165cc7a459591022fa5bac38cbee88f4954cc27d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-3",
+        "reviewed_content_hash": "b62db3a86127294ea60777f4f4de0f779c6e273d632f3a55bf3698ad4424a6e6",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-4",
+        "reviewed_content_hash": "a3289f8deaa7fe5a2fad2c219f5b479d4b281031740bde860218108a0f24d0f5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-5",
+        "reviewed_content_hash": "ee86325ca31e8f48bbcd70104d9c3fcf75c31db147979a64d115b6cce7502eca",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-6",
+        "reviewed_content_hash": "76ac73df90ca39001ccc013e00e35d011929e7ba315d4581cfe0979581dd51e7",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-7",
+        "reviewed_content_hash": "c3ace5535a7735681be6004261e623dea3bf090bbc254c2a5f4c2fd4eb42112d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-8",
+        "reviewed_content_hash": "78df62764860725c10772b9f854c964654dc79afa0f11db1165d68b98be97ba4",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-3-9",
+        "reviewed_content_hash": "7763b75134366fce8f8de6ed4de354d609f290b47473188e6982a0c93967f235",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-0",
+        "reviewed_content_hash": "5d5e7d59e631acdbd3a0a9296bef4cfea8e0b2052257be7da47bfde42fc0b62f",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-1",
+        "reviewed_content_hash": "b5d34f4799d6d72eed50dc9bc3af91e23211dfce5f49894863116cbcd372fd83",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-2",
+        "reviewed_content_hash": "0746ed36fc1c6294acf24405d5c88b586605d97ae33e0da6e27f388186c62c25",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-3",
+        "reviewed_content_hash": "1597897b4e7d88c8bead679ad3d0100a16c7196f78385dd37431f69252d0c75b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-4",
+        "reviewed_content_hash": "19535e1931a765d22a5dc83514897d011598891f184bb75fa14c95e1da8e185d",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-5",
+        "reviewed_content_hash": "523c756658d9f149cd28a79356ca8801efef325da2a5598ce33bf4f425ef3a3b",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-6",
+        "reviewed_content_hash": "feabd61dba84035adaa031588c8d124a31e5b56e477b926279215cb2e24ad2db",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-7",
+        "reviewed_content_hash": "c5c6fd7b78a84d27dae3a3c4cc41309679464ee181c2bbd2b8dfad73b7413ab5",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-8",
+        "reviewed_content_hash": "62860dd7f48fff834ab96811c09f85bd742c4219f4c156b24971a01fb7f7288c",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      },
+      {
+        "id": "adm-r128-operaciones-intermedio-4-9",
+        "reviewed_content_hash": "18b94bf88747348b41efd765aba07d14ebaa5f92aae25ca15847ff52d7d660d9",
+        "oracle_status": "VERIFIED",
+        "decision": "ACTIVATION_APPROVED_PENDING_PUBLICATION",
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN"
+      }
+    ],
+    "new_pass": 0,
+    "publication": {
+      "repository": "c2melendez/academia-paa-phuma",
+      "authority": "E1_NATIVE_PUBLICATION_VERIFIED",
+      "checkout": "a39321d811b3389a798749170acaa8f39cf868b5",
+      "ci": {
+        "checkout": "a39321d811b3389a798749170acaa8f39cf868b5",
+        "event": "push",
+        "conclusion": "success",
+        "run": 46802353804,
+        "browser_job": 143191741346,
+        "validate_job": 143191741875
+      },
+      "render": {
+        "checkout": "a39321d811b3389a798749170acaa8f39cf868b5",
+        "status": "live",
+        "id": "dep-dc7ov25g1s2s738c6nj0"
+      },
+      "git_blob_dependencies": {
+        "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+        "data/operationsR128Candidates.js": "b9e6ba7ea8eadc7ee00bb72111ce22cefce3764a",
+        "qa/certification/adjudication.mjs": "2476a30a494083f7ef7f68390495c797b5d05a93",
+        "qa/certification/operations-adjudication.mjs": "fd07829af7873565460c1543a69574dcd9caa179",
+        "qa/certification/r128-gh-receipts.mjs": "a916a2dd1e4cc33e13798f451f3c2eec07906af1",
+        "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+        "qa/certification/evidence/ADM-R143-R128-GH-individual.json": "c77d5b6f63073971ae0dce0a09c3b9a300be0f55",
+        "scripts/publish-r128.mjs": "efb7293096fb874ac3344c51197b2de48f170e54",
+        "scripts/audit-adm-r146-published-browser.mjs": "9615e7999dc21307aef0de8c12427d45eb49f135",
+        "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+        "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf"
+      },
+      "records": [
+        {
+          "id": "adm-r128-operaciones-avanzado-0-0",
+          "content_hash": "6a4ba67635e147a4b5a8c17c20ae0e5ae249eae9ec8075ee236fe50fecfaf47e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-1",
+          "content_hash": "e52d7a465715833fb69698d123f8de87eef33e2a477a0b8ba230c709854435db",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-2",
+          "content_hash": "88744a885a80206c4dc2dddaa5056498628205f8823b52226cf59c08aa67b43d",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-3",
+          "content_hash": "0dc9ee6e837cbea183b6ebfc42533bd7c473a2f3690aaaa6f79a0b015f98608c",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-4",
+          "content_hash": "b0ab4f5cc480c52e6b1cebde5755a1b2e9dc7cb0482bdce8c63187e393bba809",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-5",
+          "content_hash": "e54b81a7ed03e7e869c0a6a947d4f2c9d956bcc4c24fb2794b6fe070d2efc0f8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-6",
+          "content_hash": "dea52488855f402077ab1bca41748bb873e72846de01a8904b36527381433d87",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-7",
+          "content_hash": "c7ef540f5807cea2a2cf6fbff29505e58119e31f3e994229ad9760c2807f37e6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-8",
+          "content_hash": "7bf70101e3bface27589ca8d2536ac974464853d30afdca44de328a914b025ff",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-0-9",
+          "content_hash": "842886c8fac4dcb933d9c1d8f3df789e47663cb31b3dbf0cda3d615d1f78716e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-0",
+          "content_hash": "7ab301ed5d7a667f22de8f741488114fbce26f91c8ec38c6053ce7ab923d8af8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-1",
+          "content_hash": "354cb149f4ade91aaff3872e3a045fe5f34b8558704941c0af990bf3937fc363",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-2",
+          "content_hash": "c69aec928970337f87a8f2b452bda6cb9119ecb96c2451583df3f7e4ea5b07b9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-3",
+          "content_hash": "23e39b6756f352dc6809996415f0c4d4588d0447b49ae2c3d51d1fb91b17cbaf",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-4",
+          "content_hash": "e97535e8f4b83d38cb676857de1f1c7d8844e26f43468ba750705dcff1f8de03",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-5",
+          "content_hash": "c5ca755895d309ea6a1ffb3e5c11c57bde17becc0cb81cc4d53105a531fab7fc",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-6",
+          "content_hash": "446e4269a59135f9751095307be65a07e9ac18026c218025a7591247c549a4c3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-7",
+          "content_hash": "2a6bf4a6ce1dd909d32cc4dbcb23c6e3437d5fa30e0c0e0a75e6603ade280f10",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-8",
+          "content_hash": "1e378f87c00351e3fae2519d8e81b2c608af884688d8483adeed02918beb60fd",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-1-9",
+          "content_hash": "5410f2d840808f35a5f90fd551dce48f4294e482061c7209ba6aef57f15a77c3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-0",
+          "content_hash": "65baf776e0ec8194f2774c70064cb5ddd0bc4e1dc22f16097c344a64f6ee8f5d",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-1",
+          "content_hash": "fe386eb59f24620c6189d01f7a2cb8f50e66f2518d5ab1b7b999ad772a437c33",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-2",
+          "content_hash": "8b424f1c8381f04f8e02911cf3fee3afce602863f87bbdb744f69f83b2bd8aa2",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-3",
+          "content_hash": "d12e7e02ff09bd9b2d5c475239c8635dc0943618034902aefdcc4e7df314a01a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-4",
+          "content_hash": "dade853c63cd04f28e08f5d78c465a0d0149c6cf1e7f1510227e28b33ac55c4e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-5",
+          "content_hash": "4bae2b7451e17b88b4d5a12441418a38e6263cca0a922b67a666be285879d1fe",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-6",
+          "content_hash": "005f15af1fe5b97d9712c9e22260faedb795db629df20c2892486806fc752705",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-7",
+          "content_hash": "6c2c3b6c8f062307695a13f886819ca9fe0bd6cbc932e802c3119234167e0470",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-8",
+          "content_hash": "18cc2c88e1bbbb5bd28229dcc191300249895a83229f592124543dceaf23cdef",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-2-9",
+          "content_hash": "e30955a941145392796bd3854a48723494530b36e00ebdc998559cb98641ca40",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-0",
+          "content_hash": "ed696790277dfde3264278e12cafd8481c3096b773cb80a0bf97e8e16eb4bb01",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-1",
+          "content_hash": "9c0f80909691031d360ea41be6d293324b40a76bee533f19ba8586819acf664a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-2",
+          "content_hash": "7d73cf3e70450eadc4841fd017bb199afcd732a3156d54dfae5c9b0bc99baba5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-3",
+          "content_hash": "278642c5f4a21a8b27d858b0b703c1a50f0a2eccaeeec2db9dd55c1e9493d62b",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-4",
+          "content_hash": "3e094b6eb7d479819f15f105aa5fc0c89ee7cf13fe45dca1e314f113c1353914",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-5",
+          "content_hash": "7a564303c648de2ec57e951469a50ff831539faf22b4bb9012a595d51e4f2a58",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-6",
+          "content_hash": "5f840b4aa5056ecc393c23f03dc7907220608b10f4cf80e9fbad6c2c8c85b747",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-7",
+          "content_hash": "d38e78a1d8cf50e8c59799d2054e033bde065084de497c6ef24c1df1cbd48f37",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-8",
+          "content_hash": "5ec5e282ed6eb5b2a132b304c8a52c7890cb72b68fb3fd175a41a8c0d08f28b5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-3-9",
+          "content_hash": "fea60921d533973463971a8539a543c5b76c4df725d6b7d78377bbac12b06a7e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-0",
+          "content_hash": "1f13391ab6b1d3680094f5ab56af336df7942d626e0c7762ad8c346af1a59f16",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-1",
+          "content_hash": "aa20de6a1e978c2da49eae50917963348f7f048f1fb5314ef84fc694944daf4a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-2",
+          "content_hash": "d594c5addc42623ba518115f7972dae56eceaef39d48a2de3d96b659f7735cc6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-3",
+          "content_hash": "51b4e8fb569fe125a69c69ac56f09fa865205281fd0d0f7ff3087962be2c09cc",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-4",
+          "content_hash": "2193350db1f654f62bb58bb5e64a7969be68d4c943c328a3464f0b051c70da42",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-5",
+          "content_hash": "66b7d6fa74c5b535ff33375b6c9823ba1a6b520870ba1795d164ce418d2c9af6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-6",
+          "content_hash": "84b755d93aa4b0939f55b86b147a89fd149c9c2fb5a04fbafd03c0cf69c38dda",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-7",
+          "content_hash": "a177e00b95ccb00ccaffe482601c1782b0367f3894cebf6fb0746880cc19b23e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-8",
+          "content_hash": "ecdb873d3977b043613d7461ec5b42f693e524ae8f7babb50ca418728d917dd5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-avanzado-4-9",
+          "content_hash": "152fcb05cb74517d89c16aadd200845a825c01ffa8d3cfdfa89411ec6a015c51",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-0",
+          "content_hash": "5107804832210aeada90caeba529df4a83a640b75c66ab8ba0674443ea162d72",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-1",
+          "content_hash": "1101b40e135991af3e1324096a06e21a6d8408cd7ec0f86b45505882b1ba89eb",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-2",
+          "content_hash": "26435fa4962e314f8d0f1adbdba6480d17cb291885e580a545d7a27bce50a375",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-3",
+          "content_hash": "65a11f40983be79fee8cf348731963e824ef3f8e987229f5f559cb436a4ff962",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-4",
+          "content_hash": "c9a6bccd8a6394da8aad9e137582b9039553eb842e7637eee16960db1d6fe977",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-5",
+          "content_hash": "1724c71ea8785ceac4dd7a671356ae7d125ff5b219e9644cc4e4cd5e38bcb5c9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-6",
+          "content_hash": "80a23058dd6315a9e0bb8808d78129812f194aa60fb2bb06c5fbb33eb3212ba5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-7",
+          "content_hash": "432f94b08732d6b8c78beb31de28b1e124c2ad05a4f928e8ab37883531a942f1",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-8",
+          "content_hash": "7e1e72847a00a1e5ff394ba958392a9dbbd3e52d9916ebff977a26fb2374cb11",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-0-9",
+          "content_hash": "32043dd78a4aa676cc743dc816b53acd46b576b54b31e5eabf9ac97dd86363e3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-0",
+          "content_hash": "3b9911941c80503de52fadf4b72fb38e68b90345e4eae6ce028e734eade439a3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-1",
+          "content_hash": "e42e770848a51493c8b61bb30f84008e2fbe63718fa5129ef0890f4042e189b3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-2",
+          "content_hash": "621fd54d33ae6cb58bc765c18bd6ab75be5e1ebed42d72e3eb0fc19855547c5a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-3",
+          "content_hash": "379acae409eb32833095b8fa4ed2e2c4eeca3a5a064f27b78f76a07bd1e0f842",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-4",
+          "content_hash": "4bbe4648ce2ac2dbfaf1d1c043429fbb698c77cd9c92c634e49cd0682b0fe94f",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-5",
+          "content_hash": "45dec3899ce21bc6d5483c9d04dc06fab80e3419177213c1e48f4dd2b46b8b5b",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-6",
+          "content_hash": "4e69e5687f1b722cd35ab62252e729828276fba70fd4db9c6ec40ba2dbf5dded",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-7",
+          "content_hash": "e73ae5b91083d7d2199831206eb2d70754a403ea06255eba4c83ac7d4d1d9b90",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-8",
+          "content_hash": "02e8bab8f11ef11087a25c04b84d3925ef1be8ac90574274de56bbcc628e479a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-1-9",
+          "content_hash": "d22e212791368b9a093f4d6bf50ff8886273c7dba42e6d056a099576d5dfd7c7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-0",
+          "content_hash": "413136127324479f6a99a0379f7a54046caa93adb799ccfb35049e223758df98",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-1",
+          "content_hash": "d7987f12ea528abcbb43ec75d084bf7e105a8e9179fc9f2eb9f87d12453b06a8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-2",
+          "content_hash": "81fd612a6354e4fe6e65342229cd171edd5ec1e0398e8af000b0ee4b5d6032d5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-3",
+          "content_hash": "b153f401d44b8cdd82fe1ecfb9d50a3cf9719111cceebbd1ec96fe82bfceb0a7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-4",
+          "content_hash": "54c460788fee03546240dc8b04f087d8b52902ccb2b05658032b76a352134c14",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-5",
+          "content_hash": "5b8cecb455bafa0b10bdd476922d8cc80ab46d1ebb9e2778d5e77fc8e5108352",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-6",
+          "content_hash": "5aa7225b92013ed4f9251037a38a69c5e325556940aa2f1b22e5fde5dbc636b8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-7",
+          "content_hash": "7c7864d851f39c52ce61d20ff9f2bf8403082690238e15463ad9a3a3281ca0c9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-8",
+          "content_hash": "7aa3c52e219e337328103371b44fea0d727829dc1bb445ba46f77e374864f553",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-2-9",
+          "content_hash": "16f21802c2b1f9086bd0c06f0b3c9d1243acd65760fd80ba976de33167bd11cf",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-0",
+          "content_hash": "d43e9c2a1d8061c44772638afbab3bc172aba9223f08f9acfed3dea09314e9d1",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-1",
+          "content_hash": "2ee8b799ac35d5fdb51fd63684cfd76b1d65ef6ea86e2639104e50b0df49a99c",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-2",
+          "content_hash": "b57ac6f64519a0548e11225d1a404002ba916a623f812ea9302cce765d732f44",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-3",
+          "content_hash": "708d98869119bbbf0261052f63e89d12fe300181bf68eb0f51092d45b6601aa4",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-4",
+          "content_hash": "83d4c47596d851ae9c93034ebef351d2976041dde2e111d83cd57cba3611d3fd",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-5",
+          "content_hash": "015400b008ed629b2edbf5b190cffad3cd2d75263adceed55402d550250c62ce",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-6",
+          "content_hash": "f99d93b087837db9833194af7fe40fd5d159ef3c65e902cc831e80d5939c4f38",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-7",
+          "content_hash": "827eaa9103717a0cb8c5561d653764e190d94edf7009a2c22c27fd1d95ceb551",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-8",
+          "content_hash": "1b2618f5ba02d70b790e665cdaa782d546626ef39e647c8af11b8f7148d83fe8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-3-9",
+          "content_hash": "8f8958601d3965b51039025483b6109c3700f9e0440d0053af57e23967a4bc9f",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-0",
+          "content_hash": "e83754fa15c595e79330d036e6e02b727c5784a6e94a1f285d723a9e417816a7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-1",
+          "content_hash": "e1cc9ffe1aaafb6131dd9d55a5cfbcaf291ad94dfd696e3deca30175d93cb1e5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-2",
+          "content_hash": "c6070c0c8d76a142a8b6ade7ffaf349e2a93229b274dda975be2a9dc4b01f544",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-3",
+          "content_hash": "7c7260bec3a6925f05f821d23002875bfc64e1d57c694a98fd14d1f334720470",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-4",
+          "content_hash": "c72af41f43b5931b538d29fceeef77c3f8bbf8fec8fc260af82f8dd158a75713",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-5",
+          "content_hash": "cf002cc1c96c90a38ce22813b0ba3d9b73dd8bcb25c459e9e8bbd9104aeeec3a",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-6",
+          "content_hash": "a3aba8aa11f315e01030aa3fec1d438686ddb4e7768f4c7559c35fdf3a01e061",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-7",
+          "content_hash": "f22122888fdcc6310452bd732f221bf97d7f169e47575c72596173aeb7449b2d",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-8",
+          "content_hash": "35811034541faeeb2374b78e4dc9922d1874cd79425bb9293d7c623353b1e5b6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-basico-4-9",
+          "content_hash": "1db950a7e674b36a9cdfca8dd4ef13def7021854e206fbc91ea3d7678438a5b5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-0",
+          "content_hash": "4ff2160c7190907a38c3c3d2ad8ac8780ad3cabc86a25cad468bf5964dc1d27c",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-1",
+          "content_hash": "01cfb7cb2d208aadb35c45348e68c5d84ffb2a76526f69ff4e356322678d41f7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-2",
+          "content_hash": "481a11a05114e87923ae5a78a88c827a24dd1e084465f99eaca08cc9a2b9e7c6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-3",
+          "content_hash": "572735a63e11ef3417c47d3cbbc0eb1b98adcedb8327a888614e64a0c4f1d219",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-4",
+          "content_hash": "1da304a121436eda010a3cb23836f9d44b5072cd772804a328a000144b1ec6a5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-5",
+          "content_hash": "21a4fa61e539242fe7659e421bce1fd7ed2c7cf418a58351a1df5cfc20d2243f",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-6",
+          "content_hash": "4fe2fb03cef9235bdaca4c1ca6c6dd65ee219dba5fc0451978bc8a06732dc5b8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-7",
+          "content_hash": "ff6d151212a9ae0ca9adf77aaa3a149f2e26635f901a281bd05fd7966835dd41",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-8",
+          "content_hash": "103923230f6975639bb9137a0f059da4ba0889db33d45240417c5c2e1badceda",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-0-9",
+          "content_hash": "0c868e233383142749734fefd333ec1e6b8d8dfc4bc0383cd561b074ccc80dc6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-0",
+          "content_hash": "51883f5086bf4bb72560715ab276fb106fdf43c409051200bfe0316cdb1f0ddb",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-1",
+          "content_hash": "98990379845b78e4febbef4f5d8027dd4b7ab15a52f36b1b5f3aa64c7304c1c2",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-2",
+          "content_hash": "33d43e5055a2998f88135ceb27ec2835acd7b75373223d49c3241e1c638d3774",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-3",
+          "content_hash": "06a75c3ff845b69e1554a53c7b9622ea3fb8917c022ab1f6ff42995b5ec689cd",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-4",
+          "content_hash": "d538df7a30a1caf8d65cba8f473c3feefe1cce18e0ccd7d6a3f784cccd6405f9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-5",
+          "content_hash": "4a46904884bf712811c052dfb7897d851f8327952d5cc5d7394275c63b99c1f9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-6",
+          "content_hash": "56889985beb204f9cf9d229b704fa48e096b065704375ebebf26e2f11bde829e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-7",
+          "content_hash": "dc402a2f9fa6cd042a77e57122ba76a4f52d6fbbc7ba9c6bafd84c9af564c0a7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-8",
+          "content_hash": "38efd48d8e1540f9b033a0112e27487fe48e16df9ee02a4dabef30a7c2d53a40",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-1-9",
+          "content_hash": "c94c9b259066b667a313246809afb0eef2d7767bcb9719394825a1de7bb97677",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-0",
+          "content_hash": "9e5f4bbb0259f55e371f78a32ca94377e06c68660a9feb78954fa4baf90809f7",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-1",
+          "content_hash": "23d7d7d5da16e47c56d05e021929fe1b0be3a01f554fb800ace7f7e98978c467",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-2",
+          "content_hash": "a6de949e125cab45f9f01fe402429546f44f8abf3a26d1361dcaabdcd067ba3d",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-3",
+          "content_hash": "47efa37ae113cb417344ef739fc318d90c69b3daf80956de3029f9d37af06ffa",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-4",
+          "content_hash": "6762289cd6197582d8193b1ec25f4b4bcaa715b7af3a4a1d614d8c6a336745a8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-5",
+          "content_hash": "8b8f6a20aa021a70ff48b20debc279a78467f0934a6a2a8ce3e98ca3ca91a975",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-6",
+          "content_hash": "e4ff53bafdd8ceb251255429cee79badf2b578f08be6d5fdc042b647b89eb732",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-7",
+          "content_hash": "eabc704132584f48910429a4f83ff2d0f5f5ceeaeee894231bd01af3bc2ccebf",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-8",
+          "content_hash": "6fbc59592a2e5614c303d8a979793e8e946219729b85c4ed571d14da68cbe6ae",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-2-9",
+          "content_hash": "f58b8ca038a3bfc986e9e6febc91c0db6e574edd97adf7e99a5f9e7968bdc894",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-0",
+          "content_hash": "be466358d98a9b48624bccd72a057cfd8f10b994960897ec4be4d94639fbcbd9",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-1",
+          "content_hash": "2634316f93dd718438e6efc3e6893085dd163abb47b67b7a325b1c1d0e35cb17",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-2",
+          "content_hash": "467ce7c02b04a22217801a9a2a6337cc35fc8f7889ba37843fd6d0d932ae66e5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-3",
+          "content_hash": "e225895a6bcd30e63efab7d833a9007d6c468a63cc6fc01125a810e84a71fcbd",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-4",
+          "content_hash": "25d661545cde62e836869b557ed9f8590e2f019e1d438fdd2ef025cf0eafbfd4",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-5",
+          "content_hash": "04678e1861335cec3c2933243b9d355a63a4fc9d85cc383d7a652321d7940127",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-6",
+          "content_hash": "0c09c1c07dcdb6aee81f650cd588ec09b96378e08873cae163f63adcd0d12f0e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-7",
+          "content_hash": "efe8c47190e27d78285ca03490b427e99a3ed1e808bb0bbd931ecebfb143fe86",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-8",
+          "content_hash": "e3a1b8785f5ac4d27061fff62f130632a109cb84c865b8ad8cfd4706752405fd",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-3-9",
+          "content_hash": "af96d57ae46bae4d6393db257e30dd3eed2d1ca33c2c5326fe47977369b55761",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-0",
+          "content_hash": "8f4ccad2db50c3b4b443ea798d4ac122d5e0f5fa1ee380fb71b2453f5b9fb4e5",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-1",
+          "content_hash": "0dbd900c3a2e5de0a424a0faae38047970cd8a2994d6b48ed8f20871081f89be",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-2",
+          "content_hash": "29dbd29a8c3932f961d907ba8ce76dcaadb34eaeef24d4955a33fc835366bb2d",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-3",
+          "content_hash": "6efcf79544a60999476bb5956971d42e1dae06010e5a5b36060661a55d4e8b01",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-4",
+          "content_hash": "239a22583b9c708b6a31ea4885b5c26ce3e82e360c9677b9e8ae104bf23879a6",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-5",
+          "content_hash": "59f61f05344634d9bba18b36cd94f9f3930fa4b307cbdb467ce434370be19d82",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-6",
+          "content_hash": "cd436be9164584a48f88847cd411446a225228664a5c163b2034c3aaba87a55e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-7",
+          "content_hash": "db99881b32dd423dfb75c08885f473a2f84fb52a4ac39032f8500352726556e8",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-8",
+          "content_hash": "80de29f8e738d1cabbceb04b3eea6fd8535ea1e704278abab489e641d9aa7b8e",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        },
+        {
+          "id": "adm-r128-operaciones-intermedio-4-9",
+          "content_hash": "2611357f680c6ce69a04786eee5abdec3fde2a65c47d87b4174b9173be8771b3",
+          "study_paths": 4,
+          "exam_review_paths": 4
+        }
+      ]
+    }
+  }
 }

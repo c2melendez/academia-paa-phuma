@@ -1,0 +1,1052 @@
+{
+  "authority": "INDIVIDUAL_DISCIPLINARY_REVIEW_NO_PASS",
+  "repository": "c2melendez/academia-paa-phuma",
+  "source_browser": {
+    "checkout": "79d824898d37331aa5ea507078fef55a5e161037",
+    "run": 46716998849,
+    "job": 142891707402,
+    "conclusion": "success",
+    "git_blob_dependencies": {
+      "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+      "scripts/audit-adm-r92-browser.mjs": "26096df44ba3714934818832e9defb23b02088e3",
+      "scripts/audit-adm-r94-browser.mjs": "da19de7511c2a733da58a882c3e49995eaa67282",
+      "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+      "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+      "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+      "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+      "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
+    }
+  },
+  "source_editorial": {
+    "checkout": "b0a1efca9563d9e0e693553db99fff1644eda86b",
+    "run": 46726924860,
+    "job": 142927392828,
+    "conclusion": "success"
+  },
+  "records": [
+    {
+      "id": "spanish-editorial-intermedio-0",
+      "content_hash": "441381e80a110a3790a6e8a6e7c78df70c5db40f9f0da75fa2ee5776207bf189",
+      "browser_content_hash": "13ecd04deca5dfb8b74e68471da7862c46b00afb0f844896fd865ffef60e7643",
+      "prompt": "En «Aunque llovía, los alumnos continuaron leyendo», ¿qué función cumple «aunque»?",
+      "answer": "Introduce una subordinada concesiva",
+      "reason": "La lluvia es un obstáculo que no impide la lectura: nexo concesivo, no coordinación nominal, causa o pronombre.",
+      "repair": null,
+      "observed_distractors": [
+        "No coordina sustantivos: introduce la proposición «llovía».",
+        "No establece una causa de la lectura; presenta un obstáculo que no la impide.",
+        "No reemplaza ningún participante; enlaza proposiciones."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-0",
+        "content_hash": "13ecd04deca5dfb8b74e68471da7862c46b00afb0f844896fd865ffef60e7643",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-1",
+      "content_hash": "eea6bce5900029180a57b319566cd57ed1633a77d1bb047de8ee6ce6cfcc7418",
+      "browser_content_hash": "3be0dfe3b73ff5f6e51ca2576d983833e3a8d8de49102488525e4dbbc541c2f6",
+      "prompt": "En «Su intervención fue mesurada, pese a la tensión», ¿qué sustitución conserva mejor el sentido de «mesurada»?",
+      "answer": "Moderada",
+      "reason": "Mesurada expresa contención frente a tensión; improvisación, silencio y exceso no preservan ese rasgo.",
+      "repair": null,
+      "observed_distractors": [
+        "Exagerada expresa exceso, contrario a la contención del original.",
+        "Improvisada describe falta de preparación, no moderación.",
+        "Silenciosa describe ausencia de habla; una intervención mesurada puede ser extensa."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-1",
+        "content_hash": "3be0dfe3b73ff5f6e51ca2576d983833e3a8d8de49102488525e4dbbc541c2f6",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-2",
+      "content_hash": "6ed36c5b77c5668ab95866a68e3a899b1691995bfd31987370f8cb1972d5b0f9",
+      "browser_content_hash": "13d11a1ab023416132b8af2b46cc42157761545186282098ef7f68575202381e",
+      "prompt": "«La investigación tenía pocos participantes. ___, sus conclusiones deben interpretarse con cautela». ¿Qué conector expresa consecuencia?",
+      "answer": "Por consiguiente",
+      "reason": "La cautela se deduce de la muestra pequeña; se necesita consecuencia, no concesión, adición o contraste.",
+      "repair": null,
+      "observed_distractors": [
+        "«A pesar de ello» introduce concesión, no la consecuencia de una muestra pequeña.",
+        "«Asimismo» añade información sin establecer una relación causal.",
+        "«En cambio» contrapone situaciones; aquí la cautela se deriva de la limitación."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-2",
+        "content_hash": "13d11a1ab023416132b8af2b46cc42157761545186282098ef7f68575202381e",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-3",
+      "content_hash": "0877362a4babc2e83c7bd5ea5cfdf21c413a49817fa20f01028c5a7cd4c4dc55",
+      "browser_content_hash": "33e0c7a151c7bef8928c963ddef37eb93bff7798bd94468f98742ba502f13cab",
+      "prompt": "¿Qué reescritura corrige la concordancia de «La mayoría de las alumnas presentaron sus proyecto» sin modificar el referente plural de «proyecto»?",
+      "answer": "La mayoría de las alumnas presentó sus proyectos.",
+      "reason": "El posesivo sus exige proyectos plural; la concordancia verbal singular con mayoría es admisible; las otras opciones mantienen discordancia o deforman el sustantivo.",
+      "repair": null,
+      "observed_distractors": [
+        "«Su proyectos» mezcla un posesivo singular con un sustantivo plural.",
+        "«Sus proyecto» mantiene la discordancia de número.",
+        "«Proyecta» no es el sustantivo plural que el contexto requiere."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-3",
+        "content_hash": "33e0c7a151c7bef8928c963ddef37eb93bff7798bd94468f98742ba502f13cab",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-4",
+      "content_hash": "3e0574631ade8c80e59ceb81d3cdbbb49619ce56a99db17d05b166404b20d3d4",
+      "browser_content_hash": "c9e2bf92ee0416e614ad1de3025ed79ff601a442f7642ca96263f3ed5a857105",
+      "prompt": "¿Cuál es la versión más precisa y adecuada de «Los resultados demuestran con toda seguridad que el taller pudo haber ayudado» si solo hay correlación?",
+      "answer": "Los resultados sugieren una posible relación con el taller.",
+      "reason": "Correlación admite una asociación tentativa, no causalidad exclusiva, ausencia total ni mejora universal.",
+      "repair": null,
+      "observed_distractors": [
+        "Afirma causalidad exclusiva y comprobada, aunque solo se observó asociación.",
+        "Descarta toda asociación sin respaldo de los datos.",
+        "Universaliza la mejora y atribuye causalidad que el estudio no permite."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-4",
+        "content_hash": "c9e2bf92ee0416e614ad1de3025ed79ff601a442f7642ca96263f3ed5a857105",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-5",
+      "content_hash": "140d322ada8a39ae87148ef0a38569b6eb16ff60b6cb88c0d5a8eaf23b62fcff",
+      "browser_content_hash": "2eb145280a1ba9ead1270394d09303558944ba60fea700f28474671005866e32",
+      "prompt": "«El programa tuvo buena recepción; ___, su costo superó el presupuesto». Selecciona la opción que mejor conserva el contraste.",
+      "answer": "sin embargo",
+      "reason": "Buena recepción frente a sobrecosto es contraste, no consecuencia, ejemplo o adición sin contraste explícito.",
+      "repair": null,
+      "observed_distractors": [
+        "«Por tanto» presentaría el sobrecosto como consecuencia de la recepción positiva; no se establece esa causa.",
+        "«Por ejemplo» introduce una ilustración, no un dato que contrasta.",
+        "«Además» agrega información sin expresar el contraste solicitado."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-5",
+        "content_hash": "2eb145280a1ba9ead1270394d09303558944ba60fea700f28474671005866e32",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-6",
+      "content_hash": "f7493326cb7e48104158baaf167984bebd93b16199bfddb2931ed0f5f29ca25f",
+      "browser_content_hash": "e3f44cfcd4454952af2c8d58138684fd8b1a017ac3116a2fafdca8ffd49d3e6a",
+      "prompt": "Un texto presenta primero una postura, después dos evidencias que la apoyan y finalmente una objeción respondida. ¿Qué elemento reforzaría mejor su cierre?",
+      "answer": "Una síntesis que vincule la postura con las evidencias y la objeción resuelta",
+      "reason": "El cierre debe integrar postura, razones y respuesta a objeción; repetir, introducir asuntos ajenos o contradecir sin análisis no cumple.",
+      "repair": null,
+      "observed_distractors": [
+        "Una contradicción sin analizar dejaría la tesis sin defensa frente a esa evidencia.",
+        "Repetir todos los párrafos no integra ni jerarquiza sus argumentos.",
+        "Una afirmación nueva y ajena rompe la unidad temática del cierre."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-6",
+        "content_hash": "e3f44cfcd4454952af2c8d58138684fd8b1a017ac3116a2fafdca8ffd49d3e6a",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-7",
+      "content_hash": "441d5b3464e101609ec089720f9a37fcc80b0a509ac0800863001a15b50b489c",
+      "browser_content_hash": "9f1df807915f5fc75b6bbab0798f768ffe291950929dfa3e4f6f302e020c9b2c",
+      "prompt": "En «El murmullo del mar me llamó por mi nombre», ¿qué interpretación de la figura es más precisa?",
+      "answer": "Se atribuye al mar una acción propia de una persona",
+      "reason": "Llamar por un nombre es acción humana atribuida al mar; no hay comparación explícita ni exageración cuantitativa ni identidad entre entidades.",
+      "repair": null,
+      "observed_distractors": [
+        "Una metáfora de identidad exigiría identificar el mar con otra entidad; aquí se le atribuye la acción de llamar.",
+        "No aparece una comparación explícita mediante «como» u otro nexo comparativo.",
+        "No se exagera una magnitud; se atribuye una conducta humana al mar."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-7",
+        "content_hash": "9f1df807915f5fc75b6bbab0798f768ffe291950929dfa3e4f6f302e020c9b2c",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-8",
+      "content_hash": "3dbe857239958718374357fba8fdbb8631e7c0900ad15ec63fa86e29008210ad",
+      "browser_content_hash": "18e65ee2078644adfabc9fbd72ad2fae88942eef680d0186c167e97aaa185ce1",
+      "prompt": "Un fragmento contiene diálogos de personajes y acotaciones que indican movimientos en un escenario. ¿A qué género pertenece principalmente?",
+      "answer": "Dramático",
+      "reason": "Las acotaciones escénicas y diálogos orientados a representación son evidencia del género dramático; no establecen voz lírica, narrador o autobiografía.",
+      "repair": null,
+      "observed_distractors": [
+        "La presencia de acotaciones para actuar no convierte el fragmento en una voz lírica.",
+        "Un relato narrativo puede contener diálogo, pero las instrucciones escénicas orientan a la representación dramática.",
+        "Nada establece que el autor relate su propia vida."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-8",
+        "content_hash": "18e65ee2078644adfabc9fbd72ad2fae88942eef680d0186c167e97aaa185ce1",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-9",
+      "content_hash": "3d4531c5a6ec6730ab9d7e7447a7a1d72009d9a4f976a6f72987acbf7ab9b052",
+      "browser_content_hash": "9450be83b851a18614c9a8b3f92be46292a603ff011ef651d36102c64ecea0ca",
+      "prompt": "«La autora matizó su afirmación después de examinar nuevos datos». En ese contexto, «matizó» significa que la autora…",
+      "answer": "introdujo precisiones y límites",
+      "reason": "Matizar una afirmación tras nuevos datos consiste en precisar su alcance; no abandonar el estudio, cambiar tema o repetir una afirmación absoluta.",
+      "repair": null,
+      "observed_distractors": [
+        "Matizar no implica desechar la investigación, sino precisar una afirmación.",
+        "El examen de nuevos datos sigue ligado a la misma afirmación.",
+        "Una conclusión idéntica y absoluta no incorpora matices."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-9",
+        "content_hash": "9450be83b851a18614c9a8b3f92be46292a603ff011ef651d36102c64ecea0ca",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-10",
+      "content_hash": "766b351fa112aa9992a075a0d1b2745be5937672294cd3a62c09c776f53ab465",
+      "browser_content_hash": "940658d7c03e8ab81479631f9d209bb2b78820715c89d804eab19a09e1728328",
+      "prompt": "¿Qué par mantiene una relación de categoría general seguida de caso específico?",
+      "answer": "Instrumento musical → violín",
+      "reason": "Un violín pertenece a la categoría instrumento musical; el par inverso no respeta el orden y los restantes no expresan inclusión taxonómica.",
+      "repair": null,
+      "observed_distractors": [
+        "La pareja relaciona términos de campos afectivos, no una clase y su miembro.",
+        "La relación entre adjetivo y adverbio no expresa inclusión de categoría.",
+        "El violín es el caso específico; aquí el orden está invertido."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-10",
+        "content_hash": "940658d7c03e8ab81479631f9d209bb2b78820715c89d804eab19a09e1728328",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-intermedio-11",
+      "content_hash": "044ef96c40db89c9b1e70f79d775515cee2dc8b6752004eec70d2924cc49747a",
+      "browser_content_hash": "e4decaed5d0138c93f7f8fc66ca1e5f912473c9476db7c42e8b237c9b601020f",
+      "prompt": "¿Qué revisión conserva toda la información y evita la redundancia de «El proyecto fue aprobado con aprobación unánime»?",
+      "answer": "El proyecto fue aprobado por unanimidad.",
+      "reason": "Conserva aprobación y acuerdo de todos sin repetir la raíz aprobar; las otras alternativas cambian la decisión o la unanimidad.",
+      "repair": null,
+      "observed_distractors": [
+        "«Parcialmente» elimina la unanimidad de la aprobación.",
+        "Cambia la decisión de aprobación a rechazo.",
+        "Niega la votación y no conserva la aprobación."
+      ],
+      "browser": {
+        "id": "spanish-editorial-intermedio-11",
+        "content_hash": "e4decaed5d0138c93f7f8fc66ca1e5f912473c9476db7c42e8b237c9b601020f",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-12",
+      "content_hash": "1b8a4779a437ad3356b6e79876181caa52dd86b3656b1cc73104eddc46be279b",
+      "browser_content_hash": "98ec7abba19c15538ffbb55d86ff31048ff88aa568864745328a8f0771f9d610",
+      "prompt": "En «Solo los investigadores revisaron los documentos», ¿qué reescritura indica que los investigadores revisaron los documentos y no realizaron otras acciones?",
+      "answer": "Los investigadores solo revisaron los documentos.",
+      "reason": "La posición de solo puede resultar ambigua sin prosodia; se requiere una paráfrasis inequívoca del alcance sobre acciones.",
+      "repair": "REPAIR_B",
+      "observed_distractors": [
+        "Mantiene el foco restrictivo en los investigadores.",
+        "Restringe el objeto revisado: los documentos y no otros materiales.",
+        "Restringe la cantidad de participantes, no el conjunto de acciones."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-12",
+        "content_hash": "98ec7abba19c15538ffbb55d86ff31048ff88aa568864745328a8f0771f9d610",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-13",
+      "content_hash": "67e8d4dd2b674509be42a2f9da4cdf1824f0d676248d24b9f7cc956a750a10a3",
+      "browser_content_hash": "f20ea654b792c92947a12d083345a6064abba6b6ecc86e93eb759e816988499b",
+      "prompt": "Un ensayo afirma que una política redujo costos, y luego que no se midieron sus efectos sociales. ¿Cuál transición evita convertir la falta de datos en prueba de ausencia de efectos?",
+      "answer": "Sin embargo, aún se desconoce su impacto social.",
+      "reason": "No medir efectos no demuestra que sean nulos; sin embargo conserva la limitación, pero dos distractores hacen la misma inferencia de ausencia.",
+      "repair": "REPAIR_C",
+      "observed_distractors": [
+        "La ausencia de medición no demuestra ausencia de impacto.",
+        "Concluir efectos nulos exige datos sobre los efectos, que faltan.",
+        "El ahorro económico no demuestra bienestar para toda la población."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-13",
+        "content_hash": "f20ea654b792c92947a12d083345a6064abba6b6ecc86e93eb759e816988499b",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-14",
+      "content_hash": "ac280944975e642eed6c8b35643b1ef8ce89b99f4fe0c5dc858dec670b29bc65",
+      "browser_content_hash": "eaafb8345101c20775946dc0232bad683cc47ca8b0b3b04911ce22a82712e1c4",
+      "prompt": "Una investigación mide asociación entre hábitos de estudio y notas. ¿Qué título evita sobreinterpretar los resultados?",
+      "answer": "Relación observada entre hábitos de estudio y rendimiento",
+      "reason": "La medición de asociación justifica relación observada, no causa única, eliminación del fracaso o determinación de todas las notas.",
+      "repair": null,
+      "observed_distractors": [
+        "Atribuye el rendimiento a una causa única sin diseño causal.",
+        "Promete certeza definitiva y eliminación del fracaso, afirmaciones no medidas.",
+        "Convierte una asociación en causa de todos los resultados."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-14",
+        "content_hash": "eaafb8345101c20775946dc0232bad683cc47ca8b0b3b04911ce22a82712e1c4",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-15",
+      "content_hash": "c818acd427c15e5abc056d321ad9001bcfc94a1bbacd6ccf3e03641afe873662",
+      "browser_content_hash": "84acc1e9ec113917aa678f81a4f6a91d947520f461e3f2e479132cc3c484535b",
+      "prompt": "Una conclusión contradice una tesis inicial pese a que los párrafos de desarrollo no presentan pruebas nuevas. ¿Qué corrección editorial es la más rigurosa?",
+      "answer": "Revisar la conclusión para que se derive de los argumentos efectivamente desarrollados",
+      "reason": "La conclusión debe derivarse de argumentos existentes; inventar cifras, tratar contradicción como evidencia o borrar evidencia no resuelve coherencia.",
+      "repair": null,
+      "observed_distractors": [
+        "Inventar cifras no proporciona evidencia y falsea la argumentación.",
+        "La contradicción no se convierte en evidencia por presentarla como novedad.",
+        "Eliminar pruebas debilita el respaldo; no resuelve la inconsistencia lógica."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-15",
+        "content_hash": "84acc1e9ec113917aa678f81a4f6a91d947520f461e3f2e479132cc3c484535b",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-16",
+      "content_hash": "732caa85135f4121f9a858f25dfe0bb48a5ab4fb071e016a1f2d8b0f52942454",
+      "browser_content_hash": "e993446d7473886ff2bdd6e52dab4503aca2333d98fd2fa1923ef30f60a61c6d",
+      "prompt": "En «El reloj devoraba las horas mientras la ciudad dormía», ¿qué lectura reconoce los dos usos figurados sin interpretarlos literalmente?",
+      "answer": "Personificación del reloj y de la ciudad",
+      "reason": "Devorar y dormir atribuyen acciones animadas al reloj y la ciudad; no son descripción literal, enumeración ni símil explícito.",
+      "repair": null,
+      "observed_distractors": [
+        "Un reloj no devora literalmente ni una ciudad duerme como organismo individual.",
+        "No hay una lista de objetos; los verbos aportan el sentido figurado.",
+        "No aparece un nexo de comparación explícita."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-16",
+        "content_hash": "e993446d7473886ff2bdd6e52dab4503aca2333d98fd2fa1923ef30f60a61c6d",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-17",
+      "content_hash": "f95486601983dbc7ffb78411901a25e1adda69fd002fce96df0d935061fa2b0a",
+      "browser_content_hash": "6e83c792dc3ee8b26ea42b75a8146960fe41baf8f22d9a3ec9434e1b23595a52",
+      "prompt": "Un narrador en primera persona relata hechos inventados que incluyen diálogos y versos. ¿Qué rasgo permite clasificar el conjunto como narrativo, pese a esos elementos?",
+      "answer": "La presencia dominante de un narrador que organiza acciones",
+      "reason": "El narrador organiza acontecimientos; diálogos y versos pueden integrarse en relato y primera persona no implica documento real.",
+      "repair": null,
+      "observed_distractors": [
+        "El diálogo también puede estar subordinado al relato de un narrador.",
+        "Un verso integrado no determina por sí solo la función dominante del texto.",
+        "La primera persona puede ser una voz ficticia, como se indica en el enunciado."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-17",
+        "content_hash": "6e83c792dc3ee8b26ea42b75a8146960fe41baf8f22d9a3ec9434e1b23595a52",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-18",
+      "content_hash": "e88330824730b8ad232a522885f6e542b25fcfdf3d3bcf4e6386041b7dec1927",
+      "browser_content_hash": "46aaedd50a47a5123bb0792ab87088742dd76cbcc595e48ef75f5fba1cc9188d",
+      "prompt": "En «La objeción resultó insoslayable para el comité», ¿qué paráfrasis conserva con mayor precisión el adjetivo?",
+      "answer": "Que no podía ignorarse o eludirse",
+      "reason": "Insoslayable expresa imposibilidad de eludir; brevedad, aplazamiento inocuo e insignificancia no equivalen.",
+      "repair": null,
+      "observed_distractors": [
+        "La brevedad no determina si una objeción puede eludirse.",
+        "Aplazar sin consecuencias contradice la imposibilidad de eludirla.",
+        "La falta de importancia contradice la necesidad de atenderla."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-18",
+        "content_hash": "46aaedd50a47a5123bb0792ab87088742dd76cbcc595e48ef75f5fba1cc9188d",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "spanish-editorial-avanzado-19",
+      "content_hash": "025353f648af3dc5574304196a246c5a4aa48492d9772c0a101a95f3beac425a",
+      "browser_content_hash": "311fca612bca473113d032d4b5a031e89b387e229b5aef78e7fb97778841cecf",
+      "prompt": "En «El informe presenta conclusiones provisionales y las somete a contraste», ¿qué opción conserva el valor de «provisionales»?",
+      "answer": "Sujetas a revisión según nueva evidencia",
+      "reason": "Provisional indica revisabilidad, no inmutabilidad, certeza definitiva ni fabricación.",
+      "repair": null,
+      "observed_distractors": [
+        "Impide toda modificación, lo contrario de una conclusión provisional.",
+        "La certeza definitiva elimina el carácter revisable.",
+        "Una conclusión provisional puede estar fundamentada; no implica invención."
+      ],
+      "browser": {
+        "id": "spanish-editorial-avanzado-19",
+        "content_hash": "311fca612bca473113d032d4b5a031e89b387e229b5aef78e7fb97778841cecf",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-0",
+      "content_hash": "b5db9601cfc0f7a43e3920fe099bb746c46f47ffd7d74b2c0ef6125ec5a21edd",
+      "browser_content_hash": "6fe5f53349f8e5d30d6a6281f8b4c5ef7a5933abf90126c8e0dd2033a2c70f13",
+      "prompt": "En un cruce Aa × aa, con segregación mendeliana, ¿qué porcentaje esperado de descendientes tendrá dos alelos recesivos?",
+      "answer": "50 %",
+      "reason": "Aa produce A y a por igual; aa solo a: Aa y aa equiprobables.",
+      "repair": null,
+      "observed_distractors": [
+        "0 % supone que Aa nunca aporta a, pero la mitad de sus gametos sí lo lleva.",
+        "25 % corresponde a Aa × Aa; aquí el segundo progenitor aporta siempre a.",
+        "100 % supone que ambos progenitores aportan siempre a, pero Aa también puede aportar A."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-0",
+        "content_hash": "6fe5f53349f8e5d30d6a6281f8b4c5ef7a5933abf90126c8e0dd2033a2c70f13",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-1",
+      "content_hash": "cb3d7fbfe56733781c176d9b204df08d7ee97ee5cad502ead8f3cb7de39656ea",
+      "browser_content_hash": "1f2bbcf10f5a469c67aa8c09c458c26a71bcb8b41654c519a459dd344d031f7b",
+      "prompt": "Dos grupos de plantas reciben 40 mL y 80 mL de agua cada día, respectivamente; reciben igual luz y suelo. Al cabo de dos semanas se mide el crecimiento. ¿Qué variable se manipula?",
+      "answer": "La cantidad diaria de agua",
+      "reason": "El tratamiento cambia de 40 a 80 mL; crecimiento es respuesta; luz y suelo son controles.",
+      "repair": null,
+      "observed_distractors": [
+        "El crecimiento se mide después del tratamiento; es variable dependiente.",
+        "La luz es una condición controlada: no cambia entre grupos.",
+        "El suelo se mantiene constante para evitar una explicación alternativa."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-1",
+        "content_hash": "1f2bbcf10f5a469c67aa8c09c458c26a71bcb8b41654c519a459dd344d031f7b",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-2",
+      "content_hash": "31a051c2d7d13ac4817aa54312f777978d29b70917cd50282bc3b966a00cb681",
+      "browser_content_hash": "90513c427b70a9f978ebe3a8b5e93599d281a782fe42534fe9b9450ab7b417c7",
+      "prompt": "Al disolver NaCl sólido en agua, ¿qué descripción explica la conducción eléctrica de la disolución?",
+      "answer": "Los iones Na⁺ y Cl⁻ se separan de la red y pueden desplazarse",
+      "reason": "Disolución separa iones hidratados que transportan carga; no moléculas neutras de cloro ni ionización total del agua.",
+      "repair": null,
+      "observed_distractors": [
+        "Disolver una sal no transforma sus elementos en cloro molecular.",
+        "El agua no se disocia completamente: la sal aporta la mayor parte de los iones móviles.",
+        "Las especies neutras no transportan carga neta como lo hacen los iones móviles."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-2",
+        "content_hash": "90513c427b70a9f978ebe3a8b5e93599d281a782fe42534fe9b9450ab7b417c7",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-3",
+      "content_hash": "f7961d3a2b2c9480449d0f180021782a1b46936cb8e58521e373a588be17fece",
+      "browser_content_hash": "3ec8b01e62c2f0967fc16210db48014f4540087e4b4774f577e0da4b2ee54039",
+      "prompt": "Después de lluvias intensas, aumenta la concentración de nitratos en un río aguas abajo de cultivos. ¿Qué hipótesis es compatible con el hallazgo sin dar por demostrada la fuente?",
+      "answer": "La escorrentía pudo transportar nitratos de los fertilizantes al río",
+      "reason": "La lluvia facilita transporte de solutos desde cultivos; asociación espacial y temporal no identifica una fuente exclusiva; dilución por sí sola no implica aumento.",
+      "repair": null,
+      "observed_distractors": [
+        "La lluvia puede transportar nitratos; el hallazgo no demuestra que sea su única fuente.",
+        "La observación no descarta aportes de aguas residuales u otras fuentes de la cuenca.",
+        "Diluir una masa fija en mayor volumen tiende a reducir su concentración, no aumentarla."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-3",
+        "content_hash": "3ec8b01e62c2f0967fc16210db48014f4540087e4b4774f577e0da4b2ee54039",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-4",
+      "content_hash": "48b915f74edf45b1103d9a71213f60f442ccfd16eabbe6886eff68c5bbfb5c81",
+      "browser_content_hash": "8ec6a6782904c0d5908d53da3046f95c9e618b974fbd9440a948180b16e4e6fe",
+      "prompt": "Un ciclista mantiene 6 m/s durante 2,5 minutos. ¿Qué distancia recorre?",
+      "answer": "900 m",
+      "reason": "2,5 minutos son 150 segundos; 6 m/s por 150 s da 900 m.",
+      "repair": null,
+      "observed_distractors": [
+        "15 resulta de 6 × 2,5 sin convertir minutos a segundos; las unidades de tiempo no se cancelan.",
+        "360 = 6 × 60 corresponde a un minuto de recorrido, no a 2,5 minutos.",
+        "150 es el tiempo convertido a segundos; falta multiplicarlo por 6 m/s."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-4",
+        "content_hash": "8ec6a6782904c0d5908d53da3046f95c9e618b974fbd9440a948180b16e4e6fe",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-intermedio-naturales-5",
+      "content_hash": "d41869697d3ccd3511f2923add59b7ea576aa0b288f3c426feb05664ccc9c628",
+      "browser_content_hash": "12c3c62a2d4f95044b84d7c4970e1964a013ad773f968add5e80b34d1fff14fb",
+      "prompt": "El oxígeno pasa del alvéolo a la sangre por difusión. ¿Qué cambio estructural favorece este intercambio, si las demás condiciones no cambian?",
+      "answer": "Menor espesor de la barrera y mayor superficie de contacto",
+      "reason": "A gradiente constante, el flujo difusivo aumenta con área y disminuye con espesor; los otros cambios desfavorecen difusión.",
+      "repair": null,
+      "observed_distractors": [
+        "Una barrera más gruesa aumenta la distancia de difusión y reduce su velocidad.",
+        "Reducir el área limita la superficie disponible para que ocurra el intercambio.",
+        "Aumentar la distancia de difusión dificulta el paso de oxígeno."
+      ],
+      "browser": {
+        "id": "disciplinary-intermedio-naturales-5",
+        "content_hash": "12c3c62a2d4f95044b84d7c4970e1964a013ad773f968add5e80b34d1fff14fb",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-12",
+      "content_hash": "2f89cc1955045f58fa61169c49da13f6d85a94dbc7398566deb8c53eaa2e3ef8",
+      "browser_content_hash": "c5403cff8ada5fe555a85fd783ea6ed67a97694c88da38ef82bfd0a8bc394467",
+      "prompt": "Una célula diploide tiene 2n=10 cromosomas. Tras replicar el ADN, completa la meiosis I y II sin errores. ¿Qué combinación de cromosomas y cromátidas corresponde a cada gameto final?",
+      "answer": "5 cromosomas y 5 cromátidas",
+      "reason": "De 2n=10, meiosis I separa homólogos y deja n=5 cromosomas duplicados; meiosis II separa cromátidas, quedando cinco cromosomas monocromatídicos.",
+      "repair": null,
+      "observed_distractors": [
+        "5 cromosomas con 10 cromátidas describe el estado después de meiosis I, no después de meiosis II.",
+        "10 cromosomas conserva la dotación diploide; la meiosis reduce a la mitad el número cromosómico.",
+        "10 cromosomas y 20 cromátidas describe la célula diploide después de replicar ADN, antes de dividirse."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-12",
+        "content_hash": "c5403cff8ada5fe555a85fd783ea6ed67a97694c88da38ef82bfd0a8bc394467",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-13",
+      "content_hash": "1cb86920dab44d95c095a2b4af3e45bffb0d56091abacb8d169f9fa58f1efcef",
+      "browser_content_hash": "c9310cbf20a80be18b232d31290e1e0db849d43c2ee371d0869dfd6365b4e88a",
+      "prompt": "En un modelo autosómico recesivo con penetrancia completa, dos progenitores sin el rasgo tienen un hijo aa. ¿Cuál es la probabilidad de que dos nacimientos siguientes, independientes, presenten el rasgo en exactamente uno de ellos?",
+      "answer": "3/8",
+      "reason": "Padres sin rasgo con hijo aa son Aa; para dos nacimientos exactamente uno aa: 2(1/4)(3/4)=3/8.",
+      "repair": null,
+      "observed_distractors": [
+        "1/16 corresponde a que ambos nacimientos sean aa: (1/4)².",
+        "1/4 es el riesgo de aa en un solo nacimiento, no el evento combinado.",
+        "9/16 corresponde a que ninguno sea aa: (3/4)²."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-13",
+        "content_hash": "c9310cbf20a80be18b232d31290e1e0db849d43c2ee371d0869dfd6365b4e88a",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-14",
+      "content_hash": "026729929817270d1971a07d5e6eca54851cfb077010ade5ef4163028b0257dc",
+      "browser_content_hash": "818c704e82de094bf9466589f5087544af30024ac309e7dab9fbc1fd73b9832d",
+      "prompt": "Se comparan fertilizantes A y B con dos riegos distintos. Las plantas de A reciben 100 mL diarios y las de B, 200 mL. ¿Qué diseño permite separar efectos del fertilizante, del riego y su posible interacción?",
+      "answer": "Asignar al azar plantas comparables a A/100, A/200, B/100 y B/200 mL, con réplicas",
+      "reason": "Cruzar dos factores en las cuatro combinaciones permite estimar efectos principales e interacción; comparación original confunde ambos factores.",
+      "repair": null,
+      "observed_distractors": [
+        "Mantiene ambos factores confundidos: cualquier diferencia podría depender de uno u otro.",
+        "La altura inicial se confunde con el tratamiento y añade sesgo de selección.",
+        "Mezclar ambos fertilizantes impide comparar A con B."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-14",
+        "content_hash": "818c704e82de094bf9466589f5087544af30024ac309e7dab9fbc1fd73b9832d",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-15",
+      "content_hash": "3260d227b73ec8dd75cff781f5f6810cefdd0966db4df2a3c77af570248bf4ac",
+      "browser_content_hash": "0dcef0b385b4ed8762f317025f8d8524b14962e7268d8cd8cf71fb1893c52d60",
+      "prompt": "Dos cuencas descargan 200 m³ y 500 m³ de agua durante un periodo; ambas tienen concentración media representativa de nitrato de 4 mg/L. ¿Cuánta masa adicional de nitrato transporta la segunda?",
+      "answer": "1,2 kg",
+      "reason": "500−200=300 m³=300000 L; por 4 mg/L son 1200000 mg=1,2 kg.",
+      "repair": null,
+      "observed_distractors": [
+        "300 corresponde a la diferencia de volumen en m³; no es una masa en mg.",
+        "2 kg es toda la masa de la segunda cuenca (500 000 L × 4 mg/L), no la diferencia.",
+        "0,8 kg es la masa de la primera cuenca (200 000 L × 4 mg/L), no la diferencia."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-15",
+        "content_hash": "0dcef0b385b4ed8762f317025f8d8524b14962e7268d8cd8cf71fb1893c52d60",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-16",
+      "content_hash": "89ff01273062698f15f41d3254bd2367719c7e048942a18b0f51d9aafe371aa5",
+      "browser_content_hash": "4ae4451d7109d66bb8fb5171b1cf51281fe60d5ecd5c9db0503d9ceaee2ffca7",
+      "prompt": "Un cuerpo de 2 kg aumenta su rapidez de 3 m/s a 5 m/s. ¿Cuál es el trabajo neto realizado?",
+      "answer": "16 J",
+      "reason": "Trabajo neto es cambio de energía cinética: (2/2)(25−9)=16 J.",
+      "repair": null,
+      "observed_distractors": [
+        "4 J resulta de elevar al cuadrado el cambio de rapidez (5−3)², que no equivale a la diferencia de cuadrados.",
+        "25 J es la energía cinética final; falta restar los 9 J iniciales.",
+        "34 J suma ambas energías cinéticas en lugar de calcular su cambio."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-16",
+        "content_hash": "4ae4451d7109d66bb8fb5171b1cf51281fe60d5ecd5c9db0503d9ceaee2ffca7",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    },
+    {
+      "id": "disciplinary-avanzado-naturales-17",
+      "content_hash": "4a25ba34b7963680697d2fa8695e8a9d8eca3a47ebb1454ee15dec43e0975e43",
+      "browser_content_hash": "2a6b419d3f03495466f8f1396815988ab5222dd94efbfe3af22b90320097ddaf",
+      "prompt": "Dos centrales generan 24 kWh al día. A produce 1 kW constante durante 24 horas; B produce 4 kW durante seis horas y cero el resto. La demanda es 1 kW constante. Sin pérdidas y sin otras fuentes, ¿qué capacidad mínima de almacenamiento necesita B para cubrir las 18 horas sin producción?",
+      "answer": "18 kWh",
+      "reason": "Durante 18 horas sin producción demanda 1 kW; necesita 18 kWh, coincidente con excedente 3 kW por 6 horas.",
+      "repair": null,
+      "observed_distractors": [
+        "6 kWh cubren solo seis horas a 1 kW; faltan 12 horas.",
+        "24 kWh es la generación total diaria; 6 kWh se consumen mientras B genera.",
+        "4 kW es potencia instantánea; 4 kWh solo cubren cuatro horas de demanda."
+      ],
+      "browser": {
+        "id": "disciplinary-avanzado-naturales-17",
+        "content_hash": "2a6b419d3f03495466f8f1396815988ab5222dd94efbfe3af22b90320097ddaf",
+        "study_paths": 4,
+        "exam_review_paths": 4,
+        "checks": [
+          "keyboard_enter_space",
+          "visible_text_feedback",
+          "focus_after_study",
+          "disabled_after_study",
+          "exam_no_key_display",
+          "aria_pressed_choice",
+          "review_text_status",
+          "per_option_feedback"
+        ],
+        "semantic_status": "REVIEW",
+        "H_status": "BROWSER_SUBCHECK_EXECUTED"
+      }
+    }
+  ]
+}

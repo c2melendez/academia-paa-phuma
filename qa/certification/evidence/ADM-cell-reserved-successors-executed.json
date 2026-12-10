@@ -1,0 +1,367 @@
+{
+  "authority": "EXECUTED_TWO_CELL_RESERVED_SUCCESSORS_NO_PASS",
+  "checkout": "3346a937b8346560eda67f0bda45ac9a21648513",
+  "run": 47489518704,
+  "job": 145578798183,
+  "conclusion": "success",
+  "play_checkout": "416b8a69e3342f549e4a97f24ad3ccbe241c4319",
+  "af": [
+    {
+      "id": "adm-estudio-celula-avanzado-010",
+      "bank_role": "estudio",
+      "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-01: Distinguir adhesión, ingreso y multiplicación mediante ubicación de evidencia; no revelar el control de viabilidad reservado.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Only B shows internal signal; neither record measures synthesis or assembly.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternatives contradict observed conditions or confuse stages: Only B shows internal signal; neither record measures synthesis or assembly.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Explicit observations and a unique bounded conclusion: Only B shows internal signal; neither record measures synthesis or assembly.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal feedback distinguishes stages: Only B shows internal signal; neither record measures synthesis or assembly.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Multi-stage evidence and inference limit: Distinguir adhesión, ingreso y multiplicación mediante ubicación de evidencia; no revelar el control de viabilidad reservado.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New bilateral and semantic comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths pending.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+              "check_hash": "9225edf9eebcde99cc2c379355105015c5da4e68eb68b3d05ef604dd94dd8173",
+              "predecessor_hash": "1fafe77777eebe70ce908d3db3dca988ad4ea5489c97dc64a9e7f527a1934c59",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-023",
+      "bank_role": "estudio",
+      "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "CE-03: Disociar procesamiento químico y entrega correcta, en vez de localizar un error de clasificación de destino.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Normal destination does not imply normal chemical processing; the chemical observation directly distinguishes them.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Alternatives contradict observed conditions or confuse stages: Normal destination does not imply normal chemical processing; the chemical observation directly distinguishes them.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Explicit observations and a unique bounded conclusion: Normal destination does not imply normal chemical processing; the chemical observation directly distinguishes them.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Causal feedback distinguishes stages: Normal destination does not imply normal chemical processing; the chemical observation directly distinguishes them.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Multi-stage evidence and inference limit: Disociar procesamiento químico y entrega correcta, en vez de localizar un error de clasificación de destino.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "New bilateral and semantic comparison required.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Four response paths pending.",
+          "evidence": [
+            {
+              "source_ref": "tests/adm-cell-study-reserved-repairs.test.js",
+              "source_sha256": "1a7f6222abe24a059e87e16b3d4b43434a66576240596fc7f4e999463e0b82a8",
+              "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+              "check_hash": "da30aed030a5983aa394f1e991f385dc97711e1fc121c26a3822d834cc8b6ee8",
+              "predecessor_hash": "d2bcecac1500a8c92c2bb23445a15ba773511b5301734198f4b83d46b85975d2",
+              "criteria_revision": "7.11",
+              "authority": "ASSISTED_REPAIR_REVIEW_NO_PASS"
+            }
+          ]
+        }
+      },
+      "pending": [
+        "G",
+        "H"
+      ],
+      "insufficient": [],
+      "decision": "COMPLETE_CRITERIA",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "h": [
+    {
+      "id": "adm-estudio-celula-avanzado-023",
+      "content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-010",
+      "content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ],
+  "summary": {
+    "ids": 2,
+    "response_paths": 8,
+    "correct": 2,
+    "distractor": 6,
+    "new_pass": 0
+  },
+  "screen": {
+    "study": 150,
+    "exam": 18,
+    "play": 450,
+    "repaso": 37,
+    "reference_rows": 1420,
+    "changed": 2,
+    "whole_signal_ids": 0,
+    "subdecision_signal_ids": 0,
+    "changed_signal_ids": 0,
+    "new_pass": 0
+  },
+  "artifacts": {
+    "h": {
+      "id": 15919962356,
+      "name": "cell-reserved-repair-study-browser",
+      "digest": "sha256:b1f2d46371545e7f2101625b7b40ccc5352a1d3fd005b86317de3451fe28301b"
+    },
+    "g": {
+      "id": 15919987347,
+      "name": "cell-reserved-repair-live-screen",
+      "digest": "sha256:e4d2a5ffdc4f0dad9fe4c156221d3cd9d48b451272d55127bee46e117f10654f"
+    }
+  },
+  "pins": {
+    "qa/certification/cell-study-reserved-repairs.mjs": "d53616b9df893f9378f2735744245dde8d4d4813",
+    "tests/adm-cell-study-reserved-repairs.test.js": "d96139003ad87c660a4116228d7f3cd6af0e9cb1",
+    "scripts/audit-cell-study-reserved-repair-browser.mjs": "7cab3a5e46874e33246a9e6ea1f943c82fa05e85",
+    "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
+    "scripts/adm-cell-reserved-repair-live-screen.mjs": "acabb49b8dfea3f475fd12deba6586b8ecae32dc",
+    ".github/workflows/adm-r242-cell-reserved-witness.yml": "84a8db23c7dc44cd86ab6c754d44ff03b922850e",
+    "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+    "qa/certification/native-dossier-gate.mjs": "c0d21d330514eeae4da1e9c559e5504b2794df6b",
+    "src/certification/freshExam.js": "7a5460bcb2693d281a3e0ee84eaaeae44775e5c8",
+    "data/cellCandidates.js": "f0e3673ac76c6740b1aa32451dda9b3b5f3e52e2"
+  }
+}

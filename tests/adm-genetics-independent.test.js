@@ -36,6 +36,16 @@ test('Genetics candidates: unique IDs, four distinct options, feedback and appro
 // unsupported stimulus fails closed instead of inheriting an old key.
 function reconstruct(q){
  const p=q.prompt;let m;
+ if((m=/^En una población de plantas, ([A-Z]) y ([a-z]) representan dos variantes de un mismo gen\. ¿Cómo se denominan esas variantes\?$/.exec(p))){
+  assert.equal(m[1].toLowerCase(),m[2]);
+  return q.options.flatMap((v,i)=>v.trim().toLocaleLowerCase('es')==='alelos'?[i]:[]);
+ }
+ if(/^Dos cultivos celulares inicialmente equivalentes se mantienen a la misma temperatura\. Solo uno recibe radiación UV; después se detectan más cambios en secuencias de ADN en ese cultivo\. ¿Qué conclusión apoya el diseño\?$/.test(p)){
+  // Under the stated comparison UV is the varied condition. A defensible
+  // inference is limited to the observed sequence changes and these conditions.
+  return q.options.flatMap((v,i)=>/^La exposición UV pudo aumentar las mutaciones bajo esas condiciones$/i.test(v.trim())?[i]:[]);
+ }
+
  if((m=/^En una especie hipotética, ([A-Z]{2}) produce flores (\w+), ([A-Za-z]{2}) (\w+) y ([a-z]{2}) (\w+)\. ¿Qué cruce puede producir descendientes de los tres colores\?$/.exec(p))){
   const phenotype=new Map([[canonical(m[1]),m[2]],[canonical(m[3]),m[4]],[canonical(m[5]),m[6]]]);
   assert.equal(phenotype.size,3);assert.equal(new Set(phenotype.values()).size,3);
@@ -70,8 +80,8 @@ function reconstruct(q){
 }
 function verify(q){assert.deepEqual(reconstruct(q),[q.correct]);}
 test('Genetics: visible-stimulus reconstruction, unique equivalent answer and mutation controls',()=>{
- const numeric=items.filter(q=>/-(02|03|05|06)$/.test(q.id));assert.equal(numeric.length,4);
- for(const q of numeric){
+ assert.equal(items.length,6);
+ for(const q of items){
   verify(q);
   assert.throws(()=>verify({...q,correct:(q.correct+1)%4}));
   assert.throws(()=>verify({...q,prompt:'Enunciado sustituido sin evidencia'}));
@@ -79,8 +89,10 @@ test('Genetics: visible-stimulus reconstruction, unique equivalent answer and mu
   assert.throws(()=>verify({...q,options}));
   console.log('ADM_GENETICS_ORACLE '+JSON.stringify({id:q.id,scope:'B_PARTIAL_VISIBLE_RECONSTRUCTION',status:'CHECKED',semantic_status:'REVIEW'}));
  }
- const rh=numeric.find(q=>q.id.endsWith('-05'));
+ const comparison=items.find(q=>q.id.endsWith('-04'));
+ assert.throws(()=>verify({...comparison,prompt:comparison.prompt.replace('a la misma temperatura','a temperaturas distintas')}),/unsupported visible genetics stimulus/);
+ const rh=items.find(q=>q.id.endsWith('-05'));
  assert.throws(()=>verify({...rh,prompt:rh.prompt.replace('dos hijos','tres hijos')}));
- const conditional=numeric.find(q=>q.id.endsWith('-06'));
+ const conditional=items.find(q=>q.id.endsWith('-06'));
  const options=[...conditional.options];options[(conditional.correct+1)%4]='4/6';assert.throws(()=>verify({...conditional,options}));
 });

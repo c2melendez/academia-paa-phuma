@@ -1,0 +1,34 @@
+name: ADM Cell UNI current changed Study H
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audit-cell-uni-current-browser.mjs'
+      - '.github/workflows/adm-cell-uni-current-h.yml'
+      - 'qa/certification/cell-uni-coverage-repairs.mjs'
+      - 'qa/certification/cell-uni-local-repair.mjs'
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build actual public app without candidate publication
+        run: npm run build
+      - name: Install isolated browser dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/adm-playwright"
+          npm install --prefix "$RUNNER_TEMP/adm-playwright" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/adm-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Execute changed Study items on actual compiled UI
+        run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/audit-cell-uni-current-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adm-cell-uni-current-study-h
+          path: reports/adm-cell-uni-current-study-browser.json
+          if-no-files-found: error
