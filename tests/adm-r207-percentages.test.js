@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {percentagesR207Candidates as cohort} from '../data/percentagesR207Candidates.js';
 import {BANK} from '../data/questionBank.js';
 import {proportionsR169Candidates} from '../data/proportionsR169Candidates.js';
+import {fractionsR208Candidates} from '../data/fractionsR208Candidates.js';
 import {candidateBank} from '../scripts/phuma-pair-preventive-screen.mjs';
 import {stimulusKey} from '../src/certification/identity.js';
 import {checkPercentage,reconstructPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
@@ -74,4 +75,25 @@ test('R207 rejects missing or non-text alternatives at every position for all 15
    assert.throws(()=>checkPercentage({...q,options:wrapped}),/invalid numeric options/,q.id+' non-text '+i);
   }
  }
+});
+
+// R207/R208 cross-candidate: each independent cohort has its own numeric oracle,
+// but isolation also requires comparing candidate stimuli across sibling topics.
+test('R207/R208 cross-candidate IDs and visible stimuli remain disjoint',()=>{
+ const a=cohort,b=fractionsR208Candidates;
+ assert.equal(a.length,150);assert.equal(b.length,150);
+ const ids=new Set(a.map(q=>q.id)),stimuli=new Set(a.map(stimulusKey));
+ assert.equal(ids.size,a.length);
+ assert.equal(stimuli.size,a.length);
+ for(const q of b){
+  assert.ok(!ids.has(q.id),'cross-topic candidate ID: '+q.id);
+  assert.ok(!stimuli.has(stimulusKey(q)),'cross-topic material stimulus: '+q.id);
+  ids.add(q.id);stimuli.add(stimulusKey(q));
+ }
+ assert.equal(ids.size,300);
+ assert.equal(stimuli.size,300);
+ // The rejection mechanism must remain sensitive to a real collision.
+ const alias={...b[0],id:a[0].id};
+ assert.ok(ids.has(alias.id));
+ assert.ok(stimuli.has(stimulusKey({...alias,prompt:a[0].prompt})));
 });
