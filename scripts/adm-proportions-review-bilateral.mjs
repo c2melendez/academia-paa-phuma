@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='ac8f9ad805dd3ad13e4a845b316831df293c7b24';
-const [mode,input,out]=process.argv.slice(2);
+const expectedPlay='31266e218897d5267695abefb14ad6f87c7bd706';
+const expectedSim='fcc37c18f41f12982e51f6f06a24390daa36bfaa';
+const [mode,input,out,dist='dist']=process.argv.slice(2);
 if(mode==='--export'){
  const {fingerprintVisible}=await import('../../scripts/adm-r140-bilateral-g.mjs');
  const {mathM3R197CandidatePool}=await import('../src/lib/math-m3.ts');
@@ -37,13 +40,41 @@ if(mode==='--export'){
 }else if(mode==='--compare'){
  const {fingerprintVisible}=await import('./adm-r140-bilateral-g.mjs');
  const {compareFields}=await import('./adm-operations-c09-current.mjs');
- const {prepareProportions}=await import('../qa/certification/proportions-r183-admission.mjs');
+ const {reconcileProportionsPublication}=await import('../qa/certification/proportions-r191-publication.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const build=(path)=>import(pathToFileURL(resolve(dist,path)).href);
+ const simRelease=readFileSync(resolve(dist,'revision-docente.txt'),'utf8').trim();
+ assert.equal(simRelease,expectedSim,'unexpected Pages revision');
+ const {BANK,generateExam}=await build('data/questionBank.js');
+ const {CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS}=await build('data/contractualPublished.js');
+ const scope=q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Proporciones';
+ const project=(q,kind)=>({id:q.id,kind,level:q.level,hash:digest(q),fields:[q.prompt,q.passage].filter(Boolean).map(fingerprintVisible)});
  const exp=JSON.parse(readFileSync(input,'utf8'));
  assert.equal(exp.authority,'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY');assert.equal(exp.checkout,expectedPlay);
  const games=exp.rows.filter(q=>q.kind==='PLAY'),repaso=exp.rows.filter(q=>q.kind!=='PLAY');
  assert.equal(games.length,450);for(const kind of ['GUIDED','TRANSFER','WORKED_EXAMPLE'])assert.equal(repaso.filter(q=>q.kind===kind).length,7);
- const study=prepareProportions().records.map(({live:q})=>({id:q.id,kind:'STUDY',hash:sha(JSON.stringify(q)),fields:[fingerprintVisible(q.prompt)]}));
+ const studyProof=reconcileProportionsPublication(BANK);
+ const studyIds=new Set(studyProof.records.map(q=>q.id));
+ const study=BANK.filter(q=>studyIds.has(q.id)&&scope(q)).map(q=>project(q,'STUDY'));
  assert.equal(study.length,150);assert.equal(new Set([...exp.rows,...study].map(q=>q.id)).size,621);
+ const quota=CONTRACT.areas.find(a=>a.id==='matematicas').subtopics.find(q=>q.topic==='Aritmética'&&q.subtopic==='Proporciones');
+ assert.equal(quota.total,quota.per_level*CONTRACT.levels.length);
+ const bankById=new Map(EXCLUSIVE_BANK.map(q=>[q.id,q]));
+ assert.equal(bankById.size,EXCLUSIVE_BANK.length,'duplicate published exclusive ID');
+ const admissions=new Set();
+ for(const a of EXCLUSIVE_ADMISSIONS){
+  const q=bankById.get(a.id);
+  assert.ok(q&&q.bankRole==='simulacro'&&digest(q)===a.content_hash&&a.semantic_status==='PASS_SEMANTIC'&&a.oracle_status==='VERIFIED'&&!admissions.has(a.id),'exclusive admission does not match published item');
+  admissions.add(a.id);
+ }
+ const exclusive=EXCLUSIVE_BANK.filter(scope).map(q=>project(q,'SIMULACRO_EXCLUSIVO'));
+ // The legacy generator draws mathematics from the shared BANK by level.
+ const legacy=BANK.filter(scope).map(q=>project(q,'SIMULACRO_LEGADO'));
+ const sampled=CONTRACT.levels.map(level=>{
+  const {questions}=generateExam(level);
+  assert.equal(questions.length,CONTRACT.questions_per_form);
+  return {level,proportions:questions.filter(scope).length};
+ });
  // Negative control binds this run to the existing comparator.
  assert.equal(compareFields(repaso[0],{...repaso[0],id:'negative-control'})?.exact,true);
  const screen=(q,peers)=>{
@@ -54,15 +85,28 @@ if(mode==='--export'){
  assert.ok(rows.every(r=>r.compared===620));
  // The Repaso screen does not compare the exercise banks to each other.
  // Reuse the same comparator, retaining signals for individual adjudication.
- const studyAgainstGames=study.map(q=>screen(q,games));
- const gamesStudy={
-  comparisons:studyAgainstGames.reduce((total,row)=>total+row.compared,0),
-  signal_ids:studyAgainstGames.filter(row=>row.signals.length>0).length,
-  exact_signal_ids:studyAgainstGames.filter(row=>row.signals.some(signal=>signal.exact||signal.compound)).length,
-  rows:studyAgainstGames.filter(row=>row.signals.length>0),
+ const compare=(left,right)=>{
+  const scanned=left.map(q=>screen(q,right));
+  const signaled=scanned.filter(row=>row.signals.length>0);
+  return {comparisons:scanned.reduce((total,row)=>total+row.compared,0),signal_ids:signaled.length,
+   exact_signal_ids:signaled.filter(row=>row.signals.some(signal=>signal.exact)).length,
+   compound_signal_ids:signaled.filter(row=>row.signals.some(signal=>signal.compound)).length,
+   rows:signaled};
  };
+ const gamesStudy=compare(study,games);
  assert.equal(gamesStudy.comparisons,games.length*study.length);
- const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,sim_dependencies:Object.fromEntries(['data/proportionsR169Candidates.js','qa/certification/proportions-r183-admission.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),counts:{games:450,study:150,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact||s.compound)).length},rows,exclusive:'NOT_OBSERVED',pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
- report.games_study=gamesStudy;
- writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,games_study_signal_ids:gamesStudy.signal_ids,games_study_exact_signal_ids:gamesStudy.exact_signal_ids,play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,new_pass:0}));
+ const perLevel=CONTRACT.levels.map(level=>{
+  const published=exclusive.filter(q=>q.level===level),admitted=published.filter(q=>admissions.has(q.id)).length;
+  return {level,required:quota.per_level,published:published.length,admitted,deficit:Math.max(0,quota.per_level-admitted),legacy_pool:legacy.filter(q=>q.level===level).length};
+ });
+ const exclusivePairs=compare(exclusive,[...games,...study,...repaso]);
+ const legacyPairs=compare(legacy,[...games,...study,...repaso]);
+ const sharedStudyIds=legacy.filter(q=>studyIds.has(q.id)).map(q=>q.id);
+ const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
+  sim_dependencies:Object.fromEntries(['qa/certification/proportions-r191-publication.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),
+  sim_build_dependencies:Object.fromEntries(['data/questionBank.js','data/contractualPublished.js','src/main.js'].map(p=>[p,sha(readFileSync(resolve(dist,p)))])),
+  counts:{games:games.length,study:study.length,study_admitted:studyProof.semantic_pass,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact)).length},
+  rows,games_study:gamesStudy,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n');
+ console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
 }else throw Error('expected --export or --compare');
