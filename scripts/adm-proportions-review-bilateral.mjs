@@ -9,7 +9,7 @@ const sha=x=>createHash('sha256').update(x).digest('hex');
 const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const expectedPlay='31266e218897d5267695abefb14ad6f87c7bd706';
 const expectedSim='fcc37c18f41f12982e51f6f06a24390daa36bfaa';
-const [mode,input,out,dist='dist']=process.argv.slice(2);
+const [mode,input,out,dist='dist',reservedCandidatePath]=process.argv.slice(2);
 if(mode==='--export'){
  const {fingerprintVisible}=await import('../../scripts/adm-r140-bilateral-g.mjs');
  const {mathM3R197CandidatePool}=await import('../src/lib/math-m3.ts');
@@ -102,11 +102,51 @@ if(mode==='--export'){
  const exclusivePairs=compare(exclusive,[...games,...study,...repaso]);
  const legacyPairs=compare(legacy,[...games,...study,...repaso]);
  const sharedStudyIds=legacy.filter(q=>studyIds.has(q.id)).map(q=>q.id);
+ // Optional private candidate input. Only fingerprints and IDs go into the report.
+ let candidateCheck;
+ if(reservedCandidatePath){
+  const inputBytes=readFileSync(reservedCandidatePath);
+  const {simulacro,estudio}=JSON.parse(inputBytes);
+  assert.equal(simulacro.length,quota.total);
+  assert.equal(estudio.length,CONTRACT.levels.length);
+  for(const [items,role] of [[simulacro,'simulacro'],[estudio,'estudio']]){
+   for(const q of items){
+    assert.ok(scope(q)&&q.candidateOnly===true&&q.semantic_status==='REVIEW'&&q.bankRole===role);
+    assert.ok(typeof q.prompt==='string'&&q.prompt.trim()&&typeof q.id==='string'&&q.id.trim());
+    if(role==='estudio')assert.equal(q.objective,'PR-07');
+   }
+   for(const level of CONTRACT.levels)
+    assert.equal(items.filter(q=>q.level===level).length,role==='simulacro'?quota.per_level:1);
+  }
+  const candidates=[
+   ...estudio.map(q=>project(q,'STUDY_PR07_CANDIDATE')),
+   ...simulacro.map(q=>project(q,'SIMULACRO_CANDIDATE'))
+  ];
+  assert.equal(new Set(candidates.map(q=>q.id)).size,candidates.length,'ID candidato duplicado');
+  const liveBank=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
+  const liveComparison=compare(candidates,[...exp.rows,...liveBank]);
+  const internalSignals=candidates.flatMap((q,i)=>screen(q,candidates.slice(i+1)).signals);
+  const materialPairs=[...liveComparison.rows.flatMap(r=>r.signals),...internalSignals].filter(s=>s.exact||s.compound);
+  const existingIds=new Set([...exp.rows,...liveBank].map(q=>q.id));
+  assert.deepEqual(candidates.filter(q=>existingIds.has(q.id)).map(q=>q.id),[],'ID reservado ya existente');
+  assert.deepEqual(materialPairs,[],'Coincidencia material de un candidato reservado');
+  candidateCheck={
+   authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
+   input_sha256:sha(inputBytes),
+   study_pr07:estudio.length,
+   simulacro:simulacro.length,
+   external_comparisons:liveComparison.comparisons,
+   internal_pairs:candidates.length*(candidates.length-1)/2,
+   external_signals:liveComparison.rows,
+   internal_signals:internalSignals,
+   new_pass:0
+  };
+ }
  const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
   sim_dependencies:Object.fromEntries(['qa/certification/proportions-r191-publication.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),
   sim_build_dependencies:Object.fromEntries(['data/questionBank.js','data/contractualPublished.js','src/main.js'].map(p=>[p,sha(readFileSync(resolve(dist,p)))])),
   counts:{games:games.length,study:study.length,study_admitted:studyProof.semantic_pass,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact)).length},
-  rows,games_study:gamesStudy,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
+  rows,games_study:gamesStudy,candidate_screen:candidateCheck,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');
  console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
 }else throw Error('expected --export or --compare');
