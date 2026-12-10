@@ -44,3 +44,16 @@ test('STEM-02: contextual fractions reject impossible parts, preserve legitimate
   'De un fondo se usa 3/2 del total y después 3/2 del saldo. Quedan L 20. ¿Cuántos lempiras había inicialmente?'
  ])assert.throws(()=>reconstructFraction(prompt),/part exceeds whole/);
 });
+
+test('R208 rejects incomplete visible alternatives before rational reconstruction of options',()=>{
+ for(const q of cohort){
+  assert.equal(checkFraction(q).key,q.options[q.correct]);
+  for(let i=0;i<4;i++){
+   const sparse=[...q.options];delete sparse[i];
+   assert.throws(()=>checkFraction({...q,options:sparse}),/invalid options/,q.id+' missing '+i);
+   const wrapped=[...q.options];wrapped[i]=Object(q.options[i]);
+   assert.throws(()=>checkFraction({...q,options:wrapped}),/invalid options/,q.id+' non-text '+i);
+  }
+ }
+ console.log('ADM_FRACTIONS_VISIBLE_ALTERNATIVES '+JSON.stringify({candidates:cohort.length,positive:cohort.length,negative:cohort.length*8,new_pass:0}));
+});
