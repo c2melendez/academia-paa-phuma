@@ -362,3 +362,19 @@ test('current Cell repaired identities: bilateral screen against the native expo
  for(const r of reports)console.log('ADM_CELL_CURRENT_REPAIRED_G_SCREEN '+JSON.stringify(r));
  assert.equal(reports.length,2);
 });
+
+test('Cell repaired Study: exact R4 foundations support both decisions, but the measurement design retains a PF hold',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {resolve}=await import('node:path');
+ const {reviewCellV111StudyAlignment}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const root=process.env.ADM_CELL_R4_SCALE_ROOT;
+ const readPlay=path=>readFileSync(resolve(root,path));
+ const report=reviewCellV111StudyAlignment({readPlay});
+ assert.deepEqual(report.records.map(r=>r.pc.status),['CANDIDATE_SUPPORT_REVIEW','CANDIDATE_SUPPORT_REVIEW']);
+ assert.deepEqual(report.records.map(r=>r.pf.status),['FORM_ANALOGUE_REVIEW','FORM_DEPTH_REVIEW']);
+ assert.equal(report.c09,'REVIEW');
+ assert.equal(report.new_pass,0);
+ assert.throws(()=>reviewCellV111StudyAlignment({readPlay:path=>path.endsWith('LearningBridge.tsx')
+  ? Buffer.concat([readPlay(path),Buffer.from(' ')]) : readPlay(path)}),/stale Cell alignment dependency/);
+ console.log('ADM_CELL_CURRENT_STUDY_PC_PF '+JSON.stringify(report.records));
+});
