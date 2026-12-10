@@ -175,3 +175,21 @@ const priorHashes={
   "adm-estudio-genetica-avanzado-050": "21d5bbc878ddb504561adf8fb7755ec4858835bee014dc3d7d049a502fd5bb43"
 };
 test('retains the 120 executed payloads byte-for-byte; changes only 30 targeted identities',()=>{assert.equal(Object.keys(priorHashes).length,150);for(const q of items){const hash=createHash('sha256').update(JSON.stringify(q)).digest('hex');assert.ok(priorHashes[q.id]);if(q.bankVersion===2)assert.notEqual(hash,priorHashes[q.id],q.id);else assert.equal(hash,priorHashes[q.id],q.id);} });
+
+// Same four-visible-options requirement as the repaired Cell and Percentage oracles.
+test('Genetics Study: reject sparse, non-text, blank and extra visible alternatives in both existing oracles',()=>{
+ for(const q of items){
+  const check=q.bankVersion===2?checkGeneticsConcept:checkGeneticsStudy;
+  assert.equal(check(q).new_pass,0);
+  for(let i=0;i<4;i++){
+   const sparse=[...q.options];delete sparse[i];
+   assert.throws(()=>check({...q,options:sparse}),/invalid visible alternatives/,q.id+' missing '+i);
+   const wrapped=[...q.options];wrapped[i]=Object(q.options[i]);
+   assert.throws(()=>check({...q,options:wrapped}),/invalid visible alternatives/,q.id+' non-text '+i);
+   const blank=[...q.options];blank[i]='  ';
+   assert.throws(()=>check({...q,options:blank}),/invalid visible alternatives/,q.id+' blank '+i);
+  }
+  assert.throws(()=>check({...q,options:[...q.options,q.options[0]]}),/invalid visible alternatives/,q.id+' extra');
+ }
+ console.log('ADM_GENETICS_VISIBLE_ALTERNATIVES '+JSON.stringify({candidates:items.length,positive:items.length,negative:items.length*13,new_pass:0}));
+});
