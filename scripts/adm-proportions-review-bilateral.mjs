@@ -52,6 +52,17 @@ if(mode==='--export'){
  };
  const rows=repaso.map(q=>screen(q,[...games,...study,...repaso.filter(p=>p.id!==q.id)]));
  assert.ok(rows.every(r=>r.compared===620));
+ // The Repaso screen does not compare the exercise banks to each other.
+ // Reuse the same comparator, retaining signals for individual adjudication.
+ const studyAgainstGames=study.map(q=>screen(q,games));
+ const gamesStudy={
+  comparisons:studyAgainstGames.reduce((total,row)=>total+row.compared,0),
+  signal_ids:studyAgainstGames.filter(row=>row.signals.length>0).length,
+  exact_signal_ids:studyAgainstGames.filter(row=>row.signals.some(signal=>signal.exact||signal.compound)).length,
+  rows:studyAgainstGames.filter(row=>row.signals.length>0),
+ };
+ assert.equal(gamesStudy.comparisons,games.length*study.length);
  const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),dependencies:exp.dependencies,sim_dependencies:Object.fromEntries(['data/proportionsR169Candidates.js','qa/certification/proportions-r183-admission.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),counts:{games:450,study:150,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact||s.compound)).length},rows,exclusive:'NOT_OBSERVED',pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
- writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,new_pass:0}));
+ report.games_study=gamesStudy;
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,games_study_signal_ids:gamesStudy.signal_ids,games_study_exact_signal_ids:gamesStudy.exact_signal_ids,play_checkout:report.play_checkout,sim_checkout:report.sim_checkout,new_pass:0}));
 }else throw Error('expected --export or --compare');
