@@ -326,3 +326,39 @@ test('Cell current repaired dossiers reuse native gate and retain only independe
  }
  console.log('ADM_CELL_REPAIRED_DOSSIERS '+JSON.stringify(r.records.map(({id,content_hash,pending,decision})=>({id,content_hash,pending,decision,new_pass:0}))));
 });
+
+
+// Consume the existing bilateral workflow's actual native export. Outside that
+// workflow the receipt is absent; do not substitute a synthetic inventory.
+test('current Cell repaired identities: bilateral screen against the native exported inventory',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {execFileSync}=await import('node:child_process');
+ const {compareFields}=await import('../scripts/adm-operations-c09-current.mjs');
+ const {fingerprintVisible}=await import('../scripts/adm-r140-bilateral-g.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const {reviewCellV111RepairedDossiers}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const exp=JSON.parse(readFileSync('uni-successor-fingerprints.json','utf8'));
+ assert.equal(exp.authority,'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS');
+ assert.equal(exp.checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
+ assert.equal(exp.r3.checkout,exp.checkout);
+ assert.equal(exp.new_pass,0);
+ const games=exp.r3.cell,historical=exp.r3.reserved,delta=exp.delta.filter(d=>d.scope==='cell');
+ assert.equal(games.length,450);assert.equal(historical.length,64);
+ assert.equal(games.filter(p=>p.individual?.length).length,450);
+ const projection=projectCellV111DistractorRepairs(),dossiers=reviewCellV111RepairedDossiers({projection});
+ assert.equal(projection.rows.filter(q=>q.bankRole==='estudio').length,150);
+ assert.equal(projection.rows.filter(q=>q.bankRole==='simulacro').length,18);
+ const bank=projection.rows.map(q=>({id:q.id,kind:q.bankRole==='estudio'?'STUDY_CANDIDATE':'SIMULACRO_COHORT',hash:digest(q),fields:[fingerprintVisible(q.prompt)]}));
+ const reports=dossiers.records.map(d=>{
+  const focal=bank.find(q=>q.id===d.id);assert.equal(focal.hash,d.content_hash);
+  const peers=[...games,...historical,...delta,...bank.filter(p=>p.id!==focal.id)];
+  assert.equal(new Set(peers.map(p=>p.id)).size,peers.length);
+  assert.equal(peers.length,450+64+delta.length+167);
+  assert.ok(compareFields(focal,{...focal,id:'NEGATIVE_DUPLICATE'})?.exact);
+  const signals=peers.flatMap(p=>{const whole=compareFields(focal,p),part=p.individual?.length?compareFields(focal,{...p,fields:p.individual}):null;return whole||part?[{peer:p.id,peer_hash:p.hash,kind:p.kind,whole,part}]:[];});
+  return {id:focal.id,content_hash:focal.hash,play_checkout:exp.checkout,sim_checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),compared:peers.length,individual_play_peers:450,signals,decision:'REVIEW_MATERIAL',new_pass:0};
+ });
+ for(const r of reports)console.log('ADM_CELL_CURRENT_REPAIRED_G_SCREEN '+JSON.stringify(r));
+ assert.equal(reports.length,2);
+});
