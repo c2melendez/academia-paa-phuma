@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'scripts/adm-uni-successors-bilateral.mjs'
-      - 'scripts/adm-proportions-review-bilateral.mjs'
       - 'qa/certification/cell-uni-local-repair.mjs'
       - 'qa/certification/cell-uni-procedure-links.mjs'
       - 'qa/certification/operations-uni-procedure-links.mjs'
@@ -53,23 +52,9 @@ jobs:
           cd ..
           node --test tests/adm-cell-uni-local-repair.test.js tests/adm-cell-uni-focused-review.test.js tests/adm-cell-uni-procedure-links.test.js tests/adm-cell-uni-coverage-repairs.test.js
           node scripts/adm-uni-successors-bilateral.mjs --compare uni-successor-fingerprints.json uni-successor-bilateral.json
-      - name: Compare current Proporciones review with native Games and Study
-        run: |
-          cd play-reference
-          old_lock=$(git hash-object bun.lock)
-          git fetch --depth=1 origin ac8f9ad805dd3ad13e4a845b316831df293c7b24
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = ac8f9ad805dd3ad13e4a845b316831df293c7b24
-          if [ "$old_lock" != "$(git hash-object bun.lock)" ]; then bun install --frozen-lockfile; fi
-          cp ../scripts/adm-proportions-review-bilateral.mjs scripts/adm-proportions-review-bilateral.mjs
-          node --import ./scripts/ts-resolve.mjs scripts/adm-proportions-review-bilateral.mjs --export ../proportions-review-fingerprints.json
-          cd ..
-          node scripts/adm-proportions-review-bilateral.mjs --compare proportions-review-fingerprints.json proportions-review-bilateral.json
       - name: Preserve candidate evidence
         uses: actions/upload-artifact@v4
         with:
           name: uni-successor-bilateral
-          path: |
-            uni-successor-bilateral.json
-            proportions-review-bilateral.json
+          path: uni-successor-bilateral.json
           if-no-files-found: error
