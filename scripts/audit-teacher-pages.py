@@ -4,9 +4,53 @@ import os
 import re
 from playwright.sync_api import sync_playwright, expect
 
+def audit_cell_study(page, base):
+    expected = {
+        'basico': {'adm-estudio-celula-basico-023'},
+        'intermedio': {'adm-estudio-celula-intermedio-001', 'adm-estudio-celula-intermedio-002'},
+        'avanzado': {'adm-estudio-celula-avanzado-026'},
+    }
+    page.goto(base)
+    public = page.evaluate("""async () => {
+        const {CELL_STUDY_PUBLISHED: study} = await import('./data/cellStudyPublished.js');
+        const {BANK, generateExam} = await import('./data/questionBank.js');
+        const {EXCLUSIVE_BANK} = await import('./data/contractualPublished.js');
+        return {study, in_other_banks: study.some(q =>
+            [...BANK, ...EXCLUSIVE_BANK, ...generateExam(q.level).questions].some(x => x.id === q.id))};
+    }""")
+    assert not public['in_other_banks']
+    study = {q['prompt']: q for q in public['study']}
+    assert set(q['id'] for q in study.values()) == set.union(*expected.values())
+    page.locator('button[data-action=study]').first.click()
+    page.locator('#s-area').select_option('naturales')
+    page.locator('#s-topic').select_option('Biología')
+    page.locator('#s-subtopic').select_option('Célula')
+    start = page.locator('button[data-action=start-study]')
+    for level, ids in expected.items():
+        page.locator('#s-level').select_option(level)
+        expect(page.get_by_text(f'{len(ids)} preguntas inéditas de Célula', exact=False)).to_be_visible()
+        start.click()
+        seen = set()
+        for _ in ids:
+            item = study[page.locator('.question-panel h2').inner_text()]
+            assert item['id'] in ids and item['id'] not in seen
+            seen.add(item['id'])
+            expect(page.locator('#study-feedback')).to_have_count(0)
+            options = page.locator('.question-panel button[data-action=answer]')
+            expect(options).to_have_count(4)
+            options.nth(item['correct']).press('Enter')
+            feedback = page.locator('#study-feedback')
+            expect(feedback).to_contain_text('¡Correcto!')
+            expect(feedback).to_be_focused()
+            page.locator('button[data-action=next-study]').click()
+        assert seen == ids
+        expect(start).to_be_disabled()
+        expect(page.get_by_text('No hay más preguntas inéditas de Célula disponibles en este nivel.')).to_be_visible()
+
+
 base = 'http://127.0.0.1:8766/'
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.environ.get("ADM_CHROMIUM_EXECUTABLE"))
     page = browser.new_page(accept_downloads=True)
     errors, requests = [], []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -72,6 +116,8 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
+    audit_cell_study(page, base)
+    page.goto(base + 'src/revision-docente.html')
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'
     # Fail closed if CDN or release marker ever points to a different revision.
     page.route('**/revision-docente.txt', lambda route: route.fulfill(status=200, body='0'*40))
@@ -80,4 +126,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print('ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback; no semantic PASS')
+print('ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback and 4 separate Cell Study paths; no semantic PASS')
