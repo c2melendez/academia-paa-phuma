@@ -187,6 +187,19 @@ test('current scale association is conditional on the exact previously executed 
  }
 });
 
+test('published R4 supplies the scale procedure without admitting the reserved item',{skip:!process.env.ADM_CELL_R4_PAGES_ROOT},async()=>{
+ const {currentCellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const observed=currentCellProcedureLinks({scaleRoot:process.env.ADM_CELL_R4_PAGES_ROOT});
+ const item=observed.records.find(q=>q.id==='adm-simulacro-celula-basico-002');
+ assert.equal(item.support.authority,'PUBLISHED_R4_SCALE_SUPPORT_NO_PASS');
+ assert.equal(item.support.pages_run,48671446608);
+ assert.equal(item.support.profiles.length,4);
+ assert.equal(item.pf.status,'FORM_ANALOGUE_REVIEW');
+ assert.equal(observed.reserved_pending.length,0);
+ assert.equal(observed.c09,'REVIEW');
+ assert.equal(observed.new_pass,0);
+});
+
 test('v1.11 adjudicates the actual 30 distinct internal Operations signals by operative quantities, not lexical distance',async()=>{
  const {projectOperationsV111FormRepairs,reviewOperationsV111LocalVariants}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const {prepareStudyC09Publication}=await import('../qa/certification/operations-study-c09-admission.mjs');
@@ -363,7 +376,7 @@ test('current Cell repaired identities: bilateral screen against the native expo
  assert.equal(reports.length,2);
 });
 
-test('Cell repaired Study: exact R4 foundations support both decisions, but the measurement design retains a PF hold',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+test('Cell repaired Study: exact R4 foundations support both decisions and the PHUMA analogue covers selection of measurements',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
  const {readFileSync}=await import('node:fs');
  const {resolve}=await import('node:path');
  const {reviewCellV111StudyAlignment}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
@@ -371,10 +384,27 @@ test('Cell repaired Study: exact R4 foundations support both decisions, but the 
  const readPlay=path=>readFileSync(resolve(root,path));
  const report=reviewCellV111StudyAlignment({readPlay});
  assert.deepEqual(report.records.map(r=>r.pc.status),['CANDIDATE_SUPPORT_REVIEW','CANDIDATE_SUPPORT_REVIEW']);
- assert.deepEqual(report.records.map(r=>r.pf.status),['FORM_ANALOGUE_REVIEW','FORM_DEPTH_REVIEW']);
+ assert.deepEqual(report.records.map(r=>r.pf.status),['FORM_ANALOGUE_REVIEW','FORM_ANALOGUE_REVIEW']);
+ assert.deepEqual(report.records[1].pf.physical_pages,[29,74,75]);
  assert.equal(report.c09,'REVIEW');
  assert.equal(report.new_pass,0);
  assert.throws(()=>reviewCellV111StudyAlignment({readPlay:path=>path.endsWith('LearningBridge.tsx')
   ? Buffer.concat([readPlay(path),Buffer.from(' ')]) : readPlay(path)}),/stale Cell alignment dependency/);
  console.log('ADM_CELL_CURRENT_STUDY_PC_PF '+JSON.stringify(report.records));
+});
+
+test('Cell Study publication preflight recovers compatible decisions and holds repaired payloads',{skip:!process.env.ADM_CELL_R4_PAGES_ROOT},async()=>{
+ const {prepareCellStudyPublicationBatch}=await import('../qa/certification/cell-study-publication-preflight.mjs');
+ const preflight=prepareCellStudyPublicationBatch({scaleRoot:process.env.ADM_CELL_R4_PAGES_ROOT});
+ assert.equal(preflight.ready.length,4);
+ assert.deepEqual(preflight.held.map(record=>record.id),['adm-estudio-celula-intermedio-034','adm-estudio-celula-intermedio-048']);
+ assert.ok(preflight.held.every(record=>record.reviewed_content_hash!==record.current_content_hash));
+ for(const record of preflight.held){
+  assert.equal(record.browser.artifact,16461213579);
+  assert.equal(record.browser.fixture_only,true);
+  assert.deepEqual(record.browser.all_option_paths,[3,0,1,2]);
+ }
+ assert.equal(preflight.repaso_checkout,'858c4b5478a2ad4413479cdb3008987f0f93e85a');
+ assert.equal(preflight.new_pass,0);
+ assert.throws(()=>prepareCellStudyPublicationBatch({}),/Play checkout required/);
 });
