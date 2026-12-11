@@ -7,14 +7,26 @@ import { auditIdentities } from '../../src/certification/identity.js';
 const id = 'adm-simulacro-celula-intermedio-001';
 const predecessor = '833ec36ae097f638076459e6c4121801e0d19455e6ade6c5f10aef0689e3a65f';
 const observation = 'En cada corte se observan varias unidades delimitadas por membrana y con citoplasma propio.';
+const evidenceScope = [
+ 'Se comparan dos conclusiones de un informe:',
+ 'I, todos los organismos observados contienen unidades celulares; II, cada unidad nueva procede de una anterior.',
+ 'Solo se dispone de cortes de tres organismos tomados al mismo tiempo, sin seguimiento de descendientes.',
+].join(' ');
+const question = '¿Qué conclusión está sustentada directamente?';
 const answer = 'I está sustentada; II requiere seguimiento adicional';
 const neither = 'Ninguna está sustentada porque no se midió metabolismo';
 const explanation = 'Cada corte muestra unidades con membrana y citoplasma, lo que respalda la composición celular de los tres organismos observados. Los cortes simultáneos no muestran el origen de las unidades. Para sustentar II hace falta seguimiento temporal de su procedencia.';
 
 export function reviewCellCompositionEvidence(prompt) {
- assert.match(prompt, /I, todos los organismos observados contienen unidades celulares; II, cada unidad nueva procede de una anterior\./);
- assert.match(prompt, /cortes de tres organismos tomados al mismo tiempo, sin seguimiento de descendientes\./);
- const composition = prompt.includes(observation);
+ // This witness covers the reviewed stimulus and its predecessor. A quotation
+ // or a changed method must be interpreted again before it can support I or II.
+ const ending = ' ' + question;
+ const visibleEvidence = prompt.slice(evidenceScope.length, -ending.length);
+ const composition = visibleEvidence === ' ' + observation;
+ assert.ok(
+  prompt.startsWith(evidenceScope) && prompt.endsWith(ending) && (visibleEvidence === '' || composition),
+  'fuera del estímulo verificado de composición celular',
+ );
  return { I: composition, II: false, answer: composition ? answer : null };
 }
 
@@ -22,7 +34,6 @@ export function projectCellReservedCompositionEvidence({ projection = projectCel
  const source = projection.rows.find(row => row.id === id);
  assert.ok(source && source.bankRole === 'simulacro' && source.level === 'intermedio' && source.objective === 'CE-01');
  assert.equal(digest(source), predecessor, 'stale reserved predecessor');
- const question = '¿Qué conclusión está sustentada directamente?';
  assert.equal(source.prompt.split(question).length, 2);
  assert.equal(reviewCellCompositionEvidence(source.prompt).answer, null, 'original ambiguity no longer present');
  const prompt = source.prompt.replace(question, observation + ' ' + question);
