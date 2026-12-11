@@ -83,14 +83,18 @@ export function cellProcedureLinks({projection=projectCellUniCoverageRepairs(),n
 // Current candidate crosswalk: historical observers above retain their exact
 // inputs. The following consumes the already executed R4 browser witness
 // and the actual current Study payload instead of transferring old decisions.
-function readScaleSupport(root){
- const revision='a27f85c714e2415feccb367749a222505408f6af';
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),revision,'wrong current R4 checkout');
+export function readCellR4ScaleSupport(root){
+ const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+ const historical='a27f85c714e2415feccb367749a222505408f6af';
+ const published='858c4b5478a2ad4413479cdb3008987f0f93e85a';
+ const accepted='9605b5c5d109994491ac19a4ee497f9c7d129845';
+ assert.ok([historical,published,accepted].includes(revision),'wrong current R4 checkout');
+ const live=revision!==historical;
  const pins={
-  'src/components/review/CellReviewR4.tsx':'35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34',
-  'scripts/audit-uni-successors-browser.mjs':'456c78bc4ab5937cf33402e5ebb8d337046230f11bc50072925d53495fb68aff',
+  'src/components/review/CellReviewR4.tsx':live?'a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970':'35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34',
+  'scripts/audit-uni-successors-browser.mjs':live?'a0360172e3618ba2e2819dbed39d55b2f0af9a946a5f45949269026fff1b61bf':'456c78bc4ab5937cf33402e5ebb8d337046230f11bc50072925d53495fb68aff',
   'src/components/review/LearningBridge.tsx':'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
-  'src/routes/index.tsx':'278d29c45f3d76d977148491e2e63729664d31915db3b0b59eb680952adb17f7'
+  'src/routes/index.tsx':live?'f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b':'278d29c45f3d76d977148491e2e63729664d31915db3b0b59eb680952adb17f7'
  };
  const files={};
  for(const [p,h] of Object.entries(pins)){
@@ -100,8 +104,22 @@ function readScaleSupport(root){
  assert.ok(ui.includes('chapter.id==="CE-01"&&<CellOrganizationScale/>'));
  for(const text of ['Una célula muscular del estómago','Distintos tejidos, entre ellos muscular y epitelial','Una levadura unicelular'])assert.ok(ui.includes(text));
  assert.ok(audit.includes("name:'Niveles de organización biológica'")&&audit.includes("page.keyboard.press('Enter')")&&audit.includes("getByRole('status').innerText()"));
- // Observed successful job: compiled candidate, not live route approval.
- return {authority:'EXECUTED_R4_SCALE_CANDIDATE_SUPPORT_NO_PASS',head:revision,checkout:'ede98e405a8102825826870e97596cefc2f4eecb',run:48025984842,job:147338817677,conclusion:'success',profiles:['chromium:desktop','chromium:mobile','firefox:desktop','firefox:mobile'],dependencies:pins};
+ const profiles=['chromium:desktop','chromium:mobile','firefox:desktop','firefox:mobile'];
+ if(live){
+  const path='qa/certification/rdg/evidence/ADM-Celula-R4-Pages-publicacion.json';
+  const bytes=execFileSync('git',['show',accepted+':'+path],{cwd:root});
+  const receiptHash=createHash('sha256').update(bytes).digest('hex');
+  assert.equal(receiptHash,'56d6be198e0d7f494758ebe86eff86d5c8c486cf8a1e1e8f22a426e6a203a859','stale R4 Pages receipt');
+  const receipt=JSON.parse(bytes);
+  assert.equal(receipt.sha,published);
+  assert.equal(receipt.public.revision,published);
+  assert.equal(receipt.public.transfer_without_help,true);
+  assert.equal(receipt.ci.status,'SUCCESS');
+  assert.equal(receipt.pages.status,'SUCCESS');
+  return {authority:'PUBLISHED_R4_SCALE_SUPPORT_NO_PASS',checkout:published,receipt_commit:accepted,run:receipt.ci.run,pages_run:receipt.pages.run,browser_artifact:receipt.browser_artifact,profiles,dependencies:{...pins,[path]:receiptHash}};
+ }
+ // Historical browser witness for the isolated candidate.
+ return {authority:'EXECUTED_R4_SCALE_CANDIDATE_SUPPORT_NO_PASS',head:revision,checkout:'ede98e405a8102825826870e97596cefc2f4eecb',run:48025984842,job:147338817677,conclusion:'success',profiles,dependencies:pins};
 }
 export function currentCellProcedureLinks({historical=projectCellUniCoverageRepairs(),projection=projectCellUniSingleDecisionRepair({projection:historical}),nodes,scaleRoot}={}){
  const previous=cellProcedureLinks({projection:historical,nodes});
@@ -126,7 +144,7 @@ export function currentCellProcedureLinks({historical=projectCellUniCoverageRepa
  assert.equal(records.filter(x=>x.id===id).length,1);
  let reserved_pending=previous.reserved_pending;
  if(scaleRoot){
-  const evidence=readScaleSupport(scaleRoot),scale=by.get(scalePending.id);
+  const evidence=readCellR4ScaleSupport(scaleRoot),scale=by.get(scalePending.id);
   assert.equal(digest(scale),scalePending.content_hash);
   assert.match(scale.prompt,/ficha de teoría celular.*confunde un nivel de organización/);
   assert.equal(scale.level,'basico');assert.equal(scale.options.length,4);assert.equal(new Set(scale.options).size,4);

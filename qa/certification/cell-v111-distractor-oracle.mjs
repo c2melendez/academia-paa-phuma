@@ -119,8 +119,8 @@ export function reviewCellV111StudyAlignment({readPlay,dossiers}){
   }],
   ['adm-estudio-celula-intermedio-048',{
    support:'CE-03 enseña a comparar cada aporte antes y después en condiciones equivalentes. CE-01 modela el control de las demás condiciones. El reactivo pide escoger las mediciones que separan dos hipótesis.',
-   form:{status:'FORM_DEPTH_REVIEW',printed_pages:[28,71],physical_pages:[29,72],
-    reason:'Las anclas reconocen una variable o relacionan evidencia con hipótesis. El reactivo exige elegir un diseño de medición con dos vías y dos momentos. La forma específica requiere contraste adicional.'}
+   form:{status:'FORM_ANALOGUE_REVIEW',printed_pages:[28,73,74],physical_pages:[29,74,75],
+    reason:'El ejemplo de Biología selecciona la variable medida. Las prácticas 92 y 97 piden reconocer un dato faltante y un ejemplo de medición indirecta, respectivamente. El reactivo de Estudio combina selección de medidas y control de condiciones en un caso con hipótesis ya dadas. Exige elegir los datos discriminantes, con más carga que una identificación aislada, sin nombrar técnicas, formular hipótesis ni ejecutar un protocolo.'}
   }]
  ]);
  const reviewedDossiers=dossiers??reviewCellV111RepairedDossiers();
