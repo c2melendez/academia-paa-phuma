@@ -9,6 +9,8 @@ on:
       - 'scripts/publish-revision-docente-publica.mjs'
       - 'scripts/export-revision-docente.mjs'
       - 'scripts/audit-teacher-pages.py'
+      - 'scripts/publish-cell-study-pages.mjs'
+      - 'qa/certification/cell-study-publication-preflight.mjs'
   workflow_dispatch:
   workflow_run:
     workflows: ['Validate and build Academia PAA PHUMA']
@@ -55,6 +57,14 @@ jobs:
           npm run build
           node scripts/publish-cell-exclusive.mjs
           node scripts/publish-revision-docente-publica.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 9605b5c5d109994491ac19a4ee497f9c7d129845
+          path: play-cell-reference
+          persist-credentials: false
+      - name: Proyectar Estudio de Célula con la evidencia de Repaso publicada
+        run: node scripts/publish-cell-study-pages.mjs play-cell-reference
       - name: Verificar salida pública y registrar revisión
         shell: bash
         run: |
