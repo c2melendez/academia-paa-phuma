@@ -499,6 +499,28 @@ test('Cell current cohort: prioritize all 143 G decisions using native bilateral
  const hashes=new Map(bank.map(q=>[q.id,q.hash]));
  const reference=[...games,...historical,...delta,...bank];
  assert.equal(new Set(reference.map(q=>q.id)).size,reference.length);
+ // Reuse the loaded cohort and the original export. A lexical zero cannot
+ // clear the same underlying observation presented as a Play subdecision.
+ const {projectCellTransferSuccessors}=await import('../qa/certification/cell-study-cohort-recovery.mjs');
+ // 51cd7618 Play main: exact provider contents only, not UI or release status.
+ assert.equal(digest(games.map(q=>[q.id,q.hash]).sort()),'14a11b3296546ae6a1872abaaa43401eff97607eafd1422bb675b15641047bfc','Play game cohort drift');
+ const successors=projectCellTransferSuccessors({projection:cohort});
+ const replacement=new Map(successors.changes.map(c=>{
+  const q=successors.rows.find(row=>row.id===c.id);
+  return [q.id,{id:q.id,kind:q.bankRole,hash:digest(q),fields:[fingerprintVisible(q.prompt)]}];
+ }));
+ const updated=reference.map(q=>replacement.get(q.id)??q);
+ for(const c of successors.changes){
+  const oldPart=fingerprintVisible(c.peer_stimulus).task_sha256;
+  const affected=games.filter(g=>g.individual.some(f=>f.task_sha256===oldPart));
+  assert.ok(affected.length>0,'missing reviewed Play subdecision '+c.id);
+  const focal=replacement.get(c.id),peers=updated.filter(q=>q.id!==c.id);
+  const signals=peers.filter(q=>compareFields(focal,q)||(q.individual?.length&&compareFields(focal,{...q,fields:q.individual})));
+  assert.ok(!signals.some(q=>[...q.fields,...(q.individual??[])].some(f=>f.task_sha256===focal.fields[0].task_sha256)));
+  console.log('ADM_CELL_TRANSFER_REPAIR '+JSON.stringify({id:c.id,hash:c.content_hash,predecessor:c.predecessor_hash,
+   reviewed_part:oldPart,affected:affected.map(g=>g.id),compared:peers.length,signals:signals.map(q=>q.id),
+   operation:c.operation,status:'REVIEW',new_pass:0}));
+ }
  const eligible=recovery.records.filter(q=>q.next==='REVIEW_BILATERAL_G');
  assert.equal(eligible.length,143);
  const control=bank[0];assert.ok(compareFields(control,{...control,id:'NEGATIVE_DUPLICATE'})?.exact);

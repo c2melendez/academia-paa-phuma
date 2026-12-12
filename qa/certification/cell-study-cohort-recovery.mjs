@@ -66,3 +66,52 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143,partial:3,changed_unreviewed:0});
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
+
+// Successors are isolated until re-adjudication. Retain the historical cohort
+// for the original bilateral run and invalidate only the two changed rows.
+const transferCases=[
+ {
+  suffix:'028',pin:'6294f44a14e98ceda9453db0a3ee471057557f9d3394e1339af7fc8943e669e7',
+  overlap:'una célula pierde agua y se vuelve flácida con pared intacta',
+  prompt:'Dos grupos de células vegetales iguales tienen la misma presión de turgencia inicial. El grupo P permanece en un medio isotónico. El grupo Q pasa a un medio hipertónico con solutos que no atraviesan la membrana. Las paredes se conservan y no hay ajuste celular durante el ensayo. ¿Qué cambio se espera al inicio?',
+  options:['En P disminuye la presión y en Q se mantiene.','En P se mantiene la presión y en Q disminuye.','En ambos grupos aumenta la presión.','En ambos grupos se mantiene la presión.'],
+  feedback:[
+   'Esta predicción invierte los medios. En P no hay una salida neta de agua que explique una caída de presión.',
+   'La diferencia entre los medios permite predecir un cambio de presión solo en Q.',
+   'Para que aumentara la presión por entrada de agua tendría que haber flujo neto hacia el interior. Ningún medio lo favorece.',
+   'Una pared intacta proporciona soporte, pero no impide que el agua salga de Q a través de la membrana.'
+  ],
+  rule:'En P no hay flujo neto de agua. En Q el agua sale por ósmosis, disminuye el volumen de la vacuola y baja la presión contra la pared.',
+  operation:'Predecir dos cambios a partir de la tonicidad en vez de reconocer una pérdida de turgencia observada.'
+ },
+ {
+  suffix:'049',pin:'66d0d4c2f9bd8becf1281db59f62d1c6ac729f433d69b21f6c3f2ee41f7bbb94',
+  overlap:'Un canal deja de conducir un ion sin afectar la rigidez externa',
+  prompt:'En intervalos iguales se mide la entrada de dos solutos en células bajo condiciones comparables. Antes de un tratamiento entran 12 unidades de R y 8 de S. Después entran 3 de R y 8 de S. ¿Qué conclusión se sostiene únicamente con estas mediciones?',
+  options:['Se detuvo por completo la entrada de ambos solutos.','La entrada de S aumentó al disminuir la de R.','La entrada de R disminuyó y la de S se mantuvo.','El tratamiento destruyó una proteína concreta de la membrana.'],
+  feedback:[
+   'Ambos valores finales son positivos. Una interrupción total daría cero en las dos mediciones.',
+   'S supera a R al final, pero para establecer un aumento hay que comparar S consigo mismo antes y después.',
+   'Comparar cada soluto con su propia medición inicial distingue el cambio selectivo.',
+   'Los flujos muestran un efecto, pero identificar una proteína destruida exigiría evidencia directa sobre esa proteína.'
+  ],
+  rule:'En el mismo tiempo R pasa de 12 a 3 y S permanece en 8. El efecto observado es selectivo y estos datos no identifican su mecanismo molecular.',
+  operation:'Comparar dos series y limitar la conclusión al flujo medido, sin dar por conocido un canal bloqueado.'
+ }
+];
+export function projectCellTransferSuccessors({projection=projectCellReservedCompositionEvidence()}={}){
+ const by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(by.size,168);assert.equal(projection.rows.length,168);
+ const changes=transferCases.map(c=>{
+  const id='adm-estudio-celula-intermedio-'+c.suffix,q=by.get(id);
+  assert.ok(q&&digest(q)===c.pin,'stale transfer predecessor '+id);
+  const item={...q,prompt:c.prompt,options:[...c.options],explanation:c.rule,wrongExplanation:c.rule,
+   optionExplanations:Object.fromEntries(c.feedback.map((f,i)=>[i,f+' '+c.rule])),
+   bankVersion:q.bankVersion+1,variationClass:'REPAIRED_CANDIDATE'};
+  assert.ok(item.candidateOnly&&item.semantic_status==='REVIEW');
+  by.set(id,item);
+  return {id,predecessor_hash:c.pin,content_hash:digest(item),operation:c.operation,
+   peer_stimulus:c.overlap,invalidated:[...'ABCDEFGH'],decision:'REVIEW'};
+ });
+ return {rows:[...by.values()],changes,new_pass:0,publication_authorized:false};
+}
