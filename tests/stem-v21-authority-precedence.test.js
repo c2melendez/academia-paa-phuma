@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const PIN='372cce2ff1d16cc8c06756ad954c654c74bf1dcf';
+const ACTIVE_PAA_READER='https://github.com/c2melendez/academia-paa-phuma/blob/68a90fe98960736c01f0f2c5b2c02536ee538f5f/PROMPT_EJECUTOR_REPOSITORIO.md';
 const prompt=fileURLToPath(new URL('../PROMPT_EJECUTOR_REPOSITORIO.md',import.meta.url));
 const required=[
  'sistema-maestro/stem/v2/PROMPT_MAESTRO.md',
@@ -17,7 +18,7 @@ function authorityState(text){
    .map(([,pin,path])=>({pin,path}));
  const candidate=text.startsWith('**CANDIDATO DE MIGRACIÓN');
  const nonActivation=text.includes('Esta rama prepara la sustitución, no activa mandatos.');
- const localAuthority=text.includes('la entrada integrada en la rama operativa main conserva autoridad.');
+ const localAuthority=text.includes(`Hasta la activación expresa por ámbito, aplica el [ejecutor operativo PAA y sus enmiendas vigentes](${ACTIVE_PAA_READER}).`);
  const receipt=text.includes('contratos, consumidores, casos positivos/negativos y autorización conforme §10');
  const exactPins=required.every(path=>refs.some(ref=>ref.path===path&&ref.pin===PIN));
  const uniqueTargets=new Set(refs.filter(ref=>ref.pin===PIN).map(ref=>ref.path));
@@ -44,8 +45,11 @@ test('STEM ADM v2.1: negativos de pin, recibo, guardia y precedencia nunca activ
   current.replace('contratos, consumidores, casos positivos/negativos y autorización conforme §10',
                   'contratos y consumidores'),
   current.replace('**CANDIDATO DE MIGRACIÓN','**MIGRACIÓN'),
-  current.replace('la entrada integrada en la rama operativa main conserva autoridad.',
-                  'la entrada candidata conserva autoridad.'),
+  current.replace('Hasta la activación expresa por ámbito, aplica el',
+                  'Como antecedente, consulta el'),
+  current.replace(ACTIVE_PAA_READER, ACTIVE_PAA_READER.replace(/blob\/[0-9a-f]{40}\//, 'blob/main/')),
+  current.replace(ACTIVE_PAA_READER, ACTIVE_PAA_READER.replace(/blob\/[0-9a-f]{40}\//,
+                  'blob/71596a4468e73032c478561c53f6c4614bd3234c/')),
  ];
  for(const variant of variants){
   const result=authorityState(variant);
