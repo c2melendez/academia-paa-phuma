@@ -410,6 +410,64 @@ test('Cell Study publication preflight recovers compatible decisions and holds r
 });
 
  
+// Local G only. The 18 unchanged decisions keep their individual rationale.
+// Compare them with the seven changed tasks, never with a family label alone.
+const localPins=new Map(Object.entries({
+ "basico-021": "14378b4a60a28a60e53a4b60d796e67c87c6255addb73e2f678404a6758142e7",
+ "basico-023": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+ "basico-022": "21ae53d0c65ee70dacba0224255ba2df4e472f723c64e853f24691ad64aac9ec",
+ "basico-024": "b7b4824c86ff38ba86114b5ab7fc949b8a4e8757640b29743c298936661e1c14",
+ "basico-025": "fe79b4dbd457789ae1887efcabc2bbb947fd3e5b6c0e5bf5b901c5439fb277e6",
+ "intermedio-003": "4cd08c06b15c0c03ecc631468f5fd2790ddf8fadf101b1f88f4ab1bbc9505ddd",
+ "intermedio-001": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+ "intermedio-002": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+ "intermedio-004": "2fc8c4f78fea270fcc10a446a57d2fb2dd3cee46ed23568e600928d16a9e4933",
+ "intermedio-005": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+ "intermedio-031": "d28f0d99ee07c5f669ed6910d56230280a0cf85efbfff92e3a20d6f69bba353e",
+ "intermedio-034": "f7e4ce1594423c052e80069440f4ab045b714b7ebaca6870dcf511a86e4b5d29",
+ "intermedio-032": "a2008381f6ff6faeafa9ce1696f51ba0511a0716ccd86404f2f61cb360fa6e2a",
+ "intermedio-033": "9ef6e637b734b5cd0d0a82a09d6691c51a7b1dc078401e153837ac74f00176b4",
+ "intermedio-035": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+ "intermedio-046": "9be45d0ba887fc4b33b4e11f112e9c18a64787d553696b8c005e3c88256754c6",
+ "intermedio-048": "c9452e8d9703254845d4c6e88fdab9bd8a406f1089a50fa45334e25fd90dc4f6",
+ "intermedio-047": "c3cb27f9add69f6cac07c099708980681aa4060781296c870ac17d221477545b",
+ "intermedio-049": "66d0d4c2f9bd8becf1281db59f62d1c6ac729f433d69b21f6c3f2ee41f7bbb94",
+ "intermedio-050": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+ "avanzado-027": "d4703c2aab12ca567ac257058727844d9998724f8d08fe053a266fbc70a29522",
+ "avanzado-026": "805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9",
+ "avanzado-028": "3161bb7e68ecae439c06e484de222a48209a3ccf8c40c230b18ae8387b2404c5",
+ "avanzado-029": "8a24a0ff93d9a1d09ee175d737175db5b8129c8eeaffbc64661946569f8f3b40",
+ "avanzado-030": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f"
+}));
+const changedTasks={
+ 'basico-023':'Deducir modificación química en Golgi a partir de azúcar incorporado a una cadena ya fabricada.',
+ 'intermedio-001':'Distinguir crecimiento de proliferación mediante tamaño y recuento de dos cultivos.',
+ 'intermedio-002':'Aislar el efecto de la actividad sobre la función muscular con organización y número constantes.',
+ 'intermedio-004':'Delimitar la teoría celular ante la presencia de matriz extracelular.',
+ 'intermedio-034':'Interpretar la inhibición selectiva en dos fracciones sin extrapolar sus aportes a la célula intacta.',
+ 'intermedio-048':'Escoger mediciones comparables antes y después para separar dos explicaciones del descenso de ATP.',
+ 'avanzado-026':'Calcular un aporte residual usando la igualdad medida de otra contribución en dos cultivos.'
+};
+function inspectChangedPair(focal,peer,reason){
+ const suffix=id=>id.startsWith('adm-estudio-celula-')?id.slice('adm-estudio-celula-'.length):'';
+ const a=suffix(focal.id),b=suffix(peer.id);
+ if(!localPins.has(a)||localPins.get(a)!==focal.hash||!localPins.has(b)||localPins.get(b)!==peer.current_hash)return null;
+ if(changedTasks[a]||!changedTasks[b]||!reason.trim())return null;
+ const group=k=>[k.split('-')[0],Math.floor((Number(k.split('-')[1])-1)/5)].join('/');
+ if(group(a)!==group(b))return null;
+ return {peer_id:peer.id,decision:'DISTINCT_LOCAL_DECISION',focal_task:reason,peer_task:changedTasks[b],new_pass:0};
+}
+test('Cell local G binds 22 contrasts to both versions and rejects drift',()=>{
+ const rows=[...localPins].map(([k,hash])=>({id:'adm-estudio-celula-'+k,hash,current_hash:hash}));
+ const pairs=rows.flatMap(f=>rows.filter(p=>inspectChangedPair(f,p,'control')).map(p=>[f,p]));
+ assert.equal(pairs.length,22);
+ assert.equal(new Set(pairs.map(([f])=>f.id)).size,18);
+ for(const [f,p] of pairs){
+  assert.equal(inspectChangedPair({...f,hash:p.hash},p,'control'),null);
+  assert.equal(inspectChangedPair(f,{...p,current_hash:f.hash},'control'),null);
+ }
+});
+
 // R245/R243 individual evidence is recovered by exact ID/hash. Re-evaluate
 // every external pair for the current cohort, not just the last two repairs.
 // An unchanged local item can still have a changed peer. Never promote G
@@ -456,8 +514,9 @@ test('Cell current cohort: prioritize all 143 G decisions using native bilateral
    const whole=compareFields(focal,q),part=q.individual?.length?compareFields(focal,{...q,fields:q.individual}):null;
    return whole||part?[{id:q.id,hash:q.hash,kind:q.kind,whole,part}]:[];
   });
-  const next=signals.length?'REVIEW_SIGNAL':changedLocalPeers.length?'REVIEW_CHANGED_LOCAL_PEERS':prior.local_decision==='REVIEW_RESERVED_FOCUS'?'REVIEW_RESERVED_FOCUS':'MATERIAL_EXTERNAL_REVIEW';
-  return {id:d.id,content_hash:d.content_hash,level:d.level,family:d.family,objective:d.objective,local_decision:prior.local_decision,local_reason:prior.reason,changedLocalPeers,compared:peers.length,signals,next,new_pass:0};
+  const localContrasts=changedLocalPeers.map(peer=>inspectChangedPair(focal,peer,prior.reason));
+  const next=signals.length?'REVIEW_SIGNAL':localContrasts.some(x=>!x)?'REVIEW_CHANGED_LOCAL_PEERS':prior.local_decision==='REVIEW_RESERVED_FOCUS'?'REVIEW_RESERVED_FOCUS':'MATERIAL_EXTERNAL_REVIEW';
+  return {id:d.id,content_hash:d.content_hash,level:d.level,family:d.family,objective:d.objective,local_decision:prior.local_decision,local_reason:prior.reason,changedLocalPeers,localContrasts,compared:peers.length,signals,next,new_pass:0};
  });
  const counts=Object.fromEntries(['REVIEW_SIGNAL','REVIEW_CHANGED_LOCAL_PEERS','REVIEW_RESERVED_FOCUS','MATERIAL_EXTERNAL_REVIEW'].map(k=>[k,records.filter(r=>r.next===k).length]));
  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),143);
