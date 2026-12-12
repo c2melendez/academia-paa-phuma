@@ -100,7 +100,7 @@ class CommentTests(unittest.TestCase):
 class VerdictTests(unittest.TestCase):
     def setUp(self):
         self.end = audit.parse(END)
-        self.job = {"id": 25, "run_id": 1, "run_attempt": 1, "status": "completed",
+        self.job = {"id": 25, "head_sha": SHA, "run_id": 1, "run_attempt": 1, "status": "completed",
                     "conclusion": "success", "started_at": AT, "completed_at": END}
 
     def verdict(self, runs, shas=None):
@@ -131,6 +131,17 @@ class VerdictTests(unittest.TestCase):
         failed = self.job | {"id": 26, "conclusion": "failure"}
         with patch.object(audit, "collection", return_value=[self.job, failed]):
             self.assertEqual(self.verdict([run()]), audit.FAILED)
+
+    def test_foreign_or_missing_job_sha_never_confirms_a_run(self):
+        for value in (OTHER, None):
+            job = self.job | {"id": 26, "head_sha": value}
+            with self.subTest(value=value), patch.object(audit, "collection", return_value=[self.job, job]):
+                with self.assertRaisesRegex(ValueError, "SHA"):
+                    self.verdict([run()])
+
+    def test_job_after_run_update_is_not_evidence_at_cutoff(self):
+        with patch.object(audit, "collection", return_value=[self.job]):
+            self.assertEqual(self.verdict([run(updated_at=AT)]), audit.UNVERIFIED)
 
     def test_rerun_does_not_replace_original_result(self):
         with patch.object(audit, "gh", return_value=run(conclusion="failure")) as first:
