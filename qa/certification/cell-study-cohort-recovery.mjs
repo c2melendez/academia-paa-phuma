@@ -34,10 +34,21 @@ export function recoverCompositionAF(q){
 
 export function recoverCurrentCellStudyCohort({projection}={}){
  const canonical=projectCellReservedCompositionEvidence();
- projection??=canonical;
+ const successors=projectCellTransferSuccessors({projection:canonical});
+ const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
+ projection??=successors;
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
- for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current cohort '+q.id);
+ let changed=0;
+ for(const q of canonical.rows){
+  const item=by.get(q.id);
+  assert.ok(item,'stale current cohort '+q.id);
+  const hash=digest(item);
+  if(hash===digest(q))continue;
+  assert.equal(hash,successorHashes.get(q.id),'stale current cohort '+q.id);
+  changed++;
+ }
+ assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
  const historic=observeCurrentCellStudyEvidence();
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
@@ -63,7 +74,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
  const counts={study:150,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
- assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143,partial:3,changed_unreviewed:0});
+ assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3,changed_unreviewed:changed});
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
 

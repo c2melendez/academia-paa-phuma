@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recoverCurrentCellStudyCohort,recoverCompositionAF} from '../qa/certification/cell-study-cohort-recovery.mjs';
+import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
-test('current Cell cohort recovers exact prior evidence and isolates only changed identities',()=>{
- const result=recoverCurrentCellStudyCohort();
+import {auditIdentities} from '../src/certification/identity.js';
+test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
+ const canonical=projectCellReservedCompositionEvidence();
+ const result=recoverCurrentCellStudyCohort({projection:canonical});
  assert.deepEqual(result.counts,{study:150,publication_reconcile:4,g_only:143,partial:3,changed_unreviewed:0});
  assert.deepEqual(result.records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.pending.join('')==='GH').map(q=>q.id),['adm-estudio-celula-intermedio-004']);
  assert.ok(result.records.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0));
@@ -13,11 +15,27 @@ test('current Cell cohort recovers exact prior evidence and isolates only change
  assert.equal(recoverCompositionAF({...item,prompt:item.prompt+' cambiado'}),null);
  stale.rows[0]={...stale.rows[0],prompt:stale.rows[0].prompt+' cambiado'};
  assert.throws(()=>recoverCurrentCellStudyCohort({projection:stale}),/stale current cohort/);
- console.log('ADM_CELL_CURRENT_COHORT '+JSON.stringify(result.counts));
+
+ const successors=projectCellTransferSuccessors({projection:canonical});
+ const current=recoverCurrentCellStudyCohort();
+ assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:3,changed_unreviewed:2});
+ const changes=new Map(successors.changes.map(q=>[q.id,q]));
+ for(const [i,record] of current.records.entries()){
+  const change=changes.get(record.id);
+  if(!change){assert.deepEqual(record,result.records[i]);continue;}
+  assert.equal(record.content_hash,change.content_hash);
+  assert.equal(record.previous_hash,change.predecessor_hash);
+  assert.equal(record.next,'COMPLETE_CRITERIA');
+  assert.deepEqual(record.pending,[...'ABCDEFGH']);
+  assert.equal(record.criteria,undefined);
+ }
+ assert.equal(current.publication_authorized,false);
+ assert.equal(current.new_pass,0);
+ const mixed={rows:successors.rows.map(q=>q.id===successors.changes[0].id?canonical.rows.find(old=>old.id===q.id):q)};
+ assert.throws(()=>recoverCurrentCellStudyCohort({projection:mixed}),/incomplete transfer cohort/);
+ console.log('ADM_CELL_CURRENT_COHORT '+JSON.stringify(current.counts));
 });
 
-import {projectCellTransferSuccessors} from '../qa/certification/cell-study-cohort-recovery.mjs';
-import {auditIdentities} from '../src/certification/identity.js';
 test('CE-03 compares conditions and reconstructs conclusions without reading the key',()=>{
  const projection=projectCellReservedCompositionEvidence();
  const result=projectCellTransferSuccessors({projection});
