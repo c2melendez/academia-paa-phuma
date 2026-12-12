@@ -1,0 +1,152 @@
+// Scoped current native comparison; no admission, no semantic PASS, no answer export.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const expectedPlay='31266e218897d5267695abefb14ad6f87c7bd706';
+const expectedSim='fcc37c18f41f12982e51f6f06a24390daa36bfaa';
+const [mode,input,out,dist='dist',reservedCandidatePath]=process.argv.slice(2);
+if(mode==='--export'){
+ const {fingerprintVisible}=await import('../../scripts/adm-r140-bilateral-g.mjs');
+ const {mathM3R197CandidatePool}=await import('../src/lib/math-m3.ts');
+ const {MATH_LEVELS,MATH_MODES}=await import('../src/lib/math-m1.ts');
+ const {PROPORTIONS_REVIEW:review}=await import('../src/lib/rdg/proportions-candidate.ts');
+ const planPath='qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json';
+ const plan=JSON.parse(readFileSync(planPath,'utf8')).route_specs[0];
+ assert.equal(checkout(),expectedPlay);
+ assert.equal(review.lessons.length,7);assert.equal(review.transfer.length,7);
+ assert.deepEqual(review.lessons.map(q=>[q.id,q.prompt,q.objectiveIds]),plan.activities.map(q=>[q.id,q.prompt,q.objective_ids]));
+ assert.deepEqual(review.transfer.map(q=>[q.prompt,q.objectiveIds]),plan.transfer_tasks.map(q=>[q.prompt,q.objective_ids]));
+ const project=(id,kind,q,parts,objective_ids=[])=>({id,kind,hash:sha(JSON.stringify(q)),objective_ids,fields:[...new Set(parts)].map(fingerprintVisible)});
+ const games=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>{
+  const pool=mathM3R197CandidatePool('Aritmética','Proporciones',level,mode);
+  assert.equal(pool.length,({principiante:30,intermedio:50,avanzado:70})[level]);
+  return pool.map(q=>project(q.id,'PLAY',q,[q.prompt,...(mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])]));
+ }));
+ assert.equal(games.length,450);
+ const guided=review.lessons.map(q=>project(q.id,'GUIDED',q,[q.prompt],q.objectiveIds));
+ const transfer=review.transfer.map(q=>project(q.id,'TRANSFER',q,[q.prompt],q.objectiveIds));
+ const examples=review.lessons.map(q=>{
+  const example=q.bridge.find(s=>s.label==='Ejemplo resuelto');assert.ok(example);
+  return project(q.id+'-EXAMPLE','WORKED_EXAMPLE',example,[example.text],q.objectiveIds);
+ });
+ const rows=[...games,...guided,...transfer,...examples];assert.equal(new Set(rows.map(q=>q.id)).size,471);
+ const dependencies=Object.fromEntries([planPath,'src/lib/rdg/proportions-candidate.ts','src/lib/math-m3.ts','src/lib/math-m1.ts','src/components/review/SharedReview.tsx'].map(p=>[p,sha(readFileSync(p))]));
+ writeFileSync(input,JSON.stringify({authority:'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY',checkout:checkout(),dependencies,rows})+'\n');
+}else if(mode==='--compare'){
+ const {fingerprintVisible}=await import('./adm-r140-bilateral-g.mjs');
+ const {compareFields}=await import('./adm-operations-c09-current.mjs');
+ const {reconcileProportionsPublication}=await import('../qa/certification/proportions-r191-publication.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const build=(path)=>import(pathToFileURL(resolve(dist,path)).href);
+ const simRelease=readFileSync(resolve(dist,'revision-docente.txt'),'utf8').trim();
+ assert.equal(simRelease,expectedSim,'unexpected Pages revision');
+ const {BANK,generateExam}=await build('data/questionBank.js');
+ const {CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS}=await build('data/contractualPublished.js');
+ const scope=q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Proporciones';
+ const project=(q,kind)=>({id:q.id,kind,level:q.level,hash:digest(q),fields:[q.prompt,q.passage].filter(Boolean).map(fingerprintVisible)});
+ const exp=JSON.parse(readFileSync(input,'utf8'));
+ assert.equal(exp.authority,'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY');assert.equal(exp.checkout,expectedPlay);
+ const games=exp.rows.filter(q=>q.kind==='PLAY'),repaso=exp.rows.filter(q=>q.kind!=='PLAY');
+ assert.equal(games.length,450);for(const kind of ['GUIDED','TRANSFER','WORKED_EXAMPLE'])assert.equal(repaso.filter(q=>q.kind===kind).length,7);
+ const studyProof=reconcileProportionsPublication(BANK);
+ const studyIds=new Set(studyProof.records.map(q=>q.id));
+ const study=BANK.filter(q=>studyIds.has(q.id)&&scope(q)).map(q=>project(q,'STUDY'));
+ assert.equal(study.length,150);assert.equal(new Set([...exp.rows,...study].map(q=>q.id)).size,621);
+ const quota=CONTRACT.areas.find(a=>a.id==='matematicas').subtopics.find(q=>q.topic==='Aritmética'&&q.subtopic==='Proporciones');
+ assert.equal(quota.total,quota.per_level*CONTRACT.levels.length);
+ const bankById=new Map(EXCLUSIVE_BANK.map(q=>[q.id,q]));
+ assert.equal(bankById.size,EXCLUSIVE_BANK.length,'duplicate published exclusive ID');
+ const admissions=new Set();
+ for(const a of EXCLUSIVE_ADMISSIONS){
+  const q=bankById.get(a.id);
+  assert.ok(q&&q.bankRole==='simulacro'&&digest(q)===a.content_hash&&a.semantic_status==='PASS_SEMANTIC'&&a.oracle_status==='VERIFIED'&&!admissions.has(a.id),'exclusive admission does not match published item');
+  admissions.add(a.id);
+ }
+ const exclusive=EXCLUSIVE_BANK.filter(scope).map(q=>project(q,'SIMULACRO_EXCLUSIVO'));
+ // The legacy generator draws mathematics from the shared BANK by level.
+ const legacy=BANK.filter(scope).map(q=>project(q,'SIMULACRO_LEGADO'));
+ const sampled=CONTRACT.levels.map(level=>{
+  const {questions}=generateExam(level);
+  assert.equal(questions.length,CONTRACT.questions_per_form);
+  return {level,proportions:questions.filter(scope).length};
+ });
+ // Negative control binds this run to the existing comparator.
+ assert.equal(compareFields(repaso[0],{...repaso[0],id:'negative-control'})?.exact,true);
+ const screen=(q,peers)=>{
+  const signals=peers.flatMap(p=>{const hit=compareFields(q,p);return hit?[{...hit,peer_hash:p.hash}]:[];});
+  return {id:q.id,kind:q.kind,hash:q.hash,objective_ids:q.objective_ids??[],compared:peers.length,signals,decision:signals.length?'REVIEW_SIGNAL':'SCREEN_CLEAR_NOT_PASS',new_pass:0};
+ };
+ const rows=repaso.map(q=>screen(q,[...games,...study,...repaso.filter(p=>p.id!==q.id)]));
+ assert.ok(rows.every(r=>r.compared===620));
+ // The Repaso screen does not compare the exercise banks to each other.
+ // Reuse the same comparator, retaining signals for individual adjudication.
+ const compare=(left,right)=>{
+  const scanned=left.map(q=>screen(q,right));
+  const signaled=scanned.filter(row=>row.signals.length>0);
+  return {comparisons:scanned.reduce((total,row)=>total+row.compared,0),signal_ids:signaled.length,
+   exact_signal_ids:signaled.filter(row=>row.signals.some(signal=>signal.exact)).length,
+   compound_signal_ids:signaled.filter(row=>row.signals.some(signal=>signal.compound)).length,
+   rows:signaled};
+ };
+ const gamesStudy=compare(study,games);
+ assert.equal(gamesStudy.comparisons,games.length*study.length);
+ const perLevel=CONTRACT.levels.map(level=>{
+  const published=exclusive.filter(q=>q.level===level),admitted=published.filter(q=>admissions.has(q.id)).length;
+  return {level,required:quota.per_level,published:published.length,admitted,deficit:Math.max(0,quota.per_level-admitted),legacy_pool:legacy.filter(q=>q.level===level).length};
+ });
+ const exclusivePairs=compare(exclusive,[...games,...study,...repaso]);
+ const legacyPairs=compare(legacy,[...games,...study,...repaso]);
+ const sharedStudyIds=legacy.filter(q=>studyIds.has(q.id)).map(q=>q.id);
+ // Optional private candidate input. Only fingerprints and IDs go into the report.
+ let candidateCheck;
+ if(reservedCandidatePath){
+  const inputBytes=readFileSync(reservedCandidatePath);
+  const {simulacro,estudio}=JSON.parse(inputBytes);
+  assert.equal(simulacro.length,quota.total);
+  assert.equal(estudio.length,CONTRACT.levels.length);
+  for(const [items,role] of [[simulacro,'simulacro'],[estudio,'estudio']]){
+   for(const q of items){
+    assert.ok(scope(q)&&q.candidateOnly===true&&q.semantic_status==='REVIEW'&&q.bankRole===role);
+    assert.ok(typeof q.prompt==='string'&&q.prompt.trim()&&typeof q.id==='string'&&q.id.trim());
+    if(role==='estudio')assert.equal(q.objective,'PR-07');
+   }
+   for(const level of CONTRACT.levels)
+    assert.equal(items.filter(q=>q.level===level).length,role==='simulacro'?quota.per_level:1);
+  }
+  const candidates=[
+   ...estudio.map(q=>project(q,'STUDY_PR07_CANDIDATE')),
+   ...simulacro.map(q=>project(q,'SIMULACRO_CANDIDATE'))
+  ];
+  assert.equal(new Set(candidates.map(q=>q.id)).size,candidates.length,'ID candidato duplicado');
+  const liveBank=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
+  const liveComparison=compare(candidates,[...exp.rows,...liveBank]);
+  const internalSignals=candidates.flatMap((q,i)=>screen(q,candidates.slice(i+1)).signals);
+  const materialPairs=[...liveComparison.rows.flatMap(r=>r.signals),...internalSignals].filter(s=>s.exact||s.compound);
+  const existingIds=new Set([...exp.rows,...liveBank].map(q=>q.id));
+  assert.deepEqual(candidates.filter(q=>existingIds.has(q.id)).map(q=>q.id),[],'ID reservado ya existente');
+  assert.deepEqual(materialPairs,[],'Coincidencia material de un candidato reservado');
+  candidateCheck={
+   authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
+   input_sha256:sha(inputBytes),
+   study_pr07:estudio.length,
+   simulacro:simulacro.length,
+   external_comparisons:liveComparison.comparisons,
+   internal_pairs:candidates.length*(candidates.length-1)/2,
+   external_signals:liveComparison.rows,
+   internal_signals:internalSignals,
+   new_pass:0
+  };
+ }
+ const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
+  sim_dependencies:Object.fromEntries(['qa/certification/proportions-r191-publication.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),
+  sim_build_dependencies:Object.fromEntries(['data/questionBank.js','data/contractualPublished.js','src/main.js'].map(p=>[p,sha(readFileSync(resolve(dist,p)))])),
+  counts:{games:games.length,study:study.length,study_admitted:studyProof.semantic_pass,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact)).length},
+  rows,games_study:gamesStudy,candidate_screen:candidateCheck,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n');
+ console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
+}else throw Error('expected --export or --compare');
