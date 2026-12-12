@@ -295,6 +295,20 @@ const singlePins={
 // Exact inverse of the C09-current change. Do not re-pin historical receipts.
 // The inverse is accepted only if it reconstructs the original Git blob.
 const singleWitnessInverse={
+  ".github/workflows/adm-cell-uni-current-h.yml": [
+  [
+    "      - 'scripts/audit-cell-v111-distractor-browser.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'\n",
+    ""
+  ],
+  [
+    "      - name: Execute exact distractor repair successors (eight response paths)\n        run: ADM_PLAYWRIGHT_ROOT=\"$RUNNER_TEMP/adm-playwright\" node scripts/audit-cell-v111-distractor-browser.mjs\n",
+    ""
+  ],
+  [
+    "          path: |\n            reports/adm-cell-uni-current-study-browser.json\n            reports/adm-cell-v111-distractor-study-browser.json\n",
+    "          path: reports/adm-cell-uni-current-study-browser.json\n"
+  ]
+],
   "scripts/adm-uni-successors-bilateral.mjs": [
     [
       " for(const q of single.rows){\n",

@@ -130,7 +130,7 @@ test('current C09 revisions preserve the exact historical G witness, but reject 
  const {readFileSync}=await import('node:fs');
  const {createHash}=await import('node:crypto');
  const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
- for(const [path,pin] of [['scripts/adm-uni-successors-bilateral.mjs','b013ab04b907696721e3dbfcdaa23881abac8804'],['.github/workflows/adm-uni-successor-bilateral.yml','1b7f828520843c2157b668b68b661bcdacf5a79f']]){
+ for(const [path,pin] of [['scripts/adm-uni-successors-bilateral.mjs','b013ab04b907696721e3dbfcdaa23881abac8804'],['.github/workflows/adm-uni-successor-bilateral.yml','1b7f828520843c2157b668b68b661bcdacf5a79f'],['.github/workflows/adm-cell-uni-current-h.yml','2185ac330f3f7f86bfdcc1a9e0d5dc4d91916430']]){
   const current=readFileSync(new URL('../'+path,import.meta.url));
   const restored=historicalSingleWitness(path,current);
   assert.equal(gitBlob(restored),pin);
