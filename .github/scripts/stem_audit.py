@@ -160,10 +160,12 @@ def ci_state(run, end):
     )
     if any(j["run_id"] != run["id"] or j["run_attempt"] != 1 for j in jobs):
         raise ValueError(f"Jobs de otro run o intento: run {run['id']}")
+    if any(j.get("head_sha") != run["head_sha"] for j in jobs):
+        raise ValueError(f"SHA de job incompatible con el run {run['id']}")
     completed = [
         j for j in jobs if j["status"] == "completed"
         and j.get("started_at") and j.get("completed_at")
-        and parse(run["created_at"]) <= parse(j["started_at"]) <= parse(j["completed_at"]) <= end
+        and parse(run["created_at"]) <= parse(j["started_at"]) <= parse(j["completed_at"]) <= parse(run["updated_at"]) <= end
     ]
     if any(j["conclusion"] in FAILED_CONCLUSIONS for j in completed):
         return "failed"
