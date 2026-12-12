@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/audit-cell-uni-current-browser.mjs'
+      - 'scripts/audit-cell-v111-distractor-browser.mjs'
+      - 'qa/certification/cell-v111-distractor-repairs.mjs'
       - '.github/workflows/adm-cell-uni-current-h.yml'
       - 'qa/certification/cell-uni-coverage-repairs.mjs'
       - 'qa/certification/cell-uni-local-repair.mjs'
@@ -27,8 +29,12 @@ jobs:
           "$RUNNER_TEMP/adm-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Execute changed Study items on actual compiled UI
         run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/audit-cell-uni-current-browser.mjs
+      - name: Execute exact distractor repair successors (eight response paths)
+        run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/audit-cell-v111-distractor-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: adm-cell-uni-current-study-h
-          path: reports/adm-cell-uni-current-study-browser.json
+          path: |
+            reports/adm-cell-uni-current-study-browser.json
+            reports/adm-cell-v111-distractor-study-browser.json
           if-no-files-found: error
