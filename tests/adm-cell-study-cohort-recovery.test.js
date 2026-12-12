@@ -18,7 +18,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:3,changed_unreviewed:2});
+ assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:5,changed_unreviewed:0});
  const changes=new Map(successors.changes.map(q=>[q.id,q]));
  for(const [i,record] of current.records.entries()){
   const change=changes.get(record.id);
@@ -26,13 +26,20 @@ test('the current Cell queue preserves historical evidence and schedules the two
   assert.equal(record.content_hash,change.content_hash);
   assert.equal(record.previous_hash,change.predecessor_hash);
   assert.equal(record.next,'COMPLETE_CRITERIA');
-  assert.deepEqual(record.pending,[...'ABCDEFGH']);
-  assert.equal(record.criteria,undefined);
+  assert.deepEqual(record.pending,['G','H']);
+  assert.equal(record.criteria.B.oracle_status,'VERIFIED');
+  assert.deepEqual(Object.keys(record.criteria),[...'ABCDEF']);
+  assert.equal(record.pc.node,'CE-03');
+  assert.equal(record.pc.bridge,record.id.endsWith('028')?'Ósmosis y turgencia':'Transporte selectivo');
  }
  assert.equal(current.publication_authorized,false);
  assert.equal(current.new_pass,0);
  const mixed={rows:successors.rows.map(q=>q.id===successors.changes[0].id?canonical.rows.find(old=>old.id===q.id):q)};
  assert.throws(()=>recoverCurrentCellStudyCohort({projection:mixed}),/incomplete transfer cohort/);
+ for(const change of successors.changes){
+  const wrongKey={rows:successors.rows.map(q=>q.id===change.id?{...q,correct:(q.correct+1)%4}:q)};
+  assert.throws(()=>recoverCurrentCellStudyCohort({projection:wrongKey}),/stale current cohort/);
+ }
  console.log('ADM_CELL_CURRENT_COHORT '+JSON.stringify(current.counts));
 });
 

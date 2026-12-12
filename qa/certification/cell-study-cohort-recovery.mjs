@@ -32,6 +32,54 @@ export function recoverCompositionAF(q){
  return {...d,...decideNativeDossier(d)};
 }
 
+const transferReview = {
+ 'adm-estudio-celula-intermedio-028': {
+  hash:'1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a',
+  bridge:'Ósmosis y turgencia',
+  reasons:{
+   A:'CE-03: predecir el efecto directo de la tonicidad sobre el intercambio de agua y la presión.',
+   B:'P conserva el medio isotónico y su turgencia inicial. Q pasa al medio hipertónico con solutos no permeables: inicialmente sale agua y baja la presión de turgencia.',
+   C:'Las alternativas separan inversión de condiciones, aumento en ambos grupos y suponer que conservar la pared impide cualquier cambio.',
+   D:'Compara células iguales, misma condición inicial, pared conservada, solutos no permeables y ausencia de ajuste durante la observación inicial.',
+   E:'El feedback explica por alternativa la dirección del agua, la estabilidad del control y la distinción entre soporte de pared y presión de turgencia.',
+   F:'Intermedio: predice el efecto cualitativo en dos condiciones con un control isotónico. No se estima velocidad ni magnitud.'
+  },
+ },
+ 'adm-estudio-celula-intermedio-049': {
+  hash:'12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b',
+  bridge:'Transporte selectivo',
+  reasons:{
+   A:'CE-03: interpretar el efecto selectivo sobre dos flujos de membrana y limitar la inferencia al resultado medido.',
+   B:'En el mismo intervalo, R pasa de 12 a 3 y S de 8 a 8. Ambos valores finales son positivos. El resultado no identifica qué proteína explica el cambio.',
+   C:'Las alternativas distinguen interrupción total, confusión de comparación temporal con comparación entre solutos y atribución molecular sin evidencia.',
+   D:'El enunciado contiene ambos registros antes y después, intervalos iguales, condiciones comparables y pide una conclusión limitada a los datos.',
+   E:'El feedback contrasta cada cantidad con su propia medición inicial y explica por qué ni la interrupción total ni el mecanismo molecular se deducen.',
+   F:'Intermedio: compara dos series bajo condiciones comunes y distingue la observación de una atribución causal específica.'
+  },
+ },
+};
+
+// CE-A3 teaches ribosomal translation. These successors instead draw on the
+// named CE-03 bridges of the observed Repaso revision.
+function recoverTransferAF(q, proofSourceHash) {
+ const review=transferReview[q.id];
+ if(!review||digest(q)!==review.hash)return null;
+ const source_ref='tests/adm-cell-study-cohort-recovery.test.js';
+ const evidence={source_ref,source_sha256:proofSourceHash,content_hash:review.hash,check_hash:fingerprint(q),criteria_revision:'7.11'};
+ const criteria=Object.fromEntries(Object.entries(review.reasons).map(([criterion,reason])=>[criterion,{status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[evidence]}]));
+ criteria.B.oracle_status='VERIFIED';
+ const dossier={id:q.id,bank_role:q.bankRole,content_hash:review.hash,criteria};
+ return {...dossier,...decideNativeDossier(dossier),pc:{
+  status:'CANDIDATE_SUPPORT_REVIEW',
+  node:'CE-03',
+  bridge:review.bridge,
+  source_ref:'src/components/review/CellReviewR4.tsx',
+  repository:'c2melendez/desafio-gramatical',
+  play_checkout:'d16b15b6dd895999cc5804f5a45fdf879c99d509',
+  source_sha256:'b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7',
+ }};
+}
+
 export function recoverCurrentCellStudyCohort({projection}={}){
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
@@ -49,6 +97,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   changed++;
  }
  assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
+ const proofSourceHash=createHash('sha256').update(readFileSync(new URL('../../tests/adm-cell-study-cohort-recovery.test.js',import.meta.url))).digest('hex');
  const historic=observeCurrentCellStudyEvidence();
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
@@ -66,6 +115,8 @@ export function recoverCurrentCellStudyCohort({projection}={}){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
    return {...record,source:'EXACT_REPAIRED_DOSSIER',pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
   }
+  const transfer=recoverTransferAF(q,proofSourceHash);
+  if(transfer)return {...record,source:'EXACT_REPAIRED_DOSSIER',previous_hash:h.content_hash,pending:transfer.pending,next:'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
    return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true};
@@ -74,7 +125,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
  const counts={study:150,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
- assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3,changed_unreviewed:changed});
+ assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3+changed,changed_unreviewed:0});
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
 

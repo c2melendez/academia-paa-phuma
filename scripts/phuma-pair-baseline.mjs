@@ -73,7 +73,10 @@ const cellStudy=recoverCurrentCellStudyCohort();
 continuity.cell_study_recovery={
  authority:cellStudy.authority,
  counts:cellStudy.counts,
- records:cellStudy.records.map(({id,content_hash,previous_hash,next,pending})=>({id,content_hash,previous_hash,next,pending})),
+ records:cellStudy.records.map(({id,content_hash,previous_hash,next,pending,criteria,pc})=>({
+  id,content_hash,previous_hash,next,pending,
+  ...(pc?{pc,oracle_status:criteria.B.oracle_status}:{}),
+ })),
  new_pass:cellStudy.new_pass,
  publication_authorized:cellStudy.publication_authorized,
 };
