@@ -408,3 +408,59 @@ test('Cell Study publication preflight recovers compatible decisions and holds r
  assert.equal(preflight.new_pass,0);
  assert.throws(()=>prepareCellStudyPublicationBatch({}),/Play checkout required/);
 });
+
+ 
+// R245/R243 individual evidence is recovered by exact ID/hash. Re-evaluate
+// every external pair for the current cohort, not just the last two repairs.
+// An unchanged local item can still have a changed peer. Never promote G
+// solely from a lexical screen or from a family label.
+test('Cell current cohort: prioritize all 143 G decisions using native bilateral screen',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {execFileSync}=await import('node:child_process');
+ const {compareFields}=await import('../scripts/adm-operations-c09-current.mjs');
+ const {fingerprintVisible}=await import('../scripts/adm-r140-bilateral-g.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const {recoverCurrentCellStudyCohort}=await import('../qa/certification/cell-study-cohort-recovery.mjs');
+ const {projectCellReservedCompositionEvidence}=await import('../qa/certification/cell-reserved-composition-evidence.mjs');
+ const {reviewCurrentCellStudyLocalG}=await import('../qa/certification/cell-study-local-g-review.mjs');
+ const {readCellR4ScaleSupport}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const exp=JSON.parse(readFileSync('uni-successor-fingerprints.json','utf8'));
+ assert.equal(exp.authority,'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS');
+ assert.equal(exp.checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
+ assert.equal(exp.r3.checkout,exp.checkout);assert.equal(exp.new_pass,0);
+ const support=readCellR4ScaleSupport(process.env.ADM_CELL_R4_SCALE_ROOT);
+ const games=exp.r3.cell,historical=exp.r3.reserved,delta=exp.delta.filter(q=>q.scope==='cell');
+ assert.equal(games.length,450);assert.equal(historical.length,64);
+ assert.equal(games.filter(q=>q.individual?.length>=2).length,450);
+ const cohort=projectCellReservedCompositionEvidence();
+ const recovery=recoverCurrentCellStudyCohort({projection:cohort});
+ const local=reviewCurrentCellStudyLocalG(),localBy=new Map(local.records.map(q=>[q.id,q]));
+ assert.equal(local.records.length,150);assert.equal(localBy.size,150);assert.equal(local.families.length,30);
+ const bank=cohort.rows.map(q=>({id:q.id,kind:q.bankRole,hash:digest(q),fields:[fingerprintVisible(q.prompt)]}));
+ assert.equal(bank.length,168);
+ const hashes=new Map(bank.map(q=>[q.id,q.hash]));
+ const reference=[...games,...historical,...delta,...bank];
+ assert.equal(new Set(reference.map(q=>q.id)).size,reference.length);
+ const eligible=recovery.records.filter(q=>q.next==='REVIEW_BILATERAL_G');
+ assert.equal(eligible.length,143);
+ const control=bank[0];assert.ok(compareFields(control,{...control,id:'NEGATIVE_DUPLICATE'})?.exact);
+ assert.ok(compareFields({...games[0],fields:games[0].individual},{id:'NEGATIVE_PART',kind:'CONTROL',fields:[games[0].individual[0]]})?.exact);
+ const records=eligible.map(d=>{
+  const focal=bank.find(q=>q.id===d.id),prior=localBy.get(d.id);
+  assert.ok(focal&&prior);assert.equal(focal.hash,d.content_hash);assert.equal(prior.content_hash,d.content_hash);
+  assert.ok(prior.reason.trim());assert.equal(prior.G.status,'PARTIAL');
+  const changedLocalPeers=prior.peers.filter(p=>hashes.get(p.id)!==p.content_hash).map(p=>({id:p.id,old_hash:p.content_hash,current_hash:hashes.get(p.id)}));
+  const peers=reference.filter(q=>q.id!==d.id);
+  assert.equal(peers.length,reference.length-1);
+  const signals=peers.flatMap(q=>{
+   const whole=compareFields(focal,q),part=q.individual?.length?compareFields(focal,{...q,fields:q.individual}):null;
+   return whole||part?[{id:q.id,hash:q.hash,kind:q.kind,whole,part}]:[];
+  });
+  const next=signals.length?'REVIEW_SIGNAL':changedLocalPeers.length?'REVIEW_CHANGED_LOCAL_PEERS':prior.local_decision==='REVIEW_RESERVED_FOCUS'?'REVIEW_RESERVED_FOCUS':'MATERIAL_EXTERNAL_REVIEW';
+  return {id:d.id,content_hash:d.content_hash,level:d.level,family:d.family,objective:d.objective,local_decision:prior.local_decision,local_reason:prior.reason,changedLocalPeers,compared:peers.length,signals,next,new_pass:0};
+ });
+ const counts=Object.fromEntries(['REVIEW_SIGNAL','REVIEW_CHANGED_LOCAL_PEERS','REVIEW_RESERVED_FOCUS','MATERIAL_EXTERNAL_REVIEW'].map(k=>[k,records.filter(r=>r.next===k).length]));
+ assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),143);
+ for(const r of records)console.log('ADM_CELL_COHORT_G_ID '+JSON.stringify(r));
+ console.log('ADM_CELL_COHORT_G_SUMMARY '+JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),reference_checkout:exp.checkout,r4_support:support.authority,r4_support_checkout:support.checkout,ids:records.length,comparisons:records.reduce((n,r)=>n+r.compared,0),individual_play_peers:450,counts,new_pass:0,c09:'REVIEW'}));
+});
