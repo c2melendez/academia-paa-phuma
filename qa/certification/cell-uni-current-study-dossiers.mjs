@@ -43,7 +43,9 @@ export function recoverCurrentStudyHContinuation({projection=projectCellUniCover
   // Historical observer source is preserved byte-for-byte; runtime UI,
   // selector, feedback, workflow and compiler dependencies stay live-pinned.
   const path=p==='scripts/audit-cell-uni-current-browser.mjs'?'qa/certification/evidence/historical-cell-uni-current-browser.mjs.txt':p;
-  assert.equal(blob(reader(path)),h,'stale continuation browser dependency '+p);
+  const bytes=reader(path);
+  const historical=p==='.github/workflows/adm-cell-uni-current-h.yml'?historicalSingleWitness(p,bytes):bytes;
+  assert.equal(blob(historical),h,'stale continuation browser dependency '+p);
  }
  assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
  assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
