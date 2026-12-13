@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/adm-cell-ce03-study-g.yml
       - scripts/adm-cell-ce03-study-g.mjs
+      - qa/certification/cell-five-material-g.mjs
       - qa/certification/cell-study-cohort-recovery.mjs
       - qa/certification/cell-*-repair*.mjs
       - qa/certification/cell-reserved-composition-evidence.mjs
