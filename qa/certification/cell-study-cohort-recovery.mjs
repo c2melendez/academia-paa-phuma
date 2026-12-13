@@ -80,7 +80,41 @@ function recoverTransferAF(q, proofSourceHash) {
  }};
 }
 
+const pagesReceiptPath = new URL('./evidence/ADM-NATURALES-01-estudio-pages-receipt.json', import.meta.url);
+const readPublicationDependency = path => readFileSync(new URL('../../' + path, import.meta.url));
+
+export function observedCellStudyPages(receipt, read = readPublicationDependency) {
+ assert.equal(receipt.repository, 'c2melendez/academia-paa-phuma');
+ assert.equal(receipt.scope, 'NATURALES-01');
+ assert.equal(receipt.destination, 'github-pages');
+ const dependenciesMatch = Object.entries(receipt.source_dependencies).every(([path, hash]) => {
+  try {
+   return createHash('sha256').update(read(path)).digest('hex') === hash;
+  } catch (error) {
+   if (error.code !== 'ENOENT') throw error;
+   return false;
+  }
+ });
+ if (!dependenciesMatch) return () => null;
+
+ const rows = new Map(receipt.rows.map(row => [row.id, row]));
+ assert.equal(rows.size, receipt.rows.length, 'duplicate Cell Study Pages receipt ID');
+ return ({id, content_hash}) => {
+  const observed = rows.get(id);
+  if (!observed || observed.reviewed_content_hash !== content_hash) return null;
+  return {
+   destination: receipt.destination,
+   checkout: receipt.checkout,
+   deployment: receipt.deployment,
+   run: receipt.pages_run,
+   deployed_at: receipt.deployed_at,
+   published_content_hash: observed.content_hash,
+  };
+ };
+}
+
 export function recoverCurrentCellStudyCohort({projection}={}){
+ const publicationFor = observedCellStudyPages(JSON.parse(readFileSync(pagesReceiptPath, 'utf8')));
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
@@ -109,7 +143,10 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   const record={id:q.id,content_hash,level:q.level,objective:q.objective,family:q.familyId,semantic_status:'REVIEW',new_pass:0};
   if(a?.reviewed_content_hash===content_hash){
    assert.equal(a.oracle_status,'VERIFIED');
-   return {...record,source:'EXACT_NATIVE_ADJUDICATION',pending:[],next:'RECONCILE_PUBLICATION',criteria:a.criteria};
+   const publication = publicationFor(record);
+   return {...record,source:'EXACT_NATIVE_ADJUDICATION',pending:[],
+    next:publication ? 'PUBLICATION_OBSERVED' : 'RECONCILE_PUBLICATION',
+    publication,criteria:a.criteria};
   }
   if(p?.content_hash===content_hash){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
@@ -124,8 +161,12 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   return {...record,source:'CHANGED_IDENTITY_NO_TRANSFER',previous_hash:h.content_hash,pending:[...'ABCDEFGH'],next:'COMPLETE_CRITERIA'};
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
- const counts={study:150,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
- assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3+changed,changed_unreviewed:0});
+ const counts={study:150,publication_observed:records.filter(q=>q.next==='PUBLICATION_OBSERVED').length,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
+ assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
+ assert.deepEqual(
+  [counts.g_only, counts.partial, counts.changed_unreviewed],
+  [143-changed, 3+changed, 0],
+ );
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
 
