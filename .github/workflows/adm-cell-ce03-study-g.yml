@@ -1,0 +1,49 @@
+name: ADM Célula CE-03 · cotejo de originalidad en Estudio
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/adm-cell-ce03-study-g.yml
+      - scripts/adm-cell-ce03-study-g.mjs
+      - qa/certification/cell-five-material-g.mjs
+      - qa/certification/cell-study-cohort-recovery.mjs
+      - qa/certification/cell-*-repair*.mjs
+      - qa/certification/cell-reserved-composition-evidence.mjs
+      - data/cell*.js
+      - scripts/adm-operations-c09-current.mjs
+      - scripts/adm-r140-bilateral-g.mjs
+permissions:
+  contents: read
+jobs:
+  compare-ce03:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 012450e94a4c5893da130d65866907fec3151854
+          path: play-reference
+          persist-credentials: false
+      - name: Exportar huellas del proveedor de Juegos y Repaso R4
+        run: |
+          mkdir -p reports
+          cp scripts/adm-cell-ce03-study-g.mjs play-reference/scripts/
+          cd play-reference
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-ce03-study-g.mjs --export-play ../reports/adm-cell-ce03-play-fingerprints.json
+      - name: Comparar los 150 reactivos de Estudio y comprobar el control de copia
+        run: node scripts/adm-cell-ce03-study-g.mjs --compare reports/adm-cell-ce03-play-fingerprints.json reports/adm-cell-ce03-g.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adm-cell-ce03-g-screen
+          path: |
+            reports/adm-cell-ce03-play-fingerprints.json
+            reports/adm-cell-ce03-g.json
+          if-no-files-found: error
