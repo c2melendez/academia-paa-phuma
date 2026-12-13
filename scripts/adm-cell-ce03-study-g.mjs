@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
-const playCheckout = 'd16b15b6dd895999cc5804f5a45fdf879c99d509';
+const playCheckout = '012450e94a4c5893da130d65866907fec3151854';
 const pinnedStudy = new Map([
   ['adm-estudio-celula-intermedio-028', '1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a'],
   ['adm-estudio-celula-intermedio-049', '12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b'],
@@ -40,6 +40,8 @@ if (mode === '--export-play') {
     scienceCE01FullCandidatePool('Biología', 'Célula', level, gameMode).map(q => {
       assert.equal(sha(JSON.stringify(q)), selected.get(q.id), 'native Play payload drift: ' + q.id);
       const split = parts.map(pattern => pattern.exec(q.prompt ?? '')).find(Boolean);
+      assert.ok(split, 'unrecognized compound game '+q.id);
+      assert.equal(split.length,gameMode==='clasificar'?4:3);
       const fields = [q.prompt, q.passage, q.question, q.text, ...(split?.slice(1) ?? []),
         ...(q.assertions ?? []).map(assertion => assertion.text)];
       return {...row(q.id, 'PLAY_GAME', fields), level, game_mode: gameMode, content_hash: selected.get(q.id)};
@@ -101,7 +103,19 @@ if (mode === '--export-play') {
   assert.deepEqual([study.length, exam.length], [150, 18]);
   const groups = {play_games: play.games, play_guided: play.guided, play_transfer: play.transfer,
     play_bridges: play.bridges, paa_study: study, paa_exam_candidates: exam};
-  const records = [...pinnedStudy].map(([id, expectedHash]) => {
+  for(const [id,hash] of pinnedStudy)assert.equal(study.find(q=>q.id===id)?.content_hash,hash);
+  const allPeers=Object.values(groups).flat();
+  assert.equal(allPeers.length,640);
+  assert.equal(new Set(allPeers.map(q=>q.id)).size,640);
+  for(const game of play.games){
+    const count=game.game_mode==='clasificar'?3:2;
+    assert.ok(game.fields.length>=count+1,'missing subdecision '+game.id);
+    for(const field of game.fields.slice(1,count+1)){
+      const control={id:'COPY_PART',kind:'CONTROL',fields:[field]};
+      assert.ok(compareFields(control,game)?.exact&&compareFields(game,control)?.exact);
+    }
+  }
+  const records = study.map(({id,content_hash:expectedHash}) => {
     const target = study.find(q => q.id === id);
     assert.equal(target?.content_hash, expectedHash, 'successor bytes changed: ' + id);
     const copy = {...target, id: 'COPY_CONTROL'};
@@ -121,11 +135,21 @@ if (mode === '--export-play') {
       }
       return [group, {pairs_per_direction: pairs, matches}];
     }));
-    return {id, content_hash: expectedHash, comparison, criterion: 'G', decision: 'REVIEW_MATERIAL', new_pass: 0};
+    const checks=Object.values(comparison);
+    assert.equal(checks.reduce((n,g)=>n+g.pairs_per_direction,0),639);
+    const signals=checks.flatMap(g=>g.matches);
+    const decision=signals.some(x=>x.exact||x.compound)?'HOLD_IDENTITY':signals.length?'REVIEW_SIGNAL':'REVIEW_MATERIAL';
+    return {id, content_hash: expectedHash, comparison, criterion:'G', decision, new_pass:0};
   });
   const report = {authority: 'CE03_BILATERAL_G_SCREEN_NO_PASS', checkout: checkout(),
     play_checkout: play.checkout, play_fingerprints_sha256: sha(read(path)), records,
     new_pass: 0, publication_authorized: false};
+  report.summary={study:records.length,pairs_per_direction:records.length*(allPeers.length-1),
+    subdecisions:play.games.reduce((n,g)=>n+(g.game_mode==='clasificar'?3:2),0),
+    counts:Object.fromEntries(['HOLD_IDENTITY','REVIEW_SIGNAL','REVIEW_MATERIAL'].map(k=>[k,records.filter(r=>r.decision===k).length]))};
+  assert.equal(report.summary.subdecisions,1050);
+  console.log('ADM_CELL_FULL_STUDY_G '+JSON.stringify(report.summary));
+  for(const r of records.filter(x=>x.decision!=='REVIEW_MATERIAL'))console.log('ADM_CELL_G_SIGNAL '+JSON.stringify(r));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
   console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
     Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +

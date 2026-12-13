@@ -6,11 +6,16 @@ on:
       - .github/workflows/adm-cell-ce03-study-g.yml
       - scripts/adm-cell-ce03-study-g.mjs
       - qa/certification/cell-study-cohort-recovery.mjs
+      - qa/certification/cell-*-repair*.mjs
+      - qa/certification/cell-reserved-composition-evidence.mjs
+      - data/cell*.js
+      - scripts/adm-operations-c09-current.mjs
+      - scripts/adm-r140-bilateral-g.mjs
 permissions:
   contents: read
 jobs:
   compare-ce03:
-    if: github.head_ref == 'adm/celula-c09-ce03-20261212' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: d16b15b6dd895999cc5804f5a45fdf879c99d509
+          ref: 012450e94a4c5893da130d65866907fec3151854
           path: play-reference
           persist-credentials: false
       - name: Exportar huellas del proveedor de Juegos y Repaso R4
@@ -32,7 +37,7 @@ jobs:
           cd play-reference
           bun install --frozen-lockfile
           node --import ./scripts/ts-resolve.mjs scripts/adm-cell-ce03-study-g.mjs --export-play ../reports/adm-cell-ce03-play-fingerprints.json
-      - name: Comparar los dos sucesores exactos y comprobar el control de copia
+      - name: Comparar los 150 reactivos de Estudio y comprobar el control de copia
         run: node scripts/adm-cell-ce03-study-g.mjs --compare reports/adm-cell-ce03-play-fingerprints.json reports/adm-cell-ce03-g.json
       - uses: actions/upload-artifact@v4
         with:
