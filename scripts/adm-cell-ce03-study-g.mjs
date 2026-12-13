@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync, writeFileSync} from 'node:fs';
+
+const playCheckout = 'd16b15b6dd895999cc5804f5a45fdf879c99d509';
+const pinnedStudy = new Map([
+  ['adm-estudio-celula-intermedio-028', '1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a'],
+  ['adm-estudio-celula-intermedio-049', '12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b'],
+]);
+const sha = value => createHash('sha256').update(value).digest('hex');
+const checkout = () => execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
+const read = path => readFileSync(path, 'utf8');
+const [mode, path, destination] = process.argv.slice(2);
+
+const parts = [
+  /^Registro A: (.+)\. Registro B: (.+)\. Construye dos conclusiones independientes\.$/,
+  /^Tres registros independientes de .+?: A\) (.+); B\) (.+); C\) (.+)\. Clasifica cada atribución como verdadera o falsa\.$/,
+  /^Caso A: (.+)\. Caso B: (.+)\. ¿Qué interpretación explica cada caso, en ese orden\?$/,
+];
+
+if (mode === '--export-play') {
+  assert.equal(checkout(), playCheckout);
+  const {fingerprintVisible} = await import('../../scripts/adm-r140-bilateral-g.mjs');
+  const {scienceCE01FullCandidatePool} = await import('../src/lib/science-cell-ce01-provider.ts');
+  const {SCIENCE_LEVELS, SCIENCE_MODES} = await import('../src/lib/science-m1.ts');
+  const {CELL_R2_LESSONS, CELL_R2_TRANSFER} = await import('../src/lib/rdg/cell-review-r2.ts');
+  const row = (id, kind, stimuli) => {
+    const visible = [...new Set(stimuli.filter(text => typeof text === 'string' && text.trim()))];
+    assert.ok(visible.length, 'no visible stimulus: ' + id);
+    return {id, kind, fields: visible.map(fingerprintVisible)};
+  };
+  const gamesRoute = read('src/routes/naturales.tsx');
+  assert.equal(gamesRoute.split('scienceCE01FullCandidatePool(topic,subtema,nivel,modo)').length, 3);
+  const selection = ['CE01', 'R230'].flatMap(name =>
+    JSON.parse(read('qa/certification/rdg/selections/NATURALES-01-' + name + '.json')).items);
+  const selected = new Map(selection.map(q => [q.id, q.content_sha256]));
+  assert.equal(selected.size, 450);
+  const games = SCIENCE_LEVELS.flatMap(level => SCIENCE_MODES.flatMap(gameMode =>
+    scienceCE01FullCandidatePool('Biología', 'Célula', level, gameMode).map(q => {
+      assert.equal(sha(JSON.stringify(q)), selected.get(q.id), 'native Play payload drift: ' + q.id);
+      const split = parts.map(pattern => pattern.exec(q.prompt ?? '')).find(Boolean);
+      const fields = [q.prompt, q.passage, q.question, q.text, ...(split?.slice(1) ?? []),
+        ...(q.assertions ?? []).map(assertion => assertion.text)];
+      return {...row(q.id, 'PLAY_GAME', fields), level, game_mode: gameMode, content_hash: selected.get(q.id)};
+    })));
+  assert.equal(games.length, 450);
+  assert.equal(new Set(games.map(q => q.id)).size, 450);
+
+  const routePath = 'src/components/review/CellReviewR4.tsx';
+  const labPath = 'src/components/review/CellApplicationLab.tsx';
+  const source = read(routePath);
+  assert.match(read('src/routes/index.tsx'), /return <CellReviewR4 back=\{back\}/);
+  const transferSource = source.slice(source.indexOf('export const CELL_R4_TRANSFER'),
+    source.indexOf('export const CELL_R4_STAGES'));
+  const addedTransfers = [...transferSource.matchAll(/"id":\s*"(CE-T[56]-R4)"[\s\S]*?"prompt":\s*("(?:[^"\\]|\\.)*")/g)];
+  assert.deepEqual(addedTransfers.map(match => match[1]), ['CE-T5-R4', 'CE-T6-R4']);
+  const replaced = /id: "CE-T4-R4",[\s\S]*?prompt: ("[^"]+")/.exec(source);
+  assert.ok(replaced);
+  const currentTransfers = CELL_R2_TRANSFER.map(q => q.id === 'CE-T4'
+    ? row('CE-T4-R4', 'REPASO_TRANSFER', [JSON.parse(replaced[1])])
+    : row(q.id, 'REPASO_TRANSFER', [q.prompt]));
+  for (const [, id, prompt] of addedTransfers) {
+    currentTransfers.push(row(id, 'REPASO_TRANSFER', [JSON.parse(prompt)]));
+  }
+  const guided = CELL_R2_LESSONS.map(q => row(q.id, 'REPASO_GUIDED', [q.prompt]));
+  const ts = (await import('typescript')).default;
+  const lab = ts.createSourceFile(labPath, read(labPath), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const labDeclaration = lab.statements.filter(ts.isVariableStatement)
+    .flatMap(statement => [...statement.declarationList.declarations])
+    .find(declaration => declaration.name.getText(lab) === 'CELL_APPLICATIONS');
+  let applications = labDeclaration?.initializer;
+  while (applications && (ts.isAsExpression(applications) || ts.isSatisfiesExpression(applications))) {
+    applications = applications.expression;
+  }
+  assert.ok(applications && ts.isArrayLiteralExpression(applications));
+  for (const [index, entry] of applications.elements.entries()) {
+    assert.ok(ts.isArrayLiteralExpression(entry) && ts.isStringLiteral(entry.elements[1]));
+    guided.push(row('CE-R4-APP-' + index, 'REPASO_GUIDED', [entry.elements[1].text]));
+  }
+  const bridges = [...source.matchAll(/label:"(Ósmosis y turgencia|Transporte selectivo)",structure:"([^"]+)",normal:"([^"]+)",change:"([^"]+)",limit:"([^"]+)"/g)]
+    .map(([, title, ...text]) => row('CE-03 ' + title, 'REPASO_BRIDGE', text));
+  assert.deepEqual([guided.length, currentTransfers.length, bridges.length], [14, 6, 2]);
+  writeFileSync(path, JSON.stringify({authority: 'CE03_VISIBLE_FINGERPRINTS', checkout: playCheckout,
+    route_hash: sha(source), games, guided, transfer: currentTransfers, bridges}) + '\n');
+} else if (mode === '--compare') {
+  const {projectCellTransferSuccessors} = await import('../qa/certification/cell-study-cohort-recovery.mjs');
+  const {digest} = await import('../qa/certification/incremental-index.mjs');
+  const {fingerprintVisible} = await import('./adm-r140-bilateral-g.mjs');
+  const {compareFields} = await import('./adm-operations-c09-current.mjs');
+  const play = JSON.parse(read(path));
+  assert.equal(play.authority, 'CE03_VISIBLE_FINGERPRINTS');
+  assert.equal(play.checkout, playCheckout);
+  assert.equal(play.route_hash, 'b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7');
+  assert.deepEqual([play.games.length, play.guided.length, play.transfer.length, play.bridges.length], [450, 14, 6, 2]);
+  const native = projectCellTransferSuccessors();
+  const project = q => ({id: q.id, kind: q.bankRole, content_hash: digest(q),
+    fields: [fingerprintVisible(q.prompt)]});
+  const study = native.rows.filter(q => q.bankRole === 'estudio').map(project);
+  const exam = native.rows.filter(q => q.bankRole === 'simulacro').map(project);
+  assert.deepEqual([study.length, exam.length], [150, 18]);
+  const groups = {play_games: play.games, play_guided: play.guided, play_transfer: play.transfer,
+    play_bridges: play.bridges, paa_study: study, paa_exam_candidates: exam};
+  const records = [...pinnedStudy].map(([id, expectedHash]) => {
+    const target = study.find(q => q.id === id);
+    assert.equal(target?.content_hash, expectedHash, 'successor bytes changed: ' + id);
+    const copy = {...target, id: 'COPY_CONTROL'};
+    assert.ok(compareFields(target, copy)?.exact && compareFields(copy, target)?.exact, 'copy must be detected');
+    const comparison = Object.fromEntries(Object.entries(groups).map(([group, peers]) => {
+      const matches = [];
+      let pairs = 0;
+      for (const peer of peers) {
+        if (peer.id === id) continue;
+        pairs++;
+        const forward = compareFields(target, peer);
+        const reverse = compareFields(peer, target);
+        assert.deepEqual(forward && [forward.exact, forward.near, forward.compound],
+          reverse && [reverse.exact, reverse.near, reverse.compound], 'directional mismatch: ' + peer.id);
+        if (forward) matches.push({id: peer.id, content_hash: peer.content_hash,
+          exact: forward.exact, near: forward.near, compound: forward.compound});
+      }
+      return [group, {pairs_per_direction: pairs, matches}];
+    }));
+    return {id, content_hash: expectedHash, comparison, criterion: 'G', decision: 'REVIEW_MATERIAL', new_pass: 0};
+  });
+  const report = {authority: 'CE03_BILATERAL_G_SCREEN_NO_PASS', checkout: checkout(),
+    play_checkout: play.checkout, play_fingerprints_sha256: sha(read(path)), records,
+    new_pass: 0, publication_authorized: false};
+  writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
+  console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
+    Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +
+    ' pairs per direction').join('; '));
+} else {
+  throw Error('usage: --export-play fingerprints.json | --compare fingerprints.json report.json');
+}
