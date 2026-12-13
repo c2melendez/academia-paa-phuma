@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors,observedCellStudyPages} from '../qa/certification/cell-study-cohort-recovery.mjs';
+import {createCellCohortReader,recoverCompositionAF,projectCellTransferSuccessors,observedCellStudyPages} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
 import {observeCe03StudyH,observeFiveStudyH} from '../qa/certification/cell-study-ce03-h.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
+const recoverCurrentCellStudyCohort=createCellCohortReader();
 test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
  const canonical=projectCellReservedCompositionEvidence();
  const result=recoverCurrentCellStudyCohort({projection:canonical});
@@ -12,7 +13,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
  assert.deepEqual(result.records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.pending.join('')==='GH').map(q=>q.id),['adm-estudio-celula-intermedio-004']);
  assert.ok(result.records.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0));
  assert.equal(result.publication_authorized,false);
- const stale=projectCellReservedCompositionEvidence();const item=stale.rows.find(q=>q.id.endsWith('intermedio-004')&&q.bankRole==='estudio');
+ const stale=structuredClone(canonical);const item=stale.rows.find(q=>q.id.endsWith('intermedio-004')&&q.bankRole==='estudio');
  assert.equal(recoverCompositionAF(item).criteria.B.oracle_status,'VERIFIED');
  assert.equal(recoverCompositionAF({...item,prompt:item.prompt+' cambiado'}),null);
  stale.rows[0]={...stale.rows[0],prompt:stale.rows[0].prompt+' cambiado'};
@@ -20,7 +21,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:144,partial:2,changed_unreviewed:0});
+ assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:146,partial:0,changed_unreviewed:0});
  const observe=observeFiveStudyH();
  const drift=observeFiveStudyH(path=>path==='src/feedback.js'?Buffer.from('drift'):readFileSync(new URL('../'+path,import.meta.url)));
  const observed=successors.rows.filter(q=>observe(q));
@@ -35,7 +36,9 @@ test('the current Cell queue preserves historical evidence and schedules the two
   if(!change&&observed.some(q=>q.id===record.id)){
    const prior=result.records[i];
    assert.equal(record.criteria.H.evidence[0].artifact,16695128861);
-   assert.deepEqual(record.pending,prior.pending.filter(k=>k!=='H'));
+   assert.deepEqual(record.pending,['G']);
+   for(const k of Object.keys(prior.criteria))assert.deepEqual(record.criteria[k],prior.criteria[k]);
+   for(const k of ['A','F'])assert.equal(record.criteria[k].score,3);
    assert.equal(record.content_hash,prior.content_hash);
    assert.equal(record.new_pass,0);
    continue;
