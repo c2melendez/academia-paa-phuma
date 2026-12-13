@@ -7,6 +7,7 @@ import {prepareCellStudyNativeAdjudication} from './cell-uni-current-study-dossi
 import {projectCellReservedCompositionEvidence} from './cell-reserved-composition-evidence.mjs';
 import {reviewCellV111RepairedDossiers} from './cell-v111-distractor-oracle.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
+import {observeCe03StudyH} from './cell-study-ce03-h.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -61,13 +62,15 @@ const transferReview = {
 
 // CE-A3 teaches ribosomal translation. These successors instead draw on the
 // named CE-03 bridges of the observed Repaso revision.
-function recoverTransferAF(q, proofSourceHash) {
+function recoverTransferEvidence(q, proofSourceHash, observedH) {
  const review=transferReview[q.id];
  if(!review||digest(q)!==review.hash)return null;
  const source_ref='tests/adm-cell-study-cohort-recovery.test.js';
  const evidence={source_ref,source_sha256:proofSourceHash,content_hash:review.hash,check_hash:fingerprint(q),criteria_revision:'7.11'};
  const criteria=Object.fromEntries(Object.entries(review.reasons).map(([criterion,reason])=>[criterion,{status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[evidence]}]));
  criteria.B.oracle_status='VERIFIED';
+ const browserObservation=observedH(q);
+ if(browserObservation)criteria.H=browserObservation;
  const dossier={id:q.id,bank_role:q.bankRole,content_hash:review.hash,criteria};
  return {...dossier,...decideNativeDossier(dossier),pc:{
   status:'CANDIDATE_SUPPORT_REVIEW',
@@ -115,6 +118,7 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
 
 export function recoverCurrentCellStudyCohort({projection}={}){
  const publicationFor = observedCellStudyPages(JSON.parse(readFileSync(pagesReceiptPath, 'utf8')));
+ const observedH=observeCe03StudyH();
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
@@ -152,8 +156,9 @@ export function recoverCurrentCellStudyCohort({projection}={}){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
    return {...record,source:'EXACT_REPAIRED_DOSSIER',pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
   }
-  const transfer=recoverTransferAF(q,proofSourceHash);
-  if(transfer)return {...record,source:'EXACT_REPAIRED_DOSSIER',previous_hash:h.content_hash,pending:transfer.pending,next:'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
+  const transfer=recoverTransferEvidence(q,proofSourceHash,observedH);
+  if(transfer)return {...record,source:'EXACT_REPAIRED_DOSSIER',previous_hash:h.content_hash,pending:transfer.pending,
+   next:transfer.criteria.H?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
    return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true};
@@ -163,9 +168,10 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
  const counts={study:150,publication_observed:records.filter(q=>q.next==='PUBLICATION_OBSERVED').length,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
  assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
+ const observedSuccessors=records.filter(q=>successorHashes.get(q.id)===q.content_hash&&q.criteria?.H).length;
  assert.deepEqual(
   [counts.g_only, counts.partial, counts.changed_unreviewed],
-  [143-changed, 3+changed, 0],
+  [143-changed+observedSuccessors, 3+changed-observedSuccessors, 0],
  );
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
