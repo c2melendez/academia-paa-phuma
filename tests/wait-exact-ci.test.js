@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {waitExactCi} from '../scripts/wait-exact-ci.mjs';
+
+const SHA='a'.repeat(40);
+const OTHER='b'.repeat(40);
+const base={repository:'owner/repo',workflow:'deploy.yml',sha:SHA,intervalMs:0,log:()=>{}};
+
+test('Pages waits through the bounded race and accepts only exact successful CI',async()=>{
+ const states=[null,{id:11,head_sha:SHA,status:'queued',conclusion:null},{id:11,head_sha:SHA,status:'completed',conclusion:'success'}];
+ let calls=0,pauses=0;
+ const run=await waitExactCi({...base,attempts:4,query:async()=>states[calls++],pause:async()=>{pauses++;}});
+ assert.equal(run.id,11);
+ assert.equal(calls,3);
+ assert.equal(pauses,2);
+});
+
+test('Pages fails closed as soon as exact CI completes red',async()=>{
+ let pauses=0;
+ await assert.rejects(waitExactCi({...base,attempts:4,query:async()=>({id:12,head_sha:SHA,status:'completed',conclusion:'failure'}),pause:async()=>{pauses++;}}),/completed with failure/);
+ assert.equal(pauses,0);
+});
+
+test('Pages fails closed after the bounded wait expires',async()=>{
+ let calls=0,pauses=0;
+ await assert.rejects(waitExactCi({...base,attempts:3,query:async()=>{calls++;return null;},pause:async()=>{pauses++;}}),/Timed out waiting for exact CI/);
+ assert.equal(calls,3);
+ assert.equal(pauses,2);
+});
+
+test('Pages rejects a successful run from a different SHA',async()=>{
+ await assert.rejects(waitExactCi({...base,attempts:2,query:async()=>({id:13,head_sha:OTHER,status:'completed',conclusion:'success'}),pause:async()=>{throw Error('must not wait');}}),/unexpected SHA/);
+});
+
+test('Pages workflow uses the same exact-CI contract before build and deploy without widening its timeout',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/pages-docente.yml',import.meta.url),'utf8');
+ assert.equal((workflow.match(/node scripts\/wait-exact-ci\.mjs deploy\.yml "\$RELEASE_SHA"/g)||[]).length,2);
+ assert.match(workflow,/timeout-minutes: 45/);
+});
