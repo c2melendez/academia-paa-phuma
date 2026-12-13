@@ -86,7 +86,7 @@ if (mode === '--export-play') {
   writeFileSync(path, JSON.stringify({authority: 'CE03_VISIBLE_FINGERPRINTS', checkout: playCheckout,
     route_hash: sha(source), games, guided, transfer: currentTransfers, bridges}) + '\n');
 } else if (mode === '--compare') {
-  const {projectCellTransferSuccessors} = await import('../qa/certification/cell-study-cohort-recovery.mjs');
+  const {projectCellTransferSuccessors,recoverCurrentCellStudyCohort} = await import('../qa/certification/cell-study-cohort-recovery.mjs');
   const {digest} = await import('../qa/certification/incremental-index.mjs');
   const {fingerprintVisible} = await import('./adm-r140-bilateral-g.mjs');
   const {compareFields} = await import('./adm-operations-c09-current.mjs');
@@ -150,6 +150,22 @@ if (mode === '--export-play') {
   assert.equal(report.summary.subdecisions,1050);
   console.log('ADM_CELL_FULL_STUDY_G '+JSON.stringify(report.summary));
   for(const r of records.filter(x=>x.decision!=='REVIEW_MATERIAL'))console.log('ADM_CELL_G_SIGNAL '+JSON.stringify(r));
+  const {contrastFive}=await import('../qa/certification/cell-five-material-g.mjs');
+  const cohort=recoverCurrentCellStudyCohort({projection:native});
+  const material=contrastFive({native,report,cohort});
+  const held=structuredClone(report);
+  const first=material.records[0];
+  held.records.find(q=>q.id===first.id).comparison.play_games.matches.push({exact:true});
+  const blocked=contrastFive({native,report:held,cohort}).records[0];
+  assert.equal(blocked.next,'ADJUDICATE_IDENTITY_SIGNAL');
+  assert.deepEqual(blocked.pending,['G']);
+  const changed=structuredClone(native);
+  changed.rows.at(-1).prompt+='!';
+  assert.throws(()=>contrastFive({native:changed,report,cohort}),/changed peer universe/);
+  report.material=material;
+  const submitted=material.records.filter(q=>q.next==='SUBMIT_NATIVE_ADJUDICATION');
+  assert.ok(submitted.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0&&q.pending.length===0));
+  console.log('ADM_CELL_MATERIAL_G '+JSON.stringify({reviewed:material.records.length,submitted:submitted.length,new_pass:0}));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
   console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
     Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +
