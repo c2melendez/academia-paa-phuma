@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors,observedCellStudyPages} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
-import {observeCe03StudyH} from '../qa/certification/cell-study-ce03-h.mjs';
+import {observeCe03StudyH,observeFiveStudyH} from '../qa/certification/cell-study-ce03-h.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
  const canonical=projectCellReservedCompositionEvidence();
@@ -20,10 +20,26 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:143,partial:3,changed_unreviewed:0});
+ assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:144,partial:2,changed_unreviewed:0});
+ const observe=observeFiveStudyH();
+ const drift=observeFiveStudyH(path=>path==='src/feedback.js'?Buffer.from('drift'):readFileSync(new URL('../'+path,import.meta.url)));
+ const observed=successors.rows.filter(q=>observe(q));
+ assert.equal(observed.length,5);
+ for(const q of observed){
+  assert.equal(drift(q),null);
+  assert.equal(observe({...q,prompt:q.prompt+' stale'}),null);
+ }
  const changes=new Map(successors.changes.map(q=>[q.id,q]));
  for(const [i,record] of current.records.entries()){
   const change=changes.get(record.id);
+  if(!change&&observed.some(q=>q.id===record.id)){
+   const prior=result.records[i];
+   assert.equal(record.criteria.H.evidence[0].artifact,16695128861);
+   assert.deepEqual(record.pending,prior.pending.filter(k=>k!=='H'));
+   assert.equal(record.content_hash,prior.content_hash);
+   assert.equal(record.new_pass,0);
+   continue;
+  }
   if(!change){assert.deepEqual(record,result.records[i]);continue;}
   assert.equal(record.content_hash,change.content_hash);
   assert.equal(record.previous_hash,change.predecessor_hash);

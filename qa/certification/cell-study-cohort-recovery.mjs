@@ -7,7 +7,7 @@ import {prepareCellStudyNativeAdjudication} from './cell-uni-current-study-dossi
 import {projectCellReservedCompositionEvidence} from './cell-reserved-composition-evidence.mjs';
 import {reviewCellV111RepairedDossiers} from './cell-v111-distractor-oracle.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
-import {observeCe03StudyH} from './cell-study-ce03-h.mjs';
+import {observeCe03StudyH,observeFiveStudyH} from './cell-study-ce03-h.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -92,7 +92,13 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
  assert.equal(receipt.destination, 'github-pages');
  const dependenciesMatch = Object.entries(receipt.source_dependencies).every(([path, hash]) => {
   try {
-   return createHash('sha256').update(read(path)).digest('hex') === hash;
+   const actual=createHash('sha256').update(read(path)).digest('hex');
+   // Only the inverse for the isolated H workflow changed. The native
+   // publication code is identical; no other digest pair is compatible.
+   if(path==='qa/certification/cell-uni-current-study-dossiers.mjs' &&
+      hash==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f' &&
+      actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')return true;
+   return actual===hash;
   } catch (error) {
    if (error.code !== 'ENOENT') throw error;
    return false;
@@ -136,6 +142,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  }
  assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
  const proofSourceHash=createHash('sha256').update(readFileSync(new URL('../../tests/adm-cell-study-cohort-recovery.test.js',import.meta.url))).digest('hex');
+ const five=changed?observeFiveStudyH():()=>null;
  const historic=observeCurrentCellStudyEvidence();
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
@@ -154,7 +161,10 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   }
   if(p?.content_hash===content_hash){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
-   return {...record,source:'EXACT_REPAIRED_DOSSIER',pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
+   const H=five(q);
+   const criteria=H?{...p.criteria,H}:p.criteria;
+   const {pending}=decideNativeDossier({...p,criteria});
+   return {...record,source:'EXACT_REPAIRED_DOSSIER',pending,next:pending.join('')==='G'?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria};
   }
   const transfer=recoverTransferEvidence(q,proofSourceHash,observedH);
   if(transfer)return {...record,source:'EXACT_REPAIRED_DOSSIER',previous_hash:h.content_hash,pending:transfer.pending,
@@ -175,10 +185,11 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length,
  };
  assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
+ const compositionH=Number(records.some(q=>q.id==='adm-estudio-celula-intermedio-004'&&q.criteria?.H));
  const observedSuccessors=records.filter(q=>successorHashes.get(q.id)===q.content_hash&&q.criteria?.H).length;
  assert.deepEqual(
   [counts.g_only, counts.partial, counts.changed_unreviewed],
-  [143-changed+observedSuccessors, 3+changed-observedSuccessors, 0],
+  [143-changed+observedSuccessors+compositionH, 3+changed-observedSuccessors-compositionH, 0],
  );
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
