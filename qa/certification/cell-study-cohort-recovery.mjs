@@ -5,7 +5,7 @@ import {digest,fingerprint} from './incremental-index.mjs';
 import {observeCurrentCellStudyEvidence} from './cell-study-reserved-evidence.mjs';
 import {prepareCellStudyNativeAdjudication} from './cell-uni-current-study-dossiers.mjs';
 import {projectCellReservedCompositionEvidence} from './cell-reserved-composition-evidence.mjs';
-import {reviewCellV111RepairedDossiers} from './cell-v111-distractor-oracle.mjs';
+import {reviewCellV111RepairedDossiers,recoverATPAlignment} from './cell-v111-distractor-oracle.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
 import {observeCe03StudyH,observeFiveStudyH} from './cell-study-ce03-h.mjs';
 import {readFileSync} from 'node:fs';
@@ -122,13 +122,18 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
  };
 }
 
-export function recoverCurrentCellStudyCohort({projection}={}){
+export function recoverCurrentCellStudyCohort(options){
+ return createCellCohortReader()(options);
+}
+
+// Reuse the immutable reference inside one audit. Never expose it to callers.
+export function createCellCohortReader(){
  const publicationFor = observedCellStudyPages(JSON.parse(readFileSync(pagesReceiptPath, 'utf8')));
  const observedH=observeCe03StudyH();
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
- projection??=successors;
+ return function readCohort({projection=successors}={}){
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  let changed=0;
@@ -162,7 +167,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   if(p?.content_hash===content_hash){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
    const H=five(q);
-   const criteria=H?{...p.criteria,H}:p.criteria;
+   const criteria=H?{...p.criteria,...recoverATPAlignment(q),H}:p.criteria;
    const {pending}=decideNativeDossier({...p,criteria});
    return {...record,source:'EXACT_REPAIRED_DOSSIER',pending,next:pending.join('')==='G'?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria};
   }
@@ -185,13 +190,14 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length,
  };
  assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
- const compositionH=Number(records.some(q=>q.id==='adm-estudio-celula-intermedio-004'&&q.criteria?.H));
+ const recovered=records.filter(q=>(partial.has(q.id)||q.id==='adm-estudio-celula-intermedio-004')&&q.criteria?.H&&q.criteria.A&&q.criteria.F).length;
  const observedSuccessors=records.filter(q=>successorHashes.get(q.id)===q.content_hash&&q.criteria?.H).length;
  assert.deepEqual(
   [counts.g_only, counts.partial, counts.changed_unreviewed],
-  [143-changed+observedSuccessors+compositionH, 3+changed-observedSuccessors-compositionH, 0],
+  [143-changed+observedSuccessors+recovered, 3+changed-observedSuccessors-recovered, 0],
  );
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
+ };
 }
 
 // Successors are isolated until re-adjudication. Retain the historical cohort
