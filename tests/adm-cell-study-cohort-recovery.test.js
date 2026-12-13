@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors} from '../qa/certification/cell-study-cohort-recovery.mjs';
+import {readFileSync} from 'node:fs';
+import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors,observedCellStudyPages} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
+import {observeCe03StudyH} from '../qa/certification/cell-study-ce03-h.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
  const canonical=projectCellReservedCompositionEvidence();
  const result=recoverCurrentCellStudyCohort({projection:canonical});
- assert.deepEqual(result.counts,{study:150,publication_reconcile:4,g_only:143,partial:3,changed_unreviewed:0});
+ assert.deepEqual(result.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:143,partial:3,changed_unreviewed:0});
  assert.deepEqual(result.records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.pending.join('')==='GH').map(q=>q.id),['adm-estudio-celula-intermedio-004']);
  assert.ok(result.records.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0));
  assert.equal(result.publication_authorized,false);
@@ -18,22 +20,46 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:3,changed_unreviewed:2});
+ assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:143,partial:3,changed_unreviewed:0});
  const changes=new Map(successors.changes.map(q=>[q.id,q]));
  for(const [i,record] of current.records.entries()){
   const change=changes.get(record.id);
   if(!change){assert.deepEqual(record,result.records[i]);continue;}
   assert.equal(record.content_hash,change.content_hash);
   assert.equal(record.previous_hash,change.predecessor_hash);
-  assert.equal(record.next,'COMPLETE_CRITERIA');
-  assert.deepEqual(record.pending,[...'ABCDEFGH']);
-  assert.equal(record.criteria,undefined);
+  assert.equal(record.next,'REVIEW_BILATERAL_G');
+  assert.deepEqual(record.pending,['G']);
+  assert.equal(record.criteria.B.oracle_status,'VERIFIED');
+  assert.deepEqual(Object.keys(record.criteria),[...'ABCDEFH']);
+  assert.equal(record.criteria.H.evidence[0].content_hash,change.content_hash);
+  assert.equal(record.criteria.H.evidence[0].artifact,16668974882);
+  assert.equal(record.pc.node,'CE-03');
+  assert.equal(record.pc.bridge,record.id.endsWith('028')?'Ósmosis y turgencia':'Transporte selectivo');
  }
  assert.equal(current.publication_authorized,false);
  assert.equal(current.new_pass,0);
  const mixed={rows:successors.rows.map(q=>q.id===successors.changes[0].id?canonical.rows.find(old=>old.id===q.id):q)};
  assert.throws(()=>recoverCurrentCellStudyCohort({projection:mixed}),/incomplete transfer cohort/);
+ for(const change of successors.changes){
+  const wrongKey={rows:successors.rows.map(q=>q.id===change.id?{...q,correct:(q.correct+1)%4}:q)};
+  assert.throws(()=>recoverCurrentCellStudyCohort({projection:wrongKey}),/stale current cohort/);
+ }
  console.log('ADM_CELL_CURRENT_COHORT '+JSON.stringify(current.counts));
+});
+
+test('CE-03 H only recovers matching browser evidence for the exact two successors',()=>{
+ const projection=projectCellTransferSuccessors();
+ const observe=observeCe03StudyH();
+ const withDrift=observeCe03StudyH(path=>path==='src/main.js'
+  ? Buffer.from('different Study interaction')
+  : readFileSync(new URL('../'+path,import.meta.url)));
+ for(const change of projection.changes){
+  const item=projection.rows.find(row=>row.id===change.id);
+  assert.equal(observe(item).score,3);
+  assert.equal(observe({...item,correct:(item.correct+1)%4}),null);
+  assert.equal(observe({...item,id:item.id+'-other'}),null);
+  assert.equal(withDrift(item),null);
+ }
 });
 
 test('CE-03 compares conditions and reconstructs conclusions without reading the key',()=>{
@@ -64,4 +90,28 @@ test('CE-03 compares conditions and reconstructs conclusions without reading the
  }
  assert.throws(()=>projectCellTransferSuccessors({projection:result}),/stale transfer predecessor/);
  assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+});
+
+test('Cell Study Pages receipt binds each observed ID and hash and reopens on projection drift', () => {
+ const receipt = JSON.parse(readFileSync(new URL(
+  '../qa/certification/evidence/ADM-NATURALES-01-estudio-pages-receipt.json', import.meta.url
+ ), 'utf8'));
+ const current = recoverCurrentCellStudyCohort();
+ const actual = current.records.filter(row => row.next === 'PUBLICATION_OBSERVED');
+ assert.deepEqual(actual.map(row => row.id).sort(), receipt.rows.map(row => row.id).sort());
+ const observe = observedCellStudyPages(receipt);
+ for (const row of actual) {
+  assert.equal(row.publication.checkout, receipt.checkout);
+  assert.equal(row.publication.deployment, receipt.deployment);
+  assert.equal(row.publication.published_content_hash,
+   receipt.rows.find(entry => entry.id === row.id).content_hash);
+  assert.equal(row.semantic_status, 'REVIEW');
+  assert.equal(observe({...row, content_hash:'0'.repeat(64)}), null);
+  assert.equal(observe({...row, id:row.id + '-other'}), null);
+ }
+ const readDrift = path => path === 'scripts/publish-cell-study-pages.mjs'
+  ? Buffer.from('different projection') : readFileSync(new URL('../' + path, import.meta.url));
+ const stale = observedCellStudyPages(receipt, readDrift);
+ assert.ok(actual.every(row => stale(row) === null));
+ assert.equal(current.new_pass, 0);
 });
