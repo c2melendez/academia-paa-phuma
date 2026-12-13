@@ -1,0 +1,63 @@
+name: ADM Lectura crítica and Operations compatibility
+on:
+  pull_request:
+    branches:
+      - adm/lectura-critica-visuales-20261213
+    paths:
+      - .github/workflows/adm-visual-practice-compatibility.yml
+permissions:
+  contents: read
+jobs:
+  observe:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contrast the two visual controls on the product base and ADM candidate
+        env:
+          PRODUCT_BASE: 8a355ac4cb900391b893ec375f5257de5e7ac98b
+          ADM_CANDIDATE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(git rev-parse HEAD^1)" = "$ADM_CANDIDATE"
+          test "$(git rev-parse "$ADM_CANDIDATE^")" = "$PRODUCT_BASE"
+          git diff --exit-code "$ADM_CANDIDATE" HEAD -- data src tests scripts
+          mkdir -p reports
+          git worktree add --detach "$RUNNER_TEMP/adm-product-base" "$PRODUCT_BASE"
+          trap 'git worktree remove --force "$RUNNER_TEMP/adm-product-base"' EXIT
+          cp tests/answer-review.test.js "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js"
+          pattern='familias visuales de Lectura crítica|figuras de Lectura crítica conservan'
+          if node --test --test-reporter=tap --test-name-pattern="$pattern" "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js" > reports/adm-reading-visual-base.tap 2>&1; then
+            echo 'The base was expected to reproduce both defects.'
+            exit 1
+          fi
+          grep -F 'not ok 1 - Las familias visuales de Lectura crítica' reports/adm-reading-visual-base.tap
+          grep -F 'not ok 2 - Las figuras de Lectura crítica' reports/adm-reading-visual-base.tap
+          grep -Fx '# fail 2' reports/adm-reading-visual-base.tap
+          node --test --test-reporter=tap --test-name-pattern="$pattern" tests/answer-review.test.js > reports/adm-reading-visual-candidate.tap
+          grep -Fx '# pass 2' reports/adm-reading-visual-candidate.tap
+          grep -Fx '# fail 0' reports/adm-reading-visual-candidate.tap
+          git rev-parse HEAD HEAD^1 "$PRODUCT_BASE" > reports/adm-reading-visual-checkouts.txt
+      - name: Install the existing isolated browser runtime
+        run: |
+          npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
+          /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Reproduce Operations H through the native R139 browser harness
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-adm-r139-candidate-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adm-reading-visual-compatibility-evidence
+          path: |
+            reports/adm-reading-visual-base.tap
+            reports/adm-reading-visual-candidate.tap
+            reports/adm-reading-visual-checkouts.txt
+            reports/adm-r139-browser-h.json
+          if-no-files-found: error
