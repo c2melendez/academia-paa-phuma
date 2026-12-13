@@ -166,7 +166,14 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   return {...record,source:'CHANGED_IDENTITY_NO_TRANSFER',previous_hash:h.content_hash,pending:[...'ABCDEFGH'],next:'COMPLETE_CRITERIA'};
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
- const counts={study:150,publication_observed:records.filter(q=>q.next==='PUBLICATION_OBSERVED').length,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
+ const counts={
+  study:150,
+  publication_observed:records.filter(q=>q.next==='PUBLICATION_OBSERVED').length,
+  publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,
+  g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,
+  partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.next==='COMPLETE_CRITERIA').length,
+  changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length,
+ };
  assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
  const observedSuccessors=records.filter(q=>successorHashes.get(q.id)===q.content_hash&&q.criteria?.H).length;
  assert.deepEqual(
