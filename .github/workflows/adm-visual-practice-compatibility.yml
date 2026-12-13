@@ -22,14 +22,17 @@ jobs:
       - name: Contrast the two visual controls on the product base and ADM candidate
         env:
           PRODUCT_BASE: 8a355ac4cb900391b893ec375f5257de5e7ac98b
+          ACCESSIBILITY_PREDECESSOR: fc82647659a71d20f7a1ca7ee475571a90b99d69
           ADM_CANDIDATE: ${{ github.event.pull_request.base.sha }}
         run: |
           test "$(git rev-parse HEAD^1)" = "$ADM_CANDIDATE"
-          test "$(git rev-parse "$ADM_CANDIDATE^")" = "$PRODUCT_BASE"
+          test "$(git rev-parse "$ADM_CANDIDATE^")" = "$ACCESSIBILITY_PREDECESSOR"
+          test "$(git rev-parse "$ACCESSIBILITY_PREDECESSOR^")" = "$PRODUCT_BASE"
           git diff --exit-code "$ADM_CANDIDATE" HEAD -- data src tests scripts
           mkdir -p reports
           git worktree add --detach "$RUNNER_TEMP/adm-product-base" "$PRODUCT_BASE"
-          trap 'git worktree remove --force "$RUNNER_TEMP/adm-product-base"' EXIT
+          git worktree add --detach "$RUNNER_TEMP/adm-accessibility-predecessor" "$ACCESSIBILITY_PREDECESSOR"
+          trap 'git worktree remove --force "$RUNNER_TEMP/adm-product-base"; git worktree remove --force "$RUNNER_TEMP/adm-accessibility-predecessor"' EXIT
           cp tests/answer-review.test.js "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js"
           pattern='familias visuales de Lectura crítica|figuras de Lectura crítica conservan'
           if node --test --test-reporter=tap --test-name-pattern="$pattern" "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js" > reports/adm-reading-visual-base.tap 2>&1; then
@@ -42,7 +45,19 @@ jobs:
           node --test --test-reporter=tap --test-name-pattern="$pattern" tests/answer-review.test.js > reports/adm-reading-visual-candidate.tap
           grep -Fx '# pass 2' reports/adm-reading-visual-candidate.tap
           grep -Fx '# fail 0' reports/adm-reading-visual-candidate.tap
-          git rev-parse HEAD HEAD^1 "$PRODUCT_BASE" > reports/adm-reading-visual-checkouts.txt
+          cp tests/bank.test.js "$RUNNER_TEMP/adm-accessibility-predecessor/tests/bank.test.js"
+          scale_pattern='El nombre accesible de cada pictograma'
+          if node --test --test-reporter=tap --test-name-pattern="$scale_pattern" "$RUNNER_TEMP/adm-accessibility-predecessor/tests/bank.test.js" > reports/adm-pictogram-scale-predecessor.tap 2>&1; then
+            echo 'The predecessor was expected to omit the scale from the accessible name.'
+            exit 1
+          fi
+          grep -F 'not ok 1 - El nombre accesible de cada pictograma' reports/adm-pictogram-scale-predecessor.tap
+          grep -F 'visual-espanol-basico-reading-pictograph-0' reports/adm-pictogram-scale-predecessor.tap
+          grep -Fx '# fail 1' reports/adm-pictogram-scale-predecessor.tap
+          node --test --test-reporter=tap --test-name-pattern="$scale_pattern" tests/bank.test.js > reports/adm-pictogram-scale-candidate.tap
+          grep -Fx '# pass 1' reports/adm-pictogram-scale-candidate.tap
+          grep -Fx '# fail 0' reports/adm-pictogram-scale-candidate.tap
+          git rev-parse HEAD HEAD^1 "$ACCESSIBILITY_PREDECESSOR" "$PRODUCT_BASE" > reports/adm-reading-visual-checkouts.txt
       - name: Install the existing isolated browser runtime
         run: |
           npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
@@ -51,6 +66,10 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-adm-r139-candidate-browser.mjs
+      - name: Reproduce the R116 successor cohort through the native R121 browser harness
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-adm-r121-candidate-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,5 +78,8 @@ jobs:
             reports/adm-reading-visual-base.tap
             reports/adm-reading-visual-candidate.tap
             reports/adm-reading-visual-checkouts.txt
+            reports/adm-pictogram-scale-predecessor.tap
+            reports/adm-pictogram-scale-candidate.tap
             reports/adm-r139-browser-h.json
+            reports/adm-r121-browser-h.json
           if-no-files-found: error
