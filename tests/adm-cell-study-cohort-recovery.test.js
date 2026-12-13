@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors} from '../qa/certification/cell-study-cohort-recovery.mjs';
+import {recoverCurrentCellStudyCohort,recoverCompositionAF,projectCellTransferSuccessors,reviewTransferSuccessors} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
@@ -18,7 +18,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:3,changed_unreviewed:2});
+ assert.deepEqual(current.counts,{study:150,publication_reconcile:4,g_only:141,partial:5,changed_unreviewed:0});
  const changes=new Map(successors.changes.map(q=>[q.id,q]));
  for(const [i,record] of current.records.entries()){
   const change=changes.get(record.id);
@@ -26,8 +26,8 @@ test('the current Cell queue preserves historical evidence and schedules the two
   assert.equal(record.content_hash,change.content_hash);
   assert.equal(record.previous_hash,change.predecessor_hash);
   assert.equal(record.next,'COMPLETE_CRITERIA');
-  assert.deepEqual(record.pending,[...'ABCDEFGH']);
-  assert.equal(record.criteria,undefined);
+  assert.deepEqual(record.pending,['F','G','H']);
+  assert.equal(record.criteria.B.oracle_status,'VERIFIED');
  }
  assert.equal(current.publication_authorized,false);
  assert.equal(current.new_pass,0);
@@ -37,6 +37,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
 });
 
 test('CE-03 compares conditions and reconstructs conclusions without reading the key',()=>{
+
  const projection=projectCellReservedCompositionEvidence();
  const result=projectCellTransferSuccessors({projection});
  assert.equal(result.changes.length,2);
@@ -61,6 +62,16 @@ test('CE-03 compares conditions and reconstructs conclusions without reading the
   assert.deepEqual(q.options.flatMap((v,j)=>answer.test(v)?[j]:[]),[q.correct]);
   assert.deepEqual(change.invalidated,[...'ABCDEFGH']);
   assert.notEqual(change.content_hash,change.predecessor_hash);
+ }
+ const review=reviewTransferSuccessors(result);
+ assert.equal(review.records.length,2);
+ for(const d of review.records){
+  assert.deepEqual(d.pending,['F','G','H']);
+  assert.equal(d.new_pass,0);
+  assert.equal(d.semantic_status,'REVIEW');
+  const rows=result.rows.map(q=>q.id===d.id?{...q,correct:(q.correct+1)%4}:q);
+  assert.throws(()=>reviewTransferSuccessors({rows}),/stale CE-03 review/);
+  console.log('ADM_CELL_TRANSFER_REVIEW '+JSON.stringify(d));
  }
  assert.throws(()=>projectCellTransferSuccessors({projection:result}),/stale transfer predecessor/);
  assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);

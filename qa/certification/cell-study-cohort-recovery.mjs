@@ -54,6 +54,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
  const partial=new Map(reviewCellV111RepairedDossiers({projection}).records.map(q=>[q.id,q]));
  assert.equal(historical.size,150);assert.equal(admitted.size,6);assert.equal(partial.size,2);
+ if(changed)for(const d of reviewTransferSuccessors(projection).records)partial.set(d.id,d);
  const records=projection.rows.filter(q=>q.bankRole==='estudio').map(q=>{
   const content_hash=digest(q),h=historical.get(q.id),a=admitted.get(q.id),p=partial.get(q.id)??(q.id.endsWith('intermedio-004')?recoverCompositionAF(q):null);
   assert.ok(h?.afh_observed);
@@ -64,7 +65,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
   }
   if(p?.content_hash===content_hash){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
-   return {...record,source:'EXACT_REPAIRED_DOSSIER',pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
+   return {...record,source:'EXACT_REPAIRED_DOSSIER',...(changed&&successorHashes.has(q.id)?{previous_hash:h.content_hash}:{}),pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
   }
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
@@ -74,7 +75,7 @@ export function recoverCurrentCellStudyCohort({projection}={}){
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
  const counts={study:150,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
- assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3,changed_unreviewed:changed});
+ assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3+changed,changed_unreviewed:0});
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
 }
 
@@ -125,4 +126,44 @@ export function projectCellTransferSuccessors({projection=projectCellReservedCom
    peer_stimulus:c.overlap,invalidated:[...'ABCDEFGH'],decision:'REVIEW'};
  });
  return {rows:[...by.values()],changes,new_pass:0,publication_authorized:false};
+}
+
+// CE-03 scoped reassessment. The previous cohort is historical and keeps its
+// original totals. Never transfer its G decision to the new stimuli.
+const transferReview={
+ '028':{
+  hash:'1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a',
+  bridge:'Ósmosis y turgencia',
+  A:'Aplicar la relación entre agua vacuolar y presión a dos condiciones externas.',
+  B:'Sin flujo neto inicial en P la presión se conserva. En Q la salida de agua reduce la presión.',
+  C:'Las alternativas invierten los medios, presuponen entrada en ambos o atribuyen presión constante a una pared intacta.',
+  D:'Se fijan la presión inicial, la impermeabilidad del soluto y la ausencia de ajuste durante la comparación.',
+  E:'Cada error se vincula al sentido del flujo o a la diferencia entre pared y presión.'
+ },
+ '049':{
+  hash:'12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b',
+  bridge:'Transporte selectivo',
+  A:'Comparar cambios de dos flujos y delimitar qué se deduce sobre la membrana.',
+  B:'R pierde nueve unidades por intervalo y S no cambia. Los datos no identifican la proteína responsable.',
+  C:'Las alternativas confunden reducción con cese, posición relativa con aumento y efecto con mecanismo.',
+  D:'Los intervalos iguales y las medidas iniciales y finales permiten comparar cada soluto consigo mismo.',
+  E:'Se confrontan los dos valores finales con cero, la línea base de S y el límite de la inferencia molecular.'
+ }
+};
+export function reviewTransferSuccessors(projection){
+ const by=new Map(projection.rows.map(q=>[q.id,q]));
+ assert.equal(by.size,168);assert.equal(projection.rows.length,168);
+ const records=Object.entries(transferReview).map(([suffix,r])=>{
+  const id='adm-estudio-celula-intermedio-'+suffix,q=by.get(id);
+  assert.equal(digest(q),r.hash,'stale CE-03 review '+id);
+  const ev={content_hash:r.hash,check_hash:fingerprint(q),source_ref:'tests/adm-cell-study-cohort-recovery.test.js',
+   guide:'GUIA-PRE-U-UNAH-2026.pdf',physical_page:8,guide_sha256:'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',
+   play_checkout:'d16b15b6dd895999cc5804f5a45fdf879c99d509',path:'src/components/review/CellReviewR4.tsx',
+   route_sha256:'b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7',bridge:r.bridge};
+  const criteria=Object.fromEntries([...'ABCDE'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:r[k],evidence:[ev]}]));
+  criteria.B.oracle_status='VERIFIED';
+  const d={id,bank_role:q.bankRole,content_hash:r.hash,objective:q.objective,criteria};
+  return {...d,...decideNativeDossier(d)};
+ });
+ return {records,new_pass:0,publication_authorized:false};
 }
