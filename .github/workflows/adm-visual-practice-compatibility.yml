@@ -23,7 +23,8 @@ jobs:
         env:
           PRODUCT_BASE: 8a355ac4cb900391b893ec375f5257de5e7ac98b
           ACCESSIBILITY_PREDECESSOR: fc82647659a71d20f7a1ca7ee475571a90b99d69
-          ADM_CANDIDATE: ${{ github.event.pull_request.base.sha }}
+          ADM_CANDIDATE: ff62e6d27f0aab614320564498def9f0bec7e6ca
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           test "$(git rev-parse HEAD^1)" = "$ADM_CANDIDATE"
           test "$(git rev-parse "$ADM_CANDIDATE^")" = "$ACCESSIBILITY_PREDECESSOR"
@@ -58,6 +59,7 @@ jobs:
           grep -Fx '# pass 1' reports/adm-pictogram-scale-candidate.tap
           grep -Fx '# fail 0' reports/adm-pictogram-scale-candidate.tap
           git rev-parse HEAD HEAD^1 "$ACCESSIBILITY_PREDECESSOR" "$PRODUCT_BASE" > reports/adm-reading-visual-checkouts.txt
+          printf 'event_base=%s\n' "$EVENT_BASE" >> reports/adm-reading-visual-checkouts.txt
       - name: Install the existing isolated browser runtime
         run: |
           npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
