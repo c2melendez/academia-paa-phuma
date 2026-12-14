@@ -6,6 +6,10 @@ name: Auditoría STEM horaria
 # su única escritura es un comentario en el issue "Auditoría STEM horaria".
 
 on:
+  pull_request:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/stem-audit.yml"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
@@ -32,7 +36,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Probar regresiones de auditoría STEM
+        run: python3 -m unittest discover -s .github/scripts -p 'test_stem_audit.py' -v
+
   audit:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
