@@ -12,8 +12,9 @@ npm run build
 
 ## Publicación
 
-- **GitHub Actions**: `.github/workflows/deploy.yml` valida el banco y compila tras cada actualización. No despliega a Pages por limitaciones de permisos en este repositorio.
-- **Render (publicado)**: https://academia-paa-phuma.onrender.com . Static Site vinculado a `main`, comando `npm test && npm run build`, publicación `dist` con despliegue automático.
+- **Aplicación publicada en GitHub Pages:** https://c2melendez.github.io/academia-paa-phuma/
+- [Validación de GitHub Actions](.github/workflows/deploy.yml) comprueba el banco y la compilación.
+- El [workflow de Pages](.github/workflows/pages-docente.yml) publica la revisión de `main` con CI exitosa para ese SHA. El [marcador de revisión](https://c2melendez.github.io/academia-paa-phuma/revision-docente.txt) identifica el SHA servido.
 
 ## Características
 
