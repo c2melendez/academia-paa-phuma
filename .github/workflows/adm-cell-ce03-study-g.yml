@@ -7,6 +7,8 @@ on:
       - scripts/adm-cell-ce03-study-g.mjs
       - qa/certification/cell-five-material-g.mjs
       - qa/certification/cell-energy-transfer.mjs
+      - qa/certification/cell-energy-dossiers.mjs
+      - qa/certification/evidence/ADM-cell-energy-h.json
       - qa/certification/cell-family-reconciliation.mjs
       - scripts/adm-cell-energy-h.mjs
       - qa/certification/cell-study-cohort-recovery.mjs

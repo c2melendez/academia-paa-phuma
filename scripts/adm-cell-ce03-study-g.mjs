@@ -186,6 +186,21 @@ if (mode === '--export-play') {
   assert.equal(comparisons,2*(3*639-3));
   const successor=reconcileFamilies({baseline:native,candidate,cohort,report,delta});
   report.energy={...successor,repairs:candidate.repairs,hits,comparisons};
+  const {reviewEnergy}=await import('../qa/certification/cell-energy-dossiers.mjs');
+  const evidence={candidate,energy:report.energy,play:file=>readFileSync('play-reference/'+file)};
+  const dossiers=reviewEnergy(evidence);
+  assert.equal(dossiers.length,3);
+  assert.ok(dossiers.every(d=>d.new_pass===0&&!d.publication_authorized&&d.semantic_status==='REVIEW'));
+  const drift=reviewEnergy({...evidence,readSource:file=>file==='src/main.js'?Buffer.from('drift'):readFileSync(file)});
+  assert.ok(drift.every(d=>d.pending.includes('H')));
+  const copySignal=reviewEnergy({...evidence,energy:{...report.energy,hits:[{id:dossiers[0].id}]}});
+  assert.equal(copySignal[0].decision,'ADJUDICATE_IDENTITY_SIGNAL');
+  assert.deepEqual(copySignal.slice(1),dossiers.slice(1));
+  const stale=structuredClone(candidate);
+  stale.rows.find(q=>q.id===dossiers[0].id).prompt+='!';
+  assert.throws(()=>reviewEnergy({...evidence,candidate:stale}),/stale energy item/);
+  report.energy.dossiers=dossiers;
+  console.log('ADM_ENERGY_DOSSIERS '+JSON.stringify(dossiers.map(({id,decision,pending,new_pass})=>({id,decision,pending,new_pass}))));
   console.log('ADM_CELL_ENERGY '+JSON.stringify({counts:successor.counts,families:successor.families,
    sessions:successor.sessions.length,comparisons,hits:hits.length,new_pass:0}));
   const submitted=material.records.filter(q=>q.next==='SUBMIT_NATIVE_ADJUDICATION');
