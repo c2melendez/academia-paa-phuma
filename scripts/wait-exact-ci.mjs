@@ -18,9 +18,12 @@ export function queryExactCi({repository,workflow,sha,execute=execFileSync}){
  if(!/^[^/]+\/[^/]+$/.test(repository))throw Error('GITHUB_REPOSITORY must be owner/repo');
  if(!/^[A-Za-z0-9._-]+\.ya?ml$/.test(workflow))throw Error('workflow must be a YAML filename');
  if(!/^[0-9a-f]{40}$/.test(sha))throw Error('release SHA must contain 40 lowercase hexadecimal characters');
- const endpoint=`repos/${repository}/actions/workflows/${workflow}/runs?event=push&head_sha=${sha}&per_page=1`;
+ const endpoint=`repos/${repository}/actions/workflows/${workflow}/runs?event=push&branch=main&head_sha=${sha}&per_page=1`;
  const output=execute('gh',['api',endpoint,'--jq','.workflow_runs[0] // null'],{encoding:'utf8'}).trim();
- return !output||output==='null'?null:JSON.parse(output);
+ if(!output||output==='null')return null;
+ const run=JSON.parse(output);
+ if(!run||!Number.isSafeInteger(run.id)||run.id<=0||run.event!=='push'||run.head_branch!=='main'||run.head_repository?.full_name!==repository)throw Error('unexpected CI producer identity');
+ return run;
 }
 
 export async function waitExactCi({

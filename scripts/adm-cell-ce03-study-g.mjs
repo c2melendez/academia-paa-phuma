@@ -151,7 +151,7 @@ if (mode === '--export-play') {
   console.log('ADM_CELL_FULL_STUDY_G '+JSON.stringify(report.summary));
   for(const r of records.filter(x=>x.decision!=='REVIEW_MATERIAL'))console.log('ADM_CELL_G_SIGNAL '+JSON.stringify(r));
   const {contrastFive}=await import('../qa/certification/cell-five-material-g.mjs');
-  const cohort=recoverCurrentCellStudyCohort({projection:native});
+  const cohort=recoverCurrentCellStudyCohort({projection:native,includeDossier:true});
   const material=contrastFive({native,report,cohort});
   const held=structuredClone(report);
   const first=material.records[0];
@@ -163,9 +163,120 @@ if (mode === '--export-play') {
   changed.rows.at(-1).prompt+='!';
   assert.throws(()=>contrastFive({native:changed,report,cohort}),/changed peer universe/);
   report.material=material;
+  const {energyTransfer}=await import('../qa/certification/cell-energy-transfer.mjs');
+  const {reconcileFamilies}=await import('../qa/certification/cell-family-reconciliation.mjs');
+  const candidate=energyTransfer(native);
+  function compareChanged(candidate,peers){
+    const ids=new Set(candidate.repairs.map(q=>q.id));
+    const replacements=new Map(candidate.rows.filter(q=>ids.has(q.id)).map(q=>[q.id,project(q)]));
+    const updated=peers.map(q=>replacements.get(q.id)??q);
+    const delta=new Set(),hits=[];
+    let comparisons=0;
+    for(const target of replacements.values()){
+     for(const peer of updated){
+      if(peer.id===target.id||(ids.has(peer.id)&&peer.id<target.id))continue;
+      const a=compareFields(target,peer),b=compareFields(peer,target);
+      assert.deepEqual(a&&[a.exact,a.near,a.compound],b&&[b.exact,b.near,b.compound]);
+      comparisons+=2;
+      if(a){
+       delta.add(target.id);delta.add(peer.id);
+       hits.push({id:target.id,peer:peer.id,exact:a.exact,near:a.near,compound:a.compound});
+      }
+     }
+    }
+    return {updated,delta,hits,comparisons};
+  }
+  const {updated,delta,hits,comparisons}=compareChanged(candidate,allPeers);
+  assert.equal(comparisons,2*(3*639-3));
+  const successor=reconcileFamilies({baseline:native,candidate,cohort,report,delta});
+  report.energy={...successor,repairs:candidate.repairs,hits,comparisons};
+  const {reviewEnergy}=await import('../qa/certification/cell-energy-dossiers.mjs');
+  const evidence={candidate,energy:report.energy,play:file=>readFileSync('play-reference/'+file)};
+  const dossiers=reviewEnergy(evidence);
+  assert.equal(dossiers.length,3);
+  assert.ok(dossiers.every(d=>d.new_pass===0&&!d.publication_authorized&&d.semantic_status==='REVIEW'));
+  const drift=reviewEnergy({...evidence,readSource:file=>file==='src/main.js'?Buffer.from('drift'):readFileSync(file)});
+  assert.ok(drift.every(d=>d.pending.includes('H')));
+  const copySignal=reviewEnergy({...evidence,energy:{...report.energy,hits:[{id:dossiers[0].id}]}});
+  assert.equal(copySignal[0].decision,'ADJUDICATE_IDENTITY_SIGNAL');
+  assert.deepEqual(copySignal.slice(1),dossiers.slice(1));
+  const stale=structuredClone(candidate);
+  stale.rows.find(q=>q.id===dossiers[0].id).prompt+='!';
+  assert.throws(()=>reviewEnergy({...evidence,candidate:stale}),/stale energy item/);
+  report.energy.dossiers=dossiers;
+  const {materialReview}=await import('../qa/certification/cell-material-contrasts.mjs');
+  const scoped=materialReview({cohort,candidate,report});
+  const shadow=structuredClone(report);
+  const reviewed=scoped.find(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION');
+  if(reviewed){
+   shadow.energy.hits.push({id:reviewed.id});
+   const test=materialReview({cohort,candidate,report:shadow});
+   assert.equal(test.find(r=>r.id===reviewed.id).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+   assert.deepEqual(test.filter(r=>r.id!==reviewed.id),scoped.filter(r=>r.id!==reviewed.id));
+  }
+  report.cross_mode=scoped;
+  const summary={};
+  for(const r of scoped)summary[r.decision]=(summary[r.decision]??0)+1;
+  console.log('ADM_CELL_CROSS_MODE '+JSON.stringify({summary,focused:scoped.filter(r=>r.warning).length,new_pass:0}));
+  console.log('ADM_ENERGY_DOSSIERS '+JSON.stringify(dossiers.map(({id,decision,pending,new_pass})=>({id,decision,pending,new_pass}))));
+  console.log('ADM_CELL_ENERGY '+JSON.stringify({counts:successor.counts,families:successor.families,
+   sessions:successor.sessions.length,comparisons,hits:hits.length,new_pass:0}));
   const submitted=material.records.filter(q=>q.next==='SUBMIT_NATIVE_ADJUDICATION');
   assert.ok(submitted.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0&&q.pending.length===0));
   console.log('ADM_CELL_MATERIAL_G '+JSON.stringify({reviewed:material.records.length,submitted:submitted.length,new_pass:0}));
+  const {focusTransfer}=await import('../qa/certification/cell-focus-transfer.mjs');
+  const {reconcileFinalStudy}=await import('../qa/certification/cell-focus-dossiers.mjs');
+  const final=focusTransfer(candidate);
+  const changes=compareChanged(final,updated);
+  const h=JSON.parse(read('reports/adm-cell-focus-study-browser.json'));
+  assert.equal(h.run_id,process.env.GITHUB_RUN_ID);
+  const args={final,report,h,checkout:checkout(),hits:changes.hits,comparisons:changes.comparisons,
+   routeHash:sha(read('play-reference/src/lib/rdg/cell-review-r3.ts'))};
+  const reconciled=reconcileFinalStudy(args);
+  const staleH=structuredClone(h);
+  staleH.records[0].content_hash='0'.repeat(64);
+  assert.throws(()=>reconcileFinalStudy({...args,h:staleH}),assert.AssertionError);
+  const probe=final.repairs[0].id;
+  const clash=reconcileFinalStudy({...args,hits:[...changes.hits,{id:probe,peer:'COPY'}]});
+  assert.equal(clash.records.find(r=>r.id===probe).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+  assert.deepEqual(clash.records.filter(r=>r.id!==probe),reconciled.records.filter(r=>r.id!==probe));
+  report.final_study=reconciled;
+  const {reservedSix,reviewReserved}=await import('../qa/certification/cell-six-reserved.mjs');
+  const six=reservedSix(final);
+  const examDelta=compareChanged({repairs:six,rows:six},changes.updated);
+  const examEvidence=JSON.parse(read('reports/adm-cell-reserved-six.json'));
+  report.reserved=reviewReserved({base:final,cohort:six,h:examEvidence,checkout:checkout(),
+   hits:examDelta.hits,comparisons:examDelta.comparisons});
+  console.log('ADM_CELL_RESERVED '+JSON.stringify({ids:six.length,changed:report.reserved.records.filter(q=>q.changed).length,
+   paths:examEvidence.summary.paths,hits:examDelta.hits.length,comparisons:examDelta.comparisons,new_pass:0}));
+  console.log('ADM_CELL_FINAL_STUDY '+JSON.stringify({counts:reconciled.counts,comparisons:changes.comparisons,
+   hits:changes.hits.length,sessions:reconciled.sessions.length,new_pass:0,publication_authorized:false}));
+  const {traceCellRoute}=await import('../qa/certification/cell-current-parity.mjs');
+  const route=JSON.parse(read('reports/adm-current-cell-route.json'));
+  const liveUI=read('play-current/src/components/review/CellReviewR4.tsx');
+  const originalUI=read('play-reference/src/components/review/CellReviewR4.tsx');
+  for(const [file,hash] of Object.entries(route.pins)){
+   assert.equal(sha(read('play-current/'+file)),hash);
+   if(!file.endsWith('/CellReviewR4.tsx'))assert.equal(sha(read('play-reference/'+file)),hash);
+  }
+  const transfer=s=>s.split('"id": "CE-T5-R4"')[1].split('"id": "CE-T6-R4"')[0];
+  assert.equal(liveUI.replace(transfer(liveUI),''),originalUI.replace(transfer(originalUI),''));
+  for(const key of ['prompt','answer','explanation']){
+   const field=s=>transfer(s).split('"'+key+'": ')[1].split('\n')[0];
+   assert.ok(field(liveUI));assert.equal(field(liveUI),field(originalUI));
+  }
+  const combined=final.rows.map(q=>six.find(r=>r.id===q.id)??q);
+  const coverage=traceCellRoute({route,play,rows:combined});
+  const bad=structuredClone(route);bad.games[0].objectives=[];
+  assert.throws(()=>traceCellRoute({route:bad,play,rows:combined}),/orphan game/);
+  const missing=structuredClone(route);missing.chapters[0].transfer=[];
+  assert.throws(()=>traceCellRoute({route:missing,play,rows:combined}),/route drift/);
+  const orphan=structuredClone(combined);orphan[0].repasoBridge=['unknown'];
+  assert.throws(()=>traceCellRoute({route,play,rows:orphan}),/orphan assessment/);
+  report.current_route=coverage;
+  console.log('ADM_CURRENT_ROUTE '+JSON.stringify({checkout:route.checkout,games:coverage.game_count,
+   assessment:coverage.forward.length,objectives:coverage.reverse.map(c=>({id:c.id,study:c.study,exam:c.exam,
+    guided:c.guided.length,transfer:c.transfer.length})),status:coverage.status,new_pass:0}));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
   console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
     Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +

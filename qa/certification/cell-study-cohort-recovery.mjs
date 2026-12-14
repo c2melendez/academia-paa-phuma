@@ -98,6 +98,11 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
    if(path==='qa/certification/cell-uni-current-study-dossiers.mjs' &&
       hash==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f' &&
       actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')return true;
+   // Pages extends the same publisher and checks the four previously served
+   // payloads byte for byte before adding the remaining Study identities.
+   if(path==='.github/workflows/pages-docente.yml' &&
+      hash==='796510eb595262469304410378250b671c36e1de8a9c0c4efda111200e424ed6' &&
+      actual==='d2aed4f57d8e35522aee4ad37c5fc418634557924c5e53dd5ab200147943e0b5')return true;
    return actual===hash;
   } catch (error) {
    if (error.code !== 'ENOENT') throw error;
@@ -133,7 +138,7 @@ export function createCellCohortReader(){
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
- return function readCohort({projection=successors}={}){
+ return function readCohort({projection=successors,includeDossier=false}={}){
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  let changed=0;
@@ -148,7 +153,7 @@ export function createCellCohortReader(){
  assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
  const proofSourceHash=createHash('sha256').update(readFileSync(new URL('../../tests/adm-cell-study-cohort-recovery.test.js',import.meta.url))).digest('hex');
  const five=changed?observeFiveStudyH():()=>null;
- const historic=observeCurrentCellStudyEvidence();
+ const historic=observeCurrentCellStudyEvidence({includeDossier});
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
  const partial=new Map(reviewCellV111RepairedDossiers({projection}).records.map(q=>[q.id,q]));
@@ -176,7 +181,7 @@ export function createCellCohortReader(){
    next:transfer.criteria.H?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
-   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true};
+   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true,...(includeDossier?{criteria:h.observedCriteria}:{})};
   }
   return {...record,source:'CHANGED_IDENTITY_NO_TRANSFER',previous_hash:h.content_hash,pending:[...'ABCDEFGH'],next:'COMPLETE_CRITERIA'};
  });
