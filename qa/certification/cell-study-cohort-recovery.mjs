@@ -98,6 +98,11 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
    if(path==='qa/certification/cell-uni-current-study-dossiers.mjs' &&
       hash==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f' &&
       actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')return true;
+   // Pages extends the same publisher and checks the four previously served
+   // payloads byte for byte before adding the remaining Study identities.
+   if(path==='.github/workflows/pages-docente.yml' &&
+      hash==='796510eb595262469304410378250b671c36e1de8a9c0c4efda111200e424ed6' &&
+      actual==='d2aed4f57d8e35522aee4ad37c5fc418634557924c5e53dd5ab200147943e0b5')return true;
    return actual===hash;
   } catch (error) {
    if (error.code !== 'ENOENT') throw error;

@@ -5,20 +5,26 @@ import re
 from playwright.sync_api import sync_playwright, expect
 
 def audit_cell_study(page, base):
-    expected = {
-        'basico': {'adm-estudio-celula-basico-023'},
-        'intermedio': {'adm-estudio-celula-intermedio-001', 'adm-estudio-celula-intermedio-002'},
-        'avanzado': {'adm-estudio-celula-avanzado-026'},
-    }
+    with open('qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json', encoding='utf-8') as source:
+        receipt = json.load(source)
+    ids = [row['id'] for row in receipt['published']]
+    ids.extend(row['id'] for row in receipt['decisions'] if row['bank_role'] == 'estudio')
+    expected = {level: {item for item in ids if f'-{level}-' in item}
+                for level in ('basico', 'intermedio', 'avanzado')}
+    assert all(len(items) == 50 for items in expected.values())
     page.goto(base)
     public = page.evaluate("""async () => {
         const {CELL_STUDY_PUBLISHED: study} = await import('./data/cellStudyPublished.js');
         const {BANK, generateExam} = await import('./data/questionBank.js');
         const {EXCLUSIVE_BANK} = await import('./data/contractualPublished.js');
-        return {study, in_other_banks: study.some(q =>
+        return {study, reserved: EXCLUSIVE_BANK.filter(q => q.id.startsWith("adm-simulacro-celula-")).map(q => q.id),
+            in_other_banks: study.some(q =>
             [...BANK, ...EXCLUSIVE_BANK, ...generateExam(q.level).questions].some(x => x.id === q.id))};
     }""")
     assert not public['in_other_banks']
+    assert len(set(public['reserved'])) == 18
+    reserved = {row['id'] for row in receipt['decisions'] if row['bank_role'] == 'simulacro'}
+    assert reserved.issubset(public['reserved'])
     study = {q['prompt']: q for q in public['study']}
     assert set(q['id'] for q in study.values()) == set.union(*expected.values())
     page.locator('button[data-action=study]').first.click()
