@@ -163,6 +163,31 @@ if (mode === '--export-play') {
   changed.rows.at(-1).prompt+='!';
   assert.throws(()=>contrastFive({native:changed,report,cohort}),/changed peer universe/);
   report.material=material;
+  const {energyTransfer}=await import('../qa/certification/cell-energy-transfer.mjs');
+  const {reconcileFamilies}=await import('../qa/certification/cell-family-reconciliation.mjs');
+  const candidate=energyTransfer(native);
+  const ids=new Set(candidate.repairs.map(q=>q.id));
+  const replacements=new Map(candidate.rows.filter(q=>ids.has(q.id)).map(q=>[q.id,project(q)]));
+  const updated=allPeers.map(q=>replacements.get(q.id)??q);
+  const delta=new Set(),hits=[];
+  let comparisons=0;
+  for(const target of replacements.values()){
+   for(const peer of updated){
+    if(peer.id===target.id||(ids.has(peer.id)&&peer.id<target.id))continue;
+    const a=compareFields(target,peer),b=compareFields(peer,target);
+    assert.deepEqual(a&&[a.exact,a.near,a.compound],b&&[b.exact,b.near,b.compound]);
+    comparisons+=2;
+    if(a){
+     delta.add(target.id);delta.add(peer.id);
+     hits.push({id:target.id,peer:peer.id,exact:a.exact,near:a.near,compound:a.compound});
+    }
+   }
+  }
+  assert.equal(comparisons,2*(3*639-3));
+  const successor=reconcileFamilies({baseline:native,candidate,cohort,report,delta});
+  report.energy={...successor,repairs:candidate.repairs,hits,comparisons};
+  console.log('ADM_CELL_ENERGY '+JSON.stringify({counts:successor.counts,families:successor.families,
+   sessions:successor.sessions.length,comparisons,hits:hits.length,new_pass:0}));
   const submitted=material.records.filter(q=>q.next==='SUBMIT_NATIVE_ADJUDICATION');
   assert.ok(submitted.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0&&q.pending.length===0));
   console.log('ADM_CELL_MATERIAL_G '+JSON.stringify({reviewed:material.records.length,submitted:submitted.length,new_pass:0}));

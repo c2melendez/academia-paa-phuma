@@ -6,6 +6,9 @@ on:
       - .github/workflows/adm-cell-ce03-study-g.yml
       - scripts/adm-cell-ce03-study-g.mjs
       - qa/certification/cell-five-material-g.mjs
+      - qa/certification/cell-energy-transfer.mjs
+      - qa/certification/cell-family-reconciliation.mjs
+      - scripts/adm-cell-energy-h.mjs
       - qa/certification/cell-study-cohort-recovery.mjs
       - qa/certification/cell-*-repair*.mjs
       - qa/certification/cell-reserved-composition-evidence.mjs
@@ -46,4 +49,26 @@ jobs:
           path: |
             reports/adm-cell-ce03-play-fingerprints.json
             reports/adm-cell-ce03-g.json
+          if-no-files-found: error
+  energy-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build actual public app without candidate publication
+        run: npm run build
+      - name: Install isolated browser dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/adm-playwright"
+          npm install --prefix "$RUNNER_TEMP/adm-playwright" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/adm-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validar las doce respuestas de transferencia
+        run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-energy-h.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adm-cell-energy-h
+          path: reports/adm-cell-energy-study-browser.json
           if-no-files-found: error
