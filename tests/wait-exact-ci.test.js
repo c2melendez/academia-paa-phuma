@@ -38,3 +38,16 @@ test('Pages workflow uses the same exact-CI contract before build and deploy wit
  assert.equal((workflow.match(/node scripts\/wait-exact-ci\.mjs deploy\.yml "\$RELEASE_SHA"/g)||[]).length,2);
  assert.match(workflow,/timeout-minutes: 45/);
 });
+
+test('deployment job retrieves the exact script checkout before executing the wait',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/pages-docente.yml',import.meta.url),'utf8');
+ const deploy=workflow.split('\n  deploy:\n')[1];
+ assert.ok(deploy);
+ const checkout=deploy.indexOf('uses: actions/checkout@v4');
+ const wait=deploy.indexOf('node scripts/wait-exact-ci.mjs');
+ assert.ok(checkout>=0&&wait>checkout);
+ assert.ok(deploy.slice(checkout,wait).includes('ref: ${{ env.RELEASE_SHA }}'));
+ assert.ok(deploy.slice(checkout,wait).includes('persist-credentials: false'));
+ assert.ok(deploy.slice(checkout,wait).includes('test "$(git rev-parse HEAD)" = "$RELEASE_SHA"'));
+ assert.ok(deploy.slice(wait).includes('git/ref/heads/main'));
+});
