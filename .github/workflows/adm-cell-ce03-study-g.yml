@@ -14,6 +14,9 @@ on:
       - qa/certification/evidence/ADM-cell-energy-h.json
       - qa/certification/cell-family-reconciliation.mjs
       - scripts/adm-cell-energy-h.mjs
+      - scripts/adm-cell-focus-h.mjs
+      - qa/certification/cell-focus-transfer.mjs
+      - qa/certification/cell-focus-dossiers.mjs
       - qa/certification/cell-study-cohort-recovery.mjs
       - qa/certification/cell-*-repair*.mjs
       - qa/certification/cell-reserved-composition-evidence.mjs
@@ -24,6 +27,7 @@ permissions:
   contents: read
 jobs:
   compare-ce03:
+    needs: energy-browser
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -46,6 +50,10 @@ jobs:
           cd play-reference
           bun install --frozen-lockfile
           node --import ./scripts/ts-resolve.mjs scripts/adm-cell-ce03-study-g.mjs --export-play ../reports/adm-cell-ce03-play-fingerprints.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: adm-cell-energy-h
+          path: reports
       - name: Comparar los 150 reactivos de Estudio y comprobar el control de copia
         run: node scripts/adm-cell-ce03-study-g.mjs --compare reports/adm-cell-ce03-play-fingerprints.json reports/adm-cell-ce03-g.json
       - uses: actions/upload-artifact@v4
@@ -72,8 +80,12 @@ jobs:
           "$RUNNER_TEMP/adm-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Validar las doce respuestas de transferencia
         run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-energy-h.mjs
+      - name: Validar las 32 respuestas de los ocho casos de solapamiento
+        run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-focus-h.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: adm-cell-energy-h
-          path: reports/adm-cell-energy-study-browser.json
+          path: |
+            reports/adm-cell-energy-study-browser.json
+            reports/adm-cell-focus-study-browser.json
           if-no-files-found: error

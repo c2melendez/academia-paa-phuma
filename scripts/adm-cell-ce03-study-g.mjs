@@ -166,23 +166,27 @@ if (mode === '--export-play') {
   const {energyTransfer}=await import('../qa/certification/cell-energy-transfer.mjs');
   const {reconcileFamilies}=await import('../qa/certification/cell-family-reconciliation.mjs');
   const candidate=energyTransfer(native);
-  const ids=new Set(candidate.repairs.map(q=>q.id));
-  const replacements=new Map(candidate.rows.filter(q=>ids.has(q.id)).map(q=>[q.id,project(q)]));
-  const updated=allPeers.map(q=>replacements.get(q.id)??q);
-  const delta=new Set(),hits=[];
-  let comparisons=0;
-  for(const target of replacements.values()){
-   for(const peer of updated){
-    if(peer.id===target.id||(ids.has(peer.id)&&peer.id<target.id))continue;
-    const a=compareFields(target,peer),b=compareFields(peer,target);
-    assert.deepEqual(a&&[a.exact,a.near,a.compound],b&&[b.exact,b.near,b.compound]);
-    comparisons+=2;
-    if(a){
-     delta.add(target.id);delta.add(peer.id);
-     hits.push({id:target.id,peer:peer.id,exact:a.exact,near:a.near,compound:a.compound});
+  function compareChanged(candidate,peers){
+    const ids=new Set(candidate.repairs.map(q=>q.id));
+    const replacements=new Map(candidate.rows.filter(q=>ids.has(q.id)).map(q=>[q.id,project(q)]));
+    const updated=peers.map(q=>replacements.get(q.id)??q);
+    const delta=new Set(),hits=[];
+    let comparisons=0;
+    for(const target of replacements.values()){
+     for(const peer of updated){
+      if(peer.id===target.id||(ids.has(peer.id)&&peer.id<target.id))continue;
+      const a=compareFields(target,peer),b=compareFields(peer,target);
+      assert.deepEqual(a&&[a.exact,a.near,a.compound],b&&[b.exact,b.near,b.compound]);
+      comparisons+=2;
+      if(a){
+       delta.add(target.id);delta.add(peer.id);
+       hits.push({id:target.id,peer:peer.id,exact:a.exact,near:a.near,compound:a.compound});
+      }
+     }
     }
-   }
+    return {updated,delta,hits,comparisons};
   }
+  const {updated,delta,hits,comparisons}=compareChanged(candidate,allPeers);
   assert.equal(comparisons,2*(3*639-3));
   const successor=reconcileFamilies({baseline:native,candidate,cohort,report,delta});
   report.energy={...successor,repairs:candidate.repairs,hits,comparisons};
@@ -220,6 +224,25 @@ if (mode === '--export-play') {
   const submitted=material.records.filter(q=>q.next==='SUBMIT_NATIVE_ADJUDICATION');
   assert.ok(submitted.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0&&q.pending.length===0));
   console.log('ADM_CELL_MATERIAL_G '+JSON.stringify({reviewed:material.records.length,submitted:submitted.length,new_pass:0}));
+  const {focusTransfer}=await import('../qa/certification/cell-focus-transfer.mjs');
+  const {reconcileFinalStudy}=await import('../qa/certification/cell-focus-dossiers.mjs');
+  const final=focusTransfer(candidate);
+  const changes=compareChanged(final,updated);
+  const h=JSON.parse(read('reports/adm-cell-focus-study-browser.json'));
+  assert.equal(h.run_id,process.env.GITHUB_RUN_ID);
+  const args={final,report,h,checkout:checkout(),hits:changes.hits,comparisons:changes.comparisons,
+   routeHash:sha(read('play-reference/src/lib/rdg/cell-review-r3.ts'))};
+  const reconciled=reconcileFinalStudy(args);
+  const staleH=structuredClone(h);
+  staleH.records[0].content_hash='0'.repeat(64);
+  assert.throws(()=>reconcileFinalStudy({...args,h:staleH}),assert.AssertionError);
+  const probe=final.repairs[0].id;
+  const clash=reconcileFinalStudy({...args,hits:[...changes.hits,{id:probe,peer:'COPY'}]});
+  assert.equal(clash.records.find(r=>r.id===probe).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+  assert.deepEqual(clash.records.filter(r=>r.id!==probe),reconciled.records.filter(r=>r.id!==probe));
+  report.final_study=reconciled;
+  console.log('ADM_CELL_FINAL_STUDY '+JSON.stringify({counts:reconciled.counts,comparisons:changes.comparisons,
+   hits:changes.hits.length,sessions:reconciled.sessions.length,new_pass:0,publication_authorized:false}));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
   console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
     Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +
