@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,delimiter} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {queryExactCi,waitExactCi} from '../scripts/wait-exact-ci.mjs';
 
 const SHA='a'.repeat(40);
@@ -80,4 +83,78 @@ test('both real publication consumers recheck main after waiting, with C09 proje
  }
  assert.match(workflow,/node scripts\/publish-cell-c09-pages.mjs play-cell-reference/);
  assert.match(workflow,/Verificar acceso docente directo e inspección por ID en Chromium/);
+});
+
+// Reuse the actual Play post-deploy shell step in PAA. These tests exercise
+// the workflow's real script with an isolated transport, never a live deploy.
+function servedShaScript(){
+ const workflow=readFileSync(new URL('../.github/workflows/pages-docente.yml',import.meta.url),'utf8');
+ const deploy=workflow.split('\n  deploy:\n')[1];
+ const name='      - name: Verificar SHA servido por GitHub Pages\n';
+ assert.ok(deploy.indexOf(name)>deploy.indexOf('uses: actions/deploy-pages@v4'));
+ const step=deploy.split(name)[1].split(/\n      - (?:name|id|uses): /)[0];
+ assert.match(step,/timeout-minutes: 4/);
+ assert.match(step,/PAGES_URL: \$\{\{ steps\.deployment\.outputs\.page_url \}\}/);
+ const shell=step.split('        run: |\n')[1];
+ assert.ok(shell);
+ return shell.trimEnd().split('\n').map(line=>line.slice(10)).join('\n');
+}
+
+function executeServedSha({mode='exact',sha=SHA,url='https://example.test/paa'}={}){
+ const dir=mkdtempSync(join(tmpdir(),'paa-pages-marker-'));
+ const markerLog=join(dir,'calls');
+ try {
+  const curl=[
+   '#!/bin/sh',
+   'set -eu',
+   'for arg; do last="$arg"; done',
+   'printf "%s\\n" "$last" >> "$MARKER_LOG"',
+   '[ "$last" = "$EXPECTED_URL" ] || exit 97',
+   'case "$MARKER_MODE" in',
+   '  exact) printf "%s\\n" "$RELEASE_SHA";;',
+   '  stale) printf "%s\\n" "$OTHER_SHA";;',
+   '  unavailable) exit 22;;',
+   '  eventual) if [ "$(wc -l < "$MARKER_LOG")" -lt 2 ]; then printf "%s\\n" "$OTHER_SHA"; else printf "%s\\n" "$RELEASE_SHA"; fi;;',
+   '  *) exit 99;;',
+   'esac',
+  ].join('\n')+'\n';
+  writeFileSync(join(dir,'curl'),curl,{mode:0o755});
+  writeFileSync(join(dir,'sleep'),'#!/bin/sh\nexit 0\n',{mode:0o755});
+  writeFileSync(markerLog,'');
+  const result=spawnSync('bash',['-c',servedShaScript()],{
+   env:{...process.env,PATH:dir+delimiter+process.env.PATH,RELEASE_SHA:sha,PAGES_URL:url,
+    MARKER_LOG:markerLog,MARKER_MODE:mode,OTHER_SHA:OTHER,EXPECTED_URL:url+'/revision-docente.txt?sha='+sha},
+   encoding:'utf8',timeout:10000,
+  });
+  assert.ifError(result.error);
+  const calls=readFileSync(markerLog,'utf8').split('\n').filter(Boolean);
+  return {code:result.status,stdout:result.stdout,calls};
+ } finally {rmSync(dir,{recursive:true,force:true});}
+}
+
+const bashOnly={skip:process.platform==='win32'?'GitHub Pages deploy runs on Ubuntu Bash':false};
+test('served SHA verifies the exact public marker and retries a stale marker',bashOnly,()=>{
+ const first=executeServedSha();
+ assert.equal(first.code,0);
+ assert.equal(first.calls.length,1);
+ assert.match(first.stdout,/PAGES_SHA_VERIFICADO .* intento=1/);
+ const eventual=executeServedSha({mode:'eventual'});
+ assert.equal(eventual.code,0);
+ assert.equal(eventual.calls.length,2);
+ assert.match(eventual.stdout,/PAGES_SHA_VERIFICADO .* intento=2/);
+});
+test('served SHA rejects stale or unavailable publication after bounded retries',bashOnly,()=>{
+ for(const mode of ['stale','unavailable']){
+  const result=executeServedSha({mode});
+  assert.equal(result.code,1);
+  assert.equal(result.calls.length,12);
+  assert.doesNotMatch(result.stdout,/PAGES_SHA_VERIFICADO/);
+ }
+});
+test('served SHA rejects invalid expected identity or insecure URL before any request',bashOnly,()=>{
+ for(const opts of [{sha:'not-a-sha'},{url:'http://example.test/paa'}]){
+  const result=executeServedSha(opts);
+  assert.equal(result.code,1);
+  assert.equal(result.calls.length,0);
+ }
 });
