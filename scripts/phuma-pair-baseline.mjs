@@ -18,6 +18,7 @@ import {projectOperationsExamReview} from '../qa/certification/operations-exam-r
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
 import {observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
+import {recoverCurrentCellStudyCohort} from '../qa/certification/cell-study-cohort-recovery.mjs';
 const checkoutNow=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const checkout=checkoutNow();
 const audit=auditIdentities(BANK);
@@ -68,6 +69,18 @@ continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+const cellStudy=recoverCurrentCellStudyCohort();
+continuity.cell_study_recovery={
+ authority:cellStudy.authority,
+ counts:cellStudy.counts,
+ records:cellStudy.records.map(({id,content_hash,previous_hash,next,pending,criteria,pc,publication})=>({
+  id,content_hash,previous_hash,next,pending,
+  ...(pc?{pc,oracle_status:criteria.B.oracle_status}:{}),
+  ...(publication?{publication}:{}),
+ })),
+ new_pass:cellStudy.new_pass,
+ publication_authorized:cellStudy.publication_authorized,
+};
 // Advisory registered-scope observation; historical publication readers remain unchanged.
 continuity.native_segment_observation=observeNativeSegmentsIsolated([
  {scope:'MAT-ARIT-01',role:'estudio'},

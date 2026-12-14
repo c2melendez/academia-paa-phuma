@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {percentagesR207Candidates as cohort} from '../data/percentagesR207Candidates.js';
 import {BANK} from '../data/questionBank.js';
 import {proportionsR169Candidates} from '../data/proportionsR169Candidates.js';
+import {fractionsR208Candidates} from '../data/fractionsR208Candidates.js';
 import {candidateBank} from '../scripts/phuma-pair-preventive-screen.mjs';
 import {stimulusKey} from '../src/certification/identity.js';
 import {checkPercentage,reconstructPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
@@ -74,4 +75,24 @@ test('R207 rejects missing or non-text alternatives at every position for all 15
    assert.throws(()=>checkPercentage({...q,options:wrapped}),/invalid numeric options/,q.id+' non-text '+i);
   }
  }
+});
+
+// R207/R208 cross-candidate: each independent cohort has its own numeric oracle,
+// but isolation also requires comparing candidate stimuli across sibling topics.
+test('R207/R208 cross-candidate IDs and visible stimuli remain disjoint',()=>{
+ const a=cohort,b=fractionsR208Candidates;
+ assert.equal(a.length,150);assert.equal(b.length,150);
+ const ids=new Set(),stimuli=new Set();
+ const register=q=>{
+  assert.ok(!ids.has(q.id),'cross-topic candidate ID: '+q.id);
+  assert.ok(!stimuli.has(stimulusKey(q)),'cross-topic material stimulus: '+q.id);
+  ids.add(q.id);stimuli.add(stimulusKey(q));
+ };
+ for(const q of [...a,...b])register(q);
+ assert.equal(ids.size,300);
+ assert.equal(stimuli.size,300);
+ // A renamed stimulus and an aliased ID are separate material defects.
+ assert.throws(()=>register({...b[0],id:a[0].id}),/cross-topic candidate ID/);
+ assert.throws(()=>register({...b[0],id:'cross-negative-new-id'}),/cross-topic material stimulus/);
+ assert.throws(()=>register({...b[0],id:'cross-negative-new-id',prompt:a[0].prompt}),/cross-topic material stimulus/);
 });

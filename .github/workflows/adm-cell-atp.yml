@@ -1,0 +1,28 @@
+name: ADM Célula · fundamentos y transferencia de ATP
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/adm-cell-atp.yml'
+      - 'scripts/adm-cell-atp-alignment.mjs'
+      - 'qa/certification/cell-v111-distractor-oracle.mjs'
+      - 'qa/certification/cell-v111-distractor-repairs.mjs'
+      - 'qa/certification/cell-study-cohort-recovery.mjs'
+permissions:
+  contents: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 012450e94a4c5893da130d65866907fec3151854
+          path: play-atp
+          persist-credentials: false
+      - run: node scripts/adm-cell-atp-alignment.mjs play-atp

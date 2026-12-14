@@ -1,0 +1,64 @@
+{
+  "scope": "NATURALES-01",
+  "destination": "github-pages",
+  "repository": "c2melendez/academia-paa-phuma",
+  "checkout": "8a355ac4cb900391b893ec375f5257de5e7ac98b",
+  "ci_push_run": 49035304705,
+  "pages_run": 49037732315,
+  "pages_deploy_job": 150844798285,
+  "deployment": 8503853241,
+  "deployed_at": "2026-12-12T23:28:24Z",
+  "pages_artifact": 16643839236,
+  "pages_artifact_sha256": "8ec5175a26d0f170f8dd5c6673afe43e3484b6f4bd367eca12d95b683f2e956b",
+  "continuity_comment": 7665687914,
+  "observed_bytes_sha256": {
+    "data/cellStudyPublished.js": "3f89c1da6582ad80f512cecddbcb93cd2774de3c3488e638ad487086d145776e",
+    "data/questionBank.js": "0151c970d5048ec2b026ebc03190730e0638326013055546885a8e4640545b00",
+    "data/contractualPublished.js": "1ac8ac99286a841ca82bd1b6a0b403c4e3a1f5c5df058f26f8d2d0fe9c4bf276",
+    "src/main.js": "9739b94f0bb8d8feaff07cdf2acd70e4ef94153cd18b411a8d4d3d81948621a8",
+    "src/feedback.js": "9999b71459f822f3bb8c497102dbfe4ca6f677bdf493e916152878bf164c00f0"
+  },
+  "source_dependencies": {
+    ".github/workflows/deploy.yml": "e5ffb1a4b023d416f1ee71867b47c749f4a693d6a5a75e6141947dafd6e7693c",
+    ".github/workflows/pages-docente.yml": "796510eb595262469304410378250b671c36e1de8a9c0c4efda111200e424ed6",
+    "package.json": "28ff221f4f888d3c5f8a1b092abd447bbf7ed753144c64d1097f389e750eee85",
+    "qa/certification/cell-study-publication-preflight.mjs": "afb47cfbaf47a9800a7c1a536ad659277fcd62e8d6c21c6a817b4aef77922b9d",
+    "qa/certification/cell-uni-current-study-dossiers.mjs": "70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f",
+    "qa/certification/cell-uni-procedure-links.mjs": "4611a4ad93fb2b7a8267165f82a4df6066a0f8200c6111af8b0bafeffab2d2f3",
+    "qa/certification/cell-v111-distractor-repairs.mjs": "3e588a7f4c017b4139b61e2b784a7b17eebd08851b2859c239ae2d52bf542ec1",
+    "qa/certification/evidence/ADM-NATURALES-01-estudio-native-admissions.json": "422e4fddadfd62b0a92c5794bc45f5e91a691e9b20337cecefe899c1a61e76e8",
+    "scripts/build-current.mjs": "5488d7bc431496d174aa950b0a3fc4264d267d1cb4d12f5b38be51afd9787dc0",
+    "scripts/publish-cell-exclusive.mjs": "46210cd8df96197773de8327d4a2031e0a383ce89924d109c45eecb0800e8bdb",
+    "scripts/publish-cell-study-pages.mjs": "2384b821d3234b7fd53e15c70af1c62c9733c1b28e74d7f9ee0b1059bbe6e5b5",
+    "scripts/publish-study-c09.mjs": "214fa2033df974509f3e93b09d33cf8bcca218697b934f882677bf553957f44c",
+    "src/certification/identity.js": "3b590bce37850fdd4e5f317414653deaced476082dbb8c1cb4812365b88fd2b1",
+    "src/feedback.js": "9999b71459f822f3bb8c497102dbfe4ca6f677bdf493e916152878bf164c00f0",
+    "src/main.js": "da19a86e511d8878597bba7af6387f11729f8207f2e23079a1abe0b9202f1cf3"
+  },
+  "rows": [
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "level": "basico",
+      "reviewed_content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+      "content_hash": "e67d0b65e218d70a87edc21ad6327cb86f5e55d99e0f567ce1f39afd9f44ae77"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "level": "intermedio",
+      "reviewed_content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+      "content_hash": "856a774366cf14451face5ef6a0fb66338476f2d3eddc4cc47fabf8cce317d76"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "level": "intermedio",
+      "reviewed_content_hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+      "content_hash": "0102bc1b42ecc910cd8713eb2ab706de150f421793e7bdf1d6d4cfea5b395556"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "level": "avanzado",
+      "reviewed_content_hash": "805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9",
+      "content_hash": "f025fd4ab178ced0e5f0f554a827610d4c36ad6c6ad5ed3188f4ae2ee88e3aec"
+    }
+  ]
+}

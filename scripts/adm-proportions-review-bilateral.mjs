@@ -1,23 +1,46 @@
-// Scoped current native comparison; no admission, no semantic PASS, no answer export.
+// Scoped native comparison; no admission, no semantic PASS, no answer export.
+// Run from PAA. For export, use Node with Play's scripts/ts-resolve.mjs loader,
+// supply the Play worktree with --play-dir, and pass the observed --play-sha.
+// For comparison, supply the fingerprint JSON, report path and Pages snapshot.
+// Explicit --play-sha and --paa-sha apply to the export and the Pages marker;
+// defaults preserve the historical audit references.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const checkout=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const expectedPlay='31266e218897d5267695abefb14ad6f87c7bd706';
-const expectedSim='fcc37c18f41f12982e51f6f06a24390daa36bfaa';
-const [mode,input,out,dist='dist',reservedCandidatePath]=process.argv.slice(2);
-if(mode==='--export'){
- const {fingerprintVisible}=await import('../../scripts/adm-r140-bilateral-g.mjs');
- const {mathM3R197CandidatePool}=await import('../src/lib/math-m3.ts');
- const {MATH_LEVELS,MATH_MODES}=await import('../src/lib/math-m1.ts');
- const {PROPORTIONS_REVIEW:review}=await import('../src/lib/rdg/proportions-candidate.ts');
+const checkout=(root='.')=>execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseArgs({
+ args:process.argv.slice(2),
+ options:{
+  export:{type:'boolean'},
+  compare:{type:'boolean'},
+  'play-dir':{type:'string'},
+  'play-sha':{type:'string',default:'31266e218897d5267695abefb14ad6f87c7bd706'},
+  'paa-sha':{type:'string',default:'fcc37c18f41f12982e51f6f06a24390daa36bfaa'},
+ },
+ allowPositionals:true,
+});
+const {'play-sha':expectedPlay,'paa-sha':expectedSim}=values;
+for(const [name,revision] of [['Play',expectedPlay],['PAA',expectedSim]])
+ assert.match(revision,/^[a-f0-9]{40}$/,name+' requires an exact SHA');
+assert.notEqual(Boolean(values.export),Boolean(values.compare),'select --export or --compare');
+assert.ok(input,'supply a fingerprint input or output file');
+if(values.export){
+ const exportPath=input;
+ const playDir=resolve(values['play-dir']??'.');
+ assert.equal(checkout(playDir),expectedPlay,'unexpected Play checkout');
+ execFileSync('git',['-C',playDir,'diff','--quiet','HEAD','--']);
+ const playFile=path=>import(pathToFileURL(resolve(playDir,path)).href);
+ const {fingerprintVisible}=await import('./adm-r140-bilateral-g.mjs');
+ const {mathM3R197CandidatePool}=await playFile('src/lib/math-m3.ts');
+ const {MATH_LEVELS,MATH_MODES}=await playFile('src/lib/math-m1.ts');
+ const {PROPORTIONS_REVIEW:review}=await playFile('src/lib/rdg/proportions-candidate.ts');
  const planPath='qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json';
- const plan=JSON.parse(readFileSync(planPath,'utf8')).route_specs[0];
- assert.equal(checkout(),expectedPlay);
+ const plan=JSON.parse(readFileSync(resolve(playDir,planPath),'utf8')).route_specs[0];
  assert.equal(review.lessons.length,7);assert.equal(review.transfer.length,7);
  assert.deepEqual(review.lessons.map(q=>[q.id,q.prompt,q.objectiveIds]),plan.activities.map(q=>[q.id,q.prompt,q.objective_ids]));
  assert.deepEqual(review.transfer.map(q=>[q.prompt,q.objectiveIds]),plan.transfer_tasks.map(q=>[q.prompt,q.objective_ids]));
@@ -35,9 +58,12 @@ if(mode==='--export'){
   return project(q.id+'-EXAMPLE','WORKED_EXAMPLE',example,[example.text],q.objectiveIds);
  });
  const rows=[...games,...guided,...transfer,...examples];assert.equal(new Set(rows.map(q=>q.id)).size,471);
- const dependencies=Object.fromEntries([planPath,'src/lib/rdg/proportions-candidate.ts','src/lib/math-m3.ts','src/lib/math-m1.ts','src/components/review/SharedReview.tsx'].map(p=>[p,sha(readFileSync(p))]));
- writeFileSync(input,JSON.stringify({authority:'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY',checkout:checkout(),dependencies,rows})+'\n');
-}else if(mode==='--compare'){
+ const dependencies=Object.fromEntries([planPath,'src/lib/rdg/proportions-candidate.ts','src/lib/math-m3.ts','src/lib/math-m1.ts','src/components/review/SharedReview.tsx'].map(p=>[p,sha(readFileSync(resolve(playDir,p)))]));
+ assert.equal(checkout(playDir),expectedPlay,'Play checkout changed during export');
+ execFileSync('git',['-C',playDir,'diff','--quiet','HEAD','--']);
+ writeFileSync(exportPath,JSON.stringify({authority:'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY',checkout:expectedPlay,dependencies,rows})+'\n');
+}else{
+ assert.ok(out,'supply a comparison report output file');
  const {fingerprintVisible}=await import('./adm-r140-bilateral-g.mjs');
  const {compareFields}=await import('./adm-operations-c09-current.mjs');
  const {reconcileProportionsPublication}=await import('../qa/certification/proportions-r191-publication.mjs');
@@ -149,4 +175,4 @@ if(mode==='--export'){
   rows,games_study:gamesStudy,candidate_screen:candidateCheck,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');
  console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
-}else throw Error('expected --export or --compare');
+}
