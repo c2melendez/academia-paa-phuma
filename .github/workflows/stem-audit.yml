@@ -37,7 +37,6 @@ concurrency:
 
 jobs:
   test:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -50,6 +49,7 @@ jobs:
         run: python3 -m unittest discover -s .github/scripts -p 'test_stem_audit.py' -v
 
   audit:
+    needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
