@@ -132,3 +132,6 @@ La práctica de examen compartida queda identificada explícitamente como provis
 24 reactivos reservados (8 por nivel, 2 por objetivo OP-01–04), fuera del BANK compartido. Oráculo independiente de estímulo visible y control de cuotas e identidad local; revisión semántica, comparación bilateral, selector y publicación contractual pendientes. No computar candidatos como PASS.
 
 El selector contractual reserva cinco formas por nivel y exige huellas de admisión exactas, roles exclusivos y cuotas por estrato. La prueba de Operaciones usa 24 candidatos reales y 1.776 fixtures explícitos solo para verificar el algoritmo; no acredita capacidad del banco ni publica los candidatos. El build elimina el archivo candidato del directorio público hasta su admisión. La UI contractual permanece deshabilitada.
+
+## Corte de decisiones 2026-12-14
+[Registro local del corte](docs/CORTE_STEM_2026-12-14.md) · [ADM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_ADM.md) y [STEM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md). Publicación exclusivamente en GitHub Pages. Las versiones consolidadas son candidatas hasta migración verificada; los cierres vigentes se conservan por impacto, no por SHA.
