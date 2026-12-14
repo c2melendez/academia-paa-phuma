@@ -251,6 +251,32 @@ if (mode === '--export-play') {
    paths:examEvidence.summary.paths,hits:examDelta.hits.length,comparisons:examDelta.comparisons,new_pass:0}));
   console.log('ADM_CELL_FINAL_STUDY '+JSON.stringify({counts:reconciled.counts,comparisons:changes.comparisons,
    hits:changes.hits.length,sessions:reconciled.sessions.length,new_pass:0,publication_authorized:false}));
+  const {traceCellRoute}=await import('../qa/certification/cell-current-parity.mjs');
+  const route=JSON.parse(read('reports/adm-current-cell-route.json'));
+  const liveUI=read('play-current/src/components/review/CellReviewR4.tsx');
+  const originalUI=read('play-reference/src/components/review/CellReviewR4.tsx');
+  for(const [file,hash] of Object.entries(route.pins)){
+   assert.equal(sha(read('play-current/'+file)),hash);
+   if(!file.endsWith('/CellReviewR4.tsx'))assert.equal(sha(read('play-reference/'+file)),hash);
+  }
+  const transfer=s=>s.split('"id": "CE-T5-R4"')[1].split('"id": "CE-T6-R4"')[0];
+  assert.equal(liveUI.replace(transfer(liveUI),''),originalUI.replace(transfer(originalUI),''));
+  for(const key of ['prompt','answer','explanation']){
+   const field=s=>transfer(s).split('"'+key+'": ')[1].split('\n')[0];
+   assert.ok(field(liveUI));assert.equal(field(liveUI),field(originalUI));
+  }
+  const combined=final.rows.map(q=>six.find(r=>r.id===q.id)??q);
+  const coverage=traceCellRoute({route,play,rows:combined});
+  const bad=structuredClone(route);bad.games[0].objectives=[];
+  assert.throws(()=>traceCellRoute({route:bad,play,rows:combined}),/orphan game/);
+  const missing=structuredClone(route);missing.chapters[0].transfer=[];
+  assert.throws(()=>traceCellRoute({route:missing,play,rows:combined}),/route drift/);
+  const orphan=structuredClone(combined);orphan[0].repasoBridge=['unknown'];
+  assert.throws(()=>traceCellRoute({route,play,rows:orphan}),/orphan assessment/);
+  report.current_route=coverage;
+  console.log('ADM_CURRENT_ROUTE '+JSON.stringify({checkout:route.checkout,games:coverage.game_count,
+   assessment:coverage.forward.length,objectives:coverage.reverse.map(c=>({id:c.id,study:c.study,exam:c.exam,
+    guided:c.guided.length,transfer:c.transfer.length})),status:coverage.status,new_pass:0}));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
   console.log('CE03 G screen: ' + records.map(record => record.id + ' ' +
     Object.values(record.comparison).reduce((sum, group) => sum + group.pairs_per_direction, 0) +

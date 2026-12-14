@@ -16,6 +16,9 @@ on:
       - scripts/adm-cell-energy-h.mjs
       - scripts/adm-cell-focus-h.mjs
       - scripts/adm-cell-six-reserved-h.mjs
+      - scripts/adm-cell-current-route.mjs
+      - qa/certification/cell-current-parity.mjs
+      - qa/certification/cell-study-local-g-review.mjs
       - qa/certification/cell-six-reserved.mjs
       - qa/certification/cell-focus-transfer.mjs
       - qa/certification/cell-focus-dossiers.mjs
@@ -52,6 +55,17 @@ jobs:
           cd play-reference
           bun install --frozen-lockfile
           node --import ./scripts/ts-resolve.mjs scripts/adm-cell-ce03-study-g.mjs --export-play ../reports/adm-cell-ce03-play-fingerprints.json
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 5566cdf1a7d753e06b17ffa113208b034b092af0
+          path: play-current
+          persist-credentials: false
+      - name: Rastrear fundamentos, transferencia y variantes de la ruta vigente
+        run: |
+          cp scripts/adm-cell-current-route.mjs play-current/scripts/
+          cd play-current
+          node --import ./scripts/ts-resolve.mjs scripts/adm-cell-current-route.mjs > ../reports/adm-current-cell-route.json
       - uses: actions/download-artifact@v4
         with:
           name: adm-cell-energy-h
@@ -64,6 +78,7 @@ jobs:
           path: |
             reports/adm-cell-ce03-play-fingerprints.json
             reports/adm-cell-ce03-g.json
+            reports/adm-current-cell-route.json
           if-no-files-found: error
   energy-browser:
     runs-on: ubuntu-24.04

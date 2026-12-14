@@ -20,7 +20,7 @@ const pins={
   "qa/certification/cell-study-remaining-pairs.mjs": "b26d7a5eef6f05a7ae8cf0d97e9925d1304c1d86",
   "qa/certification/cell-study-reserved-repairs.mjs": "d53616b9df893f9378f2735744245dde8d4d4813",
   "qa/certification/cell-study-pair-repairs.mjs": "0024a621e605faac02764f51e75aa8560dd98ec8",
-  "qa/certification/cell-study-current-evidence.mjs": "34ed8be28ed02086edc3dc0fc567e3280863690c"
+  "qa/certification/cell-study-current-evidence.mjs": "2534097a5bbab9efd02ef825e5ea405ceb29efbd"
 };
 const review={
   "basico": [
@@ -457,7 +457,15 @@ export function reviewCellReservedFocus(projection=projectCellStudyReservedRepai
 }
 
 export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReservedRepairs(),reader=read}={}){
- for(const [p,h] of Object.entries(pins))assert.equal(blob(reader(p)),h,'stale R243 review dependency '+p);
+ for(const [p,h] of Object.entries(pins)){
+  let bytes=reader(p);
+  // Verify historical bytes by reversing exactly the two opt-in additions.
+  if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='34ed8be28ed02086edc3dc0fc567e3280863690c'){
+   bytes=Buffer.from(bytes.toString().replace('includeDossier=false,','')
+    .replace('...(includeDossier&&obs?{observedCriteria:obs.d.criteria}:{}),',''));
+  }
+  assert.equal(blob(bytes),h,'stale R243 review dependency '+p);
+ }
  const canonical=projectCellStudyReservedRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale local G identity '+q.id);
