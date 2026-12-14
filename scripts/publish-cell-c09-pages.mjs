@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {prepareCellC09Pages} from '../qa/certification/cell-c09-adjudication.mjs';
+import {prepareCellC09Pages,readCellC09PagesE1,reconcileCellC09PagesE1} from '../qa/certification/cell-c09-adjudication.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {stimulusKey} from '../src/certification/identity.js';
 import {prepareContractualPlan} from '../src/certification/contractualExam.js';
@@ -36,8 +36,13 @@ const study=cohort.study.map(projection);
 const reserved=cohort.exam.map(projection);
 for(const q of study)if(oldStudy.has(q.id))assert.equal(digest(q),oldStudy.get(q.id).content_hash);
 const bank=[...EXCLUSIVE_BANK,...reserved];
-await assert.rejects(()=>prepareContractualPlan(bank,CONTRACT,EXCLUSIVE_ADMISSIONS),/Déficit/);
-writeFileSync(examPath,Object.entries({CONTRACT,EXCLUSIVE_BANK:bank,EXCLUSIVE_ADMISSIONS})
+const evidence=readCellC09PagesE1();
+const closure=evidence&&reconcileCellC09PagesE1(evidence,{
+ receipt:cohort.receipt, study, exam:bank.filter(q=>q.id.startsWith('adm-simulacro-celula-')),
+});
+const admissions=[...EXCLUSIVE_ADMISSIONS,...(closure?.admissions??[])];
+await assert.rejects(()=>prepareContractualPlan(bank,CONTRACT,admissions),/Déficit/);
+writeFileSync(examPath,Object.entries({CONTRACT,EXCLUSIVE_BANK:bank,EXCLUSIVE_ADMISSIONS:admissions})
  .map(([key,value])=>'export const '+key+'='+JSON.stringify(value)+';\n').join(''));
 writeFileSync(studyPath,'export const CELL_STUDY_PUBLISHED='+JSON.stringify(study)+';\n');
 const appPath=resolve(root,'src/main.js');
@@ -49,8 +54,11 @@ writeFileSync(appPath,app.replace(notice,'preguntas inéditas de Célula disponi
 function identities(actual,reviewed){
  return actual.map((q,i)=>({id:q.id,level:q.level,content_hash:digest(q),reviewed_content_hash:digest(reviewed[i])}));
 }
-const report={scope:'NATURALES-01',channel:'github-pages',publication_pending:true,full_exam_enabled:false,
- study:identities(study,cohort.study),exam:identities(reserved,cohort.exam),new_pass:0};
+const report={scope:'NATURALES-01',channel:'github-pages',publication_pending:!closure,full_exam_enabled:false,
+ study:identities(study,cohort.study),exam:identities(reserved,cohort.exam),new_pass:closure?.new_pass??0,
+ ...(closure&&{status:closure.status,publication:closure.publication})};
 mkdirSync('reports',{recursive:true});
 writeFileSync('reports/adm-cell-c09-pages.json',JSON.stringify(report,null,2)+'\n');
-console.log('ADM_CELL_C09_PUBLICATION_PROJECTION '+JSON.stringify({study:study.length,exam:reserved.length,publication_pending:true}));
+console.log('ADM_CELL_C09_PUBLICATION_PROJECTION '+JSON.stringify({
+ study:study.length,exam:reserved.length,publication_pending:report.publication_pending,new_pass:report.new_pass,
+}));

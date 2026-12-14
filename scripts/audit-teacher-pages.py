@@ -52,6 +52,7 @@ def audit_cell_study(page, base):
         assert seen == ids
         expect(start).to_be_disabled()
         expect(page.get_by_text('No hay más preguntas inéditas de Célula disponibles en este nivel.')).to_be_visible()
+    return sum(map(len, expected.values()))
 
 
 base = 'http://127.0.0.1:8766/'
@@ -122,7 +123,7 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
-    audit_cell_study(page, base)
+    cell_study_paths = audit_cell_study(page, base)
     page.goto(base + 'src/revision-docente.html')
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'
     # Fail closed if CDN or release marker ever points to a different revision.
@@ -132,4 +133,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print('ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback and 4 separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')

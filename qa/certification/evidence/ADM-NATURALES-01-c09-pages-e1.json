@@ -1,0 +1,1295 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_CELL_C09_GITHUB_PAGES",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "NATURALES-01",
+  "checkout": "0eb0aa0fbc41e4279889eebc6078c2a05ff84546",
+  "adjudication_sha256": "1aaed57e1a30ce4ce2b1075bcc5bc0dd2969e41cf6d4de85452dc82f14a29219",
+  "full_exam_enabled": false,
+  "ci": {
+    "checkout": "0eb0aa0fbc41e4279889eebc6078c2a05ff84546",
+    "event": "push",
+    "conclusion": "success",
+    "run": 49209512023,
+    "validate_job": 151385660898,
+    "browser_job": 151385661186
+  },
+  "pages": {
+    "destination": "github-pages",
+    "marker": "0eb0aa0fbc41e4279889eebc6078c2a05ff84546",
+    "conclusion": "success",
+    "run": 49211377700,
+    "build_job": 151391649285,
+    "deploy_job": 151400155348,
+    "artifact": 16717778735,
+    "artifact_sha256": "sha256:4262c764251d8d89df52618a8e79ea67a1248054ba4085d6c902184d2d791508",
+    "deployed_at": "2026-12-14T04:41:34Z",
+    "assets": {
+      "cellStudyPublished": "8fa327fe8cb5530ae28b416313f889158f842ec53c76198255a2004f5211c761",
+      "contractualPublished": "4cb74ac0fda4f1ad8418ac2c95f1472c3522b41c7d43b047336eb4a424872551",
+      "questionBank": "0151c970d5048ec2b026ebc03190730e0638326013055546885a8e4640545b00",
+      "operationsStudyPublished": "16459edc7dcb326928d0fe2b5c22fb83649dc3a6a387c257d8db1c5a8b1ac93c"
+    }
+  },
+  "play": {
+    "checkout": "5566cdf1a7d753e06b17ffa113208b034b092af0",
+    "pages_run": 49201252116,
+    "games": 450,
+    "transfers": 6,
+    "revalidation": {
+      "repository": "c2melendez/desafio-gramatical",
+      "records": 9,
+      "conclusion": "success",
+      "checkout": "e9be3dfa1a0dc617e3911d554182634ac3a6dc0d",
+      "receipt_sha256": "4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262",
+      "ci_run": 49210169769,
+      "pages_run": 49210832240
+    }
+  },
+  "objectives": [
+    {
+      "id": "CE-01",
+      "study": [
+        10,
+        10,
+        10
+      ],
+      "exam": [
+        2,
+        1,
+        1
+      ],
+      "transfer": [
+        "CE-T1",
+        "CE-T5-R4"
+      ]
+    },
+    {
+      "id": "CE-02",
+      "study": [
+        10,
+        10,
+        10
+      ],
+      "exam": [
+        1,
+        1,
+        1
+      ],
+      "transfer": [
+        "CE-T2"
+      ]
+    },
+    {
+      "id": "CE-03",
+      "study": [
+        20,
+        20,
+        20
+      ],
+      "exam": [
+        2,
+        2,
+        2
+      ],
+      "transfer": [
+        "CE-T3",
+        "CE-T6-R4"
+      ]
+    },
+    {
+      "id": "CE-04",
+      "study": [
+        10,
+        10,
+        10
+      ],
+      "exam": [
+        1,
+        2,
+        2
+      ],
+      "transfer": [
+        "CE-T4-R4"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "adm-estudio-celula-basico-001",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "bd6148c8a313380dc32fc212290e0b4d190913a5e48f1b22aedf97dc54bbd806",
+      "reviewed_content_hash": "8833086412cd607bb5a9b6954daebb30c0aa37c9eed957da556832ca0ef8f7b6"
+    },
+    {
+      "id": "adm-estudio-celula-basico-002",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "f652e9e2b73b8ca90f15d4b01ab71a1e69ac75298be85d27fd5b47756fd3a6e4",
+      "reviewed_content_hash": "761eb01c899caf9b8cab3b89bcf1218ce0e41d4dac4a66b753efb6eb0a93460d"
+    },
+    {
+      "id": "adm-estudio-celula-basico-003",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "b4a12aefadc6fb590fa2b865356ee4710bd1df37439eb5431309f603394d1bcd",
+      "reviewed_content_hash": "708414a3e47d48414ec08e8f2b78b69b5660949a705ac99ad6dcb994081aea79"
+    },
+    {
+      "id": "adm-estudio-celula-basico-004",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "bf3959259863efbe3770d06d5cdeb37bcc669cdb69a944d42db7e925e1e132c5",
+      "reviewed_content_hash": "34411ce45f1d4c574dda289631059706de073dce8dfc30e12d6cb723a5934d72"
+    },
+    {
+      "id": "adm-estudio-celula-basico-005",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "d21a26d6bd5bfb7598d0b2668ffe03fc287e122d60a627cbed19009b454b66e3",
+      "reviewed_content_hash": "35baa4aaeac4187d0cca204e8f3077cdc7c53719d7184c8959a31a0f3ffe4b61"
+    },
+    {
+      "id": "adm-estudio-celula-basico-006",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "643e751663de2ec0b35fa7a293222abbd10297ac4b389592186af65ad7884001",
+      "reviewed_content_hash": "bdc6b7c53594300b94026c11f0aea0f946e3e85dd1399d67534d4768ae6d9802"
+    },
+    {
+      "id": "adm-estudio-celula-basico-007",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "cabc52506c57b9a61ba81c425e99832432d9a068d7f08438aad077dcf25990f7",
+      "reviewed_content_hash": "3e40907896a1946fe239f9a25e92fc83c779855cc313daa986ddf53ddf101611"
+    },
+    {
+      "id": "adm-estudio-celula-basico-008",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "b8e2846c591fe8ac1df15f111e67dc8cdf3522eb260fdaef958ccfcf87780c8a",
+      "reviewed_content_hash": "b9427559e27e0ee4d14329a5d850c2d971416e50a478febce2e1fd8af6ac9baf"
+    },
+    {
+      "id": "adm-estudio-celula-basico-009",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "7186e61b206c715c96156a79cfa7cc9192185b1be3a4eb092ee1f14a0ef3222e",
+      "reviewed_content_hash": "fa945e6bbc906d225f757a2cd71eba09c8aac02dd3afe3e144fe925d31ab0ae3"
+    },
+    {
+      "id": "adm-estudio-celula-basico-010",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "ba66ae4e8695576dfce55ff4604c086d8a92653a6b93eab437644b53b3ab6b76",
+      "reviewed_content_hash": "dcb419c86c162e9b6c3b42049140da88fc993776029cf754d01c2f97401499ef"
+    },
+    {
+      "id": "adm-estudio-celula-basico-011",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "866ef84fdc24f68ca1b231a2e2a23b7b01d6d83ccd7111575c75a5586d07bf99",
+      "reviewed_content_hash": "4bb89bc751599a8d14092ec7f977395d07372388dcd31aca9322549a9d87b295"
+    },
+    {
+      "id": "adm-estudio-celula-basico-012",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "7357e162df95dc191c635d68d4b79e34f5bdeaf4cd659ce40628ddf74b368c3e",
+      "reviewed_content_hash": "2089adcadba374d04e260981f05e6ce12314f487d27a13cdf9c56b443641e88e"
+    },
+    {
+      "id": "adm-estudio-celula-basico-013",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "15db3c3b018d66785085be142b2e86105be1067b4c1441a12682e7cd6370d388",
+      "reviewed_content_hash": "bffe7d9f8e1b6c96675c87023ed5ee684b81792e98855ae2747580888a5d0e2f"
+    },
+    {
+      "id": "adm-estudio-celula-basico-014",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "496903c17920146c1c5ea728a65806b561ec19b9b9b87524d43b3accc5547628",
+      "reviewed_content_hash": "d9f86003601b9dd554662109e66564b32d003fbcf00543931cb6e05055404af9"
+    },
+    {
+      "id": "adm-estudio-celula-basico-015",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "a7ba3b0bc0662a9e96e7e5c62d558898fac411aee5b4b7675c73a83d51b64e65",
+      "reviewed_content_hash": "64d60fc48a1b17df0b22d7c459bba4f34b3ab5bda1583533f7f23093aefe4058"
+    },
+    {
+      "id": "adm-estudio-celula-basico-016",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "dfbca9796f6af9b8778e01a5a6d51117bab71b436155e791a6085073ca87d258",
+      "reviewed_content_hash": "40874872ec809adbe4a334f19224bb9790d8e26fc1ff514052a5d6481687cb0a"
+    },
+    {
+      "id": "adm-estudio-celula-basico-017",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "a10528167cdb15bf223b125e451655e902eecdff111d3f821da48795682447dc",
+      "reviewed_content_hash": "765e2b7737b7b01df20ced3116126d22d2a2d71a0106cae890816c3c1262719b"
+    },
+    {
+      "id": "adm-estudio-celula-basico-018",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "50234dda493a1ee44fe65702f7bbabd5ded53b7722022bbd3997f45dccfc8cbc",
+      "reviewed_content_hash": "f967ddbb9252ca4d2e520488b257cd41395d2647dac1a47bf651fb5169e9f7df"
+    },
+    {
+      "id": "adm-estudio-celula-basico-019",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "ce862f3f0fa756a15ea911db65b91998d8b0e7929baa1e927906933e649b0a84",
+      "reviewed_content_hash": "a048de234886bba17a273886411d35e2406e62b31c84cc57af1f4aba8423ecc6"
+    },
+    {
+      "id": "adm-estudio-celula-basico-020",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "a03d5f397e98dd036a550149a27a7e964ff786d7fdbca9d1f7a44bf4f06a73d9",
+      "reviewed_content_hash": "e7f05e68fd0d0e4d3c6f296988d98eb5e485adb36b566c6f6b426f702555eeea"
+    },
+    {
+      "id": "adm-estudio-celula-basico-021",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "5c52a40a15beecdb455efe63bbf22d1321a6e23b1829f2ea730d9543ae72d813",
+      "reviewed_content_hash": "14378b4a60a28a60e53a4b60d796e67c87c6255addb73e2f678404a6758142e7"
+    },
+    {
+      "id": "adm-estudio-celula-basico-022",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "e9143d7698daf4a347b8fc6fc7e4d2dc0d732fa98d55932b7b35a56cc5777e63",
+      "reviewed_content_hash": "21ae53d0c65ee70dacba0224255ba2df4e472f723c64e853f24691ad64aac9ec"
+    },
+    {
+      "id": "adm-estudio-celula-basico-023",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "e67d0b65e218d70a87edc21ad6327cb86f5e55d99e0f567ce1f39afd9f44ae77",
+      "reviewed_content_hash": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576"
+    },
+    {
+      "id": "adm-estudio-celula-basico-024",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "f24052b4b4ff4a47ea031da5cef7a02c484bcd83bbfdaf7eb95771803139bdea",
+      "reviewed_content_hash": "b7b4824c86ff38ba86114b5ab7fc949b8a4e8757640b29743c298936661e1c14"
+    },
+    {
+      "id": "adm-estudio-celula-basico-025",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "ae2f6e7cd8170c91b860072425b2d35ec64e48b315087d18e8d75eb6f7b0da3a",
+      "reviewed_content_hash": "fe79b4dbd457789ae1887efcabc2bbb947fd3e5b6c0e5bf5b901c5439fb277e6"
+    },
+    {
+      "id": "adm-estudio-celula-basico-026",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "60b48fb5b71c84fcdf4074b120d1cd3b0b723a26e1c05dd7b566e488c69bb4fe",
+      "reviewed_content_hash": "ad5dd1bb9e2d4996dd7752417a7c2240a58c478cebdecb8593e67436728004f9"
+    },
+    {
+      "id": "adm-estudio-celula-basico-027",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "60eb319ce24693e26244cc62f0ab2d7ab0c0d04799f0ec55c3c44f738b3bed2a",
+      "reviewed_content_hash": "f6c90b02a874b76bb12dd1a39e1a9a8a41a44cfe99c8171945524a65543acd70"
+    },
+    {
+      "id": "adm-estudio-celula-basico-028",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "46210e6fd1dfde22e4c35ab1fd6168d77b25b3951c847236a033f898a67fdf81",
+      "reviewed_content_hash": "35f8ab8ad2da2de370f965ece0182730edb97dad06cd7dc94cee43e99e0aa604"
+    },
+    {
+      "id": "adm-estudio-celula-basico-029",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "c9a5efe62632483db3cf49c8b325d12ed83e83e9851634063b4135ca0614f092",
+      "reviewed_content_hash": "6fddb0e5e260c60e74b49e5b98715d894731cb5267888b85fc62829b0a3aa629"
+    },
+    {
+      "id": "adm-estudio-celula-basico-030",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "803e91f1ab3e1bcff7ae44a65cc1a0712f97f1ce70d67aa371a9a1b292ae913f",
+      "reviewed_content_hash": "4a19349ca0f7a9b63c3a2ccf4e23170c239d8f2ca153905fbb640ce854fed80a"
+    },
+    {
+      "id": "adm-estudio-celula-basico-031",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "6751a73d23feed27badb9eb1c5bf29f9b8e64e070d86e888a50cd66123543490",
+      "reviewed_content_hash": "ee18fd3b610e904e12941b91249e7d11735739e1567d90242122aa505d49d3f4"
+    },
+    {
+      "id": "adm-estudio-celula-basico-032",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "301cf07232e953f42da3db26d97f2af2a3dcc5b4f899189d9f38ce104dbec580",
+      "reviewed_content_hash": "bbd1a8956639c4a5645197e1e773f081914bec3ba3a9842390f5fbb56f5c49cf"
+    },
+    {
+      "id": "adm-estudio-celula-basico-033",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "290ad8b054069d8ffa7c728d2eff597a38dafa57d95fab96a22f6daa15e6c051",
+      "reviewed_content_hash": "2f483531f7d2543c4c6dab47dd7fb3a98db8a5b12114a531ec1f6782ef5c0537"
+    },
+    {
+      "id": "adm-estudio-celula-basico-034",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "5a38526c07b92e9eaafdf8e91df45ed91a6e9097fe58cb7405687668a0bd6a16",
+      "reviewed_content_hash": "a23ce86260ec12b35217110623fff32c4946e4f618a5a1438af55c16f6f7d9ba"
+    },
+    {
+      "id": "adm-estudio-celula-basico-035",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "c7b4691b8782d101c0fa9f77871c8ba10bacdc7aaf09beee06cf9ca06fd19ef7",
+      "reviewed_content_hash": "2716ffcea72821479212e4f0c767e9898f2373e49719eea4f14806d0b0d0a7a7"
+    },
+    {
+      "id": "adm-estudio-celula-basico-036",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "12707d1752b59ad506abe88b0a02ce0c23d6975798d84fcc97312ad30a760b14",
+      "reviewed_content_hash": "9018ecec9c4c5b691d7a72984f5c86b1759a0b3c003204d5e233e9dd7a6c403c"
+    },
+    {
+      "id": "adm-estudio-celula-basico-037",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "18372474fd5ec3ca1b1261298ae9a03ce8524524c170e0f0ce6b3b7450cea90d",
+      "reviewed_content_hash": "6ba0b1134a5fdfcf1c3c0752b1aa78b673eb9a6d3cb74ef5b7b022ec82108a1b"
+    },
+    {
+      "id": "adm-estudio-celula-basico-038",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "b975870f097c7f71cd82f695c0f5265e5f5133e2e4f15281371333ac5e38d763",
+      "reviewed_content_hash": "d7217111940d6782eec66295e917142e8af6f7174c879cdee197aa8e4d819a51"
+    },
+    {
+      "id": "adm-estudio-celula-basico-039",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "bfa8518a9dad151eefc88750f6d5898320f20972304378274cc51dca072ac194",
+      "reviewed_content_hash": "1985f93c1ce1acf00afb1120a4ee80da9eb69aaf91b87fd1d41b904b236eb186"
+    },
+    {
+      "id": "adm-estudio-celula-basico-040",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "4932d6d474bad63e5ca3c8a1835fb8773847c5d94f35f26f5eda2d2a1ed0a91a",
+      "reviewed_content_hash": "c77666e311f5e90c578c592188f67cc38a1e552d6d462fda8c9334a502f64b44"
+    },
+    {
+      "id": "adm-estudio-celula-basico-041",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "66f641748c8ccc18f3b43e9c4257d3156bfec155ecf3fdeb6dfafdec4d6088fe",
+      "reviewed_content_hash": "8ba332175554a02bf41eb8dffa01c5178b410f0a303e5f77c88e89b4eb47cdf6"
+    },
+    {
+      "id": "adm-estudio-celula-basico-042",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "51952b911cce38d1e0a42a76b372660d581914cb338e238990f48b0657fc6beb",
+      "reviewed_content_hash": "0120ebd8dc2695fc760c10c8952e3d0fe21e441ac8097a646199219b505d7604"
+    },
+    {
+      "id": "adm-estudio-celula-basico-043",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "f9c68a0c8afe8653ce2721bbb8531aad89dfe3eabee84c5f896b6cbf82b6f3cc",
+      "reviewed_content_hash": "ad44b1adf7958aeb91a6efddb850a7f0b729abef55af6602f347013d6325573d"
+    },
+    {
+      "id": "adm-estudio-celula-basico-044",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "c410f3e4a74a5e52bf24f031c4ac3be749cdd0a938fdf533ea9d3af14f3c2c1c",
+      "reviewed_content_hash": "c05e589a33a83904adc859b7e9fd3f23d8dbf18b29f7867868dd41b545f52d87"
+    },
+    {
+      "id": "adm-estudio-celula-basico-045",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "20f60b65219c48b3655981b605d5f2d6ec3c60a73afec97a4b8262ca90d380a1",
+      "reviewed_content_hash": "ccea1df80354aa62df018bb2500ebf61d75df33ad990d3f6ede5baf05f1c2845"
+    },
+    {
+      "id": "adm-estudio-celula-basico-046",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "427629894d2655c5145876793814cd403039ed13532618bf756f6276b9fcac44",
+      "reviewed_content_hash": "a33556abd7b59640641b57d73a49238fd7560616efa51803e6236bb322e6302d"
+    },
+    {
+      "id": "adm-estudio-celula-basico-047",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "134545f3a7758f1fe1abd3deb76a879ba76c88aa28a1aa6a673ffa4a1af4d74c",
+      "reviewed_content_hash": "196a36a1e14c0960dba80e69b2968be70a67b2c63d3043849091369243920dd0"
+    },
+    {
+      "id": "adm-estudio-celula-basico-048",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "925fe95f2011fed87a620150183d40ac4cc6249121eeeb37ad5dcd261573da31",
+      "reviewed_content_hash": "0139feed8cf55ff4d00b2b2d1df47ddbc66e56cda0e497cb3b2ced1bf334c6f0"
+    },
+    {
+      "id": "adm-estudio-celula-basico-049",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "abda311be73e7269ee91bf71e7b3e6ab32c5c6d13f3d6e64ff20e40b43780757",
+      "reviewed_content_hash": "4ce1ea6d6d59bf3f9d32adc6ffe71c1a6b2a8305cb3e50162032a2e68c5eb53c"
+    },
+    {
+      "id": "adm-estudio-celula-basico-050",
+      "level": "basico",
+      "bank_role": "estudio",
+      "content_hash": "0400ecbb6e21f811779159606ca26d67740a8e9d7d955205541713c20b655bc1",
+      "reviewed_content_hash": "efa49986388d0bbbec6d8fac3488cb8bd0a1c38cb8cd4e7584e8b7071fd4a960"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-001",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "856a774366cf14451face5ef6a0fb66338476f2d3eddc4cc47fabf8cce317d76",
+      "reviewed_content_hash": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-002",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "0102bc1b42ecc910cd8713eb2ab706de150f421793e7bdf1d6d4cfea5b395556",
+      "reviewed_content_hash": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-003",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "0d08b7131a8d44fddf6ac3a3087aba266f1d5422b1ca8f49e614822aa304553e",
+      "reviewed_content_hash": "4cd08c06b15c0c03ecc631468f5fd2790ddf8fadf101b1f88f4ab1bbc9505ddd"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-004",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "3bad1509f83454876b70e6f3c23dbf14ca136f8fa56ee459bf94b853e098b128",
+      "reviewed_content_hash": "2fc8c4f78fea270fcc10a446a57d2fb2dd3cee46ed23568e600928d16a9e4933"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-005",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "82244f6770d72df800a54d2b6c99a50362b7d63c30d29b0d2f87106b7fb69d94",
+      "reviewed_content_hash": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-006",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "af1d3b7de5fe0ea4e6ba3a921c21fa15ba3c93c78e1f8d48c9bc8acecfe2d37c",
+      "reviewed_content_hash": "4b335973d8bcc11d5c4c6d6582c4f1adb4c0215830cd4884cb9a9aeb5403108e"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-007",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "e07c76d9adcbab02b58dc2fbd691438787142805f9df3d989737313f802e2b49",
+      "reviewed_content_hash": "9fa2163d188a989af4931a389354667c9edfdf9fce6f9400e2ba09310365c808"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-008",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "0ca0fcf1d8802889fb8b325a38cb9994c7d5bd1aab9787f7bf6266b1fcb40ee7",
+      "reviewed_content_hash": "b1573070fe757432b04ecd08d31b0b786fdad1d8388c9cffaa5b5f13c2d855f6"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-009",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "d9b3b5fb1fbe47800d20f5a4c917f528426bbc94e10bf1c791e571cf721ef80f",
+      "reviewed_content_hash": "39d975d6c873a9d6eb4f5b13bb658d136cbf76159ce6d1f830c9d58012cbe6de"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-010",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "5cc674252c3d33a90bbadbac3c423ff796a51fc39466dec1146c26e267b9d366",
+      "reviewed_content_hash": "30fa7f7421bd4f3780e7636374127384e23d18761f45daa46f342e4ace27de66"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-011",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "f425a3530e2e94711fd0eded08db4dd4008cf957ac787dbc7e526deffcef51b2",
+      "reviewed_content_hash": "5e4273a5932b871304d06356f284e7eca1b3cc2e14b3dece7b2fa79330484b99"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-012",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "6ed67667c24a633a52333d9d8ae3e6e9e9e02bf397a0795dae470ae263891244",
+      "reviewed_content_hash": "294746dc693094eca90751f18621433ed6518dc144a34b2ac284f9b43c7cd2e7"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-013",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "23873c2fbd395c581fcf238ba3b56f3fae793e9f891af059f514fda9a1fad4af",
+      "reviewed_content_hash": "d46da0c40b08ff1f49d9428fdc1c9b2969cc6cbf2dbdd59c2a6623a23bd70f55"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-014",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "10db47357bdbe86e7992054b231b755bf00cdd978a2425f1c338035e9b23cdba",
+      "reviewed_content_hash": "16200e7f8a81ff5195533c91deab3516e8cf295f17f544c2adcd9a221b0141a4"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-015",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "730e21a354d3c5b18bb659e611857ede16ffefde5994ad67db69055e92613731",
+      "reviewed_content_hash": "858aff30bb44c42e3a56f340db45eb0e787c9ad864efad2952a49c41a675066e"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-016",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "4e5874fa97abfc5712bad12eb2daa2884318be982e65f98289bf045cbd31f907",
+      "reviewed_content_hash": "1726e947c23540ee68463220d0c02d5d9cb6c6e3104d4fe72f3981feab01ad16"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-017",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "bc594c64beb09302d9ea67e7975062bec1667f697c95e949c15cfbb8e1ef5381",
+      "reviewed_content_hash": "fe0943660b827b7679a8aeb59f92c8bd4524dc9b0d58defbb53a295c2a1583a2"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-018",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "b4eddc5ab31fc5804312bef8227b3f2f542718a14d1fe6110c5562bf43e1e52c",
+      "reviewed_content_hash": "c6eecac16e3175d362aadfb89dea60d34654a3a142aa9d4c4736dc824b7a5c35"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-019",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "deae821f9e6db0adc8df9f5e35a3a77ad1e6d586a237665b1e39f6cd247a8068",
+      "reviewed_content_hash": "8ca8ee8b5a512de825f2f20be2d7166b8d9c7ab63714da2374d019f5d42308e5"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-020",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "f098a347d9910b8a2654af231266e2916f5a6c8f694f9580a5e74527a1815388",
+      "reviewed_content_hash": "51af089976146a04eac27d8f61686101e9f5ac636b327b7e2d79ae2fcffdb6b8"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-021",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "680e40982e0d91d4e3a1f9c51fd9afd4aaa1cf9e08251dcb5c82cdc38a408cc3",
+      "reviewed_content_hash": "f88dcb956e4b098c5f7bd3e1077cc179b98f1984f87df7921ac24bb73d88a612"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-022",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "68cae60c98f3d3683176a67b99e7e25d3ecfa685ac512ff89a117dd56adfdec2",
+      "reviewed_content_hash": "23e8e2398e525375fe385329ef0ce12f63c9e04deabec5ee86b5c80058c5b943"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-023",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "177a1d2a35b6fd45b600b30ff5c669d1196a61f5d623b031ed7fb3ab3e4eb320",
+      "reviewed_content_hash": "a4bfb474084be2275a566f49a68add49487390b874e6da16349c4b92d56c016f"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-024",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "000340ed8721f7f47675360068b7be7d5b2c6e6646c35261a6c0f6da4cfc20b4",
+      "reviewed_content_hash": "2d2922744dc447ad1fe4f0d9e103398ff009240ff96758ab3542ec29f754900d"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-025",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "2fd6c22e1e750f7535b7019acdab32b02f96a08a51e06a1fd371f38fbf271fd6",
+      "reviewed_content_hash": "658758ddcf92ef5b7a5142bf4d6e54c25bc18db95ce873290196319a21195f41"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-026",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "2bf0051c36b3fcb1d426e95bf01e3812aa99d74b109a15336c9fc8dfe94f19bd",
+      "reviewed_content_hash": "783c212c333e4a28c1ced5b18042d8f6cbe493b71dc27972ddbe0de4fd8f9199"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-027",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "339a774d345fe450974f57032224f8f1e1da195e55a6ac94fe12af331e374ca0",
+      "reviewed_content_hash": "8f1f30b21ba8f0c1f80302c99834573e06d7d51a1ae0f3a49e299a965d086164"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-028",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "952208d59840e43f49428e9e80356f5c2fadae8e4e1ddbc1cffbf8116a257880",
+      "reviewed_content_hash": "1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-029",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "10e78e696d859ff683217206d325c663485fd22d342288db8103454dcdbb253d",
+      "reviewed_content_hash": "9bea15b053651eaa8998e156261e8248792d00cde99727e585f971dfa34acc8e"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-030",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "96ab500a5439801d1677c5f00b52bac1ff0d9744a507e5c94725a6bb9c9bd1fd",
+      "reviewed_content_hash": "0b7946a114ef353e26050e38d4f6d001fc01ffeb34f30d8db05ee99027d96c85"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-031",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "69b1ee29c865ee4dccd8e392d03ae55fa2aa34da4572102bf84bf978329295fb",
+      "reviewed_content_hash": "67f04f6f49350f863df8e7b9949c352f2db38cc8165a412602e1e77c64d141b9"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-032",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "77bf089f7af2da2e479c4e6e44838e59d72c8a5725baefdb3f203a9d632abda9",
+      "reviewed_content_hash": "e0c53e393aff19139f51420a56f4a0cc0e571adc562ffb49b923f6017ff889f6"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-033",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "9c53d1ed6ad220a596e31e61e8ae0674e6842be51d194bc8b2e4f02b35d91a14",
+      "reviewed_content_hash": "9ef6e637b734b5cd0d0a82a09d6691c51a7b1dc078401e153837ac74f00176b4"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-034",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "b3f47eff6ada6321f29294e187c4a138dcf2ee187bf9a40b47e98d8fc1828666",
+      "reviewed_content_hash": "f7e4ce1594423c052e80069440f4ab045b714b7ebaca6870dcf511a86e4b5d29"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-035",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "01c48a1310f6897fa3f517875d3e368c383c1c1966bbefe2f43920cb929ed459",
+      "reviewed_content_hash": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-036",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "076d311ddb689e87b9865ff22e9530a5bff3cfeda17bda5428af7fdae316cf62",
+      "reviewed_content_hash": "02ee031bfdda5032ea2ed96fad660938c92ede1a8331c1af6fab896264b32d0b"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-037",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "1c28203bca7cab680e26b03ffd0ecd219b44f9077226f3eb90f31460395eaf21",
+      "reviewed_content_hash": "ac89c3f7f156f05fa3c6569e2b47b4f0a28610fd30cca4d544ac5a6162e93dab"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-038",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "9d107763c8f96def699b0cc18afdfb2ec224fafe039438784b93adb6a5ec35d0",
+      "reviewed_content_hash": "8eeb6d73f86d747bd7460986bcebe30fdbd3e745cf5105414e1cd23789d4a16c"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-039",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "f1e8acf2765975e8ef901f4b2b8def9650dec9cf0da9d09f07ee03f7bc1c3cef",
+      "reviewed_content_hash": "b2ce39ec538ecd85087f30b2da82c591360470af594e7f52ebc1a1d6a3f82b76"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-040",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "20dc1817735318cf6f8ae2266ad841122fdcaf2c90f25215271b5657f17b8787",
+      "reviewed_content_hash": "306215ebd495d5968ad69fd32ea5a39c5e1221bec4475ffa72c5262c7f5e8318"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-041",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "c406daa74f7b8a4807284b9f06782fd7216c15c7e7a28cf58ee87c2ae923c241",
+      "reviewed_content_hash": "3691aa981ef92a1a2adf48d64b84b2de30cd8123897d30257de4fa81f48d4d30"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-042",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "e2e34e6c7fe8c2004e2751de330638981c8b3e73ba653f6577bca6b421cc2dec",
+      "reviewed_content_hash": "2a112b6b8300f8d47fc23e4e9a3e1bc3745c4a044313073aa5e25b3f92b8a21d"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-043",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "eb190670c583ee1c816c685e81920d12ba64859a6d247fd147d54247371a5a0d",
+      "reviewed_content_hash": "f145ead412bb1f5a5c1041e5d400337081fa899c4f8609d9e76360bec74b4ce5"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-044",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "8e00d642c389f6fae5e8fdc52274a603835cefa7def92fcd0bafff0a790068e0",
+      "reviewed_content_hash": "7429d3bbd668480b2cb851a14a3e87988a4380c7ed84a385d72f1e301ccaeb8e"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-045",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "74636aca3fd7df050ea0803c73b9ee010b1b12bca39f6fe8096ce4748120dc47",
+      "reviewed_content_hash": "4b0f06b8c42838d03226a073b1f5ba6fddc4934c57c377b27adf29d3125395c5"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-046",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "9ef076080fd7951ba81b81d4746d8ea48e6c2394a32ba063de129537258b6e22",
+      "reviewed_content_hash": "9be45d0ba887fc4b33b4e11f112e9c18a64787d553696b8c005e3c88256754c6"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-047",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "ce4f69f0e56910ff9e4616ea385b60d83c7703b733189ec250c545b9f12dc183",
+      "reviewed_content_hash": "c3cb27f9add69f6cac07c099708980681aa4060781296c870ac17d221477545b"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-048",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "c6882918154ff58d4fda68fcc73fb0e6ebe4a7c7c2062e8b12dd8ef79842aa5e",
+      "reviewed_content_hash": "c9452e8d9703254845d4c6e88fdab9bd8a406f1089a50fa45334e25fd90dc4f6"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-049",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "30f8bae9499695962fe597053e3575f05860326cd7e5fdbb5ff65173502c3d2e",
+      "reviewed_content_hash": "12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-050",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "content_hash": "3001969a1c9eff9bf9e91e43c29ac8dd73624ca665dd0ecf46492f98f0fc2841",
+      "reviewed_content_hash": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-001",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ce473baeacbc2b8fed112f9346b9f607e3d6e2503e6ccb9c89e7c080c03c23e5",
+      "reviewed_content_hash": "2d45065295b8bd2328b1750b0ec23412f70348a3816156bbc29d496b43f5d9a7"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-002",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "beb992f5efbb263d4d211a4470b150c67189a5933f8c32a077ad11c3e459233e",
+      "reviewed_content_hash": "6ff17fe7ca1291ef38ac1055bd46632fac2abc989333ba7cf51782820029bf37"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-003",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ae17be46536205fd8f23e2bc700d46b1e4809c3bdca5d3d39a90bf98dcb161e0",
+      "reviewed_content_hash": "6ca16c4e430c190e4c42810f2037130ada018e7da5d2da7585788c41feb7fdbf"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-004",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "2fd1bd58d1236f84a02a1c55bf892e2dcf84df44404bd50993dce41f1cfc8b40",
+      "reviewed_content_hash": "361a096746a703c613393ec3045da4d23b8c40da8246199cd1a3f7de5edfbcb7"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-005",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "83ca9dcf31cbc15f49ac1b677cdfd3a8325f198d21b9e8dda001f5c68f8fcf12",
+      "reviewed_content_hash": "e87bbdf83358bdfef65985df9baa018f01e633d00c0216ac2a33d1179c443926"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-006",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "193e0399d4f16f64ca488a21f7c928fb82f6086ea759582b14cb60534d97ed28",
+      "reviewed_content_hash": "8d78dd4184c533ac5fe7afc8030f8121520aaefaab2d6a880bd36f747e93626b"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-007",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ce521188a992503904aeef7f82dd3a66be38cb2bd76cfa6ff3e4b0424336fda7",
+      "reviewed_content_hash": "015a44118dd8c7ba7e5c5c5fd921880aa343761104389edc4fcdc6cfa6c1bc94"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-008",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "428f0dbf0a5376119ebebec973d16764bfd343775ee5bbea206251452746a5d7",
+      "reviewed_content_hash": "20bae1516da2c1aa0eaa8d1800a0029404dbcfd9c04dc06ff0f1df5e2ce0b470"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-009",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "b999bcdb3a3e467682e49c1eb6da7441979f8ce7ff8e78b7bbe909e52dbfe720",
+      "reviewed_content_hash": "a375fa3993369f3c08a46b3272013b9bcfa18068647fe3b61861ce3524648b1c"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-010",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "13da30b0012d1160e93eb5093df04c20876ba345b5ca0b7a0d149e448e102629",
+      "reviewed_content_hash": "0d67dbde4502340db31e356a3f7b2443ba883bd4f47e55a8a6716c2e434133cc"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-011",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ecf2c9fceb4feb8934b7044284e05b089159687f7b7cfa4daf7779c4302236e0",
+      "reviewed_content_hash": "5e41a50bbb330bc14072ae0b40014937811627e5cd1f883d733c41b727a2a6db"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-012",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "277260252073328126f140bdea679533292a92f7f9ac53b1826190f7db25da20",
+      "reviewed_content_hash": "e47da4c0ef586a05508c245d1076b6e37c2ba4249963da50443b70aa022d5eba"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-013",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "a0b2f3d09d83a5f8d9a297d3a485bda88c9cca596d13cec07bfda4d49eac211e",
+      "reviewed_content_hash": "465241d17e97da9b84940b73a68310eec105c8daa8d0b4cfd8155eeb53d91014"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-014",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "e2f869142e47a4eb80837a6d0301b3ee95e78b9aaf86f2d3a5e00eaa44afcea1",
+      "reviewed_content_hash": "2aae48368d13b4691517b0af5c438911eb1e90dbcb21e804ddc09f5a7519e511"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-015",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "a447bc9769cfa762b3e2ce50c368804402539cddda3228232fd56f61107ea1e3",
+      "reviewed_content_hash": "4b70af1ec6aba45f648b442cb53aea01ba39ff7633fa185986cc3921db2f9477"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-016",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "55334e3271766f4fd7fa72b8497746b009ae74529e849137d86c4382819838dc",
+      "reviewed_content_hash": "2d966ded949bb86aa53d3ce2c5d5283d0bd51a7801de44aa85609f4e536c5db3"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-017",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "86da66aee9b504a36459be20f206db911d74e693c38e20f9cbc70408bf18dd5c",
+      "reviewed_content_hash": "3991cb16a7fc35e8023d1b6869edcb4031fede11688c936ec98c5317b8567e99"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-018",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "d905b7abe0e3c1f9b751fdfb3363d28289b0ecb55f4a308de1c449a5a72cd4f6",
+      "reviewed_content_hash": "c33661fb7e41a8c1890cf6de1bb5f11a564e86c38b295748e43d9da814ddca2c"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-019",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "5f9ad71d18f520cdadccfb724d0dc6cfcb58a09045796d7198f9a0b7121e31d8",
+      "reviewed_content_hash": "f6615ef291371228d7c76474c8198bfcc5f89d0de87fe21dc1f3f8d0cdb11192"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-020",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "544ce35991ee8ed36817da44172ae0d0a8c62d2bfcc14ed202306e24ae778520",
+      "reviewed_content_hash": "e4be8858ca9fd82dbf44ca82cd8847b801b3cafbdfa91ac548f25f1b95d4cb37"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-021",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "53c66983c0b0a77987abd98e35a1f49d50df59163fe14a80d10df3941515ab4d",
+      "reviewed_content_hash": "08cd1abb7c6cf8f4d44efb104f0c4ce909c312c54eaaf61b44e9c12f474d9356"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-022",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "9fa3846f9695196b1a9729d1f0bc0596e42f324306f5a17f81fbddeae936dfea",
+      "reviewed_content_hash": "d0d05f535e428a08b30919feb910f435f9b4a4585eddb07596122303b5e5296c"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-023",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "784b31af50a3b1f6fbdb93b505cf818ceccd3c55a11b01a6bdf6dba1987e40e5",
+      "reviewed_content_hash": "83d7499f4edd97b20d6a542b397e8f436c39e73f25d41d892556e2e5c789927e"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-024",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "d61f9cc8c8656621c3f70c9cb1a0d89ad84b2ab621339aff6ae8b54b40a0752a",
+      "reviewed_content_hash": "1cfa584a7425a85223b3c261096127075e6fd6cb72241764be1d379ea6b9d1a2"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-025",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "9928b9c7c092272bc5d856de2982cdf526af5b556b8820219184865dd0ef9465",
+      "reviewed_content_hash": "17c55c120808789da8cb22f86740d5ff739df27eeec41c6c9ad9595ccdd6a577"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-026",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "f025fd4ab178ced0e5f0f554a827610d4c36ad6c6ad5ed3188f4ae2ee88e3aec",
+      "reviewed_content_hash": "805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-027",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "84df6c8a321cd52eb25bf4dea8d14bde8ea8c1773ba6686d28e3967333e3ba4f",
+      "reviewed_content_hash": "d4703c2aab12ca567ac257058727844d9998724f8d08fe053a266fbc70a29522"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-028",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "09ec43093a7f0f807f28c7441d26abff70cbb40903e6bf94e0cb05e6e8d2770a",
+      "reviewed_content_hash": "3161bb7e68ecae439c06e484de222a48209a3ccf8c40c230b18ae8387b2404c5"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-029",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "16833cf4278d133bca569e7365a444608d299915215023b5ee2e69906de86928",
+      "reviewed_content_hash": "8a24a0ff93d9a1d09ee175d737175db5b8129c8eeaffbc64661946569f8f3b40"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-030",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "577eadb07b7b333a4abfae73ed987ced4d32fcbee0f56ecabfc1fe9b54d0c0e9",
+      "reviewed_content_hash": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-031",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "3b0e99357619c32d8b954b03e521b586cde36f4572917b464ee08fcea38443b5",
+      "reviewed_content_hash": "da1f61e83e89aec366826b655f804b5e8b9488b5e23ee11d2a11d405a161a99c"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-032",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "def9116c9624e1fe86b325afe0bee9d25b12704832908c926bf3c31e44bbcd1d",
+      "reviewed_content_hash": "31de99eaaf710321f3b82a05d7e0045191c66efa1211c54cbdcaafbdc02e8c98"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-033",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "49ac4fb88c473eb892acaa126f37f9165934a750ded6bfd17238aae93cef9232",
+      "reviewed_content_hash": "2779766f5cf67d8b537689c7c0732df0a75c4b9943b3bfd8a2e73190e37d78ff"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-034",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "a6ae3018833f1a80d380503ab0fbcb30ec21b0bd666b4fc7601d7b8d436e5a96",
+      "reviewed_content_hash": "a9df01aade3dbbe3995ded61425a3155b87681e132cbd3b4cf6196e0c235848e"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-035",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "d27342a79c156ed2eff37bc8621b367632d5ab9dffb324affa78cee9f9a6c710",
+      "reviewed_content_hash": "93c5c401d13e18d3741c652527d3d6298f3726cea797fc11fbdecfe77adaae85"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-036",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "e3f117b2c19c83ff1e3de889a180790d5737b42a7afa8df5983de34673100e47",
+      "reviewed_content_hash": "522bfcd5a51a7485a21a8d21459973a33c09fd977e9b13b3890624e16c7389ea"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-037",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "fa033e44cd969561297197a519c07534ffe335a4e0301f2ad3b0c434d7a36f84",
+      "reviewed_content_hash": "09dc491e4e87a6594de82041d7a16737e87558afed312fbce5092cbd48d8c241"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-038",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "200848ce39ca5e54b112eeb7f9bd4893e37007a5bd5cbcfe5537acba3f23b3e5",
+      "reviewed_content_hash": "34914ce883637e96dbd131dcb92b6e9526c5e8479c7b2b15e07bad9313955f77"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-039",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ac49952a57646f58675cbeb4781a2141444928c76f6328c9ffea9d067cc18974",
+      "reviewed_content_hash": "14a287427831acd9f41f3aafe46670288906a41dc1eef77ef0abae9954e1d74b"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-040",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "230964652bf5aa5e5bb551db412b910aa596f4a7678d158420e6a157dff4aaa3",
+      "reviewed_content_hash": "8f476644b4b126932297955955e4ff86f441ce2962e82e5fd73793548b3bea46"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-041",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "848dbd997589e918783e3d7a8b98f40a1a1788fe639dbefb74bcbcb41c18f091",
+      "reviewed_content_hash": "610cd110c93781238733e8cee31e6c979b3ecea30595604cdfa01003204e2bdf"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-042",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "11d824feace61c42d38bb6ba78524e932768acceac3f28251e913902c0144a64",
+      "reviewed_content_hash": "a72094c4a5e8360539379e0465606c6ee3260b8d68db0d82c0e3f6cbf0e85e15"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-043",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "2d90b3212e538cdbc3ae0d77814048e45f5af212e386b09f8a27677eeea136f1",
+      "reviewed_content_hash": "921fc9602b868c2f2bd3fb0b561516ad37d8722d772aaa9bbf5c4e343536ef8a"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-044",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "98c6cea3d2ab8c845120312611b5009743694754243e8c057996b9da50d9c9c2",
+      "reviewed_content_hash": "1beefc31ee311ea33572265cc9fe5ccc28124fede69b612e77a94b8d58245f9c"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-045",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "fb95e16c6764054c98afad3563b1be57fd7c9e5c587c1cde72c362a88da8e36d",
+      "reviewed_content_hash": "659829f99fcc996e2ebb17dc7167ac620fc48f4739e5df73806dd6f1f8facaa4"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-046",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "a9862c0d1dc7849b1db6a536f285c28fe9e5d2fda4115d8718f69b6f86bf46cf",
+      "reviewed_content_hash": "985d4cccb8af427d4e708b5a28b70cff2db97c23efec69bff5a914946f408057"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-047",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "3609656fe0d557ea5a68b20475a4df57b0342af2d2610663f92cafcbc9bda9ca",
+      "reviewed_content_hash": "2b519098c2ff2289304a13b61b699313948503de0f7cea529ef861b9d7ea465a"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-048",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "73aff016a1088c8dc0a8e7f45acb0a7465a2f502e0d2d75a0b9edfa272c1fdbc",
+      "reviewed_content_hash": "0e5c6ef5eb4a8123de6248c526f4d17ed53451e85443dd03583d872312211ede"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-049",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "8fae593a9fed41b6636b7a44d3f8a04b8d4a94c2d13ca2fb041981b5afcb3cef",
+      "reviewed_content_hash": "da59f4dbac34218c1a56cdf6dc90b78e734f5609e5e7d5dfd864b73e090108f6"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-050",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "content_hash": "ad6899877d8c45e72148b7552e354508b6954acd6c98c1e74b9a6e7597d4e56a",
+      "reviewed_content_hash": "2529e43612807c30ca1d57b371ad06fee6daa14a8f48cc46a5f544858a0ec0fe"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-001",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "b910902110c6502270b91966986903ed93ecf83bfc9558d44203e46d9f00645e",
+      "reviewed_content_hash": "dc0b897aad3f636f91ab94bdac5d767627662f74c6ad0a77b1238b11170808c8"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-005",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "6fa5ec5556489bb0b31a109b47c2e48befd4a4f191b5b586e2968ae5a9b39c95",
+      "reviewed_content_hash": "fcf91f0b4b16490c5808077d0155d53187548c57c5b53c501b032a062b59b7bc"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-006",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "9108e597ce4a4c16bbf4d8f9f0bdcba01b6c54850f7e43158ef1739edcb9d2b5",
+      "reviewed_content_hash": "dd23a8ce41f273fc68aa921432d86c47d6ff43a18e4e028e97b9a8545ab41193"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-003",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "86e8629375700d9f930f0cc2a70f10e4d5db37d1d4c3dc8809257407dc7aff66",
+      "reviewed_content_hash": "2fc7192b0a387d006fae193bf4bde5aca642a7c362864f24b7c14ae0b96f4d1a"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-004",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "308bbe8bfe589aa17581896ce331a2cb37df0ba76d9c6bfbc8d290fe2a2fcc94",
+      "reviewed_content_hash": "106ffb12588f56c49d62d7d7a212821d2e1bc8354c57440a48206954dd5e8614"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-006",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "eca3feb1aa52e5c8541ccf89950cecbda5e376bd9e73eb9d83374f4289aa331e",
+      "reviewed_content_hash": "3a81275ae95728ae7c2b2a2d4fe5d51eb0a61a4d6938a9f25b373e53aaaca1be"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "6d6c9567200e7c8559d4bdb012dc1feb8e80158dea4730271c138ee52125641e",
+      "reviewed_content_hash": "61f7ba56a057a89bdb40f51b6359fe20053e043a313a2e1a8bf660c7ff954ded"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "0bcceaf97cad06838399d48e0d5a22af9b0c67c9d6fc81408c1415e394416f04",
+      "reviewed_content_hash": "627d6dc2cca65fcecdd41c05b81659345563a0a69482145b3c1ac62af0d7004f"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "55fa1fc7b76d5f0c43b20fd0409cce4fac32d4e8d25c190e5b15f4d7879d6346",
+      "reviewed_content_hash": "f27419495382e75a8a5327ac5e019e2fe853327527438dfa92e41fafd7539807"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-002",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "bd3230a326b907f6aa7e9085414f0e96092170aef07c5937bd0078189d0ac770",
+      "reviewed_content_hash": "5ecd1ddba1cab0d3f914e51ca194738983607aaa1d2b2fdcaf313ee6cf82e0e5"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "edf53d394e46703eb2a5f899db7cc06a944a0cf372292f5e41085cbbef8ed0f9",
+      "reviewed_content_hash": "c0d4b93779970e9f2d77eca53f6df00ffb2c353fe182bfdff76902c64a3540bb"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "09c8a6d827eb3facf6d81898d48b211141c1724135e86dcf24e7646aa2ef6fb8",
+      "reviewed_content_hash": "d34609cda8d6926867039697912be72e6584b3009dfaea0c43e7dede5e1500b1"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-002",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "84496b6f98a13da9fb48f72dfeac238c1a953569330feebae269f2e69cb6e36d",
+      "reviewed_content_hash": "78255f69dc4da521d9fcd191f0969f5498056911ae3032ec8cdfee6c9c02406c"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-003",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "e44f2b8752ad22345063fd0055880299e88fefbd8f2620488f789456f4d502ac",
+      "reviewed_content_hash": "47a46cdd2764dfca46ed3f9699abc16a98a8000f05f666dbdaea53970f3db6f7"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-004",
+      "level": "basico",
+      "bank_role": "simulacro",
+      "content_hash": "c657abe1588a2cbc18261ca2e672fd7b41ab96a4e027156060aec141c6450117",
+      "reviewed_content_hash": "fa60701e9ac6d5d0494470c82b23d87c1940d469671a1109133d3166a262694b"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-001",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "92903c49608967f46c1d55f639ce4ed52c851cc56a5a7da4418bdd405bc1f66a",
+      "reviewed_content_hash": "a281f693e3d145eac3f85cc8278be53f40c46daa7d2d1c09569eeb23941a70ae"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-005",
+      "level": "intermedio",
+      "bank_role": "simulacro",
+      "content_hash": "080a179fe3a18399520ee937d8c95979eaa5d8459662b59a1b2c06e10f87b80a",
+      "reviewed_content_hash": "4d44d946c63a5140ca48020ab6929c66ea2dd15a0f5760beb6e08d9b69d0bb17"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-003",
+      "level": "avanzado",
+      "bank_role": "simulacro",
+      "content_hash": "0166ad0627fe757440af25315f6073b1a48092c7800a2fedd4e1dddd46e6d2b5",
+      "reviewed_content_hash": "e805916a0e6ea14360bc1bbcd2f4e270b877c7f2033ca199817a42622421e716"
+    }
+  ]
+}
