@@ -15,6 +15,8 @@ on:
       - qa/certification/cell-family-reconciliation.mjs
       - scripts/adm-cell-energy-h.mjs
       - scripts/adm-cell-focus-h.mjs
+      - scripts/adm-cell-six-reserved-h.mjs
+      - qa/certification/cell-six-reserved.mjs
       - qa/certification/cell-focus-transfer.mjs
       - qa/certification/cell-focus-dossiers.mjs
       - qa/certification/cell-study-cohort-recovery.mjs
@@ -82,10 +84,13 @@ jobs:
         run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-energy-h.mjs
       - name: Validar las 32 respuestas de los ocho casos de solapamiento
         run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-focus-h.mjs
+      - name: Verificar 24 respuestas de Simulacro antes y después de entregar
+        run: ADM_PLAYWRIGHT_ROOT="$RUNNER_TEMP/adm-playwright" node scripts/adm-cell-six-reserved-h.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: adm-cell-energy-h
           path: |
             reports/adm-cell-energy-study-browser.json
             reports/adm-cell-focus-study-browser.json
+            reports/adm-cell-reserved-six.json
           if-no-files-found: error

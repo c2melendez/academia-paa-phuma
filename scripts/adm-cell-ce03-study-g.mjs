@@ -241,6 +241,14 @@ if (mode === '--export-play') {
   assert.equal(clash.records.find(r=>r.id===probe).decision,'ADJUDICATE_IDENTITY_SIGNAL');
   assert.deepEqual(clash.records.filter(r=>r.id!==probe),reconciled.records.filter(r=>r.id!==probe));
   report.final_study=reconciled;
+  const {reservedSix,reviewReserved}=await import('../qa/certification/cell-six-reserved.mjs');
+  const six=reservedSix(final);
+  const examDelta=compareChanged({repairs:six,rows:six},changes.updated);
+  const examEvidence=JSON.parse(read('reports/adm-cell-reserved-six.json'));
+  report.reserved=reviewReserved({base:final,cohort:six,h:examEvidence,checkout:checkout(),
+   hits:examDelta.hits,comparisons:examDelta.comparisons});
+  console.log('ADM_CELL_RESERVED '+JSON.stringify({ids:six.length,changed:report.reserved.records.filter(q=>q.changed).length,
+   paths:examEvidence.summary.paths,hits:examDelta.hits.length,comparisons:examDelta.comparisons,new_pass:0}));
   console.log('ADM_CELL_FINAL_STUDY '+JSON.stringify({counts:reconciled.counts,comparisons:changes.comparisons,
    hits:changes.hits.length,sessions:reconciled.sessions.length,new_pass:0,publication_authorized:false}));
   writeFileSync(destination, JSON.stringify(report, null, 2) + '\n');
