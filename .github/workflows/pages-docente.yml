@@ -10,6 +10,9 @@ on:
       - 'scripts/export-revision-docente.mjs'
       - 'scripts/audit-teacher-pages.py'
       - 'scripts/publish-cell-study-pages.mjs'
+      - 'scripts/publish-cell-c09-pages.mjs'
+      - 'qa/certification/cell-c09-adjudication.mjs'
+      - 'qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json'
       - 'qa/certification/cell-study-publication-preflight.mjs'
   workflow_dispatch:
   workflow_run:
@@ -64,7 +67,7 @@ jobs:
           path: play-cell-reference
           persist-credentials: false
       - name: Proyectar Estudio de Célula con la evidencia de Repaso publicada
-        run: node scripts/publish-cell-study-pages.mjs play-cell-reference
+        run: node scripts/publish-cell-c09-pages.mjs play-cell-reference
       - name: Verificar salida pública y registrar revisión
         shell: bash
         run: |
