@@ -20,7 +20,7 @@ const pins={
   "qa/certification/cell-study-remaining-pairs.mjs": "b26d7a5eef6f05a7ae8cf0d97e9925d1304c1d86",
   "qa/certification/cell-study-reserved-repairs.mjs": "d53616b9df893f9378f2735744245dde8d4d4813",
   "qa/certification/cell-study-pair-repairs.mjs": "0024a621e605faac02764f51e75aa8560dd98ec8",
-  "qa/certification/cell-study-current-evidence.mjs": "2534097a5bbab9efd02ef825e5ea405ceb29efbd"
+  "qa/certification/cell-study-current-evidence.mjs": "34ed8be28ed02086edc3dc0fc567e3280863690c"
 };
 const review={
   "basico": [
