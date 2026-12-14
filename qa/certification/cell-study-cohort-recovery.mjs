@@ -133,7 +133,7 @@ export function createCellCohortReader(){
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
- return function readCohort({projection=successors}={}){
+ return function readCohort({projection=successors,includeDossier=false}={}){
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  let changed=0;
@@ -148,7 +148,7 @@ export function createCellCohortReader(){
  assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
  const proofSourceHash=createHash('sha256').update(readFileSync(new URL('../../tests/adm-cell-study-cohort-recovery.test.js',import.meta.url))).digest('hex');
  const five=changed?observeFiveStudyH():()=>null;
- const historic=observeCurrentCellStudyEvidence();
+ const historic=observeCurrentCellStudyEvidence({includeDossier});
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
  const partial=new Map(reviewCellV111RepairedDossiers({projection}).records.map(q=>[q.id,q]));
@@ -176,7 +176,7 @@ export function createCellCohortReader(){
    next:transfer.criteria.H?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
-   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true};
+   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true,...(includeDossier?{criteria:h.observedCriteria}:{})};
   }
   return {...record,source:'CHANGED_IDENTITY_NO_TRANSFER',previous_hash:h.content_hash,pending:[...'ABCDEFGH'],next:'COMPLETE_CRITERIA'};
  });

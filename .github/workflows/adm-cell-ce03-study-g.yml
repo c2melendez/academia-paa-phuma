@@ -8,6 +8,9 @@ on:
       - qa/certification/cell-five-material-g.mjs
       - qa/certification/cell-energy-transfer.mjs
       - qa/certification/cell-energy-dossiers.mjs
+      - qa/certification/cell-material-contrasts.mjs
+      - qa/certification/cell-study-current-evidence.mjs
+      - qa/certification/cell-study-reserved-evidence.mjs
       - qa/certification/evidence/ADM-cell-energy-h.json
       - qa/certification/cell-family-reconciliation.mjs
       - scripts/adm-cell-energy-h.mjs

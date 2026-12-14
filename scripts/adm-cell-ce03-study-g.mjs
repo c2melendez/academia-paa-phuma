@@ -151,7 +151,7 @@ if (mode === '--export-play') {
   console.log('ADM_CELL_FULL_STUDY_G '+JSON.stringify(report.summary));
   for(const r of records.filter(x=>x.decision!=='REVIEW_MATERIAL'))console.log('ADM_CELL_G_SIGNAL '+JSON.stringify(r));
   const {contrastFive}=await import('../qa/certification/cell-five-material-g.mjs');
-  const cohort=recoverCurrentCellStudyCohort({projection:native});
+  const cohort=recoverCurrentCellStudyCohort({projection:native,includeDossier:true});
   const material=contrastFive({native,report,cohort});
   const held=structuredClone(report);
   const first=material.records[0];
@@ -200,6 +200,20 @@ if (mode === '--export-play') {
   stale.rows.find(q=>q.id===dossiers[0].id).prompt+='!';
   assert.throws(()=>reviewEnergy({...evidence,candidate:stale}),/stale energy item/);
   report.energy.dossiers=dossiers;
+  const {materialReview}=await import('../qa/certification/cell-material-contrasts.mjs');
+  const scoped=materialReview({cohort,candidate,report});
+  const shadow=structuredClone(report);
+  const reviewed=scoped.find(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION');
+  if(reviewed){
+   shadow.energy.hits.push({id:reviewed.id});
+   const test=materialReview({cohort,candidate,report:shadow});
+   assert.equal(test.find(r=>r.id===reviewed.id).decision,'ADJUDICATE_IDENTITY_SIGNAL');
+   assert.deepEqual(test.filter(r=>r.id!==reviewed.id),scoped.filter(r=>r.id!==reviewed.id));
+  }
+  report.cross_mode=scoped;
+  const summary={};
+  for(const r of scoped)summary[r.decision]=(summary[r.decision]??0)+1;
+  console.log('ADM_CELL_CROSS_MODE '+JSON.stringify({summary,focused:scoped.filter(r=>r.warning).length,new_pass:0}));
   console.log('ADM_ENERGY_DOSSIERS '+JSON.stringify(dossiers.map(({id,decision,pending,new_pass})=>({id,decision,pending,new_pass}))));
   console.log('ADM_CELL_ENERGY '+JSON.stringify({counts:successor.counts,families:successor.families,
    sessions:successor.sessions.length,comparisons,hits:hits.length,new_pass:0}));
