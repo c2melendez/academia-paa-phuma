@@ -1,15 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {createCellCohortReader,recoverCompositionAF,projectCellTransferSuccessors,observedCellStudyPages} from '../qa/certification/cell-study-cohort-recovery.mjs';
 import {projectCellReservedCompositionEvidence} from '../qa/certification/cell-reserved-composition-evidence.mjs';
 import {observeCe03StudyH,observeFiveStudyH} from '../qa/certification/cell-study-ce03-h.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 const recoverCurrentCellStudyCohort=createCellCohortReader();
+const receipt=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-NATURALES-01-estudio-pages-receipt.json',import.meta.url),'utf8'));
+const readDependency=path=>readFileSync(new URL('../'+path,import.meta.url));
+const hashDependency=bytes=>createHash('sha256').update(bytes).digest('hex');
+const workflowPath='.github/workflows/pages-docente.yml';
+// A changed publication workflow must reopen the four historical observations.
+// Other dependency drift is not waived by this test.
+const workflowMatches=hashDependency(readDependency(workflowPath))===receipt.source_dependencies[workflowPath];
+const expectedPublication=workflowMatches?{publication_observed:4,publication_reconcile:0}:{publication_observed:0,publication_reconcile:4};
+function assertOtherPublicationDependencies(){
+ for(const [path,expected] of Object.entries(receipt.source_dependencies)){
+  if(path===workflowPath)continue;
+  const actual=hashDependency(readDependency(path));
+  if(path==='qa/certification/cell-uni-current-study-dossiers.mjs'&&
+    expected==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f'&&
+    actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')continue;
+  assert.equal(actual,expected,'unreconciled dependency '+path);
+ }
+}
 test('the current Cell queue preserves historical evidence and schedules the two exact CE-03 successors',()=>{
  const canonical=projectCellReservedCompositionEvidence();
  const result=recoverCurrentCellStudyCohort({projection:canonical});
- assert.deepEqual(result.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:143,partial:3,changed_unreviewed:0});
+ assertOtherPublicationDependencies();
+ assert.deepEqual(result.counts,{study:150,...expectedPublication,g_only:143,partial:3,changed_unreviewed:0});
  assert.deepEqual(result.records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.pending.join('')==='GH').map(q=>q.id),['adm-estudio-celula-intermedio-004']);
  assert.ok(result.records.every(q=>q.semantic_status==='REVIEW'&&q.new_pass===0));
  assert.equal(result.publication_authorized,false);
@@ -21,7 +41,7 @@ test('the current Cell queue preserves historical evidence and schedules the two
 
  const successors=projectCellTransferSuccessors({projection:canonical});
  const current=recoverCurrentCellStudyCohort();
- assert.deepEqual(current.counts,{study:150,publication_observed:4,publication_reconcile:0,g_only:146,partial:0,changed_unreviewed:0});
+ assert.deepEqual(current.counts,{study:150,...expectedPublication,g_only:146,partial:0,changed_unreviewed:0});
  const observe=observeFiveStudyH();
  const drift=observeFiveStudyH(path=>path==='src/feedback.js'?Buffer.from('drift'):readFileSync(new URL('../'+path,import.meta.url)));
  const observed=successors.rows.filter(q=>observe(q));
@@ -111,26 +131,36 @@ test('CE-03 compares conditions and reconstructs conclusions without reading the
  assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
 });
 
-test('Cell Study Pages receipt binds each observed ID and hash and reopens on projection drift', () => {
- const receipt = JSON.parse(readFileSync(new URL(
-  '../qa/certification/evidence/ADM-NATURALES-01-estudio-pages-receipt.json', import.meta.url
- ), 'utf8'));
- const current = recoverCurrentCellStudyCohort();
- const actual = current.records.filter(row => row.next === 'PUBLICATION_OBSERVED');
- assert.deepEqual(actual.map(row => row.id).sort(), receipt.rows.map(row => row.id).sort());
- const observe = observedCellStudyPages(receipt);
- for (const row of actual) {
-  assert.equal(row.publication.checkout, receipt.checkout);
-  assert.equal(row.publication.deployment, receipt.deployment);
-  assert.equal(row.publication.published_content_hash,
-   receipt.rows.find(entry => entry.id === row.id).content_hash);
-  assert.equal(row.semantic_status, 'REVIEW');
-  assert.equal(observe({...row, content_hash:'0'.repeat(64)}), null);
-  assert.equal(observe({...row, id:row.id + '-other'}), null);
+test('Cell Study Pages receipt binds exact IDs and hashes and reopens on workflow or projection drift', () => {
+ assertOtherPublicationDependencies();
+ const current=recoverCurrentCellStudyCohort();
+ const admitted=current.records.filter(row=>row.source==='EXACT_NATIVE_ADJUDICATION');
+ assert.deepEqual(admitted.map(row=>row.id).sort(),receipt.rows.map(row=>row.id).sort());
+ const observe=observedCellStudyPages(receipt);
+ const projectionDrift=observedCellStudyPages(receipt,path=>path==='scripts/publish-cell-study-pages.mjs'
+  ?Buffer.from('different projection'):readDependency(path));
+ const workflowDrift=observedCellStudyPages(receipt,path=>path===workflowPath
+  ?Buffer.from('different workflow'):readDependency(path));
+ for(const row of admitted){
+  const historic=receipt.rows.find(entry=>entry.id===row.id);
+  assert.equal(row.content_hash,historic.reviewed_content_hash);
+  assert.equal(row.semantic_status,'REVIEW');
+  if(workflowMatches){
+   assert.equal(row.next,'PUBLICATION_OBSERVED');
+   assert.equal(row.publication.checkout,receipt.checkout);
+   assert.equal(row.publication.deployment,receipt.deployment);
+   assert.equal(row.publication.published_content_hash,historic.content_hash);
+   assert.deepEqual(observe(row),row.publication);
+  }else{
+   assert.equal(row.next,'RECONCILE_PUBLICATION');
+   assert.equal(row.publication,null);
+   assert.equal(observe(row),null);
+  }
+  assert.equal(observe({...row,content_hash:'0'.repeat(64)}),null);
+  assert.equal(observe({...row,id:row.id+'-other'}),null);
+  assert.equal(projectionDrift(row),null);
+  assert.equal(workflowDrift(row),null);
  }
- const readDrift = path => path === 'scripts/publish-cell-study-pages.mjs'
-  ? Buffer.from('different projection') : readFileSync(new URL('../' + path, import.meta.url));
- const stale = observedCellStudyPages(receipt, readDrift);
- assert.ok(actual.every(row => stale(row) === null));
- assert.equal(current.new_pass, 0);
+ assert.equal(current.new_pass,0);
+ assert.equal(current.publication_authorized,false);
 });

@@ -27,21 +27,31 @@ const edits={
    'A mantiene 90 entregas correctas y las 75 moléculas desviadas de B también se desplazaron. No hay evidencia de un freno general.',
    'Las dos proteínas entran al retículo con normalidad. El desvío se manifiesta después de esa etapa.']]
 };
-const tests=[
- [/nivel de organización con otro/,/^Un órgano es una célula/],
- [/complejo que fabrica polipéptidos/,/^Ribosomas y membrana plasmática$/],
- [/destinadas a dos lugares/,/^Clasificar la carga/],
- [/seguimiento de descendientes/,/^I está sustentada.*II requiere/],
- [/función exclusiva del modelo P/,/^Membrana plasmática compartida y fotosíntesis en P$/],
- [/75 moléculas de B/,/^Se altera la clasificación de B/]
-];
-function visibleChoice(prompt,options){
- const rules=tests.filter(([match])=>match.test(prompt));
- assert.equal(rules.length,1);
- const matches=options.filter(s=>rules[0][1].test(s));
- assert.equal(matches.length,1);
- return options.indexOf(matches[0]);
+function inferReservedAnswer(prompt, options) {
+ const cases = [
+  [/ficha de teoría celular.*confunde un nivel de organización con otro/, /^Un órgano es una célula/, 'Un órgano está compuesto por tejidos; los tejidos contienen células.'],
+  [/complejo que fabrica polipéptidos.*límite que regula intercambio.*en ese orden/, /^Ribosomas y membrana plasmática$/, 'La traducción corresponde a ribosomas y el límite selectivo es la membrana.'],
+  [/fabrica proteínas.*una permanece en un compartimento interno y otra debe ser exportada.*después del procesamiento inicial/, /^Clasificar la carga/, 'Las proteínas ya se fabricaron; queda distinguir sus destinos.'],
+  [/cortes.*tomados al mismo tiempo, sin seguimiento de descendientes.*unidades delimitadas por membrana y con citoplasma propio/, /^I está sustentada.*II requiere/, 'La evidencia muestra composición en el corte; no hay observación temporal del linaje.'],
+  [/ficha P describe célula de hoja con pared y cloroplastos; Q describe epitelio animal con núcleo y mitocondrias.*estructura compartida y una función exclusiva del modelo P/, /^Membrana plasmática compartida y fotosíntesis en P$/, 'Ambas células tienen membrana; la fotosíntesis corresponde al modelo de hoja.'],
+ ];
+ const matched=cases.filter(([visible])=>visible.test(prompt));
+ const traffic=/se fabrican al mismo ritmo y entran normalmente al retículo\. En el control, (\d+) de cada (\d+) moléculas de cada proteína llegan a su destino correcto\. Tras un tratamiento, (\d+) de cada (\d+) de la proteína A llegan a su destino y solo (\d+) de la B lo hacen; se comprueba que (\d+) moléculas de B fueron enviadas a otro destino\./.exec(prompt);
+ assert.equal(matched.length+Number(Boolean(traffic)),1,'observaciones requeridas ausentes o ambiguas');
+ let [,answer,reason]=matched[0]??[];
+ if(traffic){
+  const [control,total,a,treatedTotal,b,diverted]=traffic.slice(1).map(Number);
+  assert.ok(total===treatedTotal&&control<=total&&a===control&&b<a&&a-b===diverted,'el desvío no explica la diferencia manteniendo A estable');
+  answer=/^Se altera la clasificación de B y parte de la carga se dirige a otro destino/;
+  reason='A mantiene '+a+' entregas; las '+diverted+' desviadas explican la diferencia '+control+' − '+b+' de B con fabricación y entrada conservadas.';
+ }
+ const answers=options.flatMap((option,index)=>answer.test(option)?[index]:[]);
+ assert.equal(answers.length,1,'la evidencia debe corresponder a una sola alternativa');
+ return {index:answers[0],reason};
 }
+
+export {inferReservedAnswer};
+
 export function reservedSix(base=focusTransfer()){
  assert.equal(digest(base.rows.map(q=>[q.id,digest(q)]).sort()),'596895d95305c6b6fe46b21c1e3d645189807450ca7df6a9c0801aac8d8096a3');
  return ['basico-002','basico-003','basico-004','intermedio-001','intermedio-005','avanzado-003'].map(suffix=>{
@@ -50,8 +60,8 @@ export function reservedSix(base=focusTransfer()){
   const next=edit?{...q,options:[...edit[0]],bankVersion:q.bankVersion+1,variationClass:'REPAIRED_CANDIDATE',
    optionExplanations:Object.fromEntries(edit[1].map((text,i)=>[i,text+' '+q.explanation]))}:structuredClone(q);
   assert.ok(next.candidateOnly&&next.bankRole==='simulacro'&&next.semantic_status==='REVIEW');
-  assert.equal(visibleChoice(next.prompt,next.options),next.correct);
-  assert.equal(visibleChoice(next.prompt,next.options.toReversed()),3-next.correct);
+  assert.equal(inferReservedAnswer(next.prompt,next.options).index,next.correct);
+  assert.equal(inferReservedAnswer(next.prompt,next.options.toReversed()).index,3-next.correct);
   assert.equal(new Set(next.options.map((_,i)=>distinctOptionFeedback(next,i)).filter(x=>x.trim())).size,3);
   if(edit){
    const lengths=next.options.map(x=>x.length);
@@ -75,6 +85,8 @@ export function reviewReserved({base,cohort,h,checkout,hits,comparisons}){
  assert.equal(comparisons,6*(2*639-5));
  assert.deepEqual(cohort,reservedSix(base));
  const records=cohort.map(q=>{
+  const oracle=inferReservedAnswer(q.prompt,q.options);
+  assert.equal(oracle.index,q.correct);
   const [objective,contrast]=contrasts[q.id.slice('adm-simulacro-celula-'.length)];
   assert.equal(q.objective,objective);
   const previous=base.rows.find(x=>x.id===q.id);
@@ -84,6 +96,7 @@ export function reviewReserved({base,cohort,h,checkout,hits,comparisons}){
   const affected=hits.filter(hit=>hit.id===q.id||hit.peer===q.id);
   return {id:q.id,objective,level:q.level,contrast,content_hash:digest(q),previous_hash:digest(previous),
    changed:digest(previous)!==digest(q),paths:observed.paths,signals:affected,
+   oracle:{status:'VISIBLE_DECISION_VERIFIED',reason:oracle.reason},
    next:affected.length?'REVIEW_IDENTITY':'REVIEW_NATIVE_EXAM',semantic_status:'REVIEW',new_pass:0};
  });
  return {records,comparisons,new_pass:0,full_exam_enabled:false,publication_authorized:false};
