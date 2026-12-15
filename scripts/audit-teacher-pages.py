@@ -85,6 +85,32 @@ with sync_playwright() as p:
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
                 assert len(set(ids)) == count and not all_ids.intersection(ids)
                 all_ids.update(ids)
+                # H/E per-ID in the actual review artifact: reuse the existing browser,
+                # render all candidate choices, compare exact feedback and disabled state.
+                # This is a review surface, not the certified student Study selector.
+                if scope in ('Fracciones', 'Porcentajes'):
+                    result = page.evaluate("""async ids => {
+                      const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
+                      const rows=new Map(b.rows.map(q=>[q.id,q]));
+                      const select=document.getElementById('item-id'), retry=document.getElementById('retry');
+                      let paths=0;
+                      for(const id of ids){
+                        const q=rows.get(id); if(!q?.candidate_only) throw Error('candidate state '+id);
+                        select.value=id; select.dispatchEvent(new Event('change'));
+                        for(let i=0;i<4;i++){
+                          retry.click();
+                          const buttons=[...document.querySelectorAll('#answers button')];
+                          if(buttons.length!==4||buttons.some((b,j)=>b.textContent!==String.fromCharCode(65+j)+'. '+q.options[j]))throw Error('options '+id);
+                          buttons[i].click();
+                          const expected=(i===q.correct?'Correcto. ':'Incorrecto. ')+q.optionExplanations[i];
+                          if(document.getElementById('feedback').textContent!==expected||!buttons.every(b=>b.disabled)||buttons[i].getAttribute('aria-pressed')!=='true')throw Error('feedback '+id+' '+i);
+                          paths++;
+                        }
+                      }
+                      return {ids:ids.length,paths};
+                    }""", ids)
+                    assert result == {'ids': 50, 'paths': 200}
+                    print('ADM_ARITHMETIC_REVIEW_H ' + json.dumps({'scope':scope,'level':level,**result,'semantic_pass':0}, ensure_ascii=False))
                 selector.select_option(ids[-1])
                 expect(page.locator('#identity')).to_contain_text(f'{count} de {count} · {ids[-1]}')
                 expect(page.locator('#answers button')).to_have_count(4)
