@@ -54,3 +54,62 @@ test('macro rejects duplicated ID, unsupported promotion and invalid form count'
  assert.throws(()=>macroCoverage([{...e,semantic_status:'PASS_SEMANTIC'}],[]));
  assert.throws(()=>macroCoverage([e],[{level:'basico',forms:2,distinctQuestions:120}]));
 });
+
+
+// DEP-04: exercise the real 18-row ledger, without rerunning its oracle.
+import {readFileSync} from 'node:fs';
+import {BANK} from '../data/questionBank.js';
+import {checkDependencies} from '../qa/certification/check-provenance.mjs';
+import {reviewNumericReceiptSources,projectDossiers} from '../qa/certification/adjudication-current.mjs';
+import {simBatches} from '../qa/certification/production-batches.mjs';
+const nativeReceiptRows=()=>JSON.parse(readFileSync(new URL('../qa/certification/verified-checks.json',import.meta.url))).receipts;
+const numericNativeFixture=()=>{
+ const receipts=nativeReceiptRows(),ids=new Set(receipts.map(r=>r.id));
+ const bank=BANK.filter(q=>ids.has(q.id)),dependencies=checkDependencies();
+ assert.equal(bank.length,receipts.length);
+ const index=buildIndex(bank,auditIdentities(bank),receipts,dependencies);
+ return {receipts,bank,dependencies,index};
+};
+test('STEM-05 exact historical source review preserves the 18 numeric subchecks, never new semantic acceptance',()=>{
+ const {receipts,index}=numericNativeFixture();
+ const reviewed=reviewNumericReceiptSources(index,receipts);
+ assert.equal(reviewed.counts.reuse_checks,18);
+ assert.equal(reviewed.native_numeric_source_review.counts.PRESERVE_LEGACY_PARTIAL_B,18);
+ assert.deepEqual(reviewed.entries,index.entries);
+ assert.equal(reviewed.counts.semantic_pass,0);
+ assert.equal(reviewed.native_numeric_source_review.reuse_authorized,false);
+ assert.equal(reviewed.native_numeric_source_review.dispatch_authorized,false);
+});
+test('STEM-05 forged successful-looking source is isolated by ID in the real native dossier and batch consumers',()=>{
+ const {receipts,bank,dependencies}=numericNativeFixture(),id=receipts[0].id;
+ const altered=receipts.map(r=>r.id===id?{...r,run_id:r.run_id+1}:r);
+ const index=buildIndex(bank,auditIdentities(bank),altered,dependencies);
+ assert.equal(index.counts.reuse_checks,18,'historical shape check alone is insufficient');
+ const reviewed=reviewNumericReceiptSources(index,altered);
+ assert.equal(reviewed.counts.reuse_checks,17);
+ assert.equal(reviewed.counts.revalidate_checks,1);
+ assert.equal(reviewed.native_numeric_source_review.counts.REVIEW_UNAUTHENTICATED_SOURCE,1);
+ assert.equal(reviewed.entries.find(e=>e.id===id).technical_check,'REVALIDATE_CHECK');
+ assert.ok(reviewed.entries.find(e=>e.id===id).reasons.includes('RECEIPT_SOURCE_UNREVIEWED'));
+ assert.deepEqual(reviewed.entries.filter(e=>e.id!==id),index.entries.filter(e=>e.id!==id));
+ const dossiers=projectDossiers(reviewed,bank,altered,dependencies);
+ assert.deepEqual(dossiers.records.find(r=>r.id===id).stale_criteria,['B']);
+ const batches=simBatches(reviewed,dossiers,bank);
+ assert.equal(batches.unique_ids,18);assert.equal(batches.new_pass,0);
+ const task=batches.batches.find(b=>b.items.some(q=>q.id===id));
+ assert.ok(['REVALIDATE','RESOLVE_BLOCKERS','REPAIR'].includes(task.stage));
+ assert.notEqual(task.stage,'SUBMIT_NATIVE_ADJUDICATION');
+});
+test('STEM-05 reviewed source does not erase current dependency drift or a changed receipt',()=>{
+ const {receipts,bank}=numericNativeFixture();
+ const index=buildIndex(bank,auditIdentities(bank),receipts,digest('different dependencies'));
+ const reviewed=reviewNumericReceiptSources(index,receipts);
+ assert.equal(reviewed.counts.reuse_checks,0);
+ assert.equal(reviewed.counts.revalidate_checks,18);
+ assert.equal(reviewed.native_numeric_source_review.counts.REVIEW_CURRENT_IMPACT,18);
+ const altered=receipts.map((r,i)=>i===0?{...r,content_hash:'f'.repeat(64)}:r);
+ const x=reviewNumericReceiptSources(index,altered);
+ assert.equal(x.native_numeric_source_review.counts.REVIEW_UNAUTHENTICATED_SOURCE,1);
+ assert.equal(x.counts.revalidate_checks,18);
+ assert.throws(()=>reviewNumericReceiptSources(index,[...receipts,receipts[0]]),/Duplicate/);
+});
