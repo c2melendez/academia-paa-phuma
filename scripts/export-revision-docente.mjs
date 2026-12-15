@@ -261,6 +261,23 @@ export function projectProportionsStudy(original,segment=readNativeAdmissionSegm
  for(const level of ['basico','intermedio','avanzado'])assert.equal(study.filter(q=>q.level===level).length,50);
  return study;
 }
+export function projectProportionsStudySources(bankSource,uiSource){
+ const once=(s,a,b)=>{assert.equal(s.split(a).length,2,'Proporciones Study projection source drift '+a);return s.replace(a,()=>b);};
+ const entry='export function nextStudy({area,topic,subtopic,level,history=[]}){';
+ const oldPool='const pool=APPROVED_PROPORTIONS.filter(q=>q.level===level),used=new Set(history),remaining=pool.filter(q=>!used.has(q.id)),counts=new Map();';
+ let bank=once(bankSource,'import {APPROVED_PROPORTIONS} from "./approvedProportions.js";','import {APPROVED_PROPORTIONS,PROPORTIONS_STUDY} from "./approvedProportions.js";');
+ bank=once(bank,oldPool,'const pool=PROPORTIONS_STUDY.filter(q=>q.level===level),used=new Set(history),remaining=proportionsStudyAvailability({area,topic,subtopic,level},history),counts=new Map();');
+ bank=once(bank,entry,'export function proportionsStudyAvailability({area,topic,subtopic,level},history=[]){\n if(area!=="matematicas"||topic!=="Aritmética"||subtopic!=="Proporciones")return null;\n const used=new Set(history);return PROPORTIONS_STUDY.filter(q=>q.level===level&&!used.has(q.id));\n}\n'+entry);
+ // Preserve the anchors consumed later by publishCellStudyPages. Both scopes
+ // use their actual remaining inventory, not the shared legacy BANK count.
+ let ui=once(uiSource,'nextStudy,validateBank','nextStudy,validateBank,proportionsStudyAvailability');
+ ui=once(ui,'function studySetup(){','function studySetup(){const proportionsAvailable=proportionsStudyAvailability(study,state.studySeen);');
+ const hint='📚 ${count} preguntas disponibles para esta combinación. Las no contestadas tendrán prioridad.';
+ ui=once(ui,'<div class="hint">'+hint+'</div>','<div class="hint">${proportionsAvailable!==null ? (proportionsAvailable.length===1 ? "📚 1 pregunta inédita de Proporciones disponible." : proportionsAvailable.length ? `📚 ${proportionsAvailable.length} preguntas inéditas de Proporciones disponibles.` : "No hay más preguntas inéditas de Proporciones disponibles en este nivel.") : `'+hint+'`}</div>');
+ ui=once(ui,'data-action="start-study" ${count===0?\'disabled\':\'\'}','data-action="start-study" ${(proportionsAvailable?.length??count)===0?\'disabled\':\'\'}');
+ return {bank,ui};
+}
+
 export function prepareArithmeticTeacherBundle(study=projectProportionsStudy(prepareProportions().records.map(r=>r.live))){
  const existing=preparePublicTeacherBundle();
  const project=(q,candidate_only=false)=>({id:q.id,hash:digest(q),subtopic:q.subtopic,role:'estudio',level:q.level,objective:q.objective??q.familyId??q.subtopic,prompt:q.prompt,options:q.options,correct:q.correct,explanation:q.explanation,optionExplanations:q.optionExplanations??{},review_status:'REVIEW_DOCENTE',...(candidate_only?{candidate_only:true}:{})});
