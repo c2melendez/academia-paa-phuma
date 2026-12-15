@@ -50,7 +50,13 @@ test('batch: 300 existing review-only arithmetic rows and three exact Study repl
 import {readFileSync} from 'node:fs';
 test('PR-07 Pages projection displays remaining dedicated Study items and preserves Cell projection anchors',async()=>{
  const original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
- const ui=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+ const rawUI=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+ // R128/Proporciones insert this guard in dist, not src. Reproduce only
+ // that upstream transformation here; the existing Pages browser audit
+ // below the real build exercises the composed artifact.
+ const upstream='study.q=pick.question;study.recycled=pick.recycled;';
+ assert.equal(rawUI.split(upstream).length,2);
+ const ui=rawUI.replace(upstream,()=> 'if(pick.exhausted)alert("Completaste los 50 reactivos inéditos de "+study.subtopic+" de este nivel. No se reutilizarán automáticamente.");'+upstream);
  const bank='import {APPROVED_PROPORTIONS} from "./approvedProportions.js";\nexport function nextStudy({area,topic,subtopic,level,history=[]}){\n const pool=APPROVED_PROPORTIONS.filter(q=>q.level===level),used=new Set(history),remaining=pool.filter(q=>!used.has(q.id)),counts=new Map();\n return {remaining:remaining.length};\n}\n';
  const result=projectProportionsStudySources(bank,ui);
  assert.equal(result.bank.split('export function nextStudy({area,topic,subtopic,level,history=[]}){').length,2);
