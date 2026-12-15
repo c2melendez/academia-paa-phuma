@@ -117,13 +117,13 @@ test('R207 inverse price distractors use only the given payment and rate',()=>{
 test('R207: seven families use interpretable arithmetic errors, not arbitrary offsets or hidden totals',()=>{
  const fmt=v=>String(Number(v.toFixed(4)));
  const rules={
- 'r207-parte':q=>{const [total]=q.prompt.match(/\\d+/g).map(Number);return [[total/100,'Calculaste solo el 1%']];},
- 'r207-tasa':q=>{const [total,part]=q.prompt.match(/\\d+/g).map(Number);return [[100*part/(total-part),'Usaste como base los formularios no enviados']];},
- 'r207-complemento':q=>{const [total,p]=q.prompt.match(/\\d+/g).map(Number);return [[total-p,'Restaste la tasa']];},
- 'r207-total-inverso':q=>{const [part,p]=q.prompt.match(/\\d+/g).map(Number);return [[part*(1+p/100),'Aumentaste la parte conocida'],[part*(1-p/100),'Descontaste esa tasa de la parte conocida']];},
- 'r207-puntos-porcentuales':q=>{const [old,now]=q.prompt.match(/\\d+/g).map(Number);return [[100*(now-old)/old,'Calculaste el aumento relativo']];},
- 'r207-variacion-relativa':q=>{const [old,now]=q.prompt.match(/\\d+/g).map(Number);return [[100*(now-old)/now,'Usaste la producción final']];},
- 'r207-recuperacion':q=>{const [base,loss,after]=q.prompt.match(/\\d+/g).map(Number);const key=100*(base-after)/after,excluded=[key,loss,key+100];if(!excluded.includes(base-after))return [[base-after,'Diste la cantidad de unidades perdidas']];const retained=100*after/base;return excluded.includes(retained)?[[base,'Usaste la cantidad inicial de unidades']]:[[retained,'Calculaste el porcentaje que quedó']];}
+ 'r207-parte':q=>{const [total]=q.prompt.match(/\d+/g).map(Number);return [[total/100,'Calculaste solo el 1%']];},
+ 'r207-tasa':q=>{const [total,part]=q.prompt.match(/\d+/g).map(Number);return [[100*part/(total-part),'Usaste como base los formularios no enviados']];},
+ 'r207-complemento':q=>{const [total,p]=q.prompt.match(/\d+/g).map(Number);return [[total-p,'Restaste la tasa']];},
+ 'r207-total-inverso':q=>{const [part,p]=q.prompt.match(/\d+/g).map(Number);return [[part*(1+p/100),'Aumentaste la parte conocida'],[part*(1-p/100),'Descontaste esa tasa de la parte conocida']];},
+ 'r207-puntos-porcentuales':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/old,'Calculaste el aumento relativo']];},
+ 'r207-variacion-relativa':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/now,'Usaste la producción final']];},
+ 'r207-recuperacion':q=>{const [base,loss,after]=q.prompt.match(/\d+/g).map(Number);const key=100*(base-after)/after,excluded=[key,loss,key+100];if(!excluded.includes(base-after))return [[base-after,'Diste la cantidad de unidades perdidas']];const retained=100*after/base;return excluded.includes(retained)?[[base,'Usaste la cantidad inicial de unidades']]:[[retained,'Calculaste el porcentaje que quedó']];}
  };
  let count=0;
  for(const q of cohort){const rule=rules[q.familyId];if(!rule)continue;count++;assert.equal(checkPercentage(q).option_index,q.correct);

@@ -55,6 +55,62 @@ def audit_cell_study(page, base):
     return sum(map(len, expected.values()))
 
 
+
+def audit_pr07_successors(browser, base):
+    # Current live Study pool only, never the private exam or review surface.
+    page = browser.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('dialog', lambda dialog: dialog.accept())
+    try:
+        page.goto(base)
+        rows = page.evaluate("""async () => {
+          const {PROPORTIONS_STUDY, APPROVED_PROPORTIONS}=await import('./data/approvedProportions.js');
+          const {distinctOptionFeedback}=await import('./src/feedback.js');
+          const previous=new Set(APPROVED_PROPORTIONS.map(q=>q.id));
+          return PROPORTIONS_STUDY.filter(q=>!previous.has(q.id)).map(q=>({
+            q, history:PROPORTIONS_STUDY.filter(x=>x.level===q.level&&x.id!==q.id).map(x=>x.id),
+            details:q.options.map((_,i)=>distinctOptionFeedback(q,i))
+          }));
+        }""")
+        assert len(rows) == 3 and len({row['q']['level'] for row in rows}) == 3
+        for row in rows:
+            q = row['q']
+            assert len(row['history']) == 49
+            for i in range(4):
+                page.goto(base)
+                page.evaluate("ids=>localStorage.setItem('academia-paa-phuma-v1',JSON.stringify({studySeen:ids}))", row['history'])
+                page.reload()
+                page.locator('button[data-action=study]').first.click()
+                page.locator('#s-area').select_option('matematicas')
+                page.locator('#s-topic').select_option('Aritmética')
+                page.locator('#s-subtopic').select_option('Proporciones')
+                page.locator('#s-level').select_option(q['level'])
+                page.locator('button[data-action=start-study]').click()
+                expect(page.locator('.question-panel h2')).to_have_text(q['prompt'])
+                expect(page.locator('#study-feedback')).to_have_count(0)
+                options = page.locator('.question-panel button[data-action=answer]')
+                expect(options).to_have_count(4)
+                options.nth(i).press('Enter')
+                feedback = page.locator('#study-feedback')
+                expect(feedback).to_be_focused()
+                expect(feedback).to_contain_text('¡Correcto!' if i == q['correct'] else 'Revisa tu respuesta')
+                expect(feedback).to_contain_text(q['explanation'])
+                if i != q['correct']:
+                    assert row['details'][i], q['id']
+                    expect(feedback).to_contain_text(row['details'][i])
+                assert all(options.nth(k).is_disabled() for k in range(4))
+                page.locator('button[data-action=next-study]').click()
+                expect(page.locator('.question-panel h2')).to_have_count(0)
+                seen = page.evaluate("JSON.parse(localStorage.getItem('academia-paa-phuma-v1')).studySeen")
+                assert len(seen) == 50 and q['id'] in seen and set(row['history']).issubset(seen)
+            print('ADM_PR07_STUDY_H ' + json.dumps({'id': q['id'], 'level': q['level'], 'paths': 4, 'semantic_pass': 0}))
+        assert not errors, errors
+        return len(rows) * 4
+    finally:
+        page.close()
+
+
 base = 'http://127.0.0.1:8766/'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("ADM_CHROMIUM_EXECUTABLE"))
@@ -164,6 +220,8 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
+    pr07_paths = audit_pr07_successors(browser, base)
+    assert pr07_paths == 12
     cell_study_paths = audit_cell_study(page, base)
     page.goto(base + 'src/revision-docente.html')
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'
