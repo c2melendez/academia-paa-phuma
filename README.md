@@ -12,8 +12,9 @@ npm run build
 
 ## Publicación
 
-- **GitHub Actions**: `.github/workflows/deploy.yml` valida el banco y compila tras cada actualización. No despliega a Pages por limitaciones de permisos en este repositorio.
-- **Render (publicado)**: https://academia-paa-phuma.onrender.com . Static Site vinculado a `main`, comando `npm test && npm run build`, publicación `dist` con despliegue automático.
+- **Aplicación publicada en GitHub Pages:** https://c2melendez.github.io/academia-paa-phuma/
+- [Validación de GitHub Actions](.github/workflows/deploy.yml) comprueba el banco y la compilación.
+- El [workflow de Pages](.github/workflows/pages-docente.yml) publica la revisión de `main` con CI exitosa para ese SHA. El [marcador de revisión](https://c2melendez.github.io/academia-paa-phuma/revision-docente.txt) identifica el SHA servido.
 
 ## Características
 
@@ -127,7 +128,40 @@ El historial local conserva los valores, umbrales y resultado de los ocho modelo
 La práctica de examen compartida queda identificada explícitamente como provisional. El acceso al Simulacro contractual aparece deshabilitado hasta implementar y demostrar el banco exclusivo y su selector; la práctica anterior y su historial se conservan. No se cuentan intentos legados como formas contractuales.
 
 
-### Operaciones — banco exclusivo candidato
-24 reactivos reservados (8 por nivel, 2 por objetivo OP-01–04), fuera del BANK compartido. Oráculo independiente de estímulo visible y control de cuotas e identidad local; revisión semántica, comparación bilateral, selector y publicación contractual pendientes. No computar candidatos como PASS.
+## Continuidad ADM — cierres y siguientes subtemas
 
-El selector contractual reserva cinco formas por nivel y exige huellas de admisión exactas, roles exclusivos y cuotas por estrato. La prueba de Operaciones usa 24 candidatos reales y 1.776 fixtures explícitos solo para verificar el algoritmo; no acredita capacidad del banco ni publica los candidatos. El build elimina el archivo candidato del directorio público hasta su admisión. La UI contractual permanece deshabilitada.
+### Operaciones y Célula: preservar los cierres integrados
+
+**Hay dos subtemas con cierre curricular C09 integrado: Operaciones y Célula.** La [continuidad nativa de Play](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/rdg/continuity-v231.json) conserva sus selecciones, decisiones por identidad y recibos bilaterales. Los recuentos siguientes resumen esos expedientes; no conceden nuevas admisiones ni sustituyen su comprobación.
+
+| Subtema | Alcance | Juegos Play | Estudio PAA | Simulacro exclusivo PAA | C09 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Operaciones | MAT-ARIT-01 | 450 | 150 | 24 | PASS |
+| Célula | NATURALES-01 | 450 | 150 | 18 | PASS |
+
+- **Operaciones:** mantener la selección histórica de 450 Juegos y la revisión bilateral de Repaso R5. Estudio conserva 105 identidades y 45 sucesores, para un total activo de 150; Simulacro conserva 24 admisiones. Consultar los recibos nativos de [Estudio](qa/certification/evidence/ADM-MAT-ARIT-01-estudio-native-admissions.json) y [Simulacro](qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json), junto con `c09_integral_receipt` de Play. Las referencias anteriores a los 24 exclusivos como un banco meramente candidato quedan superadas por estos recibos.
+- **Célula:** los [PR #269](https://github.com/c2melendez/academia-paa-phuma/pull/269) y [#270](https://github.com/c2melendez/academia-paa-phuma/pull/270) integraron las **146 nuevas adjudicaciones de Estudio y seis de Simulacro**. Sumadas a las cuatro y doce previas, respectivamente, completan 150 y 18. Recuperar la [adjudicación por ID y huella](qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json), su [recibo E1 de Pages](qa/certification/evidence/ADM-NATURALES-01-c09-pages-e1.json) y el [lector C09](qa/certification/cell-c09-adjudication.mjs). El estado histórico `PENDING_PAGES` del primer recibo se resuelve mediante el E1 posterior; no se reescribe ni se interpreta aisladamente como trabajo pendiente.
+
+**Continuidad entre sesiones:** recuperar estos cierres antes de producir, adjudicar o planear CI. No volver a generar posiciones ocupadas, readjudicar los 146 + seis ni reiniciar P0/P1/P2 por un cambio de sesión, un cursor antiguo, una etiqueta histórica o un resumen macro que todavía no incluya la proyección final de Pages. Reabrir únicamente cuando exista evidencia material de un defecto, una identidad cambiada o una dependencia incompatible; registrar la causa y revalidar los IDs, criterios y consumidores afectados. Mantener los demás PASS, selecciones y testigos históricos.
+
+### Publicación, revisión docente y capacidad global
+
+El cierre curricular y su expediente se conservan mientras se concilia cualquier diferencia de publicación. Antes de informar o repetir una acción, consultar CI, el workflow de Pages y [`revision-docente.txt`](https://c2melendez.github.io/academia-paa-phuma/revision-docente.txt) del SHA exacto; comprobar también los módulos servidos.
+
+En Célula, la incorporación física de los seis reservados y su entrada en `EXCLUSIVE_ADMISSIONS` ocurrieron en etapas distintas. Comprobar ambos conjuntos por ID y filtrar Operaciones y Célula: el estado consolidado de estos dos subtemas contiene **42 exclusivos y 42 admisiones** (Operaciones 24 + Célula 18). Si el artefacto servido conserva, dentro de esos dos subtemas, 42 exclusivos y 36 admisiones (Célula 12), resolver solamente la publicación de las seis admisiones ya adjudicadas. Si ya contiene las 42 admisiones y satisface CI/Pages/marcador, dar por conciliado ese pendiente; no conservarlo por un informe anterior ni reabrir C09. Estudio Célula se verifica en `data/cellStudyPublished.js`: 150 identidades, 50 por nivel.
+
+La conciliación macro debe consumir los recibos y la proyección final: el resumen generado antes de esa proyección puede conservar 300 admisiones históricas de Estudio y 36 exclusivos sin reflejar todavía Célula completa. Esa omisión del resumen no revoca los expedientes. El contador de cierre no incluye como subtemas nuevos las sustituciones, la corrección del resumen ni una nueva publicación del mismo contenido.
+
+La revisión docente permanece `PENDING` y la evidencia empírica `NOT_RUN` en los recibos de estos cierres; se gestionan por separado. El Simulacro completo continúa condicionado por [ADM-SIM-EXAM-001](qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json): 1.800 exclusivos admitidos y cinco formas reales por nivel. Los fixtures de las pruebas no cubren ese déficit. Esta nota de continuidad no activa ADM v2.1 ni modifica esas condiciones.
+
+### Siguientes frentes según elegibilidad
+
+1. **Idea principal:** la continuidad de Play la sitúa en P1 y `RDG_READY`; recuperar el banco trabajado, adjudicarlo y fijar su selección P2. No contar esa elegibilidad como cierre.
+2. **Proporciones:** preservar los 150 de Estudio ya admitidos y publicados. Recuperar el [PR #230](https://github.com/c2melendez/academia-paa-phuma/pull/230); completar los 24 exclusivos de Simulacro (ocho por nivel), PC/PF bidireccional y G-REPASO, incluida la correspondencia de PR-07 — condiciones de compra y unidades entregadas frente a cobradas. No convertir los reactivos compartidos del examen legado en exclusivos.
+3. **Fracciones y Porcentajes:** recuperar la integración de [Play #426](https://github.com/c2melendez/desafio-gramatical/pull/426). Sus 100 candidatos en `REVIEW` conservan esa condición hasta completar sus criterios y admisiones; CI verde por sí sola no concede PASS.
+4. **Lectura crítica y Genética:** continuar cuando su alcance sea elegible y esté libre de otro escritor. Recuperar [PAA #253](https://github.com/c2melendez/academia-paa-phuma/pull/253), su observación de compatibilidad [#254](https://github.com/c2melendez/academia-paa-phuma/pull/254) y [#43](https://github.com/c2melendez/academia-paa-phuma/pull/43), respectivamente, junto con sus contrapartes Play. Resolver los pendientes de integración y evidencia existentes antes de duplicar lotes o auditorías.
+
+Idea principal y Proporciones forman la primera ola de cierres; Play puede avanzar la primera y PAA la segunda en paralelo. La integración de Fracciones/Porcentajes prepara la siguiente ola. Este orden se ajusta a la elegibilidad y al trabajo ya disponible. Usar la continuidad nativa vigente, PR, revisiones y evidencia del SHA pertinente para decidir el siguiente alcance; reutilizar comprobaciones compatibles y ejecutar únicamente los controles necesarios por impacto y los gates aplicables.
+
+## Corte de decisiones 2026-12-14
+[Registro local del corte](docs/CORTE_STEM_2026-12-14.md) · [ADM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_ADM.md) y [STEM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md). Publicación exclusivamente en GitHub Pages. Las versiones consolidadas son candidatas hasta migración verificada; los cierres vigentes se conservan por impacto, no por SHA.
