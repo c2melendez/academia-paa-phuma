@@ -17,7 +17,8 @@ import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
 import {projectOperationsExamReview} from '../qa/certification/operations-exam-review.mjs';
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
-import {observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
+import {observeNativeSegmentsIsolated,reconcileProportionsStudyPages} from '../qa/certification/native-admission-segment-current.mjs';
+import {projectProportionsStudy} from './export-revision-docente.mjs';
 import {recoverCurrentCellStudyCohort} from '../qa/certification/cell-study-cohort-recovery.mjs';
 const checkoutNow=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const checkout=checkoutNow();
@@ -101,6 +102,18 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
  continuity.published_native_admissions={authority:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',inventory:liveBank.length,activated:published.activated+proportions.activated,semantic_pass:published.semantic_pass+proportions.semantic_pass,records:all,by_scope:{Operaciones:published.semantic_pass,Proporciones:proportions.semantic_pass}};
  if(existsSync(new URL('../dist/data/contractualPublished.js',import.meta.url))){
   const build=await import('../dist/data/contractualPublished.js');
+  // The current dedicated Study selector is a separate role projection, not
+  // three extra admissions in the legacy bank. Keep this scope isolated.
+  try{
+   const {APPROVED_PROPORTIONS}=await import('../dist/data/approvedProportions.js');
+   const study=projectProportionsStudy(APPROVED_PROPORTIONS);
+   continuity.proportions_study_publication=reconcileProportionsStudyPages({original:APPROVED_PROPORTIONS,study,historical:proportions,legacyBank:liveBank,exclusiveBank:build.EXCLUSIVE_BANK});
+   const {records,admissions,...summary}=continuity.proportions_study_publication;
+   console.log('ADM_PROPORTIONS_STUDY_E1 '+JSON.stringify(summary));
+  }catch(error){
+   continuity.proportions_study_publication={authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILIATION',status:'UNKNOWN',semantic_pass:null,reason:String(error.message),new_pass:0};
+   console.log('ADM_PROPORTIONS_STUDY_E1_HELD '+JSON.stringify(continuity.proportions_study_publication));
+  }
   const {observeCurrentCellPublication}=await import('./publish-cell-exclusive.mjs');
   continuity.exclusive_cell_publication=observeCurrentCellPublication(build);
   const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-')),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
