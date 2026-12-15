@@ -55,6 +55,62 @@ def audit_cell_study(page, base):
     return sum(map(len, expected.values()))
 
 
+
+def audit_pr07_successors(browser, base):
+    # Current live Study pool only, never the private exam or review surface.
+    page = browser.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('dialog', lambda dialog: dialog.accept())
+    try:
+        page.goto(base)
+        rows = page.evaluate("""async () => {
+          const {PROPORTIONS_STUDY, APPROVED_PROPORTIONS}=await import('./data/approvedProportions.js');
+          const {distinctOptionFeedback}=await import('./src/feedback.js');
+          const previous=new Set(APPROVED_PROPORTIONS.map(q=>q.id));
+          return PROPORTIONS_STUDY.filter(q=>!previous.has(q.id)).map(q=>({
+            q, history:PROPORTIONS_STUDY.filter(x=>x.level===q.level&&x.id!==q.id).map(x=>x.id),
+            details:q.options.map((_,i)=>distinctOptionFeedback(q,i))
+          }));
+        }""")
+        assert len(rows) == 3 and len({row['q']['level'] for row in rows}) == 3
+        for row in rows:
+            q = row['q']
+            assert len(row['history']) == 49
+            for i in range(4):
+                page.goto(base)
+                page.evaluate("ids=>localStorage.setItem('academia-paa-phuma-v1',JSON.stringify({studySeen:ids}))", row['history'])
+                page.reload()
+                page.locator('button[data-action=study]').first.click()
+                page.locator('#s-area').select_option('matematicas')
+                page.locator('#s-topic').select_option('Aritmética')
+                page.locator('#s-subtopic').select_option('Proporciones')
+                page.locator('#s-level').select_option(q['level'])
+                page.locator('button[data-action=start-study]').click()
+                expect(page.locator('.question-panel h2')).to_have_text(q['prompt'])
+                expect(page.locator('#study-feedback')).to_have_count(0)
+                options = page.locator('.question-panel button[data-action=answer]')
+                expect(options).to_have_count(4)
+                options.nth(i).press('Enter')
+                feedback = page.locator('#study-feedback')
+                expect(feedback).to_be_focused()
+                expect(feedback).to_contain_text('¡Correcto!' if i == q['correct'] else 'Revisa tu respuesta')
+                expect(feedback).to_contain_text(q['explanation'])
+                if i != q['correct']:
+                    assert row['details'][i], q['id']
+                    expect(feedback).to_contain_text(row['details'][i])
+                assert all(options.nth(k).is_disabled() for k in range(4))
+                page.locator('button[data-action=next-study]').click()
+                expect(page.locator('.question-panel h2')).to_have_count(0)
+                seen = page.evaluate("JSON.parse(localStorage.getItem('academia-paa-phuma-v1')).studySeen")
+                assert len(seen) == 50 and q['id'] in seen and set(row['history']).issubset(seen)
+            print('ADM_PR07_STUDY_H ' + json.dumps({'id': q['id'], 'level': q['level'], 'paths': 4, 'semantic_pass': 0}))
+        assert not errors, errors
+        return len(rows) * 4
+    finally:
+        page.close()
+
+
 base = 'http://127.0.0.1:8766/'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("ADM_CHROMIUM_EXECUTABLE"))
@@ -85,6 +141,32 @@ with sync_playwright() as p:
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
                 assert len(set(ids)) == count and not all_ids.intersection(ids)
                 all_ids.update(ids)
+                # H/E per-ID in the actual review artifact: reuse the existing browser,
+                # render all candidate choices, compare exact feedback and disabled state.
+                # This is a review surface, not the certified student Study selector.
+                if scope in ('Fracciones', 'Porcentajes'):
+                    result = page.evaluate("""async ids => {
+                      const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
+                      const rows=new Map(b.rows.map(q=>[q.id,q]));
+                      const select=document.getElementById('item-id'), retry=document.getElementById('retry');
+                      let paths=0;
+                      for(const id of ids){
+                        const q=rows.get(id); if(!q?.candidate_only) throw Error('candidate state '+id);
+                        select.value=id; select.dispatchEvent(new Event('change'));
+                        for(let i=0;i<4;i++){
+                          retry.click();
+                          const buttons=[...document.querySelectorAll('#answers button')];
+                          if(buttons.length!==4||buttons.some((b,j)=>b.textContent!==String.fromCharCode(65+j)+'. '+q.options[j]))throw Error('options '+id);
+                          buttons[i].click();
+                          const expected=(i===q.correct?'Correcto. ':'Incorrecto. ')+q.optionExplanations[i];
+                          if(document.getElementById('feedback').textContent!==expected||!buttons.every(b=>b.disabled)||buttons[i].getAttribute('aria-pressed')!=='true')throw Error('feedback '+id+' '+i);
+                          paths++;
+                        }
+                      }
+                      return {ids:ids.length,paths};
+                    }""", ids)
+                    assert result == {'ids': 50, 'paths': 200}
+                    print('ADM_ARITHMETIC_REVIEW_H ' + json.dumps({'scope':scope,'level':level,**result,'semantic_pass':0}, ensure_ascii=False))
                 selector.select_option(ids[-1])
                 expect(page.locator('#identity')).to_contain_text(f'{count} de {count} · {ids[-1]}')
                 expect(page.locator('#answers button')).to_have_count(4)
@@ -138,6 +220,8 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
+    pr07_paths = audit_pr07_successors(browser, base)
+    assert pr07_paths == 12
     cell_study_paths = audit_cell_study(page, base)
     page.goto(base + 'src/revision-docente.html')
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'

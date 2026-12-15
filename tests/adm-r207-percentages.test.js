@@ -112,3 +112,23 @@ test('R207 inverse price distractors use only the given payment and rate',()=>{
   assert.equal(checkPercentage(q).option_index,q.correct);
  }
 });
+
+// R207 C/E: the changed misconception is derived only from the visible quantities.
+test('R207: seven families use interpretable arithmetic errors, not arbitrary offsets or hidden totals',()=>{
+ const fmt=v=>String(Number(v.toFixed(4)));
+ const rules={
+ 'r207-parte':q=>{const [total]=q.prompt.match(/\d+/g).map(Number);return [[total/100,'Calculaste solo el 1%']];},
+ 'r207-tasa':q=>{const [total,part]=q.prompt.match(/\d+/g).map(Number);return [[100*part/(total-part),'Usaste como base los formularios no enviados']];},
+ 'r207-complemento':q=>{const [total,p]=q.prompt.match(/\d+/g).map(Number);return [[total-p,'Restaste la tasa']];},
+ 'r207-total-inverso':q=>{const [part,p]=q.prompt.match(/\d+/g).map(Number);return [[part*(1+p/100),'Aumentaste la parte conocida'],[part*(1-p/100),'Descontaste esa tasa de la parte conocida']];},
+ 'r207-puntos-porcentuales':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/old,'Calculaste el aumento relativo']];},
+ 'r207-variacion-relativa':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/now,'Usaste la producción final']];},
+ 'r207-recuperacion':q=>{const [base,loss,after]=q.prompt.match(/\d+/g).map(Number);const key=100*(base-after)/after,excluded=[key,loss,key+100];if(!excluded.includes(base-after))return [[base-after,'Diste la cantidad de unidades perdidas']];const retained=100*after/base;return excluded.includes(retained)?[[base,'Usaste la cantidad inicial de unidades']]:[[retained,'Calculaste el porcentaje que quedó']];}
+ };
+ let count=0;
+ for(const q of cohort){const rule=rules[q.familyId];if(!rule)continue;count++;assert.equal(checkPercentage(q).option_index,q.correct);
+  for(const [value,reason] of rule(q)){const i=q.options.indexOf(fmt(value));assert.ok(i>=0&&i!==q.correct,q.id+' '+reason);assert.ok(q.optionExplanations[i].startsWith(reason),q.id+' '+reason);}
+  assert.ok(!Object.values(q.optionExplanations).some(s=>/sin fundamento|sin justificación|un punto porcentual adicional|un punto porcentual extra|Agregaste un punto|Agregaste diez puntos|total recuperado/.test(s)),q.id);
+ }
+ assert.equal(count,70);
+});
