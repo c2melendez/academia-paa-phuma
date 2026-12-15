@@ -12,6 +12,11 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      PRODUCT_BASE: e9209d464a03d9a55911c7f99dd0c66036f67e95
+      ADM_TARGET: db02efe81f0f72ef0606157f04a2216e0fc55bda
+      PREVIOUS_PRODUCT: ff62e6d27f0aab614320564498def9f0bec7e6ca
+      PREVIOUS_WITNESS: 8f06584b48a984bd42b9bcb7b1da161bff66797b
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,69 +24,109 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Contrast the two visual controls on the product base and ADM candidate
-        env:
-          PRODUCT_BASE: 8a355ac4cb900391b893ec375f5257de5e7ac98b
-          ACCESSIBILITY_PREDECESSOR: fc82647659a71d20f7a1ca7ee475571a90b99d69
-          ADM_CANDIDATE: ff62e6d27f0aab614320564498def9f0bec7e6ca
-          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+      - name: Bind exact reconciled tree and recover prior scoped witnesses
+        shell: bash
         run: |
-          test "$(git rev-parse HEAD^1)" = "$ADM_CANDIDATE"
-          test "$(git rev-parse "$ADM_CANDIDATE^")" = "$ACCESSIBILITY_PREDECESSOR"
-          test "$(git rev-parse "$ACCESSIBILITY_PREDECESSOR^")" = "$PRODUCT_BASE"
-          git diff --exit-code "$ADM_CANDIDATE" HEAD -- data src tests scripts
+          set -euo pipefail
+          git merge-base --is-ancestor "$ADM_TARGET" HEAD
+          git diff --exit-code "$ADM_TARGET" HEAD -- . ':!.github/workflows/adm-visual-practice-compatibility.yml'
+          test "$(git rev-parse "$ADM_TARGET^{tree}")" = "e54453b8433d10bad87259135705d63c5926a2c9"
           mkdir -p reports
-          git worktree add --detach "$RUNNER_TEMP/adm-product-base" "$PRODUCT_BASE"
-          git worktree add --detach "$RUNNER_TEMP/adm-accessibility-predecessor" "$ACCESSIBILITY_PREDECESSOR"
-          trap 'git worktree remove --force "$RUNNER_TEMP/adm-product-base"; git worktree remove --force "$RUNNER_TEMP/adm-accessibility-predecessor"' EXIT
-          cp tests/answer-review.test.js "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js"
-          pattern='familias visuales de Lectura crítica|figuras de Lectura crítica conservan'
-          if node --test --test-reporter=tap --test-name-pattern="$pattern" "$RUNNER_TEMP/adm-product-base/tests/answer-review.test.js" > reports/adm-reading-visual-base.tap 2>&1; then
-            echo 'The base was expected to reproduce both defects.'
-            exit 1
-          fi
-          grep -F 'not ok 1 - Las familias visuales de Lectura crítica' reports/adm-reading-visual-base.tap
-          grep -F 'not ok 2 - Las figuras de Lectura crítica' reports/adm-reading-visual-base.tap
-          grep -Fx '# fail 2' reports/adm-reading-visual-base.tap
-          node --test --test-reporter=tap --test-name-pattern="$pattern" tests/answer-review.test.js > reports/adm-reading-visual-candidate.tap
-          grep -Fx '# pass 2' reports/adm-reading-visual-candidate.tap
-          grep -Fx '# fail 0' reports/adm-reading-visual-candidate.tap
-          cp tests/bank.test.js "$RUNNER_TEMP/adm-accessibility-predecessor/tests/bank.test.js"
-          scale_pattern='El nombre accesible de cada pictograma'
-          if node --test --test-reporter=tap --test-name-pattern="$scale_pattern" "$RUNNER_TEMP/adm-accessibility-predecessor/tests/bank.test.js" > reports/adm-pictogram-scale-predecessor.tap 2>&1; then
-            echo 'The predecessor was expected to omit the scale from the accessible name.'
-            exit 1
-          fi
-          grep -F 'not ok 1 - El nombre accesible de cada pictograma' reports/adm-pictogram-scale-predecessor.tap
-          grep -F 'visual-espanol-basico-reading-pictograph-0' reports/adm-pictogram-scale-predecessor.tap
-          grep -Fx '# fail 1' reports/adm-pictogram-scale-predecessor.tap
-          node --test --test-reporter=tap --test-name-pattern="$scale_pattern" tests/bank.test.js > reports/adm-pictogram-scale-candidate.tap
-          grep -Fx '# pass 1' reports/adm-pictogram-scale-candidate.tap
-          grep -Fx '# fail 0' reports/adm-pictogram-scale-candidate.tap
-          git rev-parse HEAD HEAD^1 "$ACCESSIBILITY_PREDECESSOR" "$PRODUCT_BASE" > reports/adm-reading-visual-checkouts.txt
-          printf 'event_base=%s\n' "$EVENT_BASE" >> reports/adm-reading-visual-checkouts.txt
-      - name: Install the existing isolated browser runtime
+          git diff --name-only "$PRODUCT_BASE" "$ADM_TARGET" > reports/residual-paths.txt
+          printf '%s\n' data/visualBank.js src/visualRenderer.js tests/answer-review.test.js tests/bank.test.js | diff - reports/residual-paths.txt
+          git diff --exit-code "$PREVIOUS_PRODUCT" "$ADM_TARGET" -- data/visualBank.js src/visualRenderer.js tests/answer-review.test.js tests/bank.test.js
+          git worktree add --detach "$RUNNER_TEMP/adm-residual-base" "$PRODUCT_BASE"
+          trap 'git worktree remove --force "$RUNNER_TEMP/adm-residual-base"' EXIT
+          BASE_DIR="$RUNNER_TEMP/adm-residual-base" node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {pathToFileURL} from 'node:url';
+          import {BANK} from './data/questionBank.js';
+          import {proportionsR169Candidates as candidates} from './data/proportionsR169Candidates.js';
+          import {fingerprintVisible} from './scripts/adm-r140-bilateral-g.mjs';
+          import {digest} from './qa/certification/incremental-index.mjs';
+          const load=p=>JSON.parse(readFileSync(p,'utf8'));
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const gh=load('qa/certification/evidence/ADM-R143-R128-GH-individual.json');
+          const r125=load('qa/certification/evidence/ADM-R125-R116-individual.json');
+          const r183=load('qa/certification/evidence/ADM-R183-proportions-AGH-observed.json');
+          const pins={};
+          // Recover historical G/H by exact relevant blobs; previous E1 is
+          // already independently reconciled by the executor. No new PASS.
+          for(const [name,deps] of Object.entries({R128_G:gh.G.dependencies,R128_H:gh.H.dependencies,R116_H:r125.source.dependencies})){
+            const rows=Object.keys(deps).map(p=>({path:p,prior:git('rev-parse',process.env.PREVIOUS_PRODUCT+':'+p),current:git('rev-parse',process.env.ADM_TARGET+':'+p)}));
+            assert.ok(rows.every(r=>r.prior===r.current),name+' material inputs drift');
+            pins[name]=rows;
+          }
+          const deps=Object.entries(r183.git_blob_dependencies).map(([p,h])=>({path:p,historical:h,base:git('rev-parse',process.env.PRODUCT_BASE+':'+p),current:git('rev-parse',process.env.ADM_TARGET+':'+p)}));
+          assert.ok(deps.every(r=>r.base===r.historical),'R183 baseline drift');
+          assert.deepEqual(deps.filter(r=>r.base!==r.current).map(r=>r.path),['src/visualRenderer.js']);
+          pins.R183=deps;
+          const {BANK:before}=await import(pathToFileURL(process.env.BASE_DIR+'/data/questionBank.js').href);
+          const old=new Map(before.map(q=>[q.id,q])),live=new Map(BANK.map(q=>[q.id,q]));
+          assert.equal(old.size,before.length);assert.equal(live.size,BANK.length);assert.deepEqual([...old.keys()].sort(),[...live.keys()].sort());
+          const changed=[...live.keys()].filter(id=>digest(old.get(id))!==digest(live.get(id))).sort();
+          assert.equal(changed.length,36);
+          for(const family of ['reading-bars','reading-pictograph'])assert.equal(changed.filter(id=>id.includes(family)).length,18);
+          // Reuse the exact pinned R172 comparison implementation without
+          // calling its R128 activation-dependent full-bank audit.
+          const source=readFileSync('scripts/adm-r172-proportions-ceg.mjs','utf8');
+          const from=source.indexOf('function compare(a,bank){'),to=source.indexOf('export function audit(play){',from);
+          assert.ok(from>=0&&to>from);
+          const {compare}=await import('data:text/javascript;base64,'+Buffer.from('export '+source.slice(from,to)).toString('base64'));
+          const fields=q=>[q.prompt,q.passage,[q.passage,q.prompt].filter(Boolean).join(' '),...(q.options??[])].filter(x=>typeof x==='string'&&x.trim()).map(fingerprintVisible);
+          const refs=bank=>changed.map(id=>({id,fields:fields(bank.get(id))}));
+          const pre=refs(old),post=refs(live),reviewed=new Map(r183.records.map(r=>[r.id,r]));
+          assert.equal(candidates.length,150);assert.equal(reviewed.size,150);
+          const rows=candidates.map(q=>{
+            const r=reviewed.get(q.id);assert.equal(digest(q),r.content_hash);
+            const a=[fingerprintVisible(q.prompt)],before=compare(a,pre),after=compare(a,post);
+            // Positive sensitivity: a new duplicate would be detected.
+            assert.deepEqual(compare(a,[{id:'negative-control',fields:a}]).exact,['negative-control']);
+            return {id:q.id,hash:digest(q),before,after,equivalent:JSON.stringify(before)===JSON.stringify(after)};
+          });
+          const report={authority:'SCOPED_IMPACT_WITNESS_NO_PASS',checkout:git('rev-parse','HEAD'),target:process.env.ADM_TARGET,base:process.env.PRODUCT_BASE,
+            prior:{product:process.env.PREVIOUS_PRODUCT,witness:process.env.PREVIOUS_WITNESS,R128_G:{run:49132247757,job:151137835692,ids:150},R128_R116_H:{run:49132738529,artifact:16684038316,ids:167}},
+            dependencies:pins,changed:changed.map(id=>({id,before:digest(old.get(id)),after:digest(live.get(id))})),
+            proportions_G_delta:rows,new_pass:0};
+          writeFileSync('reports/adm-reading-visual-residual.json',JSON.stringify(report,null,2)+'\n');
+          console.log('ADM_VISUAL_DELTA '+JSON.stringify({changed:changed.length,proportions_G:rows.filter(r=>r.equivalent).length,prior_R128_R116_inputs_equal:true,new_pass:0}));
+          assert.ok(rows.every(r=>r.equivalent),'Proporciones G delta changed');
+          NODE
+      - name: Install existing browser runtime only for missing R183 H
         run: |
           npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
           /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
-      - name: Reproduce Operations H through the native R139 browser harness
+      - name: Recover missing Proporciones H through native R176 isolated harness
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r139-candidate-browser.mjs
-      - name: Reproduce the R116 successor cohort through the native R121 browser harness
-        env:
-          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r121-candidate-browser.mjs
+        run: node scripts/audit-adm-r176-proportions-browser.mjs
+      - name: Compare every recovered Proporciones H identity to native receipt
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const load=p=>JSON.parse(readFileSync(p,'utf8'));
+          const old=load('qa/certification/evidence/ADM-R183-proportions-AGH-observed.json');
+          const now=load('reports/adm-r176-browser-h.json');
+          const report=load('reports/adm-reading-visual-residual.json');
+          assert.equal(now.checkout,report.checkout);assert.equal(String(now.run_id),String(process.env.GITHUB_RUN_ID));
+          assert.equal(now.records.length,150);assert.equal(new Set(now.records.map(r=>r.id)).size,150);
+          const before=new Map(old.records.map(r=>[r.id,r]));
+          const rows=now.records.map(r=>{const p=before.get(r.id);assert.ok(p);assert.equal(r.canonical_content_hash,p.content_hash);assert.equal(r.content_hash,p.browser.content_hash);assert.equal(r.H_status,p.browser.H_status);assert.deepEqual(r.checks,p.browser.checks);assert.equal(r.study_paths,4);assert.equal(r.exam_review_paths,4);
+            return {id:r.id,canonical_hash:r.canonical_content_hash,browser_hash:r.content_hash,checks:r.checks,study_paths:r.study_paths,exam_review_paths:r.exam_review_paths};
+          });
+          report.proportions_H=rows;report.summary={G_equivalent:150,H_equivalent:150,H_paths:1200,new_pass:0};
+          writeFileSync('reports/adm-reading-visual-residual.json',JSON.stringify(report,null,2)+'\n');
+          console.log('ADM_VISUAL_RESIDUAL '+JSON.stringify(report.summary));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adm-reading-visual-compatibility-evidence
+          name: adm-reading-visual-residual-evidence
           path: |
-            reports/adm-reading-visual-base.tap
-            reports/adm-reading-visual-candidate.tap
-            reports/adm-reading-visual-checkouts.txt
-            reports/adm-pictogram-scale-predecessor.tap
-            reports/adm-pictogram-scale-candidate.tap
-            reports/adm-r139-browser-h.json
-            reports/adm-r121-browser-h.json
+            reports/residual-paths.txt
+            reports/adm-reading-visual-residual.json
+            reports/adm-r176-browser-h.json
           if-no-files-found: error

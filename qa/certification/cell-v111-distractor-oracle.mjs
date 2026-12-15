@@ -89,12 +89,34 @@ export function reviewCellV111RepairedDossiers({projection=projectCellV111Distra
  return {authority:'CELL_V111_REPAIRED_PARTIAL_DOSSIERS_NO_PASS',records,publication_authorized:false,new_pass:0};
 }
 
+const currentATPRoute='b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7';
+const atpReviews=new Map([
+ ['adm-estudio-celula-intermedio-034',{
+  A:'CE-03. Distinguir actividad citosólica y mitocondrial exige interpretar el efecto de un inhibidor en las dos fracciones sin extrapolar a la célula intacta.',
+  F:'Intermedio. Se contrastan dos observaciones cualitativas y se acota una inferencia. No se calcula la contribución relativa ni se exige conocer un inhibidor concreto.'
+ }],
+ ['adm-estudio-celula-intermedio-048',{
+  A:'CE-03. Una caída del ATP total admite cambios en ambas fuentes. Se transfiere la comparación de aportes a la elección de mediciones que distingan esas explicaciones.',
+  F:'Intermedio. Las dos hipótesis ya están dadas. Hay que combinar una línea base por vía con condiciones comparables, sin diseñar una técnica de laboratorio.'
+ }]
+]);
+
+export function recoverATPAlignment(q){
+ const review=atpReviews.get(q.id);
+ if(!review||digest(q)!==reviewedCellDecisions.get(q.id).hash)return null;
+ const evidence={source_ref:'src/components/review/LearningBridge.tsx',
+  repository:'c2melendez/desafio-gramatical',play_checkout:'012450e94a4c5893da130d65866907fec3151854',
+  source_sha256:'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
+  route_sha256:currentATPRoute,content_hash:digest(q),check_hash:fingerprint(q)};
+ return Object.fromEntries(Object.entries(review).map(([key,reason])=>[key,{status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[evidence]}]));
+}
+
 // Match the repaired decisions to the taught procedure and the closest
 // inspected PHUMA form. This records candidate support, not an admission.
 export function reviewCellV111StudyAlignment({readPlay,dossiers}){
  const pins={
   'src/components/review/LearningBridge.tsx':'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
-  'src/components/review/CellReviewR4.tsx':['35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34','a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970'],
+  'src/components/review/CellReviewR4.tsx':['35aac7d1c9c1d09b21aed422a62efad240a791b2c89a920484cac7866aba2d34','a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970',currentATPRoute],
   'qa/certification/PDF/GUIA-PRE-U-UNAH-2026.pdf':'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0',
  };
  const dependencies={};

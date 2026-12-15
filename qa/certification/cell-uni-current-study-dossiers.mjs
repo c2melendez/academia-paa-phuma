@@ -299,11 +299,11 @@ const singlePins={
 const singleWitnessInverse={
   ".github/workflows/adm-cell-uni-current-h.yml": [
   [
-    "      - 'scripts/audit-cell-v111-distractor-browser.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'\n",
+    "      - 'scripts/audit-cell-v111-distractor-browser.mjs'\n      - 'qa/certification/cell-study-cohort-recovery.mjs'\n      - 'qa/certification/cell-reserved-composition-evidence.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'\n",
     ""
   ],
   [
-    "      - name: Execute exact distractor repair successors (eight response paths)\n        run: ADM_PLAYWRIGHT_ROOT=\"$RUNNER_TEMP/adm-playwright\" node scripts/audit-cell-v111-distractor-browser.mjs\n",
+    "      - name: Exercise all four choices for five current Study candidates\n        run: ADM_PLAYWRIGHT_ROOT=\"$RUNNER_TEMP/adm-playwright\" node scripts/audit-cell-v111-distractor-browser.mjs\n",
     ""
   ],
   [
@@ -339,6 +339,10 @@ const singleWitnessInverse={
 export function historicalSingleWitness(path,bytes){
  const pin=singlePins[path];assert.ok(pin,'unknown single-decision witness '+path);
  if(blob(bytes)===pin)return bytes;
+ // Restore the pre-extension workflow only from its exact historical blob.
+ if(path==='.github/workflows/adm-cell-uni-current-h.yml'&&blob(bytes)==='ad38377b7411bdebb4eb4f803e956b121c1236f9'){
+  bytes=Buffer.from(bytes.toString().replace("      - 'qa/certification/cell-v111-distractor-repairs.mjs'", "      - 'qa/certification/cell-study-cohort-recovery.mjs'\n      - 'qa/certification/cell-reserved-composition-evidence.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'").replace('Execute exact distractor repair successors (eight response paths)','Exercise all four choices for five current Study candidates'));
+ }
  const changes=singleWitnessInverse[path];assert.ok(changes,'stale single-decision witness '+path);
  let value=bytes.toString('utf8');
  for(const [after,before] of changes){

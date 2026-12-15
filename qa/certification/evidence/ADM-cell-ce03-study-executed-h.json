@@ -1,0 +1,64 @@
+{
+  "authority": "EXECUTED_CE03_STUDY_H_SUBCHECK_NO_PASS",
+  "repository": "c2melendez/academia-paa-phuma",
+  "pull_request": 250,
+  "base": "8a355ac4cb900391b893ec375f5257de5e7ac98b",
+  "candidate": "67c18342efc6a95b06afa18d03e3be3f56f3d060",
+  "checkout": "5f8b48910f5f3340c3ad53398c3a1202a2383ff4",
+  "workflow": ".github/workflows/adm-r249-cell-composition.yml",
+  "run": 49097939962,
+  "attempt": 1,
+  "job": 151029165901,
+  "conclusion": "success",
+  "artifact": 16668974882,
+  "artifact_sha256": "13cf22ce00ecd0f1a9b5532f5804599c5d2886d230995357d8649b430fcd41b2",
+  "pins": {
+    ".github/workflows/adm-r249-cell-composition.yml": "6f9f13621aca778f65cb2d4f3544c64870d2c5ff",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039",
+    "index.html": "2194fc6975af1f3639d2ea02b514fea4716102e0",
+    "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+    "scripts/audit-cell-study-ce03-browser.mjs": "80ea346a4eee3d5cfe158cc904d69cf1d01d6cea",
+    "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/build.mjs": "b257337a1630b52655286a92e157295a5324c388",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "src/catalog.js": "6fa93116f47913bc180d373f69cfe9de49f3dcb0",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/style.css": "b9f352738ec4c0a80f9bafbab69fa64823232a8d",
+    "src/visualRenderer.js": "b47c440b1d7dc6bafd227880f6260bc6a5fc9970"
+  },
+  "summary": {
+    "ids": 2,
+    "response_paths": 8,
+    "correct": 2,
+    "distractor": 6,
+    "new_pass": 0
+  },
+  "records": [
+    {
+      "id": "adm-estudio-celula-intermedio-028",
+      "content_hash": "1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-049",
+      "content_hash": "12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "correct_path": true,
+      "distractor_path": true,
+      "all_distractors": true,
+      "fixture_only": true,
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
+  ]
+}
