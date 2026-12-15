@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_PROPORTIONS_STUDY_GITHUB_PAGES",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "MATEMATICAS-01-PROPORCIONES",
+  "bank_role": "estudio",
+  "criteria_revision": "7.11",
+  "checkout": "59dac1457195db86e67a7f9543b1bd8bd2e8f431",
+  "source": {
+    "private_adjudication_sha256": "5503cf3fff32c64736aba45d7f74a4876a7679c8df2c02bb38f8a4b3c3ffeb11",
+    "private_projection_sha256": "930b0504d26928729367f7594c9485a54db7d9bbeb136b9a4e20af6d96a627e6",
+    "prior_checkout": "f914010272954755e327a6ee2b86eb7e88b679c3",
+    "prior_artifact": 16834449518,
+    "prior_artifact_sha256": "c66050f8cef4c18b3944b86f9a0944d5e53a2e1912c382f64bcf1d74d90182e0"
+  },
+  "ci": {
+    "checkout": "59dac1457195db86e67a7f9543b1bd8bd2e8f431",
+    "event": "push",
+    "conclusion": "success",
+    "run": 49632765918,
+    "validate_job": 152858080091,
+    "browser_job": 152858080150,
+    "bilateral_run": 49632766591
+  },
+  "pages": {
+    "marker": "59dac1457195db86e67a7f9543b1bd8bd2e8f431",
+    "conclusion": "success",
+    "destination": "github-pages",
+    "run": 49634824529,
+    "build_job": 152865491277,
+    "deploy_job": 152873508588,
+    "artifact": 16924948449,
+    "artifact_sha256": "f7d0631240d0448eea654420b1f80e78adae031d917647796b3f7d47d303ce82",
+    "deployed_at": "2026-12-15T20:14:55.0871995Z",
+    "assets": {
+      "data/approvedProportions.js": "a93aa057519cbe514c7f1a6d80376c90a715a192547621216645f73f71c2d992",
+      "data/questionBank.js": "f46e54d5b4f9fb66673cfffe49376192aff8c5c79b3c2c1a046861d77c782848",
+      "src/main.js": "e75615957ebae6f0b0ef6addea82833886f50eacc281099def3f6ede0cf335f5",
+      "data/contractualPublished.js": "803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d"
+    }
+  },
+  "play": {
+    "checkout": "2a23f79f8c004dd4bc7c597a60fb82284f8c39fb",
+    "pages_run": 49638887711,
+    "artifact": 16925837612,
+    "artifact_sha256": "5fb3332f99712d0a1cb603fc8bbb87c27f08fa78ecdfc942aa6822e896cc7d17",
+    "prior_candidate": "b2810cf11adb08f99dd04526d8892a654e9e11de",
+    "scoped_content_unchanged": true,
+    "arithmetic_repaso_delta": {
+      "stimuli": 42,
+      "comparisons": 126,
+      "exact": 0,
+      "compound": 0,
+      "near": 0
+    }
+  },
+  "cohort": {
+    "historical": 150,
+    "retained": 147,
+    "successors": 3,
+    "per_level": 50,
+    "prior_selector_digest": "34319ee79702bea9ce63f5f9141f68b5346c949e23cb8c68b67557b942d7a8b6",
+    "current_selector_digest": "7f1bfa7d68699430f19f78bbe5d65f0858eb7290556eb9cb257df3da033d0c6b",
+    "legacy_digest": "b3d896fc8bf9efd22538107b3d99b823b3c07f4afdd1360f1bc9fd0bfac325b5",
+    "exclusive_digest": "ce2dbf924bd04007f0fd164b52642cae47c2b43b67798f261db1f459c5f20dd4",
+    "unchanged_legacy_and_exclusive_ids": 1331,
+    "exclusive_admissions": 42
+  },
+  "git_blob_dependencies": {
+    "qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-native-admissions.json": "d4696aaf15d95edcf93aa3e155d0052342529d31",
+    "scripts/export-revision-docente.mjs": "f5ae0e00323e432040a48b479cf857e5181f1444",
+    "scripts/publish-revision-docente-publica.mjs": "887e042c3b806b4dac7392cdae9a4f29db43f9b8",
+    "scripts/audit-teacher-pages.py": "d15219a4112c547582018925d286af5d59f75afc",
+    ".github/workflows/pages-docente.yml": "8e699a7d318ef1d6ea6157ac90e7771deefafde5",
+    "scripts/publish-proportions.mjs": "33e0fab21c4639d85109a07444635a3df296ed75",
+    "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d",
+    "scripts/build.mjs": "b257337a1630b52655286a92e157295a5324c388",
+    "scripts/publish-cell-c09-pages.mjs": "7c10f9bcfd18561fccfa5bffd9ec0ae3d4b8f88d",
+    "scripts/publish-cell-study-pages.mjs": "3ab43d2d0f202b7fd47b7c519a195d7dcd8550a7",
+    "scripts/publish-study-c09.mjs": "12e1847967e3a6b8c36c6c2a7e826794cbe3f2da",
+    "src/main.js": "2647960f1560756bfcecf367aaaeab3ba0609ac1",
+    "src/feedback.js": "7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf",
+    "src/certification/identity.js": "ca3a30d20868b78871e94c313be6437cd3110462",
+    "data/questionBank.js": "725aa6e5429b142c5920f845e2c9693f44e72039"
+  },
+  "records": [
+    {
+      "id": "adm-estudio-proporciones-basico-pago-entrega",
+      "level": "basico",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "8380f20e9a22d17f51d007644e40c7cb0aa706bb382e4c65191d64822ec1a82f",
+      "content_hash": "f08a2e803b95cb23d434aedcea82d332c0bf57fbf778a6149ccddae8220d8104",
+      "previous_selector_id": "adm-r169-proporciones-basico-0-9",
+      "previous_content_hash": "3f15768432b7cb5f3e0f3f291c9525b62bd82d04432fbd6160f82ceb5367e7cb",
+      "dossier_sha256": "15201d6426ce071be4e8db0c0545875e841b0cc062457ed47db0fdb583bd824d",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "PR-A7 distingue cantidad entregada y cobrada. El candidato aplica un costo fijo por unidad a la cantidad facturada.",
+          "evidence": [
+            "PR-A7",
+            "PR-T7",
+            "C09 R3"
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Oráculo reconstruido desde el enunciado, con una sola coincidencia entre cuatro alternativas.",
+          "evidence": [
+            "Oráculo PR-07 R3"
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cantidad facturada dada; distingue cantidad entregada, unidades gratuitas y una unidad cobrada de más.",
+          "evidence": [
+            "Alternativas y diagnóstico por opción del ID R3",
+            "Revisión editorial individual del estímulo exacto y las cuatro alternativas R3."
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El enunciado da el costo por unidad y distingue las unidades entregadas de las cobradas.",
+          "evidence": [
+            "Estímulo exacto del ID R3"
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Se verificó explicación causal y diagnóstico específico en los cuatro recorridos DOM.",
+          "evidence": [
+            "Proyección PR-07, interfaz servida reproducida",
+            "Cotejo individual de las causas de error y su resolución; se conserva la prueba de trayectoria exacta R3."
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Aplicación directa: el precio por unidad y la cantidad cobrada están dados. Frente a intermedio no se reconstruye la tasa.",
+          "evidence": [
+            "Anclas cualitativas PHUMA/PAA y progresión de PR-07"
+          ]
+        },
+        "G": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Sustitución de un titular del mismo nivel con criterios explícitos. Se preservan capacidad, familias y exclusividad según C09 R3.",
+          "evidence": [
+            "Cotejo bilateral R3 y selector nativo de Estudio",
+            "Artefacto Pages PAA 16834449518 exacto; 1526 identidades publicadas reconciliadas, sin colisión de ID ni estímulo exacto del candidato."
+          ]
+        },
+        "H": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "U33 y U26 respaldan cantidad elegible y aplicación de tasa. El formato usa una pregunta y cuatro alternativas. La proyección aislada pasó en Chromium con teclado, foco, retroalimentación y agotamiento persistente.",
+          "evidence": [
+            "Chromium y DOM aislados por ID; publicación pendiente",
+            "44 dependencias del artefacto PAA coinciden byte a byte con el expediente aislado. Publicación del sucesor todavía pendiente."
+          ]
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "browser": {
+        "paths": 4,
+        "availability": [
+          50,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "adm-estudio-proporciones-intermedio-precio-unitario-rebajado",
+      "level": "intermedio",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "4a92619ee3415410614c409ed6c82e926ad96d5a928eb3976a1570c636089aaa",
+      "content_hash": "7c730c5072fcc0d0cd2beb013bf7925caff019e2cc264ceff3d120b245186201",
+      "previous_selector_id": "adm-r169-proporciones-intermedio-1-9",
+      "previous_content_hash": "2adc2e25914f3e67ae40153ee664c871b92929a06400a990fde4e3e611bd1d9d",
+      "dossier_sha256": "e37513bfc0d56940649c88154f35afcbc2ba927b1bbc3f7627c013dc2d1bfa43",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "PR-A7 enseña a hallar el precio unitario original y aplicar la condición al precio. PR-T7 exige usar esa regla con otra condición adicional.",
+          "evidence": [
+            "PR-A7",
+            "PR-T7",
+            "C09 R3"
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Oráculo reconstruido desde el enunciado, con una sola coincidencia entre cuatro alternativas.",
+          "evidence": [
+            "Oráculo PR-07 R3"
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Recupera costo unitario y aplica descuento a la cantidad elegible; distingue descuento monetario, importe íntegro y resta nominal.",
+          "evidence": [
+            "Alternativas y diagnóstico por opción del ID R3",
+            "Revisión editorial individual del estímulo exacto y las cuatro alternativas R3."
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El precio inicial corresponde a tres unidades iguales y la rebaja se aplica a cada unidad de la nueva compra.",
+          "evidence": [
+            "Estímulo exacto del ID R3"
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Se verificó explicación causal y diagnóstico específico en los cuatro recorridos DOM.",
+          "evidence": [
+            "Proyección PR-07, interfaz servida reproducida",
+            "Cotejo individual de las causas de error y su resolución; se conserva la prueba de trayectoria exacta R3."
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Recupera el precio unitario, aplica un factor porcentual y calcula el importe. La cantidad cobrable permanece explícita.",
+          "evidence": [
+            "Anclas cualitativas PHUMA/PAA y progresión de PR-07"
+          ]
+        },
+        "G": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Sustitución de un titular del mismo nivel con criterios explícitos. Se preservan capacidad, familias y exclusividad según C09 R3.",
+          "evidence": [
+            "Cotejo bilateral R3 y selector nativo de Estudio",
+            "Artefacto Pages PAA 16834449518 exacto; 1526 identidades publicadas reconciliadas, sin colisión de ID ni estímulo exacto del candidato."
+          ]
+        },
+        "H": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "P37-1 y U36 sustentan el ajuste porcentual de la base pertinente. El candidato también necesita recuperar el precio unitario. La proyección aislada pasó en Chromium con teclado, foco, retroalimentación y agotamiento persistente.",
+          "evidence": [
+            "Chromium y DOM aislados por ID; publicación pendiente",
+            "44 dependencias del artefacto PAA coinciden byte a byte con el expediente aislado. Publicación del sucesor todavía pendiente."
+          ]
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "browser": {
+        "paths": 4,
+        "availability": [
+          50,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "adm-estudio-proporciones-avanzado-bonificacion-y-rebaja",
+      "level": "avanzado",
+      "bank_role": "estudio",
+      "reviewed_content_hash": "54e95d99180f1951ec28bf24462671398352327f19b7e4a945f9e144c24e27e8",
+      "content_hash": "af43ad0d5d5b2b00e21febf8db64848f72e60355df4de254d9db1acba7f785be",
+      "previous_selector_id": "adm-r169-proporciones-avanzado-2-9",
+      "previous_content_hash": "b90d18b34d9b3abc0b5ed0c6794976847ef8e6a583929225822e76b8f97c0a85",
+      "dossier_sha256": "172a622802c9fcb47bf8256444ba500269094483e6bead8955cc2c7de012d94c",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "PR-A7 distingue el beneficio aplicado a la cantidad del aplicado al precio. PR-T7 combina ambas condiciones con estímulo independiente.",
+          "evidence": [
+            "PR-A7",
+            "PR-T7",
+            "C09 R3"
+          ]
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Oráculo reconstruido desde el enunciado, con una sola coincidencia entre cuatro alternativas.",
+          "evidence": [
+            "Oráculo PR-07 R3"
+          ],
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Coordina precio unitario, exclusión de unidades y rebaja; distingue cobrar todas, omitir rebaja y calcular ahorro.",
+          "evidence": [
+            "Alternativas y diagnóstico por opción del ID R3",
+            "Revisión editorial individual del estímulo exacto y las cuatro alternativas R3."
+          ]
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "La rebaja se aplica a las unidades restantes después de la bonificación. Los datos permiten determinar el importe sin supuestos adicionales.",
+          "evidence": [
+            "Estímulo exacto del ID R3"
+          ]
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Se verificó explicación causal y diagnóstico específico en los cuatro recorridos DOM.",
+          "evidence": [
+            "Proyección PR-07, interfaz servida reproducida",
+            "Cotejo individual de las causas de error y su resolución; se conserva la prueba de trayectoria exacta R3."
+          ]
+        },
+        "F": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Combina precio unitario, cantidad cobrable y rebaja porcentual. El orden lógico separa qué se cobra y a qué precio.",
+          "evidence": [
+            "Anclas cualitativas PHUMA/PAA y progresión de PR-07"
+          ]
+        },
+        "G": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Sustitución de un titular del mismo nivel con criterios explícitos. Se preservan capacidad, familias y exclusividad según C09 R3.",
+          "evidence": [
+            "Cotejo bilateral R3 y selector nativo de Estudio",
+            "Artefacto Pages PAA 16834449518 exacto; 1526 identidades publicadas reconciliadas, sin colisión de ID ni estímulo exacto del candidato."
+          ]
+        },
+        "H": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "P37-1, U33 y U36 justifican por componentes el formato y la combinación del costo unitario, la cantidad elegible y el ajuste del precio. La proyección aislada pasó en Chromium con teclado, foco, retroalimentación y agotamiento persistente.",
+          "evidence": [
+            "Chromium y DOM aislados por ID; publicación pendiente",
+            "44 dependencias del artefacto PAA coinciden byte a byte con el expediente aislado. Publicación del sucesor todavía pendiente."
+          ]
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "browser": {
+        "paths": 4,
+        "availability": [
+          50,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "full_exam_enabled": false,
+  "new_pass": 0,
+  "limits": "Scoped native E1 attachment to the existing Study segment. Preserve the historical decisions and shared legacy bank; retirement means inactive in Study selector only. No reserved payload, exclusive union claim, C09 closure, teacher or empirical approval. Historical adjudication evidence remains unedited; actual H observation is attached."
+}

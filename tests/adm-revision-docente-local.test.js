@@ -78,3 +78,28 @@ test('PR-07 Pages projection displays remaining dedicated Study items and preser
  assert.throws(()=>projectProportionsStudySources(bank.replace('const pool=APPROVED_PROPORTIONS','const pool=STALE'),ui));
  assert.throws(()=>projectProportionsStudySources(bank,ui.replace('function studySetup(){','function changed(){')));
 });
+
+import {reconcileProportionsStudyPages,proportionsStudyE1Path} from '../qa/certification/native-admission-segment-current.mjs';
+import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
+test('PR-07 E1: exact published Study role restores three native admissions without inflating historical BANK',()=>{
+ const original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
+ const historical=reconcileProportionsPublication(original);
+ const inputs={original,study,historical,legacyBank:original,exclusiveBank:[]};
+ const r=reconcileProportionsStudyPages(inputs);
+ assert.equal(r.authority,'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED');assert.equal(r.semantic_pass,150);
+ assert.equal(r.retained,147);assert.equal(r.successor_semantic_pass,3);assert.equal(r.admissions.length,3);
+ assert.equal(r.retired_from_study_only.length,3);assert.equal(historical.semantic_pass,150);
+ assert.equal(r.exclusive_union_verified,false);assert.equal(r.full_exam_enabled,false);assert.equal(r.new_pass,0);
+ const proof=JSON.parse(readFileSync(new URL('../'+proportionsStudyE1Path,import.meta.url),'utf8'));
+ const changed=mutate=>{const p=structuredClone(proof);mutate(p);assert.throws(()=>reconcileProportionsStudyPages(inputs,{proof:p}));};
+ changed(p=>p.pages.marker='0'.repeat(40));changed(p=>p.pages.artifact+=1);
+ changed(p=>p.records[0].criteria.B.oracle_status='REVIEW');
+ changed(p=>p.records[0].criteria.E.reason+=' alterado');
+ changed(p=>p.records[0].browser.paths=3);
+ changed(p=>p.records[0].previous_selector_id=p.records[1].previous_selector_id);
+ changed(p=>p.records[0].content_hash='0'.repeat(64));
+ const successor=study.find(q=>q.id===r.admissions[0].id);
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,exclusiveBank:[successor]}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,legacyBank:[...original,successor]}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,study:study.map(q=>q.id===successor.id?{...q,prompt:q.prompt+' alterado'}:q)}));
+});
