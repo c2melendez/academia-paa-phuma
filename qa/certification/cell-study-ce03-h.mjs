@@ -7,6 +7,20 @@ const source = 'qa/certification/evidence/ADM-cell-ce03-study-executed-h.json';
 const read = path => readFileSync(new URL('../../' + path, import.meta.url));
 const blob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
 
+// VIGENCIA: reviewed renderer-only transition for exact textual Cell receipts.
+// Both implementations return '' before any visual dispatch when visual is absent;
+// their module prefixes are byte-identical. This is not a new browser observation.
+// Never grant compatibility for a visual item or an unknown renderer.
+const oldCellRenderer='b47c440b1d7dc6bafd227880f6260bc6a5fc9970';
+const newCellRenderer='3b73df410809a2ec30312127abf65f3734f2f0f0';
+export function matchesCellTextRenderer(bytes,expected,item){
+ return expected===oldCellRenderer&&blob(bytes)===newCellRenderer&&
+  item?.area==='naturales'&&item?.subtopic==='Célula'&&
+  ['estudio','simulacro'].includes(item?.bankRole)&&
+  typeof item.id==='string'&&item.id.startsWith('adm-'+item.bankRole+'-celula-')&&
+  item.visual==null;
+}
+
 export function observeCe03StudyH(reader = read) {
   return observeBrowser(readReceipt(reader,source,'192a832660dfd000040d13a7e776352c56da91e4'),source,reader,2);
 }
@@ -28,9 +42,15 @@ function readReceipt(reader,path,pin){
 function observeBrowser(receipt,source,reader,count){
   assert.equal(receipt.conclusion,'success');
   if(count===2)assert.equal(receipt.authority, 'EXECUTED_CE03_STUDY_H_SUBCHECK_NO_PASS');
+  let rendererTransition = null;
   const matchingDependencies = Object.entries(receipt.pins).every(([path, hash]) => {
     try {
-      return blob(reader(path)) === hash;
+      const bytes=reader(path);
+      if(blob(bytes)===hash)return true;
+      if(path==='src/visualRenderer.js'&&hash===oldCellRenderer&&blob(bytes)===newCellRenderer){
+        rendererTransition={bytes,expected:hash};return true;
+      }
+      return false;
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
       return false;
@@ -43,6 +63,7 @@ function observeBrowser(receipt,source,reader,count){
   return item => {
     const row = records.get(item.id);
     if (!row || item.bankRole !== 'estudio' || row.content_hash !== digest(item)) return null;
+    if(rendererTransition&&!matchesCellTextRenderer(rendererTransition.bytes,rendererTransition.expected,item))return null;
     if(count===5){
       assert.equal(row.all_option_paths[0],item.correct);
       assert.deepEqual([...row.all_option_paths].sort(),[0,1,2,3]);
@@ -63,6 +84,7 @@ function observeBrowser(receipt,source,reader,count){
         job: receipt.job,
         artifact: receipt.artifact,
         fixture_only: true,
+        ...(rendererTransition?{dependency_compatibility:'EXACT_TEXT_ONLY_RENDERER_TRANSITION_NO_NEW_H'}:{}),
       }],
     };
   };

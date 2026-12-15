@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cellStudyCandidates,cellExamCandidates} from '../data/cellCandidates.js';
 import {verifyCellProposedWitness} from '../qa/certification/cell-proposed-witness.mjs';
+import {matchesCellTextRenderer,observeCe03StudyH,observeFiveStudyH} from '../qa/certification/cell-study-ce03-h.mjs';
+import {renderVisual} from '../src/visualRenderer.js';
 const all=[...cellStudyCandidates,...cellExamCandidates];
 
  // Scoped dependency compatibility for the historical local-route observation.
@@ -485,7 +487,9 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  const gById=new Map(reviewCellExamR3G(bank).map(r=>[r.id,r]));
  const evidencePath='tests/adm-cell-witness-visible.test.js',source_sha256=sha(readFileSync(evidencePath));
  const routePath='qa/certification/evidence/ADM-cell-exam-local-browser.json';
- const route=JSON.parse(readFileSync(routePath));
+ const routeBytes=readFileSync(routePath);
+ assert.equal(blob(routeBytes),'58ba26e3da0126e2f4f4b7687848f1701fc7f524','stale local route receipt');
+ const route=JSON.parse(routeBytes);
  assert.equal(route.authority,'LOCAL_CELL_EXAM_BROWSER_OBSERVATION_NO_PASS');
  assert.equal(route.checkout,'b29e39a88653fb1e9d41dee1b03203c8bf7d16b6');
  assert.equal(route.forms,15);
@@ -496,7 +500,12 @@ test('native dossiers for the 18 exclusive Cell exam items: case-specific A-F an
  for(const [path,expected] of Object.entries(route.git_blobs)){
   const bytes=readFileSync(path);
   if(path==='src/scoring/models.js')pinnedScoringBytes(bytes,expected,blob);
-  else assert.equal(blob(bytes),expected,'stale local route observation '+path);
+  else if(path==='src/visualRenderer.js'&&blob(bytes)!==expected){
+   // The exact 18 candidate identities are checked below; the 1782 fixtures
+   // in the pinned local receipt's harness have no visual field.
+   assert.ok(bank.every(q=>matchesCellTextRenderer(bytes,expected,q)&&renderVisual(q.visual)===''),
+    'unreviewed local route renderer transition');
+  }else assert.equal(blob(bytes),expected,'stale local route observation '+path);
  }
  const deferredRows=verifyDeferredH(cellDeferredH,bank,readFileSync,blob,sha);
  const rows=native.records.map(d=>{
@@ -546,4 +555,31 @@ test('individual R3 G review distinguishes 12 assessment cases from six material
  assert.ok(rows.every(r=>r.semantic_status==='REVIEW'&&r.new_pass===0));
  assert.throws(()=>reviewCellExamR3G(cellExamCandidates.map((q,i)=>i===0?{...q,prompt:q.prompt+' alterado'}:q)),/stale visible G identity/);
  console.log('ADM_CELL_EXAM_G_REVIEW '+JSON.stringify({reviewed:18,sufficient:12,held:6,records:rows,new_pass:0}));
+});
+
+// Negative controls for the same exact transition and the recovered Study IDs.
+test('text-only Cell renderer transition preserves the pinned scope, not arbitrary drift',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {createHash}=await import('node:crypto');
+ const {projectCellTransferSuccessors}=await import('../qa/certification/cell-study-cohort-recovery.mjs');
+ const bytes=readFileSync('src/visualRenderer.js'),old='b47c440b1d7dc6bafd227880f6260bc6a5fc9970';
+ const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ const reader=path=>readFileSync(path),drift=path=>path==='src/visualRenderer.js'?Buffer.concat([bytes,Buffer.from('\n// unrelated')]):reader(path);
+ const study=projectCellTransferSuccessors().rows,readers=[observeCe03StudyH(),observeFiveStudyH()];
+ const observed=study.filter(q=>readers.some(f=>f(q)));
+ assert.equal(observed.length,5);
+ assert.equal(cellExamCandidates.length,18);
+ for(const q of [...observed,...cellExamCandidates]){
+  assert.equal(q.visual==null,true);
+  assert.equal(renderVisual(q.visual),'');
+  if(blob(bytes)!==old)assert.equal(matchesCellTextRenderer(bytes,old,q),true);
+  assert.equal(matchesCellTextRenderer(bytes,'0'.repeat(40),q),false);
+  assert.equal(matchesCellTextRenderer(drift('src/visualRenderer.js'),old,q),false);
+  assert.equal(matchesCellTextRenderer(bytes,old,{...q,visual:{type:'bar'}}),false);
+  assert.equal(matchesCellTextRenderer(bytes,old,{...q,subtopic:'Otro'}),false);
+ }
+ for(const q of observed){
+  assert.equal(observeFiveStudyH(drift)(q),null);
+  assert.equal(observeFiveStudyH()({...q,visual:{type:'bar'}}),null);
+ }
 });
