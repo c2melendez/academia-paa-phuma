@@ -18,13 +18,42 @@ for(const level of Object.keys(TIERS))for(let k=0;k<6;k++){
  const t=TIERS[level], n=k+1;
  // Reading: comparisons from multiple bars, rather than merely mentioning an absent graph.
  {
- const vals=[14+n+t*3,21+n+t*4,18+n+t*2,10+n+t*3];const right='Biblioteca';
- visualQuestions.push(make('espanol',level,'reading-bars',k,'Comprensión lectora','Lectura crítica','Según el gráfico de préstamos de libros, ¿qué sección registra el mayor número de préstamos?',{type:'bar',title:'Préstamos por sección',labels:['Historia','Biblioteca','Ciencias','Arte'],values:vals,unit:'préstamos'},right,['Historia','Ciencias','Arte'],`Biblioteca registra ${vals[1]} préstamos; supera a Historia (${vals[0]}), Ciencias (${vals[2]}) y Arte (${vals[3]}). La interpretación debe basarse en las barras y su escala.`));
+  const labels = ['Historia', 'Biblioteca', 'Ciencias', 'Arte'];
+  const counts = [14 + n + t * 3, 21 + n + t * 4, 18 + n + t * 2, 10 + n + t * 3];
+  const values = counts.map((_, index) => counts[(index + k + t) % counts.length]);
+  const maximum = Math.max(...values);
+  const right = labels[values.indexOf(maximum)];
+  const distractors = labels.filter(label => label !== right);
+  visualQuestions.push(make(
+   'espanol', level, 'reading-bars', k, 'Comprensión lectora', 'Lectura crítica',
+   'Según el gráfico de préstamos de libros, ¿qué sección registra el mayor número de préstamos?',
+   {type: 'bar', title: 'Préstamos por sección', labels, values, unit: 'préstamos'},
+   right, distractors,
+   `${right} registra ${maximum} préstamos y su barra es la más alta. Las otras secciones registran ${distractors.map(label => `${label}: ${values[labels.indexOf(label)]}`).join(', ')}.`,
+  ));
  }
  // PAA style figure + caption: pictograph ratios.
  {
- const num=[2+n,4+n,3+n,1+n], total=num.reduce((a,b)=>a+b,0);
- visualQuestions.push(make('espanol',level,'reading-pictograph',k,'Comprensión lectora','Lectura crítica','Observa el pictograma. ¿Cuál de las siguientes afirmaciones está respaldada por los datos?',{type:'pictogram',title:'Libros donados por grupo',labels:['Grupo A','Grupo B','Grupo C','Grupo D'],values:num,unit:'libros',scale:5},`El grupo B donó ${num[1]*5} libros`,[`El grupo A donó ${num[1]*5} libros`,`El grupo D donó ${total*5} libros`,`El grupo C donó ${num[0]*5} libros`],`Cada símbolo representa 5 libros: el grupo B tiene ${num[1]} símbolos, es decir, ${num[1]} × 5 = ${num[1]*5} libros.`));
+  const groups = ['A', 'B', 'C', 'D'];
+  const counts = [2 + n, 4 + n, 3 + n, 1 + n];
+  const values = counts.map((_, index) => counts[(index + t) % counts.length]);
+  const scale = 5;
+  const target = (3 * k + t) % groups.length;
+  const claim = (group, symbols) => `El grupo ${group} donó ${symbols * scale} libros`;
+  const offset = 1 + (k + 2 * t) % (groups.length - 1);
+  const distractors = groups.flatMap((group, index) =>
+   index === target ? [] : [claim(group, values[(index + offset) % values.length])],
+  );
+  const otherTotals = groups.flatMap((group, index) =>
+   index === target ? [] : [`${group}: ${values[index] * scale}`],
+  );
+  visualQuestions.push(make(
+   'espanol', level, 'reading-pictograph', k, 'Comprensión lectora', 'Lectura crítica',
+   'Observa el pictograma. ¿Cuál de las siguientes afirmaciones está respaldada por los datos?',
+   {type: 'pictogram', title: 'Libros donados por grupo', labels: groups.map(group => 'Grupo ' + group), values, unit: 'libros', scale},
+   claim(groups[target], values[target]), distractors,
+   `Cada símbolo representa ${scale} libros. El grupo ${groups[target]} tiene ${values[target]} símbolos y donó ${values[target]} × ${scale} = ${values[target] * scale} libros. Los demás totales son ${otherTotals.join(', ')}.`,
+  ));
  }
  // Geometry: triangle with side lengths; redraw accurate right angle.
  {

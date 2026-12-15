@@ -12,4 +12,37 @@ function parallels(v){let angle=v.angle*Math.PI/180,shift=85/Math.tan(angle);con
 function pictogram(v){let s='';v.values.forEach((n,i)=>{const y=55+i*47;s+=txt(24,y+11,v.labels[i],'class="plot-label"');for(let k=0;k<n;k++)s+=`<rect x="${118+k*25}" y="${y-4}" width="18" height="18" rx="3" fill="#247fa7"/>`;});return s+txt(26,261,`Cada ■ representa ${v.scale} ${v.unit||''}`,'class="plot-tick"');}
 function scatter(v){const maxX=Math.max(...v.points.map(p=>p[0]),1),maxY=Math.max(...v.points.map(p=>p[1]),1), sx=x=>90+x/maxX*360,sy=y=>220-y/maxY*170;let s=line(74,220,475,220,'stroke="#536477" stroke-width="2"')+line(90,233,90,34,'stroke="#536477" stroke-width="2"')+txt(477,238,'x','class="plot-tick"')+txt(74,30,'y','class="plot-tick"');v.points.forEach(([x,y])=>{s+=line(sx(x),220,sx(x),sy(y),'stroke="#dae2ec" stroke-dasharray="3 3"')+`<circle cx="${sx(x)}" cy="${sy(y)}" r="6" fill="#247fa7"/>`+txt(sx(x),240,x,'class="plot-tick" text-anchor="middle"')+txt(sx(x)+7,sy(y)-7,y,'class="plot-value"')});return s;}
 function velocity(v){const {out,high}=axes(v.speed+2,'Velocidad (m/s)');let x=68+300,s=out+`<rect x="68" y="${225-v.speed/high*180}" width="300" height="${v.speed/high*180}" fill="#b9e2eb" stroke="#247fa7" stroke-width="3"/>`+txt(372,245,`${v.duration} s`,'class="plot-label"')+txt(82,40,`${v.speed} m/s`,'class="plot-value"')+txt(70,265,'Tiempo (s)','class="plot-tick"');return s;}
-export function renderVisual(v){if(!v)return '';const content=({bar,pictogram,triangle,parallels,line:chartLine,pie,scatter,velocity})[v.type];if(!content)return '';const label=v.title||({triangle:'Triángulo rectángulo',parallels:'Rectas paralelas y transversal',velocity:'Gráfica velocidad-tiempo'})[v.type]||'Figura';return `<figure class="question-figure"><figcaption>${esc(label)} · Ilustración original para práctica</figcaption><svg viewBox="0 0 520 285" role="img" aria-label="${esc(`${label}. ${v.labels?v.labels.map((l,i)=>`${l}: ${v.values[i]}`).join(', '):v.type==='triangle'?`Catetos ${v.a} y ${v.b}`:v.type==='parallels'?`Ángulo marcado ${v.angle} grados`:v.type==='velocity'?`Velocidad ${v.speed} metros por segundo durante ${v.duration} segundos`:'Puntos en el plano cartesiano'}`)}" xmlns="http://www.w3.org/2000/svg"><g class="plot">${content(v)}</g></svg></figure>`;}
+export function renderVisual(visual) {
+  if (!visual) return '';
+  const renderers = {bar, pictogram, triangle, parallels, line: chartLine, pie, scatter, velocity};
+  const content = renderers[visual.type]?.(visual);
+  if (!content) return '';
+
+  const titles = {
+    triangle: 'Triángulo rectángulo',
+    parallels: 'Rectas paralelas y transversal',
+    velocity: 'Gráfica velocidad-tiempo',
+  };
+  const title = visual.title || titles[visual.type] || 'Figura';
+  const descriptions = {
+    triangle: () => `Catetos ${visual.a} y ${visual.b}`,
+    parallels: () => `Ángulo marcado ${visual.angle} grados`,
+    velocity: () => `Velocidad ${visual.speed} metros por segundo durante ${visual.duration} segundos`,
+  };
+
+  let description;
+  if (visual.type === 'pictogram') {
+    const counts = visual.labels.map((label, index) => {
+      const count = visual.values[index];
+      return `${label}: ${count} ${count === 1 ? 'símbolo' : 'símbolos'}`;
+    });
+    const legend = `Cada símbolo representa ${visual.scale} ${visual.unit || ''}`.trim();
+    description = `${legend}. ${counts.join(', ')}`;
+  } else if (visual.labels) {
+    description = visual.labels.map((label, index) => `${label}: ${visual.values[index]}`).join(', ');
+  } else {
+    description = descriptions[visual.type]?.() || 'Puntos en el plano cartesiano';
+  }
+  const name = esc(`${title}. ${description}`);
+  return `<figure class="question-figure"><figcaption>${esc(title)} · Ilustración original para práctica</figcaption><svg viewBox="0 0 520 285" role="img" aria-label="${name}" xmlns="http://www.w3.org/2000/svg"><g class="plot">${content}</g></svg></figure>`;
+}
