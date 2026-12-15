@@ -39,3 +39,41 @@ export function checkPercentage(q){
  if(matches.length!==1||q.correct!==matches[0])throw Error('incorrect or nonunique key');
  return {id:q.id,key,option_index:matches[0],subcheck:'VISIBLE_NUMERIC_KEY_ONLY',semantic_status:'REVIEW'};
 }
+
+// Independent visible-data misconception evaluator for the exact R207 families.
+const wrong=(value,reason)=>({value,reason});
+const fmt=value=>String(Number(value.toFixed(4)));
+const causalRules=[
+ (a,p)=>[wrong(a-a*p/100,'Calculaste el complemento.'),wrong(p,'Usaste la tasa como cantidad de plantas.'),wrong(a/100,'Calculaste solo el 1% del total, sin multiplicarlo por la tasa indicada.')],
+ (a,b)=>[wrong(100-100*b/a,'Calculaste el porcentaje no enviado por internet.'),wrong(100*b/(a-b),'Usaste como base los formularios no enviados por internet en vez del total.'),wrong(b,'Confundiste el conteo con el porcentaje.')],
+ (a,p)=>[wrong(a*p/100,'Diste el volumen utilizado.'),wrong(a,'Ignoraste el consumo.'),wrong(a-p,'Restaste la tasa como si fuera una cantidad de litros.')],
+ (a,p)=>[wrong(a*p/100,'Diste solo el incremento.'),wrong(a*(100-p)/100,'Aplicaste una disminución.'),wrong(a,'Omitiste el incremento.')],
+ (a,p)=>[wrong(a*p/100,'Diste el monto de descuento.'),wrong(a*(100+p)/100,'Aplicaste un aumento.'),wrong(a,'No aplicaste el descuento.')],
+ (part,p)=>[wrong(part,'Confundiste la parte con el total.'),wrong(part*(100+p)/100,'Aumentaste la parte conocida en la tasa indicada en vez de recuperar el total.'),wrong(part*(100-p)/100,'Descontaste esa tasa de la parte conocida en lugar de dividir por la fracción que representa.')],
+ (p,paid)=>[wrong(paid,'Tomaste el precio final como original.'),wrong(paid*(100-p)/100,'Volviste a descontar.'),wrong(paid*(100+p)/100,'Aumentaste el precio pagado en el mismo porcentaje, sin recuperar la base original.')],
+ (a,b)=>[wrong(b,'Diste la tasa final.'),a===b-a?wrong(a+b,'Sumaste las tasas inicial y final en vez de restarlas.'):wrong(a,'Diste la tasa inicial.'),wrong(100*(b-a)/a,'Calculaste el aumento relativo respecto a la tasa inicial, no la diferencia en puntos porcentuales.')],
+ (a,b)=>[wrong(b-a,'Diste el aumento absoluto.'),wrong(100*b/a,'Diste el porcentaje del valor final respecto al inicial.'),wrong(100*(b-a)/b,'Usaste la producción final como base del aumento.')],
+ (a,p,q)=>[p+q===50?wrong(0,'Supusiste que todos practican alguna actividad.'):wrong(a*(p+q)/100,'Contaste quienes sí practican alguna actividad.'),wrong(a*(100-p)/100,'Ignoraste a quienes practican música.'),p===q?wrong(a,'Ignoraste las dos actividades.'):wrong(a*(100-q)/100,'Ignoraste a quienes practican teatro.')],
+ (a,p,q)=>[wrong(a*(100-p-q)/100,'Sumaste los descuentos como si tuvieran la misma base.'),wrong(a*(100-p)/100,'Omitiste el segundo descuento.'),p===q?wrong(a,'Omitiste ambos descuentos.'):wrong(a*(100-q)/100,'Omitiste el primer descuento.')],
+ (a,p,b)=>{const key=100*(a-b)/b,excluded=[key,p,key+100],delta=a-b,retained=100*b/a;return [wrong(p,'Usaste la tasa de pérdida respecto a la base inicial.'),wrong(key+100,'Diste el valor inicial como porcentaje del reducido, no el aumento.'),!excluded.includes(delta)?wrong(delta,'Diste la cantidad de unidades perdidas como si fuera el porcentaje de recuperación.'):!excluded.includes(retained)?wrong(retained,'Calculaste el porcentaje que quedó respecto al valor inicial, no el aumento requerido.'):wrong(a,'Usaste la cantidad inicial de unidades como si fuera una tasa.')];},
+ (a,p,q)=>[wrong(a*(100+p-q)/100,'Restaste porcentajes con bases diferentes.'),wrong(a*(100-q)/100,'Ignoraste el aumento inicial.'),wrong(a*(100+p)/100,'Ignoraste la venta.')],
+ (a,p,b,q)=>[wrong((p+q)/2,'Promediaste las tasas sin ponderar los tamaños.'),wrong(p,'Usaste solo la tasa de la primera sede.'),wrong(q,'Usaste solo la tasa de la segunda sede.')],
+ (a,p,q)=>[wrong(a*(100-p-q)/100,'Descontaste ambos porcentajes sobre el fondo inicial.'),wrong(a*(100-p)/100,'No descontaste transporte.'),p===q?wrong(a,'No descontaste ninguna partida.'):wrong(a*(100-q)/100,'No descontaste materiales.')]
+];
+// This exact-cohort receipt is not a universal pedagogical gate. Novel
+// legitimate errors or wording need individual review, not automatic rejection.
+export function inspectPercentageCausal(q){
+ const key=checkPercentage(q);
+ const matches=rules.map(([pattern],i)=>({i,m:pattern.exec(q.prompt)})).filter(x=>x.m);
+ if(matches.length!==1)throw Error('unreviewed visible family '+q.id);
+ const {i,m}=matches[0],errors=causalRules[i](...m.slice(1).map(Number));
+ const values=errors.map(r=>fmt(r.value)),answer=fmt(key.key);
+ if(errors.some(r=>!Number.isFinite(r.value))||new Set(values).size!==3||values.includes(answer))throw Error('misconception collision '+q.id);
+ if(q.options[q.correct]!==answer||typeof q.explanation!=='string'||!q.explanation.endsWith(' Resultado: '+answer+'.')||q.optionExplanations?.[q.correct]!==q.explanation)throw Error('correct feedback '+q.id);
+ for(const [j,r] of errors.entries()){
+  const index=q.options.indexOf(values[j]);
+  if(index<0||index===q.correct||q.optionExplanations?.[index]!==r.reason+' '+q.explanation)throw Error('wrong feedback not causal '+q.id+' '+values[j]);
+ }
+ if(Object.keys(q.optionExplanations).length!==4)throw Error('feedback cardinality '+q.id);
+ return {id:q.id,family:i,key:answer,wrong:values,subcheck:'VISIBLE_MISCONCEPTION_RESULTS_AND_FEEDBACK_ALIGNMENT',semantic_status:'REVIEW'};
+}
