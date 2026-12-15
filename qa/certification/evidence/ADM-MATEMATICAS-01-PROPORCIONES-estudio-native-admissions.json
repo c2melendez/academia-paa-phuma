@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_ADJUDICATION_PENDING_CONTROLLED_PAGES_PUBLICATION",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "MATEMATICAS-01-PROPORCIONES",
+  "criteria_revision": "7.11",
+  "base_ledger": {
+    "path": "qa/certification/verified-checks.json",
+    "git_blob": "3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6"
+  },
+  "source": {
+    "private_adjudication": {
+      "filename": "ADM-Proporciones-adjudicacion-nativa-pendiente-Pages.json",
+      "sha256": "5503cf3fff32c64736aba45d7f74a4876a7679c8df2c02bb38f8a4b3c3ffeb11"
+    },
+    "private_projection": {
+      "filename": "ADM-Proporciones-proyeccion-privada-nativa.json",
+      "sha256": "930b0504d26928729367f7594c9485a54db7d9bbeb136b9a4e20af6d96a627e6"
+    },
+    "paa_checkout": "f914010272954755e327a6ee2b86eb7e88b679c3",
+    "paa_pages_run": 49441717014,
+    "paa_pages_artifact": 16834449518,
+    "play_candidate": "b2810cf11adb08f99dd04526d8892a654e9e11de",
+    "projection": {
+      "study_cycles": 300,
+      "legacy_exam_attempts": 30,
+      "existing_exclusive_admissions": 42,
+      "proposed_exclusive_inventory": 66,
+      "full_exam_enabled": false
+    }
+  },
+  "records": [
+    {
+      "id": "adm-estudio-proporciones-basico-pago-entrega",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "8380f20e9a22d17f51d007644e40c7cb0aa706bb382e4c65191d64822ec1a82f",
+      "proposed_live_content_hash": "f08a2e803b95cb23d434aedcea82d332c0bf57fbf778a6149ccddae8220d8104",
+      "criteria_scores": "33333333",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "proposed_replacement_id": "adm-r169-proporciones-basico-0-9",
+      "retirement_authorized": false
+    },
+    {
+      "id": "adm-estudio-proporciones-intermedio-precio-unitario-rebajado",
+      "bank_role": "estudio",
+      "level": "intermedio",
+      "reviewed_content_hash": "4a92619ee3415410614c409ed6c82e926ad96d5a928eb3976a1570c636089aaa",
+      "proposed_live_content_hash": "7c730c5072fcc0d0cd2beb013bf7925caff019e2cc264ceff3d120b245186201",
+      "criteria_scores": "33333333",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "proposed_replacement_id": "adm-r169-proporciones-intermedio-1-9",
+      "retirement_authorized": false
+    },
+    {
+      "id": "adm-estudio-proporciones-avanzado-bonificacion-y-rebaja",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "54e95d99180f1951ec28bf24462671398352327f19b7e4a945f9e144c24e27e8",
+      "proposed_live_content_hash": "af43ad0d5d5b2b00e21febf8db64848f72e60355df4de254d9db1acba7f785be",
+      "criteria_scores": "33333333",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "proposed_replacement_id": "adm-r169-proporciones-avanzado-2-9",
+      "retirement_authorized": false
+    }
+  ],
+  "publication": null,
+  "publication_pending": true,
+  "activation": false,
+  "full_exam_enabled": false,
+  "new_pass": 0,
+  "limits": "Identity and hash receipt only. Reserved stimuli and keys remain private. No PASS, no retirement or activation. Source quality dossiers and projection must be recovered from the private evidence; no publication can be inferred from this segment."
+}
