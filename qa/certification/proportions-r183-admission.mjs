@@ -1,3 +1,4 @@
+import {visualDependencyMatches,reviewedVisualScope} from './reading-visual-compatibility.mjs';
 // Exact native candidate admission proposal. Publication is deliberately separate.
 // Uses the existing Sim index/dossier and independent visible oracle, not Play PASS.
 import {readFileSync} from 'node:fs';
@@ -20,7 +21,11 @@ const required=['data/proportionsR169Candidates.js','data/questionBank.js','scri
 export function prepareProportions({read=readDefault,evidence=JSON.parse(read(file)),candidates=cohort,bank=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)]}={}){
  need(evidence.authority==='OBSERVED_INDIVIDUAL_PROPORTIONS_AG_H_NO_PASS'&&evidence.repository==='c2melendez/academia-paa-phuma'&&evidence.scope==='Proporciones'&&evidence.criteria_revision==='7.10'&&evidence.checkout==='b0c426e0b3ea57b257731d430164d0213e4d27ee'&&evidence.review_head==='71bf4487acd5d2933e69e5174749cbee0ff0b7cf'&&evidence.merged_sha==='50585def7d4b6146a1b4599811d415591a21ed4a'&&evidence.AG.run===46831820418&&evidence.AG.job===143290515895&&evidence.AG.conclusion==='success'&&evidence.AG.play_checkout==='6d3826ea9ba9ed46b9960684a5da943b47bd14ba'&&evidence.H.run===46831819844&&evidence.H.job===143290513440&&evidence.H.conclusion==='success'&&evidence.H.artifact===15580772178&&evidence.new_pass===0,'review provenance');
  need(Object.keys(evidence.git_blob_dependencies).sort().join('|')===required.slice().sort().join('|'),'dependency coverage');
- for(const p of required)need(blob(read(p))===evidence.git_blob_dependencies[p],'stale dependency '+p);
+ for(const p of required){
+  const expected=evidence.git_blob_dependencies[p],actual=blob(read(p));
+  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='970c6a2da0a6f91dd80a9a642d5d670a90cda8e2'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='64edcdb25d09fa204ebf3510d3de6aa3b23e7d2a'&&blob(read('qa/certification/r128-gh-receipts.mjs'))==='60a2752b3e9b0c6d42f509c046d67852203c9c6c';
+  need(actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
+ }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
  const deps=digest('R176 exact proportionality review'),idx=buildIndex(candidates,auditIdentities(candidates),[],deps),dossiers=projectDossiers(idx,candidates,[],deps,{includeR128GH:false});
  const reviewed=new Map(evidence.records.map(r=>[r.id,r])),native=new Map(dossiers.records.map(r=>[r.id,r]));

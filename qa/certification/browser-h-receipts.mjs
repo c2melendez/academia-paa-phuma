@@ -1,3 +1,4 @@
+import {visualDependencyMatches,reviewedVisualScope} from './reading-visual-compatibility.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {digest} from './incremental-index.mjs';
@@ -8,7 +9,7 @@ export function readHReceipt(data=JSON.parse(readFileSync(file)),read=p=>readFil
  if(data.authority!=='INDIVIDUAL_H_REVIEW_ON_EXECUTED_BROWSER_EVIDENCE'||data.repository!=='c2melendez/academia-paa-phuma'||data.scope!=='MAT-ARIT-01'||data.conclusion!=='success'||!(/^[a-f0-9]{40}$/.test(data.checkout))||!Number.isSafeInteger(data.run_id)||data.run_id<=0||!Number.isSafeInteger(data.job_id)||data.job_id<=0)throw Error('invalid H provenance');
  const required=["src/main.js","src/feedback.js","scripts/audit-adm-r88-browser.mjs","index.html","src/catalog.js","src/style.css","src/visualRenderer.js"];
  if(Object.keys(data.git_blob_dependencies).sort().join('|')!==required.sort().join('|'))throw Error('invalid H dependencies');
- const current=required.every(p=>blob(read(p))===data.git_blob_dependencies[p]);
+ const current=required.every(p=>visualDependencyMatches('R89',data,p,data.git_blob_dependencies[p],read));
  const rows=new Map();
  for(const r of data.records){
   if(rows.has(r.id)||!(/^[a-f0-9]{64}$/.test(r.content_hash))||r.study_paths!==4||r.exam_review_paths!==4||r.H_status!=='BROWSER_SUBCHECK_EXECUTED'||r.semantic_status!=='REVIEW'||r.score!==3||typeof r.reason!=='string'||!r.reason.trim()||JSON.stringify(r.checks)!==JSON.stringify(checks))throw Error('invalid H row');

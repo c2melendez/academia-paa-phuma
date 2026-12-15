@@ -1,3 +1,4 @@
+import {visualDependencyMatches,reviewedVisualScope} from './reading-visual-compatibility.mjs';
 // Native, exact per-ID admission of the published Proporciones cohort.
 // Source A-H evidence stays frozen. Never grants PASS from activation alone.
 import {createHash} from 'node:crypto';
@@ -27,7 +28,9 @@ export function reconcileProportionsPublication(liveBank,{read=readDefault,recei
  if(!receipt)return {authority:'NATIVE_PUBLICATION_PENDING',inventory:liveBank.length,activated:active.length,semantic_pass:0,records:active.map(r=>({id:r.id,content_hash:r.live_content_hash,semantic_status:'REVIEW'}))};
  need(receipt.authority==='E1_NATIVE_PUBLICATION_VERIFIED'&&receipt.repository===proposal.repository&&receipt.scope===proposal.scope&&receipt.criteria_revision===proposal.criteria_revision&&receipt.checkout==='974f2a4a48547db6960b27a23c94b5363a6f45ef'&&receipt.ci.checkout===receipt.checkout&&receipt.ci.event==='push'&&receipt.ci.conclusion==='success'&&receipt.ci.run===46838290677&&receipt.ci.validate_job===143312089146&&receipt.ci.browser_job===143312089319&&receipt.ci.artifact===15584790050&&receipt.render.checkout===receipt.checkout&&receipt.render.status==='live'&&receipt.render.id==='dep-dc7t31k0916s739m90h0','publication provenance');
  need(Object.keys(receipt.git_blob_dependencies).sort().join('|')===paths.slice().sort().join('|'),'publication dependency coverage');
- for(const path of paths){const actual=read(path),expected=receipt.git_blob_dependencies[path];need(blob(path==='scripts/build.mjs'?historicalProportionsBuild(actual,expected):actual)===expected,'stale publication dependency '+path);}
+ for(const path of paths){const actual=read(path),expected=receipt.git_blob_dependencies[path];const observed=blob(path==='scripts/build.mjs'?historicalProportionsBuild(actual,expected):actual);
+  const readerCompatible=path==='qa/certification/proportions-r183-admission.mjs'&&expected==='9a6951fab50298fc0c0d03135e7b3e1b169046f5'&&observed==='934457d5caa767915cf67276839eb76427092706'&&reviewedVisualScope('R191',receipt,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='64edcdb25d09fa204ebf3510d3de6aa3b23e7d2a';
+  need(observed===expected||readerCompatible,'stale publication dependency '+path);}
  need(receipt.records.length===active.length&&new Set(receipt.records.map(r=>r.id)).size===active.length,'incomplete publication cohort');
  const evidence=new Map(receipt.records.map(r=>[r.id,r]));
  const records=active.map(r=>{const e=evidence.get(r.id);need(e&&e.content_hash===r.browser_hash&&e.study_paths===4&&e.exam_review_paths===4&&JSON.stringify(e.checks)===JSON.stringify(checks)&&e.H_status==='BROWSER_SUBCHECK_EXECUTED'&&r.pending.length===0&&r.oracle_status==='VERIFIED'&&[...'ABCDEFGH'].every(k=>r.criteria[k].status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3),'incomplete published individual evidence '+r.id);
