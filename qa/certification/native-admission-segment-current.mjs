@@ -68,3 +68,78 @@ export function observeNativeSegmentsIsolated(registry,read=defaultRead){
   distinct_ids:complete?owners.size:null,
   observed_nonconflicting_records:rows.filter(row=>row.status==='OBSERVED').reduce((n,row)=>n+row.records,0),new_pass:0};
 }
+
+// Scoped E1 attachment to the existing Proporciones Study segment. The old
+// source/ledger stays immutable; legacy BANK is not the dedicated selector.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {digest} from './incremental-index.mjs';
+import {decideNativeDossier} from './native-dossier-gate-current.mjs';
+import {stimulusKey} from '../../src/certification/identity.js';
+export const proportionsStudyE1Path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-publication-e1.json';
+const studyScope='MATEMATICAS-01-PROPORCIONES';
+const proofCheckout='59dac1457195db86e67a7f9543b1bd8bd2e8f431';
+const nativeStudyPins={"qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-native-admissions.json":"d4696aaf15d95edcf93aa3e155d0052342529d31","scripts/export-revision-docente.mjs":"f5ae0e00323e432040a48b479cf857e5181f1444","scripts/publish-revision-docente-publica.mjs":"887e042c3b806b4dac7392cdae9a4f29db43f9b8","scripts/audit-teacher-pages.py":"d15219a4112c547582018925d286af5d59f75afc",".github/workflows/pages-docente.yml":"8e699a7d318ef1d6ea6157ac90e7771deefafde5","scripts/publish-proportions.mjs":"33e0fab21c4639d85109a07444635a3df296ed75","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/build.mjs":"b257337a1630b52655286a92e157295a5324c388","scripts/publish-cell-c09-pages.mjs":"7c10f9bcfd18561fccfa5bffd9ec0ae3d4b8f88d","scripts/publish-cell-study-pages.mjs":"3ab43d2d0f202b7fd47b7c519a195d7dcd8550a7","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","src/certification/identity.js":"ca3a30d20868b78871e94c313be6437cd3110462","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039"};
+const sourceDossiers={"adm-estudio-proporciones-basico-pago-entrega":"15201d6426ce071be4e8db0c0545875e841b0cc062457ed47db0fdb583bd824d","adm-estudio-proporciones-intermedio-precio-unitario-rebajado":"e37513bfc0d56940649c88154f35afcbc2ba927b1bbc3f7627c013dc2d1bfa43","adm-estudio-proporciones-avanzado-bonificacion-y-rebaja":"172a622802c9fcb47bf8256444ba500269094483e6bead8955cc2c7de012d94c"};
+const cohortHash=rows=>digest(rows.map(q=>({id:q.id,content_hash:digest(q)})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
+const gitBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const exactMap=rows=>{assert.ok(Array.isArray(rows));const m=new Map(rows.map(q=>[q.id,q]));assert.equal(m.size,rows.length,'duplicate Study identity');return m;};
+export function reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank},{proof=JSON.parse(defaultRead(proportionsStudyE1Path)),read=defaultRead}={}){
+ const p=proof,a=readNativeAdmissionSegment(studyScope,'estudio',read);
+ assert.deepEqual([p.schema,p.authority,p.repository,p.scope,p.bank_role,p.criteria_revision,p.checkout,p.full_exam_enabled,p.new_pass],[1,'E1_NATIVE_PROPORTIONS_STUDY_GITHUB_PAGES','c2melendez/academia-paa-phuma',studyScope,'estudio','7.11',proofCheckout,false,0],'Study E1 authority');
+ assert.deepEqual(p.ci,{"checkout":"59dac1457195db86e67a7f9543b1bd8bd2e8f431","event":"push","conclusion":"success","run":49632765918,"validate_job":152858080091,"browser_job":152858080150,"bilateral_run":49632766591},'Study E1 push provenance');
+ assert.deepEqual(p.pages,{"marker":"59dac1457195db86e67a7f9543b1bd8bd2e8f431","conclusion":"success","destination":"github-pages","run":49634824529,"build_job":152865491277,"deploy_job":152873508588,"artifact":16924948449,"artifact_sha256":"f7d0631240d0448eea654420b1f80e78adae031d917647796b3f7d47d303ce82","deployed_at":"2026-12-15T20:14:55.0871995Z","assets":{"data/approvedProportions.js":"a93aa057519cbe514c7f1a6d80376c90a715a192547621216645f73f71c2d992","data/questionBank.js":"f46e54d5b4f9fb66673cfffe49376192aff8c5c79b3c2c1a046861d77c782848","src/main.js":"e75615957ebae6f0b0ef6addea82833886f50eacc281099def3f6ede0cf335f5","data/contractualPublished.js":"803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d"}},'Study E1 Pages provenance');
+ assert.deepEqual(p.play,{"checkout":"2a23f79f8c004dd4bc7c597a60fb82284f8c39fb","pages_run":49638887711,"artifact":16925837612,"artifact_sha256":"5fb3332f99712d0a1cb603fc8bbb87c27f08fa78ecdfc942aa6822e896cc7d17","prior_candidate":"b2810cf11adb08f99dd04526d8892a654e9e11de","scoped_content_unchanged":true,"arithmetic_repaso_delta":{"stimuli":42,"comparisons":126,"exact":0,"compound":0,"near":0}},'Study E1 bilateral impact');
+ assert.deepEqual(p.source,{"private_adjudication_sha256":"5503cf3fff32c64736aba45d7f74a4876a7679c8df2c02bb38f8a4b3c3ffeb11","private_projection_sha256":"930b0504d26928729367f7594c9485a54db7d9bbeb136b9a4e20af6d96a627e6","prior_checkout":"f914010272954755e327a6ee2b86eb7e88b679c3","prior_artifact":16834449518,"prior_artifact_sha256":"c66050f8cef4c18b3944b86f9a0944d5e53a2e1912c382f64bcf1d74d90182e0"},'Study E1 source provenance');
+ assert.equal(p.source.private_adjudication_sha256,a.source.private_adjudication.sha256);
+ assert.equal(p.source.private_projection_sha256,a.source.private_projection.sha256);
+ assert.deepEqual(p.git_blob_dependencies,nativeStudyPins);
+ for(const [path,expected] of Object.entries(nativeStudyPins))assert.equal(gitBlob(read(path)),expected,'Study E1 impacted dependency '+path);
+ assert.deepEqual(p.cohort,{"historical":150,"retained":147,"successors":3,"per_level":50,"prior_selector_digest":"34319ee79702bea9ce63f5f9141f68b5346c949e23cb8c68b67557b942d7a8b6","current_selector_digest":"7f1bfa7d68699430f19f78bbe5d65f0858eb7290556eb9cb257df3da033d0c6b","legacy_digest":"b3d896fc8bf9efd22538107b3d99b823b3c07f4afdd1360f1bc9fd0bfac325b5","exclusive_digest":"ce2dbf924bd04007f0fd164b52642cae47c2b43b67798f261db1f459c5f20dd4","unchanged_legacy_and_exclusive_ids":1331,"exclusive_admissions":42},'Study E1 cohort observation');
+ assert.equal(cohortHash(original),p.cohort.prior_selector_digest,'historical Study cohort drift');
+ assert.equal(cohortHash(study),p.cohort.current_selector_digest,'active Study cohort drift');
+ assert.equal(historical.authority,'NATIVE_PUBLISHED_SEMANTIC_ADMISSION');
+ const old=exactMap(original),active=exactMap(study),legacy=exactMap(historical.records),review=exactMap(a.records),observed=exactMap(p.records);
+ assert.deepEqual([old.size,active.size,legacy.size,review.size,observed.size],[150,150,150,3,3]);
+ assert.equal(historical.semantic_pass,150);
+ const ids=new Set([...legacyBank,...exclusiveBank].map(q=>q.id)),stimuli=new Set([...legacyBank,...exclusiveBank].map(stimulusKey)),simIds=new Set(exclusiveBank.map(q=>q.id));
+ assert.equal(new Set(study.map(stimulusKey)).size,150,'Study stimulus collision');
+ const replaced=new Set(),admissions=[];
+ for(const r of p.records){
+  const d=review.get(r.id),q=active.get(r.id),pre=old.get(r.previous_selector_id),oldAdmission=legacy.get(r.previous_selector_id);
+  assert.ok(d&&q&&pre&&oldAdmission&&!replaced.has(pre.id)&&!active.has(pre.id)&&!old.has(q.id),'Study replacement mismatch');
+  assert.deepEqual([q.level,r.level,d.level,pre.level],[r.level,r.level,r.level,r.level]);
+  assert.deepEqual([q.bankRole,r.bank_role,d.bank_role],['estudio','estudio','estudio']);
+  assert.ok(!q.candidateOnly&&!q.reviewStatus&&!ids.has(q.id)&&!stimuli.has(stimulusKey(q)),'Study successor role/identity overlap');
+  assert.equal(d.reviewed_content_hash,r.reviewed_content_hash);
+  assert.equal(d.proposed_live_content_hash,r.content_hash);assert.equal(digest(q),r.content_hash);
+  assert.equal(d.proposed_replacement_id,pre.id);assert.equal(digest(pre),r.previous_content_hash);
+  assert.equal(oldAdmission.content_hash,r.previous_content_hash);
+  assert.equal(oldAdmission.semantic_status,'PASS_SEMANTIC');assert.equal(oldAdmission.oracle_status,'VERIFIED');
+  assert.equal(d.semantic_status,'REVIEW');assert.equal(d.retirement_authorized,false);
+  assert.deepEqual([r.oracle_status,r.semantic_status,r.teacher_status,r.empirical_status],['VERIFIED','REVIEW','PENDING','NOT_RUN']);
+  assert.equal(r.dossier_sha256,sourceDossiers[r.id]);assert.equal(digest(r.criteria),r.dossier_sha256,'individual adjudication digest');
+  assert.equal([... 'ABCDEFGH'].map(k=>r.criteria[k]?.score).join(''),d.criteria_scores);
+  assert.deepEqual(r.browser,{paths:4,availability:[50,1,0]});
+  assert.equal(decideNativeDossier({id:r.id,criteria:r.criteria}).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  replaced.add(pre.id);
+  const criteria={...r.criteria,H:{...r.criteria.H,evidence:[...r.criteria.H.evidence,{checkout:p.checkout,pages_run:p.pages.run,build_job:p.pages.build_job,artifact:p.pages.artifact,content_hash:r.content_hash,paths:4,availability:[50,1,0]}]}};
+  admissions.push({id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:'estudio',criteria_revision:'7.11',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED',criteria,teacher_status:'PENDING',empirical_status:'NOT_RUN',publication:{checkout:p.checkout,ci_run:p.ci.run,pages_run:p.pages.run,pages_deploy_job:p.pages.deploy_job,artifact:p.pages.artifact,adjudication_dossier_sha256:r.dossier_sha256}});
+ }
+ const accepted=exactMap(admissions),rows=study.map(q=>{
+  assert.ok(q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Proporciones'&&!q.candidateOnly&&!q.reviewStatus&&!simIds.has(q.id)&&!replaced.has(q.id),'Study scope or role overlap');
+  const o=legacy.get(q.id),n=accepted.get(q.id);assert.ok(Boolean(o)!==Boolean(n),'Study admission partition');
+  const r=o??n;assert.equal(r.content_hash,digest(q));assert.equal(r.semantic_status,'PASS_SEMANTIC');assert.equal(r.oracle_status,'VERIFIED');
+  // Historical R191 records were adjudicated under their pinned 7.10 reader.
+  // A/D/F reason-only and G map evidence are valid there. Do not re-gate
+  // the 147 admitted identities with the 7.11 array-evidence schema.
+  if(n)assert.equal(decideNativeDossier({id:r.id,criteria:r.criteria}).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  else assert.ok([...'ABCDEFGH'].every(k=>r.criteria[k]?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(r.criteria[k].score)&&r.criteria[k].score>=3&&r.criteria[k].score<=4)&&r.criteria.B.oracle_status==='VERIFIED','historical admission status');
+  return {id:q.id,level:q.level,content_hash:r.content_hash,semantic_status:r.semantic_status,origin:o?'HISTORICAL_RETAINED':'NATIVE_SUCCESSOR'};
+ });
+ for(const level of ['basico','intermedio','avanzado']){
+  const group=rows.filter(q=>q.level===level);assert.equal(group.length,50);assert.equal(group.filter(q=>q.origin==='HISTORICAL_RETAINED').length,49);
+ }
+ assert.equal(replaced.size,3);assert.equal(admissions.length,3);
+ return {schema:1,authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',repository:p.repository,scope:studyScope,checkout:p.checkout,inventory:150,semantic_pass:150,retained:147,successor_semantic_pass:3,retired_from_study_only:[...replaced].sort(),records:rows,admissions,publication:p.pages,exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
+}

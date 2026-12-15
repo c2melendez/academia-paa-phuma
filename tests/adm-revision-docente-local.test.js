@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareTeacherBundle,preparePublicTeacherBundle,prepareArithmeticTeacherBundle,projectProportionsStudy} from '../scripts/export-revision-docente.mjs';
+import {prepareTeacherBundle,preparePublicTeacherBundle,prepareArithmeticTeacherBundle,projectProportionsStudy,projectProportionsStudySources} from '../scripts/export-revision-docente.mjs';
 import {validateTeacherBundle,filterTeacherRows} from '../src/revision-docente.js';
 test('teacher local review consumes the 342 exact native questions, without admission',()=>{
  const b=prepareTeacherBundle();assert.equal(validateTeacherBundle(b),b);assert.equal(b.rows.length,342);
@@ -45,4 +45,61 @@ test('batch: 300 existing review-only arithmetic rows and three exact Study repl
  for(const subtopic of ['Fracciones','Porcentajes'])for(const level of ['basico','intermedio','avanzado'])assert.equal(filterTeacherRows(b,subtopic,'estudio',level).length,50);
  const bad=structuredClone(b);bad.rows.at(-1).role='simulacro';assert.throws(()=>validateTeacherBundle(bad));
  const stale=structuredClone(original);stale.find(q=>q.id==='adm-r169-proporciones-basico-0-9').prompt+=' alterado';assert.throws(()=>projectProportionsStudy(stale));
+});
+
+import {readFileSync} from 'node:fs';
+test('PR-07 Pages projection displays remaining dedicated Study items and preserves Cell projection anchors',async()=>{
+ const original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
+ const rawUI=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+ // R128/Proporciones insert this guard in dist, not src. Reproduce only
+ // that upstream transformation here; the existing Pages browser audit
+ // below the real build exercises the composed artifact.
+ const upstream='study.q=pick.question;study.recycled=pick.recycled;';
+ assert.equal(rawUI.split(upstream).length,2);
+ const ui=rawUI.replace(upstream,()=> 'if(pick.exhausted)alert("Completaste los 50 reactivos inéditos de "+study.subtopic+" de este nivel. No se reutilizarán automáticamente.");'+upstream);
+ const bank='import {APPROVED_PROPORTIONS} from "./approvedProportions.js";\nexport function nextStudy({area,topic,subtopic,level,history=[]}){\n const pool=APPROVED_PROPORTIONS.filter(q=>q.level===level),used=new Set(history),remaining=pool.filter(q=>!used.has(q.id)),counts=new Map();\n return {remaining:remaining.length};\n}\n';
+ const result=projectProportionsStudySources(bank,ui);
+ assert.equal(result.bank.split('export function nextStudy({area,topic,subtopic,level,history=[]}){').length,2);
+ assert.equal(result.ui.split(';const count=BANK.filter').length,2);
+ assert.equal(result.ui.split('if(pick.exhausted)alert(').length,2);
+ assert.equal(result.ui.split('📚 ${count} preguntas disponibles para esta combinación. Las no contestadas tendrán prioridad.').length,2);
+ const source='export const APPROVED_PROPORTIONS='+JSON.stringify(original)+';export const PROPORTIONS_STUDY='+JSON.stringify(study)+';';
+ const mod=await import('data:text/javascript;base64,'+Buffer.from(result.bank.replace('./approvedProportions.js','data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).toString('base64'));
+ for(const level of ['basico','intermedio','avanzado']){
+  const scope={area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level},ids=study.filter(q=>q.level===level).map(q=>q.id);
+  for(const n of [0,49,50]){
+   const history=ids.slice(0,n);assert.equal(mod.proportionsStudyAvailability(scope,history).length,50-n);
+   assert.equal(mod.nextStudy({...scope,history}).remaining,50-n);
+  }
+ }
+ assert.equal(mod.proportionsStudyAvailability({area:'naturales',topic:'Biología',subtopic:'Célula',level:'basico'},[]),null);
+ assert.match(result.ui,/proportionsAvailable\?\.length\?\?count/);
+ assert.match(result.ui,/No hay más preguntas inéditas de Proporciones/);
+ assert.throws(()=>projectProportionsStudySources(bank.replace('const pool=APPROVED_PROPORTIONS','const pool=STALE'),ui));
+ assert.throws(()=>projectProportionsStudySources(bank,ui.replace('function studySetup(){','function changed(){')));
+});
+
+import {reconcileProportionsStudyPages,proportionsStudyE1Path} from '../qa/certification/native-admission-segment-current.mjs';
+import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
+test('PR-07 E1: exact published Study role restores three native admissions without inflating historical BANK',()=>{
+ const original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
+ const historical=reconcileProportionsPublication(original);
+ const inputs={original,study,historical,legacyBank:original,exclusiveBank:[]};
+ const r=reconcileProportionsStudyPages(inputs);
+ assert.equal(r.authority,'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED');assert.equal(r.semantic_pass,150);
+ assert.equal(r.retained,147);assert.equal(r.successor_semantic_pass,3);assert.equal(r.admissions.length,3);
+ assert.equal(r.retired_from_study_only.length,3);assert.equal(historical.semantic_pass,150);
+ assert.equal(r.exclusive_union_verified,false);assert.equal(r.full_exam_enabled,false);assert.equal(r.new_pass,0);
+ const proof=JSON.parse(readFileSync(new URL('../'+proportionsStudyE1Path,import.meta.url),'utf8'));
+ const changed=mutate=>{const p=structuredClone(proof);mutate(p);assert.throws(()=>reconcileProportionsStudyPages(inputs,{proof:p}));};
+ changed(p=>p.pages.marker='0'.repeat(40));changed(p=>p.pages.artifact+=1);
+ changed(p=>p.records[0].criteria.B.oracle_status='REVIEW');
+ changed(p=>p.records[0].criteria.E.reason+=' alterado');
+ changed(p=>p.records[0].browser.paths=3);
+ changed(p=>p.records[0].previous_selector_id=p.records[1].previous_selector_id);
+ changed(p=>p.records[0].content_hash='0'.repeat(64));
+ const successor=study.find(q=>q.id===r.admissions[0].id);
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,exclusiveBank:[successor]}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,legacyBank:[...original,successor]}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,study:study.map(q=>q.id===successor.id?{...q,prompt:q.prompt+' alterado'}:q)}));
 });
