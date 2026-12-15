@@ -1,0 +1,172 @@
+name: ADM Lectura crítica and Operations compatibility
+on:
+  pull_request:
+    branches:
+      - adm/lectura-critica-visuales-20261213
+    paths:
+      - .github/workflows/adm-visual-practice-compatibility.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 59b921dc68ad3c8f5cd5a7cd0498032fac28c4a6
+      TARGET_TREE: 77fb2043c2f95960f8b0b9ca72495800442ba047
+      BASE: 897cc08cac70743138c55c59d5e034d7b6e567a6
+      PRIOR_BASE: dd312743b55663ca222b006ce52e74ddcfc84897
+      PRODUCT: ff62e6d27f0aab614320564498def9f0bec7e6ca
+      SOURCE_HEAD: 86857ae9e509e6b16c14984f15848b881c5a487a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recover existing H receipts and isolate preexisting historical identity drift
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$PRODUCT" HEAD -- . ':!.github/workflows/adm-visual-practice-compatibility.yml'
+          git merge-base --is-ancestor "$SOURCE_HEAD" HEAD
+          git merge-base --is-ancestor "$TARGET" "$SOURCE_HEAD"
+          test "$(git rev-parse "$TARGET^{tree}")" = "$TARGET_TREE"
+          test "$(git rev-parse "$TARGET^1")" = "$BASE"
+          test "$(git rev-parse "$TARGET^2")" = "$PRODUCT"
+          python3 - <<'PY'
+          import hashlib, io, json, os, re, subprocess, zipfile
+          from pathlib import Path
+          if not __debug__:
+              raise RuntimeError("assertions must be enabled")
+          repo=os.environ["GITHUB_REPOSITORY"]
+          assert repo=="c2melendez/academia-paa-phuma"
+          target,base,prior,source_head=[os.environ[k] for k in ("TARGET","BASE","PRIOR_BASE","SOURCE_HEAD")]
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def revision(ref,path):
+              return git("rev-parse",ref+":"+path).decode().strip()
+          def changes(a,b):
+              return set(git("diff","--name-only",a,b).decode().splitlines())
+          assert changes(prior,base)=={"qa/certification/family-preflight.mjs","tests/adm-family-preflight.test.js","tests/adm-genetics-independent.test.js"}
+          visual={"data/visualBank.js","src/visualRenderer.js","tests/answer-review.test.js","tests/bank.test.js"}
+          assert changes(base,target)==visual
+          assert all(revision(target,p)==revision(os.environ["PRODUCT"],p) for p in visual)
+          def api(path):
+              return subprocess.check_output(["gh","api","repos/"+repo+"/"+path])
+          def read_api(path):
+              return json.loads(api(path))
+          def check_run(run,head,event,workflow,result,job,steps):
+              r=read_api(f"actions/runs/{run}")
+              assert (r["id"],r["head_sha"],r["event"],r["workflow_id"],r["status"],r["conclusion"],r["run_attempt"],r["repository"]["full_name"])==(run,head,event,workflow,"completed",result,1,repo)
+              p=read_api(f"actions/runs/{run}/attempts/1/jobs?per_page=100")
+              assert p["total_count"]==len(p["jobs"])
+              matches=[j for j in p["jobs"] if j["id"]==job]
+              assert len(matches)==1
+              j=matches[0]
+              assert (j["head_sha"],j["run_attempt"],j["status"],j["conclusion"])==(head,1,"completed",result)
+              for name,conclusion in steps:
+                  assert any(s["name"]==name and s["conclusion"]==conclusion for s in j["steps"]),name
+          check_run(49616600788,source_head,"pull_request",452166169,"failure",152800148383,[
+              ("Bind isolated witness and candidate without broad workflow diff","success"),
+              ("Run only historical R88 R92 R94 cohorts on exact product target","success"),
+              ("Verify exact receipt boundaries and compare all 50 historical H identities","failure"),
+              ("Run actions/upload-artifact@v4","success")])
+          check_run(49606246462,prior,"push",420101178,"success",152762876313,[
+              ("Execute all disciplines with bounded concurrent workers","success")])
+          provenance=[]
+          def archive(run,head,aid,name,digest,members):
+              page=read_api(f"actions/runs/{run}/artifacts?per_page=100")
+              assert page["total_count"]==len(page["artifacts"])
+              hits=[a for a in page["artifacts"] if a["id"]==aid and a["name"]==name]
+              assert len(hits)==1
+              a=hits[0]; w=a["workflow_run"]
+              assert not a["expired"] and a["digest"]=="sha256:"+digest
+              assert w["id"]==run and w["head_sha"]==head and w["repository_id"]==1459988341
+              raw=api(f"actions/artifacts/{aid}/zip")
+              assert hashlib.sha256(raw).hexdigest()==digest
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and set(z.namelist())==set(members) and len(z.namelist())==len(members)
+                  result={f:z.read(f) for f in members}
+              provenance.append({"run":run,"head":head,"artifact":aid,"sha256":digest})
+              return result
+          names=["adm-r88-browser-h.json","adm-r92-browser-h.json","adm-r94-browser-h.json"]
+          observed=archive(49616600788,source_head,16915994116,"adm-reading-h-residual-evidence","037222d933f33b5e3f1fe0165dd00e64ec64445d5a45a918818cf179acbb1eb0",names+["residual-paths.txt"])
+          assert set(observed["residual-paths.txt"].decode().splitlines())==visual
+          specs=[(16912721968,"ed2d32c27fd02efde73b830666f68b14c7005aff2b5d0f6431a0ab8182db8b2c",18),
+                 (16912995619,"297959baa7a44b8da7b5b71eefc86070e1b568f2e52c96de7545077c971d2aa0",20),
+                 (16912960716,"285b1b6767656755dbf2d2c024930505dfba2ed31194efdb3e65dad2db2fde19",12)]
+          checks=["keyboard_enter_space","visible_text_feedback","focus_after_study","disabled_after_study","exam_no_key_display","aria_pressed_choice","review_text_status","per_option_feedback"]
+          def checked_rows(raw,checkout,run,n):
+              a=json.loads(raw)
+              assert a["authority"]=="BROWSER_SUBCHECK_NO_SEMANTIC_PASS" and a["checkout"]==checkout and str(a["run_id"])==str(run)
+              assert a["summary"]=={"ids":n,"study_paths":n*4,"exam_review_paths":n*4,"new_pass":0}
+              rows={r["id"]:r for r in a["records"]}
+              assert len(rows)==len(a["records"])==n
+              for r in rows.values():
+                  assert re.fullmatch("[0-9a-f]{64}",r["content_hash"])
+                  assert r["study_paths"]==r["exam_review_paths"]==4 and r["checks"]==checks
+                  assert r["semantic_status"]=="REVIEW" and r["H_status"]=="BROWSER_SUBCHECK_EXECUTED"
+              return rows
+          current={}
+          for name,(aid,sha,n) in zip(names,specs):
+              old=archive(49606246462,prior,aid,name.removesuffix(".json"),sha,[name])
+              before=checked_rows(old[name],prior,49606246462,n)
+              after=checked_rows(observed[name],target,49616600788,n)
+              assert before==after,"current baseline/candidate browser identity or controls changed"
+              assert not set(current)&set(after)
+              current.update(after)
+          assert len(current)==50
+          def receipt(path,blob):
+              assert all(revision(s,path)==blob for s in (prior,base,target))
+              raw=git("show",target+":"+path)
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob
+              return json.loads(raw)
+          r89=receipt("qa/certification/evidence/MAT-ARIT-01-R89-H.json","db2ffffe128e2f8362d704311e09be9850511683")
+          r106=receipt("qa/certification/evidence/ADM-R106-disciplinary-individual.json","d0f574adef36ab0c185895492a1d9f0fc15564aa")
+          r125=receipt("qa/certification/evidence/ADM-R125-R116-individual.json","4cb1014ba01d3ee457e3770695a91ad587eeadcf")
+          pins={}
+          for key,deps in [("R89",r89["git_blob_dependencies"]),("R106",r106["source_browser"]["git_blob_dependencies"])]:
+              rows=[{"path":p,"historical":h,"base":revision(base,p),"current":revision(target,p)} for p,h in deps.items()]
+              assert all(r["historical"]==r["base"] for r in rows)
+              assert {r["path"] for r in rows if r["base"]!=r["current"]}=={"src/visualRenderer.js"}
+              pins[key]=rows
+          for p in ("scripts/run-adm-browser-cohorts.mjs","scripts/dev.mjs","data/questionBank.js"):
+              assert revision(prior,p)==revision(base,p)==revision(target,p)
+          historical={}
+          for name,rows,n in [("R89",r89["records"],18),("R106",[r["browser"] for r in r106["records"]],32)]:
+              assert len(rows)==n
+              for row in rows:
+                  assert row["id"] not in historical and row["checks"]==checks and row["study_paths"]==row["exam_review_paths"]==4
+                  historical[row["id"]]=(name,row["content_hash"])
+          assert set(historical)==set(current)
+          assert all(r["id"]==r["browser"]["id"] and r["browser_content_hash"]==r["browser"]["content_hash"] for r in r106["records"])
+          successor_pairs={(r["id"],r["content_hash"]) for r in r125["records"]}
+          assert len(successor_pairs)==17
+          rows=[]
+          for i,r in sorted(current.items()):
+              group,old_hash=historical[i]
+              assert (i,r["content_hash"]) not in successor_pairs
+              rows.append({"id":i,"scope":group,"historical_hash":old_hash,"current_hash":r["content_hash"],
+                           "status":"HISTORICAL_H_IDENTITY_MATCH" if old_hash==r["content_hash"] else "REVIEW_PREEXISTING_HISTORICAL_HASH_DRIFT",
+                           "current_H_paths":8,"new_pass":0})
+          held=[r["id"] for r in rows if r["status"]=="REVIEW_PREEXISTING_HISTORICAL_HASH_DRIFT"]
+          assert held==["spanish-editorial-avanzado-12","spanish-editorial-avanzado-13"]
+          assert sum(r["status"]=="HISTORICAL_H_IDENTITY_MATCH" for r in rows)==48
+          report={"authority":"SCOPED_H_RECEIPT_RECOVERY_NO_PASS_NO_REUSE_NO_ACTIVATION","repository":repo,
+                  "target":target,"target_tree":os.environ["TARGET_TREE"],"base":base,"prior_base":prior,"source_failed_run":49616600788,
+                  "recovery_run":os.environ["GITHUB_RUN_ID"],"provenance":provenance,"dependencies":pins,"records":rows,
+                  "summary":{"current_observed":50,"historical_matched":48,"historical_review":2,"recovered_paths":400,"new_browser_paths":0,"new_pass":0,"reuse_authorized":False},
+                  "limitations":"Current baseline and candidate rows identical; historical drift held locally, not new semantics, native admission, publication, or complete H. No browser rerun."}
+          Path("reports").mkdir(exist_ok=True)
+          Path("reports/adm-reading-h-recovery.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("ADM_H_RECOVERY "+json.dumps(report["summary"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: adm-reading-h-recovery
+          path: reports/adm-reading-h-recovery.json
+          if-no-files-found: error
