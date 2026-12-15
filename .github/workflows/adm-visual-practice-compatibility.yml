@@ -13,120 +13,117 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      PRODUCT_BASE: e9209d464a03d9a55911c7f99dd0c66036f67e95
-      ADM_TARGET: db02efe81f0f72ef0606157f04a2216e0fc55bda
+      PRODUCT_BASE: 897cc08cac70743138c55c59d5e034d7b6e567a6
       PREVIOUS_PRODUCT: ff62e6d27f0aab614320564498def9f0bec7e6ca
-      PREVIOUS_WITNESS: 8f06584b48a984bd42b9bcb7b1da161bff66797b
+      ADM_TARGET: 59b921dc68ad3c8f5cd5a7cd0498032fac28c4a6
+      ADM_TARGET_TREE: 77fb2043c2f95960f8b0b9ca72495800442ba047
+      ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Bind exact reconciled tree and recover prior scoped witnesses
+      - name: Bind isolated witness and candidate without broad workflow diff
         shell: bash
         run: |
           set -euo pipefail
+          git diff --exit-code "$PREVIOUS_PRODUCT" HEAD -- . ':!.github/workflows/adm-visual-practice-compatibility.yml'
           git merge-base --is-ancestor "$ADM_TARGET" HEAD
-          git diff --exit-code "$ADM_TARGET" HEAD -- . ':!.github/workflows/adm-visual-practice-compatibility.yml'
-          test "$(git rev-parse "$ADM_TARGET^{tree}")" = "e54453b8433d10bad87259135705d63c5926a2c9"
+          test "$(git rev-parse "$ADM_TARGET^{tree}")" = "$ADM_TARGET_TREE"
+          test "$(git rev-parse "$ADM_TARGET^1")" = "$PRODUCT_BASE"
+          test "$(git rev-parse "$ADM_TARGET^2")" = "$PREVIOUS_PRODUCT"
           mkdir -p reports
           git diff --name-only "$PRODUCT_BASE" "$ADM_TARGET" > reports/residual-paths.txt
           printf '%s\n' data/visualBank.js src/visualRenderer.js tests/answer-review.test.js tests/bank.test.js | diff - reports/residual-paths.txt
           git diff --exit-code "$PREVIOUS_PRODUCT" "$ADM_TARGET" -- data/visualBank.js src/visualRenderer.js tests/answer-review.test.js tests/bank.test.js
-          git worktree add --detach "$RUNNER_TEMP/adm-residual-base" "$PRODUCT_BASE"
-          trap 'git worktree remove --force "$RUNNER_TEMP/adm-residual-base"' EXIT
-          BASE_DIR="$RUNNER_TEMP/adm-residual-base" node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import {readFileSync,writeFileSync} from 'node:fs';
-          import {execFileSync} from 'node:child_process';
-          import {pathToFileURL} from 'node:url';
-          import {BANK} from './data/questionBank.js';
-          import {proportionsR169Candidates as candidates} from './data/proportionsR169Candidates.js';
-          import {fingerprintVisible} from './scripts/adm-r140-bilateral-g.mjs';
-          import {digest} from './qa/certification/incremental-index.mjs';
-          const load=p=>JSON.parse(readFileSync(p,'utf8'));
-          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
-          const gh=load('qa/certification/evidence/ADM-R143-R128-GH-individual.json');
-          const r125=load('qa/certification/evidence/ADM-R125-R116-individual.json');
-          const r183=load('qa/certification/evidence/ADM-R183-proportions-AGH-observed.json');
-          const pins={};
-          // Recover historical G/H by exact relevant blobs; previous E1 is
-          // already independently reconciled by the executor. No new PASS.
-          for(const [name,deps] of Object.entries({R128_G:gh.G.dependencies,R128_H:gh.H.dependencies,R116_H:r125.source.dependencies})){
-            const rows=Object.keys(deps).map(p=>({path:p,prior:git('rev-parse',process.env.PREVIOUS_PRODUCT+':'+p),current:git('rev-parse',process.env.ADM_TARGET+':'+p)}));
-            assert.ok(rows.every(r=>r.prior===r.current),name+' material inputs drift');
-            pins[name]=rows;
-          }
-          const deps=Object.entries(r183.git_blob_dependencies).map(([p,h])=>({path:p,historical:h,base:git('rev-parse',process.env.PRODUCT_BASE+':'+p),current:git('rev-parse',process.env.ADM_TARGET+':'+p)}));
-          assert.ok(deps.every(r=>r.base===r.historical),'R183 baseline drift');
-          assert.deepEqual(deps.filter(r=>r.base!==r.current).map(r=>r.path),['src/visualRenderer.js']);
-          pins.R183=deps;
-          const {BANK:before}=await import(pathToFileURL(process.env.BASE_DIR+'/data/questionBank.js').href);
-          const old=new Map(before.map(q=>[q.id,q])),live=new Map(BANK.map(q=>[q.id,q]));
-          assert.equal(old.size,before.length);assert.equal(live.size,BANK.length);assert.deepEqual([...old.keys()].sort(),[...live.keys()].sort());
-          const changed=[...live.keys()].filter(id=>digest(old.get(id))!==digest(live.get(id))).sort();
-          assert.equal(changed.length,36);
-          for(const family of ['reading-bars','reading-pictograph'])assert.equal(changed.filter(id=>id.includes(family)).length,18);
-          // Reuse the exact pinned R172 comparison implementation without
-          // calling its R128 activation-dependent full-bank audit.
-          const source=readFileSync('scripts/adm-r172-proportions-ceg.mjs','utf8');
-          const from=source.indexOf('function compare(a,bank){'),to=source.indexOf('export function audit(play){',from);
-          assert.ok(from>=0&&to>from);
-          const {compare}=await import('data:text/javascript;base64,'+Buffer.from('export '+source.slice(from,to)).toString('base64'));
-          const fields=q=>[q.prompt,q.passage,[q.passage,q.prompt].filter(Boolean).join(' '),...(q.options??[])].filter(x=>typeof x==='string'&&x.trim()).map(fingerprintVisible);
-          const refs=bank=>changed.map(id=>({id,fields:fields(bank.get(id))}));
-          const pre=refs(old),post=refs(live),reviewed=new Map(r183.records.map(r=>[r.id,r]));
-          assert.equal(candidates.length,150);assert.equal(reviewed.size,150);
-          const rows=candidates.map(q=>{
-            const r=reviewed.get(q.id);assert.equal(digest(q),r.content_hash);
-            const a=[fingerprintVisible(q.prompt)],before=compare(a,pre),after=compare(a,post);
-            // Positive sensitivity: a new duplicate would be detected.
-            assert.deepEqual(compare(a,[{id:'negative-control',fields:a}]).exact,['negative-control']);
-            return {id:q.id,hash:digest(q),before,after,equivalent:JSON.stringify(before)===JSON.stringify(after)};
-          });
-          const report={authority:'SCOPED_IMPACT_WITNESS_NO_PASS',checkout:git('rev-parse','HEAD'),target:process.env.ADM_TARGET,base:process.env.PRODUCT_BASE,
-            prior:{product:process.env.PREVIOUS_PRODUCT,witness:process.env.PREVIOUS_WITNESS,R128_G:{run:49132247757,job:151137835692,ids:150},R128_R116_H:{run:49132738529,artifact:16684038316,ids:167}},
-            dependencies:pins,changed:changed.map(id=>({id,before:digest(old.get(id)),after:digest(live.get(id))})),
-            proportions_G_delta:rows,new_pass:0};
-          writeFileSync('reports/adm-reading-visual-residual.json',JSON.stringify(report,null,2)+'\n');
-          console.log('ADM_VISUAL_DELTA '+JSON.stringify({changed:changed.length,proportions_G:rows.filter(r=>r.equivalent).length,prior_R128_R116_inputs_equal:true,new_pass:0}));
-          assert.ok(rows.every(r=>r.equivalent),'Proporciones G delta changed');
-          NODE
-      - name: Install existing browser runtime only for missing R183 H
+          git worktree add --detach "$RUNNER_TEMP/adm-residual-target" "$ADM_TARGET"
+          git -C "$RUNNER_TEMP/adm-residual-target" diff --exit-code HEAD
+      - name: Install existing browser runtime once for residual R89 R106
         run: |
           npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
           /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
-      - name: Recover missing Proporciones H through native R176 isolated harness
-        env:
-          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r176-proportions-browser.mjs
-      - name: Compare every recovered Proporciones H identity to native receipt
+      - name: Run only historical R88 R92 R94 cohorts on exact product target
+        shell: bash
         run: |
-          node --input-type=module <<'NODE'
+          set -euo pipefail
+          outer="$PWD"
+          cd "$RUNNER_TEMP/adm-residual-target"
+          test "$(git rev-parse HEAD)" = "$ADM_TARGET"
+          GITHUB_SHA="$ADM_TARGET" node scripts/run-adm-browser-cohorts.mjs
+          cp reports/adm-r88-browser-h.json reports/adm-r92-browser-h.json reports/adm-r94-browser-h.json "$outer/reports/"
+          git diff --exit-code HEAD
+      - name: Verify exact receipt boundaries and compare all 50 historical H identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUTER="$PWD" node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync,writeFileSync} from 'node:fs';
-          const load=p=>JSON.parse(readFileSync(p,'utf8'));
-          const old=load('qa/certification/evidence/ADM-R183-proportions-AGH-observed.json');
-          const now=load('reports/adm-r176-browser-h.json');
-          const report=load('reports/adm-reading-visual-residual.json');
-          assert.equal(now.checkout,report.checkout);assert.equal(String(now.run_id),String(process.env.GITHUB_RUN_ID));
-          assert.equal(now.records.length,150);assert.equal(new Set(now.records.map(r=>r.id)).size,150);
-          const before=new Map(old.records.map(r=>[r.id,r]));
-          const rows=now.records.map(r=>{const p=before.get(r.id);assert.ok(p);assert.equal(r.canonical_content_hash,p.content_hash);assert.equal(r.content_hash,p.browser.content_hash);assert.equal(r.H_status,p.browser.H_status);assert.deepEqual(r.checks,p.browser.checks);assert.equal(r.study_paths,4);assert.equal(r.exam_review_paths,4);
-            return {id:r.id,canonical_hash:r.canonical_content_hash,browser_hash:r.content_hash,checks:r.checks,study_paths:r.study_paths,exam_review_paths:r.exam_review_paths};
-          });
-          report.proportions_H=rows;report.summary={G_equivalent:150,H_equivalent:150,H_paths:1200,new_pass:0};
-          writeFileSync('reports/adm-reading-visual-residual.json',JSON.stringify(report,null,2)+'\n');
-          console.log('ADM_VISUAL_RESIDUAL '+JSON.stringify(report.summary));
+          import {execFileSync} from 'node:child_process';
+          const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+          const target=process.env.ADM_TARGET,base=process.env.PRODUCT_BASE;
+          const receipt=p=>JSON.parse(git('show',target+':'+p));
+          const r89p='qa/certification/evidence/MAT-ARIT-01-R89-H.json';
+          const r106p='qa/certification/evidence/ADM-R106-disciplinary-individual.json';
+          const r125p='qa/certification/evidence/ADM-R125-R116-individual.json';
+          const r89=receipt(r89p),r106=receipt(r106p),r125=receipt(r125p);
+          for(const [p,h] of [[r89p,'db2ffffe128e2f8362d704311e09be9850511683'],[r106p,'d0f574adef36ab0c185895492a1d9f0fc15564aa'],[r125p,'4cb1014ba01d3ee457e3770695a91ad587eeadcf']]){
+            assert.equal(git('rev-parse',base+':'+p),h);
+            assert.equal(git('rev-parse',target+':'+p),h);
+          }
+          const dependencies={};
+          for(const [name,deps] of Object.entries({R89:r89.git_blob_dependencies,R106:r106.source_browser.git_blob_dependencies})){
+            const rows=Object.entries(deps).map(([path,historical])=>({path,historical,base:git('rev-parse',base+':'+path),current:git('rev-parse',target+':'+path)}));
+            assert.ok(rows.every(r=>r.historical===r.base),name+' historical dependency drift');
+            assert.deepEqual(rows.filter(r=>r.base!==r.current).map(r=>r.path),['src/visualRenderer.js']);
+            dependencies[name]=rows;
+          }
+          for(const p of ['scripts/run-adm-browser-cohorts.mjs','scripts/dev.mjs','data/questionBank.js']){
+            assert.equal(git('rev-parse',base+':'+p),git('rev-parse',target+':'+p),p+' changed');
+          }
+          const groups=[['R89',r89.records,['adm-r88-browser-h.json']],['R106',r106.records.map(r=>{assert.equal(r.browser_content_hash,r.browser.content_hash);assert.equal(r.id,r.browser.id);return r.browser;}),['adm-r92-browser-h.json','adm-r94-browser-h.json']]];
+          const all=new Set(),results={};
+          const successors=new Map(r125.records.map(r=>[r.id,r.content_hash]));
+          assert.equal(successors.size,17);
+          for(const [name,old,files] of groups){
+            const byId=new Map(old.map(r=>[r.id,r]));
+            assert.equal(byId.size,name==='R89'?18:32);
+            const rows=files.flatMap(file=>{
+              const a=JSON.parse(readFileSync('reports/'+file,'utf8'));
+              assert.equal(a.authority,'BROWSER_SUBCHECK_NO_SEMANTIC_PASS');
+              assert.equal(a.checkout,target);
+              assert.equal(String(a.run_id),String(process.env.GITHUB_RUN_ID));
+              assert.equal(a.summary.new_pass,0);
+              return a.records;
+            });
+            assert.equal(rows.length,byId.size);
+            assert.equal(new Set(rows.map(r=>r.id)).size,byId.size);
+            results[name]=rows.map(r=>{
+              const p=byId.get(r.id);assert.ok(p,'missing historical row '+r.id);
+              assert.equal(p.content_hash,r.content_hash,r.id+' historical hash mismatch');
+              assert.equal(r.H_status,p.H_status);assert.equal(r.semantic_status,'REVIEW');
+              assert.deepEqual(r.checks,p.checks);assert.equal(r.study_paths,4);assert.equal(r.exam_review_paths,4);
+              const key=r.id+':'+r.content_hash;assert.ok(!all.has(key));all.add(key);
+              assert.notEqual(successors.get(r.id),r.content_hash,'R116 identical pair would be redundant');
+              return {id:r.id,content_hash:r.content_hash,checks:r.checks,study_paths:4,exam_review_paths:4};
+            });
+          }
+          assert.equal(all.size,50);
+          const report={authority:'SCOPED_H_COMPATIBILITY_WITNESS_NO_PASS_NO_ACTIVATION',witness_checkout:git('rev-parse','HEAD'),target,tree:process.env.ADM_TARGET_TREE,base,run_id:process.env.GITHUB_RUN_ID,prior_artifacts:[16684038316,16910028478],dependencies,results,summary:{R89:18,R106:32,ids:50,paths:400,new_pass:0,reuse_authorized:false}};
+          writeFileSync('reports/adm-reading-h-residual.json',JSON.stringify(report,null,2)+'\n');
+          console.log('ADM_READING_H_RESIDUAL '+JSON.stringify(report.summary));
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adm-reading-visual-residual-evidence
+          name: adm-reading-h-residual-evidence
           path: |
             reports/residual-paths.txt
-            reports/adm-reading-visual-residual.json
-            reports/adm-r176-browser-h.json
+            reports/adm-reading-h-residual.json
+            reports/adm-r88-browser-h.json
+            reports/adm-r92-browser-h.json
+            reports/adm-r94-browser-h.json
           if-no-files-found: error

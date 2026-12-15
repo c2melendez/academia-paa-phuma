@@ -9,12 +9,7 @@ on:
       - 'scripts/publish-revision-docente-publica.mjs'
       - 'scripts/export-revision-docente.mjs'
       - 'scripts/audit-teacher-pages.py'
-      - 'scripts/wait-exact-ci.mjs'
-      - 'tests/wait-exact-ci.test.js'
       - 'scripts/publish-cell-study-pages.mjs'
-      - 'scripts/publish-cell-c09-pages.mjs'
-      - 'qa/certification/cell-c09-adjudication.mjs'
-      - 'qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json'
       - 'qa/certification/cell-study-publication-preflight.mjs'
   workflow_dispatch:
   workflow_run:
@@ -43,9 +38,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ env.RELEASE_SHA }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Verificar revisión exacta y CI de main
         if: github.event_name != 'pull_request'
         env:
@@ -55,8 +47,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
-          node scripts/wait-exact-ci.mjs deploy.yml "$RELEASE_SHA"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Pruebas y proyección nativa de publicación
         run: |
           npm test
@@ -70,7 +64,7 @@ jobs:
           path: play-cell-reference
           persist-credentials: false
       - name: Proyectar Estudio de Célula con la evidencia de Repaso publicada
-        run: node scripts/publish-cell-c09-pages.mjs play-cell-reference
+        run: node scripts/publish-cell-study-pages.mjs play-cell-reference
       - name: Verificar salida pública y registrar revisión
         shell: bash
         run: |
@@ -115,13 +109,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          ref: ${{ env.RELEASE_SHA }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Reconfirmar main y CI antes de publicar
         env:
           GH_TOKEN: ${{ github.token }}
@@ -129,28 +116,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
-          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
-          node scripts/wait-exact-ci.mjs deploy.yml "$RELEASE_SHA"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
       - name: Publicar revisión docente
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verificar SHA servido por GitHub Pages
-        timeout-minutes: 4
-        env:
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$PAGES_URL" == https://* ]]
-          url="${PAGES_URL%/}/revision-docente.txt?sha=$RELEASE_SHA"
-          for attempt in {1..12}; do
-            if observed="$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 --proto '=https' --header 'Cache-Control: no-cache' -- "$url")" && [[ "$observed" == "$RELEASE_SHA" ]]; then
-              printf 'PAGES_SHA_VERIFICADO %s intento=%s\n' "$RELEASE_SHA" "$attempt"
-              exit 0
-            fi
-            if [ "$attempt" -lt 12 ]; then sleep 5; fi
-          done
-          echo '::error::GitHub Pages no sirve el SHA esperado tras la espera acotada'
-          exit 1

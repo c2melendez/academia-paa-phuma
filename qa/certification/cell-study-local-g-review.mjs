@@ -457,15 +457,7 @@ export function reviewCellReservedFocus(projection=projectCellStudyReservedRepai
 }
 
 export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReservedRepairs(),reader=read}={}){
- for(const [p,h] of Object.entries(pins)){
-  let bytes=reader(p);
-  // Verify historical bytes by reversing exactly the two opt-in additions.
-  if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='34ed8be28ed02086edc3dc0fc567e3280863690c'){
-   bytes=Buffer.from(bytes.toString().replace('includeDossier=false,','')
-    .replace('...(includeDossier&&obs?{observedCriteria:obs.d.criteria}:{}),',''));
-  }
-  assert.equal(blob(bytes),h,'stale R243 review dependency '+p);
- }
+ for(const [p,h] of Object.entries(pins))assert.equal(blob(reader(p)),h,'stale R243 review dependency '+p);
  const canonical=projectCellStudyReservedRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale local G identity '+q.id);

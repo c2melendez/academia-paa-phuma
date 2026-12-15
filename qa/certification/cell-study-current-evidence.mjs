@@ -45,7 +45,7 @@ function recoverFocused(reader=read,projection=projectCellStudyFocusedRepairs())
  assert.ok(rows.every(d=>d.pending.join('')==='G'&&d.new_pass===0));
  return rows;
 }
-export function observeCurrentCellStudyEvidence({includeDossier=false,projection=projectCellStudyReservedRepairs()}={}){
+export function observeCurrentCellStudyEvidence({projection=projectCellStudyReservedRepairs()}={}){
  const canonical=projectCellStudyReservedRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);assert.equal(projection.rows.length,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale current candidate '+q.id);
@@ -64,7 +64,7 @@ export function observeCurrentCellStudyEvidence({includeDossier=false,projection
  }
  const rows=projection.rows.filter(q=>q.bankRole==='estudio').map(q=>{
  const hash=digest(q),obs=exact.get(q.id+'|'+hash);
- return {id:q.id,content_hash:hash,level:q.level,objective:q.objective,evidence_source:obs?.source??null,...(includeDossier&&obs?{observedCriteria:obs.d.criteria}:{}),afh_observed:!!obs,pending:obs?['G']:[...'ABCDEFGH'],semantic_status:'REVIEW',new_pass:0};
+ return {id:q.id,content_hash:hash,level:q.level,objective:q.objective,evidence_source:obs?.source??null,afh_observed:!!obs,pending:obs?['G']:[...'ABCDEFGH'],semantic_status:'REVIEW',new_pass:0};
  });
  assert.equal(rows.length,150);assert.equal(rows.filter(r=>r.afh_observed).length,148);
  const missing=rows.filter(r=>!r.afh_observed).map(r=>r.id).sort();

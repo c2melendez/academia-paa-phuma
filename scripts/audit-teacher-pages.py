@@ -5,26 +5,20 @@ import re
 from playwright.sync_api import sync_playwright, expect
 
 def audit_cell_study(page, base):
-    with open('qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json', encoding='utf-8') as source:
-        receipt = json.load(source)
-    ids = [row['id'] for row in receipt['published']]
-    ids.extend(row['id'] for row in receipt['decisions'] if row['bank_role'] == 'estudio')
-    expected = {level: {item for item in ids if f'-{level}-' in item}
-                for level in ('basico', 'intermedio', 'avanzado')}
-    assert all(len(items) == 50 for items in expected.values())
+    expected = {
+        'basico': {'adm-estudio-celula-basico-023'},
+        'intermedio': {'adm-estudio-celula-intermedio-001', 'adm-estudio-celula-intermedio-002'},
+        'avanzado': {'adm-estudio-celula-avanzado-026'},
+    }
     page.goto(base)
     public = page.evaluate("""async () => {
         const {CELL_STUDY_PUBLISHED: study} = await import('./data/cellStudyPublished.js');
         const {BANK, generateExam} = await import('./data/questionBank.js');
         const {EXCLUSIVE_BANK} = await import('./data/contractualPublished.js');
-        return {study, reserved: EXCLUSIVE_BANK.filter(q => q.id.startsWith("adm-simulacro-celula-")).map(q => q.id),
-            in_other_banks: study.some(q =>
+        return {study, in_other_banks: study.some(q =>
             [...BANK, ...EXCLUSIVE_BANK, ...generateExam(q.level).questions].some(x => x.id === q.id))};
     }""")
     assert not public['in_other_banks']
-    assert len(set(public['reserved'])) == 18
-    reserved = {row['id'] for row in receipt['decisions'] if row['bank_role'] == 'simulacro'}
-    assert reserved.issubset(public['reserved'])
     study = {q['prompt']: q for q in public['study']}
     assert set(q['id'] for q in study.values()) == set.union(*expected.values())
     page.locator('button[data-action=study]').first.click()
@@ -52,7 +46,6 @@ def audit_cell_study(page, base):
         assert seen == ids
         expect(start).to_be_disabled()
         expect(page.get_by_text('No hay más preguntas inéditas de Célula disponibles en este nivel.')).to_be_visible()
-    return sum(map(len, expected.values()))
 
 
 base = 'http://127.0.0.1:8766/'
@@ -63,18 +56,18 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('792 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('492 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
     page.locator('#review-mode').select_option('individual')
     all_ids = set()
-    for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
+    for scope in ['Operaciones', 'Célula', 'Proporciones']:
         page.locator('#scope').select_option(scope)
-        if scope in ('Proporciones', 'Fracciones', 'Porcentajes'):
+        if scope == 'Proporciones':
             expect(page.locator('#role option[value=simulacro]')).to_be_disabled()
             expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope in ('Proporciones', 'Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
+        for role in (['estudio'] if scope == 'Proporciones' else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
@@ -97,22 +90,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 792
-    # Validate the exact dedicated Study pool on the actual Pages artifact.
-    projection = page.evaluate("""async () => {
-      const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
-      const {BANK,nextStudy,generateExam}=await import('../data/questionBank.js');
-      const {EXCLUSIVE_BANK}=await import('../data/contractualPublished.js');
-      const ids=new Set(APPROVED_PROPORTIONS.map(q=>q.id));
-      const successors=PROPORTIONS_STUDY.filter(q=>!ids.has(q.id));
-      const forbidden=new Set(successors.map(q=>q.id));
-      const levels=['basico','intermedio','avanzado'];
-      return {ids:PROPORTIONS_STUDY.length,successors:successors.map(q=>q.id),
-        isolated:[...BANK,...EXCLUSIVE_BANK,...levels.flatMap(l=>generateExam(l).questions)].every(q=>!forbidden.has(q.id)),
-        history:levels.every(level=>{const scope={area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level};const history=APPROVED_PROPORTIONS.filter(q=>q.level===level).map(q=>q.id);const n=nextStudy({...scope,history});return forbidden.has(n.question?.id)&&nextStudy({...scope,history:[...history,n.question.id]}).exhausted;})};
-    }""")
-    assert projection['ids'] == 150 and len(projection['successors']) == 3 and projection['isolated'] and projection['history']
-    assert all(item in all_ids for item in projection['successors'])
+    assert len(all_ids) == 492
     # Observations contain only the current ID, hash, comment and release identity.
     page.locator('#note').fill('Observación de prueba local')
     page.locator('#save').click()
@@ -138,7 +116,7 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
-    cell_study_paths = audit_cell_study(page, base)
+    audit_cell_study(page, base)
     page.goto(base + 'src/revision-docente.html')
     assert all(method == 'GET' and url.startswith(base) for method, url in requests if not url.startswith('blob:')), 'Unexpected network request'
     # Fail closed if CDN or release marker ever points to a different revision.
@@ -148,4 +126,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 792 unique IDs, 21 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print('ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback and 4 separate Cell Study paths; no semantic PASS')

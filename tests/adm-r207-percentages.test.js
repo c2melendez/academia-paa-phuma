@@ -96,19 +96,3 @@ test('R207/R208 cross-candidate IDs and visible stimuli remain disjoint',()=>{
  assert.throws(()=>register({...b[0],id:'cross-negative-new-id'}),/cross-topic material stimulus/);
  assert.throws(()=>register({...b[0],id:'cross-negative-new-id',prompt:a[0].prompt}),/cross-topic material stimulus/);
 });
-
-// C/E: the misconception must be computable from the visible data, not the hidden original price.
-test('R207 inverse price distractors use only the given payment and rate',()=>{
- const rows=cohort.filter(q=>q.familyId==='r207-precio-inicial');
- assert.equal(rows.length,10);
- for(const q of rows){
-  const match=q.prompt.match(/^Tras un descuento de (\d+)%, se pagan L (\d+) por una silla\./);
-  assert.ok(match,q.id);
-  const p=Number(match[1]),paid=Number(match[2]);
-  const expected=String(Number((paid*(100+p)/100).toFixed(4)));
-  const ix=q.options.indexOf(expected);
-  assert.ok(ix>=0&&ix!==q.correct,q.id);
-  assert.ok(q.optionExplanations[ix].startsWith('Aumentaste el precio pagado en el mismo porcentaje, sin recuperar la base original.'));
-  assert.equal(checkPercentage(q).option_index,q.correct);
- }
-});

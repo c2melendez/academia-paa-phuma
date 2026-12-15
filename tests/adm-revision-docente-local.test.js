@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareTeacherBundle,preparePublicTeacherBundle,prepareArithmeticTeacherBundle,projectProportionsStudy} from '../scripts/export-revision-docente.mjs';
+import {prepareTeacherBundle,preparePublicTeacherBundle} from '../scripts/export-revision-docente.mjs';
 import {validateTeacherBundle,filterTeacherRows} from '../src/revision-docente.js';
 test('teacher local review consumes the 342 exact native questions, without admission',()=>{
  const b=prepareTeacherBundle();assert.equal(validateTeacherBundle(b),b);assert.equal(b.rows.length,342);
@@ -28,21 +28,4 @@ test('public teacher projection reuses exactly 150 native Proporciones Study row
  const invalid=structuredClone(expanded);invalid.rows.at(-1).role='simulacro';assert.throws(()=>validateTeacherBundle(invalid));
  const noProfile=structuredClone(expanded);delete noProfile.profile;assert.throws(()=>validateTeacherBundle(noProfile));
  assert.throws(()=>validateTeacherBundle({...expanded,rows:expanded.rows.slice(1)}));
-});
-
-import {prepareProportions} from '../qa/certification/proportions-r183-admission.mjs';
-import {fractionsR208Candidates} from '../data/fractionsR208Candidates.js';
-import {percentagesR207Candidates} from '../data/percentagesR207Candidates.js';
-test('batch: 300 existing review-only arithmetic rows and three exact Study replacements',()=>{
- const historical=preparePublicTeacherBundle(),original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
- const b=prepareArithmeticTeacherBundle(study);assert.equal(validateTeacherBundle(b),b);assert.equal(b.rows.length,792);
- assert.deepEqual(b.rows.slice(0,342),historical.rows.slice(0,342));
- const oldIds=new Set(original.map(q=>q.id));assert.equal(study.filter(q=>oldIds.has(q.id)).length,147);
- assert.equal(study.filter(q=>!oldIds.has(q.id)).length,3);
- const byId=new Map([...fractionsR208Candidates,...percentagesR207Candidates].map(q=>[q.id,q]));
- const candidates=b.rows.filter(q=>q.candidate_only===true);assert.equal(candidates.length,300);
- for(const row of candidates){const q=byId.get(row.id);assert.ok(q);assert.equal(row.prompt,q.prompt);assert.deepEqual(row.options,q.options);assert.equal(row.correct,q.correct);assert.equal(row.role,'estudio');}
- for(const subtopic of ['Fracciones','Porcentajes'])for(const level of ['basico','intermedio','avanzado'])assert.equal(filterTeacherRows(b,subtopic,'estudio',level).length,50);
- const bad=structuredClone(b);bad.rows.at(-1).role='simulacro';assert.throws(()=>validateTeacherBundle(bad));
- const stale=structuredClone(original);stale.find(q=>q.id==='adm-r169-proporciones-basico-0-9').prompt+=' alterado';assert.throws(()=>projectProportionsStudy(stale));
 });

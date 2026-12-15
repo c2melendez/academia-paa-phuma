@@ -4,13 +4,11 @@ const levels=['basico','intermedio','avanzado'];
 const baseQuotas=Object.freeze({Operaciones:{estudio:50,simulacro:8},'Célula':{estudio:50,simulacro:6}});
 const expandedQuotas=Object.freeze({...baseQuotas,Proporciones:{estudio:50}});
 export const EXPANDED_TEACHER_PROFILE='ADM_REVIEW_PROPORTIONS_STUDY_1';
-export const ARITHMETIC_TEACHER_PROFILE='ADM_REVIEW_ARITHMETIC_BATCH_1';
-const arithmeticQuotas=Object.freeze({...expandedQuotas,Fracciones:{estudio:50},Porcentajes:{estudio:50}});
-export function teacherQuotas(b){return b?.profile===ARITHMETIC_TEACHER_PROFILE?arithmeticQuotas:b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
+export function teacherQuotas(b){return b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
 const countFor=quotas=>Object.values(quotas).reduce((total,roles)=>total+Object.values(roles).reduce((sum,n)=>sum+n*levels.length,0),0);
 
 export function validateTeacherBundle(b){
- if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&![EXPANDED_TEACHER_PROFILE,ARITHMETIC_TEACHER_PROFILE].includes(b.profile))||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
+ if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&b.profile!==EXPANDED_TEACHER_PROFILE)||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
  const quotas=teacherQuotas(b);
  if(b.rows.length!==countFor(quotas))throw Error('Cobertura incompleta: se requieren '+countFor(quotas)+' reactivos.');
  const ids=new Set(),buckets=new Map();
@@ -53,7 +51,7 @@ if(typeof document!=='undefined'){
  loadPublicReview();
  function render(){
   card.hidden=false;const q=rows[index];idText.textContent=(index+1)+' de '+rows.length+' · '+q.id+' · '+q.objective;
-  prompt.textContent=q.prompt; if(q.candidate_only)idText.textContent+=' · Candidato de práctica en revisión (no admitido)';clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
+  prompt.textContent=q.prompt;clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
   individualNav.hidden=!individual();if(individual()){itemId.value=q.id;previous.disabled=index===0;}
   for(const [i,o] of q.options.entries()){
    const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=String.fromCharCode(65+i)+'. '+o;

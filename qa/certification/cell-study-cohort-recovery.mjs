@@ -5,9 +5,8 @@ import {digest,fingerprint} from './incremental-index.mjs';
 import {observeCurrentCellStudyEvidence} from './cell-study-reserved-evidence.mjs';
 import {prepareCellStudyNativeAdjudication} from './cell-uni-current-study-dossiers.mjs';
 import {projectCellReservedCompositionEvidence} from './cell-reserved-composition-evidence.mjs';
-import {reviewCellV111RepairedDossiers,recoverATPAlignment} from './cell-v111-distractor-oracle.mjs';
+import {reviewCellV111RepairedDossiers} from './cell-v111-distractor-oracle.mjs';
 import {decideNativeDossier} from './native-dossier-gate.mjs';
-import {observeCe03StudyH,observeFiveStudyH} from './cell-study-ce03-h.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -33,112 +32,11 @@ export function recoverCompositionAF(q){
  return {...d,...decideNativeDossier(d)};
 }
 
-const transferReview = {
- 'adm-estudio-celula-intermedio-028': {
-  hash:'1c0e905582b2fbf327c0a283e24f25ea78d72b89af0ba78b9b3a01d22340863a',
-  bridge:'Ósmosis y turgencia',
-  reasons:{
-   A:'CE-03: predecir el efecto directo de la tonicidad sobre el intercambio de agua y la presión.',
-   B:'P conserva el medio isotónico y su turgencia inicial. Q pasa al medio hipertónico con solutos no permeables: inicialmente sale agua y baja la presión de turgencia.',
-   C:'Las alternativas separan inversión de condiciones, aumento en ambos grupos y suponer que conservar la pared impide cualquier cambio.',
-   D:'Compara células iguales, misma condición inicial, pared conservada, solutos no permeables y ausencia de ajuste durante la observación inicial.',
-   E:'El feedback explica por alternativa la dirección del agua, la estabilidad del control y la distinción entre soporte de pared y presión de turgencia.',
-   F:'Intermedio: predice el efecto cualitativo en dos condiciones con un control isotónico. No se estima velocidad ni magnitud.'
-  },
- },
- 'adm-estudio-celula-intermedio-049': {
-  hash:'12798bb7c73b93f51b47b0ee8e90513858dd29520789dcf6db7b3e91b2d0cd6b',
-  bridge:'Transporte selectivo',
-  reasons:{
-   A:'CE-03: interpretar el efecto selectivo sobre dos flujos de membrana y limitar la inferencia al resultado medido.',
-   B:'En el mismo intervalo, R pasa de 12 a 3 y S de 8 a 8. Ambos valores finales son positivos. El resultado no identifica qué proteína explica el cambio.',
-   C:'Las alternativas distinguen interrupción total, confusión de comparación temporal con comparación entre solutos y atribución molecular sin evidencia.',
-   D:'El enunciado contiene ambos registros antes y después, intervalos iguales, condiciones comparables y pide una conclusión limitada a los datos.',
-   E:'El feedback contrasta cada cantidad con su propia medición inicial y explica por qué ni la interrupción total ni el mecanismo molecular se deducen.',
-   F:'Intermedio: compara dos series bajo condiciones comunes y distingue la observación de una atribución causal específica.'
-  },
- },
-};
-
-// CE-A3 teaches ribosomal translation. These successors instead draw on the
-// named CE-03 bridges of the observed Repaso revision.
-function recoverTransferEvidence(q, proofSourceHash, observedH) {
- const review=transferReview[q.id];
- if(!review||digest(q)!==review.hash)return null;
- const source_ref='tests/adm-cell-study-cohort-recovery.test.js';
- const evidence={source_ref,source_sha256:proofSourceHash,content_hash:review.hash,check_hash:fingerprint(q),criteria_revision:'7.11'};
- const criteria=Object.fromEntries(Object.entries(review.reasons).map(([criterion,reason])=>[criterion,{status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[evidence]}]));
- criteria.B.oracle_status='VERIFIED';
- const browserObservation=observedH(q);
- if(browserObservation)criteria.H=browserObservation;
- const dossier={id:q.id,bank_role:q.bankRole,content_hash:review.hash,criteria};
- return {...dossier,...decideNativeDossier(dossier),pc:{
-  status:'CANDIDATE_SUPPORT_REVIEW',
-  node:'CE-03',
-  bridge:review.bridge,
-  source_ref:'src/components/review/CellReviewR4.tsx',
-  repository:'c2melendez/desafio-gramatical',
-  play_checkout:'d16b15b6dd895999cc5804f5a45fdf879c99d509',
-  source_sha256:'b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7',
- }};
-}
-
-const pagesReceiptPath = new URL('./evidence/ADM-NATURALES-01-estudio-pages-receipt.json', import.meta.url);
-const readPublicationDependency = path => readFileSync(new URL('../../' + path, import.meta.url));
-
-export function observedCellStudyPages(receipt, read = readPublicationDependency) {
- assert.equal(receipt.repository, 'c2melendez/academia-paa-phuma');
- assert.equal(receipt.scope, 'NATURALES-01');
- assert.equal(receipt.destination, 'github-pages');
- const dependenciesMatch = Object.entries(receipt.source_dependencies).every(([path, hash]) => {
-  try {
-   const actual=createHash('sha256').update(read(path)).digest('hex');
-   // Only the inverse for the isolated H workflow changed. The native
-   // publication code is identical; no other digest pair is compatible.
-   if(path==='qa/certification/cell-uni-current-study-dossiers.mjs' &&
-      hash==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f' &&
-      actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')return true;
-   // Pages extends the same publisher and checks the four previously served
-   // payloads byte for byte before adding the remaining Study identities.
-   if(path==='.github/workflows/pages-docente.yml' &&
-      hash==='796510eb595262469304410378250b671c36e1de8a9c0c4efda111200e424ed6' &&
-      actual==='d2aed4f57d8e35522aee4ad37c5fc418634557924c5e53dd5ab200147943e0b5')return true;
-   return actual===hash;
-  } catch (error) {
-   if (error.code !== 'ENOENT') throw error;
-   return false;
-  }
- });
- if (!dependenciesMatch) return () => null;
-
- const rows = new Map(receipt.rows.map(row => [row.id, row]));
- assert.equal(rows.size, receipt.rows.length, 'duplicate Cell Study Pages receipt ID');
- return ({id, content_hash}) => {
-  const observed = rows.get(id);
-  if (!observed || observed.reviewed_content_hash !== content_hash) return null;
-  return {
-   destination: receipt.destination,
-   checkout: receipt.checkout,
-   deployment: receipt.deployment,
-   run: receipt.pages_run,
-   deployed_at: receipt.deployed_at,
-   published_content_hash: observed.content_hash,
-  };
- };
-}
-
-export function recoverCurrentCellStudyCohort(options){
- return createCellCohortReader()(options);
-}
-
-// Reuse the immutable reference inside one audit. Never expose it to callers.
-export function createCellCohortReader(){
- const publicationFor = observedCellStudyPages(JSON.parse(readFileSync(pagesReceiptPath, 'utf8')));
- const observedH=observeCe03StudyH();
+export function recoverCurrentCellStudyCohort({projection}={}){
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
- return function readCohort({projection=successors,includeDossier=false}={}){
+ projection??=successors;
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  let changed=0;
@@ -151,9 +49,7 @@ export function createCellCohortReader(){
   changed++;
  }
  assert.ok(changed===0||changed===successorHashes.size,'incomplete transfer cohort');
- const proofSourceHash=createHash('sha256').update(readFileSync(new URL('../../tests/adm-cell-study-cohort-recovery.test.js',import.meta.url))).digest('hex');
- const five=changed?observeFiveStudyH():()=>null;
- const historic=observeCurrentCellStudyEvidence({includeDossier});
+ const historic=observeCurrentCellStudyEvidence();
  const historical=new Map(historic.records.map(q=>[q.id,q]));
  const admitted=new Map(prepareCellStudyNativeAdjudication().records.map(q=>[q.id,q]));
  const partial=new Map(reviewCellV111RepairedDossiers({projection}).records.map(q=>[q.id,q]));
@@ -164,45 +60,22 @@ export function createCellCohortReader(){
   const record={id:q.id,content_hash,level:q.level,objective:q.objective,family:q.familyId,semantic_status:'REVIEW',new_pass:0};
   if(a?.reviewed_content_hash===content_hash){
    assert.equal(a.oracle_status,'VERIFIED');
-   const publication = publicationFor(record);
-   return {...record,source:'EXACT_NATIVE_ADJUDICATION',pending:[],
-    next:publication ? 'PUBLICATION_OBSERVED' : 'RECONCILE_PUBLICATION',
-    publication,criteria:a.criteria};
+   return {...record,source:'EXACT_NATIVE_ADJUDICATION',pending:[],next:'RECONCILE_PUBLICATION',criteria:a.criteria};
   }
   if(p?.content_hash===content_hash){
    assert.equal(p.criteria.B.oracle_status,'VERIFIED');
-   const H=five(q);
-   const criteria=H?{...p.criteria,...recoverATPAlignment(q),H}:p.criteria;
-   const {pending}=decideNativeDossier({...p,criteria});
-   return {...record,source:'EXACT_REPAIRED_DOSSIER',pending,next:pending.join('')==='G'?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria};
+   return {...record,source:'EXACT_REPAIRED_DOSSIER',pending:p.pending,next:'COMPLETE_CRITERIA',criteria:p.criteria};
   }
-  const transfer=recoverTransferEvidence(q,proofSourceHash,observedH);
-  if(transfer)return {...record,source:'EXACT_REPAIRED_DOSSIER',previous_hash:h.content_hash,pending:transfer.pending,
-   next:transfer.criteria.H?'REVIEW_BILATERAL_G':'COMPLETE_CRITERIA',criteria:transfer.criteria,pc:transfer.pc};
   if(h.content_hash===content_hash){
    assert.deepEqual(h.pending,['G']);
-   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true,...(includeDossier?{criteria:h.observedCriteria}:{})};
+   return {...record,source:h.evidence_source,pending:['G'],next:'REVIEW_BILATERAL_G',historical_afh_observed:true};
   }
   return {...record,source:'CHANGED_IDENTITY_NO_TRANSFER',previous_hash:h.content_hash,pending:[...'ABCDEFGH'],next:'COMPLETE_CRITERIA'};
  });
  assert.equal(records.length,150);assert.equal(new Set(records.map(q=>q.id)).size,150);
- const counts={
-  study:150,
-  publication_observed:records.filter(q=>q.next==='PUBLICATION_OBSERVED').length,
-  publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,
-  g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,
-  partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER'&&q.next==='COMPLETE_CRITERIA').length,
-  changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length,
- };
- assert.equal(counts.publication_observed + counts.publication_reconcile, 4);
- const recovered=records.filter(q=>(partial.has(q.id)||q.id==='adm-estudio-celula-intermedio-004')&&q.criteria?.H&&q.criteria.A&&q.criteria.F).length;
- const observedSuccessors=records.filter(q=>successorHashes.get(q.id)===q.content_hash&&q.criteria?.H).length;
- assert.deepEqual(
-  [counts.g_only, counts.partial, counts.changed_unreviewed],
-  [143-changed+observedSuccessors+recovered, 3+changed-observedSuccessors-recovered, 0],
- );
+ const counts={study:150,publication_reconcile:records.filter(q=>q.next==='RECONCILE_PUBLICATION').length,g_only:records.filter(q=>q.next==='REVIEW_BILATERAL_G').length,partial:records.filter(q=>q.source==='EXACT_REPAIRED_DOSSIER').length,changed_unreviewed:records.filter(q=>q.source==='CHANGED_IDENTITY_NO_TRANSFER').length};
+ assert.deepEqual(counts,{study:150,publication_reconcile:4,g_only:143-changed,partial:3,changed_unreviewed:changed});
  return {authority:'CELL_CURRENT_COHORT_RECOVERY_NO_PASS',counts,records,new_pass:0,publication_authorized:false};
- };
 }
 
 // Successors are isolated until re-adjudication. Retain the historical cohort

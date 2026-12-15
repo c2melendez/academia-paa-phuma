@@ -16,10 +16,8 @@ const wrong=[
  ['Copiar la información del ADN nuclear','No se está observando la copia del material hereditario.'],
  ['Producir ATP mediante respiración aerobia','Añadir azúcares a una proteína no es el proceso de respiración mitocondrial.']
 ];
-export function projectCellUniLocalRepair({projection}={}){
- const canonical=projectCellCompositionRepair();
- if(projection===undefined)projection=canonical;
- const by=new Map(projection.rows.map(q=>[q.id,q]));
+export function projectCellUniLocalRepair({projection=projectCellCompositionRepair()}={}){
+ const canonical=projectCellCompositionRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale successor identity '+q.id);
  const prior=read('qa/certification/evidence/ADM-NATURALES-01-simulacro-native-admissions.json');

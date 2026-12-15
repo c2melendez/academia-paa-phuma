@@ -37,12 +37,12 @@ export function recoverCellReservedSuccessors({reader=read,projection=projectCel
   assert.deepEqual(result.pending,['G']);assert.equal(result.new_pass,0);return result;
  });
 }
-export function observeCurrentCellStudyEvidence({includeDossier=false,projection=projectCellStudyReservedRepairs(),reader=read}={}){
- const previous=observeR242({projection,includeDossier}),receipts=recoverCellReservedSuccessors({reader,projection}),by=new Map(receipts.map(d=>[d.id,d]));
+export function observeCurrentCellStudyEvidence({projection=projectCellStudyReservedRepairs(),reader=read}={}){
+ const previous=observeR242({projection}),receipts=recoverCellReservedSuccessors({reader,projection}),by=new Map(receipts.map(d=>[d.id,d]));
  const records=previous.records.map(q=>{
   if(q.afh_observed){assert.ok(!by.has(q.id));return q;}
   const d=by.get(q.id);assert.ok(d);assert.equal(d.content_hash,q.content_hash);
-  return {...q,...(includeDossier?{observedCriteria:d.criteria}:{}),evidence_source:'R245-R242',afh_observed:true,pending:d.pending};
+  return {...q,evidence_source:'R245-R242',afh_observed:true,pending:d.pending};
  });
  assert.equal(records.length,150);assert.equal(records.filter(q=>q.afh_observed).length,150);
  return {...previous,records,summary:{study:150,exact_AF_H:150,awaiting_AF_H:0,full_G_pending:150,new_pass:0}};

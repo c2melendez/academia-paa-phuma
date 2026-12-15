@@ -62,29 +62,3 @@ jobs:
           name: cell-r249-bilateral-no-pass
           path: cell-r249-bilateral.json
           if-no-files-found: error
-
-  observe-ce03-study:
-    if: github.head_ref == 'adm/celula-c09-ce03-20261212'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install the existing isolated browser runtime
-        run: |
-          npm install --prefix /tmp/adm-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
-          /tmp/adm-playwright/node_modules/.bin/playwright install --with-deps chromium
-      - name: Observe every answer of the two exact Cell CE-03 Study successors
-        env:
-          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: |
-          node scripts/build-current.mjs
-          node scripts/publish-study-c09.mjs
-          node scripts/audit-cell-study-ce03-browser.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adm-cell-ce03-study-browser-h
-          path: reports/adm-cell-ce03-study-browser.json
-          if-no-files-found: error
