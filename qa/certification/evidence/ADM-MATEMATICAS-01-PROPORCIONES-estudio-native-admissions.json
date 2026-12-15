@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "authority": "NATIVE_ADJUDICATION_PENDING_CONTROLLED_PAGES_PUBLICATION",
+  "authority": "NATIVE_ADJUDICATION_WITH_STUDY_SELECTOR_PAGES_OBSERVATION",
   "repository": "c2melendez/academia-paa-phuma",
   "scope": "MATEMATICAS-01-PROPORCIONES",
   "criteria_revision": "7.11",
@@ -76,10 +76,54 @@
       "retirement_authorized": false
     }
   ],
-  "publication": null,
-  "publication_pending": true,
+  "publication": {
+    "destination": "github-pages",
+    "checkout": "9eb8a8a1688da4cb0cd37f827f634c28b9e55b18",
+    "ci_push_run": 49474848059,
+    "pages_run": 49478439727,
+    "pages_deploy_job": 152328202199,
+    "deployment": "9eb8a8a1688da4cb0cd37f827f634c28b9e55b18",
+    "deployed_at": "2026-12-15T06:47:31Z",
+    "pages_artifact": 16851502777,
+    "pages_artifact_sha256": "6b1124daab91d0bdea1ea4ac09284e3bca187c47efbda77bbb88ce846cd7b003",
+    "status": "OBSERVED",
+    "surface": "PROPORCIONES_STUDY",
+    "observed_bytes_sha256": {
+      "revision-docente-publica.json": "00ca4cbf20347d387f1e471a268498914182fe8bd559d537545d243232415f82",
+      "data/approvedProportions.js": "a93aa057519cbe514c7f1a6d80376c90a715a192547621216645f73f71c2d992",
+      "data/contractualPublished.js": "803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d",
+      "data/questionBank.js": "885acc99697bf13b9975a3abbf89f2b75be9b1af773f9b8cd948e2495ec31c05"
+    },
+    "records": [
+      {
+        "id": "adm-estudio-proporciones-basico-pago-entrega",
+        "level": "basico",
+        "content_hash": "f08a2e803b95cb23d434aedcea82d332c0bf57fbf778a6149ccddae8220d8104",
+        "previous_selector_id": "adm-r169-proporciones-basico-0-9",
+        "positions": 50,
+        "retained": 49
+      },
+      {
+        "id": "adm-estudio-proporciones-intermedio-precio-unitario-rebajado",
+        "level": "intermedio",
+        "content_hash": "7c730c5072fcc0d0cd2beb013bf7925caff019e2cc264ceff3d120b245186201",
+        "previous_selector_id": "adm-r169-proporciones-intermedio-1-9",
+        "positions": 50,
+        "retained": 49
+      },
+      {
+        "id": "adm-estudio-proporciones-avanzado-bonificacion-y-rebaja",
+        "level": "avanzado",
+        "content_hash": "af43ad0d5d5b2b00e21febf8db64848f72e60355df4de254d9db1acba7f785be",
+        "previous_selector_id": "adm-r169-proporciones-avanzado-2-9",
+        "positions": 50,
+        "retained": 49
+      }
+    ]
+  },
+  "publication_pending": false,
   "activation": false,
   "full_exam_enabled": false,
   "new_pass": 0,
-  "limits": "Identity and hash receipt only. Reserved stimuli and keys remain private. No PASS, no retirement or activation. Source quality dossiers and projection must be recovered from the private evidence; no publication can be inferred from this segment."
+  "limits": "Observation applies to the dedicated Study selector. The native decision and the historical ledger remain pending reconciliation for semantic admission and retirement. No exclusive payload, global exam activation or new PASS."
 }
