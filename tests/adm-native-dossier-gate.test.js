@@ -118,3 +118,19 @@ test('STEM-05/06: advisory segment failure preserves siblings without claiming c
  assert.deepEqual(collision.segments.map(x=>x.status),['UNKNOWN','UNKNOWN','OBSERVED']);
  assert.throws(()=>observeNativeSegmentsIsolated([...registry,registry[0]]),/Duplicate native segment scope/);
 });
+
+// Existing native reader: register the redacted Proporciones decisions, never keys or PASS.
+test('Proporciones: existing native segments preserve 27 pending decisions and exclusive quotas',()=>{
+ const scope='MATEMATICAS-01-PROPORCIONES';
+ const study=readCurrentSegment(scope,'estudio'),exam=readCurrentSegment(scope,'simulacro');
+ for(const s of [study,exam]){
+  assert.equal(s.new_pass,0);assert.equal(s.publication,null);assert.equal(s.publication_pending,true);assert.equal(s.activation,false);assert.equal(s.full_exam_enabled,false);
+  for(const r of s.records){assert.equal(r.semantic_status,'REVIEW');assert.equal(r.criteria_scores,'33333333');assert.match(r.proposed_live_content_hash,/^[a-f0-9]{64}$/);assert.ok(!['prompt','passage','options','correct','explanation','optionExplanations'].some(k=>Object.hasOwn(r,k)));}
+ }
+ for(const level of ['basico','intermedio','avanzado']){
+  const rows=study.records.filter(r=>r.level===level);assert.equal(rows.length,1);assert.equal(rows[0].retirement_authorized,false);assert.equal(exam.records.filter(r=>r.level===level).length,8);
+ }
+ assert.equal(study.records.length,3);assert.equal(exam.records.length,24);
+ const old=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
+ const report=observeNativeSegments([...old,{scope,role:'estudio'},{scope,role:'simulacro'}]);assert.equal(report.distinct_ids,105);assert.equal(report.new_pass,0);
+});

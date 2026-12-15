@@ -63,18 +63,18 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('492 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('792 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
     page.locator('#review-mode').select_option('individual')
     all_ids = set()
-    for scope in ['Operaciones', 'Célula', 'Proporciones']:
+    for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
         page.locator('#scope').select_option(scope)
-        if scope == 'Proporciones':
+        if scope in ('Proporciones', 'Fracciones', 'Porcentajes'):
             expect(page.locator('#role option[value=simulacro]')).to_be_disabled()
             expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope == 'Proporciones' else ['estudio', 'simulacro']):
+        for role in (['estudio'] if scope in ('Proporciones', 'Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
@@ -97,7 +97,22 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 492
+    assert len(all_ids) == 792
+    # Validate the exact dedicated Study pool on the actual Pages artifact.
+    projection = page.evaluate("""async () => {
+      const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
+      const {BANK,nextStudy,generateExam}=await import('../data/questionBank.js');
+      const {EXCLUSIVE_BANK}=await import('../data/contractualPublished.js');
+      const ids=new Set(APPROVED_PROPORTIONS.map(q=>q.id));
+      const successors=PROPORTIONS_STUDY.filter(q=>!ids.has(q.id));
+      const forbidden=new Set(successors.map(q=>q.id));
+      const levels=['basico','intermedio','avanzado'];
+      return {ids:PROPORTIONS_STUDY.length,successors:successors.map(q=>q.id),
+        isolated:[...BANK,...EXCLUSIVE_BANK,...levels.flatMap(l=>generateExam(l).questions)].every(q=>!forbidden.has(q.id)),
+        history:levels.every(level=>{const scope={area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level};const history=APPROVED_PROPORTIONS.filter(q=>q.level===level).map(q=>q.id);const n=nextStudy({...scope,history});return forbidden.has(n.question?.id)&&nextStudy({...scope,history:[...history,n.question.id]}).exhausted;})};
+    }""")
+    assert projection['ids'] == 150 and len(projection['successors']) == 3 and projection['isolated'] and projection['history']
+    assert all(item in all_ids for item in projection['successors'])
     # Observations contain only the current ID, hash, comment and release identity.
     page.locator('#note').fill('Observación de prueba local')
     page.locator('#save').click()
@@ -133,4 +148,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 492 unique IDs, 15 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: 792 unique IDs, 21 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
