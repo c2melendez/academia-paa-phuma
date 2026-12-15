@@ -96,3 +96,39 @@ test('R207/R208 cross-candidate IDs and visible stimuli remain disjoint',()=>{
  assert.throws(()=>register({...b[0],id:'cross-negative-new-id'}),/cross-topic material stimulus/);
  assert.throws(()=>register({...b[0],id:'cross-negative-new-id',prompt:a[0].prompt}),/cross-topic material stimulus/);
 });
+
+// C/E: the misconception must be computable from the visible data, not the hidden original price.
+test('R207 inverse price distractors use only the given payment and rate',()=>{
+ const rows=cohort.filter(q=>q.familyId==='r207-precio-inicial');
+ assert.equal(rows.length,10);
+ for(const q of rows){
+  const match=q.prompt.match(/^Tras un descuento de (\d+)%, se pagan L (\d+) por una silla\./);
+  assert.ok(match,q.id);
+  const p=Number(match[1]),paid=Number(match[2]);
+  const expected=String(Number((paid*(100+p)/100).toFixed(4)));
+  const ix=q.options.indexOf(expected);
+  assert.ok(ix>=0&&ix!==q.correct,q.id);
+  assert.ok(q.optionExplanations[ix].startsWith('Aumentaste el precio pagado en el mismo porcentaje, sin recuperar la base original.'));
+  assert.equal(checkPercentage(q).option_index,q.correct);
+ }
+});
+
+// R207 C/E: the changed misconception is derived only from the visible quantities.
+test('R207: seven families use interpretable arithmetic errors, not arbitrary offsets or hidden totals',()=>{
+ const fmt=v=>String(Number(v.toFixed(4)));
+ const rules={
+ 'r207-parte':q=>{const [total]=q.prompt.match(/\d+/g).map(Number);return [[total/100,'Calculaste solo el 1%']];},
+ 'r207-tasa':q=>{const [total,part]=q.prompt.match(/\d+/g).map(Number);return [[100*part/(total-part),'Usaste como base los formularios no enviados']];},
+ 'r207-complemento':q=>{const [total,p]=q.prompt.match(/\d+/g).map(Number);return [[total-p,'Restaste la tasa']];},
+ 'r207-total-inverso':q=>{const [part,p]=q.prompt.match(/\d+/g).map(Number);return [[part*(1+p/100),'Aumentaste la parte conocida'],[part*(1-p/100),'Descontaste esa tasa de la parte conocida']];},
+ 'r207-puntos-porcentuales':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/old,'Calculaste el aumento relativo']];},
+ 'r207-variacion-relativa':q=>{const [old,now]=q.prompt.match(/\d+/g).map(Number);return [[100*(now-old)/now,'Usaste la producción final']];},
+ 'r207-recuperacion':q=>{const [base,loss,after]=q.prompt.match(/\d+/g).map(Number);const key=100*(base-after)/after,excluded=[key,loss,key+100];if(!excluded.includes(base-after))return [[base-after,'Diste la cantidad de unidades perdidas']];const retained=100*after/base;return excluded.includes(retained)?[[base,'Usaste la cantidad inicial de unidades']]:[[retained,'Calculaste el porcentaje que quedó']];}
+ };
+ let count=0;
+ for(const q of cohort){const rule=rules[q.familyId];if(!rule)continue;count++;assert.equal(checkPercentage(q).option_index,q.correct);
+  for(const [value,reason] of rule(q)){const i=q.options.indexOf(fmt(value));assert.ok(i>=0&&i!==q.correct,q.id+' '+reason);assert.ok(q.optionExplanations[i].startsWith(reason),q.id+' '+reason);}
+  assert.ok(!Object.values(q.optionExplanations).some(s=>/sin fundamento|sin justificación|un punto porcentual adicional|un punto porcentual extra|Agregaste un punto|Agregaste diez puntos|total recuperado/.test(s)),q.id);
+ }
+ assert.equal(count,70);
+});

@@ -10,7 +10,7 @@ import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
-import {projectDossiers} from '../qa/certification/adjudication-current.mjs';
+import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {currentContinuityCursor,assertContinuitySnapshot} from '../qa/certification/current-continuity-cursor.mjs';
 import {publishedCapacity} from '../qa/certification/published-capacity.mjs';
@@ -18,6 +18,7 @@ import {projectOperationsExamReview} from '../qa/certification/operations-exam-r
 import {exclusiveObservation,studyObservation} from '../qa/certification/exclusive-observation.mjs';
 import {combineExclusiveObservations} from '../qa/certification/exclusive-macro-observation.mjs';
 import {observeNativeSegmentsIsolated} from '../qa/certification/native-admission-segment-current.mjs';
+import {recoverCurrentCellStudyCohort} from '../qa/certification/cell-study-cohort-recovery.mjs';
 const checkoutNow=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const checkout=checkoutNow();
 const audit=auditIdentities(BANK);
@@ -60,7 +61,9 @@ const ledger=JSON.parse(ledgerBytes.toString('utf8'));
 const snapshot={checkout,dependencies:checkDependencies(),ledger:sha(ledgerBytes)};
 const observeSnapshot=()=>({checkout:checkoutNow(),dependencies:checkDependencies(),ledger:sha(readFileSync(ledgerUrl))});
 if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
-const continuity=buildIndex(BANK,audit,ledger.receipts,snapshot.dependencies);
+// The current dossier and batch consumers must use the source-reviewed
+// partition, not the historical index's successful-looking receipt shape.
+const continuity=reviewNumericReceiptSources(buildIndex(BANK,audit,ledger.receipts,snapshot.dependencies),ledger.receipts);
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
@@ -68,6 +71,18 @@ continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
+const cellStudy=recoverCurrentCellStudyCohort();
+continuity.cell_study_recovery={
+ authority:cellStudy.authority,
+ counts:cellStudy.counts,
+ records:cellStudy.records.map(({id,content_hash,previous_hash,next,pending,criteria,pc,publication})=>({
+  id,content_hash,previous_hash,next,pending,
+  ...(pc?{pc,oracle_status:criteria.B.oracle_status}:{}),
+  ...(publication?{publication}:{}),
+ })),
+ new_pass:cellStudy.new_pass,
+ publication_authorized:cellStudy.publication_authorized,
+};
 // Advisory registered-scope observation; historical publication readers remain unchanged.
 continuity.native_segment_observation=observeNativeSegmentsIsolated([
  {scope:'MAT-ARIT-01',role:'estudio'},

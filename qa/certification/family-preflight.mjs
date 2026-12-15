@@ -21,21 +21,23 @@ export function preflightFamilies(active,prior,candidates,families,catalog){
   const area=catalog.find(a=>a.id===f.area);
   need(area?.topics[f.topic]?.includes(f.subtopic),'unmapped family scope');
   need(Array.isArray(f.witnesses)&&f.witnesses.length>0,'family without witnesses');
-  const decisions=new Set();
   for(const w of f.witnesses){
    const q=byId.get(w.id);
-   need(q&&!seen.has(w.id)&&text(w.decision)&&!decisions.has(w.decision),'missing or duplicated witness');
-   seen.add(w.id);decisions.add(w.decision);
+   need(q&&!seen.has(w.id)&&text(w.decision),'missing or duplicated witness');
+   seen.add(w.id);
    need(q.area===f.area&&q.topic===f.topic&&q.subtopic===f.subtopic&&q.level===w.level&&['basico','intermedio','avanzado'].includes(w.level),'witness outside family scope');
    need(text(q.source)&&q.source.includes(f.source_anchor),'missing source anchor');
    need(Array.isArray(w.visible_anchors)&&w.visible_anchors.length>0&&w.visible_anchors.every(a=>text(a)&&q.prompt.includes(a)),'visible decision anchors changed');
-   need(q.level==='basico'||q.reasoningDepth===(q.level==='avanzado'?'multi-step':'application'),'depth metadata mismatch');
+   // Depth labels are diagnostic, not a curricular difficulty gate (F).
    need(Array.isArray(q.options)&&q.options.length===4&&q.options.every(text)&&new Set(q.options.map(norm)).size===4,'invalid distinct options');
    need(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&text(q.explanation),'invalid key or explanation');
    need(q.optionExplanations&&Object.keys(q.optionExplanations).length===4&&q.options.every((_,i)=>text(q.optionExplanations[i])),'missing option-specific feedback');
    const wrong=q.options.flatMap((_,i)=>i===q.correct?[]:[norm(q.optionExplanations[i])]);
-   need(new Set(wrong).size===3&&wrong.every(s=>s!==norm(q.explanation)),'generic or repeated distractor feedback');
-   records.push({id:q.id,family:f.id,content_hash:digest(q),level:q.level,semantic_status:'REVIEW',oracle_status:'SEPARATE_NATIVE_REVIEW_REQUIRED'});
+   // Repeated causal wording may be valid; relevance remains an individual E decision.
+   const review_signals=[];
+   if(wrong.some(s=>s===norm(q.explanation))||new Set(wrong).size!==wrong.length)review_signals.push('E_CAUSAL_RELEVANCE_REVIEW');
+   if(q.level!=='basico'&&q.reasoningDepth!==(q.level==='avanzado'?'multi-step':'application'))review_signals.push('F_RELATIVE_DIFFICULTY_REVIEW');
+   records.push({id:q.id,family:f.id,content_hash:digest(q),level:q.level,semantic_status:'REVIEW',oracle_status:'SEPARATE_NATIVE_REVIEW_REQUIRED',review_signals});
   }
  }
  need(seen.size===byId.size,'unmapped candidate');

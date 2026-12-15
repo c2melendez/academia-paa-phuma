@@ -187,6 +187,19 @@ test('current scale association is conditional on the exact previously executed 
  }
 });
 
+test('published R4 supplies the scale procedure without admitting the reserved item',{skip:!process.env.ADM_CELL_R4_PAGES_ROOT},async()=>{
+ const {currentCellProcedureLinks}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const observed=currentCellProcedureLinks({scaleRoot:process.env.ADM_CELL_R4_PAGES_ROOT});
+ const item=observed.records.find(q=>q.id==='adm-simulacro-celula-basico-002');
+ assert.equal(item.support.authority,'PUBLISHED_R4_SCALE_SUPPORT_NO_PASS');
+ assert.equal(item.support.pages_run,48671446608);
+ assert.equal(item.support.profiles.length,4);
+ assert.equal(item.pf.status,'FORM_ANALOGUE_REVIEW');
+ assert.equal(observed.reserved_pending.length,0);
+ assert.equal(observed.c09,'REVIEW');
+ assert.equal(observed.new_pass,0);
+});
+
 test('v1.11 adjudicates the actual 30 distinct internal Operations signals by operative quantities, not lexical distance',async()=>{
  const {projectOperationsV111FormRepairs,reviewOperationsV111LocalVariants}=await import('../qa/certification/operations-uni-procedure-links.mjs');
  const {prepareStudyC09Publication}=await import('../qa/certification/operations-study-c09-admission.mjs');
@@ -305,4 +318,230 @@ test('v1.11 independently reconstructs both Cell Study decisions from their visi
   console.log('ADM_CELL_V111_INDEPENDENT_VISIBLE_ORACLE '+JSON.stringify({id,content_hash:hash,...r,semantic_status:'REVIEW',new_pass:0}));
  }
  assert.equal(p.publication_authorized,false);assert.equal(p.new_pass,0);
+});
+
+
+test('Cell current repaired dossiers reuse native gate and retain only independently evidenced B C D E',async()=>{
+ const {reviewCellV111RepairedDossiers}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const p=projectCellV111DistractorRepairs(),r=reviewCellV111RepairedDossiers({projection:p});
+ assert.equal(r.records.length,2);assert.equal(r.new_pass,0);assert.equal(r.publication_authorized,false);
+ for(const d of r.records){
+  assert.deepEqual(Object.keys(d.criteria).sort(),['B','C','D','E']);
+  assert.equal(d.criteria.B.oracle_status,'VERIFIED');assert.equal(d.criteria.B.distractors.length,3);
+  assert.deepEqual(d.pending,['A','F','G','H']);assert.equal(d.decision,'COMPLETE_CRITERIA');
+  assert.equal(d.semantic_status,'REVIEW');assert.equal(d.new_pass,0);
+ }
+ for(const field of ['prompt','optionExplanations']){
+  const mutated=structuredClone(p),q=mutated.rows.find(q=>q.id===r.records[0].id);
+  if(field==='prompt')q.prompt+=' alterado';else q.optionExplanations[0]='retroalimentación no revisada';
+  assert.throws(()=>reviewCellV111RepairedDossiers({projection:mutated}),/stale repaired Cell dossier/);
+ }
+ console.log('ADM_CELL_REPAIRED_DOSSIERS '+JSON.stringify(r.records.map(({id,content_hash,pending,decision})=>({id,content_hash,pending,decision,new_pass:0}))));
+});
+
+
+// Consume the existing bilateral workflow's actual native export. Outside that
+// workflow the receipt is absent; do not substitute a synthetic inventory.
+test('current Cell repaired identities: bilateral screen against the native exported inventory',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {execFileSync}=await import('node:child_process');
+ const {compareFields}=await import('../scripts/adm-operations-c09-current.mjs');
+ const {fingerprintVisible}=await import('../scripts/adm-r140-bilateral-g.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const {projectCellV111DistractorRepairs}=await import('../qa/certification/cell-v111-distractor-repairs.mjs');
+ const {reviewCellV111RepairedDossiers}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const exp=JSON.parse(readFileSync('uni-successor-fingerprints.json','utf8'));
+ assert.equal(exp.authority,'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS');
+ assert.equal(exp.checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
+ assert.equal(exp.r3.checkout,exp.checkout);
+ assert.equal(exp.new_pass,0);
+ const games=exp.r3.cell,historical=exp.r3.reserved,delta=exp.delta.filter(d=>d.scope==='cell');
+ assert.equal(games.length,450);assert.equal(historical.length,64);
+ assert.equal(games.filter(p=>p.individual?.length).length,450);
+ const projection=projectCellV111DistractorRepairs(),dossiers=reviewCellV111RepairedDossiers({projection});
+ assert.equal(projection.rows.filter(q=>q.bankRole==='estudio').length,150);
+ assert.equal(projection.rows.filter(q=>q.bankRole==='simulacro').length,18);
+ const bank=projection.rows.map(q=>({id:q.id,kind:q.bankRole==='estudio'?'STUDY_CANDIDATE':'SIMULACRO_COHORT',hash:digest(q),fields:[fingerprintVisible(q.prompt)]}));
+ const reports=dossiers.records.map(d=>{
+  const focal=bank.find(q=>q.id===d.id);assert.equal(focal.hash,d.content_hash);
+  const peers=[...games,...historical,...delta,...bank.filter(p=>p.id!==focal.id)];
+  assert.equal(new Set(peers.map(p=>p.id)).size,peers.length);
+  assert.equal(peers.length,450+64+delta.length+167);
+  assert.ok(compareFields(focal,{...focal,id:'NEGATIVE_DUPLICATE'})?.exact);
+  const signals=peers.flatMap(p=>{const whole=compareFields(focal,p),part=p.individual?.length?compareFields(focal,{...p,fields:p.individual}):null;return whole||part?[{peer:p.id,peer_hash:p.hash,kind:p.kind,whole,part}]:[];});
+  return {id:focal.id,content_hash:focal.hash,play_checkout:exp.checkout,sim_checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),compared:peers.length,individual_play_peers:450,signals,decision:'REVIEW_MATERIAL',new_pass:0};
+ });
+ for(const r of reports)console.log('ADM_CELL_CURRENT_REPAIRED_G_SCREEN '+JSON.stringify(r));
+ assert.equal(reports.length,2);
+});
+
+test('Cell repaired Study: exact R4 foundations support both decisions and the PHUMA analogue covers selection of measurements',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {resolve}=await import('node:path');
+ const {reviewCellV111StudyAlignment}=await import('../qa/certification/cell-v111-distractor-oracle.mjs');
+ const root=process.env.ADM_CELL_R4_SCALE_ROOT;
+ const readPlay=path=>readFileSync(resolve(root,path));
+ const report=reviewCellV111StudyAlignment({readPlay});
+ assert.deepEqual(report.records.map(r=>r.pc.status),['CANDIDATE_SUPPORT_REVIEW','CANDIDATE_SUPPORT_REVIEW']);
+ assert.deepEqual(report.records.map(r=>r.pf.status),['FORM_ANALOGUE_REVIEW','FORM_ANALOGUE_REVIEW']);
+ assert.deepEqual(report.records[1].pf.physical_pages,[29,74,75]);
+ assert.equal(report.c09,'REVIEW');
+ assert.equal(report.new_pass,0);
+ assert.throws(()=>reviewCellV111StudyAlignment({readPlay:path=>path.endsWith('LearningBridge.tsx')
+  ? Buffer.concat([readPlay(path),Buffer.from(' ')]) : readPlay(path)}),/stale Cell alignment dependency/);
+ console.log('ADM_CELL_CURRENT_STUDY_PC_PF '+JSON.stringify(report.records));
+});
+
+test('Cell Study publication preflight recovers compatible decisions and holds repaired payloads',{skip:!process.env.ADM_CELL_R4_PAGES_ROOT},async()=>{
+ const {prepareCellStudyPublicationBatch}=await import('../qa/certification/cell-study-publication-preflight.mjs');
+ const preflight=prepareCellStudyPublicationBatch({scaleRoot:process.env.ADM_CELL_R4_PAGES_ROOT});
+ assert.equal(preflight.ready.length,4);
+ assert.deepEqual(preflight.held.map(record=>record.id),['adm-estudio-celula-intermedio-034','adm-estudio-celula-intermedio-048']);
+ assert.ok(preflight.held.every(record=>record.reviewed_content_hash!==record.current_content_hash));
+ for(const record of preflight.held){
+  assert.equal(record.browser.artifact,16461213579);
+  assert.equal(record.browser.fixture_only,true);
+  assert.deepEqual(record.browser.all_option_paths,[3,0,1,2]);
+ }
+ assert.equal(preflight.repaso_checkout,'858c4b5478a2ad4413479cdb3008987f0f93e85a');
+ assert.equal(preflight.new_pass,0);
+ assert.throws(()=>prepareCellStudyPublicationBatch({}),/Play checkout required/);
+});
+
+ 
+// Local G only. The 18 unchanged decisions keep their individual rationale.
+// Compare them with the seven changed tasks, never with a family label alone.
+const localPins=new Map(Object.entries({
+ "basico-021": "14378b4a60a28a60e53a4b60d796e67c87c6255addb73e2f678404a6758142e7",
+ "basico-023": "3f23b2b4f298a653cfb177ef2c5e8573545a3cc95accbf4e27d61832cf10f576",
+ "basico-022": "21ae53d0c65ee70dacba0224255ba2df4e472f723c64e853f24691ad64aac9ec",
+ "basico-024": "b7b4824c86ff38ba86114b5ab7fc949b8a4e8757640b29743c298936661e1c14",
+ "basico-025": "fe79b4dbd457789ae1887efcabc2bbb947fd3e5b6c0e5bf5b901c5439fb277e6",
+ "intermedio-003": "4cd08c06b15c0c03ecc631468f5fd2790ddf8fadf101b1f88f4ab1bbc9505ddd",
+ "intermedio-001": "73ba71d957759d981f2140225d00e3c2807f6273d646f8e2f7a410e06d4bf7c8",
+ "intermedio-002": "5fc14644aa1082f7e45a59ef2da5f00a48e0748d95b882ac564e78dbf763a765",
+ "intermedio-004": "2fc8c4f78fea270fcc10a446a57d2fb2dd3cee46ed23568e600928d16a9e4933",
+ "intermedio-005": "9db43967b8f47b9fe7a5b2ee116f9112b9a4c18e836700a55fa927c83c4446a6",
+ "intermedio-031": "d28f0d99ee07c5f669ed6910d56230280a0cf85efbfff92e3a20d6f69bba353e",
+ "intermedio-034": "f7e4ce1594423c052e80069440f4ab045b714b7ebaca6870dcf511a86e4b5d29",
+ "intermedio-032": "a2008381f6ff6faeafa9ce1696f51ba0511a0716ccd86404f2f61cb360fa6e2a",
+ "intermedio-033": "9ef6e637b734b5cd0d0a82a09d6691c51a7b1dc078401e153837ac74f00176b4",
+ "intermedio-035": "490841b0eb215e0e1ae355542ef0cfd2d2c28780b208d611eddc4f51897a3586",
+ "intermedio-046": "9be45d0ba887fc4b33b4e11f112e9c18a64787d553696b8c005e3c88256754c6",
+ "intermedio-048": "c9452e8d9703254845d4c6e88fdab9bd8a406f1089a50fa45334e25fd90dc4f6",
+ "intermedio-047": "c3cb27f9add69f6cac07c099708980681aa4060781296c870ac17d221477545b",
+ "intermedio-049": "66d0d4c2f9bd8becf1281db59f62d1c6ac729f433d69b21f6c3f2ee41f7bbb94",
+ "intermedio-050": "63512cbddb64641603f37deb41b89b1f6b2e89b281ee0c56f2bdb7c62d91e578",
+ "avanzado-027": "d4703c2aab12ca567ac257058727844d9998724f8d08fe053a266fbc70a29522",
+ "avanzado-026": "805538dac5dea1f42d7ad5121fe32c2e0cdd51cbbea86b70678773cc659b06a9",
+ "avanzado-028": "3161bb7e68ecae439c06e484de222a48209a3ccf8c40c230b18ae8387b2404c5",
+ "avanzado-029": "8a24a0ff93d9a1d09ee175d737175db5b8129c8eeaffbc64661946569f8f3b40",
+ "avanzado-030": "873c7e20f6acd96d10c0b79e9c393f840c738593778543d5d86de5512f2b847f"
+}));
+const changedTasks={
+ 'basico-023':'Deducir modificación química en Golgi a partir de azúcar incorporado a una cadena ya fabricada.',
+ 'intermedio-001':'Distinguir crecimiento de proliferación mediante tamaño y recuento de dos cultivos.',
+ 'intermedio-002':'Aislar el efecto de la actividad sobre la función muscular con organización y número constantes.',
+ 'intermedio-004':'Delimitar la teoría celular ante la presencia de matriz extracelular.',
+ 'intermedio-034':'Interpretar la inhibición selectiva en dos fracciones sin extrapolar sus aportes a la célula intacta.',
+ 'intermedio-048':'Escoger mediciones comparables antes y después para separar dos explicaciones del descenso de ATP.',
+ 'avanzado-026':'Calcular un aporte residual usando la igualdad medida de otra contribución en dos cultivos.'
+};
+function inspectChangedPair(focal,peer,reason){
+ const suffix=id=>id.startsWith('adm-estudio-celula-')?id.slice('adm-estudio-celula-'.length):'';
+ const a=suffix(focal.id),b=suffix(peer.id);
+ if(!localPins.has(a)||localPins.get(a)!==focal.hash||!localPins.has(b)||localPins.get(b)!==peer.current_hash)return null;
+ if(changedTasks[a]||!changedTasks[b]||!reason.trim())return null;
+ const group=k=>[k.split('-')[0],Math.floor((Number(k.split('-')[1])-1)/5)].join('/');
+ if(group(a)!==group(b))return null;
+ return {peer_id:peer.id,decision:'DISTINCT_LOCAL_DECISION',focal_task:reason,peer_task:changedTasks[b],new_pass:0};
+}
+test('Cell local G binds 22 contrasts to both versions and rejects drift',()=>{
+ const rows=[...localPins].map(([k,hash])=>({id:'adm-estudio-celula-'+k,hash,current_hash:hash}));
+ const pairs=rows.flatMap(f=>rows.filter(p=>inspectChangedPair(f,p,'control')).map(p=>[f,p]));
+ assert.equal(pairs.length,22);
+ assert.equal(new Set(pairs.map(([f])=>f.id)).size,18);
+ for(const [f,p] of pairs){
+  assert.equal(inspectChangedPair({...f,hash:p.hash},p,'control'),null);
+  assert.equal(inspectChangedPair(f,{...p,current_hash:f.hash},'control'),null);
+ }
+});
+
+// R245/R243 individual evidence is recovered by exact ID/hash. Re-evaluate
+// every external pair for the current cohort, not just the last two repairs.
+// An unchanged local item can still have a changed peer. Never promote G
+// solely from a lexical screen or from a family label.
+test('Cell current cohort: prioritize all 143 G decisions using native bilateral screen',{skip:!process.env.ADM_CELL_R4_SCALE_ROOT},async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {execFileSync}=await import('node:child_process');
+ const {compareFields}=await import('../scripts/adm-operations-c09-current.mjs');
+ const {fingerprintVisible}=await import('../scripts/adm-r140-bilateral-g.mjs');
+ const {digest}=await import('../qa/certification/incremental-index.mjs');
+ const {recoverCurrentCellStudyCohort}=await import('../qa/certification/cell-study-cohort-recovery.mjs');
+ const {projectCellReservedCompositionEvidence}=await import('../qa/certification/cell-reserved-composition-evidence.mjs');
+ const {reviewCurrentCellStudyLocalG}=await import('../qa/certification/cell-study-local-g-review.mjs');
+ const {readCellR4ScaleSupport}=await import('../qa/certification/cell-uni-procedure-links.mjs');
+ const exp=JSON.parse(readFileSync('uni-successor-fingerprints.json','utf8'));
+ assert.equal(exp.authority,'UNI_SUCCESSOR_CANDIDATE_FINGERPRINTS_NO_PASS');
+ assert.equal(exp.checkout,'9edbb4d3add1921b70774e7c05deae72de5a45e2');
+ assert.equal(exp.r3.checkout,exp.checkout);assert.equal(exp.new_pass,0);
+ const support=readCellR4ScaleSupport(process.env.ADM_CELL_R4_SCALE_ROOT);
+ const games=exp.r3.cell,historical=exp.r3.reserved,delta=exp.delta.filter(q=>q.scope==='cell');
+ assert.equal(games.length,450);assert.equal(historical.length,64);
+ assert.equal(games.filter(q=>q.individual?.length>=2).length,450);
+ const cohort=projectCellReservedCompositionEvidence();
+ const recovery=recoverCurrentCellStudyCohort({projection:cohort});
+ const local=reviewCurrentCellStudyLocalG(),localBy=new Map(local.records.map(q=>[q.id,q]));
+ assert.equal(local.records.length,150);assert.equal(localBy.size,150);assert.equal(local.families.length,30);
+ const bank=cohort.rows.map(q=>({id:q.id,kind:q.bankRole,hash:digest(q),fields:[fingerprintVisible(q.prompt)]}));
+ assert.equal(bank.length,168);
+ const hashes=new Map(bank.map(q=>[q.id,q.hash]));
+ const reference=[...games,...historical,...delta,...bank];
+ assert.equal(new Set(reference.map(q=>q.id)).size,reference.length);
+ // Reuse the loaded cohort and the original export. A lexical zero cannot
+ // clear the same underlying observation presented as a Play subdecision.
+ const {projectCellTransferSuccessors}=await import('../qa/certification/cell-study-cohort-recovery.mjs');
+ // 51cd7618 Play main: exact provider contents only, not UI or release status.
+ assert.equal(digest(games.map(q=>[q.id,q.hash]).sort()),'14a11b3296546ae6a1872abaaa43401eff97607eafd1422bb675b15641047bfc','Play game cohort drift');
+ const successors=projectCellTransferSuccessors({projection:cohort});
+ const replacement=new Map(successors.changes.map(c=>{
+  const q=successors.rows.find(row=>row.id===c.id);
+  return [q.id,{id:q.id,kind:q.bankRole,hash:digest(q),fields:[fingerprintVisible(q.prompt)]}];
+ }));
+ const updated=reference.map(q=>replacement.get(q.id)??q);
+ for(const c of successors.changes){
+  const oldPart=fingerprintVisible(c.peer_stimulus).task_sha256;
+  const affected=games.filter(g=>g.individual.some(f=>f.task_sha256===oldPart));
+  assert.ok(affected.length>0,'missing reviewed Play subdecision '+c.id);
+  const focal=replacement.get(c.id),peers=updated.filter(q=>q.id!==c.id);
+  const signals=peers.filter(q=>compareFields(focal,q)||(q.individual?.length&&compareFields(focal,{...q,fields:q.individual})));
+  assert.ok(!signals.some(q=>[...q.fields,...(q.individual??[])].some(f=>f.task_sha256===focal.fields[0].task_sha256)));
+  console.log('ADM_CELL_TRANSFER_REPAIR '+JSON.stringify({id:c.id,hash:c.content_hash,predecessor:c.predecessor_hash,
+   reviewed_part:oldPart,affected:affected.map(g=>g.id),compared:peers.length,signals:signals.map(q=>q.id),
+   operation:c.operation,status:'REVIEW',new_pass:0}));
+ }
+ const eligible=recovery.records.filter(q=>q.next==='REVIEW_BILATERAL_G');
+ assert.equal(eligible.length,143);
+ const control=bank[0];assert.ok(compareFields(control,{...control,id:'NEGATIVE_DUPLICATE'})?.exact);
+ assert.ok(compareFields({...games[0],fields:games[0].individual},{id:'NEGATIVE_PART',kind:'CONTROL',fields:[games[0].individual[0]]})?.exact);
+ const records=eligible.map(d=>{
+  const focal=bank.find(q=>q.id===d.id),prior=localBy.get(d.id);
+  assert.ok(focal&&prior);assert.equal(focal.hash,d.content_hash);assert.equal(prior.content_hash,d.content_hash);
+  assert.ok(prior.reason.trim());assert.equal(prior.G.status,'PARTIAL');
+  const changedLocalPeers=prior.peers.filter(p=>hashes.get(p.id)!==p.content_hash).map(p=>({id:p.id,old_hash:p.content_hash,current_hash:hashes.get(p.id)}));
+  const peers=reference.filter(q=>q.id!==d.id);
+  assert.equal(peers.length,reference.length-1);
+  const signals=peers.flatMap(q=>{
+   const whole=compareFields(focal,q),part=q.individual?.length?compareFields(focal,{...q,fields:q.individual}):null;
+   return whole||part?[{id:q.id,hash:q.hash,kind:q.kind,whole,part}]:[];
+  });
+  const localContrasts=changedLocalPeers.map(peer=>inspectChangedPair(focal,peer,prior.reason));
+  const next=signals.length?'REVIEW_SIGNAL':localContrasts.some(x=>!x)?'REVIEW_CHANGED_LOCAL_PEERS':prior.local_decision==='REVIEW_RESERVED_FOCUS'?'REVIEW_RESERVED_FOCUS':'MATERIAL_EXTERNAL_REVIEW';
+  return {id:d.id,content_hash:d.content_hash,level:d.level,family:d.family,objective:d.objective,local_decision:prior.local_decision,local_reason:prior.reason,changedLocalPeers,localContrasts,compared:peers.length,signals,next,new_pass:0};
+ });
+ const counts=Object.fromEntries(['REVIEW_SIGNAL','REVIEW_CHANGED_LOCAL_PEERS','REVIEW_RESERVED_FOCUS','MATERIAL_EXTERNAL_REVIEW'].map(k=>[k,records.filter(r=>r.next===k).length]));
+ assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),143);
+ for(const r of records)console.log('ADM_CELL_COHORT_G_ID '+JSON.stringify(r));
+ console.log('ADM_CELL_COHORT_G_SUMMARY '+JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),reference_checkout:exp.checkout,r4_support:support.authority,r4_support_checkout:support.checkout,ids:records.length,comparisons:records.reduce((n,r)=>n+r.compared,0),individual_play_peers:450,counts,new_pass:0,c09:'REVIEW'}));
 });

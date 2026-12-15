@@ -25,15 +25,26 @@ test('native family preflight screens six isolated real genetics candidates, not
  assert.ok(result.records.every(r=>r.semantic_status==='REVIEW'&&r.oracle_status==='SEPARATE_NATIVE_REVIEW_REQUIRED'));
  console.log('SIM_FAMILY_PREFLIGHT '+JSON.stringify(result));
 });
-test('native family preflight rejects stale visible decision, scope and generic feedback',()=>{
+test('native family preflight rejects stale visible anchors, scope, missing feedback and invalid isolation',()=>{
  for(const mutate of [
   c=>c[4].prompt=c[4].prompt.replace('dos hijos','tres hijos'),
-  c=>c[4].reasoningDepth='application',
   c=>c[1].subtopic='Célula',
-  c=>c[0].optionExplanations=Object.fromEntries([0,1,2,3].map(i=>[i,c[0].explanation])),
+  c=>c[0].optionExplanations={},
   c=>c[1].options[0]=c[1].options[1],
   c=>c[0].reviewStatus='PASS_SEMANTIC'
  ]){const c=structuredClone(items);mutate(c);assert.throws(()=>run(c));}
+});
+test('family preflight retains REVIEW for shared decisions, shared causal wording and depth metadata differences',()=>{
+ const c=structuredClone(items),f=structuredClone(families);
+ f[1].witnesses[1].decision=f[1].witnesses[0].decision;
+ c[4].reasoningDepth='application';
+ const wrong=c[0].options.map((_,i)=>i).filter(i=>i!==c[0].correct);
+ c[0].optionExplanations[wrong[1]]=c[0].optionExplanations[wrong[0]];
+ const result=run(c,f);
+ assert.equal(result.witnesses,6);assert.equal(result.semantic_pass,0);assert.equal(result.activation_authorized,false);
+ assert.ok(result.records.find(r=>r.id===c[0].id).review_signals.includes('E_CAUSAL_RELEVANCE_REVIEW'));
+ assert.ok(result.records.find(r=>r.id===c[4].id).review_signals.includes('F_RELATIVE_DIFFICULTY_REVIEW'));
+ assert.ok(result.records.every(r=>r.semantic_status==='REVIEW'));
 });
 test('native family preflight rejects duplicate candidates and missing or unmapped witness',()=>{
  const c=structuredClone(items);c[1].prompt=c[0].prompt;assert.throws(()=>run(c),/duplicate candidate/);

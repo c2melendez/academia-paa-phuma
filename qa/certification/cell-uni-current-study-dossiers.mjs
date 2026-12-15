@@ -43,7 +43,9 @@ export function recoverCurrentStudyHContinuation({projection=projectCellUniCover
   // Historical observer source is preserved byte-for-byte; runtime UI,
   // selector, feedback, workflow and compiler dependencies stay live-pinned.
   const path=p==='scripts/audit-cell-uni-current-browser.mjs'?'qa/certification/evidence/historical-cell-uni-current-browser.mjs.txt':p;
-  assert.equal(blob(reader(path)),h,'stale continuation browser dependency '+p);
+  const bytes=reader(path);
+  const historical=p==='.github/workflows/adm-cell-uni-current-h.yml'?historicalSingleWitness(p,bytes):bytes;
+  assert.equal(blob(historical),h,'stale continuation browser dependency '+p);
  }
  assert.deepEqual(r.summary,{ids:6,response_paths:24,correct:6,distractor:18,new_pass:0});
  assert.equal(r.fixture_only,true);assert.equal(r.publication_authorized,false);assert.equal(r.new_pass,0);
@@ -295,6 +297,20 @@ const singlePins={
 // Exact inverse of the C09-current change. Do not re-pin historical receipts.
 // The inverse is accepted only if it reconstructs the original Git blob.
 const singleWitnessInverse={
+  ".github/workflows/adm-cell-uni-current-h.yml": [
+  [
+    "      - 'scripts/audit-cell-v111-distractor-browser.mjs'\n      - 'qa/certification/cell-study-cohort-recovery.mjs'\n      - 'qa/certification/cell-reserved-composition-evidence.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'\n",
+    ""
+  ],
+  [
+    "      - name: Exercise all four choices for five current Study candidates\n        run: ADM_PLAYWRIGHT_ROOT=\"$RUNNER_TEMP/adm-playwright\" node scripts/audit-cell-v111-distractor-browser.mjs\n",
+    ""
+  ],
+  [
+    "          path: |\n            reports/adm-cell-uni-current-study-browser.json\n            reports/adm-cell-v111-distractor-study-browser.json\n",
+    "          path: reports/adm-cell-uni-current-study-browser.json\n"
+  ]
+],
   "scripts/adm-uni-successors-bilateral.mjs": [
     [
       " for(const q of single.rows){\n",
@@ -323,6 +339,10 @@ const singleWitnessInverse={
 export function historicalSingleWitness(path,bytes){
  const pin=singlePins[path];assert.ok(pin,'unknown single-decision witness '+path);
  if(blob(bytes)===pin)return bytes;
+ // Restore the pre-extension workflow only from its exact historical blob.
+ if(path==='.github/workflows/adm-cell-uni-current-h.yml'&&blob(bytes)==='ad38377b7411bdebb4eb4f803e956b121c1236f9'){
+  bytes=Buffer.from(bytes.toString().replace("      - 'qa/certification/cell-v111-distractor-repairs.mjs'", "      - 'qa/certification/cell-study-cohort-recovery.mjs'\n      - 'qa/certification/cell-reserved-composition-evidence.mjs'\n      - 'qa/certification/cell-v111-distractor-repairs.mjs'").replace('Execute exact distractor repair successors (eight response paths)','Exercise all four choices for five current Study candidates'));
+ }
  const changes=singleWitnessInverse[path];assert.ok(changes,'stale single-decision witness '+path);
  let value=bytes.toString('utf8');
  for(const [after,before] of changes){
