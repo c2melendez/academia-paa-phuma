@@ -130,7 +130,11 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   assert.ok(q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Proporciones'&&!q.candidateOnly&&!q.reviewStatus&&!simIds.has(q.id)&&!replaced.has(q.id),'Study scope or role overlap');
   const o=legacy.get(q.id),n=accepted.get(q.id);assert.ok(Boolean(o)!==Boolean(n),'Study admission partition');
   const r=o??n;assert.equal(r.content_hash,digest(q));assert.equal(r.semantic_status,'PASS_SEMANTIC');assert.equal(r.oracle_status,'VERIFIED');
-  assert.equal(decideNativeDossier({id:r.id,criteria:r.criteria}).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  // Historical R191 records were adjudicated under their pinned 7.10 reader.
+  // A/D/F reason-only and G map evidence are valid there. Do not re-gate
+  // the 147 admitted identities with the 7.11 array-evidence schema.
+  if(n)assert.equal(decideNativeDossier({id:r.id,criteria:r.criteria}).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  else assert.ok([...'ABCDEFGH'].every(k=>r.criteria[k]?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(r.criteria[k].score)&&r.criteria[k].score>=3&&r.criteria[k].score<=4)&&r.criteria.B.oracle_status==='VERIFIED','historical admission status');
   return {id:q.id,level:q.level,content_hash:r.content_hash,semantic_status:r.semantic_status,origin:o?'HISTORICAL_RETAINED':'NATIVE_SUCCESSOR'};
  });
  for(const level of ['basico','intermedio','avanzado']){
