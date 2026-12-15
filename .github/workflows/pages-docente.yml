@@ -135,3 +135,22 @@ jobs:
       - name: Publicar revisión docente
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verificar SHA servido por GitHub Pages
+        timeout-minutes: 4
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PAGES_URL" == https://* ]]
+          url="${PAGES_URL%/}/revision-docente.txt?sha=$RELEASE_SHA"
+          for attempt in {1..12}; do
+            if observed="$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 --proto '=https' --header 'Cache-Control: no-cache' -- "$url")" && [[ "$observed" == "$RELEASE_SHA" ]]; then
+              printf 'PAGES_SHA_VERIFICADO %s intento=%s\n' "$RELEASE_SHA" "$attempt"
+              exit 0
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 5; fi
+          done
+          echo '::error::GitHub Pages no sirve el SHA esperado tras la espera acotada'
+          exit 1
