@@ -1,3 +1,4 @@
+import {observePlayCellProvider} from '../qa/certification/cell-current-parity.mjs';
 import {BANK} from '../data/questionBank.js';
 import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
@@ -8,10 +9,10 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
+import {attachCriterionEvidence,planAgainstReviewedIndex} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
-import {createContinuityAttempt} from '../qa/certification/production-batches.mjs';
+import {observeContinuity} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
@@ -72,17 +73,30 @@ continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
 const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,{dependencies:snapshot.dependencies});
 continuity.criterion_evidence_index=criterionEntries;
-continuity.criterion_impact_baseline=criterionImpact(criterionEntries,criterionEntries);
-continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,continuity.criterion_impact_baseline);
+const previousPath='reports/phuma-certification-continuity.json';
+const previous=existsSync(previousPath)?JSON.parse(readFileSync(previousPath,'utf8')):null;
+continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous);
+continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
+ continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
 continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
-continuity.continuity_attempt=createContinuityAttempt({scope:'ADM-PAA-BANK',checkout:report.checkout,branch:process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'local'});
-continuity.productivity=productivityReview({windows:[],current:{net_semantic_pass:0,integrated:0,published:0,candidates:0,ci_green:null}});
+// Continue the attempt observed in 17012826874. A branch change never opens M1.
+const priorAttempt=previous?.continuity_attempt??{
+ authority:'CONTINUITY_ATTEMPT_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
+ scope:'ADM-PAA-BANK',attempt:1,checkout:continuity.criterion_impact_baseline.baseline.checkout,
+ branch:'main',moments:[],writers:{},version:1,history:[]};
+if(priorAttempt.scope!=='ADM-PAA-BANK'||(previous&&priorAttempt.checkout!==previous.checkout))
+ throw Error('Mismatched native continuity attempt');
+continuity.continuity_attempt=observeContinuity(priorAttempt,{checkout:report.checkout,
+ branch:process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'local'});
+continuity.productivity=productivityReview(ledger.productivity_observations);
 // The index pointer is a historical diagnostic, not the current dispatcher.
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 const cellStudy=recoverCurrentCellStudyCohort();
+continuity.play_cell_provider=await observePlayCellProvider();
+console.log('STEM_CELL_PROVIDER '+JSON.stringify(continuity.play_cell_provider));
 continuity.cell_study_recovery={
  authority:cellStudy.authority,
  counts:cellStudy.counts,
