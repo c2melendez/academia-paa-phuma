@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {digest} from '../qa/certification/incremental-index.mjs';
 import {fractionsR208Candidates as cohort} from '../data/fractionsR208Candidates.js';
 import {BANK} from '../data/questionBank.js';
 import {candidateBank} from '../scripts/phuma-pair-preventive-screen.mjs';
 import {proportionsR169Candidates} from '../data/proportionsR169Candidates.js';
 import {stimulusKey} from '../src/certification/identity.js';
-import {checkFraction,reconstructFraction} from '../qa/certification/fractions-r208-oracle.mjs';
+import {checkFraction,reconstructFraction,inspectFractionCausal} from '../qa/certification/fractions-r208-oracle.mjs';
 test('R208 exact visible rational keys, unique identities, quotas and candidate isolation',()=>{
  assert.equal(cohort.length,150);
  const other=[...BANK,...candidateBank(),...proportionsR169Candidates],ids=new Set(other.map(q=>q.id)),keys=new Set(other.map(stimulusKey));
@@ -56,4 +57,52 @@ test('R208 rejects incomplete visible alternatives before rational reconstructio
   }
  }
  console.log('ADM_FRACTIONS_VISIBLE_ALTERNATIVES '+JSON.stringify({candidates:cohort.length,positive:cohort.length,negative:cohort.length*8,new_pass:0}));
+});
+
+test('R208: la mínima expresión debe estar visible en la opción elegida',()=>{
+ const reductions=cohort.filter(q=>q.prompt.startsWith('Reduce '));
+ assert.equal(reductions.length,10);
+ for(const q of reductions){
+  const input=q.prompt.split(' ')[1];
+  const key=checkFraction(q).key;
+  const [n,d]=key.split('/').map(BigInt);
+  for(const value of [input,(2n*n)+'/'+(2n*d)]){
+   const options=q.options.with(q.correct,value);
+   assert.throws(()=>checkFraction({...q,options}),/lowest terms/,q.id);
+   // La misma representación sigue siendo válida si solo se pide calcular.
+   assert.equal(checkFraction({...q,options,prompt:'Calcula '+input+'.'}).key,key);
+  }
+ }
+});
+
+test('R208: el denominador de destino debe existir incluso si el numerador es cero',()=>{
+ assert.equal(reconstructFraction('Completa 0/7 = ?/21. ¿Qué numerador falta?'),'0');
+ for(const q of cohort.filter(q=>q.prompt.startsWith('Completa '))){
+  for(const d of ['0','00']){
+   const prompt=q.prompt.replace(/\?\/\d+/, '?/'+d);
+   assert.throws(()=>reconstructFraction(prompt),/zero denominator/,q.id);
+  }
+ }
+});
+test('R208 exact C/E witness for 150 existing IDs and 450 reconstructed misconceptions',()=>{
+ const records=[],families=new Map();let negatives=0;
+ for(const q of cohort){
+  const reversed={...q,id:"probe",familyId:"probe",options:q.options.toReversed(),correct:3-q.correct,
+   optionExplanations:[3,2,1,0].map(i=>q.optionExplanations[i])};
+  assert.deepEqual(inspectFractionCausal(reversed).wrong,inspectFractionCausal(q).wrong);
+  const r=inspectFractionCausal(q);families.set(q.familyId,(families.get(q.familyId)||0)+1);
+  assert.equal(r.wrong.length,3);
+  for(let i=0;i<4;i++){
+   if(i===q.correct)continue;
+   const other=[0,1,2,3].find(j=>j!==i&&j!==q.correct);
+   let changed=structuredClone(q);changed.optionExplanations[i]=q.optionExplanations[other];
+   assert.throws(()=>inspectFractionCausal(changed),/wrong feedback not causal/,q.id);negatives++;
+   changed=structuredClone(q);changed.options[i]='999999999';
+   assert.throws(()=>inspectFractionCausal(changed),/wrong feedback not causal/,q.id);negatives++;
+  }
+  records.push({id:q.id,content_hash:digest(q),family:q.familyId,paths:3,subcheck:r.subcheck,semantic_status:'REVIEW'});
+ }
+ assert.equal(records.length,150);assert.equal(families.size,15);
+ assert.ok([...families.values()].every(n=>n===10));assert.equal(negatives,900);
+ console.log('ADM_R208_CAUSAL '+JSON.stringify({authority:'INDIVIDUAL_VISIBLE_CE_SUBCHECK_NO_PASS',records,wrong_paths:450,negative_controls:negatives,new_pass:0}));
 });
