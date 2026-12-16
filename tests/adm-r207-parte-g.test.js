@@ -121,3 +121,37 @@ test('R207 parte: aislar rango, reconstruir cada error y preservar los diez ante
   console.log('ADM_R207_RANGE '+JSON.stringify({id:q.id,prior:digest(old),successor:digest(q),status:q.reviewStatus,new_pass:0}));
  }
 });
+
+test('R207/R208: contraste de rango por familia desde datos visibles, sin adjudicación',async()=>{
+ const {fractionsR208Candidates}=await import('../data/fractionsR208Candidates.js');
+ const {checkFraction}=await import('../qa/certification/fractions-r208-oracle.mjs');
+ const {projectParteReview}=await import('../scripts/audit-adm-arithmetic-study-browser.mjs');
+ function ratio(s){
+  const match=/^(-?\d+)(?:\.(\d+)|\/(\d+))?$/.exec(s);
+  assert.ok(match);
+  const [,whole,decimal='',denominator]=match;
+  const d=denominator?BigInt(denominator):10n**BigInt(decimal.length);
+  assert.ok(d>0n);
+  return [BigInt(whole+decimal),d];
+ }
+ const observe=(items,oracle)=>{
+  const cells=new Map();
+  for(const q of items){
+   const {option_index}=oracle(q);
+   const values=q.options.map(ratio),[n,d]=values[option_index];
+   const rank=values.filter(([a,b])=>a*d<n*b).length;
+   const group=cells.get(q.familyId)??[0,0,0,0];
+   group[rank]++;cells.set(q.familyId,group);
+  }
+  return [...cells].map(([familyId,bins])=>({familyId,count:bins.reduce((s,x)=>s+x,0),maximum:Math.max(...bins)}));
+ };
+ const before=[...observe(cohort,checkPercentage),...observe(fractionsR208Candidates,checkFraction)];
+ assert.equal(before.length,30);assert.ok(before.every(row=>row.count===10));
+ const review=projectParteReview();
+ const [after]=observe(review,checkPercentage);
+ assert.equal(after.maximum,3);
+ const bad=structuredClone(review[0]);bad.correct=(bad.correct+1)%4;
+ assert.throws(()=>observe([bad],checkPercentage));
+ assert.throws(()=>ratio('1/0'));
+ console.log('ADM_ARITHMETIC_RANK '+JSON.stringify({before,after,authority:'SIGNAL_ONLY_NO_PASS',new_pass:0}));
+});

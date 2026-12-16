@@ -382,7 +382,7 @@
     "activation": false,
     "source": "Guía Pre-U UNAH 2026 pp. impresas 6 y 56, pregunta 36. PC-01, PC-A1 y PC-T1 de Play 7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb, src/lib/rdg/arithmetic-pilots.ts. Cálculo directo con base y tasa dadas, sin exigir tabla, tasa inversa ni importe con impuesto. El contexto es de conteo y las opciones expresan cantidades enteras. No extrapolar a otras familias ni atribuir PF integral.",
     "sac": "En diez de diez versiones anteriores bastaba elegir el segundo valor mayor. La rotación de opciones conservaba ese rango. Variar errores de escala, base, complemento y tasa, conservando enunciado, resultado y solución. Contrastar por ID con el oráculo de estímulo, verificar la causa de cada alternativa y conservar la evidencia histórica.",
-    "next_action": "Renovar H en los diez hashes privados con --parte antes de promoción. No trasladar G, H de R213 ni PASS. Revisar otras familias por separado.",
+    "next_action": "Revisar por identidad C, E, G, PC/PF, dificultad y selección antes de admisión. La señal de rango constante afecta a 28/30 familias de origen, incluidas las diez variantes ya tratadas de r207-parte. Priorizar las otras cuatro familias de básico de porcentajes. No inferir fallo automático. Recuperar ADM_ARITHMETIC_RANK y contrastar con la operación curricular.",
     "records": [
       {
         "id": "adm-r207-porcentajes-basico-0-0",
@@ -544,6 +544,25 @@
           "Confundiste la tasa por cada cien con el número de plantas."
         ]
       }
-    ]
+    ],
+    "observation": {
+      "head": "96a10d48d984f634364086d41011af38f103f4a6",
+      "run": "49890752179",
+      "attempt": "1",
+      "job": 153750792298,
+      "checkout": "6ba000ad76865585c63639c8d2bca5e5f7c2f486",
+      "browser": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "node": "v22.23.5",
+      "source_digest": "7be436c0732db46ff68f7d6eec1ae5af148a17aaf888873db740311bdc5633dd",
+      "records_digest": "8cda747ea91f8a20a8b1b96fefc3255dcb6e8497dc8bedad21814e32afe3a716",
+      "items": 10,
+      "paths": 80,
+      "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS",
+      "validate": 153750791536,
+      "m0": 17042373846
+    },
+    "result": "Segundo mayor 10/10 → 2/10. Máximo de cualquier rango fijo 3/10. Cotejo de los diez sucesores con ocho caminos y 34 dependencias de interfaz idénticas a #292. La prueba aislada sustituye la entrada de nextStudy. No acredita selector activo, H integral ni publicación.",
+    "bilateral": "Cotejo local parcial de blobs de Play e4dd4b9f04ecd8bed0ad8178c7b1a3c0e4ed4ae1 y PAA fa135228fd1251cb525bb194fba3bcd0e9bab853. mathM3R197CandidatePool, Live y Runtime idénticos en Porcentajes y Fracciones. fingerprintVisible y compareFields del cotejo nativo sobre enunciados, afirmaciones y pasos frente a 300 enunciados de Estudio. 900 Juegos + 42 nodos de Repaso, 282600 pares sin señales. Positivo de coincidencia exacta y negativo distinto. Sin exclusividad global."
   }
 }
