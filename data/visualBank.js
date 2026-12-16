@@ -40,9 +40,10 @@ for(const level of Object.keys(TIERS))for(let k=0;k<6;k++){
   const scale = 5;
   const target = (3 * k + t) % groups.length;
   const claim = (group, symbols) => `El grupo ${group} donó ${symbols * scale} libros`;
-  const offset = 1 + (k + 2 * t) % (groups.length - 1);
-  const distractors = groups.flatMap((group, index) =>
-   index === target ? [] : [claim(group, values[(index + offset) % values.length])],
+  const otherGroups = groups.flatMap((_, index) => index === target ? [] : [index]);
+  const shift = 1 + (k + t) % (groups.length - 2);
+  const distractors = otherGroups.map((index, position) =>
+   claim(groups[index], values[otherGroups[(position + shift) % otherGroups.length]]),
   );
   const otherTotals = groups.flatMap((group, index) =>
    index === target ? [] : [`${group}: ${values[index] * scale}`],

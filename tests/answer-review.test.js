@@ -60,6 +60,17 @@ test('Las figuras de Lectura crítica conservan cuatro opciones y estímulos dis
   }
  }
 });
+test('Los 18 pictogramas ofrecen cuatro totales distintos y única afirmación respaldada', () => {
+ const cohort = visualQuestions.filter(q => q.id.includes('reading-pictograph'));
+ assert.equal(cohort.length, 18);
+ for (const q of cohort) {
+  const totals = q.options.map(o => Number(/^El grupo [A-D] donó (\d+) libros$/u.exec(o)[1]));
+  assert.equal(new Set(totals).size, 4, q.id);
+  const figureTotals = q.visual.values.map(v => v * q.visual.scale).sort((a, b) => a - b);
+  assert.deepEqual([...totals].sort((a, b) => a - b), figureTotals, q.id);
+  assert.equal(expectedPictograph(q), q.options[q.correct], q.id);
+ }
+});
 test('El oráculo de pictogramas rechaza una afirmación duplicada o que pierde apoyo', () => {
  const item = visualQuestions.find(q => q.id.includes('reading-pictograph'));
  const expected = expectedPictograph(item);

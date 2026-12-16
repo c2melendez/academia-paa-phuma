@@ -8,7 +8,7 @@ const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest(
 const hashRows=rows=>createHash('sha256').update(JSON.stringify(rows.slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0))).digest('hex');
 const source='qa/certification/evidence/';
 const visual={
- 'data/visualBank.js':['0f4b1c711e9d25b943eba626554eb6e217634465','78d99b21c96e1ae9ee0841d34052b39c4b4ec2d7'],
+ 'data/visualBank.js':['0f4b1c711e9d25b943eba626554eb6e217634465','a44eb37625275313acf10b33f197cb6e868b9c6a'],
  'src/visualRenderer.js':['b47c440b1d7dc6bafd227880f6260bc6a5fc9970','3b73df410809a2ec30312127abf65f3734f2f0f0']
 };
 const H=(id,h,r)=>[id,h,r.study_paths,r.exam_review_paths,r.checks];
