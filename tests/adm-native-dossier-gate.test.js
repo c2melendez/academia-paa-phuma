@@ -148,5 +148,15 @@ test('Proporciones: exact Pages observation remains scoped to three Study select
   assert.equal(evidence.retained,49);
  }
  const old=[{scope:'MAT-ARIT-01',role:'estudio'},{scope:'MAT-ARIT-01',role:'simulacro'},{scope:'NATURALES-01',role:'simulacro'}];
- const report=observeNativeSegments([...old,{scope,role:'estudio'},{scope,role:'simulacro'}]);assert.equal(report.distinct_ids,105);assert.equal(report.new_pass,0);
+ const registry=[...old,{scope,role:'estudio'},{scope,role:'simulacro'}];
+ const observedSegments=observeNativeSegmentsIsolated(registry);
+ assert.equal(observedSegments.scope_complete,true);
+ assert.deepEqual(observedSegments.segments.map(s=>s.records),[45,24,9,3,24]);
+ assert.equal(observedSegments.distinct_ids,105);
+ const damaged=observeNativeSegmentsIsolated(registry,p=>p.endsWith(scope+'-simulacro-native-admissions.json')?Buffer.from('{}'):readFileSync(p));
+ assert.equal(damaged.status,'PARTIAL_UNKNOWN');
+ assert.equal(damaged.distinct_ids,null);
+ assert.equal(damaged.observed_nonconflicting_records,81);
+ assert.equal(damaged.new_pass,0);
+ const report=observeNativeSegments(registry);assert.equal(report.distinct_ids,105);assert.equal(report.new_pass,0);
 });

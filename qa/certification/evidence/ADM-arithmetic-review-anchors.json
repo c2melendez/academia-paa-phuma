@@ -32,7 +32,7 @@
     "local": "Prueba focal tests/adm-r207-parte-g.test.js: 1/1 pass; junto con adm-r207-percentages y adm-r213-candidate-study-preflight: 12/12 pass. No es CI ni publicación.",
     "new_pass": 0
   },
-  "next_action": "Recuperar ADM_R213_ENV y ADM_R213_H_ID en el log browser-adm por checkout, intento, ID y hash antes de repetir. Contrastar cuatro elecciones a 390 y 1365 px por ID. Sin adjudicación por interfaz. Conservar G de r207-parte y revisar anclajes de forma, PC/PF y exclusividad.",
+  "next_action": "Reutilizar solo el subcontrol H por identidad y dependencias coincidentes. Revisar PC/PF por familia y anclajes de forma, incluida la diferencia entre calcular una parte y leer una tabla. Completar A–H, exclusividad bilateral y selector publicado antes de admitir. No activar desde este recibo.",
   "plans": {
     "Fracciones": {
       "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
@@ -239,6 +239,26 @@
     "instrument": "scripts/audit-adm-arithmetic-study-browser.mjs",
     "status": "REVIEW",
     "new_pass": 0,
-    "sac": "CI 49880509131, validate 153714512023. Quince fallos tras cambiar deploy.yml, dependencia fijada de Célula. Restaurar blob a88e26c0668275d9a0fbb120ab878931a62dfc9f y usar run-adm-browser-cohorts.mjs solo en la rama de #292, sin cambiar los tres grupos ni sus recibos. Excepción material de instrumentación en ab62e07, run 49882787416 job 153722620432. Se completaron 48 grupos de 50, pero no se emitieron huellas por ID al resolver playwright/package.json fuera del prefijo aislado. Recuperar versión y motor de la misma ruta antes de abrir Chromium. Renovar H para obtener el recibo ausente."
+    "sac": "CI 49880509131, validate 153714512023. Quince fallos tras cambiar deploy.yml, dependencia fijada de Célula. Restaurar blob a88e26c0668275d9a0fbb120ab878931a62dfc9f y usar run-adm-browser-cohorts.mjs solo en la rama de #292, sin cambiar los tres grupos ni sus recibos. Excepción material de instrumentación en ab62e07, run 49882787416 job 153722620432. Se completaron 48 grupos de 50, pero no se emitieron huellas por ID al resolver playwright/package.json fuera del prefijo aislado. Recuperar versión y motor de la misma ruta antes de abrir Chromium. Renovar H para obtener el recibo ausente. El intento 1 de 49883536531 completó la revisión, con 300 registros únicos y ocho trayectorias por identidad cotejadas contra los datos y las 34 fuentes de la interfaz. Se retira el disparador del PR. Conservar el instrumento para cambios pertinentes.",
+    "observation": {
+      "checkout": "302bddb5649b9584b972da0f55d055b75f2ca6bc",
+      "run": "49883536531",
+      "attempt": "1",
+      "browser": "141.0.7390.37",
+      "node": "v22.23.5",
+      "playwright": "1.56.1",
+      "source_count": 34,
+      "source_digest": "7be436c0732db46ff68f7d6eec1ae5af148a17aaf888873db740311bdc5633dd",
+      "records_digest": "bad4128c77f8181e3ea6a49dfc511e36ea629715a77314ab4690df999599c209",
+      "items": 300,
+      "paths": 2400,
+      "head": "653c21c28c363ce96ef948442911271bdf0ba8b1",
+      "job": 153725262957,
+      "validate": 153725262156,
+      "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS",
+      "new_pass": 0,
+      "activation": false
+    },
+    "inventory_check": "Tras #291, el observador de segmentos consultaba 78 de 105 registros. Incluir los dos segmentos existentes de Proporciones (3 de Estudio y 24 de Simulacro). Ante corrupción del último, 81 observados y unión desconocida. El inventario no transfiere PASS."
   }
 }

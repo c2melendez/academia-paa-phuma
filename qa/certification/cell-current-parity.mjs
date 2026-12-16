@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
 
@@ -58,4 +59,28 @@ export function traceCellRoute({route,play,rows}){
   assert.equal(forward.filter(q=>q.role===role&&q.level===l).length,quota);
  return {forward,reverse,levels,modes,route_checkout:route.checkout,game_count:route.games.length,
   status:'C09_REVIEW',publication_authorized:false,new_pass:0};
+}
+
+// Read-only projection verified against the live provider by Play's native index test.
+// No import of executable code, route contents, item identities or decisions.
+const providerRevision='1ffd8434270ce96da39cb43e1ea6b0a8a5e88699';
+const providerDigest='9ac1209dc07f87f99a152b62a177318aec88708c895947c0a772a7bd731c9b52';
+export async function observePlayCellProvider(request=fetch){
+ const source='https://raw.githubusercontent.com/c2melendez/desafio-gramatical/'+providerRevision+'/qa/stem/cell-provider.json';
+ const observation={repository:'c2melendez/desafio-gramatical',checkout:providerRevision,
+  authority:'CAPABILITY_OBSERVATION_ONLY',publication_authorized:false,new_pass:0};
+ try{
+  const response=await request(source,{redirect:'error',signal:AbortSignal.timeout(10000)});
+  if(!response.ok)return {...observation,status:'REVIEW',reason:'HTTP_'+response.status};
+  const bytes=await response.text();
+  if(createHash('sha256').update(bytes).digest('hex')!==providerDigest)
+   return {...observation,status:'REVIEW',reason:'DIGEST_MISMATCH'};
+  const {version,plan_sha256,coverage,objectives,families,feedback}=JSON.parse(bytes);
+  assert.equal(version,1);assert.equal(objectives,Object.keys(links).length);
+  assert.equal(coverage.length,modes.length*levels.length);
+  for(const mode of modes)assert.deepEqual(coverage.filter(c=>c[0]===mode).map(c=>c[2]),[30,50,70]);
+  assert.equal(feedback,coverage.reduce((sum,c)=>sum+c[2],0));
+  return {...observation,status:'OBSERVED',digest:providerDigest,plan_sha256,
+   modes:modes.length,objectives,families,feedback};
+ }catch{return {...observation,status:'REVIEW',reason:'PROVIDER_UNAVAILABLE_OR_INCOMPATIBLE'};}
 }
