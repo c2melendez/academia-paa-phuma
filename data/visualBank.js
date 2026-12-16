@@ -13,18 +13,97 @@ function make(area,level,family,variant,topic,subtopic,prompt,visual,right,distr
  const options=[...opts.slice(rotate),...opts.slice(0,rotate)];
  return {id:`visual-${area}-${level}-${family}-${variant}`,area,level,topic,subtopic,prompt,visual,options,correct:options.indexOf(String(right)),explanation,wrongExplanation:`Compara los datos y las unidades de la figura. ${explanation}`,source:'Ejercicio gráfico original basado en los tipos de gráficos y figuras de las guías PAA (College Board) y PHUMA (UNAH).'};
 }
+const READING_LABELS=['Historia','Biblioteca','Ciencias','Arte'];
+const GROUP_NAMES=['A','B','C','D'];
+function attachOptionFeedback(question,wrongFor){
+ question.optionExplanations=Object.fromEntries(question.options.map((option,index)=>[index,index===question.correct?question.explanation:wrongFor(option,index)]));
+ question.wrongExplanation=question.explanation;
+ return question;
+}
 const visualQuestions=[];
 for(const level of Object.keys(TIERS))for(let k=0;k<6;k++){
  const t=TIERS[level], n=k+1;
- // Reading: comparisons from multiple bars, rather than merely mentioning an absent graph.
+ // Reading: direct maximum, average and transfer across levels; feedback per distractor.
  {
- const vals=[14+n+t*3,21+n+t*4,18+n+t*2,10+n+t*3];const right='Biblioteca';
- visualQuestions.push(make('espanol',level,'reading-bars',k,'Comprensión lectora','Lectura crítica','Según el gráfico de préstamos de libros, ¿qué sección registra el mayor número de préstamos?',{type:'bar',title:'Préstamos por sección',labels:['Historia','Biblioteca','Ciencias','Arte'],values:vals,unit:'préstamos'},right,['Historia','Ciencias','Arte'],`Biblioteca registra ${vals[1]} préstamos; supera a Historia (${vals[0]}), Ciencias (${vals[2]}) y Arte (${vals[3]}). La interpretación debe basarse en las barras y su escala.`));
+  const labels=READING_LABELS;
+  let values,prompt,rightIndex,explanation,wrongFor;
+  if(level==='basico'){
+   const counts=[14+n+t*3,21+n+t*4,18+n+t*2,10+n+t*3];
+   values=counts.map((_,index)=>counts[(index+k+t)%counts.length]);
+   rightIndex=values.indexOf(Math.max(...values));
+   prompt='Según el gráfico de préstamos de libros, ¿qué sección registra el mayor número de préstamos?';
+   explanation=`${labels[rightIndex]} registra ${values[rightIndex]} préstamos y su barra es la más alta. Las otras secciones registran ${labels.flatMap((label,index)=>index===rightIndex?[]:[`${label}: ${values[index]}`]).join(', ')}.`;
+   wrongFor=option=>{
+    const index=labels.indexOf(option);
+    return `${option} registra ${values[index]} préstamos; ${labels[rightIndex]} registra ${values[rightIndex]}, la cifra mayor.`;
+   };
+  }else if(level==='intermedio'){
+   const mean=18+k+t;
+   const base=[mean+3,mean,mean-1,mean-2];
+   values=base.map((_,index)=>base[(index+k)%base.length]);
+   rightIndex=values.indexOf(mean);
+   const total=values.reduce((a,b)=>a+b,0);
+   prompt='Según el gráfico de préstamos de libros, ¿qué sección registra exactamente el promedio de préstamos por sección?';
+   explanation=`Suma de préstamos: ${values.join(' + ')} = ${total}. El promedio por sección es ${total} ÷ 4 = ${mean} préstamos. ${labels[rightIndex]} registra ${mean}, igual al promedio; las demás secciones se alejan de ese valor.`;
+   wrongFor=option=>{
+    const index=labels.indexOf(option);
+    return `${option} registra ${values[index]} préstamos; el promedio es ${mean}, así que no coincide.`;
+   };
+  }else{
+   const low=10+k+t*2;
+   const base=[low,low+6,low+10,low+13];
+   values=base.map((_,index)=>base[(index+k)%base.length]);
+   const maxIndex=values.indexOf(Math.max(...values));
+   const minIndex=values.indexOf(Math.min(...values));
+   const after=[...values];
+   after[maxIndex]-=4;
+   after[minIndex]+=4;
+   rightIndex=after.indexOf(Math.max(...after));
+   prompt='Si se trasladan 4 préstamos de la sección con mayor número a la sección con menor número, ¿qué sección queda con el mayor número de préstamos?';
+   explanation=`Antes del traslado: ${labels.map((label,index)=>`${label}: ${values[index]}`).join(', ')}. Se trasladan 4 préstamos de ${labels[maxIndex]} (${values[maxIndex]}) a ${labels[minIndex]} (${values[minIndex]}). Después quedan ${labels.map((label,index)=>`${label}: ${after[index]}`).join(', ')}; ${labels[rightIndex]} registra ${after[rightIndex]} préstamos, la cifra mayor.`;
+   wrongFor=option=>{
+    const index=labels.indexOf(option);
+    return `${option} queda con ${after[index]} préstamos tras el traslado; ${labels[rightIndex]} queda con ${after[rightIndex]}, la cifra mayor.`;
+   };
+  }
+  const item=make('espanol',level,'reading-bars',k,'Comprensión lectora','Lectura crítica',prompt,{type:'bar',title:'Préstamos por sección',labels,values,unit:'préstamos'},labels[rightIndex],labels.filter((_,index)=>index!==rightIndex),explanation);
+  visualQuestions.push(attachOptionFeedback(item,wrongFor));
  }
- // PAA style figure + caption: pictograph ratios.
+ // PAA style pictograph: scale and demanded comparison progress across levels.
  {
- const num=[2+n,4+n,3+n,1+n], total=num.reduce((a,b)=>a+b,0);
- visualQuestions.push(make('espanol',level,'reading-pictograph',k,'Comprensión lectora','Lectura crítica','Observa el pictograma. ¿Cuál de las siguientes afirmaciones está respaldada por los datos?',{type:'pictogram',title:'Libros donados por grupo',labels:['Grupo A','Grupo B','Grupo C','Grupo D'],values:num,unit:'libros',scale:5},`El grupo B donó ${num[1]*5} libros`,[`El grupo A donó ${num[1]*5} libros`,`El grupo D donó ${total*5} libros`,`El grupo C donó ${num[0]*5} libros`],`Cada símbolo representa 5 libros: el grupo B tiene ${num[1]} símbolos, es decir, ${num[1]} × 5 = ${num[1]*5} libros.`));
+  const groups=GROUP_NAMES;
+  const scale=level==='basico'?5:10;
+  let values,target,prompt,explanation;
+  if(level==='basico'){
+   const counts=[2+n,4+n,3+n,1+n];
+   values=counts.map((_,index)=>counts[(index+t)%counts.length]);
+   target=(3*k+t)%groups.length;
+   prompt='Observa el pictograma. ¿Cuál de estas afirmaciones está respaldada por los datos?';
+   explanation=`Cada símbolo representa ${scale} libros. El grupo ${groups[target]} tiene ${values[target]} símbolos y donó ${values[target]} × ${scale} = ${values[target]*scale} libros. Los demás totales son ${groups.flatMap((group,index)=>index===target?[]:[`${group}: ${values[index]*scale}`]).join(', ')}.`;
+  }else if(level==='intermedio'){
+   const counts=[2+n,4+n,3+n,1+n];
+   values=counts.map((_,index)=>counts[(index+k+t)%counts.length]);
+   target=values.indexOf(Math.max(...values));
+   prompt='Observa el pictograma. ¿Cuál de estas afirmaciones es correcta y corresponde al grupo que donó más libros?';
+   explanation=`Cada símbolo representa ${scale} libros. El grupo ${groups[target]} tiene ${values[target]} símbolos, el mayor conteo, y donó ${values[target]} × ${scale} = ${values[target]*scale} libros. Los demás totales son ${groups.flatMap((group,index)=>index===target?[]:[`${group}: ${values[index]*scale}`]).join(', ')}.`;
+  }else{
+   const meanSymbols=6+k;
+   const base=[meanSymbols+3,meanSymbols,meanSymbols-1,meanSymbols-2];
+   values=base.map((_,index)=>base[(index+k)%base.length]);
+   target=values.indexOf(meanSymbols);
+   prompt='Observa el pictograma. ¿Cuál de estas afirmaciones es correcta y corresponde al grupo cuyo total de libros es igual al promedio de los cuatro grupos?';
+   explanation=`Cada símbolo representa ${scale} libros. Los grupos tienen ${groups.map((group,index)=>`${group}: ${values[index]} símbolos (${values[index]*scale} libros)`).join(', ')}. El promedio es ${values.reduce((a,b)=>a+b,0)} ÷ 4 = ${meanSymbols} símbolos, es decir, ${meanSymbols*scale} libros. El grupo ${groups[target]} donó ${values[target]*scale} libros, igual al promedio.`;
+  }
+  const claim=(group,symbols)=>`El grupo ${group} donó ${symbols*scale} libros`;
+  const otherGroups=groups.flatMap((_,index)=>index===target?[]:[index]);
+  const shift=1+(k+t)%(groups.length-2);
+  const distractors=otherGroups.map((index,position)=>claim(groups[index],values[otherGroups[(position+shift)%otherGroups.length]]));
+  const item=make('espanol',level,'reading-pictograph',k,'Comprensión lectora','Lectura crítica',prompt,{type:'pictogram',title:'Libros donados por grupo',labels:groups.map(group=>'Grupo '+group),values,unit:'libros',scale},claim(groups[target],values[target]),distractors,explanation);
+  visualQuestions.push(attachOptionFeedback(item,option=>{
+   const parsed=/^El grupo ([A-D]) donó (\d+) libros$/u.exec(option);
+   const index=groups.indexOf(parsed[1]);
+   return `El grupo ${parsed[1]} tiene ${values[index]} ${values[index]===1?'símbolo':'símbolos'} y ${values[index]} × ${scale} = ${values[index]*scale} libros, no ${parsed[2]} libros.`;
+  }));
  }
  // Geometry: triangle with side lengths; redraw accurate right angle.
  {

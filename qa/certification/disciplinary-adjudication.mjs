@@ -1,3 +1,4 @@
+import {visualDependencyMatches,reviewedVisualScope} from './reading-visual-compatibility.mjs';
 // Individual editorial review plus observed browser evidence; no family scoring.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -10,7 +11,7 @@ export function readDisciplinaryReview(data=JSON.parse(readFileSync(file)),read=
  if(data.authority!=='INDIVIDUAL_DISCIPLINARY_REVIEW_NO_PASS'||data.repository!=='c2melendez/academia-paa-phuma'||data.source_browser.run!==46716998849||data.source_browser.job!==142891707402||data.source_browser.checkout!=='79d824898d37331aa5ea507078fef55a5e161037'||data.source_editorial.run!==46726924860||data.source_editorial.job!==142927392828||data.source_browser.conclusion!=='success'||data.source_editorial.conclusion!=='success')throw Error('invalid R106 provenance');
  const deps=data.source_browser.git_blob_dependencies;
  if(Object.keys(deps).length!==8)throw Error('missing browser dependencies');
- const current=Object.entries(deps).every(([p,h])=>blob(read(p))===h);
+ const current=Object.entries(deps).every(([p,h])=>visualDependencyMatches('R106',data,p,h,read));
  const rows=new Map(data.records.map(r=>[r.id,r]));
  if(rows.size!==32||data.records.length!==32)throw Error('invalid R106 cohort');
  return {data,rows,current};
@@ -426,7 +427,7 @@ export function readSuccessorReview(data=JSON.parse(readFileSync(successorFile))
  // any imports/reference to freshExam appears in those pinned inputs.
  const excluded='src/certification/freshExam.js';
  const relevant=Object.entries(s.dependencies).filter(([p])=>p!==excluded);
- const current=relevant.every(([p,h])=>{const bytes=read(p);return blob(bytes)===h&&!bytes.toString('utf8').includes('freshExam.js');});
+ const current=relevant.every(([p,h])=>{const bytes=read(p);return visualDependencyMatches('R125',data,p,h,read)&&!bytes.toString('utf8').includes('freshExam.js');});
  return {data,rows:new Map(data.records.map(r=>[r.id,r])),current};
 }
 export function assessSuccessor(q,e,review){
