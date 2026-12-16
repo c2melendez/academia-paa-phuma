@@ -92,3 +92,49 @@ test('STEM-08 PAA: productivity separates net/integrated/published and candidate
  const m=macroCoverage([],[]);
  assert.equal(m.semantic_pass,0);
 });
+
+test('STEM-06: reject overlapping writers across scopes, files and repositories',()=>{
+ const start=createContinuityAttempt({scope:'cell',branch:'main',checkout:'a'.repeat(40)});
+ const state=claimWriter(start,{scope:'one',writer:'A',ids:['x'],files:['qa/a'],expectedVersion:1});
+ const other={scope:'two',writer:'B',expectedVersion:state.version};
+ for(const overlap of [{ids:['x']},{files:['qa/a']}])assert.throws(()=>claimWriter(state,{...other,...overlap}),/owned/);
+ assert.throws(()=>claimWriter({...state,repository:'foreign'},other),/invalid/);
+ assert.throws(()=>claimWriter(state,{...other,files:['qa/./a']}),/resource/);
+ assert.equal(claimWriter(state,{...other,ids:['y'],files:['qa/b']}).writers['id:y'],'B');
+});
+test('STEM-08: unknown windows, revocation and conversion stay distinct from net gain',()=>{
+ const w={net_semantic_pass:0,integrated:3,published:2,eligible:4,eligible_published:2};
+ const result=productivityReview({windows:[w],current:w});
+ assert.equal(result.status,'INTERVENTION_REQUIRED');
+ assert.equal(result.eligible_to_published,0.5);
+ assert.equal(productivityReview().net_semantic_pass,null);
+ assert.equal(productivityReview({current:{...w,revoked:1}}).intervention_required,true);
+ assert.throws(()=>productivityReview({current:{...w,eligible_published:3}}),/conversion/);
+});
+
+test('STEM-05: a 64-digit forgery or a swapped criterion cannot preserve evidence',()=>{
+ const {entries}=indexFor([q]);
+ const forged=structuredClone(entries);
+ forged[0].criterion_evidence.B.hash='a'.repeat(64);
+ assert.throws(()=>criterionImpact(entries,forged),/per-criterion/);
+ forged[0].criterion_evidence.B=forged[0].criterion_evidence.G;
+ assert.throws(()=>criterionImpact(forged,entries),/per-criterion/);
+});
+
+test('STEM-07: absent and altered Play capabilities never propagate item data',async()=>{
+ const {observePlayCellProvider}=await import('../qa/certification/cell-current-parity.mjs');
+ for(const response of [new Response(null,{status:404}),new Response('{"answer":"private"}')]){
+  const result=await observePlayCellProvider(async()=>response);
+  assert.equal(result.status,'REVIEW');
+  assert.equal(result.publication_authorized,false);
+  assert.equal(JSON.stringify(result).includes('private'),false);
+ }
+});
+
+test('STEM-05: never treat an unmatched index as its own historical baseline',async()=>{
+ const {planAgainstReviewedIndex}=await import('../qa/certification/criterion-impact.mjs');
+ const {entries}=indexFor([q]);
+ const result=planAgainstReviewedIndex(entries,{criterion_evidence_index:entries});
+ assert.equal(result.status,'RECOVER_BASELINE');
+ assert.equal(result.stale_ids,null);
+});

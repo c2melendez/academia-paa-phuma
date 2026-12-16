@@ -45,9 +45,15 @@ export function criterionImpact(currentEntries,previousEntries){
  need(Array.isArray(currentEntries)&&Array.isArray(previousEntries),'Invalid criterion impact inputs');
  const previous=new Map(previousEntries.map(e=>[e.id,e])),seen=new Set();
  need(previous.size===previousEntries.length,'Duplicate criterion impact baseline');
- const validEvidence=e=>e&&e.criterion_evidence&&CRITERIA.every(k=>e.criterion_evidence[k]&&
-  hex(e.criterion_evidence[k].content_sha256)&&hex(e.criterion_evidence[k].source_sha256)&&
-  hex(e.criterion_evidence[k].dependencies)&&hex(e.criterion_evidence[k].hash));
+ const validEvidence=e=>e&&hex(e.content_hash)&&hex(e.check_hash)&&e.criterion_evidence&&CRITERIA.every(k=>{
+  const row=e.criterion_evidence[k];
+  if(!row)return false;
+  const {content_sha256,source_sha256,dependencies,hash}=row;
+  return content_sha256===e.check_hash&&hex(dependencies)&&
+   source_sha256===digest({repository:'c2melendez/academia-paa-phuma',id:e.id,
+    scope:[e.area,e.topic,e.subtopic,e.level],criterion:k})&&
+   hash===digest({content_sha256,source_sha256,dependencies});
+ });
  const records=currentEntries.map(entry=>{
   need(typeof entry?.id==='string'&&!seen.has(entry.id)&&hex(entry.content_hash),'Invalid criterion impact identity');
   seen.add(entry.id);
@@ -61,4 +67,17 @@ export function criterionImpact(currentEntries,previousEntries){
  return {authority:'CRITERION_IMPACT_PLANNING_ONLY_NO_PASS',records,
   stale_ids:records.filter(r=>r.stale_criteria.length>0).map(r=>r.id),
   new_pass:0,publication_authorized:false};
+}
+
+// Reviewed index of the native continuity report (job 153506686180).
+// This is an observation baseline, never an accepted A-H ledger.
+export function planAgainstReviewedIndex(entries,previous){
+ const baseline={checkout:'5771f2b497352605dc75e086fb2f85b9bf0a124c',run:49822018770,artifact:17012826874,
+  index_sha256:'3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641'};
+ const unchanged=digest(entries)===baseline.index_sha256;
+ if(!unchanged&&(!previous||previous.checkout!==baseline.checkout||
+    digest(previous.criterion_evidence_index)!==baseline.index_sha256))
+  return {baseline,status:'RECOVER_BASELINE',new_pass:0,publication_authorized:false,records:[],stale_ids:null};
+ const impact=criterionImpact(entries,unchanged?entries:previous.criterion_evidence_index);
+ return {...impact,baseline,status:unchanged?'EXACT_INDEX_MATCH':'COMPARED'};
 }
