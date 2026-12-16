@@ -374,5 +374,195 @@
       },
       "semantic_status": "REVIEW"
     }
-  ]
+  ],
+  "rank_review": {
+    "checkout": "fa135228fd1251cb525bb194fba3bcd0e9bab853",
+    "authority": "REVIEW_ONLY_NO_ADMISSION",
+    "new_pass": 0,
+    "activation": false,
+    "source": "Guía Pre-U UNAH 2026 pp. impresas 6 y 56, pregunta 36. PC-01, PC-A1 y PC-T1 de Play 7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb, src/lib/rdg/arithmetic-pilots.ts. Cálculo directo con base y tasa dadas, sin exigir tabla, tasa inversa ni importe con impuesto. El contexto es de conteo y las opciones expresan cantidades enteras. No extrapolar a otras familias ni atribuir PF integral.",
+    "sac": "En diez de diez versiones anteriores bastaba elegir el segundo valor mayor. La rotación de opciones conservaba ese rango. Variar errores de escala, base, complemento y tasa, conservando enunciado, resultado y solución. Contrastar por ID con el oráculo de estímulo, verificar la causa de cada alternativa y conservar la evidencia histórica.",
+    "next_action": "Revisar por identidad C, E, G, PC/PF, dificultad y selección antes de admisión. La señal de rango constante afecta a 28/30 familias de origen, incluidas las diez variantes ya tratadas de r207-parte. Priorizar las otras cuatro familias de básico de porcentajes. No inferir fallo automático. Recuperar ADM_ARITHMETIC_RANK y contrastar con la operación curricular.",
+    "records": [
+      {
+        "id": "adm-r207-porcentajes-basico-0-0",
+        "prior": "5c6e18bb2eb7ada12cd0d4849a60405f4a05b44354af7fd3b3538922921783fe",
+        "options": [
+          "270",
+          "60",
+          "30",
+          "45"
+        ],
+        "reasons": [
+          "Calculaste las plantas que no son aromáticas.",
+          "Aplicaste dos veces la tasa indicada y duplicaste la cantidad.",
+          "",
+          "Usaste una tasa cinco puntos porcentuales mayor."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-1",
+        "prior": "2fa9544556f62c26739745402d8eb674dbcca4c50d2ee6c7f927f93a77770dfd",
+        "options": [
+          "15",
+          "60",
+          "4",
+          "40"
+        ],
+        "reasons": [
+          "Confundiste la tasa por cada cien con el número de plantas.",
+          "",
+          "Calculaste únicamente el 1 % de las plantas.",
+          "Dividiste el total entre diez y obtuviste el 10 %."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-2",
+        "prior": "9dbb49a6c520b96be5d2d0414e0b9557acaad892f056848de43e6fc7437d538f",
+        "options": [
+          "50",
+          "200",
+          "400",
+          "100"
+        ],
+        "reasons": [
+          "Dividiste el total entre diez y obtuviste el 10 %.",
+          "Aplicaste dos veces la tasa indicada y duplicaste la cantidad.",
+          "Calculaste las plantas que no son aromáticas.",
+          ""
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-3",
+        "prior": "aca42fbf288df637dd479ac6b3fbf7f9a1acf98f9d2d7b3fead25f59fd50be2c",
+        "options": [
+          "150",
+          "450",
+          "6",
+          "25"
+        ],
+        "reasons": [
+          "",
+          "Calculaste las plantas que no son aromáticas.",
+          "Calculaste únicamente el 1 % de las plantas.",
+          "Confundiste la tasa por cada cien con el número de plantas."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-4",
+        "prior": "ab944971b8f739edf401d42e05277fab8ea80c133acc9f0929260cf0e1bf2d50",
+        "options": [
+          "420",
+          "210",
+          "70",
+          "490"
+        ],
+        "reasons": [
+          "Aplicaste dos veces la tasa indicada y duplicaste la cantidad.",
+          "",
+          "Dividiste el total entre diez y obtuviste el 10 %.",
+          "Calculaste las plantas que no son aromáticas."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-5",
+        "prior": "3fd88e2b404e9e797088e2bf77057c6c4687346f5878bb5040adaad80857772d",
+        "options": [
+          "8",
+          "720",
+          "10",
+          "80"
+        ],
+        "reasons": [
+          "Calculaste únicamente el 1 % de las plantas.",
+          "Calculaste las plantas que no son aromáticas.",
+          "Confundiste la tasa por cada cien con el número de plantas.",
+          ""
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-6",
+        "prior": "faf246625da8441e6aa18be21b581205ed1251fc259c911789e03aaddbddfd9e",
+        "options": [
+          "135",
+          "765",
+          "180",
+          "270"
+        ],
+        "reasons": [
+          "",
+          "Calculaste las plantas que no son aromáticas.",
+          "Usaste una tasa cinco puntos porcentuales mayor.",
+          "Aplicaste dos veces la tasa indicada y duplicaste la cantidad."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-7",
+        "prior": "60305e996ada71295b45ff5c4918bb0a55023ed04172c5562a4a74edd4ab4a84",
+        "options": [
+          "20",
+          "10",
+          "200",
+          "100"
+        ],
+        "reasons": [
+          "Confundiste la tasa por cada cien con el número de plantas.",
+          "Calculaste únicamente el 1 % de las plantas.",
+          "",
+          "Dividiste el total entre diez y obtuviste el 10 %."
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-8",
+        "prior": "78d8ae4d9082d2f2283e2bec4289e56e0658a14c2d53eae864f73dda8020bb2e",
+        "options": [
+          "110",
+          "550",
+          "825",
+          "275"
+        ],
+        "reasons": [
+          "Dividiste el total entre diez y obtuviste el 10 %.",
+          "Aplicaste dos veces la tasa indicada y duplicaste la cantidad.",
+          "Calculaste las plantas que no son aromáticas.",
+          ""
+        ]
+      },
+      {
+        "id": "adm-r207-porcentajes-basico-0-9",
+        "prior": "6b10f929a8bb8b4d1b271548b21fae475b7da26f41eeac537d5c9cfba3d7c964",
+        "options": [
+          "120",
+          "360",
+          "12",
+          "30"
+        ],
+        "reasons": [
+          "Dividiste el total entre diez y obtuviste el 10 %.",
+          "",
+          "Calculaste únicamente el 1 % de las plantas.",
+          "Confundiste la tasa por cada cien con el número de plantas."
+        ]
+      }
+    ],
+    "observation": {
+      "head": "96a10d48d984f634364086d41011af38f103f4a6",
+      "run": "49890752179",
+      "attempt": "1",
+      "job": 153750792298,
+      "checkout": "6ba000ad76865585c63639c8d2bca5e5f7c2f486",
+      "browser": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "node": "v22.23.5",
+      "source_digest": "7be436c0732db46ff68f7d6eec1ae5af148a17aaf888873db740311bdc5633dd",
+      "records_digest": "8cda747ea91f8a20a8b1b96fefc3255dcb6e8497dc8bedad21814e32afe3a716",
+      "items": 10,
+      "paths": 80,
+      "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS",
+      "validate": 153750791536,
+      "m0": 17042373846
+    },
+    "result": "Segundo mayor 10/10 → 2/10. Máximo de cualquier rango fijo 3/10. Cotejo de los diez sucesores con ocho caminos y 34 dependencias de interfaz idénticas a #292. La prueba aislada sustituye la entrada de nextStudy. No acredita selector activo, H integral ni publicación.",
+    "bilateral": "Cotejo local parcial de blobs de Play e4dd4b9f04ecd8bed0ad8178c7b1a3c0e4ed4ae1 y PAA fa135228fd1251cb525bb194fba3bcd0e9bab853. mathM3R197CandidatePool, Live y Runtime idénticos en Porcentajes y Fracciones. fingerprintVisible y compareFields del cotejo nativo sobre enunciados, afirmaciones y pasos frente a 300 enunciados de Estudio. 900 Juegos + 42 nodos de Repaso, 282600 pares sin señales. Positivo de coincidencia exacta y negativo distinto. Sin exclusividad global."
+  }
 }
