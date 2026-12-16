@@ -149,3 +149,15 @@ jobs:
           name: adm-r94-browser-h
           path: reports/adm-r94-browser-h.json
           if-no-files-found: error
+
+      - name: Observe isolated R213 Study paths on the candidate PR only
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/r213-study-h-300'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-adm-arithmetic-study-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/r213-study-h-300'
+        with:
+          name: adm-r213-study-h
+          path: adm-arithmetic-study-h.json
+          if-no-files-found: error
