@@ -76,3 +76,48 @@ test('R207 r207-parte: revisión G por identidad con pantalla local de duplicado
  assert.throws(()=>verifyRecord(rows[0],{...evidence.records[0],G:{...evidence.records[0].G,score:2}}));
  assert.throws(()=>verifyRecord(rows[0],{...evidence.records[0],G:{...evidence.records[0].G,prohibited_duplicate:true}}));
 });
+
+test('R207 parte: aislar rango, reconstruir cada error y preservar los diez antecedentes',async()=>{
+ const {projectParteReview}=await import('../scripts/audit-adm-arithmetic-study-browser.mjs');
+ const successors=projectParteReview();
+ const histogram=items=>{
+  const bins=[0,0,0,0];
+  for(const q of items){
+   const {key}=checkPercentage(q);
+   bins[q.options.filter(x=>Number(x)<key).length]++;
+  }
+  return bins;
+ };
+ assert.deepEqual(histogram(rows),[0,0,10,0]);
+ assert.deepEqual(histogram(successors),[2,3,2,3]);
+ for(const [i,q] of successors.entries()){
+  const old=rows[i],match=template.exec(q.prompt);assert.ok(match);
+  verifyRecord(old,evidence.records[i]);
+  assert.equal(stimulusKey(q),stimulusKey(old));assert.equal(q.id,old.id);
+  assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
+  const [base,rate]=match.slice(1).map(Number),one=base/100,part=one*rate;
+  assert.equal(Number(q.options[q.correct]),part);
+  assert.equal(q.explanation,old.explanation);
+  const mistakes=new Map([
+   ['Calculaste las plantas que no son aromáticas.',one*(100-rate)],
+   ['Aplicaste dos veces la tasa indicada y duplicaste la cantidad.',part+part],
+   ['Usaste una tasa cinco puntos porcentuales mayor.',part+5*one],
+   ['Confundiste la tasa por cada cien con el número de plantas.',rate],
+   ['Calculaste únicamente el 1 % de las plantas.',one],
+   ['Dividiste el total entre diez y obtuviste el 10 %.',base/10]
+  ]);
+  for(const [j,v] of q.options.entries()){
+   const feedback=q.optionExplanations[j];
+   if(j===q.correct){assert.equal(feedback,q.explanation);continue}
+   assert.ok(feedback.endsWith(' '+q.explanation));
+   assert.equal(mistakes.get(feedback.slice(0,-q.explanation.length-1)),Number(v),q.id);
+  }
+  assert.throws(()=>checkPercentage({...q,correct:(q.correct+1)%4}));
+  const bad=structuredClone(evidence.rank_review);
+  bad.records[i].options[(q.correct+1)%4]=q.options[q.correct];
+  assert.throws(()=>projectParteReview(rows,bad));
+  const stale=structuredClone(rows);stale[i].explanation+='!';
+  assert.throws(()=>projectParteReview(stale));
+  console.log('ADM_R207_RANGE '+JSON.stringify({id:q.id,prior:digest(old),successor:digest(q),status:q.reviewStatus,new_pass:0}));
+ }
+});
