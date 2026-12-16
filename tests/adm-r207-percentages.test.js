@@ -175,3 +175,15 @@ test('R207/R208: vincular las huellas docentes a las referencias de Repaso sin t
  assert.equal(new Set(records.map(r=>r.objective)).size,14);
  console.log('ADM_ARITHMETIC_REVIEW_LINKS '+JSON.stringify({records,new_pass:0}));
 });
+
+test('R207: rechaza razonamiento falso aunque todas las ramas coincidan y el resultado sea exacto',()=>{
+ for(const q of cohort){
+  const changed=structuredClone(q);
+  const falseStep='Suma todos los números.'+q.explanation.slice(q.explanation.lastIndexOf(' Resultado:'));
+  changed.explanation=changed.wrongExplanation=falseStep;
+  for(let j=0;j<4;j++)changed.optionExplanations[j]=q.optionExplanations[j].replace(q.explanation,falseStep);
+  assert.equal(checkPercentage(changed).option_index,q.correct);
+  assert.throws(()=>inspectPercentageCausal(changed),/unverified reasoning/,q.id);
+  assert.throws(()=>inspectPercentageCausal({...q,wrongExplanation:falseStep}),/unverified reasoning/,q.id);
+ }
+});

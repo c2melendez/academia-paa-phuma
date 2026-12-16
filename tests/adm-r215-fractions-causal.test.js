@@ -17,3 +17,13 @@ test('R215 fails on incorrect wrong-option arithmetic or explanation despite cor
  assert.throws(()=>inspectFractionCausal({...q,options:bad}),/wrong option not reconstructed/);
  assert.throws(()=>inspectFractionCausal({...q,optionExplanations:{...q.optionExplanations,[i]:'Respuesta incorrecta. '+q.explanation}}),/wrong feedback not causal/);
 });
+test('R215: rechaza razonamiento falso aunque todas las ramas coincidan y el resultado sea exacto',()=>{
+ for(const q of cohort){
+  const changed=structuredClone(q);
+  const falseStep='Suma todos los números.'+q.explanation.slice(q.explanation.lastIndexOf(' Resultado:'));
+  changed.explanation=changed.wrongExplanation=falseStep;
+  for(let j=0;j<4;j++)changed.optionExplanations[j]=q.optionExplanations[j].replace(q.explanation,falseStep);
+  assert.throws(()=>inspectFractionCausal(changed),/unverified reasoning/,q.id);
+  assert.throws(()=>inspectFractionCausal({...q,wrongExplanation:falseStep}),/unverified reasoning/,q.id);
+ }
+});
