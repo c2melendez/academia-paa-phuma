@@ -22,6 +22,25 @@ const families=[
  [/^De un fondo se usa (\d+)\/(\d+) del total y después (\d+)\/(\d+) del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/,(a,b,c,e,t)=>[d(f(t),'Confundiste saldo con total.'),d(f(t*b,b-a),'Solo recuperaste una de las etapas.'),d(f(3n*t),'Supusiste que el saldo era un tercio.')]],
  [/^Calcula \((\d+)\/(\d+) × (\d+)\/(\d+)\) − \((\d+)\/\2 × (\d+)\/\4\)\.$/,(a,b,c,e,g,h)=>[d(f(a*c+g*h,b*e),'Sumaste los productos.'),d(f(a*c-g*h,b),'Omitiste el denominador cinco.'),d(f(a*c,b*e),'Omitiste el segundo producto.')]]
 ];
+// Exact editorial witnesses for R208. Reconstruct intermediate values
+// from the visible operands, independently of the supplied answer text.
+const reasoning=[
+ ()=>'Divide la parte azul entre el total.',
+ ()=>'Multiplica ambos términos por tres.',
+ ()=>'Divide ambos términos entre su máximo común divisor, seis.',
+ ()=>'Suma los numeradores y conserva el denominador común.',
+ ()=>'Con denominador positivo común, el numerador mayor determina la fracción mayor.',
+ (a,b,c,e)=>`Convierte al denominador común ${b*e} y suma.`,
+ ()=>'Convierte al denominador común y resta los numeradores ajustados.',
+ ()=>'Multiplica los numeradores y los denominadores por separado.',
+ (a,b,c,e)=>`Multiplica por el recíproco ${e}/${c}.`,
+ (t,a,b)=>{need(a===3n&&b===4n,'dispatch fraction');return 'Divide entre cuatro y multiplica por tres.';},
+ (a,b,c,e,g,h)=>{need(g===2n&&h===3n,'product factor');return 'Resuelve la suma con denominador común; multiplica por 2/3.';},
+ (a,b,c,g,h)=>{need(g===2n&&h===5n,'division factor');return `La resta da ${a-c}/${b}; multiplica por ${h}/${g}.`;},
+ (t,a,b,c,e)=>{need(2n*(b-a)*(e-c)===b*e,'retained half');return `Conserva ${b-a}/${b} del total y luego ${e-c}/${e} del saldo: queda la mitad.`;},
+ (a,b,c,e)=>{need(2n*(b-a)*(e-c)===b*e,'original double');return `Se conserva (${b-a}/${b})×(${e-c}/${e})=1/2; duplica el saldo.`;},
+ (a,b,c,e)=>{need(e===5n,'second denominator');return 'Multiplica por separado, resta sobre el denominador común y simplifica.';}
+];
 export function inspectFractionCausal(q){
  const key=checkFraction(q);
  // Prefer the equal-denominator special case over the generic sum.
@@ -30,11 +49,13 @@ export function inspectFractionCausal(q){
  const {m,solve,i}=matches[0],wrong=solve(...m.slice(1).map(BigInt));
  need(new Set(wrong.map(r=>r.value)).size===3&&!wrong.some(r=>r.value===key.key),'misconception collision '+q.id);
  const suffix=' Resultado: '+key.key+'.';
- need(q.explanation.endsWith(suffix)&&q.optionExplanations[q.correct]===q.explanation,'correct feedback '+q.id);
+ const expected=reasoning[i](...m.slice(1).map(BigInt))+suffix;
+ need(q.explanation===expected&&q.wrongExplanation===expected,'unverified reasoning '+q.id);
+ need(Object.keys(q.optionExplanations).length===4&&q.optionExplanations[q.correct]===expected,'correct feedback '+q.id);
  for(const r of wrong){
   const index=q.options.indexOf(r.value);
   need(index>=0&&index!==q.correct,'wrong option not reconstructed '+q.id);
-  need(q.optionExplanations[index]===r.reason+' '+q.explanation,'wrong feedback not causal '+q.id);
+  need(q.optionExplanations[index]===r.reason+' '+expected,'wrong feedback not causal '+q.id);
  }
  return {id:q.id,family:i,key:key.key,wrong,subcheck:'VISIBLE_MISCONCEPTION_RESULTS_AND_FEEDBACK_ALIGNMENT',semantic_status:'REVIEW'};
 }

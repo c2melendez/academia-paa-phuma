@@ -72,6 +72,26 @@ const causalRules=[
  (a,p,b,q)=>[wrong((p+q)/2,'Promediaste las tasas sin ponderar los tamaños.'),wrong(p,'Usaste solo la tasa de la primera sede.'),wrong(q,'Usaste solo la tasa de la segunda sede.')],
  (a,p,q)=>[wrong(a*(100-p-q)/100,'Descontaste ambos porcentajes sobre el fondo inicial.'),wrong(a*(100-p)/100,'No descontaste transporte.'),p===q?wrong(a,'No descontaste ninguna partida.'):wrong(a*(100-q)/100,'No descontaste materiales.')]
 ];
+// Editorial witness for the reviewed wording only. Derive every operand
+// from the visible question. Never use the proposed explanation as its own
+// reference when checking the four branches.
+const reasoning=[
+ (a,p)=>`Multiplica el total ${a} por ${p}/100.`,
+ (a,b)=>`Divide ${b} entre ${a} y multiplica por 100.`,
+ (a,p)=>`Queda el ${100-p}% del volumen inicial: multiplica ${a} por ${100-p}/100.`,
+ (a,p)=>`Suma al precio original su ${p}%; equivale a multiplicar por ${100+p}/100.`,
+ (a,p)=>`Resta el descuento al precio original; paga ${100-p}% de ${a}.`,
+ (a,p)=>`Divide la parte ${a} entre la fracción ${p}/100.`,
+ (p,b)=>`El monto pagado equivale al ${100-p}% del original; divide ${b} entre ${100-p}/100.`,
+ (a,b)=>`Resta las dos tasas: ${b} − ${a}. No dividas entre la tasa inicial.`,
+ (a,b)=>`Divide el incremento ${b-a} entre ${a} y multiplica por 100.`,
+ ()=>'Suma los porcentajes de grupos disjuntos y resta esa suma de 100%; aplica el complemento al total.',
+ (a,p,q)=>`Multiplica el precio por los factores sucesivos ${100-p}/100 y ${100-q}/100; el segundo se aplica a la nueva base.`,
+ (a,p,b)=>`Divide la cantidad perdida entre el valor reducido ${b} y multiplica por 100.`,
+ ()=>'Calcula el inventario actualizado y después aplica el porcentaje que queda a ese nuevo total.',
+ ()=>'Suma participantes de las dos sedes y divide entre la población conjunta; la sede mayor pesa más.',
+ (a,p,q)=>`Resta materiales y aplica el segundo porcentaje al saldo; conserva el ${100-q}% de ese saldo.`
+];
 // This exact-cohort receipt is not a universal pedagogical gate. Novel
 // legitimate errors or wording need individual review, not automatic rejection.
 export function inspectPercentageCausal(q){
@@ -81,10 +101,12 @@ export function inspectPercentageCausal(q){
  const {i,m}=matches[0],errors=causalRules[i](...m.slice(1).map(Number));
  const values=errors.map(r=>fmt(r.value)),answer=fmt(key.key);
  if(errors.some(r=>!Number.isFinite(r.value))||new Set(values).size!==3||values.includes(answer))throw Error('misconception collision '+q.id);
- if(q.options[q.correct]!==answer||typeof q.explanation!=='string'||!q.explanation.endsWith(' Resultado: '+answer+'.')||q.optionExplanations?.[q.correct]!==q.explanation)throw Error('correct feedback '+q.id);
+ const expected=reasoning[i](...m.slice(1).map(Number))+' Resultado: '+answer+'.';
+ if(q.explanation!==expected||q.wrongExplanation!==expected)throw Error('unverified reasoning '+q.id);
+ if(q.options[q.correct]!==answer||q.optionExplanations?.[q.correct]!==expected)throw Error('correct feedback '+q.id);
  for(const [j,r] of errors.entries()){
   const index=q.options.indexOf(values[j]);
-  if(index<0||index===q.correct||q.optionExplanations?.[index]!==r.reason+' '+q.explanation)throw Error('wrong feedback not causal '+q.id+' '+values[j]);
+  if(index<0||index===q.correct||q.optionExplanations?.[index]!==r.reason+' '+expected)throw Error('wrong feedback not causal '+q.id+' '+values[j]);
  }
  if(Object.keys(q.optionExplanations).length!==4)throw Error('feedback cardinality '+q.id);
  return {id:q.id,family:i,key:answer,wrong:values,subcheck:'VISIBLE_MISCONCEPTION_RESULTS_AND_FEEDBACK_ALIGNMENT',semantic_status:'REVIEW'};

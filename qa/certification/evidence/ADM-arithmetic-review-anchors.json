@@ -15,7 +15,17 @@
   "inspection": "Páginas impresas 6, 17, 54, 56 y 58. La pregunta 36 de la p. 56 pide calcular una parte con base y tasa expresas. El formato de cuatro opciones y la operación se observan en r207-parte. La 44 de la p. 58 requiere leer una tabla y deducir el complemento, ausentes en r207-tasa. La 26 de la p. 54 usa razón directa. El ejemplo de la p. 17 aborda MCD, no exige simplificar una fracción. No extender PF a las demás familias por tema.",
   "scope": "Estudio docente. Correspondencia documental por familia y huellas de los diez registros en orden del proveedor. No acredita suficiencia de PC, dificultad, interfaz o PF integral ni exclusividad.",
   "sac": "La tolerancia numérica aceptaba perturbaciones de una milmillonésima en las 150 claves R207. Comparar dígitos con la razón exacta sin retirar la guarda de colisiones.",
-  "next_action": "Revisar primero los diez r207-parte frente a PC-A1 y PC-T1, contexto, nivel y experiencia de usuario. Recuperar formas para los demás sin extrapolar la pregunta 36.",
+  "causal_review": {
+    "base": "6d570e6ee07a02cc265ce0b6c6afd7ff66a1bd60",
+    "finding": "El sufijo numérico y la concordancia entre ramas ocultaban un procedimiento falso. Al sustituir el procedimiento en todas las ramas por sumar los números, se aceptaban 150 de 150 mutaciones R207 y 150 de 150 R208.",
+    "intervention": "Reconstruir el paso editorial desde los operandos visibles en las 30 familias y contrastar también wrongExplanation. No usar el generador como testigo. La redacción distinta requiere revisión individual.",
+    "local": "300 originales conservados, 900 distractores comprobados. Cero de 300 mutaciones coherentes aceptadas y cero de 300 mutaciones aisladas del mensaje alterno aceptadas. Pruebas en adm-r207-percentages y adm-r215-fractions-causal.",
+    "teacher_build_job": 153183313793,
+    "teacher_observation": "Artefacto 16965579920 y build del Pages indicado arriba. Cotejados por ID, hash, nivel, estímulo, opciones y explicaciones los 300 registros con la proyección docente. Chromium registró 200 recorridos por nivel y tema, 1200 en total. No prueba Estudio del alumno.",
+    "r207-parte": "Los diez ID básicos identificados en el grupo PC-01 aplican base por tasa entre cien en el vivero. PC-A1 enseña el cálculo con capacidad y PC-T1 cambia la situación a invitaciones. La forma directa concuerda con la pregunta 36. La respuesta exige una operación, sin cambio de base. Las diez variantes conservan contexto y operación, por lo que queda revisar diversidad y distribución antes de la selección.",
+    "new_pass": 0
+  },
+  "next_action": "Revisar G por identidad en r207-parte, la experiencia de Estudio y los demás anclajes de forma sin extrapolar la pregunta 36. Conservar REVIEW.",
   "plans": {
     "Fracciones": {
       "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
