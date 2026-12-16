@@ -4,41 +4,56 @@
   "repository": "c2melendez/academia-paa-phuma",
   "authority": "STEM_V22_COORDINATION_OBSERVATION_ONLY_NO_PASS",
   "vigencia_policy": "VIGENCIA-STEM-001: legacy state and second dimension are recorded separately; E1 receipts are cited per cell; no product PASS.",
+  "mandate": {
+    "version": "STEM v2.2, ADM v2.2, UNI v6.1 y SCI v2.2 definitivas y vigentes desde 2026-12-16",
+    "read_from": "Academia_Play ba4666a5089d04dafd6d1309e2ecab790452e775",
+    "files": [
+      "sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md",
+      "sistema-maestro/stem/v2.2/PROMPT_ADM.md",
+      "PROMPT_EJECUTOR_REPOSITORIO.md"
+    ]
+  },
   "checkpoint": {
-    "checkout": "bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1",
-    "ci_run": 49806947168,
+    "checkout": "5771f2b497352605dc75e086fb2f85b9bf0a124c",
+    "ci_run": 49822018770,
     "ci_jobs": {
-      "validate": 153453455435,
-      "browser-adm": 153453455054
+      "validate": 153506686180,
+      "browser-adm": 153506688324
     },
     "artifacts": {
-      "m0-verification": 17004943496,
-      "adm-cell-partial-publication": 17005262989,
-      "adm-r146-published-browser-h": 17006265800,
-      "adm-r184-proportions-published-browser-h": 17005990970
+      "m0-verification": 17012826874,
+      "adm-cell-partial-publication": 17012102582,
+      "adm-r146-published-browser-h": 17012641450,
+      "adm-r184-proportions-published-browser-h": 17011662781
     },
-    "pages_run": 49809055567,
-    "pages_build_job": 153460911177,
-    "pages_deploy_job": 153471590795,
-    "revision_docente": "bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1"
+    "pages_run": 49824100785,
+    "pages_build_job": 153514221508,
+    "pages_deploy_job": 153521522589,
+    "revision_docente": "5771f2b497352605dc75e086fb2f85b9bf0a124c"
   },
   "cells": [
     {
       "mechanism": "STEM-01",
       "instrument": "qa/certification/adjudication-current.mjs + qa/certification/incremental-index.mjs + qa/certification/current-continuity-cursor.mjs",
       "consumer": "scripts/phuma-pair-baseline.mjs + native cursor/batch tests",
-      "evidence": "Historical closure recovered from Academia_Play audit run 49342449249 (workflow 425123083, push main, head e109d1a7860e970cfe31c84a963c9c989af2b935), artifact stem-implementation-audit 16784303847 digest sha256:5f3509344b73dea4249c06fce36637aac6bc12e85737141f1405668d207ed737: PAA STEM-01 IMPLEMENTADO, closure_authorized=true, head 8f5661576f08f8ff12d0080d1c503d4e1fa7be5d, profile ADM_SIM_PAGES_OPERATIVE_EXACT, authority STEM_01_INTEROPERABILITY_ONLY_NO_PRODUCT_PASS, reviewed_entry_blob 88d3549aa8866c50d90c2ccee30859c57f419a35, canonical_revision e109d1a7860e970cfe31c84a963c9c989af2b935, reviewed dependency blobs MASTER 53dc626dad55facd0b2447f6302a3e44139d168f, PAIR 6bb86ebbed09c158dce79d75492f47dbdd502ad5, pace b1f1ab0c195d565b355eccb407c5b22665915333, DIRECTIVA 2febdafec6d3988d66997a341399711656bad6e0, sources b240a4174df23a991b254b31ef9781cc32fa582b; current CI run 49806947168 validate job 153453455435 success and Pages run 49809055567 marker bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1. Current HEAD changed PROMPT_EJECUTOR_REPOSITORIO.md to v2.2 pins (blob bac098c5e383aaae035493254bdad8cd4c755369), so coordinator pin reconciliation is pending; mechanism was not reimplemented.",
+      "evidence": "Historical closure: Academia_Play audit run 49342449249 (workflow 425123083, head e109d1a7860e970cfe31c84a963c9c989af2b935), artifact stem-implementation-audit 16784303847, PAA STEM-01 IMPLEMENTADO for head 8f5661576f08f8ff12d0080d1c503d4e1fa7be5d. Revalidation at 5771f2b497352605dc75e086fb2f85b9bf0a124c: diff 8f566157..HEAD on adjudication-current.mjs, phuma-pair-baseline.mjs, incremental-index.mjs and current-continuity-cursor.mjs shows 2 files changed, 114 insertions, 5 deletions; incremental-index.mjs and current-continuity-cursor.mjs unchanged; additions are reviewNumericReceiptSources and criterion/continuity/productivity baseline fields, with no change to historical routing authority. Focused tests at HEAD: node --test tests/adm-adjudication.test.js tests/incremental-certification.test.js -> 19/19 PASS, exit 0, including STEM-01/05 current routing and native consumer. CI run 49822018770 validate job 153506686180 and browser-adm job 153506688324 success; artifact m0-verification 17012826874 digest sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b; Pages run 49824100785 build 153514221508 and deploy 153521522589 success; public revision-docente.txt equals 5771f2b497352605dc75e086fb2f85b9bf0a124c. Mandato v2.2 read from Academia_Play ba4666a5089d04dafd6d1309e2ecab790452e775; reader/pin reconciliation remains pending implementation and is not a vigencia blocker.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Historical closure is valid for head 8f5661576f08f8ff12d0080d1c503d4e1fa7be5d and reviewed blobs. Current HEAD changed the local prompt to v2.2 pins; Academia_Play auditor pins are read-only and still target 88d3549aa8866c50d90c2ccee30859c57f419a35. No mechanism reimplementation is needed.",
-      "next_action": "Reconcile the coordinator pin/reader for the current PROMPT blob in Academia_Play; keep the PAA mechanism unchanged.",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Equivalence demonstrated for the post-closure changes; reader/schema/pin adaptation to v2.2 in Academia_Play remains pending implementation per the 16-dic directive and does not block vigencia. No product PASS.",
+      "next_action": "Reconcile the v2.2 reader/schema/pins in authorized scope; keep the STEM-01 mechanism unchanged and do not reopen without a material change.",
       "receipts": {
         "historical_audit_run": 49342449249,
         "historical_audit_artifact": 16784303847,
         "historical_head": "8f5661576f08f8ff12d0080d1c503d4e1fa7be5d",
-        "current_ci_run": 49806947168,
-        "current_ci_job": 153453455435,
-        "current_pages_run": 49809055567
+        "current_ci_run": 49822018770,
+        "current_ci_job": 153506686180,
+        "current_browser_job": 153506688324,
+        "artifact": 17012826874,
+        "artifact_digest": "sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b",
+        "current_pages_run": 49824100785,
+        "pages_build_job": 153514221508,
+        "pages_deploy_job": 153521522589,
+        "local_tests": "19/19 PASS"
       }
     },
     {
@@ -124,16 +139,17 @@
     },
     {
       "mechanism": "STEM-07",
-      "instrument": "tests/stem-policy-sentinel-provenance.test.js + scripts/policy_sentinel.py; shared quiz/classification/feedback provider consumption not wired in PAA",
-      "consumer": "PAA policy provenance test; no PAA import of Play shared provider verified",
-      "evidence": "tests/stem-policy-sentinel-provenance.test.js covers reused detector positive/negative cases. No stable cross-repo shared provider contract/module exists in PAA; Play SharedReview candidate is limited to textual overlap and has unresolved pedagogical/oracle limits (qa/stem/STEM-07.md).",
+      "instrument": "tests/stem-policy-sentinel-provenance.test.js + scripts/policy_sentinel.py; scripts/adm-cell-r246-play-export.mjs and cell-current-parity.mjs are historical pinned exports, not a stable wired shared-provider contract",
+      "consumer": "PAA policy provenance test; historical Cell export/bilateral scripts only",
+      "evidence": "tests/stem-policy-sentinel-provenance.test.js covers reused detector positive/negative cases. Investigated scripts/adm-cell-r246-play-export.mjs, scripts/adm-cell-focused-screen.mjs, qa/certification/cell-current-parity.mjs and qa/certification/cell-c09-adjudication.mjs: they copy a script into a pinned Play checkout (6971ec44.../5566cdf1...), import real Play providers (scienceCE01FullCandidatePool, cellR177Quiz, cellR177Construction, mathM3LivePool) and emit fingerprints only for historical Cell bilateral evidence; they are not a routine stable cross-repo provider contract and current pins are historical. No wired PAA consumption of Play shared route/validator for quiz/classification/construction/feedback exists; SharedReview candidate remains limited to textual overlap with unresolved pedagogical/oracle limits (qa/stem/STEM-07.md).",
       "estado_legacy": "BLOQUEADO",
       "estado_vigencia": "BLOQUEADO",
-      "gap": "PAA does not consume the real Play shared route/validator for quiz/classification/construction/feedback. PAA has no dependency on Play; copying route logic is forbidden. SharedReview candidate is not RDG_READY or PASS.",
-      "next_action": "Options: (a) create a pinned read-only shared provider in Play and consume it through a reviewed dependency/submodule with license review; (b) keep PAA-specific oracles and record that no shared provider is consumed; (c) use only the existing shared policy sentinel. Requires a separate scoped change.",
+      "gap": "PAA does not consume the real Play shared route/validator through a stable contract for quiz/classification/construction/feedback. PAA has no dependency on Play; copying route logic is forbidden; one-off historical exports do not satisfy live shared consumption. SharedReview candidate is not RDG_READY or PASS.",
+      "next_action": "Options: (a) create a pinned read-only shared provider contract in Play and consume it from PAA through a reviewed dependency/submodule with license review; (b) keep PAA-specific oracles and formally record that no shared provider is consumed; (c) use only the existing shared policy sentinel. Requires a separate scoped change and does not grant PASS.",
       "receipts": {
-        "current_ci_run": 49806947168,
-        "current_ci_job": 153453455435
+        "current_ci_run": 49822018770,
+        "current_ci_job": 153506686180,
+        "current_pages_run": 49824100785
       }
     },
     {
