@@ -25,7 +25,14 @@
     "r207-parte": "Los diez ID básicos identificados en el grupo PC-01 aplican base por tasa entre cien en el vivero. PC-A1 enseña el cálculo con capacidad y PC-T1 cambia la situación a invitaciones. La forma directa concuerda con la pregunta 36. La respuesta exige una operación, sin cambio de base. Las diez variantes conservan contexto y operación, por lo que queda revisar diversidad y distribución antes de la selección.",
     "new_pass": 0
   },
-  "next_action": "Revisar G por identidad en r207-parte, la experiencia de Estudio y los demás anclajes de forma sin extrapolar la pregunta 36. Conservar REVIEW.",
+  "g_review": {
+    "base": "ab1cb74eaa581cdb3dfb78c5f89e0da0eb621b61",
+    "evidence": "qa/certification/evidence/ADM-r207-parte-G-observed.json",
+    "finding": "Revisados los 10 ID de r207-parte por identidad: 1 diseño original y 9 consolidaciones paramétricas; cada ID cambia base, tasa, clave y opciones; sin duplicado exacto local en 36 módulos de data (2962 registros con prompt); distribución comprobada en 5 formas básicas: 2 ID de la familia por sesión y los 10 usados una vez. G=3 sostenido por ID sin PASS ni admisión.",
+    "local": "Prueba focal tests/adm-r207-parte-g.test.js: 1/1 pass; junto con adm-r207-percentages y adm-r213-candidate-study-preflight: 12/12 pass. No es CI ni publicación.",
+    "new_pass": 0
+  },
+  "next_action": "Revisar la experiencia de Estudio en r207-parte y los demás anclajes de forma sin extrapolar la pregunta 36. G por identidad queda observado en qa/certification/evidence/ADM-r207-parte-G-observed.json. Conservar REVIEW.",
   "plans": {
     "Fracciones": {
       "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
