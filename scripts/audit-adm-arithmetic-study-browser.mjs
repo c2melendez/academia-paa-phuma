@@ -10,7 +10,10 @@ import {checkPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
 import {checkFraction} from '../qa/certification/fractions-r208-oracle.mjs';
 import {BANK} from '../data/questionBank.js';
 const require=createRequire(import.meta.url);
-const {chromium}=require(process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright':'playwright');
+const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright':'playwright';
+const {chromium}=require(playwrightModule);
+const playwrightVersion=require(playwrightModule+'/package.json').version;
+assert.match(playwrightVersion,/^\d+\.\d+\.\d+/);
 const items=[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
 assert.equal(byPrompt.size,300);
 for(const q of items){
@@ -81,7 +84,7 @@ try{
  await Promise.all([worker(),worker(),worker()]);
  assert.deepEqual(errors,[]);assert.equal(records.size,300);
  for(const row of records.values()){row.paths.sort();assert.equal(new Set(row.paths).size,8)}
- const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:require('playwright/package.json').version,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
+ const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:playwrightVersion,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
  writeFileSync('adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
  console.log('ADM_R213_ENV '+JSON.stringify({...report,records:undefined}));
  for(const row of report.records)console.log('ADM_R213_H_ID '+JSON.stringify(row));

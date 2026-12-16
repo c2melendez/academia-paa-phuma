@@ -239,6 +239,6 @@
     "instrument": "scripts/audit-adm-arithmetic-study-browser.mjs",
     "status": "REVIEW",
     "new_pass": 0,
-    "sac": "CI 49880509131, validate 153714512023. Quince fallos tras cambiar deploy.yml, dependencia fijada de Célula. Restaurar blob a88e26c0668275d9a0fbb120ab878931a62dfc9f y usar run-adm-browser-cohorts.mjs solo en la rama de #292, sin cambiar los tres grupos ni sus recibos."
+    "sac": "CI 49880509131, validate 153714512023. Quince fallos tras cambiar deploy.yml, dependencia fijada de Célula. Restaurar blob a88e26c0668275d9a0fbb120ab878931a62dfc9f y usar run-adm-browser-cohorts.mjs solo en la rama de #292, sin cambiar los tres grupos ni sus recibos. Excepción material de instrumentación en ab62e07, run 49882787416 job 153722620432. Se completaron 48 grupos de 50, pero no se emitieron huellas por ID al resolver playwright/package.json fuera del prefijo aislado. Recuperar versión y motor de la misma ruta antes de abrir Chromium. Renovar H para obtener el recibo ausente."
   }
 }
