@@ -112,7 +112,9 @@ continuity.cell_study_recovery={
 continuity.native_segment_observation=observeNativeSegmentsIsolated([
  {scope:'MAT-ARIT-01',role:'estudio'},
  {scope:'MAT-ARIT-01',role:'simulacro'},
- {scope:'NATURALES-01',role:'simulacro'}
+ {scope:'NATURALES-01',role:'simulacro'},
+ {scope:'MATEMATICAS-01-PROPORCIONES',role:'estudio'},
+ {scope:'MATEMATICAS-01-PROPORCIONES',role:'simulacro'}
 ]);
 console.log('STEM_NATIVE_SEGMENTS '+JSON.stringify(continuity.native_segment_observation));
 continuity.exclusive_exam=projectOperationsExamReview();
