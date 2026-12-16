@@ -1,0 +1,131 @@
+{
+  "authority": "PRIVATE_REVIEW_ONLY",
+  "active": false,
+  "publication_authorized": false,
+  "new_pass": 0,
+  "checkout": "8eb994d0daa26873a6a73df3a466acc78dab0f16",
+  "baseline": {
+    "ci": 49647676930,
+    "artifact": 16930193962,
+    "pages": 49650653245
+  },
+  "sac": "En 6 de 14 registros de Vocabulario la opción correcta era la más larga sin empate. Se revisaron los seis con contrastes sobre evidencia, alcance y condiciones. Comparar máximo y mínimo únicos. Los otros ocho se conservan sin adjudicación.",
+  "dependency": "Play 667473d98e337dcd622861d03709f9550185a9af, Repaso ESPANOL-01 Vocabulario R2. Los objetivos son propuestas de vínculo. Guía PRE-U UNAH 2026, PDF pp. 6 y 13.",
+  "next_action": "Contrastar PC y PF, interfaz y G por ID. No modificar spanishR1.js sin resolver por impacto los recibos R125 y R143. No sumar al Simulacro exclusivo.",
+  "records": [
+    {
+      "id": "espanol-intermedio-14",
+      "objective": "VC-03",
+      "level": "intermedio",
+      "prior": "790a33f533e0265cac870dd5c6365ac712c3cb719a9d6738c860290c0d0e4695",
+      "prior_fingerprint": "78e32bbcdca20e1c532eb2baa36a93957aaacf2def0b5773c51a45458c13ddad",
+      "candidate_digest": "f12d2e82810ecf1f1031fcd0403ebfb435cf527c3baa985cc1d10bfb8cbe3b34",
+      "candidate_fingerprint": "e9580dd47e348b97b1c38bcdb76fa63a1372661f190be5af3f76e536f8329913",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 22
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 5
+      }
+    },
+    {
+      "id": "espanol-intermedio-15",
+      "objective": "VC-04",
+      "level": "intermedio",
+      "prior": "5e5992095648144832b8bf6ed98540e84c81ebe5af4acc2d9de094c69775fb27",
+      "prior_fingerprint": "a6d26286d146be16520955b2e881abe679e6b51d04300e918a6768d9b06b1496",
+      "candidate_digest": "c452c9a7a5f5820767ec649efdb27b597a76f3d088de8b4a3e237775bf2f0ed2",
+      "candidate_fingerprint": "92e68d72070ad9a8c9a05b7dbbfa84b16f8606a0dc01f08ec79b08f6d7b433e1",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 18
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 7
+      }
+    },
+    {
+      "id": "espanol-avanzado-12",
+      "objective": "VC-02",
+      "level": "avanzado",
+      "prior": "2c29b5a6e5f5a7455a034d484c650efd0c93855fe6b37fbbe36a8cd97aaeb4ad",
+      "prior_fingerprint": "0fffc419489fc057c1f6d6dcf24b22e277456a07acff6d6ca6ca52ef87d782eb",
+      "candidate_digest": "bdce8a7f9b752795a2baf7d8855591fd8afcee40e323067357a107ef15e33af3",
+      "candidate_fingerprint": "aa85a3fc7a65f9e65c83ae543915577aa5031c5d34d9af1681c5bae3586d5fa1",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 24
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 7
+      }
+    },
+    {
+      "id": "espanol-avanzado-13",
+      "objective": "VC-05",
+      "level": "avanzado",
+      "prior": "a1c57737adc0b0ff1c9a909b5038c6989fc79beeac62564e1763efc1e602d347",
+      "prior_fingerprint": "84aede7e90cf7de50f6b0bc992a45825ca76a85df84d6f9809e0a9f3d02385e8",
+      "candidate_digest": "e10cf0bcfd4f10b9c8d17399db2b652d2d3857c725959a8a996ce86eb5916337",
+      "candidate_fingerprint": "5e43923912364114f25c59729f1af68a00de2064f6dc968a7d0d14727c31f76a",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 43
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 7
+      }
+    },
+    {
+      "id": "espanol-avanzado-14",
+      "objective": "VC-04",
+      "level": "avanzado",
+      "prior": "a7fda55e3a5deda7e8444dda920f62f428f52a3e5c46755494cadc537c1efdf6",
+      "prior_fingerprint": "dc25792a895e4a70db6a02a58be82c1b5131b66d06489946ef48759a6b77d922",
+      "candidate_digest": "3741399e020451bc5b5d6bebd20f7e81a7cd8ea98ee86849522e819b1cbb37d3",
+      "candidate_fingerprint": "64910b5ebd79b76209c285665d2665de14d1a0f968f656e34f5d9f5a90108b7f",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 45
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 10
+      }
+    },
+    {
+      "id": "espanol-avanzado-15",
+      "objective": "VC-04",
+      "level": "avanzado",
+      "prior": "fa912b8ce282fc041576192b3d65a651523576f26e00191f00be4609da0e98ca",
+      "prior_fingerprint": "2dd0b860551e4ec15f774c770138ed7ba8ebffabc698f7840388f0492de62739",
+      "candidate_digest": "bb422d048bc248d737b89b39466865daec87efb552cede2ada6b32abaaa40788",
+      "candidate_fingerprint": "2869146b07922d0a7e73044c2c82d4bf796d457aa2a16760d448d691b9238386",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "spread": 46
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "spread": 11
+      }
+    }
+  ]
+}
