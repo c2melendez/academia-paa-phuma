@@ -19,6 +19,8 @@ test('Vocabulario: seis reparaciones privadas sin transferir estado o cambiar el
   assert.equal(before.longest,true);
   assert.equal(after.longest,false);
   assert.equal(after.shortest,false);
+  assert.equal(after.spread,0,id);
+  assert.deepEqual(q.options.map(s=>s.trim().length),Array(4).fill(original.options[original.correct].length));
   assert.equal(q.options[q.correct],original.options[original.correct]);
   assert.equal(q.correct,original.correct);
   assert.equal(q.reviewStatus,'REVIEW');
@@ -32,4 +34,29 @@ test('Vocabulario: seis reparaciones privadas sin transferir estado o cambiar el
   assert.throws(()=>projectVocabulary(BANK.map(x=>x.id===id?q:x)),/predecessor drift/);
  }
  assert.equal(digest(BANK),prior);
+});
+
+// Contraste editorial independiente del índice de respuesta y de designs.
+// No concede B ni sustituye la revisión pedagógica.
+test('Vocabulario: alcance del pasaje y ausencia de extremos exclusivos por palabras',()=>{
+ const readings=new Map([
+  ['espanol-intermedio-14',['contrariaban sus preferencias','Basado en criterios verificables']],
+  ['espanol-intermedio-15',['presupuesto para mantenerla','Que puede llevarse a cabo']],
+  ['espanol-avanzado-12',['pese a ellas','Significa improductiva']],
+  ['espanol-avanzado-13',['aún no concluyente','ofrece una pista']],
+  ['espanol-avanzado-14',['decidir cuáles variables medir','controlable por evidencias']],
+  ['espanol-avanzado-15',['no hay presupuesto','desde el punto de vista técnico']]
+ ]);
+ for(const {id,candidate:q} of projectVocabulary()){
+  const [cue,sense]=readings.get(id);
+  assert.ok(q.prompt.includes(cue),id);
+  const matches=q.options.filter(s=>s.includes(sense));
+  assert.equal(matches.length,1,id);
+  assert.equal(matches[0],q.options[q.correct],id);
+  const counts=q.options.map(s=>s.trim().split(/\s+/u).length);
+  const n=counts[q.correct];
+  assert.ok(counts.filter(k=>k===n).length>1 || (Math.min(...counts)<n && n<Math.max(...counts)),id);
+  readings.delete(id);
+ }
+ assert.equal(readings.size,0);
 });

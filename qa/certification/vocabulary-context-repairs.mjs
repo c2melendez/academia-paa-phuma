@@ -17,15 +17,15 @@ const designs=
     "meaning": "Basado en criterios verificables",
     "errors": [
       [
-        "Dirigido a conseguir que los tres proyectos tengan igual resultado.",
+        "Dirigido a lograr que los tres proyectos obtengan igual resultado.",
         "La comisión igualó los criterios de evaluación. Eso permite que los resultados sean distintos."
       ],
       [
-        "Determinado por preferencias mayoritarias entre los evaluadores.",
+        "Determinado por preferencias mayoritarias entre los mismos jueces.",
         "El texto indica que se publicaron resultados contrarios a sus preferencias. El consenso no es la prueba."
       ],
       [
-        "Limitado a publicar cifras sin interpretar qué revela cada indicador.",
+        "Limitado a publicar cifras sin explicar qué revela cada indicador.",
         "Los indicadores comunes permiten interpretar las cifras con el mismo criterio."
       ]
     ]
@@ -38,11 +38,11 @@ const designs=
     "meaning": "Que puede llevarse a cabo",
     "errors": [
       [
-        "Que la sala funciona desde la contratación del personal.",
+        "Que la sala está abierta desde la contratación del personal.",
         "Comprobar los recursos permite decidir si se puede abrir. No consta que se haya abierto."
       ],
       [
-        "Que los recursos garantizan la asistencia del público de noche.",
+        "Que los recursos aseguran la asistencia de público nocturno.",
         "El centro verificó condiciones de funcionamiento. La asistencia depende también de la demanda."
       ],
       [
@@ -59,15 +59,15 @@ const designs=
     "meaning": "Significa improductiva",
     "errors": [
       [
-        "Significa breve y atribuye el desacuerdo al escaso tiempo disponible para debatir.",
+        "Significa breve y atribuye el desacuerdo al tiempo insuficiente para deliberaciones.",
         "El texto destaca que hubo numerosas intervenciones y no informa cuánto duró la discusión."
       ],
       [
-        "Significa inconclusa y afirma que las propuestas quedaron pendientes de otra reunión.",
+        "Significa inconclusa y afirma que las propuestas quedaron pendientes de otra sesión.",
         "Una discusión puede terminar sin dar fruto. El pasaje no anuncia que el debate vaya a continuar."
       ],
       [
-        "Significa repetitiva y reprocha que los participantes insistieran en una misma propuesta.",
+        "Significa repetitiva y reprocha que los participantes insistieran en la misma tesis.",
         "La editorial juzga el avance hacia un acuerdo. No cuenta cuántas veces se trató cada idea."
       ]
     ]
@@ -84,11 +84,11 @@ const designs=
         "La expresión «aún no concluyente» deja pendiente precisamente la confirmación."
       ],
       [
-        "El hallazgo se considera refutado porque todavía falta comprobarlo en muestras distintas.",
+        "El hallazgo se considera refutado porque aún falta comprobarlo en muestras independientes.",
         "Falta comprobar si se repite. Una prueba pendiente no equivale a una refutación."
       ],
       [
-        "El hallazgo resulta persuasivo por su redacción y se propone revisar cómo se presenta al lector.",
+        "El hallazgo parece persuasivo por su redacción y se propone reconsiderar cómo se presenta.",
         "La solicitud de repetir la observación apunta a la evidencia disponible, no al estilo del informe."
       ]
     ]
@@ -101,15 +101,15 @@ const designs=
     "meaning": "Aspira a una evaluación",
     "errors": [
       [
-        "El marco teórico predetermina los resultados medidos incluso cuando se aplican criterios imparciales.",
+        "El marco teórico predetermina los resultados del estudio incluso cuando se aplican criterios imparciales.",
         "Elegir qué medir orienta la observación. No determina qué valores se obtendrán."
       ],
       [
-        "El uso de mediciones objetivas evita elegir entre distintas variables y permite prescindir de toda teoría.",
+        "El uso de mediciones objetivas evita elegir entre diversas variables y permite prescindir de toda teoría.",
         "El autor admite que la elección de variables exige un marco teórico incluso cuando se usan mediciones."
       ],
       [
-        "La necesidad de elegir variables convierte la evaluación en una preferencia personal que nadie puede comprobar.",
+        "El hecho de elegir variables convierte la evaluación en una preferencia propia que nadie puede comprobar.",
         "Los criterios explícitos se pueden contrastar. Una decisión metodológica no equivale a un gusto personal."
       ]
     ]
@@ -122,15 +122,15 @@ const designs=
     "meaning": "La operación es posible",
     "errors": [
       [
-        "La insuficiencia presupuestaria anual demuestra que los vehículos carecen de capacidad técnica para recorrer la ruta.",
+        "La falta de presupuesto anual muestra que los vehículos carecen de capacidad técnica para recorrer la ruta.",
         "La limitación afecta al financiamiento anual. La circulación ya se considera técnicamente posible."
       ],
       [
-        "La posibilidad de circular por la ruta permite concluir que el servicio tendrá fondos durante todo el año.",
+        "La posibilidad de circular por la ruta demuestra que el servicio tendrá financiamiento durante todo el año.",
         "La capacidad de los vehículos no aporta fondos. El informe descarta que exista ese presupuesto."
       ],
       [
-        "La ruta puede sostenerse todo el año con el presupuesto actual, aunque falta comprobar si permite el tránsito.",
+        "La ruta puede sostenerse todo el año con el presupuesto actual, pero queda comprobar si admite el tránsito.",
         "Esta lectura invierte los dos datos. El tránsito es posible y el presupuesto anual está pendiente."
       ]
     ]
