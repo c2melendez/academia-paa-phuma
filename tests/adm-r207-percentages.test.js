@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {percentagesR207Candidates as cohort} from '../data/percentagesR207Candidates.js';
@@ -118,4 +119,59 @@ test('R207 exact C/E witness for 150 existing IDs and 450 reconstructed misconce
  assert.equal(records.length,150);assert.equal(families.size,15);
  assert.ok([...families.values()].every(n=>n===10));assert.equal(negatives,900);
  console.log('ADM_R207_CAUSAL '+JSON.stringify({authority:'INDIVIDUAL_VISIBLE_CE_SUBCHECK_NO_PASS',records,wrong_paths:450,negative_controls:negatives,new_pass:0}));
+});
+
+test('R207: el margen de colisión no autoriza una clave decimal inexacta',()=>{
+ for(const q of cohort){
+  const value=q.options[q.correct],options=[...q.options];
+  const prefix=value.includes('.')?value:value+'.';
+  options[q.correct]=prefix+'000';
+  assert.equal(checkPercentage({...q,options}).option_index,q.correct);
+  for(const suffix of ['000000001','00000000000000000001']){
+   options[q.correct]=prefix+suffix;
+   assert.throws(()=>checkPercentage({...q,options}),/incorrect/,q.id);
+  }
+ }
+ const q=cohort[0],options=[...q.options];
+ options[(q.correct+1)%4]=options[q.correct]+'.000000001';
+ assert.throws(()=>checkPercentage({...q,options}),/nonunique/);
+});
+
+test('R207/R208: vincular las huellas docentes a las referencias de Repaso sin transferir PASS',()=>{
+ const evidence=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-arithmetic-review-anchors.json',import.meta.url)));
+ assert.equal(evidence.authority,'REVIEW_ONLY_NO_ADMISSION');
+ assert.equal(evidence.new_pass,0);
+ const records=[],all=[...cohort,...fractionsR208Candidates];
+ const verify=(rows,expected)=>{
+  assert.equal(rows.length,10);
+  assert.equal(digest(rows.map(q=>[q.id,digest(q)])),expected,'review content drift');
+ };
+ for(const [topic,plan] of Object.entries(evidence.plans)){
+  for(const {objective,guided,transfer,families,review_hashes} of plan.groups){
+   const [prefix,n]=objective.split('-');
+   assert.equal(guided,prefix+'-A'+Number(n));assert.equal(transfer,prefix+'-T'+Number(n));
+   for(const family of families){
+    const rows=all.filter(q=>q.subtopic===topic&&q.familyId===family);
+    verify(rows,review_hashes[family]);
+    const changed=structuredClone(rows);changed[0].prompt+=' alterado';
+    assert.throws(()=>verify(changed,review_hashes[family]),/review content drift/);
+    for(const q of rows){
+     const direct=family==='r207-parte';
+     if(direct){
+      const m=/^En un vivero hay (\d+) plantas\. El (\d+)% son aromáticas\. ¿Cuántas son aromáticas\?$/.exec(q.prompt);
+      assert.ok(m);assert.equal(q.level,'basico');
+      assert.equal(q.options.length,4);
+      assert.ok(q.options.every(s=>/^\d+$/.test(s)));
+      assert.equal(BigInt(q.options[checkPercentage(q).option_index])*100n,BigInt(m[1])*BigInt(m[2]));
+     }
+     records.push({id:q.id,content_hash:digest(q),family,level:q.level,objective,guided,transfer,
+      direct_part_example:direct?'PHUMA 2026 p. 56, 36':null,semantic_status:'REVIEW'});
+    }
+   }
+  }
+ }
+ assert.equal(records.length,300);assert.equal(new Set(records.map(r=>r.id)).size,300);
+ assert.equal(records.filter(r=>r.direct_part_example).length,10);
+ assert.equal(new Set(records.map(r=>r.objective)).size,14);
+ console.log('ADM_ARITHMETIC_REVIEW_LINKS '+JSON.stringify({records,new_pass:0}));
 });

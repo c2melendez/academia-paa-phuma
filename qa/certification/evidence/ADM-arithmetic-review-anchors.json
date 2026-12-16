@@ -1,0 +1,219 @@
+{
+  "authority": "REVIEW_ONLY_NO_ADMISSION",
+  "new_pass": 0,
+  "checkout": "e201650417e4f6f999e8423f6c148cbbcd535942",
+  "ci": 49725196141,
+  "job": 153177925259,
+  "m0": 16965483394,
+  "pages": 49726838661,
+  "artifact": 16965579920,
+  "play": "be917f898d4d6291a80091b51bb0927880160541",
+  "repaso": "src/lib/rdg/arithmetic-pilots.ts",
+  "repaso_sha256": "8027c60b7217a3d00a16baa2c918d619ca613b6d1d6df3437110ae94460d07cb",
+  "source": "Guía Pre-U UNAH 2026",
+  "source_sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+  "inspection": "Páginas impresas 6, 17, 54, 56 y 58. La pregunta 36 de la p. 56 pide calcular una parte con base y tasa expresas. El formato de cuatro opciones y la operación se observan en r207-parte. La 44 de la p. 58 requiere leer una tabla y deducir el complemento, ausentes en r207-tasa. La 26 de la p. 54 usa razón directa. El ejemplo de la p. 17 aborda MCD, no exige simplificar una fracción. No extender PF a las demás familias por tema.",
+  "scope": "Estudio docente. Correspondencia documental por familia y huellas de los diez registros en orden del proveedor. No acredita suficiencia de PC, dificultad, interfaz o PF integral ni exclusividad.",
+  "sac": "La tolerancia numérica aceptaba perturbaciones de una milmillonésima en las 150 claves R207. Comparar dígitos con la razón exacta sin retirar la guarda de colisiones.",
+  "next_action": "Revisar primero los diez r207-parte frente a PC-A1 y PC-T1, contexto, nivel y experiencia de usuario. Recuperar formas para los demás sin extrapolar la pregunta 36.",
+  "plans": {
+    "Fracciones": {
+      "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
+      "sha256": "24593fec38aadb6559a91f269555de6211f32fb701d32c456461067ba6b79400",
+      "groups": [
+        {
+          "objective": "FR-01",
+          "guided": "FR-A1",
+          "transfer": "FR-T1",
+          "families": [
+            "r208-parte-entero",
+            "r208-equivalencia",
+            "r208-simplificacion"
+          ],
+          "review_hashes": {
+            "r208-parte-entero": "f0c28927e896c5215383f6abaad6f848108b6a43487d75a2f1ef2282a9d46a24",
+            "r208-equivalencia": "1892a0fd4acfd689f8a9df1fc3a270d76fbdc984d2a946a3e6388b86ff04734b",
+            "r208-simplificacion": "cb62f2aedc48b418e82efbc9b8d51c07f9caf57f9003a57d5391ec4a48fdf1dd"
+          }
+        },
+        {
+          "objective": "FR-02",
+          "guided": "FR-A2",
+          "transfer": "FR-T2",
+          "families": [
+            "r208-comparacion"
+          ],
+          "review_hashes": {
+            "r208-comparacion": "0f7a127f5a5894826aeedf544aedd52027b4cf2dd685f27050021456cf8e7e4c"
+          }
+        },
+        {
+          "objective": "FR-03",
+          "guided": "FR-A3",
+          "transfer": "FR-T3",
+          "families": [
+            "r208-fraccion-de-cantidad"
+          ],
+          "review_hashes": {
+            "r208-fraccion-de-cantidad": "8bcc69820412552efbc11c7271237c2b148d3bdcb42b7eb06c21f590a6b034a3"
+          }
+        },
+        {
+          "objective": "FR-04",
+          "guided": "FR-A4",
+          "transfer": "FR-T4",
+          "families": [
+            "r208-suma-homogenea",
+            "r208-suma-heterogenea",
+            "r208-resta-heterogenea",
+            "r208-cociente",
+            "r208-division-suma"
+          ],
+          "review_hashes": {
+            "r208-suma-homogenea": "f963b5b44e718f885efa19874122757f5c3cf70df6393088c5d4a975da7f5432",
+            "r208-suma-heterogenea": "185c4a360a2ab6b3195d964e421796fe797659fa7d853714ec72ceb86356b040",
+            "r208-resta-heterogenea": "b89ce7b04b8bc99f79fb595fbafc90cd817779b3db9aa2f4134e3b7d658c66d3",
+            "r208-cociente": "fad2588b6db7a6a6c891d7d162994b655a62175aede1ac15f6e609a0036071fc",
+            "r208-division-suma": "6cfb03366103c19fb2920423391ffcc6ef1fae8953b2395ff73df656ec48c9e9"
+          }
+        },
+        {
+          "objective": "FR-05",
+          "guided": "FR-A5",
+          "transfer": "FR-T5",
+          "families": [
+            "r208-fraccion-restante",
+            "r208-recuperacion-total"
+          ],
+          "review_hashes": {
+            "r208-fraccion-restante": "12f5af36cbbed48a32f48cd35c30a60b9f6353fa4f180d390c208aa85bc0c3bc",
+            "r208-recuperacion-total": "83f02a31b074c4545e613315b837da12ec37f538ae1f83107cbef1a7d417512c"
+          }
+        },
+        {
+          "objective": "FR-06",
+          "guided": "FR-A6",
+          "transfer": "FR-T6",
+          "families": [
+            "r208-producto",
+            "r208-operacion-compuesta",
+            "r208-diferencia-productos"
+          ],
+          "review_hashes": {
+            "r208-producto": "ca50e9d409d838ad7fb779f6cdf22907c1af79d7e7784b975f96d8bb91ee496c",
+            "r208-operacion-compuesta": "aab591cb4bd25f4613210c7c9988bb570cd3f8b56d605a95d70db968af3435d3",
+            "r208-diferencia-productos": "157c0ded50e6da5b4841bce28950928356eac9965f73a8bf2493f7b53a4c1d4d"
+          }
+        }
+      ]
+    },
+    "Porcentajes": {
+      "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Porcentajes.json",
+      "sha256": "dea152ba8501c679f319f639f6343ffc05afad90b547dec55134b47f9dbd6465",
+      "groups": [
+        {
+          "objective": "PC-01",
+          "guided": "PC-A1",
+          "transfer": "PC-T1",
+          "families": [
+            "r207-parte",
+            "r207-tasa"
+          ],
+          "review_hashes": {
+            "r207-parte": "3b19db95ab28d9dd3946c32e3d796aa2ef1ccb00c1a592ad0a3ab18bef300d93",
+            "r207-tasa": "fba7ac37afd3b951e10dcccf9860942cf4af1dd528b437c66cc128f000bedf10"
+          }
+        },
+        {
+          "objective": "PC-02",
+          "guided": "PC-A2",
+          "transfer": "PC-T2",
+          "families": [
+            "r207-total-inverso",
+            "r207-precio-inicial"
+          ],
+          "review_hashes": {
+            "r207-total-inverso": "85b35914c9930f913686c848dffec8788bdfee08fdd11f6d9e15da71fe4f49e3",
+            "r207-precio-inicial": "8dbad30eb16720f7643c98ac17c49bde62c0f304a5d618b98329cc128bfc249f"
+          }
+        },
+        {
+          "objective": "PC-03",
+          "guided": "PC-A3",
+          "transfer": "PC-T3",
+          "families": [
+            "r207-variacion-relativa"
+          ],
+          "review_hashes": {
+            "r207-variacion-relativa": "ab7db801dd022b1053fe767d7b09b76bc0bf76c9c4d4134be0874e6cfa6ce4ac"
+          }
+        },
+        {
+          "objective": "PC-04",
+          "guided": "PC-A4",
+          "transfer": "PC-T4",
+          "families": [
+            "r207-puntos-porcentuales"
+          ],
+          "review_hashes": {
+            "r207-puntos-porcentuales": "50cf0b8d7dab60358942fa46148056083b999a582b876fa842fa3f018c4fe10b"
+          }
+        },
+        {
+          "objective": "PC-05",
+          "guided": "PC-A5",
+          "transfer": "PC-T5",
+          "families": [
+            "r207-complemento",
+            "r207-aumento",
+            "r207-descuento",
+            "r207-rebajas-sucesivas",
+            "r207-cambio-de-base",
+            "r207-reparto-condicionado"
+          ],
+          "review_hashes": {
+            "r207-complemento": "9a7de01eb2d87e1f2c975b9ef79927537c8cd0696f761bb67ec786a5815a932d",
+            "r207-aumento": "3ae6e8a1b2b00f7f3149185a0524dfa8b8b12f3042e5d629b8511390921db192",
+            "r207-descuento": "11262359d1274450c3cf1027e90b71b3982c26cc16fc1e98851a2f727a0a9c84",
+            "r207-rebajas-sucesivas": "43767a4530945516c5b0dd073b24f9b1b3e7941f51fd9bf324eea2e273b68c34",
+            "r207-cambio-de-base": "035bf421b62d5aac134fee0153d330ee65979d581371e5fc92e2a5cb13fa50d8",
+            "r207-reparto-condicionado": "8e5702d84f8aeb822c9845e803efc8710d15ade637f4cc6979729b1826f32ac9"
+          }
+        },
+        {
+          "objective": "PC-06",
+          "guided": "PC-A6",
+          "transfer": "PC-T6",
+          "families": [
+            "r207-composicion"
+          ],
+          "review_hashes": {
+            "r207-composicion": "4aecb46040bbee9bcaf911c5ef6645da3ee90b13b5adeb3b636c9336f1c0fefc"
+          }
+        },
+        {
+          "objective": "PC-07",
+          "guided": "PC-A7",
+          "transfer": "PC-T7",
+          "families": [
+            "r207-promedio-ponderado"
+          ],
+          "review_hashes": {
+            "r207-promedio-ponderado": "cf3b5a6cf33b7faa6972bc953ee4a5f0eb5068d83645a85d0a88db97c774e313"
+          }
+        },
+        {
+          "objective": "PC-08",
+          "guided": "PC-A8",
+          "transfer": "PC-T8",
+          "families": [
+            "r207-recuperacion"
+          ],
+          "review_hashes": {
+            "r207-recuperacion": "fe2d9a20b92a37e99b9bf1999982a7eef5408c1e4ce82996841b541c43a61ebc"
+          }
+        }
+      ]
+    }
+  }
+}
