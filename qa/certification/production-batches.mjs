@@ -51,8 +51,16 @@ export function buildBatches(tasks,limit=450){
   adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,writer_lanes:writerLanes,writer_lane_contract:'One writer per curricular scope; process listed batch indices serially, recheck current native state after each write. Independent fronts may proceed. No actual lock or concurrency authorization.',scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
 }
 
-export function simBatches(index,dossiers,bank){
+export function simBatches(index,dossiers,bank,impact=null){
  need(index.semanticPromotionAuthorized===false&&dossiers.new_pass===0&&dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE','invalid native authority');
+ const impacted=new Map();
+ if(impact!==null){
+  need(impact.authority==='CRITERION_IMPACT_PLANNING_ONLY_NO_PASS'&&impact.new_pass===0&&impact.publication_authorized===false&&Array.isArray(impact.records),'invalid criterion impact authority');
+  for(const row of impact.records){
+   need(typeof row.id==='string'&&row.id&&!impacted.has(row.id)&&Array.isArray(row.stale_criteria)&&row.stale_criteria.every(k=>criteria.includes(k)),'invalid criterion impact record');
+   impacted.set(row.id,row.stale_criteria);
+  }
+ }
  const rows=new Map(index.entries.map(e=>[e.id,e])),items=new Map(bank.map(q=>[q.id,q])),seen=new Set();
  need(rows.size===index.entries.length&&items.size===bank.length&&rows.size===items.size&&dossiers.records.length===rows.size,'cohort mismatch');
  return buildBatches(dossiers.records.map(r=>{
@@ -70,7 +78,7 @@ export function simBatches(index,dossiers,bank){
    const declared=r.stale_criteria;
    need(Array.isArray(declared)&&new Set(declared).size===declared.length&&declared.every(k=>criteria.includes(k)),'invalid current stale criteria');
    // Combine independent native invalidation signals before assessing any criterion.
-   const stale=[...new Set([...declared,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[])])];
+   const stale=[...new Set([...declared,...(e.technical_check==='REVALIDATE_CHECK'?['B']:[]),...(impacted.get(r.id)??[])])];
    need(Array.isArray(e.reasons),'invalid current identity reasons');
    // Derive the hold from current evidence, never an obsolete decision label.
    const assessed=decideCurrent(r,{staleCriteria:stale});
@@ -85,4 +93,35 @@ export function simBatches(index,dossiers,bank){
   need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR','SUBMIT_NATIVE_ADJUDICATION'].includes(r.decision),'unknown native decision');
   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:stage==='RESOLVE_BLOCKERS'?['G']:stage==='REVALIDATE'?['B']:stage==='REPAIR'?r.insufficient:r.pending};
  }));
+}
+const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
+const validAttempt=state=>state&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
+ typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
+ SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
+ Array.isArray(state.moments)&&state.moments.length<=2&&Number.isSafeInteger(state.version)&&state.version>0&&
+ state.writers&&typeof state.writers==='object'&&!Array.isArray(state.writers)&&Array.isArray(state.history);
+// One logical attempt survives branch/SHA changes and waiting; it has exactly
+// two ordinary moments (M1/M2) and no new attempt is opened by observation.
+export function createContinuityAttempt({scope,checkout,branch,attempt=1}={}){
+ need(typeof scope==='string'&&scope.trim()&&SHA40(checkout)&&typeof branch==='string'&&branch.trim()&&Number.isSafeInteger(attempt)&&attempt>0,'invalid continuity attempt');
+ return {authority:'CONTINUITY_ATTEMPT_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',scope,attempt,checkout,branch,moments:[],writers:{},version:1,history:[]};
+}
+export function observeContinuity(state,{checkout,branch}={}){
+ need(validAttempt(state)&&SHA40(checkout)&&typeof branch==='string'&&branch.trim(),'invalid continuity observation');
+ return {...state,checkout,branch,history:[...state.history,{event:'OBSERVED',checkout,branch,attempt:state.attempt,restarted:false}]};
+}
+export function recordMoment(state,{checkout,branch,kind}={}){
+ need(validAttempt(state)&&SHA40(checkout)&&typeof branch==='string'&&branch.trim(),'invalid continuity moment');
+ const expected=state.moments.length===0?'M1':'M2';
+ need(kind===expected,'continuity moment must be '+expected);
+ need(state.moments.length<2,'continuity attempt already has its two ordinary moments');
+ return {...state,checkout,branch,version:state.version+1,moments:[...state.moments,{kind,checkout,branch,attempt:state.attempt}],history:[...state.history,{event:'MOMENT_'+kind,checkout,branch,attempt:state.attempt,restarted:false}]};
+}
+export function claimWriter(state,{scope,writer,expectedVersion}={}){
+ need(validAttempt(state)&&typeof scope==='string'&&scope.trim()&&typeof writer==='string'&&writer.trim()&&Number.isSafeInteger(expectedVersion),'invalid writer claim');
+ need(state.version===expectedVersion,'concurrent writer claim rejected: stale version');
+ const current=state.writers[scope];
+ if(current&&current!==writer)throw Error('concurrent writer claim rejected: scope owned');
+ if(current===writer)return state;
+ return {...state,version:state.version+1,writers:{...state.writers,[scope]:writer},history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion}]};
 }

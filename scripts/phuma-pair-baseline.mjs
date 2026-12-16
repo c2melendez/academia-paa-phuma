@@ -8,7 +8,10 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {macroCoverage} from '../qa/certification/macro-coverage.mjs';
+import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
+import {macroCoverage,productivityReview} from '../qa/certification/macro-coverage.mjs';
+import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
+import {createContinuityAttempt} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
@@ -67,7 +70,14 @@ if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
 const continuity=reviewNumericReceiptSources(buildIndex(BANK,audit,ledger.receipts,snapshot.dependencies),ledger.receipts);
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
-continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK);
+const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,{dependencies:snapshot.dependencies});
+continuity.criterion_evidence_index=criterionEntries;
+continuity.criterion_impact_baseline=criterionImpact(criterionEntries,criterionEntries);
+continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,continuity.criterion_impact_baseline);
+const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
+continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
+continuity.continuity_attempt=createContinuityAttempt({scope:'ADM-PAA-BANK',checkout:report.checkout,branch:process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'local'});
+continuity.productivity=productivityReview({windows:[],current:{net_semantic_pass:0,integrated:0,published:0,candidates:0,ci_green:null}});
 // The index pointer is a historical diagnostic, not the current dispatcher.
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);

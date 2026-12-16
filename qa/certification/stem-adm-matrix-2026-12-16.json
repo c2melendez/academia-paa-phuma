@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "repository": "c2melendez/academia-paa-phuma",
+  "authority": "STEM_V22_COORDINATION_OBSERVATION_ONLY_NO_PASS",
+  "vigencia_policy": "VIGENCIA-STEM-001: legacy state is preserved; second dimension is not adjudicated until E1 CI/run/job/artifact exists.",
+  "cells": [
+    {
+      "mechanism": "STEM-01",
+      "instrument": "qa/certification/adjudication-current.mjs + qa/certification/incremental-index.mjs + qa/certification/current-continuity-cursor.mjs",
+      "consumer": "scripts/phuma-pair-baseline.mjs + native cursor/batch tests",
+      "evidence": "tests/incremental-certification.test.js; tests/adm-adjudication.test.js; tests/adm-current-continuity-cursor.test.js",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Exact historical ADM STEM-01 closure receipt was not located in the accessible STEM v2.2 / repository documents; current local tests pass but new E1 is pending.",
+      "next_action": "Recover an authenticated STEM-01 ADM receipt or retain PARCIAL; do not infer PASS from local tests or this matrix."
+    },
+    {
+      "mechanism": "STEM-02",
+      "instrument": "qa/certification/percentages-r207-oracle.mjs, fractions-r208-oracle.mjs, operations-exam-oracle.mjs, stem-scoring-oracle.test.js",
+      "consumer": "PAA numeric dossiers and Simulacro review consumers",
+      "evidence": "tests/adm-r207-percentages.test.js; tests/adm-r208-fractions.test.js; tests/stem-scoring-oracle.test.js; tests/stem-rational-pilot.test.js",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Per-family oracles exist, but the eight Simulacro model thresholds are not reconciled here against the current active consumer with fresh E1; key-free stimulus resolution must remain explicit per family.",
+      "next_action": "Run the focused oracle suite under the integrated branch/CI and reconcile missing family closures without weakening existing negative tests."
+    },
+    {
+      "mechanism": "STEM-03",
+      "instrument": "qa/certification/preventive-originality.mjs (stimulusIdentityIndex/classifyIdentityPair)",
+      "consumer": "scripts/phuma-pair-baseline.mjs (stimulus_index_summary)",
+      "evidence": "tests/stem-adm-mechanisms.test.js: exact duplicate and option permutation blocked; parametric consolidation G allowed; exported index omits raw options/keys/prompts",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local positive/negative tests pass; E1 run/job/artifact for the integrated commit is pending.",
+      "next_action": "Verify the PR CI run and checkpoint with checkout/run/job/artifact, then retain review-only status (no PASS)."
+    },
+    {
+      "mechanism": "STEM-04",
+      "instrument": "scripts/qa-module.mjs, .github/workflows/deploy.yml (seven-stage M0 runner)",
+      "consumer": "npm run qa:m0 in CI deploy workflow",
+      "evidence": "tests/qa-module.test.js; docs/CORTE_STEM_2026-12-14.md records historical M0 receipt 16787591734 (7 stages, one syntax invocation/359 files); no new E1 verified in this window",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Historical receipt is not re-adjudicated against the current HEAD and the transversal observer still needs reconciliation.",
+      "next_action": "Compare current deploy run/job/artifact with historical receipt before upgrading; preserve all seven obligations."
+    },
+    {
+      "mechanism": "STEM-05",
+      "instrument": "qa/certification/criterion-impact.mjs + qa/certification/production-batches.mjs (simBatches impact input)",
+      "consumer": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
+      "evidence": "tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local focused tests pass; integrated CI E1 is pending; historical index file was intentionally not modified to preserve checkDependencies pins.",
+      "next_action": "Verify CI artifact/report from the integrated commit, then record criterion impact as review-only planning evidence."
+    },
+    {
+      "mechanism": "STEM-06",
+      "instrument": "qa/certification/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor",
+      "consumer": "scripts/phuma-pair-baseline.mjs (continuity_attempt) and existing cursor tests",
+      "evidence": "tests/stem-adm-mechanisms.test.js: branch/SHA wait keeps attempt and preserves M1/M2; third moment rejected; stale/owned concurrent writer claim rejected; tests/adm-current-continuity-cursor.test.js passes",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local focused tests pass; E1 integration is pending.",
+      "next_action": "Verify integrated CI evidence; keep existing native cursor as the only work queue."
+    },
+    {
+      "mechanism": "STEM-07",
+      "instrument": "tests/stem-policy-sentinel-provenance.test.js + scripts/policy_sentinel.py; shared quiz/classification/feedback provider consumption not wired in PAA",
+      "consumer": "PAA policy provenance test; no PAA import of Play shared provider verified",
+      "evidence": "tests/stem-policy-sentinel-provenance.test.js (reused detector positive/negative cases)",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "PAA does not yet consume the real Play shared route/validator for quiz/classification/construction/feedback; duplicating route logic remains a residual risk.",
+      "next_action": "In a separate scoped change, add a pinned read-only shared provider dependency and consumer test without transferring stimuli, keys, IDs or PASS."
+    },
+    {
+      "mechanism": "STEM-08",
+      "instrument": "qa/certification/macro-coverage.mjs (productivityReview) + existing macroCoverage and pace sentinel",
+      "consumer": "scripts/phuma-pair-baseline.mjs (productivity)",
+      "evidence": "tests/stem-adm-mechanisms.test.js: net/integrated/published separated; candidates and green CI never add; two windows without advance require intervention; macroCoverage tests pass",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local tests pass; no fresh measured time saving or E1 integrated run yet.",
+      "next_action": "Verify CI run/artifact and retain productivity as observation only; measure net advance without counting candidates or CI."
+    }
+  ]
+}

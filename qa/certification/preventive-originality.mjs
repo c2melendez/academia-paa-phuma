@@ -1,6 +1,6 @@
 // Preventive signals only: independent authoring, no semantic certification.
 import {createHash} from 'node:crypto';
-import {canonicalPrompt} from '../../src/certification/identity.js';
+import {canonicalPrompt,stimulusKey,structuralSignal} from '../../src/certification/identity.js';
 import {compare} from '../../scripts/phuma-pair-r53-compare.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
 const text=x=>typeof x==='string'&&x.trim().length>0;
@@ -59,6 +59,49 @@ export function bilateralOperations(play,sim,expectedPlayCheckout){
 // lexical signals are historical, not a current Play-wide comparison.
 const legacyNorm=s=>s.normalize('NFKC').toLocaleLowerCase('es').replace(/[“”«»]/g,'"').replace(/\s+/g,' ').trim();
 function legacyGrams(s){const tokens=legacyNorm(s).match(/[\p{L}\p{N}]+/gu)||[],out=new Set();for(let i=0;i<tokens.length-1;i++){let h=2166136261;for(const c of tokens.slice(i,i+2).join(' '))h=Math.imul(h^c.codePointAt(0),16777619)>>>0;out.add(h.toString(16).padStart(8,'0'));}return out;}
+const scopeOf=q=>JSON.stringify([q.area,q.topic,q.subtopic]);
+const optionsSignature=q=>{
+ const values=(q.options??[]).map(v=>norm(String(v)));
+ const sorted=values.slice().sort();
+ const correct=Number.isInteger(q.correct)&&q.correct>=0&&q.correct<values.length?norm(String(q.options[q.correct])):null;
+ return {set:hash(JSON.stringify(sorted)),correct};
+};
+// Per-version/checkout export of only IDs and fingerprints. Raw prompts, options,
+// keys and personal data never leave this function.
+export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma',checkout,version,items}={}){
+ need(/^[a-f0-9]{40}$/.test(checkout),'invalid stimulus index checkout');
+ need((typeof version==='string'&&version.trim())||Number.isSafeInteger(version),'invalid stimulus index version');
+ need(Array.isArray(items)&&items.length>0,'missing stimulus index items');
+ const ids=new Set(),records=items.map(q=>{
+  need(text(q.id)&&!ids.has(q.id)&&text(q.prompt)&&text(q.area)&&text(q.topic)&&text(q.subtopic)&&text(q.level),'invalid stimulus index identity');ids.add(q.id);
+  const options=optionsSignature(q);
+  return {id:q.id,state:q.candidateOnly||q.reviewStatus==='CANDIDATE'?'CANDIDATE':'ACTIVE',scope:scopeOf(q),level:q.level,
+   family:text(q.familyId)?q.familyId:null,mode:text(q.mode)?q.mode:null,version,checkout,
+   stimulus_sha256:hash(stimulusKey(q)),prompt_sha256:hash(canonicalPrompt(full(q))),
+   visual_sha256:hash(JSON.stringify(q.visual??null)),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
+ });
+ const groups=new Map();
+ for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
+ const duplicate_groups=[...groups].filter(([,rows])=>rows.length>1).map(([stimulus_sha256,rows])=>({stimulus_sha256,ids:rows.map(r=>r.id).sort(),
+  relation:rows.every(r=>r.option_set_sha256===rows[0].option_set_sha256&&r.correct_text_sha256===rows[0].correct_text_sha256)
+   ?(new Set(rows.map(r=>r.id)).size===rows.length?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'):'BLOCK_MATERIAL_DUPLICATE'}));
+ return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,records,duplicate_groups,
+  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
+}
+export function classifyIdentityPair(a,b){
+ need(a&&b&&text(a.id)&&text(b.id)&&a.id!==b.id,'invalid identity pair');
+ if(stimulusKey(a)===stimulusKey(b)){
+  const ao=optionsSignature(a),bo=optionsSignature(b);
+  const sameVisible=JSON.stringify([a.prompt,a.passage??null,a.visual??null])===JSON.stringify([b.prompt,b.passage??null,b.visual??null]);
+  const exact=JSON.stringify([a.prompt,a.passage??null,a.visual??null,a.options??null,a.correct??null])===JSON.stringify([b.prompt,b.passage??null,b.visual??null,b.options??null,b.correct??null]);
+  if(exact)return {decision:'BLOCK_EXACT_DUPLICATE',reason:'same normalized stimulus, options and key',semantic_status:'REVIEW'};
+  if(ao.set===bo.set&&ao.correct===bo.correct)return {decision:'BLOCK_OPTION_PERMUTATION',reason:'same stimulus and answer with permuted options',semantic_status:'REVIEW'};
+  return {decision:sameVisible?'BLOCK_MATERIAL_OPTION_VARIANT':'BLOCK_MATERIAL_DUPLICATE',reason:'same normalized stimulus',semantic_status:'REVIEW'};
+ }
+ if(scopeOf(a)===scopeOf(b)&&a.level===b.level&&text(a.familyId)&&a.familyId===b.familyId&&structuralSignal(a)===structuralSignal(b))
+  return {decision:'ALLOW_PARAMETRIC_CONSOLIDATION_G',reason:'different stimulus with same scope, level and declared family; requires individual G review',semantic_status:'REVIEW'};
+ return {decision:'DISTINCT_OR_REVIEW',reason:'no exact material duplicate',semantic_status:'REVIEW'};
+}
 export function historicalTransfers(receipt,candidates){
  need(receipt.authority==='SCREEN_ONLY_NO_PASS'&&receipt.play_checkout==='d7abac18c6649311009185cc183012fb08a252c9'&&receipt.records.length===7,'invalid historical transfer receipt');
  need(new Set(receipt.records.map(r=>r.id)).size===7&&receipt.records.every(r=>hex(r.sha256)&&Array.isArray(r.bigrams)&&r.bigrams.every(x=>/^[0-9a-f]{8}$/.test(x))),'invalid transfer fingerprints');
