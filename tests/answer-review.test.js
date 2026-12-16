@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {visualQuestions} from '../data/visualBank.js';
 import {precisionQuestions} from '../data/precisionBank.js';
 import {stimulusKey} from '../src/certification/identity.js';
+import {distinctOptionFeedback} from '../src/feedback.js';
 
 function expectedPictograph(q) {
  const {labels, values, scale} = q.visual;
@@ -24,7 +25,25 @@ function expectedVisual(q){
  if(q.id.includes('pie-percent'))return v.values[2]+'%';
  if(q.id.includes('scatter-function'))return String((v.points[1][1]-v.points[0][1])/(v.points[1][0]-v.points[0][0]));
  if(q.id.includes('speed-time'))return v.speed*v.duration+' m';
- if(q.id.includes('reading-bars'))return v.labels[v.values.indexOf(Math.max(...v.values))];
+ if(q.id.includes('reading-bars')){
+  if(q.level==='basico')return v.labels[v.values.indexOf(Math.max(...v.values))];
+  if(q.level==='intermedio'){
+   const mean=v.values.reduce((a,b)=>a+b,0)/v.values.length;
+   const matches=v.values.flatMap((value,index)=>value===mean?[index]:[]);
+   assert.equal(matches.length,1,'Promedio único en '+q.id);
+   return v.labels[matches[0]];
+  }
+  if(q.level==='avanzado'){
+   const after=[...v.values];
+   const maxIndex=v.values.indexOf(Math.max(...v.values));
+   const minIndex=v.values.indexOf(Math.min(...v.values));
+   after[maxIndex]-=4;after[minIndex]+=4;
+   const top=after.indexOf(Math.max(...after));
+   assert.equal(after.filter(value=>value===after[top]).length,1,'Máximo único tras el traslado en '+q.id);
+   return v.labels[top];
+  }
+  throw Error('Nivel sin oráculo de barras '+q.id);
+ }
  if(q.id.includes('reading-pictograph'))return expectedPictograph(q);
  if(q.id.includes('population-bars'))return '15–29 años';
  throw Error('Visual family without independent validation '+q.id);
@@ -69,6 +88,40 @@ test('Los 18 pictogramas ofrecen cuatro totales distintos y única afirmación r
   const figureTotals = q.visual.values.map(v => v * q.visual.scale).sort((a, b) => a - b);
   assert.deepEqual([...totals].sort((a, b) => a - b), figureTotals, q.id);
   assert.equal(expectedPictograph(q), q.options[q.correct], q.id);
+ }
+});
+test('Los 36 visuales de Lectura crítica dan feedback causal distinto por distractor', () => {
+ for (const family of ['reading-bars', 'reading-pictograph']) {
+  const cohort = visualQuestions.filter(q => q.id.includes(family));
+  assert.equal(cohort.length, 18);
+  for (const q of cohort) {
+   assert.equal(Object.keys(q.optionExplanations).length, 4, q.id);
+   assert.equal(q.optionExplanations[q.correct], q.explanation, q.id);
+   const wrong = q.options.flatMap((_, index) => index === q.correct ? [] : [index]);
+   const feedback = wrong.map(index => q.optionExplanations[index]);
+   assert.ok(feedback.every(text => typeof text === 'string' && text.length > 30), q.id);
+   assert.equal(new Set(feedback).size, 3, q.id);
+   assert.ok(feedback.every(text => !text.includes('Compara los datos y las unidades de la figura')), q.id);
+   for (const index of wrong) assert.equal(distinctOptionFeedback(q, index), q.optionExplanations[index].trim(), q.id);
+  }
+ }
+});
+test('Las familias de Lectura crítica progresan de tarea y escala por nivel', () => {
+ for (const level of ['basico', 'intermedio', 'avanzado']) {
+  const bars = visualQuestions.find(q => q.level === level && q.id.includes('reading-bars'));
+  const pictographs = visualQuestions.filter(q => q.level === level && q.id.includes('reading-pictograph'));
+  assert.equal(pictographs.length, 6);
+  assert.ok(pictographs.every(q => q.visual.scale === (level === 'basico' ? 5 : 10)), level);
+  if (level === 'basico') {
+   assert.match(bars.prompt, /mayor número de préstamos/);
+   assert.ok(pictographs.every(q => /respaldada por los datos/.test(q.prompt)), level);
+  } else if (level === 'intermedio') {
+   assert.match(bars.prompt, /promedio/);
+   assert.ok(pictographs.every(q => /grupo que donó más libros/.test(q.prompt)), level);
+  } else {
+   assert.match(bars.prompt, /trasladan 4 préstamos/);
+   assert.ok(pictographs.every(q => /promedio de los cuatro grupos/.test(q.prompt)), level);
+  }
  }
 });
 test('El oráculo de pictogramas rechaza una afirmación duplicada o que pierde apoyo', () => {

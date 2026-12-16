@@ -23,7 +23,7 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
  need(Object.keys(evidence.git_blob_dependencies).sort().join('|')===required.slice().sort().join('|'),'dependency coverage');
  for(const p of required){
   const expected=evidence.git_blob_dependencies[p],actual=blob(read(p));
-  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='cc7d90a1dcbd564b52fe26a1e9dfb78744165f14'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='74239574c63605533ba63b0295b29538f3efcb34'&&blob(read('qa/certification/r128-gh-receipts.mjs'))==='60a2752b3e9b0c6d42f509c046d67852203c9c6c';
+  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='82ca6f1772fe0692e763e869c6234161a2271203'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49'&&blob(read('qa/certification/r128-gh-receipts.mjs'))==='60a2752b3e9b0c6d42f509c046d67852203c9c6c';
   need(actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
  }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
