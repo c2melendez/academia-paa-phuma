@@ -32,7 +32,7 @@
     "local": "Prueba focal tests/adm-r207-parte-g.test.js: 1/1 pass; junto con adm-r207-percentages y adm-r213-candidate-study-preflight: 12/12 pass. No es CI ni publicación.",
     "new_pass": 0
   },
-  "next_action": "Recuperar adm-r213-study-h por checkout, intento, ID y hash antes de repetir. Contrastar cuatro elecciones a 390 y 1365 px por ID. Sin adjudicación por interfaz. Conservar G de r207-parte y revisar anclajes de forma, PC/PF y exclusividad.",
+  "next_action": "Recuperar ADM_R213_ENV y ADM_R213_H_ID en el log browser-adm por checkout, intento, ID y hash antes de repetir. Contrastar cuatro elecciones a 390 y 1365 px por ID. Sin adjudicación por interfaz. Conservar G de r207-parte y revisar anclajes de forma, PC/PF y exclusividad.",
   "plans": {
     "Fracciones": {
       "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
@@ -238,6 +238,7 @@
     "scope": "R207 + R208, 300 ID en REVIEW, preflight R213 2/2 local. El selector histórico ofrece seis por estrato. Se sustituye únicamente la entrada de nextStudy en memoria.",
     "instrument": "scripts/audit-adm-arithmetic-study-browser.mjs",
     "status": "REVIEW",
-    "new_pass": 0
+    "new_pass": 0,
+    "sac": "CI 49880509131, validate 153714512023. Quince fallos tras cambiar deploy.yml, dependencia fijada de Célula. Restaurar blob a88e26c0668275d9a0fbb120ab878931a62dfc9f y usar run-adm-browser-cohorts.mjs solo en la rama de #292, sin cambiar los tres grupos ni sus recibos."
   }
 }

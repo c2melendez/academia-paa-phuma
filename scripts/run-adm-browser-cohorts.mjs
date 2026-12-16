@@ -63,4 +63,8 @@ await Promise.all([worker(),worker()]);
 console.log('ADM_R98_SUMMARY '+JSON.stringify({results,errors,seconds:(performance.now()-start)/1000,paths:results.reduce((n,r)=>n+r.paths,0),installations:1,semantic_pass:0}));
 assert.deepEqual(errors,[]);assert.equal(results.length,3);assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
 
+// Keep the three historical cohorts and their receipts unchanged.
+if(process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='adm/r213-study-h-300'){
+ await import('./audit-adm-arithmetic-study-browser.mjs');
+}
 }

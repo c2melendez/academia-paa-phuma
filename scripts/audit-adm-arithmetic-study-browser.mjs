@@ -26,7 +26,7 @@ async function worker(){
  while(tasks.length){
  const {width,subtopic,level,choice}=tasks.shift();
  const page=await browser.newPage({viewport:{width,height:844}});
- page.setDefaultTimeout(5000);
+ page.setDefaultTimeout(15000);
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url()),path=url.pathname.slice(1)||'index.html';
@@ -83,5 +83,7 @@ try{
  for(const row of records.values()){row.paths.sort();assert.equal(new Set(row.paths).size,8)}
  const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:require('playwright/package.json').version,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
  writeFileSync('adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
+ console.log('ADM_R213_ENV '+JSON.stringify({...report,records:undefined}));
+ for(const row of report.records)console.log('ADM_R213_H_ID '+JSON.stringify(row));
  console.log('R213 STUDY H',browser.version(),records.size,'IDs, 2400 paths, no activation');
 }finally{await browser.close()}
