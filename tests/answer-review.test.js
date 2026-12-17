@@ -13,6 +13,19 @@ function expectedPictograph(q) {
   return counts.get('grupo ' + claim[1].toLowerCase()) === Number(claim[2]);
  });
  assert.equal(matching.length, 1, 'Debe haber una única afirmación respaldada en ' + q.id);
+ const totals = [...counts.values()];
+ const claimed = Number(/donó (\d+) libros$/u.exec(matching[0])[1]);
+ const prompts = {
+  basico: 'Observa el pictograma. ¿Cuál de estas afirmaciones está respaldada por los datos?',
+  intermedio: 'Observa el pictograma. ¿Cuál de estas afirmaciones es correcta y corresponde al grupo que donó más libros?',
+  avanzado: 'Observa el pictograma. ¿Cuál de estas afirmaciones es correcta y corresponde al grupo cuyo total de libros es igual al promedio de los cuatro grupos?'
+ };
+ assert.ok(Object.hasOwn(prompts,q.level) && q.prompt===prompts[q.level], 'Revisar consigna de '+q.id);
+ if(q.level!=='basico'){
+  const target=q.level==='intermedio'?Math.max(...totals):totals.reduce((a,b)=>a+b,0)/totals.length;
+  assert.equal(totals.filter(n=>n===target).length,1,'Objetivo no único en '+q.id);
+  assert.equal(claimed,target,'La afirmación no cumple la condición de la pregunta en '+q.id);
+ }
  return matching[0];
 }
 
@@ -147,4 +160,30 @@ test('17 preguntas revisables explican las cuatro alternativas sin contradiccion
   assert.ok(q.optionExplanations[q.correct]===q.explanation,q.id);
   for(let n=0;n<4;n++)assert.ok(q.optionExplanations[n].length>40,q.id+' / '+n);
  }
+});
+
+test('Lectura crítica exige el máximo o el promedio además de una afirmación verdadera',()=>{
+ const rows=visualQuestions.filter(q=>q.id.includes('reading-pictograph')&&q.level!=='basico');
+ assert.equal(rows.length,12);
+ let rejected=0;
+ for(const q of rows){
+  const {labels,values,scale}=q.visual;
+  const totals=values.map(v=>v*scale);
+  const expected=expectedPictograph(q);
+  // Mantener cuatro totales reales y solo una afirmación verdadera, pero sobre otro grupo.
+  for(const [index,label] of labels.entries()){
+   const claim='El grupo '+label.slice(-1)+' donó '+totals[index]+' libros';
+   if(claim===expected)continue;
+   const rest=totals.filter((_,i)=>i!==index);
+   const options=labels.map((name,i)=>{
+    const amount=i===index?totals[i]:rest[(rest.indexOf(totals[i])+1)%rest.length];
+    return 'El grupo '+name.slice(-1)+' donó '+amount+' libros';
+   });
+   assert.equal(options[index],claim);
+   assert.throws(()=>expectedPictograph({...q,options,correct:index}),/condición de la pregunta/,q.id);
+   rejected++;
+  }
+  assert.throws(()=>expectedPictograph({...q,prompt:'Observa el pictograma.'}),/consigna/,q.id);
+ }
+ assert.equal(rejected,36);
 });
