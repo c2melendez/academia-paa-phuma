@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawnSync,execFileSync } from 'node:child_process';
 import { mkdirSync,writeFileSync,readFileSync,existsSync,lstatSync,realpathSync } from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve,dirname} from 'node:path';
@@ -55,6 +55,32 @@ export function syntaxFingerprint(cwd=process.cwd()){
     version:process.version,env:Object.entries(process.env).sort(),files})).digest('hex');
  }catch{return null;}
 }
+
+// STEM-09: compare only the exact native npm test obligation. The checkout
+// tree includes test code, fixtures, oracles and both workflow definitions.
+export function testRuntime(){
+ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+ if(!process.env.ImageOS||!process.env.ImageVersion||process.env.NODE_OPTIONS||
+    process.env.NODE_PATH||git('status','--porcelain','--untracked-files=normal'))return null;
+ return {checkout:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),
+  platform:process.platform,arch:process.arch,image:process.env.ImageOS,version:process.env.ImageVersion,
+  node:process.version,npm:execFileSync('npm',['--version'],{encoding:'utf8'}).trim()};
+}
+export function testObservation(runtime,stdout,env=process.env){
+ if(!runtime||env.GITHUB_EVENT_NAME!=='push'||env.GITHUB_REF!=='refs/heads/main'||
+    runtime.checkout!==env.GITHUB_SHA||env.GITHUB_JOB!=='validate')return null;
+ const text=String(stdout),rows=[...text.matchAll(/^ok (\d+) - (.+)$/gm)];
+ const count=key=>{const hits=text.split('\n').filter(s=>s.startsWith('# '+key+' '));
+  return hits.length===1?Number(hits[0].split(' ')[2]):NaN;};
+ if(!rows.length||count('tests')!==rows.length||count('pass')+count('skipped')!==rows.length||
+    ['fail','todo','cancelled'].some(k=>count(k)!==0)||rows.some((r,i)=>Number(r[1])!==i+1))return null;
+ const tests=rows.map(r=>r[2]);
+ const omitted=tests.filter(s=>s.endsWith(' # SKIP')).map(s=>s.slice(0,-7)).sort();
+ if(omitted.length!==count('skipped'))return null;
+ return {runtime,repo:env.GITHUB_REPOSITORY,run:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,
+  job:env.GITHUB_JOB,command:'npm test',tests,omitted};
+}
+
 export function evaluate(results,required=stages.map(s=>s[0])){
  const by=new Map(results.map(x=>[x.stage,x]));
  return {ok:required.every(name=>by.get(name)?.status==='PASS'),missing:required.filter(name=>!by.has(name)),failed:required.filter(name=>by.has(name)&&by.get(name).status!=='PASS')};
@@ -70,6 +96,8 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
   const sharedPlan=standard&&name==='build'&&syntaxReceipt!==null&&snapshot()===syntaxReceipt?sharedBuildCommands():null;
   const shared=sharedPlan!==null;
   const calls=shared?sharedPlan:[[cmd,args]];
+  let runtime=null;
+  if(standard&&name==='tests'){try{runtime=testRuntime();}catch{/* fresh Pages tests */}}
   let r;
   for(const [command,argv] of calls){
    r=execute(command,argv);
@@ -78,7 +106,7 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
    if(r.error||r.status!==0)break;
   }
   const status=r.error||r.status!==0?'FAIL':'PASS';
-  results.push({stage:name,status,exitCode:r.status??null,durationMs:Date.now()-start,error:r.error?.message||null,
+  results.push({stage:name,status,...(runtime&&status==='PASS'?{observation:testObservation(runtime,r.stdout)}:{}),exitCode:r.status??null,durationMs:Date.now()-start,error:r.error?.message||null,
    ...(shared?{sharedSyntaxFrom:'syntax',syntaxExecutions:1,buildCommands:calls}:name==='build'?{sharedSyntaxFrom:null}: {})});
   console.log('['+status+']',name,r.status??'spawn error');
   if(standard&&name==='syntax'&&status==='PASS'&&before!==null&&snapshot()===before)syntaxReceipt=before;

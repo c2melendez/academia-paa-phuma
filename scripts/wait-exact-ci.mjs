@@ -60,16 +60,79 @@ export async function waitExactCi({
  throw Error('unreachable CI wait state');
 }
 
+import {testRuntime} from './qa-module.mjs';
+import {createHash} from 'node:crypto';
+import {readFileSync,appendFileSync} from 'node:fs';
+import {isDeepStrictEqual} from 'node:util';
+
+// Names include skip markers and multiplicity. Reviewed against main run
+// 50080608064 + this test, with or without the two tests in PR 307.
+// Unknown inventories always run the full suite, never update pins at runtime.
+const inventories=["bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b"];
+const digest=b=>createHash('sha256').update(b).digest('hex');
+export function compatibleM0(report,run,runtime){
+ const stages=['syntax','tests','coverage','quality','games','inventory','build'];
+ if(!runtime||!report?.ok||report.module!=='M0'||report.gitSha!==runtime.checkout||
+    run.head_sha!==runtime.checkout||run.event!=='push'||run.head_branch!=='main'||
+    run.path!=='.github/workflows/deploy.yml'||run.conclusion!=='success'||run.status!=='completed'||
+    run.head_repository?.full_name!=='c2melendez/academia-paa-phuma'||
+    !Number.isSafeInteger(run.id)||run.id<1||!Number.isSafeInteger(run.run_attempt)||run.run_attempt<1||
+    report.results?.length!==stages.length||!stages.every((s,i)=>{
+      const item=report.results[i];return item?.stage===s&&item.status==='PASS'&&item.exitCode===0;
+    }))return false;
+ const o=report.results[1].observation;
+ return o?.repo===run.head_repository.full_name&&o.job==='validate'&&o.run===String(run.id)&&
+  o.attempt===String(run.run_attempt)&&o.command==='npm test'&&isDeepStrictEqual(o.runtime,runtime)&&
+  Array.isArray(o.tests)&&o.tests.every(x=>typeof x==='string')&&
+  isDeepStrictEqual(o.omitted,o.tests.filter(s=>s.endsWith(' # SKIP')).map(s=>s.slice(0,-7)).sort())&&
+  inventories.includes(digest(JSON.stringify([...o.tests].sort())));
+}
+
+function recoverM0(run){
+ const env=process.env;
+ if(env.GITHUB_EVENT_NAME!=='workflow_run'||env.GITHUB_JOB!=='build'||
+    env.GITHUB_REPOSITORY!=='c2melendez/academia-paa-phuma')return false;
+ let archive,artifact,runtime;
+ try{
+  const trigger=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH,'utf8')).workflow_run;
+  if(trigger.id!==run.id||trigger.run_attempt!==run.run_attempt||trigger.head_sha!==run.head_sha||
+     trigger.workflow_id!==run.workflow_id||trigger.conclusion!=='success')return false;
+  runtime=testRuntime();
+  if(!runtime||runtime.checkout!==run.head_sha)return false;
+  const api=path=>execFileSync('gh',['api','repos/'+env.GITHUB_REPOSITORY+'/actions/'+path],
+   {timeout:30000,maxBuffer:32*1024*1024});
+  const list=JSON.parse(api('runs/'+run.id+'/artifacts?name=m0-verification'));
+  if(list.total_count!==1)return false;
+  artifact=list.artifacts[0];
+  if(artifact.expired||artifact.name!=='m0-verification'||artifact.workflow_run?.id!==run.id||
+    artifact.workflow_run.head_sha!==run.head_sha||!Number.isSafeInteger(artifact.id)||
+    !/^sha256:[0-9a-f]{64}$/.test(artifact.digest))return false;
+  archive=api('artifacts/'+artifact.id+'/zip');
+ }catch{return false;}
+ if('sha256:'+digest(archive)!==artifact.digest)throw Error('M0 archive integrity mismatch');
+ // Read only the data member, never extract or execute the archive.
+ const raw=execFileSync('python3',['-c',`import io,sys,zipfile
+z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))
+if z.namelist().count('qa-m0.json')!=1 or z.getinfo('qa-m0.json').file_size>1000000: sys.exit(1)
+sys.stdout.buffer.write(z.read('qa-m0.json'))`],{input:archive,timeout:10000});
+ const report=JSON.parse(raw);
+ if(!compatibleM0(report,run,runtime))return false;
+ console.log('STEM-09 M0 validate '+JSON.stringify({run:run.id,attempt:run.run_attempt,checkout:run.head_sha,
+  artifact:artifact.id,digest:artifact.digest,tests:report.results[1].observation.tests.length}));
+ return true;
+}
+
 async function main(){
  const [workflow,sha]=process.argv.slice(2);
  if(!workflow||!sha)throw Error('usage: node scripts/wait-exact-ci.mjs <workflow.yml> <sha>');
- await waitExactCi({
+ const run=await waitExactCi({
   repository:process.env.GITHUB_REPOSITORY||'',
   workflow,
   sha,
   attempts:process.env.CI_WAIT_ATTEMPTS||30,
   intervalMs:process.env.CI_WAIT_INTERVAL_MS||10000
  });
+ if(process.argv[4]==='--m0'&&recoverM0(run))appendFileSync(process.env.GITHUB_OUTPUT,'reuse_tests=true\n');
 }
 
 if(import.meta.url===`file://${process.argv[1]}`)main().catch(error=>{console.error(error.message);process.exitCode=1;});

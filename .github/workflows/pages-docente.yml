@@ -47,6 +47,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verificar revisión exacta y CI de main
+        id: exact_ci
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,11 +56,13 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
-          node scripts/wait-exact-ci.mjs deploy.yml "$RELEASE_SHA"
+          node scripts/wait-exact-ci.mjs deploy.yml "$RELEASE_SHA" --m0
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
       - name: Pruebas y proyección nativa de publicación
         run: |
-          npm test
+          if [[ "${{ steps.exact_ci.outputs.reuse_tests }}" != true ]]; then
+            npm test
+          fi
           npm run build
           node scripts/publish-cell-exclusive.mjs
           node scripts/publish-revision-docente-publica.mjs
