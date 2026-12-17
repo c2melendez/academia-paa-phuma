@@ -1,5 +1,6 @@
+import {createServer} from 'node:net';
 import {spawn} from 'node:child_process';
-import {readFileSync,rmSync} from 'node:fs';
+import {readFileSync,rmSync,mkdirSync,rmdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {BANK} from '../data/questionBank.js';
@@ -41,7 +42,43 @@ export function validateCohortReport(s,report,expected,{checkout,runId}){
  }
  return {lane:s.lane,ids:s.ids,paths:s.ids*8};
 }
+// Fail before deleting a report or launching a child if the planned lanes
+// overlap. The R88 witness has a fixed client endpoint on port 4173.
+export function checkIsolation(plan){
+ for(const field of ['lane','file','script','port'])
+  assert.equal(new Set(plan.map(s=>s[field])).size,plan.length,'collision: '+field);
+ assert.deepEqual(plan,specs,'unexpected browser plan');
+ assert.equal(plan.find(s=>s.lane==='matematicas').port,4173);
+}
+export async function checkPort(port){
+ await new Promise((resolve,reject)=>{
+  const server=createServer();
+  server.once('error',reject);
+  server.listen({host:'0.0.0.0',port,exclusive:true},()=>server.close(resolve));
+ });
+}
+export function checkResults(results,errors){
+ assert.deepEqual(errors,[]);
+ const byLane=new Map(results.map(r=>[r.lane,r]));
+ assert.equal(results.length,specs.length);
+ for(const spec of specs){
+  const observed=byLane.get(spec.lane);
+  assert.equal(observed?.ids,spec.ids,'missing or incomplete lane '+spec.lane);
+  assert.equal(observed.paths,spec.ids*8,'wrong coverage '+spec.lane);
+ }
+ assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
+}
+// Serialize independent invocations in the same workspace. Never remove
+// another run's lock or reports. A stale lock requires explicit inspection.
+export async function withOutputLock(dir,run){
+ mkdirSync(dir,{recursive:true});
+ const lock=dir+'/.adm-r98.lock';
+ mkdirSync(lock);
+ try{return await run();}
+ finally{rmdirSync(lock);}
+}
 async function execute(s){
+ await checkPort(s.port);
  const start=performance.now(),expected=expectedCohort(s);
  const file='reports/'+s.file;
  // Each child owns one fixed output. Remove only that transient report before
@@ -57,10 +94,12 @@ async function execute(s){
   seconds:(performance.now()-start)/1000};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+checkIsolation(specs);
+await withOutputLock('reports',async()=>{
 const start=performance.now(),queue=[...specs],results=[],errors=[];
 async function worker(){while(queue.length){const s=queue.shift();try{const r=await execute(s);results.push(r);console.log('ADM_R98_LANE '+JSON.stringify(r));}catch(e){errors.push({lane:s.lane,error:String(e)});console.error('ADM_R98_FAILURE '+JSON.stringify(errors.at(-1)));}}}
 await Promise.all([worker(),worker()]);
 console.log('ADM_R98_SUMMARY '+JSON.stringify({results,errors,seconds:(performance.now()-start)/1000,paths:results.reduce((n,r)=>n+r.paths,0),installations:1,semantic_pass:0}));
-assert.deepEqual(errors,[]);assert.equal(results.length,3);assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
-
+checkResults(results,errors);
+});
 }
