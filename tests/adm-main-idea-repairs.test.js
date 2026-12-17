@@ -184,3 +184,46 @@ test('Idea principal · los extremos combinados no resuelven la cohorte por desc
  }
  assert.deepEqual(projectMainIdeas(),prior);
 });
+
+test('Idea principal · separar las cuatro revisiones de contraste de las cuatro conservadas',()=>{
+ const observation=dossier.h_evidence.contrast_observation;
+ const rows=projectMainIdeas(BANK,{contrast:true}).filter(row=>row.previous_candidate_digest);
+ const ids=rows.map(r=>r.id).sort();
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const check=h=>{
+  assert.equal(rows.length,4);
+  assert.deepEqual(h.records.map(r=>r.id).sort(),ids,'browser set');
+  assert.deepEqual(h.candidates.map(r=>r.id).sort(),ids,'candidate set');
+  assert.deepEqual(h.summary,{ids:4,study_paths:16,exam_review_paths:16,new_pass:0});
+  assert.equal(h.source,hash(readFileSync(new URL('../scripts/audit-adm-r92-browser.mjs',import.meta.url))),'runner source');
+  for(const row of rows){
+   const prior=dossier.records.find(r=>r.id===row.id);
+   const pin=h.candidates.find(r=>r.id===row.id);
+   const receipt=h.records.find(r=>r.id===row.id);
+   assert.equal(prior.content_sha256,row.previous_candidate_digest,'lineage');
+   assert.equal(pin.candidate_digest,digest(row.candidate),'candidate');
+   assert.equal(pin.prior,prior.prior_hash,'original');
+   assert.equal(pin.private_hash,prior.private_hash,'private projection');
+   assert.equal(pin.objective,row.objective);
+   assert.equal(pin.browser_content_hash,hash(JSON.stringify(row.candidate)),'browser digest');
+   assert.equal(receipt.content_hash,pin.browser_content_hash,'browser identity');
+   assert.deepEqual(receipt.checks,dossier.h_evidence.ci_observation.records.find(r=>r.id===row.id).checks,'checks');
+   assert.equal(receipt.study_paths,4);
+   assert.equal(receipt.exam_review_paths,4);
+   assert.equal(receipt.semantic_status,'REVIEW');
+   assert.equal(receipt.H_status,'BROWSER_SUBCHECK_EXECUTED');
+  }
+  assert.equal(hash(JSON.stringify(h)),'a79b67fe910109f27ee8ef1a4cf95a6ff5fe23b0b7d4d69ffb26843c4b55140a','contrast receipt');
+ };
+ check(observation);
+ const museum=dossier.family_review.contrast_review;
+ assert.equal(museum.id,'reading-original-intermedio-5-0');
+ assert.equal(museum.content_sha256,rows.find(r=>r.id===museum.id).candidate_digest);
+ assert.equal(museum.objective,'IP-02');
+ const [first,second,...rest]=observation.records;
+ for(const patch of [{content_hash:second.content_hash},{id:second.id},{checks:first.checks.slice(1)},
+  {study_paths:3},{exam_review_paths:3},{semantic_status:'PASS_SEMANTIC'}]){
+  assert.throws(()=>check({...observation,records:[{...first,...patch},second,...rest]}),assert.AssertionError);
+ }
+ assert.throws(()=>check({...observation,checkout:dossier.h_evidence.ci_observation.checkout}),/contrast receipt/);
+});
