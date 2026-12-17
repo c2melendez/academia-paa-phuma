@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -55,8 +56,22 @@ test('Idea principal · recuperar ocho identidades sin activar ni invertir la pi
 // record must cover all eight criteria by ID, with B independently verified,
 // and a claimed PASS or a missing criterion is rejected by the same guard.
 const dossier=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-ESPANOL-01-main-idea-repairs-M2.json',import.meta.url),'utf8'));
+// Mirror the browser runner's JSON serialization, separate from the canonical
+// digest. This binds the declared projection, not the missing CI artifact.
+const checkIdentity=(r,row)=>{
+ assert.equal(r.id,row.id,'id');
+ assert.equal(r.prior_hash,row.prior,'predecessor');
+ assert.equal(r.private_hash,row.private_hash,'private projection');
+ assert.equal(r.content_sha256,digest(row.candidate),'candidate');
+ assert.equal(r.browser_content_hash,createHash('sha256').update(JSON.stringify(row.candidate)).digest('hex'),'browser projection');
+ assert.equal(r.criteria.H.evidence_ref,`${dossier.h_evidence.source} sha256:${dossier.h_evidence.sha256}`,'H reference');
+ assert.equal(r.level,row.candidate.level,'level');
+ assert.equal(r.objective,row.objective,'objective');
+ assert.deepEqual(r.before,row.before);
+ assert.deepEqual(r.after,row.after);
+};
 const guard=d=>{
- for(const k of 'ABCDEFGH')if(!(Number.isInteger(d.criteria?.[k]?.score)&&d.criteria[k].score>=3))throw Error('criterion '+k);
+ for(const k of 'ABCDEFGH')if(!(Number.isInteger(d.criteria?.[k]?.score)&&d.criteria[k].score>=3&&d.criteria[k].score<=4&&d.criteria[k].status==='ASSESSED_SUFFICIENT'))throw Error('criterion '+k);
  if(d.criteria.B.oracle_status!=='VERIFIED')throw Error('B oracle');
  if(d.semantic_status==='PASS_SEMANTIC')throw Error('pass not authorized');
  return true;
@@ -70,8 +85,7 @@ test('Idea principal · el expediente M2 cubre por ID los criterios individuales
  assert.deepEqual(dossier.records.map(r=>r.id).sort(),rows.map(r=>r.id).sort());
  assert.match(dossier.h_evidence.sha256,/^[a-f0-9]{64}$/);
  for(const r of dossier.records){
-  assert.equal(r.content_sha256,digest(byId.get(r.id).candidate),r.id);
-  assert.equal(r.browser_content_hash.length,64,r.id);
+  checkIdentity(r,byId.get(r.id));
   assert.equal(r.semantic_status,'REVIEW');
   assert.equal(r.decision,'M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION');
   assert.equal(r.blocker,'NO_NATIVE_ADMISSION_EXPORT');
@@ -81,5 +95,20 @@ test('Idea principal · el expediente M2 cubre por ID los criterios individuales
  }
  assert.throws(()=>guard({...dossier.records[0],semantic_status:'PASS_SEMANTIC'}),/pass not authorized/);
  assert.throws(()=>guard({...dossier.records[0],criteria:{...dossier.records[0].criteria,H:undefined}}),/criterion H/);
- assert.throws(()=>guard({...dossier.records[0],criteria:{...dossier.records[0].criteria,B:{score:3,oracle_status:'UNVERIFIED'}}}),/B oracle/);
+ assert.throws(()=>guard({...dossier.records[0],criteria:{...dossier.records[0].criteria,B:{...dossier.records[0].criteria.B,oracle_status:'UNVERIFIED'}}}),/B oracle/);
+});
+
+test('Idea principal · rechazar evidencia cruzada, linaje ajeno y notas fuera de escala',()=>{
+ const rows=new Map(projectMainIdeas().map(row=>[row.id,row]));
+ for(const r of dossier.records){
+  const other=dossier.records.find(x=>x.objective!==r.objective);
+  for(const field of ['browser_content_hash','prior_hash','private_hash','content_sha256','objective']){
+   assert.notEqual(r[field],other[field]);
+   assert.throws(()=>checkIdentity({...r,[field]:other[field]},rows.get(r.id)),assert.AssertionError);
+  }
+  const replaceH=patch=>({...r,criteria:{...r.criteria,H:{...r.criteria.H,...patch}}});
+  assert.throws(()=>checkIdentity(replaceH({evidence_ref:'unrelated'}),rows.get(r.id)),/H reference/);
+  assert.throws(()=>guard(replaceH({score:5})),/criterion H/);
+  assert.throws(()=>guard(replaceH({status:'REVIEW'})),/criterion H/);
+ }
 });
