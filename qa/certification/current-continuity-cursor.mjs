@@ -1,5 +1,6 @@
 // Operational pointer only. Preserve the historical index and native work
 // inventory; do not treat a cursor as acceptance, execution or a stopping cap.
+import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 const need=(ok,m)=>{if(!ok)throw Error(m)};
 // Independently validate the producer's total order.
@@ -98,9 +99,33 @@ export function currentContinuityCursor(plan,limit=80){
   remaining_ids:batch.items.filter(item=>!selected.has(item.id)).map(item=>item.id)
  })).filter(group=>group.remaining_ids.length);
  need(ids.length+recovery.reduce((n,g)=>n+g.remaining_ids.length,0)===seen.size,'incomplete first wave');
+ // Share only preparation of the work checklist. A family hint never
+ // establishes item equivalence. Lane heads keep their own ID/hash lists.
+ const groups=[],open=new Map();
+ for(const [i,batch] of first.entries()){
+  let scope;
+  try{scope=JSON.parse(batch.scope);}catch{scope=null;}
+  const {writer_scope,serial_batch_indices:[index]}=lanes[i];
+  const key=Array.isArray(scope)&&scope.length===4&&scope.every(v=>typeof v==='string'&&v.trim())?
+   JSON.stringify([scope[0],scope[1],scope[3],batch.stage,batch.family,batch.criteria]):null;
+  let group=key&&open.get(key);
+  if(!group||group.size+batch.items.length>plan.batch_limit){
+   group={stage:batch.stage,criteria:[...batch.criteria],size:0,heads:[]};
+   groups.push(group);
+   if(key)open.set(key,group);
+  }
+  group.size+=batch.items.length;
+  group.heads.push({writer_scope,batch_index:index});
+ }
+ // Freeze all native batches, including serial tails. Before an M2 write,
+ // recompute on the current plan and validate the independent checkout CAS.
+ const preparation={inventory_sha256:createHash('sha256').update(JSON.stringify(
+  [plan.batch_limit,plan.batches.map(b=>[b.scope,b.stage,b.family,b.criteria,
+   b.items.map(item=>[item.id,item.content_sha256])])])).digest('hex'),
+  groups,shared_decisions:false,new_pass:0};
  const initialFronts=first.filter(b=>selected.has(b.items[0].id)).length;
  return {action:ordered.length?'RECOVER_NATIVE_FIRST_WAVE':'RECONCILE_NATIVE_CONTINUITY',
-  same_attempt_recovery:recovery,
+  same_attempt_recovery:recovery,preparation,
   ids,initial_limit:limit,initial_fronts:initialFronts,eligible_writer_fronts:first.length,
   deferred_writer_fronts:first.length-initialFronts,
   native_productive_fronts:productive.size,native_front_gap:plan.adm_operational.front_gap,

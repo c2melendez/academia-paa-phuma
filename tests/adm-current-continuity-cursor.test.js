@@ -11,6 +11,19 @@ test('current cursor derives admission priority and independent work from actual
  assert.equal(cursor.initial_eligible_ids,3);assert.equal(cursor.remaining_native_ids,4);
  assert.equal(cursor.authority,'CURRENT_NATIVE_CURSOR_ONLY_NO_PASS_NO_REUSE');
  assert.deepEqual(plan,before);
+ const more=[...tasks,task('c','Virus','COMPLETE_CRITERIA',['H'])];
+ const prepare=(rows,limit=450)=>currentContinuityCursor(buildBatches(rows,limit),1).preparation;
+ const wave=prepare(more);
+ assert.deepEqual(wave.groups.map(g=>g.size),[1,2,1]);
+ assert.deepEqual(wave,prepare([...more].reverse()));
+ assert.equal(wave.shared_decisions,false);
+ assert.notEqual(prepare(more.map(t=>t.id==='held'?{...t,hash:'b'.repeat(64)}:t)).inventory_sha256,wave.inventory_sha256);
+ assert.equal(prepare(more,1).groups.length,4);
+ assert.equal(prepare(more.map(t=>t.id==='c'?{...t,family:'other'}:t)).groups.length,4);
+ const many=Array.from({length:901},(_,i)=>task(String(i),'Mismo','COMPLETE_CRITERIA',['B']));
+ const batches=buildBatches(many);
+ assert.deepEqual(batches.batches.map(b=>b.items.length),[450,450,1]);
+ assert.deepEqual(currentContinuityCursor(batches).preparation.groups.map(g=>g.size),[450]);
  assert.deepEqual(currentContinuityCursor(buildBatches([...tasks].reverse())),cursor);
 });
 test('initial limit never truncates native work, no promotion and invalid plans fail closed',()=>{
