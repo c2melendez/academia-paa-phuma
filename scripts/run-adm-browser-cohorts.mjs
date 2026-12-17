@@ -63,4 +63,29 @@ await Promise.all([worker(),worker()]);
 console.log('ADM_R98_SUMMARY '+JSON.stringify({results,errors,seconds:(performance.now()-start)/1000,paths:results.reduce((n,r)=>n+r.paths,0),installations:1,semantic_pass:0}));
 assert.deepEqual(errors,[]);assert.equal(results.length,3);assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
 
+
+// Temporary M2 recovery on this PR only. Keep all R98 reports untouched.
+const {execFileSync}=await import('node:child_process');
+const output='reports/adm-main-idea-repairs-browser.json';
+rmSync(output,{force:true});
+const started=performance.now();
+execFileSync(process.execPath,['scripts/audit-main-idea-repairs-browser.mjs'],{stdio:'inherit',timeout:660000});
+const bytes=readFileSync(output);
+const h=JSON.parse(bytes);
+assert.equal(h.checkout,process.env.GITHUB_SHA);
+assert.equal(String(h.run_id),process.env.GITHUB_RUN_ID);
+assert.equal(h.authority,'ISOLATED_CANDIDATE_BROWSER_NO_PASS_NO_ACTIVATION');
+assert.deepEqual(h.summary,{ids:8,study_paths:32,exam_review_paths:32,new_pass:0});
+const dossier=JSON.parse(readFileSync('qa/certification/evidence/ADM-ESPANOL-01-main-idea-repairs-M2.json','utf8'));
+for(const d of dossier.records){
+ const row=h.records.find(r=>r.id===d.id);
+ const candidate=h.candidates.find(r=>r.id===d.id);
+ assert.equal(row.content_hash,d.browser_content_hash);
+ assert.equal(candidate.candidate_digest,d.content_sha256);
+ assert.equal(candidate.prior,d.prior_hash);
+ assert.deepEqual(row.checks,checks);
+}
+console.log('ADM_IDEA_M2_RECEIPT '+JSON.stringify({checkout:h.checkout,run:h.run_id,attempt:process.env.GITHUB_RUN_ATTEMPT,
+ sha256:createHash('sha256').update(bytes).digest('hex'),version:h.playwright_version,summary:h.summary,
+ runner:h.runner_sha256,source:h.runner_source_sha256,projection:h.projection_sha256,seconds:(performance.now()-started)/1000}));
 }
