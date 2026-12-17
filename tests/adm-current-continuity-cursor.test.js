@@ -254,7 +254,11 @@ test('STEM-06: a large native report binds the writer to one current batch and o
   const {createHash}=await import('node:crypto');
   const production_batches_sha256=createHash('sha256').update(JSON.stringify(plan)).digest('hex');
   const report='reports/phuma-certification-continuity.json';
-  writeFileSync(join(root,report),JSON.stringify({checkout,production_batches:plan,continuity_attempt:first,padding:'a'.repeat(1100000)}));
+  const receipt={checkout,production_batches:plan,continuity_attempt:first,next:currentContinuityCursor(plan),padding:'a'.repeat(1100000)};
+  receipt.productivity={cell_sim:{action:"REVIEW_CURRENT_PAGES",new_pass:0}};
+  receipt.next.sac=structuredClone(receipt.productivity.cell_sim);
+  const save=value=>writeFileSync(join(root,report),JSON.stringify(value));
+  save(receipt);
   writeFileSync(join(root,path),JSON.stringify({checkpoint:{writer_source:{checkout,production_batches_sha256}},continuity_attempt:first,padding:'b'.repeat(1100000)}));
   git('add',path);git('-c','user.name=Test','-c','user.email=qa@example.invalid','commit','-qm','seed');
   git('clone','-q','--bare','.','remote.git');
@@ -262,6 +266,14 @@ test('STEM-06: a large native report binds the writer to one current batch and o
   assert.throws(()=>claimCurrentBatch({...args,checkout:'2'.repeat(40)}),/foreign/);
   assert.throws(()=>claimCurrentBatch({...args,ids:['z']}),/outside/);
   assert.throws(()=>claimCurrentBatch({...args,ids:['x','y']}),/cross-batch/);
+  for(const mutate of [r=>delete r.next,r=>r.next.sac.new_pass=1,r=>r.next.preparation.inventory_sha256='f'.repeat(64),
+   r=>r.next.preparation.groups.pop(),r=>r.next.ids.reverse(),r=>r.continuity_attempt.scope='foreign',
+   r=>r.continuity_attempt=createContinuityAttempt({scope:first.scope,checkout,branch})]){
+   const stale=structuredClone(receipt);mutate(stale);save(stale);
+   assert.throws(()=>claimCurrentBatch(args),/foreign batch receipt|cursor drift/);
+   assert.equal(git('ls-remote','remote.git','refs/heads/review').split('\t')[0],args.expectHead);
+  }
+  save(receipt);
   const won=claimCurrentBatch(args);
   assert.equal(won.status,'CLAIMED');
   assert.equal(claimCurrentBatch({...args,writer:'B'}).status,'CAS_REJECTED');
