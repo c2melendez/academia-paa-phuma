@@ -68,7 +68,13 @@ import {isDeepStrictEqual} from 'node:util';
 // Names include skip markers and multiplicity. Reviewed against main run
 // 50080608064 + this test, with or without the two tests in PR 307.
 // Unknown inventories always run the full suite, never update pins at runtime.
-const inventories=["bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b"];
+// 50100018121 → 50144463939 adds exactly three Idea principal checks,
+// retaining all five skips. The successor adds one SAC regression test.
+// Require exact multisets, including every skip marker, on the SAME tree.
+const inventories=[
+ "4ef2ca432102538e9b91768a4d1b4605a493888d27719eaa9faa59ef0e4b4630",
+ "99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77",
+ "bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function compatibleM0(report,run,runtime){
  const stages=['syntax','tests','coverage','quality','games','inventory','build'];
