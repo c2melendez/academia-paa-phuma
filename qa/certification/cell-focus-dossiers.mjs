@@ -92,6 +92,11 @@ export function reconcileFinalStudy({final,report,h,checkout,hits,comparisons,ro
   const hold=affected.has(id);
   if(!change){
    assert.equal(content_hash,local.content_hash);
+   if(local.next==='RECONCILE_PUBLICATION'){
+    assert.equal(local.source,'EXACT_NATIVE_ADJUDICATION');
+    return {id,content_hash,decision:hold?'ADJUDICATE_IDENTITY_SIGNAL':'REVIEW',
+     next:local.next,publication_authorized:false,new_pass:0};
+   }
    if(local.next==='PUBLICATION_OBSERVED')return {id,content_hash,decision:hold?'ADJUDICATE_IDENTITY_SIGNAL':'PUBLICATION_OBSERVED',new_pass:0};
    assert.equal(original.content_hash,content_hash);
    assert.ok(!original.warning);

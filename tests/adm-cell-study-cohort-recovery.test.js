@@ -1,3 +1,5 @@
+import {assertCellWorkflow} from '../qa/certification/cell-publication-e1.mjs';
+import {studyPublicationQueue} from '../qa/certification/cell-family-reconciliation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,11 +15,21 @@ const hashDependency=bytes=>createHash('sha256').update(bytes).digest('hex');
 const workflowPath='.github/workflows/pages-docente.yml';
 // A changed publication workflow must reopen the four historical observations.
 // Other dependency drift is not waived by this test.
-const workflowMatches=hashDependency(readDependency(workflowPath))===receipt.source_dependencies[workflowPath];
+const ciPath='.github/workflows/deploy.yml';
+// The old four Pages observations require BOTH exact workflow digests.
+// The reviewed browser successor may run but cannot inherit publication.
+const workflowMatches=[workflowPath,ciPath].every(path=>
+ hashDependency(readDependency(path))===receipt.source_dependencies[path]);
 const expectedPublication=workflowMatches?{publication_observed:4,publication_reconcile:0}:{publication_observed:0,publication_reconcile:4};
 function assertOtherPublicationDependencies(){
  for(const [path,expected] of Object.entries(receipt.source_dependencies)){
   if(path===workflowPath)continue;
+  if(path===ciPath){
+   assert.equal(expected,'e5ffb1a4b023d416f1ee71867b47c749f4a693d6a5a75e6141947dafd6e7693c');
+   assertCellWorkflow(readDependency(path));
+   assert.throws(()=>assertCellWorkflow(Buffer.concat([readDependency(path),Buffer.from(' altered')])));
+   continue;
+  }
   const actual=hashDependency(readDependency(path));
   if(path==='qa/certification/cell-uni-current-study-dossiers.mjs'&&
     expected==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f'&&
@@ -136,6 +148,13 @@ test('Cell Study Pages receipt binds exact IDs and hashes and reopens on workflo
  const current=recoverCurrentCellStudyCohort();
  const admitted=current.records.filter(row=>row.source==='EXACT_NATIVE_ADJUDICATION');
  assert.deepEqual(admitted.map(row=>row.id).sort(),receipt.rows.map(row=>row.id).sort());
+ const queue=studyPublicationQueue();
+ for(const row of admitted){
+  assert.equal(queue(row),row.next);
+  assert.throws(()=>queue({...row,content_hash:'0'.repeat(64)}),/foreign Study/);
+  assert.throws(()=>queue({...row,publication:{}}),/unverified Study/);
+  assert.throws(()=>queue({...row,next:'SUBMIT_NATIVE_ADJUDICATION'}),/inconsistent publication/);
+ }
  const observe=observedCellStudyPages(receipt);
  const projectionDrift=observedCellStudyPages(receipt,path=>path==='scripts/publish-cell-study-pages.mjs'
   ?Buffer.from('different projection'):readDependency(path));

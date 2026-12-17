@@ -1,3 +1,5 @@
+import {observedCellStudyPages} from './cell-study-cohort-recovery.mjs';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {reviewCurrentCellStudyLocalG} from './cell-study-local-g-review.mjs';
 import {digest} from './incremental-index.mjs';
@@ -24,7 +26,24 @@ export function balancedStudy(bank,scope,history=[],rng=Math.random){
  return assembleFreshStudy(bank.filter(q=>seen.has(q.id)||chosen.has(q.familyId)),scope,history,rng);
 }
 
+// Recheck the four historical identities against the native publisher.
+ // A pending publication is independent of the remaining family work.
+export function studyPublicationQueue(){
+ const receipt=JSON.parse(readFileSync(new URL('./evidence/ADM-NATURALES-01-estudio-pages-receipt.json',import.meta.url)));
+ const observe=observedCellStudyPages(receipt);
+ return active=>{
+  assert.equal(active.source,'EXACT_NATIVE_ADJUDICATION');
+  assert.ok(receipt.rows.some(r=>r.id===active.id&&r.reviewed_content_hash===active.content_hash),'foreign Study receipt identity');
+  const publication=observe(active);
+  assert.deepEqual(active.publication,publication,'unverified Study publication');
+  const next=publication?'PUBLICATION_OBSERVED':'RECONCILE_PUBLICATION';
+  assert.equal(active.next,next,'inconsistent publication action');
+  return next;
+ };
+}
+
 export function reconcileFamilies({baseline,candidate,cohort,report,delta,history=reviewCurrentCellStudyLocalG()}){
+ const publicationQueue=studyPublicationQueue();
  const current=new Map(candidate.rows.map(q=>[q.id,q]));
  const original=new Map(baseline.rows.map(q=>[q.id,digest(q)]));
  const old=new Map(history.records.map(q=>[q.id,q]));
@@ -70,8 +89,8 @@ export function reconcileFamilies({baseline,candidate,cohort,report,delta,histor
    if(repair){
     reason=repair.operation;source='ENERGY_SUCCESSOR';next='REVIEW_NEW_PAYLOAD';
    }else if(publishedNote){
-    assert.equal(active.next,'PUBLICATION_OBSERVED');
-    reason=publishedNote;source='OBSERVED';next=active.next;
+    next=publicationQueue(active);
+    reason=publishedNote;source=active.publication?'OBSERVED':active.source;
    }else if(five.has(id)){
     const reviewed=five.get(id);
     assert.equal(reviewed.content_hash,hash);

@@ -110,3 +110,47 @@ export async function observePlayCellProvider(request=fetch,records){
   return {...observation,status:'OBSERVED',digest:providerDigest,...match};
  }catch{return {...observation,status:'REVIEW',reason:'PROVIDER_UNAVAILABLE_OR_INCOMPATIBLE'};}
 }
+
+// Consume Play's own --uni observations. A structural match is never
+// authority to replace the historical contract or to admit a question.
+export function tracePlayProfiles(route,read){
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const expected=[
+  ['NATURALES-01','NATURALES-01-Celula-R4','NATURALES-01-Celula-R4','CellReviewR4',4],
+  ['MAT-ARIT-01','MAT-ARIT-01-R6','MAT-ARIT-01-R5','OperationsReviewR6',8]
+ ];
+ assert.equal(route.checkout,'5566cdf1a7d753e06b17ffa113208b034b092af0');
+ assert.equal(route.profiles?.length,expected.length,'missing Play profiles');
+ return expected.map(([block,name,prior,component,count],i)=>{
+  const receipt=route.profiles[i],r=receipt.report;
+  assert.equal(receipt.checkout,route.checkout,'foreign profile checkout');
+  assert.equal(receipt.validator_sha256,hash(read('qa/certification/rdg/validate.mjs')));
+  const path='qa/certification/rdg/plans/'+name+'-UNI-candidate.json';
+  const bytes=read(path),plan=JSON.parse(bytes);
+  assert.equal(r.path,path,'foreign profile route');
+  assert.equal(r.sha256,hash(bytes),'stale profile');
+  assert.equal(r.block_id,block);
+  assert.equal(plan.block_id,block);
+  assert.equal(r.status,'PASS_STRUCTURAL');
+  assert.equal(r.subtopics,1);
+  assert.equal(r.uni?.length,1);
+  assert.equal(r.uni[0].status,'PASS_STRUCTURAL');
+  assert.equal(r.uni[0].profiles,count);
+  const spec=plan.route_specs[0],source=spec.sources.find(s=>s.source_id==='PHUMA-UNAH-2026');
+  assert.equal(source?.sha256,'cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0');
+  assert.ok(source.pages.length&&source.pages.every(p=>Number.isInteger(p)&&p>=1&&p<=75));
+  const contractPath='qa/certification/rdg/contracts/'+prior+'.json';
+  const raw=read(contractPath),contract=JSON.parse(raw);
+  assert.equal(contract.block_id,block);
+  assert.deepEqual(contract.subtopic_scope,spec.scope);
+  const impacted=Object.entries(contract.dependency_hashes)
+   .filter(([file,pin])=>hash(read(file))!==pin).map(([file])=>file);
+  const view='src/components/review/'+component+'.tsx';
+  return {block,checkout:route.checkout,plan:path,plan_sha256:r.sha256,profiles:count,
+   validator_sha256:receipt.validator_sha256,source:source.source_id,pages:source.pages,
+   contract:contractPath,contract_sha256:hash(raw),impacted,
+   same_plan:contract.plan_path===path&&contract.plan_sha256===r.sha256,
+   component:view,component_sha256:hash(read(view)),status:'REVIEW',
+   authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',new_pass:0};
+ });
+}
