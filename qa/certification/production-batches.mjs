@@ -130,7 +130,7 @@ function matchesHistory(state){
   owners.size===Object.keys(state.writers).length&&
   Object.entries(state.writers).every(([key,owner])=>owners.get(key)===owner);
 }
-const validAttempt=state=>state&&state.repository==='c2melendez/academia-paa-phuma'&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
+export const validAttempt=state=>state&&state.repository==='c2melendez/academia-paa-phuma'&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
  typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
  SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
  Array.isArray(state.moments)&&state.moments.length<=2&&
