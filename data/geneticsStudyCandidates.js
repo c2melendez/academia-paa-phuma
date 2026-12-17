@@ -16,7 +16,7 @@ const frac=(n,d)=>{const gcd=(a,b)=>b?gcd(b,a%b):a,g=gcd(n,d);return d===g?Strin
 const cross=(a,b)=>[...a].flatMap(x=>[...b].map(y=>[x,y].sort().join('')));
 const fmt=x=>typeof x==='number'?String(x):x;
 // Keep wrong alternatives tied to specific miscalculations, not random offsets.
-function item(level,j,k){
+function item(level,j,k,reviewAlleles=false){
  const u=allele[k],v=u.toLowerCase(),n=4*(k+3),h=2*(k+2);
  let prompt,key,wrong,why,objective='GE-02';
  const w=(x,r)=>[x,r];
@@ -24,7 +24,22 @@ function item(level,j,k){
  if(coverage){({prompt,key,wrong,why,objective}=coverage);}else 
  if(level==='basico'){
   if(j===0){const g=gen(u,k%3),N=12+4*k,prob=[1,.5,0][k%3];key=N*prob;prompt='En un modelo de segregación, un individuo '+g+' produce '+N+' gametos. ¿Cuántos se esperan con el alelo '+u+'?';wrong=prob===0?[w(N,'Contaste todos los gametos aunque el individuo no posee '+u+'.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:prob===1?[w(0,'Confundiste el alelo solicitado con el alternativo.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:[w(N,'Supusiste que todos reciben '+u+'.'),w(0,'Ignoraste el alelo '+u+'.'),w(2*N,'Contaste dos alelos por gameto.')];why='Cada gameto recibe un alelo; '+g+' aporta '+u+' con probabilidad '+prob+'. Multiplica '+N+' por esa probabilidad.';}
-  if(j===2){const a=k+2,b=k+4,c=2*k+8;key=2*a+b;prompt='En un grupo diploide hay '+a+' individuos '+gen(u,0)+', '+b+' '+gen(u,1)+' y '+c+' '+gen(u,2)+'. ¿Cuántas copias del alelo '+u+' hay en total?';wrong=[w(a+b,'Contaste individuos portadores, no copias.'),w(2*a,'Omitiste la copia de cada heterocigoto.'),w(2*(a+b+c),'Contaste todos los alelos de ambos tipos.')];why='Cada '+gen(u,0)+' aporta dos copias y cada '+gen(u,1)+' una: 2 × '+a+' + '+b+'.';}
+  if(j===2){const a=k+2,b=k+4,c=2*k+8;key=2*a+b;prompt='En un grupo diploide hay '+a+' individuos '+gen(u,0)+', '+b+' '+gen(u,1)+' y '+c+' '+gen(u,2)+'. ¿Cuántas copias del alelo '+u+' hay en total?';wrong=[w(a+b,'Contaste individuos portadores, no copias.'),w(2*a,'Omitiste la copia de cada heterocigoto.'),w(2*(a+b+c),'Contaste todos los alelos de ambos tipos.')];
+   if(reviewAlleles){
+    const [carriers,onlyHomo,bothTypes]=wrong;
+    const onlyHetero=w(b,'Solo contaste la copia de cada heterocigoto. Faltan las dos copias que aporta cada '+gen(u,0)+'.');
+    const doubleHetero=w(2*(a+b),'Asignaste dos copias a cada heterocigoto, aunque solo una coincide con el alelo pedido.');
+    const extra=w(2*a+b+c,'Sumaste una copia por cada '+gen(u,2)+', que no aporta el alelo solicitado.');
+    // Vary the errors themselves, preserving the reviewed prompt and answer.
+    wrong=[
+     [extra,bothTypes,doubleHetero], [onlyHomo,carriers,onlyHetero],
+     [doubleHetero,onlyHetero,carriers], [bothTypes,carriers,extra],
+     [onlyHomo,doubleHetero,onlyHetero], [doubleHetero,extra,bothTypes],
+     [onlyHetero,onlyHomo,carriers], [extra,onlyHomo,doubleHetero],
+     [carriers,onlyHetero,extra], [bothTypes,doubleHetero,extra]
+    ][k];
+   }
+   why='Cada '+gen(u,0)+' aporta dos copias y cada '+gen(u,1)+' una: 2 × '+a+' + '+b+'.';}
   if(j===3){objective='GE-01';const alphabet='ACGT',a=Array.from({length:12},(_,i)=>alphabet[i===0?k%4:i===1?Math.floor(k/4):(i*i+k+i*k)%4]).join(''),positions=Array.from({length:1+k%5},(_,i)=>(k+2*i)%12),b=[...a].map((x,i)=>positions.includes(i)?alphabet[(alphabet.indexOf(x)+1)%4]:x).join('');key=positions.length;prompt='Dos fragmentos de ADN alineados, sin inserciones ni pérdidas, se leen '+a+' y '+b+'. ¿En cuántas posiciones difieren?';wrong=[w(key+1,'Contaste una posición adicional que no cambia.'),w(0,'Ignoraste las diferencias.'),w(12,'Contaste la longitud completa, no las diferencias.')];why='Compara posición por posición. Difieren en las posiciones '+positions.map(i=>i+1).sort((a,b)=>a-b).join(', ')+'.';}
   if(j===4){objective='GE-04';const a=k+3,b=k+5,c=2*k+10,d=3*k+11;key=a+b;prompt='En el modelo ABO habitual, se registran '+a+' individuos IAIA, '+b+' IAi, '+c+' IAIB y '+d+' ii. ¿Cuántos tienen grupo A?';wrong=[w(a,'Omitiste los heterocigotos IAi.'),w(a+b+c,'Incluiste el grupo AB.'),w(d,'Contaste únicamente el grupo O.')];why='IAIA e IAi expresan grupo A; IAIB es AB e ii es O. Suma '+a+' + '+b+'.';}
  }else if(level==='intermedio'){
@@ -46,3 +61,6 @@ function item(level,j,k){
  return {id:'adm-estudio-genetica-'+level+'-'+String(j*10+k+1).padStart(3,'0'),area:'naturales',topic:'Biología',subtopic:'Genética',level,objective,familyId:'genetica-estudio-'+(coverage?.family??families[levels.indexOf(level)][j]),prompt,options:order.map(i=>values[i]),correct:order.indexOf(0),explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(order.map((v,i)=>[i,feedback[v]])),source:'Original ADM; Guía PRE-U UNAH 2026 p. impresa 7; calibración cualitativa.',anchorPrintedPage:7,bankVersion:coverage?2:1,bankRole:'estudio',candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW',variationClass:k===0?'ORIGINAL_DESIGN_CANDIDATE':coverage?'CONSOLIDACION_CONTROLADA_CANDIDATE':'CONSOLIDACION_PARAMETRICA',reasoningDepth:level==='avanzado'?'multi-step':level==='intermedio'?'applied':'recognition'};
 }
 export const geneticsStudyCandidates=levels.flatMap(l=>families[levels.indexOf(l)].flatMap((_,j)=>Array.from({length:10},(_,k)=>item(l,j,k))));
+
+// Private comparison only. Keep the 150 historical payloads untouched.
+export const reviewAlleleChoices=()=>Array.from({length:10},(_,k)=>item('basico',2,k,true));
