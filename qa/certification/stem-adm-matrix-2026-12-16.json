@@ -109,16 +109,22 @@
       "mechanism": "STEM-05",
       "instrument": "qa/certification/criterion-impact.mjs + qa/certification/production-batches.mjs (simBatches impact input)",
       "consumer": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
-      "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched. Local focused suite 50/50 PASS; baseline real exit 0 with 989 criterion records and 364 batches. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout.",
+      "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched. Local focused suite 50/50 PASS; baseline real exit 0 with 989 criterion records and 364 batches. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout. 2026-12-17 revalidation: reproduced a well-formed but obsolete dependency digest preserving A-H after the oracle changed; criterionImpact now recomputes the dependency preimage from the declared policy and invalidates only the affected criterion. tests/stem-adm-mechanisms.test.js 11/11 PASS (positive: UI change invalidates only H; negative: fabricated digest invalidates B and preserves A,C-H); tests/adm-adjudication.test.js + tests/incremental-certification.test.js 19/19 PASS; real baseline exit 0, EXACT_INDEX_MATCH, 989 criterion records, 364 batches, stale_ids []. PR #296 head 668831a9e3dfbe76663ca580512b7a5276fa38cf, CI run 49988767097 validate job 154087076101 and browser-adm job 154087076564 success; merged c1001de08ff897e41279fc73251b39df796f20d0.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "A well-formed but fabricated digest preserved A-H. Verify the preimage in the native planner. Historical numeric pins unchanged.",
-      "next_action": "Check negative controls and actual criterion planner output against exact E1.",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
+      "next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
-        "current_pages_run": 49809055567
+        "current_pages_run": 49809055567,
+        "revalidation_pr": 296,
+        "revalidation_head": "668831a9e3dfbe76663ca580512b7a5276fa38cf",
+        "revalidation_ci_run": 49988767097,
+        "revalidation_ci_jobs": [154087076101, 154087076564],
+        "merge_commit": "c1001de08ff897e41279fc73251b39df796f20d0",
+        "local_tests": "11/11 + 19/19 PASS"
       }
     },
     {
