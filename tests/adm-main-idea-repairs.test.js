@@ -112,3 +112,75 @@ test('Idea principal · rechazar evidencia cruzada, linaje ajeno y notas fuera d
   assert.throws(()=>guard(replaceH({status:'REVIEW'})),/criterion H/);
  }
 });
+
+// #314: real Chromium observations from the isolated PR checkout. Keep the
+// earlier local report separate. This is not a downloadable Actions artifact.
+test('Idea principal · vincular los 64 recorridos M2 al intento revisado sin activar el banco',()=>{
+ const h=dossier.h_evidence.ci_observation;
+ const byId=new Map(projectMainIdeas().map(row=>[row.id,row]));
+ const verify=observation=>{
+  const {records,summary}=observation;
+  assert.deepEqual(records.map(r=>r.id).sort(),[...byId.keys()].sort(),'inventory');
+  assert.deepEqual(summary,{ids:8,study_paths:32,exam_review_paths:32,new_pass:0});
+  for(const r of records){
+   const q=byId.get(r.id).candidate;
+   assert.equal(r.content_hash,createHash('sha256').update(JSON.stringify(q)).digest('hex'),'browser identity');
+   assert.equal(r.study_paths,4);
+   assert.equal(r.exam_review_paths,4);
+   assert.equal(r.semantic_status,'REVIEW');
+   assert.equal(r.H_status,'BROWSER_SUBCHECK_EXECUTED');
+   assert.equal(new Set(r.checks).size,8,'controls');
+  }
+  // Reviewed log excerpt plus provenance. Includes ordered checks, attempt,
+  // checkout, runner, projection and digest of the report reconstructed offline.
+  assert.equal(createHash('sha256').update(JSON.stringify(observation)).digest('hex'),
+   '891b8e518edd7dfbd0d3002e28cc6abbb147cdf107e4923d66344c65be45e9f1','reviewed observation');
+ };
+ verify(h);
+ for(const field of ['checkout','attempt','job','sha256','runner','projection']){
+  assert.throws(()=>verify({...h,[field]:null}),/reviewed observation/);
+ }
+ const [first,second,...rest]=h.records;
+ for(const patch of [{id:second.id},{content_hash:second.content_hash},{checks:first.checks.slice(1)},
+  {study_paths:3},{exam_review_paths:3},{semantic_status:'PASS_SEMANTIC'}]){
+  assert.throws(()=>verify({...h,records:[{...first,...patch},second,...rest]}),assert.AssertionError);
+ }
+});
+
+test('Idea principal · los extremos combinados no resuelven la cohorte por descarte',()=>{
+ const prior=projectMainIdeas(),next=projectMainIdeas(BANK,{contrast:true});
+ const signals=rows=>{
+  let alone=0,survives=0;
+  const counts=[[0,0],[0,0]];
+  for(const {candidate:q} of rows){
+   const remaining=new Set([0,1,2,3]);
+   for(const [i,measure] of [s=>s.length,s=>s.trim().split(/\s+/u).length].entries()){
+    const sizes=q.options.map(measure);
+    for(const [j,n] of [Math.min(...sizes),Math.max(...sizes)].entries()){
+     if(sizes.filter(k=>k===n).length!==1)continue;
+     remaining.delete(sizes.indexOf(n));
+     if(sizes[q.correct]===n)counts[i][j]++;
+    }
+   }
+   if(remaining.has(q.correct)){survives++;if(remaining.size===1)alone++;}
+  }
+  return {alone,survives,counts};
+ };
+ assert.deepEqual(signals(prior),{alone:2,survives:8,counts:[[0,0],[0,0]]});
+ assert.deepEqual(signals(next),{alone:0,survives:4,counts:[[2,2],[2,2]]});
+ for(const [i,row] of next.entries()){
+  const q=row.candidate,old=prior[i];
+  assert.equal(row.id,old.id);
+  if(row.candidate_digest===old.candidate_digest){assert.deepEqual(row,old);continue;}
+  assert.equal(row.previous_candidate_digest,old.candidate_digest);
+  assert.equal(q.semantic_status,'REVIEW');
+  assert.equal(q.candidateOnly,true);
+  const hits=witnesses.filter(([anchor])=>(q.passage||q.prompt).includes(anchor));
+  assert.equal(hits.length,1);
+  assert.deepEqual(q.options.filter(s=>hits[0][1].test(s)),[q.options[q.correct]]);
+  assert.equal(new Set(Object.values(q.optionExplanations)).size,4);
+  assert.throws(()=>verifyMainIdea({...q,correct:(q.correct+1)%4},{contrast:true}),/distractor drift/);
+  assert.throws(()=>verifyMainIdea({...q,optionExplanations:Array(4).fill(q.explanation)},{contrast:true}),/feedback drift/);
+ }
+ assert.deepEqual(projectMainIdeas(),prior);
+});

@@ -23,7 +23,176 @@
   "ci_artifact": null,
   "ci_witness": "NOT_ADDED",
   "ci_witness_reason": "deploy.yml es dependencia material fijada de la evidencia E1 de Célula. La corrección previa registrada en ADM-arithmetic-review-anchors.json restaura el blob en lugar de ampliar los pines. El H de este lote se ejecutó localmente con Chromium real y no se añadió testigo al workflow compartido.",
-  "limits": "Chromium de escritorio; sin lector de pantalla, contraste ni dispositivo físico. Sin artefacto CI: H local, no recibo nativo completo."
+  "limits": "Chromium de escritorio; sin lector de pantalla, contraste ni dispositivo físico. Sin artefacto CI: H local, no recibo nativo completo.",
+  "ci_observation": {
+   "pr": 314,
+   "head": "e96dd4f5cd6f572710515035350faf68a2131529",
+   "base": "bc740b3d940240c2daa55c9e234622fed5b63aa3",
+   "job": 154645825720,
+   "event": "pull_request",
+   "checkout": "787fb69d0404e12c25ec323b74ef5d9cb98020b4",
+   "run": "50150279070",
+   "attempt": "1",
+   "sha256": "a8ef578f4ac79256b1b36bba3d8e42c548280d37d46342d2d7080d11d3f3754f",
+   "version": "1.56.1",
+   "summary": {
+    "ids": 8,
+    "study_paths": 32,
+    "exam_review_paths": 32,
+    "new_pass": 0
+   },
+   "runner": "fd3ded7513c453bdd890c817d8fe107db4da239f5ac5b6e1834b712ddbddb64e",
+   "source": "0d6413a13eddfa5098ce6143169b8e9d1d238218f45b28125bfa5419bb4fee6b",
+   "projection": "d33f1e76e6ce3e6ea42b12fc4665f828fe33dc384993354aec68cd3cd7303cb8",
+   "seconds": 16.9030548,
+   "records": [
+    {
+     "id": "reading-original-basico-0-0",
+     "content_hash": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "reading-original-basico-1-0",
+     "content_hash": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "reading-original-basico-2-0",
+     "content_hash": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "reading-original-intermedio-5-0",
+     "content_hash": "75f7d5d4a5a9d6353275458e17c9a166111dc6b96bef361f3ca7beb2eea15357",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-0",
+     "content_hash": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-1",
+     "content_hash": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-2",
+     "content_hash": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-3",
+     "content_hash": "53bf8f3f27dbf7a9c47aa556c4bc4b83ae964ad5ef9c25cbb0a48b9557d16787",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    }
+   ],
+   "decision": "Observación H en proyección aislada. El log no sustituye el artefacto ausente ni adjudica H. Preservar el recibo local por separado. Retirado el disparador temporal. Revisar pistas C, PC de IP-02, PF, exclusividad y C09 antes de la admisión nativa."
+  }
  },
  "family_review": {
   "alternatives_justified_once_per_family": true,
