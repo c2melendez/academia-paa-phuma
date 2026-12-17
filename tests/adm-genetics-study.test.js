@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {geneticsStudyCandidates as items,reviewAlleleChoices} from '../data/geneticsStudyCandidates.js';
+import {geneticsStudyCandidates as items,reviewAlleleChoices,reviewABOChoices} from '../data/geneticsStudyCandidates.js';
 import {geneticsIndependentCandidates as reserved} from '../data/geneticsIndependentCandidates.js';
 import {BANK} from '../data/questionBank.js';
 import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
@@ -226,5 +226,39 @@ test('GE-02: private allele choices remove the fixed rank while preserving stimu
   }
   assert.throws(()=>checkGeneticsStudy({...q,prompt:q.prompt.replace(/alelo [A-Z] /,'alelo Z ')}));
   console.log('ADM_GE_ALLELES_REVIEW',q.id,digest(p),digest(q));
+ }
+});
+
+test('GE-04: private ABO review removes fixed numeric rank and checks each phenotype error',()=>{
+ const base=items.filter(q=>q.familyId==='genetica-estudio-abo-tipificacion');
+ const next=reviewABOChoices();
+ const digest=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+ const ranks=rows=>rows.reduce((bins,q)=>{
+  checkGeneticsStudy(q);
+  const [,aa,ai]=q.prompt.match(/(\d+) individuos IAIA, (\d+) IAi/).map(Number);
+  bins[q.options.filter(x=>Number(x)<aa+ai).length]++;
+  return bins;
+ },[0,0,0,0]);
+ assert.equal(next.length,10);
+ assert.deepEqual(ranks(base),[0,10,0,0]);
+ assert.deepEqual(ranks(next),[3,2,3,2]);
+ for(const [i,q] of next.entries()){
+  const p=base[i];
+  assert.equal(digest(p),priorHashes[p.id]);
+  assert.notEqual(digest(q),digest(p));
+  assert.deepEqual({...q,options:p.options,optionExplanations:p.optionExplanations},p);
+  const [,aa,ai,ab,oo]=q.prompt.match(/(\d+) individuos IAIA, (\d+) IAi, (\d+) IAIB y (\d+) ii/).map(Number);
+  assert.equal(+q.options[q.correct],aa+ai);
+  assert.equal(oo,2*aa+ai); // Same value, never offer both causes as separate choices.
+  const reasons=new Map([[aa,'Omitiste los heterocigotos'],[ai,'solo los IAi'],[ab,'únicamente a los IAIB'],[aa+ai+ab,'Incluiste el grupo AB'],[2*aa,'dos alelos por cada IAIA'],[2*aa+ai,'copias del alelo IA']]);
+  for(const [j,value] of q.options.entries()){
+   const msg=q.optionExplanations[j];
+   assert.ok(msg.endsWith(q.explanation));
+   if(j===q.correct)continue;
+   assert.ok(reasons.has(+value)&&msg.includes(reasons.get(+value)),q.id);
+   assert.throws(()=>checkGeneticsStudy({...q,correct:j}),/incorrect key/);
+  }
+  assert.throws(()=>checkGeneticsStudy({...q,prompt:q.prompt.replace('grupo A?','grupo AB?')}));
+  console.log('ADM_GE_ABO_REVIEW',q.id,digest(p),digest(q));
  }
 });

@@ -16,7 +16,7 @@ const frac=(n,d)=>{const gcd=(a,b)=>b?gcd(b,a%b):a,g=gcd(n,d);return d===g?Strin
 const cross=(a,b)=>[...a].flatMap(x=>[...b].map(y=>[x,y].sort().join('')));
 const fmt=x=>typeof x==='number'?String(x):x;
 // Keep wrong alternatives tied to specific miscalculations, not random offsets.
-function item(level,j,k,reviewAlleles=false){
+function item(level,j,k,reviewChoices=false){
  const u=allele[k],v=u.toLowerCase(),n=4*(k+3),h=2*(k+2);
  let prompt,key,wrong,why,objective='GE-02';
  const w=(x,r)=>[x,r];
@@ -25,7 +25,7 @@ function item(level,j,k,reviewAlleles=false){
  if(level==='basico'){
   if(j===0){const g=gen(u,k%3),N=12+4*k,prob=[1,.5,0][k%3];key=N*prob;prompt='En un modelo de segregación, un individuo '+g+' produce '+N+' gametos. ¿Cuántos se esperan con el alelo '+u+'?';wrong=prob===0?[w(N,'Contaste todos los gametos aunque el individuo no posee '+u+'.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:prob===1?[w(0,'Confundiste el alelo solicitado con el alternativo.'),w(N/2,'Supusiste heterocigosis.'),w(2*N,'Contaste dos alelos por gameto.')]:[w(N,'Supusiste que todos reciben '+u+'.'),w(0,'Ignoraste el alelo '+u+'.'),w(2*N,'Contaste dos alelos por gameto.')];why='Cada gameto recibe un alelo; '+g+' aporta '+u+' con probabilidad '+prob+'. Multiplica '+N+' por esa probabilidad.';}
   if(j===2){const a=k+2,b=k+4,c=2*k+8;key=2*a+b;prompt='En un grupo diploide hay '+a+' individuos '+gen(u,0)+', '+b+' '+gen(u,1)+' y '+c+' '+gen(u,2)+'. ¿Cuántas copias del alelo '+u+' hay en total?';wrong=[w(a+b,'Contaste individuos portadores, no copias.'),w(2*a,'Omitiste la copia de cada heterocigoto.'),w(2*(a+b+c),'Contaste todos los alelos de ambos tipos.')];
-   if(reviewAlleles){
+   if(reviewChoices){
     const [carriers,onlyHomo,bothTypes]=wrong;
     const onlyHetero=w(b,'Solo contaste la copia de cada heterocigoto. Faltan las dos copias que aporta cada '+gen(u,0)+'.');
     const doubleHetero=w(2*(a+b),'Asignaste dos copias a cada heterocigoto, aunque solo una coincide con el alelo pedido.');
@@ -41,7 +41,22 @@ function item(level,j,k,reviewAlleles=false){
    }
    why='Cada '+gen(u,0)+' aporta dos copias y cada '+gen(u,1)+' una: 2 × '+a+' + '+b+'.';}
   if(j===3){objective='GE-01';const alphabet='ACGT',a=Array.from({length:12},(_,i)=>alphabet[i===0?k%4:i===1?Math.floor(k/4):(i*i+k+i*k)%4]).join(''),positions=Array.from({length:1+k%5},(_,i)=>(k+2*i)%12),b=[...a].map((x,i)=>positions.includes(i)?alphabet[(alphabet.indexOf(x)+1)%4]:x).join('');key=positions.length;prompt='Dos fragmentos de ADN alineados, sin inserciones ni pérdidas, se leen '+a+' y '+b+'. ¿En cuántas posiciones difieren?';wrong=[w(key+1,'Contaste una posición adicional que no cambia.'),w(0,'Ignoraste las diferencias.'),w(12,'Contaste la longitud completa, no las diferencias.')];why='Compara posición por posición. Difieren en las posiciones '+positions.map(i=>i+1).sort((a,b)=>a-b).join(', ')+'.';}
-  if(j===4){objective='GE-04';const a=k+3,b=k+5,c=2*k+10,d=3*k+11;key=a+b;prompt='En el modelo ABO habitual, se registran '+a+' individuos IAIA, '+b+' IAi, '+c+' IAIB y '+d+' ii. ¿Cuántos tienen grupo A?';wrong=[w(a,'Omitiste los heterocigotos IAi.'),w(a+b+c,'Incluiste el grupo AB.'),w(d,'Contaste únicamente el grupo O.')];why='IAIA e IAi expresan grupo A; IAIB es AB e ii es O. Suma '+a+' + '+b+'.';}
+  if(j===4){objective='GE-04';const a=k+3,b=k+5,c=2*k+10,d=3*k+11;key=a+b;prompt='En el modelo ABO habitual, se registran '+a+' individuos IAIA, '+b+' IAi, '+c+' IAIB y '+d+' ii. ¿Cuántos tienen grupo A?';wrong=[w(a,'Omitiste los heterocigotos IAi.'),w(a+b+c,'Incluiste el grupo AB.'),w(d,'Contaste únicamente el grupo O.')];
+   if(reviewChoices){
+    const [onlyAA,includeAB]=wrong;
+    const onlyAi=w(b,'Contaste solo los IAi. También los IAIA tienen grupo A.');
+    const copiesAA=w(2*a,'Contaste dos alelos por cada IAIA y omitiste a los IAi. Se piden personas.');
+    const copiesA=w(2*a+b,'Ese valor coincide con las copias del alelo IA en el grupo A y también con el número de personas del grupo O. Cuenta una sola vez a cada persona del grupo A.');
+    const onlyAB=w(c,'Contaste únicamente a los IAIB. Su grupo es AB.');
+    wrong=[
+     [includeAB,onlyAB,copiesA], [onlyAi,copiesAA,onlyAA],
+     [onlyAB,onlyAA,copiesAA], [onlyAi,copiesA,includeAB],
+     [copiesAA,onlyAi,includeAB], [copiesA,onlyAB,includeAB],
+     [onlyAA,onlyAi,copiesAA], [copiesA,copiesAA,onlyAB],
+     [onlyAA,includeAB,onlyAi], [onlyAB,includeAB,copiesA]
+    ][k];
+   }
+   why='IAIA e IAi expresan grupo A; IAIB es AB e ii es O. Suma '+a+' + '+b+'.';}
  }else if(level==='intermedio'){
   if(j===0){const g1=gen(u,1),g2=gen(u,k%2?2:1),out=cross(g1,g2),target=gen(u,2),count=out.filter(x=>x===target).length;key=n*count/4;prompt='En un modelo de dominancia completa, se cruzan '+g1+' × '+g2+'. De '+n+' descendientes, ¿cuántos se esperan con '+'fenotipo recesivo'+'?';wrong=key===n/2?[w(n/4,'Usaste un cuarto en vez de la proporción del cruce.'),w(3*n/4,'Usaste tres cuartos sin contar las casillas pertinentes.'),w(n,'Supusiste que todos cumplen la condición.')]:[w(n/2,'Contaste dos de las cuatro combinaciones.'),w(3*n/4,'Contaste el complemento.'),w(n,'Supusiste que todos cumplen la condición.')];why='Los cuatro resultados equiprobables son '+out.join(', ')+'. '+count+' de cuatro corresponden a '+target+'; aplica esa fracción a '+n+'.';}
   if(j===2){const g1=gen(u,1),g2=gen(u,k%2?0:2);key=n/2;prompt='En una especie hipotética con codominancia, '+gen(u,0)+' expresa solo el rasgo P, '+gen(u,1)+' expresa P y Q, y '+gen(u,2)+' expresa solo Q. Se cruzan '+g1+' × '+g2+'. ¿Cuántos de '+n+' descendientes se esperan con ambos rasgos?';wrong=[w(n/4,'Usaste la probabilidad de un homocigoto en otro cruce.'),w(0,'Ignoraste que ambos alelos pueden reunirse.'),w(n,'Supusiste que todos serán heterocigotos.')];why='El heterocigoto aporta cada alelo en la mitad de sus gametos y el homocigoto aporta uno solo; dos casillas de cuatro son '+gen(u,1)+'.';}
@@ -64,3 +79,4 @@ export const geneticsStudyCandidates=levels.flatMap(l=>families[levels.indexOf(l
 
 // Private comparison only. Keep the 150 historical payloads untouched.
 export const reviewAlleleChoices=()=>Array.from({length:10},(_,k)=>item('basico',2,k,true));
+export const reviewABOChoices=()=>Array.from({length:10},(_,k)=>item('basico',4,k,true));
