@@ -155,3 +155,22 @@ test('STEM-11: continue all writer heads without starting a second moment',()=>{
  assert.equal(cursor.remaining_native_ids,11);
  assert.throws(()=>currentContinuityCursor(plan,81));
 });
+
+test('STEM-15: missing active time cannot silently select an older baseline',()=>{
+ const row=(window_id,net_semantic_pass=10,active_seconds=3600)=>({
+  window_id,comparison_scope:'cell/reviewed',net_semantic_pass,active_seconds,integrated:0,published:0});
+ const windows=[row('a'),row('b'),row('c'),row('d',2,null)];
+ const check=current=>productivityReview({windows,current});
+ const gap=check(row('e',1));
+ assert.equal(gap.prior_positive_median,null);
+ assert.equal(gap.below_70_percent,null);
+ assert.equal(gap.rate_action,'MEASURE_AND_CONTINUE');
+ assert.equal(gap.intervention_required,false);
+ assert.equal(check({...row('e',1),revoked:1}).intervention_required,true);
+ windows.push(row('e',0,null));
+ assert.equal(check(row('f',0)).intervention_required,true);
+ windows.push(row('f'),row('g'),row('h'));
+ assert.equal(check(row('i',6)).rate_action,'DIAGNOSE');
+ assert.equal(check(row('i',7)).rate_action,'CONTINUE');
+ assert.equal(check(row('i',7,null)).rate_action,'MEASURE_AND_CONTINUE');
+});
