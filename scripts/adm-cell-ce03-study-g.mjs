@@ -286,6 +286,13 @@ if (mode === '--export-play') {
    r=>r.profiles[0].report.uni=[]]){
    const altered=structuredClone(route);mutate(altered);assert.throws(()=>profiles(altered));
   }
+  assert.deepEqual(observed.map(p=>p.same_component),[true,false]);
+  assert.ok(observed.every(p=>p.status==='REVIEW'&&!p.same_plan&&p.new_pass===0));
+  assert.throws(()=>tracePlayProfiles(route,p=>p==='src/routes/index.tsx'?'':read('play-current/'+p)),/dispatch drift/);
+  const stale=structuredClone(route);
+  stale.checkout='5566cdf1a7d753e06b17ffa113208b034b092af0';
+  for(const profile of stale.profiles)profile.checkout=stale.checkout;
+  assert.throws(()=>profiles(stale),/validator revision drift/);
   report.play_profiles=observed;
   console.log('ADM_PLAY_PROFILE_TRACE '+JSON.stringify(observed));
   report.current_route=coverage;

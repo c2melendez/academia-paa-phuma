@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 5566cdf1a7d753e06b17ffa113208b034b092af0
+          ref: 39f4a460e458db7f69f01e79c4c3e07f423d3115
           path: play-current
           persist-credentials: false
       - name: Rastrear fundamentos, transferencia y variantes de la ruta vigente

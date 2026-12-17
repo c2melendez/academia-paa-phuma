@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-assert.equal(checkout,'5566cdf1a7d753e06b17ffa113208b034b092af0');
+assert.equal(checkout,'39f4a460e458db7f69f01e79c4c3e07f423d3115');
 const pins={
  'src/lib/rdg/cell-review-r2.ts':'e8c43f469477fcd46dc413fe254d659258607aaa58d101c461bb3739641ada00',
  'src/lib/rdg/cell-review-r3.ts':'e50617eaa09092b7c13a463252be2ca36b688bf120dad7a2dcadf1105f1b5785',
