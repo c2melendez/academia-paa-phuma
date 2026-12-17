@@ -63,9 +63,33 @@ export function traceCellRoute({route,play,rows}){
 
 // Read-only projection verified against the live provider by Play's native index test.
 // No import of executable code, route contents, item identities or decisions.
-const providerRevision='1ffd8434270ce96da39cb43e1ea6b0a8a5e88699';
-const providerDigest='9ac1209dc07f87f99a152b62a177318aec88708c895947c0a772a7bd731c9b52';
-export async function observePlayCellProvider(request=fetch){
+const providerRevision='ff65703066e2679291258b9b87b91b0027fa0597';
+const providerDigest='0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b';
+// Local join only. Keep native admission, historical R4 and live UI checks separate.
+export function matchCellProvider(provider,records){
+ const {version,plan_sha256,coverage,objectives,families,feedback,mapping,checks}=provider;
+ assert.equal(version,2);
+ assert.equal(plan_sha256,'654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa');
+ assert.equal(objectives,Object.keys(links).length);
+ assert.deepEqual(sorted(mapping.map(m=>m.objective)),Object.keys(links));
+ assert.equal(coverage.length,modes.length*levels.length);
+ for(const mode of modes)assert.deepEqual(coverage.filter(c=>c[0]===mode).map(c=>c.slice(1)),
+  [['principiante',30],['intermedio',50],['avanzado',70]]);
+ assert.equal(feedback,coverage.reduce((sum,c)=>sum+c[2],0));
+ assert.deepEqual(checks,{quiz_options:600,construction_choices:1200,classification_statements:450});
+ assert.equal(records.length,150);
+ assert.equal(new Set(records.map(r=>r.id)).size,records.length);
+ const byObjective=mapping.map(({objective,guided,transfer})=>{
+  const rows=records.filter(r=>r.objective===objective);
+  assert.ok(Number.isSafeInteger(transfer)&&transfer>0&&levels.every(l=>rows.some(r=>r.level===l)),'incomplete objective');
+  assert.ok(rows.every(r=>Array.isArray(r.repasoBridge)&&r.repasoBridge.some(id=>guided.includes(id))),'orphan bridge');
+  return {objective,matched:rows.length};
+ });
+ assert.equal(byObjective.reduce((n,r)=>n+r.matched,0),records.length);
+ return {plan_sha256,modes:modes.length,objectives,families,feedback,checks,byObjective,
+  matched:records.length,scope:'CELL_STUDY_GUIDED_LINKS_ONLY',c09_authorized:false};
+}
+export async function observePlayCellProvider(request=fetch,records){
  const source='https://raw.githubusercontent.com/c2melendez/desafio-gramatical/'+providerRevision+'/qa/stem/cell-provider.json';
  const observation={repository:'c2melendez/desafio-gramatical',checkout:providerRevision,
   authority:'CAPABILITY_OBSERVATION_ONLY',publication_authorized:false,new_pass:0};
@@ -75,12 +99,7 @@ export async function observePlayCellProvider(request=fetch){
   const bytes=await response.text();
   if(createHash('sha256').update(bytes).digest('hex')!==providerDigest)
    return {...observation,status:'REVIEW',reason:'DIGEST_MISMATCH'};
-  const {version,plan_sha256,coverage,objectives,families,feedback}=JSON.parse(bytes);
-  assert.equal(version,1);assert.equal(objectives,Object.keys(links).length);
-  assert.equal(coverage.length,modes.length*levels.length);
-  for(const mode of modes)assert.deepEqual(coverage.filter(c=>c[0]===mode).map(c=>c[2]),[30,50,70]);
-  assert.equal(feedback,coverage.reduce((sum,c)=>sum+c[2],0));
-  return {...observation,status:'OBSERVED',digest:providerDigest,plan_sha256,
-   modes:modes.length,objectives,families,feedback};
+  const match=matchCellProvider(JSON.parse(bytes),records);
+  return {...observation,status:'OBSERVED',digest:providerDigest,...match};
  }catch{return {...observation,status:'REVIEW',reason:'PROVIDER_UNAVAILABLE_OR_INCOMPATIBLE'};}
 }

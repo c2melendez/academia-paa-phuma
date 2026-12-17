@@ -545,3 +545,21 @@ test('Cell current cohort: prioritize all 143 G decisions using native bilateral
  for(const r of records)console.log('ADM_CELL_COHORT_G_ID '+JSON.stringify(r));
  console.log('ADM_CELL_COHORT_G_SUMMARY '+JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),reference_checkout:exp.checkout,r4_support:support.authority,r4_support_checkout:support.checkout,ids:records.length,comparisons:records.reduce((n,r)=>n+r.compared,0),individual_play_peers:450,counts,new_pass:0,c09:'REVIEW'}));
 });
+
+test('STEM-07: even complete totals cannot hide a broken guided link or transfer',async()=>{
+ const {matchCellProvider}=await import('../qa/certification/cell-current-parity.mjs');
+ const mapping=[1,2,3,4].map(i=>({objective:'CE-0'+i,guided:['fixture-'+i],transfer:1}));
+ const coverage=['clasificar','quiz','construir'].flatMap(mode=>[['principiante',30],['intermedio',50],['avanzado',70]].map(pair=>[mode,...pair]));
+ const provider={version:2,plan_sha256:'654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa',
+  objectives:4,feedback:450,mapping,coverage,checks:{quiz_options:600,construction_choices:1200,classification_statements:450}};
+ const records=Array.from({length:150},(_,i)=>({id:'fixture-'+i,level:['basico','intermedio','avanzado'][i%3],
+  objective:mapping[i%4].objective,repasoBridge:mapping[i%4].guided}));
+ const result=matchCellProvider(provider,records);
+ assert.equal(result.matched,150);assert.equal(result.c09_authorized,false);
+ for(const change of [r=>r[0].repasoBridge=['unknown'],r=>r[0].id=r[1].id,r=>r[0].objective='other']){
+  const copy=structuredClone(records);change(copy);
+  assert.throws(()=>matchCellProvider(provider,copy));
+ }
+ const incomplete=structuredClone(provider);incomplete.mapping[0].transfer=0;
+ assert.throws(()=>matchCellProvider(incomplete,records),/incomplete objective/);
+});

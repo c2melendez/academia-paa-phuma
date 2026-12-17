@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const require=(ok,msg)=>{if(!ok)throw Error(msg);};
 /** Projection of the current bank, not a certification ledger or approved target.
  * Keep overlapping diagnostic signals separate and use unique IDs per stratum.
@@ -61,4 +63,23 @@ export function productivityReview({windows=[],current=null}={}){
   ci_green:observed.ci_green,candidates_included_in_pass:false,ci_green_included_in_pass:false,
   windows_observed:sequence.length,consecutive_windows_without_advance:trailing,status,
   intervention_required:status==='INTERVENTION_REQUIRED',new_pass:0};
+}
+
+// Consume a reviewed pace.py result only while both the fixed cohort and
+// accepted identities match. Re-reading it never creates another window.
+export function cellPaceAction(cell,proof){
+ const review={action:'MEASURE',scope:'NATURALES-01/SIM',published:null,eligible_to_published:null,
+  authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
+ if(!proof||hash(proof)!=='b7777c832860913903e9ac38a3e5da6dd85df5b1122b97454ac73e337e2f3acb'||
+    cell?.authority!=='NATIVE_CELL_PARTIAL_BUILD_OBSERVATION_NO_PASS'||
+    !Array.isArray(cell.records)||!Array.isArray(cell.held_ids))return review;
+ const cohort=[...cell.records.map(r=>r.id),...cell.held_ids].sort();
+ const accepted=cell.records.map(r=>[r.id,r.content_hash,r.reviewed_content_hash,r.criteria_revision]).sort();
+ if(hash(cohort)!==proof.cohort_sha256||hash(accepted)!==proof.receipts.at(-1).accepted_sha256||
+    cell.records.some(r=>r.semantic_status!=='PASS_SEMANTIC'||r.oracle_status!=='VERIFIED'||r.bank_role!=='simulacro'))return review;
+ const d=proof.diagnosis;
+ return {...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
+  historical_through:d.after_sha,net_semantic_pass:d.net,revoked:d.revoked,
+  integrated:d.accepted_count,denominator:d.denominator,active_hours:null,wall_hours:d.wall_hours,
+  next:'RECOVER_HELD_IDENTITIES_AND_PAGES_RECEIPTS',held_ids:[...cell.held_ids].sort()};
 }

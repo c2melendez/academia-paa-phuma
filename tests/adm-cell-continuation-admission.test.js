@@ -1,3 +1,4 @@
+import {cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,6 +10,17 @@ test('three exact E1-observed reserved dossiers enter native admission; historic
  assert.equal(old.admissions.length,33);assert.equal(p.records.length,3);assert.equal(p.remaining.length,6);assert.ok(p.records.every(r=>r.publication_pending&&r.semantic_status==='REVIEW'));
  const CONTRACT=JSON.parse(readFileSync('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json','utf8')),build={CONTRACT,EXCLUSIVE_BANK:[...old.bank,...p.bank],EXCLUSIVE_ADMISSIONS:[...old.admissions,...reconcileCellContinuationE1(p)]};
  const report=observeCurrentCellPublication(build,old);assert.equal(report.inventory,36);assert.equal(report.cell_semantic_pass,12);assert.equal(report.cell_pending,0);assert.equal(report.new_pass,0);
+ const proof=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_sim_pace;
+ const sac=cellPaceAction(report,proof);
+ assert.equal(sac.action,'DIAGNOSE');assert.equal(sac.held_ids.length,6);
+ assert.equal(sac.net_semantic_pass,0);assert.equal(sac.published,null);
+ assert.equal(sac.eligible_to_published,null);assert.equal(sac.windows_observed,2);
+ assert.deepEqual(cellPaceAction(report,proof),sac);
+ assert.equal(cellPaceAction(report,{...proof,receipts:[]}).action,'MEASURE');
+ for(const change of [r=>r.held_ids.pop(),r=>r.records[0].oracle_status='UNKNOWN',r=>r.records[0].content_hash='0'.repeat(64)]){
+  const altered=structuredClone(report);change(altered);
+  assert.equal(cellPaceAction(altered,proof).action,'MEASURE');
+ }
  assert.throws(()=>observeCurrentCellPublication({...build,EXCLUSIVE_ADMISSIONS:[...old.admissions,p.records[0]]},old));
  const r=JSON.parse(readFileSync('qa/certification/evidence/ADM-NATURALES-01-simulacro-R250-continuation.json','utf8'));r.records[0].content_hash='0'.repeat(64);assert.throws(()=>prepareCellContinuation({historical:old,receipt:r}));
 });

@@ -29,7 +29,32 @@
     "pages_run": 49824100785,
     "pages_build_job": 153514221508,
     "pages_deploy_job": 153521522589,
-    "revision_docente": "5771f2b497352605dc75e086fb2f85b9bf0a124c"
+    "revision_docente": "5771f2b497352605dc75e086fb2f85b9bf0a124c",
+    "transversal_observation": {
+      "run": 50021667543,
+      "job": 154196428089,
+      "artifact": 17101011918,
+      "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+      "states": {
+        "STEM-01": "IMPLEMENTADO — VIGENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "IMPLEMENTADO — VIGENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL"
+      },
+      "authority": "HISTORICAL_OBSERVATION_ONLY"
+    },
+    "writer_source": {
+      "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+      "run": 50010041508,
+      "job": 154157105361,
+      "artifact": 17096566059,
+      "digest": "sha256:166ce39a056b92c250f05082fc0b66530f84d9aebe83b0f890f75a7e62d10c46",
+      "production_batches_sha256": "7b5ed68f20dd0b7270c7f154106d50e67ab37bff656dffeb833a9252231a7235"
+    }
   },
   "cells": [
     {
@@ -96,13 +121,17 @@
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
       "gap": "No loss of the seven stages; current syntax execution is one over 369 files. Coordinator audit was not rerun in this window; baseline artifact availability was not rechecked.",
-      "next_action": "Run the coordinator audit when authorized; preserve all seven stages and the shared syntax receipt.",
+      "next_action": "Preserve all seven stages, one syntax execution. Coordinator PR #326 audit 17100895789 revalidated SIM M0 at b324605.",
       "receipts": {
         "historical_m0_receipt": 16787591734,
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
-        "current_pages_run": 49809055567
+        "current_pages_run": 49809055567,
+        "recovered_run": 49969171776,
+        "recovered_job": 154022894373,
+        "recovered_artifact": 17078665914,
+        "recovered_sha": "66c6872e8da533be647f3084f0a603618bf62d69"
       }
     },
     {
@@ -137,8 +166,8 @@
       "evidence": "E1 2026-12-17. Merged in-memory exclusion (#298/#299) green on main b3246050: CI run 50010041508 job 154157105361, 439 pass 0 fail 5 skip. Cross-process CAS (#300, head 9497154b): real Git remote race between two OS processes gives exactly 1 CLAIMED / 1 CAS_REJECTED, owner preserved on re-read, disjoint claim stacks on winner, stale observation rejected by non-force push, forged state and unsafe paths fail closed. PR CI run 50020039275 validate job 154190872602 success, 445 tests, 440 pass, 0 fail, 5 skip. Twin of Play #474.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native PAA writer calls casClaimWriter yet. Not run between two GitHub runners.",
-      "next_action": "Adopt casClaimWriter in the first native writer that opens a shared continuity attempt, then verify CAS on main CI.",
+      "gap": "Native report exceeded the default git child-process read buffer (ENOBUFS). Test isolated Git only. No product leases are claimed on GitHub. Full reports stay local.",
+      "next_action": "Read the shared attempt in native baseline. Claim only on explicit demand with exact report checkout, frozen batches and expected branch head. Recover any divergent history before writing.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
@@ -147,7 +176,13 @@
         "cas_pr": 300,
         "cas_pr_head": "9497154bcc33dfb2fba1ef212a6fdda0cf6cf70a",
         "cas_pr_ci_run": 50020039275,
-        "cas_pr_ci_job": 154190872602
+        "cas_pr_ci_job": 154190872602,
+        "merge": "ceab384db877ecc855e63c491eb4bda4eb04b0d5",
+        "final_pr_head": "3c26a98af2216e4311f546314a26ce03d0adbd1b",
+        "final_pr_checkout": "9fcbc9459f43bd2cdb80099d320e1174e9219150",
+        "final_pr_run": 50022738014,
+        "final_pr_job": 154200086212,
+        "final_pr_artifact": 17100074815
       }
     },
     {
@@ -157,12 +192,20 @@
       "evidence": "Previous scope only. tests/stem-policy-sentinel-provenance.test.js covers reused detector positive/negative cases. Investigated scripts/adm-cell-r246-play-export.mjs, scripts/adm-cell-focused-screen.mjs, qa/certification/cell-current-parity.mjs and qa/certification/cell-c09-adjudication.mjs: they copy a script into a pinned Play checkout (6971ec44.../5566cdf1...), import real Play providers (scienceCE01FullCandidatePool, cellR177Quiz, cellR177Construction, mathM3LivePool) and emit fingerprints only for historical Cell bilateral evidence; they are not a routine stable cross-repo provider contract and current pins are historical. No wired PAA consumption of Play shared route/validator for quiz/classification/construction/feedback exists; SharedReview candidate remains limited to textual overlap with unresolved pedagogical/oracle limits (qa/stem/STEM-07.md).",
       "estado_legacy": "EN_VALIDACION",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Cell metadata only. Owner-authorized public aggregate, no third-party code redistribution or license grant. Full shared engine portability and other families unverified. No bilateral closure.",
-      "next_action": "Check exact Play provider digest and PAA consumption against native CI and retained C09. Keep raw items, keys and decisions local.",
+      "gap": "Cell guided links only. No engine import, code licensing, student decisions, C09 or semantic transfer. Full runtime coverage and classification feedback remain unverified.",
+      "next_action": "Recover STEM_CELL_PROVIDER from integrated PAA M0. Revalidate the pinned Play plan and bridge links on provider change.",
       "receipts": {
         "current_ci_run": 49822018770,
         "current_ci_job": 153506686180,
-        "current_pages_run": 49824100785
+        "current_pages_run": 49824100785,
+        "play_provider": "ff65703066e2679291258b9b87b91b0027fa0597",
+        "provider_sha256": "0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b",
+        "play_pr_run": 50021585672,
+        "play_pr_job": 154196324633,
+        "play_queue": 17099948662,
+        "play_main_run": 50022952894,
+        "play_main_job": 154200968184,
+        "play_main_queue": 17100432341
       }
     },
     {
@@ -172,14 +215,96 @@
       "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: net/integrated/published separated; candidates and green CI never add; two windows without advance require INTERVENTION_REQUIRED. Baseline real exit 0 reported productivity MEASURE. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Both native observations previously emitted literal zeros. Integrated or published counts masked zero net gain. Missing comparable windows remain unknown. No time saving measured.",
-      "next_action": "Supply comparable native productivity_observations, measure eligible cohort conversion and review SAC intervention.",
+      "gap": "Two comparable intervals with no net movement. Historical Render receipts cannot establish current Pages conversion. Active time, queue cost and other cohorts remain unknown.",
+      "next_action": "DIAGNOSE the six held identities via native continuity. Recover exact Pages receipts separately. Never reopen M1 for a wait.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
-        "current_pages_run": 49809055567
+        "current_pages_run": 49809055567,
+        "cell_sim_pace": {
+          "cohort_sha256": "d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4",
+          "receipts": [
+            {
+              "checkout": "5771f2b497352605dc75e086fb2f85b9bf0a124c",
+              "observed_m0": "2026-12-16T14:45:29.121Z",
+              "run": 49822018770,
+              "job": 153506686180,
+              "artifact": 17012826874,
+              "digest": "sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b",
+              "accepted_sha256": "05e92d27f9c82622fb6c70c3c08a334257779c50e9d0de8df9fa8b1efc8eb90f"
+            },
+            {
+              "checkout": "66c6872e8da533be647f3084f0a603618bf62d69",
+              "observed_m0": "2026-12-17T03:44:04.062Z",
+              "run": 49969171776,
+              "job": 154022894373,
+              "artifact": 17078665914,
+              "digest": "sha256:b8334f1ce730e8b4a2eb06fa4a28b5f962f33c96d245ac35c921ae7986cabb92",
+              "accepted_sha256": "05e92d27f9c82622fb6c70c3c08a334257779c50e9d0de8df9fa8b1efc8eb90f"
+            },
+            {
+              "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+              "observed_m0": "2026-12-17T08:34:20.644Z",
+              "run": 50010041508,
+              "job": 154157105361,
+              "artifact": 17096566059,
+              "digest": "sha256:166ce39a056b92c250f05082fc0b66530f84d9aebe83b0f890f75a7e62d10c46",
+              "accepted_sha256": "05e92d27f9c82622fb6c70c3c08a334257779c50e9d0de8df9fa8b1efc8eb90f"
+            }
+          ],
+          "diagnosis": {
+            "line": "ADM",
+            "scope": "NATURALES-01/SIM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "PASS_SEMANTIC",
+            "cohort_sha256": "d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4",
+            "denominator": 18,
+            "before_sha": "66c6872e8da533be647f3084f0a603618bf62d69",
+            "after_sha": "b32460503c796ea9c836983b6e6efa674175ad6f",
+            "start": "2026-12-17T03:44:04.062Z",
+            "end": "2026-12-17T08:34:20.644Z",
+            "evidence_ref": "17078665914 -> 17096566059",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.6666666666666666,
+            "wall_hours": 4.837939444444444,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [
+              "STALLED"
+            ],
+            "decision": "DIAGNOSE",
+            "comparable_windows": 2,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 12,
+            "remaining_in_cohort": 6
+          }
+        }
       }
     }
-  ]
+  ],
+  "continuity_attempt": {
+    "authority": "CONTINUITY_ATTEMPT_ONLY_NO_PASS",
+    "repository": "c2melendez/academia-paa-phuma",
+    "scope": "ADM-PAA-BANK",
+    "attempt": 1,
+    "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+    "branch": "main",
+    "moments": [],
+    "writers": {},
+    "version": 1,
+    "history": [
+      {
+        "event": "OBSERVED",
+        "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+        "branch": "main",
+        "attempt": 1,
+        "restarted": false
+      }
+    ]
+  }
 }

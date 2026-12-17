@@ -138,7 +138,7 @@ export function createCellCohortReader(){
  const canonical=projectCellReservedCompositionEvidence();
  const successors=projectCellTransferSuccessors({projection:canonical});
  const successorHashes=new Map(successors.changes.map(q=>[q.id,q.content_hash]));
- return function readCohort({projection=successors,includeDossier=false}={}){
+ return function readCohort({projection=successors,includeDossier=false,includeBridge=false}={}){
  const by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  let changed=0;
@@ -161,7 +161,7 @@ export function createCellCohortReader(){
  const records=projection.rows.filter(q=>q.bankRole==='estudio').map(q=>{
   const content_hash=digest(q),h=historical.get(q.id),a=admitted.get(q.id),p=partial.get(q.id)??(q.id.endsWith('intermedio-004')?recoverCompositionAF(q):null);
   assert.ok(h?.afh_observed);
-  const record={id:q.id,content_hash,level:q.level,objective:q.objective,family:q.familyId,semantic_status:'REVIEW',new_pass:0};
+  const record={...(includeBridge?{repasoBridge:[...q.repasoBridge]}:{}),id:q.id,content_hash,level:q.level,objective:q.objective,family:q.familyId,semantic_status:'REVIEW',new_pass:0};
   if(a?.reviewed_content_hash===content_hash){
    assert.equal(a.oracle_status,'VERIFIED');
    const publication = publicationFor(record);
