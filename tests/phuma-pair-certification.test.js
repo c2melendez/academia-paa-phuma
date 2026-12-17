@@ -113,3 +113,36 @@ test('R83: twelve original successors of cosmetic aliases with independently rev
  assert.ok(Object.keys(expected).every(id=>!collisions.has(id)));
  console.log('R83_SPANISH_REPAIR '+JSON.stringify({changed:Object.keys(expected).length,local_exact_collision_ids:Object.keys(expected).filter(id=>collisions.has(id)).length,semantic_pass:0}));
 });
+
+import {productivityReview} from '../qa/certification/macro-coverage.mjs';
+import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
+import {buildBatches} from '../qa/certification/production-batches.mjs';
+
+test('STEM-15: compare three positive windows, never count CI or duplicate time',()=>{
+ const row=(window_id,n)=>({window_id,comparison_scope:'cell/one-bank/reviewed',net_semantic_pass:n,
+  active_seconds:1800,integrated:0,published:0,ci_green:50});
+ const windows=[row('a',10),row('b',12),row('c',9)];
+ const report=productivityReview({windows,current:row('d',6)});
+ assert.equal(report.net_pass_per_active_hour,12);
+ assert.equal(report.prior_positive_median,20);
+ assert.equal(report.intervention_required,true);
+ assert.equal(productivityReview({windows,current:row('d',7)}).intervention_required,false);
+ for(const current of [row('a',3),{...row('d',3),comparison_scope:'other'},{...row('d',3),active_seconds:0}])
+  assert.throws(()=>productivityReview({windows,current}),/Invalid productivity/);
+});
+
+test('STEM-11: continue all writer heads without starting a second moment',()=>{
+ const tasks=Array.from({length:11},(_,i)=>({id:'id'+i,hash:'a'.repeat(64),scope:'s'+(i%3),
+  family:'one',stage:'COMPLETE_CRITERIA',criteria:['B']}));
+ const plan=buildBatches(tasks,3),cursor=currentContinuityCursor(plan,2);
+ const recovered=cursor.same_attempt_recovery.flatMap(g=>{
+  const batch=plan.batches[g.batch_index];
+  assert.ok(plan.adm_operational.first_wave.includes(batch));
+  assert.ok(g.remaining_ids.every(id=>batch.items.some(item=>item.id===id)));
+  return g.remaining_ids;
+ });
+ const ids=[...cursor.ids,...recovered];
+ assert.equal(ids.length,9);assert.equal(new Set(ids).size,9);
+ assert.equal(cursor.remaining_native_ids,11);
+ assert.throws(()=>currentContinuityCursor(plan,81));
+});
