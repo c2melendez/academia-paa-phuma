@@ -1,3 +1,4 @@
+import {digest} from './incremental-index.mjs';
 import {createHash} from "node:crypto";
 const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const require=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -67,7 +68,7 @@ export function productivityReview({windows=[],current=null}={}){
 
 // Consume a reviewed pace.py result only while both the fixed cohort and
 // accepted identities match. Re-reading it never creates another window.
-export function cellPaceAction(cell,proof){
+export function cellPaceAction(cell,proof,pages,receipt){
  const review={action:'MEASURE',scope:'NATURALES-01/SIM',published:null,eligible_to_published:null,
   authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
  if(!proof||hash(proof)!=='b7777c832860913903e9ac38a3e5da6dd85df5b1122b97454ac73e337e2f3acb'||
@@ -78,8 +79,22 @@ export function cellPaceAction(cell,proof){
  if(hash(cohort)!==proof.cohort_sha256||hash(accepted)!==proof.receipts.at(-1).accepted_sha256||
     cell.records.some(r=>r.semantic_status!=='PASS_SEMANTIC'||r.oracle_status!=='VERIFIED'||r.bank_role!=='simulacro'))return review;
  const d=proof.diagnosis;
- return {...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
+ const partial={...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
   historical_through:d.after_sha,net_semantic_pass:d.net,revoked:d.revoked,
   integrated:d.accepted_count,denominator:d.denominator,active_hours:null,wall_hours:d.wall_hours,
-  next:'RECOVER_HELD_IDENTITIES_AND_PAGES_RECEIPTS',held_ids:[...cell.held_ids].sort()};
+  next:'RECONCILE_PARTIAL_BUILD_WITH_PAGES',partial_build_held_ids:[...cell.held_ids].sort()};
+ // The native Pages publisher adds the adjudicated successors AFTER M0.
+ // Never enqueue the six again or count the join as six new semantic gains.
+ if(!pages||digest(pages)!=='02b08609e63f7e0bc19a8a0fa01b8876d29fd2e2be8f5a6152141a573c1fd6b5'||
+    !receipt||digest(receipt)!==pages.proof_sha256||pages.checkout!==d.after_sha)return partial;
+ const published=receipt.rows.filter(r=>r.bank_role==='simulacro');
+ const pairs=published.map(r=>[r.id,r.content_hash]).sort();
+ if(digest(pairs)!==pages.published_sha256||hash(pairs.map(r=>r[0]))!==proof.cohort_sha256||
+    !cell.records.every(r=>published.some(q=>q.id===r.id&&q.content_hash===r.content_hash&&
+      q.reviewed_content_hash===r.reviewed_content_hash)))return partial;
+ return {...review,action:'REVIEW_CURRENT_PAGES',next:'PRESERVE_HISTORICAL_PAGES_OBSERVATION',
+  partial_build:partial,observed_checkout:pages.checkout,windows_observed:d.comparable_windows,
+  integrated:published.length,published:published.length,eligible:published.length,eligible_to_published:1,
+  denominator:d.denominator,net_semantic_pass:null,live_verified_now:false,active_hours:null};
+
 }

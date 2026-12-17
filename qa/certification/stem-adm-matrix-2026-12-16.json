@@ -215,8 +215,8 @@
       "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: net/integrated/published separated; candidates and green CI never add; two windows without advance require INTERVENTION_REQUIRED. Baseline real exit 0 reported productivity MEASURE. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Two comparable intervals with no net movement. Historical Render receipts cannot establish current Pages conversion. Active time, queue cost and other cohorts remain unknown.",
-      "next_action": "DIAGNOSE the six held identities via native continuity. Recover exact Pages receipts separately. Never reopen M1 for a wait.",
+      "gap": "M0 saw only the partial build (12/18) in both windows. At b324605, deployed Pages contained all 18 exact admissions. Preserve the diagnosis for M0 only. Active hours, causal savings and current deployment are not inferred.",
+      "next_action": "Review the next exact Pages cut independently. Do not requeue already published identities from an earlier build stage. Re-measure if the cohort or receipt changes.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
@@ -283,6 +283,23 @@
             "accepted_count": 12,
             "remaining_in_cohort": 6
           }
+        },
+        "cell_pages": {
+          "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+          "ci": 50010041508,
+          "validate": 154157105361,
+          "browser": 154157104842,
+          "pages": 50011676631,
+          "build": 154162585307,
+          "deploy": 154168351992,
+          "artifact": 17095269662,
+          "digest": "sha256:c94bdb5d08101bbac5c0817f5ddf9f641b493f6318b275684976a8b789691ff3",
+          "study_sha256": "8fa327fe8cb5530ae28b416313f889158f842ec53c76198255a2004f5211c761",
+          "exam_sha256": "803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d",
+          "proof_sha256": "47094d2c1a0a59b43607b019ff9874b93d144779e000d39978e3be5f3d10b01b",
+          "published_sha256": "e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db",
+          "prior_admissions": 12,
+          "admitted_successors": 6
         }
       }
     }
