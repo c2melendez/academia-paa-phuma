@@ -459,6 +459,17 @@ export function reviewCellReservedFocus(projection=projectCellStudyReservedRepai
 export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReservedRepairs(),reader=read}={}){
  for(const [p,h] of Object.entries(pins)){
   let bytes=reader(p);
+  // Reconstruct the prior reader only for the exact #308 adaptation.
+  // Pin the newly imported helper as well. The execution check still
+  // reads the actual CI file and rejects any unreviewed successor.
+  if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='4e3f7c2e334849e7d6018738473f524aff61a1a0'){
+   assert.equal(blob(reader('qa/certification/cell-publication-e1.mjs')),
+    '6c1dae514649cb43ecbe5e42e4ffdd733e3e14a9','stale R243 workflow reader');
+   bytes=Buffer.from(bytes.toString()
+    .replace("import {assertCellWorkflow} from './cell-publication-e1.mjs';\n",'')
+    .replace("assertCellWorkflow(reader('.github/workflows/deploy.yml'));",
+     "assert.equal(blob(reader('.github/workflows/deploy.yml')),'a88e26c0668275d9a0fbb120ab878931a62dfc9f');"));
+  }
   // Verify historical bytes by reversing exactly the two opt-in additions.
   if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='34ed8be28ed02086edc3dc0fc567e3280863690c'){
    bytes=Buffer.from(bytes.toString().replace('includeDossier=false,','')

@@ -251,7 +251,7 @@ if (mode === '--export-play') {
    paths:examEvidence.summary.paths,hits:examDelta.hits.length,comparisons:examDelta.comparisons,new_pass:0}));
   console.log('ADM_CELL_FINAL_STUDY '+JSON.stringify({counts:reconciled.counts,comparisons:changes.comparisons,
    hits:changes.hits.length,sessions:reconciled.sessions.length,new_pass:0,publication_authorized:false}));
-  const {traceCellRoute}=await import('../qa/certification/cell-current-parity.mjs');
+  const {traceCellRoute,tracePlayProfiles}=await import('../qa/certification/cell-current-parity.mjs');
   const route=JSON.parse(read('reports/adm-current-cell-route.json'));
   const liveUI=read('play-current/src/components/review/CellReviewR4.tsx');
   const originalUI=read('play-reference/src/components/review/CellReviewR4.tsx');
@@ -273,6 +273,15 @@ if (mode === '--export-play') {
   assert.throws(()=>traceCellRoute({route:missing,play,rows:combined}),/route drift/);
   const orphan=structuredClone(combined);orphan[0].repasoBridge=['unknown'];
   assert.throws(()=>traceCellRoute({route,play,rows:orphan}),/orphan assessment/);
+  const profiles=r=>tracePlayProfiles(r,p=>read('play-current/'+p));
+  const observed=profiles(route);
+  for(const mutate of [r=>delete r.profiles,r=>r.profiles.reverse(),
+   r=>r.profiles[0].checkout='0'.repeat(40),r=>r.profiles[0].report.sha256='0'.repeat(64),
+   r=>r.profiles[0].report.uni=[]]){
+   const altered=structuredClone(route);mutate(altered);assert.throws(()=>profiles(altered));
+  }
+  report.play_profiles=observed;
+  console.log('ADM_PLAY_PROFILE_TRACE '+JSON.stringify(observed));
   report.current_route=coverage;
   console.log('ADM_CURRENT_ROUTE '+JSON.stringify({checkout:route.checkout,games:coverage.game_count,
    assessment:coverage.forward.length,objectives:coverage.reverse.map(c=>({id:c.id,study:c.study,exam:c.exam,

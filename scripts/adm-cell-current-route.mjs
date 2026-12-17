@@ -37,4 +37,13 @@ const chapters=CELL_CHAPTERS.map(c=>({
  transfer:[...CELL_R2_TRANSFER.filter(t=>t.objectiveIds.includes(c.id)).map(t=>t.id==='CE-T4'?'CE-T4-R4':t.id),
   ...[...route.matchAll(/"id":\s*"(CE-T[56]-R4)",\s*"objectiveIds":\s*\[\s*"(CE-0[1-4])"/g)].filter(m=>m[2]===c.id).map(m=>m[1])]
 }));
-console.log(JSON.stringify({checkout,pins,chapters,games}));
+// Run the producer's validator inside the pinned Play checkout. Only
+// structural observations cross the boundary. The earlier C09 stays scoped.
+const validator='qa/certification/rdg/validate.mjs';
+const profiles=['NATURALES-01-Celula-R4','MAT-ARIT-01-R6'].map(name=>{
+ const path='qa/certification/rdg/plans/'+name+'-UNI-candidate.json';
+ const report=JSON.parse(execFileSync(process.execPath,
+  ['--import','./scripts/ts-resolve.mjs',validator,path,'--uni'],{encoding:'utf8'}));
+ return {checkout,validator_sha256:sha(readFileSync(validator)),report};
+});
+console.log(JSON.stringify({checkout,pins,chapters,games,profiles}));
