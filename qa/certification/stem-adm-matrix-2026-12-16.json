@@ -31,6 +31,26 @@
     "pages_deploy_job": 153521522589,
     "revision_docente": "5771f2b497352605dc75e086fb2f85b9bf0a124c",
     "transversal_observation": {
+      "run": 50032900873,
+      "job": 154234965447,
+      "artifact": 17105556627,
+      "checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+      "states": {
+        "STEM-01": "IMPLEMENTADO — VIGENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "IMPLEMENTADO — VIGENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL"
+      },
+      "authority": "HISTORICAL_OBSERVATION_ONLY",
+      "digest": "sha256:41b69c0d37a2e87419c8c6a75d1cf30c4ee149ed8008817fc742e21639efc948",
+      "coordinator": "75e2f342671dabe5335d55d3b73be364283e7651",
+      "event_sha256": "56628fce52fe88f3b758d5eba4702546965d842812e946ca81c831961426da5d"
+    },
+    "historical_transversal_50021667543": {
       "run": 50021667543,
       "job": 154196428089,
       "artifact": 17101011918,
@@ -48,6 +68,14 @@
       "authority": "HISTORICAL_OBSERVATION_ONLY"
     },
     "writer_source": {
+      "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+      "run": 50036206810,
+      "job": 154246360901,
+      "artifact": 17107847810,
+      "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+      "production_batches_sha256": "a07cf12c7a0b1023f75451230ed3c7604d87b8bddf62d4797c102ded29ea492a"
+    },
+    "writer_source_50010041508": {
       "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
       "run": 50010041508,
       "job": 154157105361,
@@ -144,6 +172,7 @@
       "gap": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
       "next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement.",
       "receipts": {
+        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"criterion":"7.11","scope":"Native criterion planner only. Preserve historical 7.9/7.10. Cross-repository audit remains partial.","reuse_authorized":false},
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
@@ -169,6 +198,7 @@
       "gap": "Shared Git CAS validated on isolated remotes. No live product leases requested. Keep full reports outside the shared state.",
       "next_action": "Read continuity_attempt and require a frozen batch, matching checkout and expected head for each explicit claim.",
       "receipts": {
+        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"attempt":1,"restarted":false,"moments":0,"writers":0,"checks":[421,422,423],"next":"Recover committed history before any claim. No product lease."},
         "claim_batch": {"checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","run":50028907065,"job":154221236972,"artifact":17104951883,"digest":"sha256:786679c18c95cf2b9574bfb4bf8bf492a46a67e42072d8cda49465de8ab18111","isolated_input":17096566059,"isolated_checkout":"b32460503c796ea9c836983b6e6efa674175ad6f","claim_exit":0,"stale_exit":3},
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
@@ -190,14 +220,30 @@
       "mechanism": "STEM-07",
       "instrument": "qa/certification/cell-current-parity.mjs + scripts/phuma-pair-baseline.mjs",
       "consumer": "scripts/phuma-pair-baseline.mjs -> observePlayCellProvider -> matchCellProvider on the native study bank",
-      "evidence": "PAA #301 main baseline observed the exact Play v2 capability at ff65703066e2679291258b9b87b91b0027fa0597. 150/150 local links across four objectives, 600 quiz options, 1200 construction choices and 450 classification statements. Negative controls for broken links, duplicates and missing transfer. V3 additionally requires 150 classification explanations.",
-      "estado_legacy": "EN_VALIDACION",
-      "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Owner-authorized aggregate observation only. Both packages are private. No code redistribution, engine license, C09, admission or rights inferred. Broader runtime and other plans remain outside the validated contract.",
-      "next_action": "Verify classification feedback on the pinned provider in the integrated M0 report. Recheck only affected links on provider change.",
+      "evidence": "M0 tests 110 and 418 reject broken guided links, duplicate identities, missing transfer, v2, missing feedback, absent or changed bytes. The integrated baseline read the exact v3 bytes from Play and matched 150 distinct Study records across four objectives.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Limited to the aggregate Cell guided-link contract. Private packages, owner-authorized metadata only. No engine redistribution, UI equivalence, other routes, keys, product PASS, C09, publication or cross-repository rights.",
+      "next_action": "Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.",
       "receipts": {
-        "paa_v2_observation": {"checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","run":50028907065,"job":154221236972,"artifact":17104951883,"matched":150,"objectives":4,"new_pass":0},
-        "play_v3": {"checkout":"9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c","provider_sha256":"9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f","play_pr":479,"pr_run":50032598681,"pr_job":154234181184,"pr_queue":17104628667,"local_paa_pages_input":17105526571},
+        "paa_v2_observation": {
+          "checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+          "run": 50028907065,
+          "job": 154221236972,
+          "artifact": 17104951883,
+          "matched": 150,
+          "objectives": 4,
+          "new_pass": 0
+        },
+        "play_v3": {
+          "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+          "provider_sha256": "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f",
+          "play_pr": 479,
+          "pr_run": 50032598681,
+          "pr_job": 154234181184,
+          "pr_queue": 17104628667,
+          "local_paa_pages_input": 17105526571
+        },
         "current_ci_run": 49822018770,
         "current_ci_job": 153506686180,
         "current_pages_run": 49824100785,
@@ -208,7 +254,76 @@
         "play_queue": 17099948662,
         "play_main_run": 50022952894,
         "play_main_job": 154200968184,
-        "play_main_queue": 17100432341
+        "play_main_queue": 17100432341,
+        "review_v3": {
+          "local": {
+            "repository": "c2melendez/academia-paa-phuma",
+            "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+            "run": 50036206810,
+            "job": 154246360901,
+            "attempt": 1,
+            "artifact": 17107847810,
+            "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+            "command": "npm run qa:m0 && node scripts/phuma-pair-baseline.mjs",
+            "exit": 0
+          },
+          "counterpart": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "run": 50033873912,
+            "job": 154238476111,
+            "attempt": 1,
+            "artifact": 17105552742,
+            "digest": "sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95",
+            "command": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+            "exit": 0
+          },
+          "observation": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "authority": "CAPABILITY_OBSERVATION_ONLY",
+            "publication_authorized": false,
+            "new_pass": 0,
+            "status": "OBSERVED",
+            "digest": "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f",
+            "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
+            "modes": 3,
+            "objectives": 4,
+            "families": 105,
+            "feedback": 450,
+            "checks": {
+              "quiz_options": 600,
+              "construction_choices": 1200,
+              "classification_statements": 450,
+              "classification_feedback": 150
+            },
+            "byObjective": [
+              {
+                "objective": "CE-01",
+                "matched": 30
+              },
+              {
+                "objective": "CE-02",
+                "matched": 30
+              },
+              {
+                "objective": "CE-03",
+                "matched": 60
+              },
+              {
+                "objective": "CE-04",
+                "matched": 30
+              }
+            ],
+            "matched": 150,
+            "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
+            "c09_authorized": false
+          },
+          "decision": "IMPLEMENTADO",
+          "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
+          "authority": "LOCAL_MECHANISM_ONLY",
+          "prior_evidence": "PAA #301 main baseline observed the exact Play v2 capability at ff65703066e2679291258b9b87b91b0027fa0597. 150/150 local links across four objectives, 600 quiz options, 1200 construction choices and 450 classification statements. Negative controls for broken links, duplicates and missing transfer. V3 additionally requires 150 classification explanations."
+        }
       }
     },
     {
@@ -221,6 +336,7 @@
       "gap": "Scope limited to the 18 native Cell SIM admissions. Active hours, savings, cost and global completion unknown.",
       "next_action": "Preserve both stages. Verify the next exact Pages release independently, especially if the roster or the proof changes.",
       "receipts": {
+        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"scope":"NATURALES-01/SIM","m0_artifact":17107847810,"m0_digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","stage_seconds_sum":483.503,"executed_stages":7,"shared_obligations":0,"causal_saved_seconds":null,"curricular_active_hours":null,"historical_through":"0b15897cd5786ec9cd64f305f7a913089180d5a1","windows":2,"net_semantic_pass":0,"integrated":18,"published":18,"eligible_to_published":1,"live_verified_now":false,"next":"MEASURE comparable active intervals and baseline before attributing savings. Keep partial build distinct from historical Pages."},
         "cell_pages_windows": {"diagnosis":{"line":"ADM","scope":"NATURALES-01/SIM","repository":"c2melendez/academia-paa-phuma","criterion":"PASS_SEMANTIC","cohort_sha256":"d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4","denominator":18,"before_sha":"b32460503c796ea9c836983b6e6efa674175ad6f","after_sha":"0b15897cd5786ec9cd64f305f7a913089180d5a1","start":"2026-12-17T08:46:07Z","end":"2026-12-17T10:37:51Z","evidence_ref":"17095269662 -> 17105526571","added":0,"revoked":0,"net":0,"coverage":1,"wall_hours":1.8622222222222222,"rate_wall":0,"rate_active":null,"baseline":null,"rate_basis":"rate_wall","signals":[],"decision":"COMPLETE_COHORT","comparable_windows":2,"history_boundary":"START_OF_HISTORY","accepted_count":18,"remaining_in_cohort":0},"last":{"ci":50028907065,"job":154221236972,"pages":50031447729,"deploy":154236604089,"marker":"0b15897cd5786ec9cd64f305f7a913089180d5a1","checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","artifact":17105526571,"digest":"sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393","ts":"2026-12-17T10:37:51Z","cellStudyPublished":"8fa327fe8cb5530ae28b416313f889158f842ec53c76198255a2004f5211c761","contractualPublished":"803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d","published_sha256":"e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db","published":18},"cuts":[{"ci":50001296997,"job":154128014714,"pages":50003415832,"deploy":154142379554,"marker":"4d5cbefabb22914969fab46fa2c36696e71b290e","checkout":"4d5cbefabb22914969fab46fa2c36696e71b290e","artifact":17093232868,"digest":"sha256:a582744957571023e38cb97264e1343eda5672740b8a52a7a780444b178add39","ts":"2026-12-17T07:59:26Z"},{"ci":50010041508,"job":154157105361,"pages":50011676631,"deploy":154168351992,"marker":"b32460503c796ea9c836983b6e6efa674175ad6f","checkout":"b32460503c796ea9c836983b6e6efa674175ad6f","artifact":17095269662,"digest":"sha256:c94bdb5d08101bbac5c0817f5ddf9f641b493f6318b275684976a8b789691ff3","ts":"2026-12-17T08:46:07Z"},{"ci":50028907065,"job":154221236972,"pages":50031447729,"deploy":154236604089,"marker":"0b15897cd5786ec9cd64f305f7a913089180d5a1","checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","artifact":17105526571,"digest":"sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393","ts":"2026-12-17T10:37:51Z"}],"partial":{"line":"ADM","scope":"NATURALES-01/SIM","repository":"c2melendez/academia-paa-phuma","criterion":"PASS_SEMANTIC","cohort_sha256":"d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4","denominator":18,"before_sha":"ceab384db877ecc855e63c491eb4bda4eb04b0d5","after_sha":"0b15897cd5786ec9cd64f305f7a913089180d5a1","start":"2026-12-17T09:58:53Z","end":"2026-12-17T10:27:04Z","evidence_ref":"17101673094 -> 17104951883","added":0,"revoked":0,"net":0,"coverage":0.6666666666666666,"wall_hours":0.4697222222222222,"rate_wall":0,"rate_active":null,"baseline":null,"rate_basis":"rate_wall","signals":["STALLED"],"decision":"DIAGNOSE","comparable_windows":2,"history_boundary":"START_OF_HISTORY","accepted_count":12,"remaining_in_cohort":6}},
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
@@ -313,7 +429,7 @@
     "repository": "c2melendez/academia-paa-phuma",
     "scope": "ADM-PAA-BANK",
     "attempt": 1,
-    "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+    "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
     "branch": "main",
     "moments": [],
     "writers": {},
@@ -322,6 +438,13 @@
       {
         "event": "OBSERVED",
         "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+        "branch": "main",
+        "attempt": 1,
+        "restarted": false
+      },
+      {
+        "event": "OBSERVED",
+        "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
         "branch": "main",
         "attempt": 1,
         "restarted": false
