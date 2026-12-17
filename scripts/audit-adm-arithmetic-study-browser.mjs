@@ -42,8 +42,8 @@ export function projectDiscountReview(source=pct.filter(q=>q.familyId==='r207-de
   [450,20,'amount','double','extra'],[720,25,'up','full','half'],
   [650,12,'half','amount','full'],[840,15,'extra','up','double'],
   [560,25,'double','amount','full'],[950,10,'full','half','up'],
-  [480,30,'extra','amount','double'],[750,16,'amount','half','up'],
-  [680,15,'up','double','amount'],[540,20,'half','full','extra']
+  [520,30,'extra','amount','double'],[750,16,'amount','half','up'],
+  [680,15,'up','double','amount'],[570,20,'half','full','extra']
  ];
  return source.map((q,i)=>{
   const [base,rate,...errors]=designs[i],amount=base*rate/100,pay=base-amount;
@@ -78,8 +78,8 @@ const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGH
 const {chromium}=require(playwrightModule);
 const playwrightVersion=require(playwrightModule+'/package.json').version;
 assert.match(playwrightVersion,/^\d+\.\d+\.\d+/);
-const items=discount?projectDiscountReview():focused?projectParteReview():[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
-assert.equal(byPrompt.size,focused?10:300);
+const items=discount?projectDiscountReview().filter(q=>/basico-4-[69]$/.test(q.id)):focused?projectParteReview():[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
+assert.equal(byPrompt.size,discount?2:focused?10:300);
 for(const q of items){
  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&!BANK.some(x=>x.id===q.id));
  (q.subtopic==='Porcentajes'?checkPercentage:checkFraction)(q);
@@ -112,7 +112,7 @@ async function worker(){
  for(const [id,value] of Object.entries({area:'matematicas',topic:'Aritmética',subtopic,level}))await page.selectOption('#s-'+id,value);
  await action('start-study').click();
  const seen=new Set();
- for(let n=0;n<(focused?10:50);n++){
+ for(let n=0;n<(discount?2:focused?10:50);n++){
   const before=await page.evaluate(i=>{
    const buttons=[...document.querySelectorAll('button[data-action=answer]')];
    buttons[i].focus();

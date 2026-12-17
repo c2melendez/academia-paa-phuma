@@ -168,12 +168,15 @@ test('R207 descuento privado: base, tasa, decisión y explicación de cada opci�
  assert.equal(new Set(next.map(stimulusKey)).size,10);
  const pool=cohort.filter(q=>q.level==='basico'&&q.familyId!=='r207-descuento').concat(next);
  assert.equal(new Set(pool.map(tuple)).size,50);
+ // Play c52e7291: clasificar-intermedio-5 and first step of construir-avanzado-19.
+ const sharedDecisions=new Set(['540|20|432','480|30|336']);
  const rank=[0,0,0,0];
  for(const [i,q] of next.entries()){
   const old=before[i];
   assert.equal(q.id,old.id);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
   assert.equal(q.correct,old.correct);
   assert.ok(!prior.has(tuple(q)));
+  assert.ok(!sharedDecisions.has(tuple(q)));
   const [a,p]=q.prompt.match(/\d+/g).map(Number);
   const {key}=checkPercentage(q);
   assert.equal(100*key,a*(100-p));
