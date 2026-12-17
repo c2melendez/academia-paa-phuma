@@ -240,6 +240,12 @@ if (mode === '--export-play') {
   const clash=reconcileFinalStudy({...args,hits:[...changes.hits,{id:probe,peer:'COPY'}]});
   assert.equal(clash.records.find(r=>r.id===probe).decision,'ADJUDICATE_IDENTITY_SIGNAL');
   assert.deepEqual(clash.records.filter(r=>r.id!==probe),reconciled.records.filter(r=>r.id!==probe));
+  for(const pending of cohort.records.filter(row=>row.next==='RECONCILE_PUBLICATION')){
+   const row=reconciled.records.find(r=>r.id===pending.id);
+   assert.equal(row.content_hash,pending.content_hash);
+   assert.ok(['REVIEW','ADJUDICATE_IDENTITY_SIGNAL'].includes(row.decision));
+   assert.equal(row.new_pass,0);
+  }
   report.final_study=reconciled;
   const {reservedSix,reviewReserved}=await import('../qa/certification/cell-six-reserved.mjs');
   const six=reservedSix(final);

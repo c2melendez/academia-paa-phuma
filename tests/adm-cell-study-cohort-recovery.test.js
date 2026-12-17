@@ -1,4 +1,5 @@
 import {assertCellWorkflow} from '../qa/certification/cell-publication-e1.mjs';
+import {studyPublicationQueue} from '../qa/certification/cell-family-reconciliation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -147,6 +148,13 @@ test('Cell Study Pages receipt binds exact IDs and hashes and reopens on workflo
  const current=recoverCurrentCellStudyCohort();
  const admitted=current.records.filter(row=>row.source==='EXACT_NATIVE_ADJUDICATION');
  assert.deepEqual(admitted.map(row=>row.id).sort(),receipt.rows.map(row=>row.id).sort());
+ const queue=studyPublicationQueue();
+ for(const row of admitted){
+  assert.equal(queue(row),row.next);
+  assert.throws(()=>queue({...row,content_hash:'0'.repeat(64)}),/foreign Study/);
+  assert.throws(()=>queue({...row,publication:{}}),/unverified Study/);
+  assert.throws(()=>queue({...row,next:'SUBMIT_NATIVE_ADJUDICATION'}),/inconsistent publication/);
+ }
  const observe=observedCellStudyPages(receipt);
  const projectionDrift=observedCellStudyPages(receipt,path=>path==='scripts/publish-cell-study-pages.mjs'
   ?Buffer.from('different projection'):readDependency(path));
