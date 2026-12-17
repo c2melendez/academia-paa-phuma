@@ -38,6 +38,32 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Resolve Cell candidate controls on the tested PR tree
+        id: cell_scope
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The merge checkout includes both parents. Unknown lineage or an
+          # incomplete diff keeps both isolated controls. Only an editorial
+          # README diff can be excluded, never contracts or executable data.
+          required=true
+          if [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]] &&
+             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]] &&
+             [[ "$(git rev-parse HEAD^1)" == "$BASE_SHA" ]] &&
+             git diff --no-renames --no-ext-diff --name-only -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/cell-scope"; then
+            mapfile -d '' -t paths < "$RUNNER_TEMP/cell-scope"
+            if [[ ${#paths[@]} == 1 && "${paths[0]}" == README.md ]] &&
+               git diff --quiet "$BASE_SHA" HEAD -- . ':(exclude)README.md' &&
+               git diff --quiet --ignore-space-at-eol "$BASE_SHA" HEAD -- README.md; then
+              required=false
+            fi
+          fi
+          echo "required=$required" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -55,7 +81,7 @@ jobs:
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-adm-r121-candidate-browser.mjs
-      - name: Build reviewed R128 production projection and execute all 150 browser paths
+      - name: Build reviewed projection and verify Operaciones and Proporciones (150 IDs each)
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: |
@@ -64,26 +90,45 @@ jobs:
           node scripts/audit-scoring-browser.mjs
           node scripts/audit-operations-exam-browser.mjs
           node scripts/audit-exclusive-controller-browser.mjs
-          node scripts/audit-adm-r146-published-browser.mjs
+          # Both runners copy the immutable projection into their own
+          # mkdtemp roots, listen on port 0 and emit disjoint reports.
+          # Wait for both before any successor can mutate dist.
+          set -euo pipefail
+          run_published() {
+            node "scripts/audit-adm-r$1-published-browser.mjs"
+            test -s "reports/adm-r$1-published-browser.json"
+          }
+          rm -f reports/adm-r{146,184}-published-browser.json
+          if (( $(nproc) >= 4 )); then
+            run_published 146 & operations=$!
+            run_published 184 & proportions=$!
+            failed=0
+            wait "$operations" || failed=1
+            wait "$proportions" || failed=1
+            (( failed == 0 )) || exit 1
+          else
+            run_published 146
+            run_published 184
+          fi
           node scripts/audit-operations-study-c09-browser.mjs
       - name: Verify repaired Cell exclusive controller in real browser (isolated candidate)
-        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        if: github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-cell-repaired-exclusive-browser.mjs
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        if: always() && github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'
         with:
           name: adm-cell-repaired-exclusive-browser-h
           path: reports/adm-cell-repaired-exclusive-browser.json
           if-no-files-found: error
       - name: Verify repaired Cell Study through actual UI (isolated candidate)
-        if: github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        if: github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
         run: node scripts/audit-cell-study-repaired-browser.mjs
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/celula-m2-witness-visible-binding'
+        if: always() && github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'
         with:
           name: adm-cell-repaired-study-browser-h
           path: reports/adm-cell-repaired-study-browser.json
@@ -99,10 +144,6 @@ jobs:
           name: adm-main-idea-repairs-browser-h
           path: reports/adm-main-idea-repairs-browser.json
           if-no-files-found: error
-      - name: Exercise all 150 published Proporciones in the same browser job
-        env:
-          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
-        run: node scripts/audit-adm-r184-published-browser.mjs
       - name: Apply reviewed Study successor projection and observe actual public selector
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright

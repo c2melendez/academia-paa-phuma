@@ -1,3 +1,4 @@
+import {assertCellWorkflow} from '../qa/certification/cell-publication-e1.mjs';
 // Recover successful candidate subchecks without claiming that the parent
 // CI jobs passed. No historical publication pin or admission is changed.
 import test from 'node:test';
@@ -20,7 +21,7 @@ function recover(reader=read,projection=projectCellStudyFocusedRepairs()){
  assert.equal(r.g.play_checkout,'6971ec4496da900be6745dc3a62cf3d36dace98f');
  assert.deepEqual(r.g.summary,{study:150,exam:18,play:450,repaso:64,reference_rows:1420,changed:6,whole_signal_ids:0,subdecision_signal_ids:0,changed_signal_ids:0,new_pass:0});
  for(const [p,h] of Object.entries(r.pins))assert.equal(blob(reader(p)),h,'stale focused dependency '+p);
- assert.equal(blob(reader('.github/workflows/deploy.yml')),'a88e26c0668275d9a0fbb120ab878931a62dfc9f');
+ assertCellWorkflow(reader('.github/workflows/deploy.yml'));
  assert.equal(blob(reader('.github/workflows/r54-bilateral.yml')),'c48697f8c59b10a0119cf10483f28a31d103e3f0');
  const af=new Map(r.af.records.map(x=>[x.id,x])),h=new Map(r.h.records.map(x=>[x.id,x]));
  assert.equal(af.size,6);assert.equal(h.size,6);assert.equal(projection.changes.length,6);

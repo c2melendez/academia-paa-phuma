@@ -127,7 +127,16 @@ test('STEM-15: compare three positive windows, never count CI or duplicate time'
  assert.equal(report.prior_positive_median,20);
  assert.equal(report.intervention_required,true);
  assert.equal(productivityReview({windows,current:row('d',7)}).intervention_required,false);
- for(const current of [row('a',3),{...row('d',3),comparison_scope:'other'},{...row('d',3),active_seconds:0}])
+ const untimed={...row('d',0),active_seconds:null};
+ assert.equal(productivityReview({windows,current:untimed}).net_pass_per_active_hour,null);
+ assert.throws(()=>productivityReview({windows:[untimed],current:untimed}),/duplicate/);
+ const cohort={...untimed,eligible:4,eligible_admitted:2,eligible_published:1,published:1};
+ const rates=productivityReview({current:cohort});
+ assert.equal(rates.eligible_to_admitted,0.5);
+ assert.equal(rates.admitted_to_published,0.5);
+ assert.equal(productivityReview({current:{...cohort,eligible_admitted:0,eligible_published:0}}).admitted_to_published,null);
+ for(const current of [{...untimed,window_id:'a'},{...untimed,comparison_scope:'other'},
+  {...cohort,eligible_admitted:0},{...cohort,eligible_admitted:5},row('a',3),{...row('d',3),comparison_scope:'other'},{...row('d',3),active_seconds:0}])
   assert.throws(()=>productivityReview({windows,current}),/Invalid productivity/);
 });
 

@@ -6,6 +6,10 @@ import {reviewCurrentCellStudyLocalG,reviewCellReservedFocus} from '../qa/certif
 import {projectCellStudyReservedRepairs} from '../qa/certification/cell-study-reserved-repairs.mjs';
 test('R243 exact pinned browser adapter preflight before costly H execution',()=>assert.match(execFileSync(process.execPath,['scripts/audit-cell-study-reserved-repair-browser.mjs','--preflight'],{encoding:'utf8'}),/CELL_RESERVED_H_PREFLIGHT_OK/));
 test('R243 full local family review preserves legitimate variants and reserved focus',()=>{
+ for(const file of ['cell-publication-e1.mjs','cell-study-current-evidence.mjs']){
+  assert.throws(()=>reviewCurrentCellStudyLocalG({reader:p=>p==='qa/certification/'+file?
+   Buffer.concat([readFileSync(p),Buffer.from(' altered')]):readFileSync(p)}),/stale R243/);
+ }
  const r=reviewCurrentCellStudyLocalG();
  assert.equal(r.summary.study,150);assert.equal(r.summary.families,30);assert.ok(r.summary.local_controlled>0);assert.equal(r.summary.local_reserved_focus,0);assert.equal(r.summary.local_controlled,26);assert.equal(r.summary.reserved_reviewed,18);assert.equal(r.summary.fixture_sessions,15);
  assert.equal(r.summary.local_distinct+r.summary.local_controlled+r.summary.local_reserved_focus,150);assert.equal(r.summary.full_G_pending,150);assert.equal(r.summary.new_pass,0);assert.equal(r.publication_authorized,false);
