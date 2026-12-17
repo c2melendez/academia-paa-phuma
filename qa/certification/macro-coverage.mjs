@@ -33,16 +33,20 @@ export function productivityReview({windows=[],current=null}={}){
  require(Array.isArray(windows),'Invalid productivity windows');
  const row=(value,label)=>{
   require(value&&typeof value==='object'&&!Array.isArray(value),'Invalid productivity '+label);
-  for(const k of ['net_semantic_pass','integrated','published'])require(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
+  for(const k of ['integrated','published'])require(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
   for(const k of ['candidates','ci_green'])if(value[k]!==undefined&&value[k]!==null)require(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
   const {eligible,eligible_published,revoked=0}=value;
   require(Number.isSafeInteger(revoked)&&revoked>=0,'Invalid productivity revocations');
+  // pace.py records additions minus revocations. A loss needs matching withdrawals.
+  const net=value.net_semantic_pass;
+  require(Number.isSafeInteger(net)&&net>=-revoked&&Number.isSafeInteger(net+revoked),
+   'Invalid productivity net_semantic_pass');
   const measured=eligible!==undefined||eligible_published!==undefined;
   if(measured)require(Number.isSafeInteger(eligible)&&Number.isSafeInteger(eligible_published)&&
    eligible>=eligible_published&&eligible_published>=0&&eligible_published<=value.published,'Invalid productivity conversion');
   return {revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
    net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
-   candidates:value.candidates??0,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
+   candidates:value.candidates??null,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
  };
  const history=windows.map((w,i)=>row(w,'window '+i)),observed=row(current,'current');
  const sequence=[...history,observed];

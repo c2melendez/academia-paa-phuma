@@ -98,7 +98,11 @@ const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
 const validAttempt=state=>state&&state.repository==='c2melendez/academia-paa-phuma'&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
  typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
  SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
- Array.isArray(state.moments)&&state.moments.length<=2&&Number.isSafeInteger(state.version)&&state.version>0&&
+ Array.isArray(state.moments)&&state.moments.length<=2&&
+ state.moments.every((moment,index)=>moment?.kind===(index===0?'M1':'M2')&&
+  moment.attempt===state.attempt&&SHA40(moment.checkout)&&
+  typeof moment.branch==='string'&&moment.branch.trim())&&
+ Number.isSafeInteger(state.version)&&state.version>state.moments.length&&
  state.writers&&typeof state.writers==='object'&&!Array.isArray(state.writers)&&Array.isArray(state.history);
 // One logical attempt survives branch/SHA changes and waiting; it has exactly
 // two ordinary moments (M1/M2) and no new attempt is opened by observation.

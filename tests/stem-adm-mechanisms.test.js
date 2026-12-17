@@ -152,3 +152,25 @@ test('STEM-05: never treat an unmatched index as its own historical baseline',as
  assert.equal(result.status,'RECOVER_BASELINE');
  assert.equal(result.stale_ids,null);
 });
+
+test('STEM-08: reconcile losses with recorded revocations and exclude missing counts',()=>{
+ const loss={net_semantic_pass:-1,revoked:2,integrated:0,published:0};
+ const observation=productivityReview({current:loss});
+ assert.equal(observation.net_semantic_pass,-1);
+ assert.equal(observation.status,'INTERVENTION_REQUIRED');
+ assert.equal(observation.candidates,null);
+ assert.throws(()=>productivityReview({current:{...loss,net_semantic_pass:-3}}),/Invalid productivity/);
+});
+test('STEM-06: validate recovered moments before continuing a lease',()=>{
+ const location={branch:'main',checkout:'a'.repeat(40)};
+ const start=createContinuityAttempt({...location,scope:'cell'});
+ const first=recordMoment(start,{...location,kind:'M1'});
+ const recovered=JSON.parse(JSON.stringify(first));
+ const moved=observeContinuity(recovered,{branch:'next',checkout:'b'.repeat(40)});
+ assert.equal(moved.attempt,first.attempt);
+ for(const change of [{kind:'M2'},{attempt:2},{checkout:'unknown'},{branch:''}]){
+  const invalid={...recovered,moments:[{...first.moments[0],...change}]};
+  assert.throws(()=>observeContinuity(invalid,location),/invalid continuity/);
+  assert.throws(()=>claimWriter(invalid,{scope:'cell',writer:'B',expectedVersion:invalid.version}),/invalid writer/);
+ }
+});
