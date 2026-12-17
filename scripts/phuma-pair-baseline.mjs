@@ -75,7 +75,7 @@ const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,{dependen
 continuity.criterion_evidence_index=criterionEntries;
 const previousPath='reports/phuma-certification-continuity.json';
 const previous=existsSync(previousPath)?JSON.parse(readFileSync(previousPath,'utf8')):null;
-continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous);
+continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous,{dependencies:snapshot.dependencies});
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
