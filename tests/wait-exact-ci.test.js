@@ -158,3 +158,31 @@ test('served SHA rejects invalid expected identity or insecure URL before any re
   assert.equal(result.calls.length,0);
  }
 });
+
+import {compatibleM0,verifiedProducer} from '../scripts/wait-exact-ci.mjs';
+import {testObservation} from '../scripts/qa-module.mjs';
+test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=>{
+ const runtime={checkout:SHA};
+ const env={GITHUB_EVENT_NAME:'push',GITHUB_SHA:SHA,GITHUB_REF:'refs/heads/main',GITHUB_JOB:'validate',
+  GITHUB_REPOSITORY:'c2melendez/academia-paa-phuma',GITHUB_RUN_ID:'1',GITHUB_RUN_ATTEMPT:'2'};
+ const tap='ok 1 - alpha\nok 2 - old # SKIP\n# tests 2\n# pass 1\n# skipped 1\n# fail 0\n# cancelled 0\n# todo 0\n';
+ const observation=testObservation(runtime,tap,env);
+ assert.deepEqual(observation.omitted,['old']);
+ assert.equal(testObservation(runtime,tap.replace('# fail 0','# fail 1'),env),null);
+ assert.equal(testObservation(runtime,tap.replace('ok 2','ok 1'),env),null);
+ assert.equal(testObservation(runtime,tap,{...env,GITHUB_EVENT_NAME:'pull_request'}),null);
+ const run={id:1,run_attempt:2,head_sha:SHA,head_repository:{full_name:env.GITHUB_REPOSITORY},
+  status:'completed',conclusion:'success',event:'push',head_branch:'main',path:'.github/workflows/deploy.yml'};
+ const job={id:3,name:'validate',run_id:1,run_attempt:2,head_sha:SHA,status:'completed',conclusion:'success'};
+ const page={total_count:1,jobs:[job]};
+ assert.equal(verifiedProducer(page,run),true);
+ for(const change of [{run_id:2},{run_attempt:1},{head_sha:OTHER},{conclusion:'failure'},{name:'browser-adm'}])
+  assert.equal(verifiedProducer({...page,jobs:[{...job,...change}]},run),false);
+ assert.equal(verifiedProducer({total_count:2,jobs:[job,job]},run),false);
+ assert.equal(verifiedProducer({total_count:2,jobs:[job]},run),false);
+ const report={ok:true,module:'M0',gitSha:SHA,results:['syntax','tests','coverage','quality','games','inventory','build']
+  .map(stage=>({stage,status:'PASS',exitCode:0,observation}))};
+ assert.equal(compatibleM0(report,run,runtime),false);
+ assert.equal(compatibleM0(report,{...run,run_attempt:1},runtime),false);
+ assert.equal(compatibleM0(report,run,{checkout:OTHER}),false);
+});

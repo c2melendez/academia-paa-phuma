@@ -92,6 +92,9 @@ test('PR-07 E1: exact published Study role restores three native admissions with
  assert.equal(r.exclusive_union_verified,false);assert.equal(r.full_exam_enabled,false);assert.equal(r.new_pass,0);
  const proof=JSON.parse(readFileSync(new URL('../'+proportionsStudyE1Path,import.meta.url),'utf8'));
  const changed=mutate=>{const p=structuredClone(proof);mutate(p);assert.throws(()=>reconcileProportionsStudyPages(inputs,{proof:p}));};
+ const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+ assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='.github/workflows/pages-docente.yml'?
+  Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
  changed(p=>p.pages.marker='0'.repeat(40));changed(p=>p.pages.artifact+=1);
  changed(p=>p.records[0].criteria.B.oracle_status='REVIEW');
  changed(p=>p.records[0].criteria.E.reason+=' alterado');
