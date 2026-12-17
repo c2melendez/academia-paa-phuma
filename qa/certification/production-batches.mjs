@@ -95,6 +95,41 @@ export function simBatches(index,dossiers,bank,impact=null){
  }));
 }
 const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
+// Reconcile the native snapshot before any observation, claim or transition.
+// OBSERVED moves the checkout without consuming a moment or writer version.
+function matchesHistory(state){
+ const owners=new Map();
+ let version=1,count=0,last;
+ for(const event of state.history){
+  if(event?.event==='WRITER_CLAIMED'){
+   const {scope,writer,resources,expectedVersion}=event;
+   const clean=x=>typeof x==='string'&&x.length>0&&x===x.trim();
+   if(expectedVersion!==version||!clean(scope)||!clean(writer)||
+    !Array.isArray(resources)||resources[0]!==scope||new Set(resources).size!==resources.length)return false;
+   let added=false;
+   for(const key of resources){
+    if(!clean(key)||(owners.has(key)&&owners.get(key)!==writer))return false;
+    if(!owners.has(key))added=true;
+    owners.set(key,writer);
+   }
+   if(!added)return false;
+   version++;
+   continue;
+  }
+  if(event?.attempt!==state.attempt||event.restarted!==false||!SHA40(event.checkout)||
+   typeof event.branch!=='string'||!event.branch.trim())return false;
+  last=event;
+  if(event.event==='OBSERVED')continue;
+  const moment=state.moments[count++];
+  if(!moment||event.event!=='MOMENT_'+moment.kind||
+   event.checkout!==moment.checkout||event.branch!==moment.branch)return false;
+  version++;
+ }
+ return count===state.moments.length&&version===state.version&&
+  (!last||(last.checkout===state.checkout&&last.branch===state.branch))&&
+  owners.size===Object.keys(state.writers).length&&
+  Object.entries(state.writers).every(([key,owner])=>owners.get(key)===owner);
+}
 const validAttempt=state=>state&&state.repository==='c2melendez/academia-paa-phuma'&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
  typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
  SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
@@ -103,7 +138,7 @@ const validAttempt=state=>state&&state.repository==='c2melendez/academia-paa-phu
   moment.attempt===state.attempt&&SHA40(moment.checkout)&&
   typeof moment.branch==='string'&&moment.branch.trim())&&
  Number.isSafeInteger(state.version)&&state.version>state.moments.length&&
- state.writers&&typeof state.writers==='object'&&!Array.isArray(state.writers)&&Array.isArray(state.history);
+ state.writers&&typeof state.writers==='object'&&!Array.isArray(state.writers)&&Array.isArray(state.history)&&matchesHistory(state);
 // One logical attempt survives branch/SHA changes and waiting; it has exactly
 // two ordinary moments (M1/M2) and no new attempt is opened by observation.
 export function createContinuityAttempt({scope,checkout,branch,attempt=1}={}){
