@@ -112,3 +112,37 @@ test('Idea principal · rechazar evidencia cruzada, linaje ajeno y notas fuera d
   assert.throws(()=>guard(replaceH({status:'REVIEW'})),/criterion H/);
  }
 });
+
+// #314: real Chromium observations from the isolated PR checkout. Keep the
+// earlier local report separate. This is not a downloadable Actions artifact.
+test('Idea principal · vincular los 64 recorridos M2 al intento revisado sin activar el banco',()=>{
+ const h=dossier.h_evidence.ci_observation;
+ const byId=new Map(projectMainIdeas().map(row=>[row.id,row]));
+ const verify=observation=>{
+  const {records,summary}=observation;
+  assert.deepEqual(records.map(r=>r.id).sort(),[...byId.keys()].sort(),'inventory');
+  assert.deepEqual(summary,{ids:8,study_paths:32,exam_review_paths:32,new_pass:0});
+  for(const r of records){
+   const q=byId.get(r.id).candidate;
+   assert.equal(r.content_hash,createHash('sha256').update(JSON.stringify(q)).digest('hex'),'browser identity');
+   assert.equal(r.study_paths,4);
+   assert.equal(r.exam_review_paths,4);
+   assert.equal(r.semantic_status,'REVIEW');
+   assert.equal(r.H_status,'BROWSER_SUBCHECK_EXECUTED');
+   assert.equal(new Set(r.checks).size,8,'controls');
+  }
+  // Reviewed log excerpt plus provenance. Includes ordered checks, attempt,
+  // checkout, runner, projection and digest of the report reconstructed offline.
+  assert.equal(createHash('sha256').update(JSON.stringify(observation)).digest('hex'),
+   '891b8e518edd7dfbd0d3002e28cc6abbb147cdf107e4923d66344c65be45e9f1','reviewed observation');
+ };
+ verify(h);
+ for(const field of ['checkout','attempt','job','sha256','runner','projection']){
+  assert.throws(()=>verify({...h,[field]:null}),/reviewed observation/);
+ }
+ const [first,second,...rest]=h.records;
+ for(const patch of [{id:second.id},{content_hash:second.content_hash},{checks:first.checks.slice(1)},
+  {study_paths:3},{exam_review_paths:3},{semantic_status:'PASS_SEMANTIC'}]){
+  assert.throws(()=>verify({...h,records:[{...first,...patch},second,...rest]}),assert.AssertionError);
+ }
+});
