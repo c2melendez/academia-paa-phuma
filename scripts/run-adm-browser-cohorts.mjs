@@ -63,4 +63,12 @@ await Promise.all([worker(),worker()]);
 console.log('ADM_R98_SUMMARY '+JSON.stringify({results,errors,seconds:(performance.now()-start)/1000,paths:results.reduce((n,r)=>n+r.paths,0),installations:1,semantic_pass:0}));
 assert.deepEqual(errors,[]);assert.equal(results.length,3);assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
 
+// Private targeted recovery after all three native lanes.
+if(process.env.GITHUB_EVENT_NAME==='pull_request'&&process.env.GITHUB_HEAD_REF==='adm/r207-descuento-rango'){
+ const code=await new Promise((resolve,reject)=>{
+  const child=spawn(process.execPath,['scripts/audit-adm-arithmetic-study-browser.mjs','--descuento'],{stdio:'inherit'});
+  child.once('error',reject);child.once('close',resolve);
+ });
+ assert.equal(code,0);
+}
 }

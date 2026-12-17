@@ -155,3 +155,56 @@ test('R207/R208: contraste de rango por familia desde datos visibles, sin adjudi
  assert.throws(()=>ratio('1/0'));
  console.log('ADM_ARITHMETIC_RANK '+JSON.stringify({before,after,authority:'SIGNAL_ONLY_NO_PASS',new_pass:0}));
 });
+
+test('R207 descuento privado: base, tasa, decisión y explicación de cada opción',async()=>{
+ const {projectDiscountReview}=await import('../scripts/audit-adm-arithmetic-study-browser.mjs');
+ const before=cohort.filter(q=>q.familyId==='r207-descuento');
+ const tanks=cohort.filter(q=>q.familyId==='r207-complemento');
+ const tuple=q=>[...q.prompt.match(/\d+/g),checkPercentage(q).key].join('|');
+ const prior=new Set(tanks.map(tuple));
+ assert.ok(before.every(q=>prior.has(tuple(q))));
+ const next=projectDiscountReview();
+ assert.equal(next.length,10);
+ assert.equal(new Set(next.map(stimulusKey)).size,10);
+ const pool=cohort.filter(q=>q.level==='basico'&&q.familyId!=='r207-descuento').concat(next);
+ assert.equal(new Set(pool.map(tuple)).size,50);
+ const rank=[0,0,0,0];
+ for(const [i,q] of next.entries()){
+  const old=before[i];
+  assert.equal(q.id,old.id);assert.equal(q.reviewStatus,'REVIEW');assert.equal(q.candidateOnly,true);
+  assert.equal(q.correct,old.correct);
+  assert.ok(!prior.has(tuple(q)));
+  const [a,p]=q.prompt.match(/\d+/g).map(Number);
+  const {key}=checkPercentage(q);
+  assert.equal(100*key,a*(100-p));
+  rank[q.options.filter(v=>Number(v)<key).length]++;
+  const expected='Resta el descuento al precio original; paga '+(100-p)+'% de '+a+'. Resultado: '+key+'.';
+  assert.equal(q.explanation,expected);assert.equal(q.wrongExplanation,expected);
+  const wrong=new Map([
+   ['Diste el ahorro en vez del precio final.',a*p],
+   ['Restaste dos veces el mismo ahorro.',a*(100-2*p)],
+   ['Aumentaste la rebaja en cinco puntos porcentuales.',a*(95-p)],
+   ['Sumaste el ahorro al precio inicial en lugar de restarlo.',a*(100+p)],
+   ['Conservaste el precio sin aplicar la rebaja.',100*a],
+   ['Restaste solo la mitad del ahorro.',a*(100-p/2)]
+  ]);
+  for(const [j,v] of q.options.entries()){
+   const message=q.optionExplanations[j];
+   if(j===q.correct){assert.equal(message,expected);continue}
+   assert.ok(message.endsWith(' '+expected));
+   assert.equal(wrong.get(message.slice(0,-expected.length-1)),100*Number(v));
+  }
+  assert.throws(()=>checkPercentage({...q,correct:(q.correct+1)%4}));
+  const options=q.options.slice();options[(q.correct+1)%4]=options[q.correct];
+  assert.throws(()=>checkPercentage({...q,options}));
+  const stale=structuredClone(before);stale[i].prompt+='!';
+  assert.throws(()=>projectDiscountReview(stale));
+  console.log('ADM_R207_DESCUENTO '+JSON.stringify({id:q.id,prior:digest(old),successor:digest(q),new_pass:0}));
+ }
+ assert.deepEqual(rank,[2,3,3,2]);
+ let seed=213;
+ const forms=measureFiveSessions(pool,(b,h)=>assembleFreshStudy(b,{area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level:'basico'},h,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)));
+ assert.ok(forms.complete);assert.equal(forms.distinct,50);
+ const ids=new Set(next.map(q=>q.id));
+ assert.deepEqual(forms.forms.map(f=>f.filter(id=>ids.has(id)).length),[2,2,2,2,2]);
+});
