@@ -90,8 +90,17 @@ export function currentContinuityCursor(plan,limit=80){
  const selected=new Set(first.slice(0,limit).map(b=>b.items[0].id));
  for(const id of ordered){if(selected.size>=limit)break;selected.add(id);}
  const ids=ordered.filter(id=>selected.has(id));
+ // Keep the bounded initial pointer. Expose every other item in the
+ // validated first wave in the same attempt, without splitting writer
+ // ownership or promoting a later batch to the head of a lane.
+ const recovery=first.map((batch,i)=>({
+  batch_index:lanes[i].serial_batch_indices[0],
+  remaining_ids:batch.items.filter(item=>!selected.has(item.id)).map(item=>item.id)
+ })).filter(group=>group.remaining_ids.length);
+ need(ids.length+recovery.reduce((n,g)=>n+g.remaining_ids.length,0)===seen.size,'incomplete first wave');
  const initialFronts=first.filter(b=>selected.has(b.items[0].id)).length;
  return {action:ordered.length?'RECOVER_NATIVE_FIRST_WAVE':'RECONCILE_NATIVE_CONTINUITY',
+  same_attempt_recovery:recovery,
   ids,initial_limit:limit,initial_fronts:initialFronts,eligible_writer_fronts:first.length,
   deferred_writer_fronts:first.length-initialFronts,
   native_productive_fronts:productive.size,native_front_gap:plan.adm_operational.front_gap,

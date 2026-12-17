@@ -47,7 +47,14 @@ export function productivityReview({windows=[],current=null}={}){
   const measured=eligible!==undefined||eligible_published!==undefined;
   if(measured)require(Number.isSafeInteger(eligible)&&Number.isSafeInteger(eligible_published)&&
    eligible>=eligible_published&&eligible_published>=0&&eligible_published<=value.published,'Invalid productivity conversion');
-  return {revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
+  const {active_seconds,window_id,comparison_scope}=value;
+  if(active_seconds!=null){
+   require(Number.isFinite(active_seconds)&&active_seconds>0&&
+    typeof window_id==='string'&&window_id.trim()&&typeof comparison_scope==='string'&&comparison_scope.trim(),
+    'Invalid productivity window identity or duration');
+  }
+  return {window_id,comparison_scope,rate:active_seconds==null?null:net*3600/active_seconds,
+   revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
    net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
    candidates:value.candidates??null,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
  };
@@ -57,8 +64,18 @@ export function productivityReview({windows=[],current=null}={}){
  for(let i=sequence.length-1;i>=0;i--){
   const w=sequence[i];if(w.net_semantic_pass>0)break;trailing++;
  }
- const status=observed.revoked>0||trailing>=2?'INTERVENTION_REQUIRED':sequence.length<2?'MEASURE':'CONTINUE';
+ // A rate is comparable only inside a single reviewed cohort. Legacy
+ // observations still contribute to the existing no-progress check.
+ const measured=sequence.filter(w=>w.rate!==null);
+ require(new Set(measured.map(w=>w.window_id)).size===measured.length&&
+  new Set(measured.map(w=>w.comparison_scope)).size<=1&&measured.every(w=>Number.isFinite(w.rate)),
+  'Invalid productivity duplicate or mixed windows');
+ const prior=history.filter(w=>w.rate>0).slice(-3);
+ const median=prior.length===3?prior.map(w=>w.rate).sort((a,b)=>a-b)[1]:null;
+ const slow=median!==null&&observed.rate!==null?observed.rate<0.7*median:null;
+ const status=observed.revoked>0||trailing>=2||slow?'INTERVENTION_REQUIRED':sequence.length<2?'MEASURE':'CONTINUE';
  return {authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',net_semantic_pass:observed.net_semantic_pass,
+  ...(measured.length?{net_pass_per_active_hour:observed.rate,prior_positive_median:median,below_70_percent:slow}:{}),
   revoked:observed.revoked,eligible_to_published:observed.eligible_to_published,
   integrated:observed.integrated,published:observed.published,candidates:observed.candidates,
   ci_green:observed.ci_green,candidates_included_in_pass:false,ci_green_included_in_pass:false,
