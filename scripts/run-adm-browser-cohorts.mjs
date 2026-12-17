@@ -63,19 +63,4 @@ await Promise.all([worker(),worker()]);
 console.log('ADM_R98_SUMMARY '+JSON.stringify({results,errors,seconds:(performance.now()-start)/1000,paths:results.reduce((n,r)=>n+r.paths,0),installations:1,semantic_pass:0}));
 assert.deepEqual(errors,[]);assert.equal(results.length,3);assert.equal(results.reduce((n,r)=>n+r.paths,0),400);
 
-
-// Temporary targeted M2 recovery, after R98 releases its browser workers.
-const {execFileSync}=await import('node:child_process');
-const output='reports/adm-main-idea-contrast-browser.json';
-rmSync(output,{force:true});
-execFileSync(process.execPath,['scripts/audit-main-idea-repairs-browser.mjs','--contrast'],{stdio:'inherit',timeout:660000});
-const bytes=readFileSync(output);
-const h=JSON.parse(bytes);
-assert.equal(h.checkout,process.env.GITHUB_SHA);
-assert.equal(String(h.run_id),process.env.GITHUB_RUN_ID);
-assert.deepEqual(h.summary,{ids:4,study_paths:16,exam_review_paths:16,new_pass:0});
-for(const r of h.records)assert.deepEqual(r.checks,checks);
-console.log('ADM_CONTRAST_RECEIPT '+JSON.stringify({checkout:h.checkout,run:h.run_id,attempt:process.env.GITHUB_RUN_ATTEMPT,
- sha256:createHash('sha256').update(bytes).digest('hex'),version:h.playwright_version,summary:h.summary,
- runner:h.runner_sha256,source:h.runner_source_sha256,projection:h.projection_sha256,candidates:h.candidates}));
 }
