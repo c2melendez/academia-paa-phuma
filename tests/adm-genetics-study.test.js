@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {geneticsStudyCandidates as items} from '../data/geneticsStudyCandidates.js';
+import {geneticsStudyCandidates as items,reviewAlleleChoices} from '../data/geneticsStudyCandidates.js';
 import {geneticsIndependentCandidates as reserved} from '../data/geneticsIndependentCandidates.js';
 import {BANK} from '../data/questionBank.js';
 import {auditIdentities,stimulusKey} from '../src/certification/identity.js';
@@ -192,4 +192,39 @@ test('Genetics Study: reject sparse, non-text, blank and extra visible alternati
   assert.throws(()=>check({...q,options:[...q.options,q.options[0]]}),/invalid visible alternatives/,q.id+' extra');
  }
  console.log('ADM_GENETICS_VISIBLE_ALTERNATIVES '+JSON.stringify({candidates:items.length,positive:items.length,negative:items.length*13,new_pass:0}));
+});
+
+test('GE-02: private allele choices remove the fixed rank while preserving stimulus and feedback',()=>{
+ const base=items.filter(q=>q.familyId==='genetica-estudio-alelos');
+ const next=reviewAlleleChoices();
+ const digest=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+ const ranks=rows=>rows.reduce((a,q)=>{
+  const value=Number(q.options[q.correct]);
+  a[q.options.filter(x=>Number(x)<value).length]++;
+  return a;
+ },[0,0,0,0]);
+ assert.equal(base.length,10);
+ assert.equal(next.length,10);
+ assert.deepEqual(ranks(base),[0,0,10,0]);
+ assert.deepEqual(ranks(next),[3,2,3,2]);
+ for(const [i,q] of next.entries()){
+  const p=base[i];
+  assert.equal(digest(p),priorHashes[p.id]);
+  assert.notEqual(digest(q),digest(p));
+  assert.deepEqual({...q,options:p.options,optionExplanations:p.optionExplanations},p);
+  assert.equal(q.options[q.correct],p.options[p.correct]);
+  checkGeneticsStudy(q);
+  const [,a,b,c]=q.prompt.match(/hay (\d+) individuos \w+, (\d+) \w+ y (\d+) \w+/).map(Number);
+  const reasons=new Map([[a+b,'individuos portadores'],[b,'Solo contaste'],[2*(a+b+c),'ambos tipos'],[2*(a+b),'dos copias a cada heterocigoto'],[2*a+b+c,'Sumaste una copia'],[2*a,'Omitiste']]);
+  for(const [j,v] of q.options.entries()){
+   const msg=q.optionExplanations[j];
+   assert.ok(msg.endsWith(q.explanation));
+   if(j!==q.correct){
+    assert.ok(reasons.has(+v)&&msg.includes(reasons.get(+v)),q.id);
+    assert.throws(()=>checkGeneticsStudy({...q,correct:j}),/incorrect key/);
+   }
+  }
+  assert.throws(()=>checkGeneticsStudy({...q,prompt:q.prompt.replace(/alelo [A-Z] /,'alelo Z ')}));
+  console.log('ADM_GE_ALLELES_REVIEW',q.id,digest(p),digest(q));
+ }
 });
