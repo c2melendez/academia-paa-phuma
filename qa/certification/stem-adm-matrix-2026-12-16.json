@@ -450,5 +450,16 @@
         "restarted": false
       }
     ]
+  },
+  "sac_observation_20261217": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "checkout": "25232b21b486d0459a706c6da0dfb1dc346e9e96",
+    "run": 50151293513,
+    "prior_pr": 312,
+    "baseline": "Célula • Simulacro 18/18 en Pages histórico, M0 parcial 12/18. Neto histórico 0. Horas activas y coste desconocidos.",
+    "cause": "La mediana omitía una ventana positiva sin reloj y tomaba una más antigua. Control local previo con cuatro altas y una duración ausente: mediana 3600, intervención espuria.",
+    "change": "Seleccionar primero las tres últimas positivas. Medir sin atribuir ritmo si falta una duración. Conservar estancamiento y revocaciones.",
+    "verification": "node --test tests/phuma-pair-certification.test.js tests/stem-adm-mechanisms.test.js (26/26, exit 0)",
+    "next_action": "Recuperar CI por identidad de revisión. Revisar preparation del cursor y controles Célula, sin compartir decisiones. Mantener el productor Play fijado por revisión. Sin nueva campaña ni publicación manual."
   }
 }

@@ -75,12 +75,16 @@ export function productivityReview({windows=[],current=null}={}){
  require(new Set(identified.map(w=>w.window_id)).size===identified.length&&
   new Set(identified.map(w=>w.comparison_scope)).size<=1&&measured.every(w=>Number.isFinite(w.rate)),
   'Invalid productivity duplicate or mixed windows');
- const prior=history.filter(w=>w.rate>0).slice(-3);
- const median=prior.length===3?prior.map(w=>w.rate).sort((a,b)=>a-b)[1]:null;
+ // Match pace.py: choose the last three gains BEFORE checking durations.
+ // Never substitute an older timed observation for a missing active clock.
+ const prior=history.filter(w=>w.net_semantic_pass>0).slice(-3);
+ const median=prior.length===3&&prior.every(w=>w.rate!==null)
+  ?prior.map(w=>w.rate).sort((a,b)=>a-b)[1]:null;
  const slow=median!==null&&observed.rate!==null?observed.rate<0.7*median:null;
  const status=observed.revoked>0||trailing>=2||slow?'INTERVENTION_REQUIRED':sequence.length<2?'MEASURE':'CONTINUE';
  return {authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',net_semantic_pass:observed.net_semantic_pass,
-  ...(measured.length?{net_pass_per_active_hour:observed.rate,prior_positive_median:median,below_70_percent:slow}:{}),
+  ...(identified.length?{rate_action:slow===null?'MEASURE_AND_CONTINUE':slow?'DIAGNOSE':'CONTINUE',
+   net_pass_per_active_hour:observed.rate,prior_positive_median:median,below_70_percent:slow}:{}),
   ...(observed.eligible_admitted!==undefined?{
    eligible_to_admitted:observed.eligible?observed.eligible_admitted/observed.eligible:null,
    admitted_to_published:observed.eligible_admitted?observed.eligible_published/observed.eligible_admitted:null}:{}),
