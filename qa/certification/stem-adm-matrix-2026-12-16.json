@@ -122,25 +122,32 @@
         "revalidation_pr": 296,
         "revalidation_head": "668831a9e3dfbe76663ca580512b7a5276fa38cf",
         "revalidation_ci_run": 49988767097,
-        "revalidation_ci_jobs": [154087076101, 154087076564],
+        "revalidation_ci_jobs": [
+          154087076101,
+          154087076564
+        ],
         "merge_commit": "c1001de08ff897e41279fc73251b39df796f20d0",
         "local_tests": "11/11 + 19/19 PASS"
       }
     },
     {
       "mechanism": "STEM-06",
-      "instrument": "qa/certification/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor",
+      "instrument": "qa/certification/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor + qa/certification/continuity-cas.mjs (readSharedAttempt/casClaimWriter/publishCas; CLI claim)",
       "consumer": "scripts/phuma-pair-baseline.mjs (continuity_attempt) and existing cursor tests",
-      "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: branch/SHA wait keeps attempt and preserves M1/M2; third moment rejected; stale/owned concurrent writer claim rejected; tests/adm-current-continuity-cursor.test.js passes. Local focused suite 50/50 PASS; baseline real exit 0. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout.",
+      "evidence": "E1 2026-12-17. Merged in-memory exclusion (#298/#299) green on main b3246050: CI run 50010041508 job 154157105361, 439 pass 0 fail 5 skip. Cross-process CAS (#300, head 9497154b): real Git remote race between two OS processes gives exactly 1 CLAIMED / 1 CAS_REJECTED, owner preserved on re-read, disjoint claim stacks on winner, stale observation rejected by non-force push, forged state and unsafe paths fail closed. PR CI run 50020039275 validate job 154190872602 success, 445 tests, 440 pass, 0 fail, 5 skip. Twin of Play #474.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Overlapping IDs/files under distinct scopes were accepted. In-memory exclusion needs a shared caller snapshot and branch CAS. Independent processes cannot infer leases from a fresh attempt.",
-      "next_action": "Recover attempt from native continuity. Use the same version for competing writers and reconcile PR before integration.",
+      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native PAA writer calls casClaimWriter yet. Not run between two GitHub runners.",
+      "next_action": "Adopt casClaimWriter in the first native writer that opens a shared continuity attempt, then verify CAS on main CI.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
-        "current_pages_run": 49809055567
+        "current_pages_run": 49809055567,
+        "cas_pr": 300,
+        "cas_pr_head": "9497154bcc33dfb2fba1ef212a6fdda0cf6cf70a",
+        "cas_pr_ci_run": 50020039275,
+        "cas_pr_ci_job": 154190872602
       }
     },
     {
