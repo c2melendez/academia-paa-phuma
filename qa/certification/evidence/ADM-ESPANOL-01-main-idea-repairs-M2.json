@@ -21,7 +21,9 @@
   "study_paths": 32,
   "exam_review_paths": 32,
   "ci_artifact": null,
-  "limits": "Chromium de escritorio; sin lector de pantalla, contraste ni dispositivo físico."
+  "ci_witness": "NOT_ADDED",
+  "ci_witness_reason": "deploy.yml es dependencia material fijada de la evidencia E1 de Célula. La corrección previa registrada en ADM-arithmetic-review-anchors.json restaura el blob en lugar de ampliar los pines. El H de este lote se ejecutó localmente con Chromium real y no se añadió testigo al workflow compartido.",
+  "limits": "Chromium de escritorio; sin lector de pantalla, contraste ni dispositivo físico. Sin artefacto CI: H local, no recibo nativo completo."
  },
  "family_review": {
   "alternatives_justified_once_per_family": true,
