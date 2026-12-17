@@ -193,3 +193,62 @@ test('STEM-06: recover ownership and version from the same attempt history',()=>
  const done=recordMoment(JSON.parse(JSON.stringify(next)),{...moved,kind:'M2'});
  assert.equal(observeContinuity(done,moved).attempt,initial.attempt);
 });
+
+test('STEM-06 CAS: independent processes cannot both claim the same writer scope on a shared branch',async()=>{
+ const {execFileSync,spawn}=await import('node:child_process');
+ const {mkdtempSync,writeFileSync,rmSync}=await import('node:fs');
+ const {tmpdir}=await import('node:os');
+ const {join,resolve}=await import('node:path');
+ const {createContinuityAttempt}=await import('../qa/certification/production-batches.mjs');
+ const {readSharedAttempt,casClaimWriter,publishCas}=await import('../qa/certification/continuity-cas.mjs');
+ const env={...process.env,GIT_AUTHOR_NAME:'t',GIT_AUTHOR_EMAIL:'t@invalid',GIT_COMMITTER_NAME:'t',GIT_COMMITTER_EMAIL:'t@invalid'};
+ const g=(cwd,...a)=>execFileSync('git',a,{cwd,env,encoding:'utf8'}).trim();
+ const root=mkdtempSync(join(tmpdir(),'stem06-cas-'));
+ try{
+  const remote=join(root,'remote.git'),seed=join(root,'seed'),path='qa/certification/continuity-fixture.json';
+  g(root,'init','--quiet','--bare',remote);g(root,'init','--quiet',seed);
+  g(seed,'checkout','--quiet','-b','main');
+  execFileSync('mkdir',['-p',join(seed,'qa/certification')]);
+  const attempt=createContinuityAttempt({scope:'ADM-PAA',branch:'main',checkout:'a'.repeat(40)});
+  writeFileSync(join(seed,path),JSON.stringify({fronts:[{block_id:'X'}],continuity_attempt:attempt},null,2)+'\n');
+  g(seed,'add','.');g(seed,'commit','--quiet','-m','seed');g(seed,'remote','add','origin',remote);g(seed,'push','--quiet','origin','main');
+  const clone=name=>{const d=join(root,name);g(root,'clone','--quiet',remote,d);return d};
+  const [a,b,c]=['a','b','c'].map(clone);
+  const base=readSharedAttempt({cwd:a,branch:'main',path});
+  // Two independent OS processes race from the same observed tip for the same ID.
+  const cli=resolve('qa/certification/continuity-cas.mjs');
+  const run=(cwd,writer)=>new Promise(done=>{
+   const p=spawn(process.execPath,[cli,'claim','--branch','main','--path',path,'--scope','cell','--writer',writer,'--id','x','--expect-head',base.head],{cwd,env});
+   let out='';p.stdout.on('data',d=>out+=d);p.on('close',code=>done({code,...JSON.parse(out.trim().split('\n').pop())}));
+  });
+  const results=await Promise.all([run(a,'A'),run(b,'B')]);
+  const won=results.filter(r=>r.status==='CLAIMED'),lost=results.filter(r=>r.status==='CAS_REJECTED');
+  assert.equal(won.length,1);assert.equal(lost.length,1);assert.equal(lost[0].code,3);
+  const after=readSharedAttempt({cwd:c,branch:'main',path});
+  const winner=results[0].status==='CLAIMED'?'A':'B',loser=winner==='A'?'B':'A';
+  assert.equal(after.head,won[0].head);assert.equal(after.attempt.writers['id:x'],winner);
+  assert.equal(after.attempt.version,base.attempt.version+1);assert.equal(after.attempt.attempt,base.attempt.attempt);
+  assert.equal(g(c,'rev-parse',after.head+'^'),base.head);
+  // The loser re-reads: the same ID stays owned; a disjoint ID is claimed on top, keeping history.
+  assert.throws(()=>casClaimWriter({cwd:winner==='A'?b:a,branch:'main',path,claim:{scope:'cell',writer:loser,ids:['x']}}),/scope owned/);
+  const disjoint=casClaimWriter({cwd:c,branch:'main',path,claim:{scope:'cell-2',writer:loser,ids:['y']}});
+  assert.equal(disjoint.status,'CLAIMED');assert.equal(disjoint.attempt.writers['id:y'],loser);assert.equal(disjoint.attempt.writers['id:x'],winner);
+  assert.equal(g(c,'rev-parse',disjoint.head+'^'),after.head);
+  // A writer holding a stale observation is rejected by the remote, not overwritten.
+  const stale=publishCas({cwd:a,branch:'main',path,parent:base.head,text:after.text,message:'stale'});
+  assert.equal(stale.status,'CAS_REJECTED');
+  assert.equal(readSharedAttempt({cwd:c,branch:'main',path}).head,disjoint.head);
+  assert.equal(casClaimWriter({cwd:a,branch:'main',path,expectHead:base.head,claim:{scope:'cell-3',writer:'C',ids:['z']}}).status,'CAS_REJECTED');
+  // Re-claiming what one already owns publishes nothing.
+  assert.equal(casClaimWriter({cwd:c,branch:'main',path,claim:{scope:'cell-2',writer:loser,ids:['y']}}).status,'UNCHANGED');
+  // Forged or foreign shared state fails closed before any publication.
+  const forged=JSON.parse(after.text);forged.continuity_attempt={...forged.continuity_attempt,writers:{}};
+  publishCas({cwd:c,branch:'main',path,parent:disjoint.head,text:JSON.stringify(forged),message:'forged'});
+  assert.throws(()=>readSharedAttempt({cwd:c,branch:'main',path}),/invalid shared continuity attempt/);
+  assert.throws(()=>casClaimWriter({cwd:c,branch:'main',path,claim:{scope:'cell-4',writer:'D',ids:['w']}}),/invalid shared continuity attempt/);
+  for(const bad of [{branch:'-x'},{path:'../x'},{path:'/abs'}])
+   assert.throws(()=>readSharedAttempt({cwd:c,branch:'main',path,...bad}),/invalid shared continuity location/);
+  // seed + winner + disjoint + forged: rejected writers left no commit on the branch.
+  assert.equal(g(c,'rev-list','--count','refs/stem-cas/observed'),'4');
+ }finally{rmSync(root,{recursive:true,force:true})}
+});
