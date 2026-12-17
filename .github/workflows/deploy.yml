@@ -88,6 +88,17 @@ jobs:
           name: adm-cell-repaired-study-browser-h
           path: reports/adm-cell-repaired-study-browser.json
           if-no-files-found: error
+      - name: Verify repaired Idea principal Study identities in isolated browser projection
+        if: github.event_name == 'pull_request' && github.head_ref == 'adm/idea-principal-contrastes-20261217'
+        env:
+          ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
+        run: node scripts/audit-main-idea-repairs-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'adm/idea-principal-contrastes-20261217'
+        with:
+          name: adm-main-idea-repairs-browser-h
+          path: reports/adm-main-idea-repairs-browser.json
+          if-no-files-found: error
       - name: Exercise all 150 published Proporciones in the same browser job
         env:
           ADM_PLAYWRIGHT_ROOT: /tmp/adm-playwright
