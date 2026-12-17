@@ -77,13 +77,38 @@ const errors = {
   ['Descartar testimonios orales discrepantes','La discrepancia motivó la consulta de otras fuentes antes de descartar testimonios.']]
 };
 
+// Isolated successors. The M2 browser evidence belongs only to the original
+// projections. Keep the stimulus, operation and error-specific explanations.
+const contrasts={
+ 'espanol-basico-2':{
+  options:['Las familias inauguraron la biblioteca comunal','La biblioteca repartió libros entre familias','Las familias ampliaron sus bibliotecas privadas'],
+  explanation:'Las familias reunieron libros con un fin común. El texto explica para qué lo hicieron, sin confirmar que la biblioteca ya esté abierta.'
+ },
+ 'espanol-basico-3':{
+  options:['Prestar atención en las clases ayuda a dormir más horas','Dormir suficientes horas permite obtener mejores notas en clase','La investigación propone horarios de sueño para cada estudiante'],
+  explanation:'El hallazgo relaciona el descanso suficiente con una mejor atención en clase. Para resumirlo hay que conservar la dirección de esa relación y el efecto estudiado.'
+ },
+ 'reading-original-basico-0-0':{
+  options:['Los vecinos midieron cuánto aprendió cada visitante de la biblioteca','El aumento de préstamos llevó a los vecinos a ampliar el horario','Los estudiantes entrevistaron a los vecinos del barrio Los Pinos']
+ },
+ 'reading-original-intermedio-5-0':{
+  options:['Priorizar la versión mayoritaria','Confirmar fechas todavía discutidas','Excluir testimonios orales contradictorios'],
+  explanation:'El museo comparó los relatos con documentos de la época. Al distinguir lo confirmado de lo que seguía en estudio, hizo explícitos los límites de la evidencia.'
+ }
+};
+function distractors(id,contrast){
+ const edit=contrast&&contrasts[id];
+ return edit?errors[id].map(([,reason],i)=>[edit.options[i],reason]):errors[id];
+}
+
 function signal(q){
  const sizes=q.options.map(x=>x.trim().length);
  const unique=n=>sizes.filter(k=>k===n).length===1&&sizes[q.correct]===n;
  return {longest:unique(Math.max(...sizes)),shortest:unique(Math.min(...sizes))};
 }
 
-export function projectMainIdeas(bank=BANK){
+export function projectMainIdeas(bank=BANK,{contrast=false}={}){
+ const originals=contrast?new Map(projectMainIdeas(bank).map(r=>[r.id,r.candidate_digest])):null;
  return Object.entries(pins).map(([id,[prior,private_hash]])=>{
   const matches=bank.filter(q=>q.id===id);
   assert.equal(matches.length,1,'inventory drift');
@@ -95,27 +120,30 @@ export function projectMainIdeas(bank=BANK){
    q.options[q.correct]='Los vecinos sembraron árboles para recuperar un parque';
    q.explanation='La acción principal fue sembrar árboles para recuperar el parque. La recuperación era el propósito de los vecinos y el texto no informa su resultado.';
   }
+  const edit=contrast&&contrasts[id];
+  if(edit?.explanation)q.explanation=edit.explanation;
+  const choices=distractors(id,contrast);
   Object.assign(q,{candidateOnly:true,semantic_status:'REVIEW',reviewStatus:'REVIEW',wrongExplanation:q.explanation,optionExplanations:{}});
   const before=signal(q);
   const stimulus=stimulusKey(q);
   let n=0;
   for(let i=0;i<4;i++){
    if(i===q.correct){q.optionExplanations[i]=q.explanation;continue;}
-   const [option,feedback]=errors[id][n++];
+   const [option,feedback]=choices[n++];
    q.options[i]=option;
    q.optionExplanations[i]=feedback+' '+q.explanation;
   }
   assert.equal(stimulusKey(q),stimulus);
   assert.equal(bank.filter(x=>x.id!==id&&stimulusKey(x)===stimulusKey(q)).length,0);
-  return {id,prior,private_hash,objective:q.passage?'IP-02':'IP-01',before,after:verifyMainIdea(q),candidate_digest:digest(q),candidate:q};
+  return {id,prior,private_hash,objective:q.passage?'IP-02':'IP-01',before,after:verifyMainIdea(q,{contrast}),...(edit?{previous_candidate_digest:originals.get(id)}:{}),candidate_digest:digest(q),candidate:q};
  });
 }
 
-export function verifyMainIdea(q){
+export function verifyMainIdea(q,{contrast=false}={}){
  assert.ok(Object.hasOwn(errors,q.id)&&q.candidateOnly===true&&q.reviewStatus==='REVIEW'&&q.semantic_status==='REVIEW','scope drift');
  assert.equal(q.options.length,4);
  assert.equal(new Set(q.options.map(s=>s.trim())).size,4,'duplicate option');
- for(const [text,reason] of errors[q.id]){
+ for(const [text,reason] of distractors(q.id,contrast)){
   const i=q.options.indexOf(text);
   assert.ok(i>=0&&i!==q.correct,'distractor drift');
   assert.equal(distinctOptionFeedback(q,i),reason,'feedback drift');

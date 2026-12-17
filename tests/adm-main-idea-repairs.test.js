@@ -146,3 +146,41 @@ test('Idea principal · vincular los 64 recorridos M2 al intento revisado sin ac
   assert.throws(()=>verify({...h,records:[{...first,...patch},second,...rest]}),assert.AssertionError);
  }
 });
+
+test('Idea principal · los extremos combinados no resuelven la cohorte por descarte',()=>{
+ const prior=projectMainIdeas(),next=projectMainIdeas(BANK,{contrast:true});
+ const signals=rows=>{
+  let alone=0,survives=0;
+  const counts=[[0,0],[0,0]];
+  for(const {candidate:q} of rows){
+   const remaining=new Set([0,1,2,3]);
+   for(const [i,measure] of [s=>s.length,s=>s.trim().split(/\s+/u).length].entries()){
+    const sizes=q.options.map(measure);
+    for(const [j,n] of [Math.min(...sizes),Math.max(...sizes)].entries()){
+     if(sizes.filter(k=>k===n).length!==1)continue;
+     remaining.delete(sizes.indexOf(n));
+     if(sizes[q.correct]===n)counts[i][j]++;
+    }
+   }
+   if(remaining.has(q.correct)){survives++;if(remaining.size===1)alone++;}
+  }
+  return {alone,survives,counts};
+ };
+ assert.deepEqual(signals(prior),{alone:2,survives:8,counts:[[0,0],[0,0]]});
+ assert.deepEqual(signals(next),{alone:0,survives:4,counts:[[2,2],[2,2]]});
+ for(const [i,row] of next.entries()){
+  const q=row.candidate,old=prior[i];
+  assert.equal(row.id,old.id);
+  if(row.candidate_digest===old.candidate_digest){assert.deepEqual(row,old);continue;}
+  assert.equal(row.previous_candidate_digest,old.candidate_digest);
+  assert.equal(q.semantic_status,'REVIEW');
+  assert.equal(q.candidateOnly,true);
+  const hits=witnesses.filter(([anchor])=>(q.passage||q.prompt).includes(anchor));
+  assert.equal(hits.length,1);
+  assert.deepEqual(q.options.filter(s=>hits[0][1].test(s)),[q.options[q.correct]]);
+  assert.equal(new Set(Object.values(q.optionExplanations)).size,4);
+  assert.throws(()=>verifyMainIdea({...q,correct:(q.correct+1)%4},{contrast:true}),/distractor drift/);
+  assert.throws(()=>verifyMainIdea({...q,optionExplanations:Array(4).fill(q.explanation)},{contrast:true}),/feedback drift/);
+ }
+ assert.deepEqual(projectMainIdeas(),prior);
+});
