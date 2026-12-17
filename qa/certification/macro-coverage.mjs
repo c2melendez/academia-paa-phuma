@@ -68,7 +68,7 @@ export function productivityReview({windows=[],current=null}={}){
 
 // Consume a reviewed pace.py result only while both the fixed cohort and
 // accepted identities match. Re-reading it never creates another window.
-export function cellPaceAction(cell,proof,pages,receipt){
+export function cellPaceAction(cell,proof,pages,receipt,recent){
  const review={action:'MEASURE',scope:'NATURALES-01/SIM',published:null,eligible_to_published:null,
   authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
  if(!proof||hash(proof)!=='b7777c832860913903e9ac38a3e5da6dd85df5b1122b97454ac73e337e2f3acb'||
@@ -92,9 +92,19 @@ export function cellPaceAction(cell,proof,pages,receipt){
  if(digest(pairs)!==pages.published_sha256||hash(pairs.map(r=>r[0]))!==proof.cohort_sha256||
     !cell.records.every(r=>published.some(q=>q.id===r.id&&q.content_hash===r.content_hash&&
       q.reviewed_content_hash===r.reviewed_content_hash)))return partial;
+ // Historical windows only. Keep the previous receipt as a separate fallback.
+ const bound=recent&&hash(recent)==='a22c43f8d2cbac901220691c4d67e386c6358d2168896124ceea8b996af0e896'&&
+  recent.last.published_sha256===pages.published_sha256&&recent.last.marker===recent.last.checkout;
+ if(bound){
+  const x=recent.partial;
+  Object.assign(partial,{historical_through:x.after_sha,wall_hours:x.wall_hours,windows_observed:x.comparable_windows});
+ }
  return {...review,action:'REVIEW_CURRENT_PAGES',next:'PRESERVE_HISTORICAL_PAGES_OBSERVATION',
   partial_build:partial,observed_checkout:pages.checkout,windows_observed:d.comparable_windows,
   integrated:published.length,published:published.length,eligible:published.length,eligible_to_published:1,
-  denominator:d.denominator,net_semantic_pass:null,live_verified_now:false,active_hours:null};
+  denominator:d.denominator,net_semantic_pass:null,live_verified_now:false,active_hours:null,
+  ...(bound?{observed_checkout:recent.last.checkout,net_semantic_pass:recent.diagnosis.net,
+   windows_observed:recent.diagnosis.comparable_windows,wall_hours:recent.diagnosis.wall_hours,
+   published_cohort_action:recent.diagnosis.decision,revoked:recent.diagnosis.revoked}:{})};
 
 }

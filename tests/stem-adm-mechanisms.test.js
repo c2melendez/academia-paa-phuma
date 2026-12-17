@@ -252,3 +252,31 @@ test('STEM-06 CAS: independent processes cannot both claim the same writer scope
   assert.equal(g(c,'rev-list','--count','refs/stem-cas/observed'),'4');
  }finally{rmSync(root,{recursive:true,force:true})}
 });
+
+test('STEM-08: bound Pages windows preserve the partial-build diagnosis and reject changed evidence',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {cellPaceAction}=await import('../qa/certification/macro-coverage.mjs');
+ const read=name=>JSON.parse(readFileSync(new URL('../qa/certification/'+name,import.meta.url)));
+ const receipt=read('evidence/ADM-NATURALES-01-c09-pages-e1.json');
+ const {cell_sim_pace:pace,cell_pages:pages,cell_pages_windows:recent}=read('stem-adm-matrix-2026-12-16.json').cells.find(c=>c.mechanism==='STEM-08').receipts;
+ const sim=receipt.rows.filter(r=>r.bank_role==='simulacro');
+ const cell={authority:'NATIVE_CELL_PARTIAL_BUILD_OBSERVATION_NO_PASS',
+  records:sim.slice(0,pages.prior_admissions).map(r=>({...r,criteria_revision:'7.11',semantic_status:'PASS_SEMANTIC',oracle_status:'VERIFIED'})),
+  held_ids:sim.slice(pages.prior_admissions).map(r=>r.id)};
+ const observe=r=>cellPaceAction(cell,pace,pages,receipt,r);
+ const observed=observe(recent);
+ assert.equal(observed.partial_build.action,'DIAGNOSE');
+ assert.equal(observed.partial_build.integrated,12);
+ assert.equal(observed.observed_checkout,recent.last.checkout);
+ assert.equal(observed.net_semantic_pass,0);
+ assert.equal(observed.published,18);
+ assert.equal(observed.eligible_to_published,1);
+ assert.equal(observed.live_verified_now,false);
+ assert.equal(observed.new_pass,0);
+ for(const mutate of [r=>r.last.marker='',r=>r.diagnosis.net=6,r=>r.cuts.pop()]){
+  const altered=structuredClone(recent);mutate(altered);
+  assert.deepEqual(observe(altered),observe(undefined));
+ }
+ cell.records[0].content_hash='0'.repeat(64);
+ assert.equal(observe(recent).action,'MEASURE');
+});

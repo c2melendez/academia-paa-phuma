@@ -151,7 +151,7 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
   const cell=continuity.exclusive_cell_publication;
   const receipts=matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts;
   const {readCellC09PagesE1}=await import('../qa/certification/cell-c09-adjudication.mjs');
-  continuity.productivity.cell_sim=cellPaceAction(cell,receipts?.cell_sim_pace,receipts?.cell_pages,readCellC09PagesE1());
+  continuity.productivity.cell_sim=cellPaceAction(cell,receipts?.cell_sim_pace,receipts?.cell_pages,readCellC09PagesE1(),receipts?.cell_pages_windows);
   continuity.next.sac=continuity.productivity.cell_sim;
   console.log("STEM_CELL_SAC "+JSON.stringify(continuity.next.sac));
   const cellRecords=cell.records.map(r=>{const q=build.EXCLUSIVE_BANK.find(x=>x.id===r.id),a=build.EXCLUSIVE_ADMISSIONS.find(x=>x.id===r.id);return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},criteria_revision:r.criteria_revision,semantic_status:r.semantic_status,oracle_status:r.oracle_status,scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),publication:r.publication,teacher_status:r.teacher_status,empirical_status:r.empirical_status};});

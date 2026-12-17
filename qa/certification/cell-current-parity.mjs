@@ -63,12 +63,19 @@ export function traceCellRoute({route,play,rows}){
 
 // Read-only projection verified against the live provider by Play's native index test.
 // No import of executable code, route contents, item identities or decisions.
-const providerRevision='ff65703066e2679291258b9b87b91b0027fa0597';
-const providerDigest='0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b';
+const providerRevision='9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c';
+const providerDigest='9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f';
 // Local join only. Keep native admission, historical R4 and live UI checks separate.
 export function matchCellProvider(provider,records){
  const {version,plan_sha256,coverage,objectives,families,feedback,mapping,checks}=provider;
- assert.equal(version,2);
+ // Only the reviewed aggregate crosses repositories, never model payloads.
+ assert.deepEqual(sorted(Object.keys(provider)),['checks','coverage','families','feedback','mapping','objectives','plan_sha256','version']);
+ assert.equal(version,3);
+ assert.equal(families,105);
+ for(const row of mapping){
+  assert.deepEqual(sorted(Object.keys(row)),['guided','objective','transfer']);
+  assert.ok(Array.isArray(row.guided)&&row.guided.length>0&&new Set(row.guided).size===row.guided.length,'invalid guided links');
+ }
  assert.equal(plan_sha256,'654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa');
  assert.equal(objectives,Object.keys(links).length);
  assert.deepEqual(sorted(mapping.map(m=>m.objective)),Object.keys(links));
@@ -76,7 +83,7 @@ export function matchCellProvider(provider,records){
  for(const mode of modes)assert.deepEqual(coverage.filter(c=>c[0]===mode).map(c=>c.slice(1)),
   [['principiante',30],['intermedio',50],['avanzado',70]]);
  assert.equal(feedback,coverage.reduce((sum,c)=>sum+c[2],0));
- assert.deepEqual(checks,{quiz_options:600,construction_choices:1200,classification_statements:450});
+ assert.deepEqual(checks,{quiz_options:600,construction_choices:1200,classification_statements:450,classification_feedback:150});
  assert.equal(records.length,150);
  assert.equal(new Set(records.map(r=>r.id)).size,records.length);
  const byObjective=mapping.map(({objective,guided,transfer})=>{

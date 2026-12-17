@@ -550,8 +550,8 @@ test('STEM-07: even complete totals cannot hide a broken guided link or transfer
  const {matchCellProvider}=await import('../qa/certification/cell-current-parity.mjs');
  const mapping=[1,2,3,4].map(i=>({objective:'CE-0'+i,guided:['fixture-'+i],transfer:1}));
  const coverage=['clasificar','quiz','construir'].flatMap(mode=>[['principiante',30],['intermedio',50],['avanzado',70]].map(pair=>[mode,...pair]));
- const provider={version:2,plan_sha256:'654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa',
-  objectives:4,feedback:450,mapping,coverage,checks:{quiz_options:600,construction_choices:1200,classification_statements:450}};
+ const provider={version:3,families:105,plan_sha256:'654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa',
+  objectives:4,feedback:450,mapping,coverage,checks:{quiz_options:600,construction_choices:1200,classification_statements:450,classification_feedback:150}};
  const records=Array.from({length:150},(_,i)=>({id:'fixture-'+i,level:['basico','intermedio','avanzado'][i%3],
   objective:mapping[i%4].objective,repasoBridge:mapping[i%4].guided}));
  const result=matchCellProvider(provider,records);
@@ -559,6 +559,11 @@ test('STEM-07: even complete totals cannot hide a broken guided link or transfer
  for(const change of [r=>r[0].repasoBridge=['unknown'],r=>r[0].id=r[1].id,r=>r[0].objective='other']){
   const copy=structuredClone(records);change(copy);
   assert.throws(()=>matchCellProvider(provider,copy));
+ }
+ for(const change of [v=>v.checks.classification_feedback--,v=>v.version=2,v=>v.families--,
+   v=>v.mapping[0].guided.push(v.mapping[0].guided[0]),v=>v.mapping[0].key=true,v=>v.pass=true]){
+  const mutated=structuredClone(provider);change(mutated);
+  assert.throws(()=>matchCellProvider(mutated,records));
  }
  const incomplete=structuredClone(provider);incomplete.mapping[0].transfer=0;
  assert.throws(()=>matchCellProvider(incomplete,records),/incomplete objective/);
