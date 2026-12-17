@@ -220,3 +220,42 @@ test('STEM-06 DC: native continuity snapshot rejects changed HEAD, dependencies 
  }
  assert.throws(()=>assertContinuitySnapshot(snapshot,{...snapshot,ledger:['c'.repeat(64)]}),/invalid native continuity snapshot/);
 });
+
+test('STEM-06: a large native report binds the writer to one current batch and one branch tip',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const {mkdtempSync,mkdirSync,writeFileSync,rmSync}=await import('node:fs');
+ const {join}=await import('node:path');
+ const {tmpdir}=await import('node:os');
+ const {createContinuityAttempt,recordMoment}=await import('../qa/certification/production-batches.mjs');
+ const {claimCurrentBatch,readSharedAttempt}=await import('../qa/certification/continuity-cas.mjs');
+ const root=mkdtempSync(join(tmpdir(),'paa-cursor-'));
+ try{
+  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
+  const branch='review',checkout='1'.repeat(40),path='qa/certification/stem-adm-matrix-2026-12-16.json';
+  const plan=buildBatches([task('x','Célula','COMPLETE_CRITERIA',['B']),task('y','Genética','COMPLETE_CRITERIA',['A'])]);
+  const attempt=createContinuityAttempt({scope:'ADM-PAA-BANK',checkout,branch});
+  const first=recordMoment(attempt,{checkout,branch,kind:'M1'});
+  git('init','-q','-b',branch);
+  mkdirSync(join(root,'reports'));
+  mkdirSync(join(root,'qa/certification'),{recursive:true});
+  const {createHash}=await import('node:crypto');
+  const production_batches_sha256=createHash('sha256').update(JSON.stringify(plan)).digest('hex');
+  const report='reports/phuma-certification-continuity.json';
+  writeFileSync(join(root,report),JSON.stringify({checkout,production_batches:plan,continuity_attempt:first,padding:'a'.repeat(1100000)}));
+  writeFileSync(join(root,path),JSON.stringify({checkpoint:{writer_source:{checkout,production_batches_sha256}},continuity_attempt:first,padding:'b'.repeat(1100000)}));
+  git('add',path);git('-c','user.name=Test','-c','user.email=qa@example.invalid','commit','-qm','seed');
+  git('clone','-q','--bare','.','remote.git');
+  const args={cwd:root,remote:join(root,'remote.git'),branch,checkout,writer:'A',ids:['x'],expectHead:git('rev-parse','HEAD')};
+  assert.throws(()=>claimCurrentBatch({...args,checkout:'2'.repeat(40)}),/foreign/);
+  assert.throws(()=>claimCurrentBatch({...args,ids:['z']}),/outside/);
+  assert.throws(()=>claimCurrentBatch({...args,ids:['x','y']}),/cross-batch/);
+  const won=claimCurrentBatch(args);
+  assert.equal(won.status,'CLAIMED');
+  assert.equal(claimCurrentBatch({...args,writer:'B'}).status,'CAS_REJECTED');
+  assert.throws(()=>claimCurrentBatch({...args,expectHead:won.head,writer:'B'}),/owned/);
+  const current=readSharedAttempt({...args,path});
+  assert.deepEqual(current.attempt.moments,first.moments);
+  assert.equal(current.document.production_batches,undefined);
+  assert.equal(current.document.checkpoint.writer_source.production_batches_sha256,production_batches_sha256);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});

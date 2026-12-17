@@ -10,7 +10,7 @@ import {reconcileProportionsPublication} from '../qa/certification/proportions-r
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,planAgainstReviewedIndex} from '../qa/certification/criterion-impact.mjs';
-import {macroCoverage,productivityReview} from '../qa/certification/macro-coverage.mjs';
+import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
@@ -80,12 +80,16 @@ continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
 continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
-// Continue the attempt observed in 17012826874. A branch change never opens M1.
-const priorAttempt=previous?.continuity_attempt??{
- authority:'CONTINUITY_ATTEMPT_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
- scope:'ADM-PAA-BANK',attempt:1,checkout:continuity.criterion_impact_baseline.baseline.checkout,
- branch:'main',moments:[],writers:{},version:1,history:[]};
-if(priorAttempt.scope!=='ADM-PAA-BANK'||(previous&&priorAttempt.checkout!==previous.checkout))
+// Resume the shared attempt from M0 17096566059. Local observations may
+// extend a common history but cannot drop a claim or invent a new attempt.
+const matrix=JSON.parse(readFileSync(new URL('../qa/certification/stem-adm-matrix-2026-12-16.json',import.meta.url)));
+const shared=matrix.continuity_attempt;
+const priorAttempt=previous?.continuity_attempt??shared;
+if(shared.scope!=='ADM-PAA-BANK'||shared.checkout!==matrix.checkpoint.writer_source.checkout||
+ priorAttempt.scope!==shared.scope||priorAttempt.attempt!==shared.attempt||
+ (previous&&priorAttempt.checkout!==previous.checkout)||
+ JSON.stringify(priorAttempt.history.slice(0,shared.history.length))!==JSON.stringify(shared.history)||
+ priorAttempt.history.slice(shared.history.length).some(event=>event.event!=='OBSERVED'))
  throw Error('Mismatched native continuity attempt');
 continuity.continuity_attempt=observeContinuity(priorAttempt,{checkout:report.checkout,
  branch:process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'local'});
@@ -94,8 +98,8 @@ continuity.productivity=productivityReview(ledger.productivity_observations);
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
-const cellStudy=recoverCurrentCellStudyCohort();
-continuity.play_cell_provider=await observePlayCellProvider();
+const cellStudy=recoverCurrentCellStudyCohort({includeBridge:true});
+continuity.play_cell_provider=await observePlayCellProvider(fetch,cellStudy.records);
 console.log('STEM_CELL_PROVIDER '+JSON.stringify(continuity.play_cell_provider));
 continuity.cell_study_recovery={
  authority:cellStudy.authority,
@@ -145,6 +149,11 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
   const oldBuild={...build,EXCLUSIVE_BANK:build.EXCLUSIVE_BANK.filter(q=>!q.id.startsWith('adm-simulacro-celula-')),EXCLUSIVE_ADMISSIONS:build.EXCLUSIVE_ADMISSIONS.filter(q=>!q.id.startsWith('adm-simulacro-celula-'))};
   const operations=exclusiveObservation(report.checkout,oldBuild);
   const cell=continuity.exclusive_cell_publication;
+  const receipts=matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts;
+  const {readCellC09PagesE1}=await import('../qa/certification/cell-c09-adjudication.mjs');
+  continuity.productivity.cell_sim=cellPaceAction(cell,receipts?.cell_sim_pace,receipts?.cell_pages,readCellC09PagesE1());
+  continuity.next.sac=continuity.productivity.cell_sim;
+  console.log("STEM_CELL_SAC "+JSON.stringify(continuity.next.sac));
   const cellRecords=cell.records.map(r=>{const q=build.EXCLUSIVE_BANK.find(x=>x.id===r.id),a=build.EXCLUSIVE_ADMISSIONS.find(x=>x.id===r.id);return {id:r.id,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,bank_role:r.bank_role,scope:{area:q.area,topic:q.topic,subtopic:q.subtopic,level:q.level},criteria_revision:r.criteria_revision,semantic_status:r.semantic_status,oracle_status:r.oracle_status,scores:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,a.criteria[k].score])),publication:r.publication,teacher_status:r.teacher_status,empirical_status:r.empirical_status};});
   // Aggregate only exact scoped native observations; do not freeze the macro
   // cardinality to the two historical cohorts.
