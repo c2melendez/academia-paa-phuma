@@ -40,9 +40,13 @@ export function attachCriterionEvidence(entries,bank,options){
  });
 }
 // Advisory impact only: compare the per-criterion fingerprints already in the
-// native index. It never grants PASS or authorizes omitting a required gate.
-export function criterionImpact(currentEntries,previousEntries){
+// native index against the dependency policy that produced them. It never
+// grants PASS or authorizes omitting a required gate. The policy preimage is
+// required: a well-formed 64-hex digest that does not derive from the declared
+// dependencies must not preserve a criterion.
+export function criterionImpact(currentEntries,previousEntries,options){
  need(Array.isArray(currentEntries)&&Array.isArray(previousEntries),'Invalid criterion impact inputs');
+ const policy=policyOf(options);
  const previous=new Map(previousEntries.map(e=>[e.id,e])),seen=new Set();
  need(previous.size===previousEntries.length,'Duplicate criterion impact baseline');
  const validEvidence=e=>e&&hex(e.content_hash)&&hex(e.check_hash)&&e.criterion_evidence&&CRITERIA.every(k=>{
@@ -59,7 +63,12 @@ export function criterionImpact(currentEntries,previousEntries){
   seen.add(entry.id);
   const base=previous.get(entry.id);
   need(validEvidence(entry)&&validEvidence(base),'Invalid per-criterion evidence hash');
-  const stale=CRITERIA.filter(k=>entry.criterion_evidence[k].hash!==base.criterion_evidence[k].hash);
+  // Recompute the dependency preimage instead of trusting the declared digest.
+  // A mismatch invalidates only that criterion; unrelated criteria are kept.
+  const derived=k=>depsFor(policy,k);
+  const stale=CRITERIA.filter(k=>entry.criterion_evidence[k].hash!==base.criterion_evidence[k].hash||
+   entry.criterion_evidence[k].dependencies!==derived(k)||
+   base.criterion_evidence[k].dependencies!==derived(k));
   return {id:entry.id,content_changed:entry.content_hash!==base.content_hash,
    stale_criteria:stale,preserved_criteria:CRITERIA.filter(k=>!stale.includes(k)),semantic_status:'REVIEW',new_pass:0};
  });
@@ -71,13 +80,13 @@ export function criterionImpact(currentEntries,previousEntries){
 
 // Reviewed index of the native continuity report (job 153506686180).
 // This is an observation baseline, never an accepted A-H ledger.
-export function planAgainstReviewedIndex(entries,previous){
+export function planAgainstReviewedIndex(entries,previous,options){
  const baseline={checkout:'5771f2b497352605dc75e086fb2f85b9bf0a124c',run:49822018770,artifact:17012826874,
   index_sha256:'3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641'};
  const unchanged=digest(entries)===baseline.index_sha256;
  if(!unchanged&&(!previous||previous.checkout!==baseline.checkout||
     digest(previous.criterion_evidence_index)!==baseline.index_sha256))
   return {baseline,status:'RECOVER_BASELINE',new_pass:0,publication_authorized:false,records:[],stale_ids:null};
- const impact=criterionImpact(entries,unchanged?entries:previous.criterion_evidence_index);
+ const impact=criterionImpact(entries,unchanged?entries:previous.criterion_evidence_index,options);
  return {...impact,baseline,status:unchanged?'EXACT_INDEX_MATCH':'COMPARED'};
 }

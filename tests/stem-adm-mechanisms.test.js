@@ -10,6 +10,7 @@ import {productivityReview,macroCoverage} from '../qa/certification/macro-covera
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
 const policy={criterion_dependencies:{A:['source'],B:['oracle'],C:['source'],D:['source'],E:['source'],F:['source'],G:['source'],H:['ui']},dependency_hashes:{source:'a'.repeat(64),oracle:'b'.repeat(64),ui:'c'.repeat(64)}};
+const opts={dependencies:deps,...policy};
 const indexFor=(bank,options=policy)=>{
  const index=buildIndex(bank,auditIdentities(bank),[],deps);
  index.entries=attachCriterionEvidence(index.entries,bank,{dependencies:deps,...options});
@@ -21,25 +22,25 @@ test('STEM-05 PAA: per-criterion evidence revalidates only affected criterion an
  const base=indexFor([q]);
  assert.deepEqual(Object.keys(base.entries[0].criterion_evidence),[...'ABCDEFGH']);
  const changedUi=indexFor([q],{...policy,dependency_hashes:{...policy.dependency_hashes,ui:'d'.repeat(64)}});
- const impact=criterionImpact(changedUi.entries,base.entries);
+ const impact=criterionImpact(changedUi.entries,base.entries,opts);
  assert.deepEqual(impact.records[0].stale_criteria,['H']);
  assert.deepEqual(impact.records[0].preserved_criteria,[...'ABCDEFG']);
  assert.equal(impact.new_pass,0);assert.equal(impact.publication_authorized,false);
  const changedKey=indexFor([{...q,correct:0}]);
- assert.deepEqual(criterionImpact(changedKey.entries,base.entries).records[0].stale_criteria,[...'ABCDEFGH']);
+ assert.deepEqual(criterionImpact(changedKey.entries,base.entries,opts).records[0].stale_criteria,[...'ABCDEFGH']);
  const changedStimulus=indexFor([{...q,prompt:'2 + 4'}]);
- assert.deepEqual(criterionImpact(changedStimulus.entries,base.entries).records[0].stale_criteria,[...'ABCDEFGH']);
+ assert.deepEqual(criterionImpact(changedStimulus.entries,base.entries,opts).records[0].stale_criteria,[...'ABCDEFGH']);
  const unrelatedFeedback=indexFor([{...q,explanation:'Otro feedback.'}]);
- assert.equal(criterionImpact(unrelatedFeedback.entries,base.entries).records[0].stale_criteria.length,0);
+ assert.equal(criterionImpact(unrelatedFeedback.entries,base.entries,opts).records[0].stale_criteria.length,0);
  assert.throws(()=>indexFor([q],{criterion_dependencies:{...policy.criterion_dependencies,H:['missing']},dependency_hashes:policy.dependency_hashes}),/Missing criterion dependency/);
  const forged=structuredClone(base.entries);delete forged[0].criterion_evidence.B.hash;
- assert.throws(()=>criterionImpact(forged,base.entries),/per-criterion/);
+ assert.throws(()=>criterionImpact(forged,base.entries,opts),/per-criterion/);
 });
 
 test('STEM-05 PAA: planner consumes criterion impact and narrows REVALIDATE to affected criteria',()=>{
  const base=indexFor([q]);
  const changed=indexFor([q],{...policy,dependency_hashes:{...policy.dependency_hashes,ui:'d'.repeat(64)}});
- const impact=criterionImpact(changed.entries,base.entries);
+ const impact=criterionImpact(changed.entries,base.entries,opts);
  const criteria=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{kind:'INDIVIDUAL_CRITERION',criteria_revision:'7.11',source_sha256:'a'.repeat(64)}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
  const dossiers={authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,criteria_revision:'7.11',records:[{id:q.id,content_hash:changed.entries[0].content_hash,semantic_status:'REVIEW',criteria_revision:'7.11',criteria,stale_criteria:[],decision:'SUBMIT_NATIVE_ADJUDICATION',pending:[],insufficient:[]}]};
  const plan=simBatches(changed,dossiers,[q],impact);
@@ -116,9 +117,22 @@ test('STEM-05: a 64-digit forgery or a swapped criterion cannot preserve evidenc
  const {entries}=indexFor([q]);
  const forged=structuredClone(entries);
  forged[0].criterion_evidence.B.hash='a'.repeat(64);
- assert.throws(()=>criterionImpact(entries,forged),/per-criterion/);
+ assert.throws(()=>criterionImpact(entries,forged,opts),/per-criterion/);
  forged[0].criterion_evidence.B=forged[0].criterion_evidence.G;
- assert.throws(()=>criterionImpact(forged,entries),/per-criterion/);
+ assert.throws(()=>criterionImpact(forged,entries,opts),/per-criterion/);
+});
+
+test('STEM-05: a well-formed but fabricated dependency digest cannot preserve a criterion',()=>{
+ const base=indexFor([q]);
+ const changedOpts={...policy,dependency_hashes:{...policy.dependency_hashes,oracle:'e'.repeat(64)}};
+ const changedOracle=indexFor([q],changedOpts);
+ assert.deepEqual(criterionImpact(changedOracle.entries,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
+ const forged=structuredClone(changedOracle.entries);
+ const old=base.entries[0].criterion_evidence.B.dependencies;
+ forged[0].criterion_evidence.B.dependencies=old;
+ forged[0].criterion_evidence.B.hash=digest({content_sha256:forged[0].criterion_evidence.B.content_sha256,source_sha256:forged[0].criterion_evidence.B.source_sha256,dependencies:old});
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
 });
 
 test('STEM-07: absent and altered Play capabilities never propagate item data',async()=>{
