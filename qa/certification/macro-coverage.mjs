@@ -38,7 +38,7 @@ export function productivityReview({windows=[],current=null}={}){
   require(value&&typeof value==='object'&&!Array.isArray(value),'Invalid productivity '+label);
   for(const k of ['integrated','published'])require(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
   for(const k of ['candidates','ci_green'])if(value[k]!==undefined&&value[k]!==null)require(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
-  const {eligible,eligible_published,revoked=0}=value;
+  const {eligible,eligible_published,eligible_admitted,revoked=0}=value;
   require(Number.isSafeInteger(revoked)&&revoked>=0,'Invalid productivity revocations');
   // pace.py records additions minus revocations. A loss needs matching withdrawals.
   const net=value.net_semantic_pass;
@@ -47,14 +47,18 @@ export function productivityReview({windows=[],current=null}={}){
   const measured=eligible!==undefined||eligible_published!==undefined;
   if(measured)require(Number.isSafeInteger(eligible)&&Number.isSafeInteger(eligible_published)&&
    eligible>=eligible_published&&eligible_published>=0&&eligible_published<=value.published,'Invalid productivity conversion');
+  if(eligible_admitted!==undefined)require(measured&&Number.isSafeInteger(eligible_admitted)&&
+   eligible_published<=eligible_admitted&&eligible_admitted<=eligible,'Invalid productivity admission conversion');
   const {active_seconds,window_id,comparison_scope}=value;
-  if(active_seconds!=null){
-   require(Number.isFinite(active_seconds)&&active_seconds>0&&
-    typeof window_id==='string'&&window_id.trim()&&typeof comparison_scope==='string'&&comparison_scope.trim(),
+  // A missing duration must not bypass identity or cohort checks.
+  // Preserve historical anonymous counts, never infer their rate.
+  if(active_seconds!=null||window_id!==undefined||comparison_scope!==undefined){
+   require((active_seconds==null||(Number.isFinite(active_seconds)&&active_seconds>0))&&
+    typeof window_id==='string'&&window_id.trim()&&window_id===window_id.trim()&&typeof comparison_scope==='string'&&comparison_scope.trim()&&comparison_scope===comparison_scope.trim(),
     'Invalid productivity window identity or duration');
   }
   return {window_id,comparison_scope,rate:active_seconds==null?null:net*3600/active_seconds,
-   revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
+   eligible,eligible_admitted,eligible_published,revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
    net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
    candidates:value.candidates??null,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
  };
@@ -66,9 +70,10 @@ export function productivityReview({windows=[],current=null}={}){
  }
  // A rate is comparable only inside a single reviewed cohort. Legacy
  // observations still contribute to the existing no-progress check.
- const measured=sequence.filter(w=>w.rate!==null);
- require(new Set(measured.map(w=>w.window_id)).size===measured.length&&
-  new Set(measured.map(w=>w.comparison_scope)).size<=1&&measured.every(w=>Number.isFinite(w.rate)),
+ const identified=sequence.filter(w=>w.window_id!==undefined);
+ const measured=identified.filter(w=>w.rate!==null);
+ require(new Set(identified.map(w=>w.window_id)).size===identified.length&&
+  new Set(identified.map(w=>w.comparison_scope)).size<=1&&measured.every(w=>Number.isFinite(w.rate)),
   'Invalid productivity duplicate or mixed windows');
  const prior=history.filter(w=>w.rate>0).slice(-3);
  const median=prior.length===3?prior.map(w=>w.rate).sort((a,b)=>a-b)[1]:null;
@@ -76,6 +81,9 @@ export function productivityReview({windows=[],current=null}={}){
  const status=observed.revoked>0||trailing>=2||slow?'INTERVENTION_REQUIRED':sequence.length<2?'MEASURE':'CONTINUE';
  return {authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',net_semantic_pass:observed.net_semantic_pass,
   ...(measured.length?{net_pass_per_active_hour:observed.rate,prior_positive_median:median,below_70_percent:slow}:{}),
+  ...(observed.eligible_admitted!==undefined?{
+   eligible_to_admitted:observed.eligible?observed.eligible_admitted/observed.eligible:null,
+   admitted_to_published:observed.eligible_admitted?observed.eligible_published/observed.eligible_admitted:null}:{}),
   revoked:observed.revoked,eligible_to_published:observed.eligible_to_published,
   integrated:observed.integrated,published:observed.published,candidates:observed.candidates,
   ci_green:observed.ci_green,candidates_included_in_pass:false,ci_green_included_in_pass:false,
