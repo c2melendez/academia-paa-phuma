@@ -192,12 +192,187 @@
     }
    ],
    "decision": "Observación H en proyección aislada. El log no sustituye el artefacto ausente ni adjudica H. Preservar el recibo local por separado. Retirado el disparador temporal. Revisar pistas C, PC de IP-02, PF, exclusividad y C09 antes de la admisión nativa."
+  },
+  "contrast_observation": {
+   "pr": 314,
+   "head": "3bd690f91fc529dc5d07e43b5abc10ca2fdbefaa",
+   "base": "2d8ceae29197ba52999ae92da1f137efa1d209d9",
+   "job": 154681050277,
+   "event": "pull_request",
+   "checkout": "b4956450f35bb980961bf65ffb6bd07f0ef9fec4",
+   "run": "50160279748",
+   "attempt": "1",
+   "sha256": "23a6dbcbf6b84143fd5a9b6ab678e7c7dc2eedaa508f5435e78b90dddb99d280",
+   "version": "1.56.1",
+   "summary": {
+    "ids": 4,
+    "study_paths": 16,
+    "exam_review_paths": 16,
+    "new_pass": 0
+   },
+   "runner": "6adb156e661b6c341adb1e11863b6cb820004d852e59ffa5a853ab7f138117ef",
+   "source": "0d6413a13eddfa5098ce6143169b8e9d1d238218f45b28125bfa5419bb4fee6b",
+   "projection": "f18ea59198478debd6b07ecac0f2ef8b47fbbbc535b3361dfa83da0b3029d05b",
+   "candidates": [
+    {
+     "id": "espanol-basico-2",
+     "objective": "IP-01",
+     "prior": "1903bbb15601f295ea4133da9e81daede2e6957abcfba005bd1240070c787445",
+     "private_hash": "b9f7c10373a1f170f656ed331d16dc5df4ede859180cdad5c4ea5a3e4af22e5d",
+     "candidate_digest": "b2ae02b5fb87d0713ddba56dd773142752a02db0d226143171ec6d7b99ee6fa1",
+     "browser_content_hash": "a33ac7f237e91ac051659feba8c45967b9a883e3ba8f5a635be2a6c14429e384",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": true,
+      "shortest": false
+     }
+    },
+    {
+     "id": "espanol-basico-3",
+     "objective": "IP-01",
+     "prior": "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+     "private_hash": "1931cb613090e75556815da5452675b0fa80db9b7a5b8f061e57c4ceda4dcd0a",
+     "candidate_digest": "5d6984d7d81cb948f21c916887c2f66c2947de99f3643f11d885d911c5e9424f",
+     "browser_content_hash": "0cd736c234e9133cadd42b05879aa22f96381e4aa8073ec5e5d26d9a9e83b3b2",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": false,
+      "shortest": true
+     }
+    },
+    {
+     "id": "reading-original-basico-0-0",
+     "objective": "IP-02",
+     "prior": "659a41a5a6003321819d89ce60d4c4afeffef6ca3d07b85320c0aff472d3a437",
+     "private_hash": "8a82851f9be5ae1d53f0b5db7eb81888ba288d91ac0f8f32d4b70df6be7d2b42",
+     "candidate_digest": "669b35ae1bad803e21a82dc0a5c22b962288dd6e31472b2fadb79b84c0964e14",
+     "browser_content_hash": "6b361be5efc4d5afd01f25f52fc64c69cd8647d01410261a96650468876341b6",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": false,
+      "shortest": true
+     }
+    },
+    {
+     "id": "reading-original-intermedio-5-0",
+     "objective": "IP-02",
+     "prior": "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+     "private_hash": "6fe4a71f1e858e9ce4343a06a3f34698df861403d68b363c7ad26de53a066d83",
+     "candidate_digest": "516cbcbe5e73770cbfe3ed3788a32ba45a9b89568c264a06769c01798b888aed",
+     "browser_content_hash": "66c77f0423b89450c15663182fb12e022616083a48e5f718972ab8b969b296f8",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": true,
+      "shortest": false
+     }
+    }
+   ],
+   "records": [
+    {
+     "id": "reading-original-basico-0-0",
+     "content_hash": "6b361be5efc4d5afd01f25f52fc64c69cd8647d01410261a96650468876341b6",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "reading-original-intermedio-5-0",
+     "content_hash": "66c77f0423b89450c15663182fb12e022616083a48e5f718972ab8b969b296f8",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-2",
+     "content_hash": "a33ac7f237e91ac051659feba8c45967b9a883e3ba8f5a635be2a6c14429e384",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-3",
+     "content_hash": "0cd736c234e9133cadd42b05879aa22f96381e4aa8073ec5e5d26d9a9e83b3b2",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    }
+   ],
+   "decision": "Cuatro sucesores en proyección aislada. Observación H del log, sin artefacto independiente. Conservar los cuatro modelos sin cambios y sus recibos. Revisar A–H sobre cada nueva huella antes de admitir."
   }
  },
  "family_review": {
   "alternatives_justified_once_per_family": true,
   "reference": "Plan ESPANOL-01-Idea-principal: objectives IP-01/IP-02/IP-03, fundamentos, puentes y errores comunes; tres actividades y tres transferencias.",
-  "distribution": "Ocho identidades sobre dos objetivos y un nivel básico/intermedio; la familia se consolida sin exigir novedad estructural por ID."
+  "distribution": "Ocho identidades sobre dos objetivos y un nivel básico/intermedio; la familia se consolida sin exigir novedad estructural por ID.",
+  "contrast_review": {
+   "play_checkout": "22dfbf89d14abbb40e4b4f280b5cf6db531b4e2e",
+   "plan": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+   "plan_sha256": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d",
+   "source": "GUIA-PRE-U-UNAH-2026.pdf",
+   "source_sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+   "pf": "Paginación impresa 5, 14 y 67 (PDF 6, 15 y 68). La p. 5 incluye ideas explícitas e implícitas. El ejemplo 4 de la p. 14 distingue información medular de temas parciales. El reactivo 70 de la p. 67 propone elegir una síntesis entre cuatro alternativas. Referencia de forma y operación. La equivalencia de demanda por nivel queda pendiente.",
+   "id": "reading-original-intermedio-5-0",
+   "content_sha256": "516cbcbe5e73770cbfe3ed3788a32ba45a9b89568c264a06769c01798b888aed",
+   "objective": "IP-02",
+   "pc": "IP-A2 y transfer_tasks[1] requieren integrar acciones y limitar el alcance de la conclusión. El museo coteja relatos discrepantes con documentos contemporáneos y comunica qué sigue sin confirmarse. La síntesis debe recoger tanto la contrastación como el límite de certeza. Elegir por mayoría, excluir testimonios o dar fechas por resueltas contradice el pasaje. La pregunta exige inferir un método común a partir de varios indicios.",
+   "residual": "IP-03 requiere justificar la cobertura y fidelidad al comparar títulos o síntesis. El caso del museo no acredita esa operación. Recuperar un caso específico de esa familia y contrastar cada nivel con el plan y el banco. C09 abierto."
+  }
  },
  "records": [
   {
