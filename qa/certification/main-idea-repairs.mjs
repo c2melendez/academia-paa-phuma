@@ -1,0 +1,125 @@
+// Proyección de revisión de identidades existentes. Sin exportación al banco.
+import assert from 'node:assert/strict';
+import {BANK} from '../../data/questionBank.js';
+import {digest} from './incremental-index.mjs';
+import {distinctOptionFeedback} from '../../src/feedback.js';
+import {stimulusKey} from '../../src/certification/identity.js';
+
+// Guía PRE-U UNAH 2026, pp. 6 y 13. Correspondencia propuesta con el plan
+// ESPANOL-01 de Play. PC, PF y decisiones individuales siguen pendientes.
+const pins = {
+  "espanol-basico-0": [
+    "64476a511438dfefecf304fd84cfb0b3bbf4c8045eb9708363e01f219ed55073",
+    "ff94db2275fcda9e9e096730ad51480b53be3a56f376bc8e7902ee86b92067ae"
+  ],
+  "espanol-basico-1": [
+    "b2f63b40eb1980603162f9a73da38c75a046165a9e8ed00050e4ff5786339450",
+    "8d7ac71413cfc40acff6db1adda27893d4ef34a1008028db1c6f8c14e1a9a5d2"
+  ],
+  "espanol-basico-2": [
+    "1903bbb15601f295ea4133da9e81daede2e6957abcfba005bd1240070c787445",
+    "b9f7c10373a1f170f656ed331d16dc5df4ede859180cdad5c4ea5a3e4af22e5d"
+  ],
+  "espanol-basico-3": [
+    "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+    "1931cb613090e75556815da5452675b0fa80db9b7a5b8f061e57c4ceda4dcd0a"
+  ],
+  "reading-original-basico-0-0": [
+    "659a41a5a6003321819d89ce60d4c4afeffef6ca3d07b85320c0aff472d3a437",
+    "8a82851f9be5ae1d53f0b5db7eb81888ba288d91ac0f8f32d4b70df6be7d2b42"
+  ],
+  "reading-original-basico-1-0": [
+    "c0ff699e56738ec8dc4734615bf4fcb028b3bca15f90fcb6acd8873760d00cf3",
+    "5f67fac673d1eed52d0ec0aa0aaa2753675f2848668745a37924eb7ba6611dd5"
+  ],
+  "reading-original-basico-2-0": [
+    "70bfe435c61da5e99941e390439453a17e209e8e7389df3d019914a11f6c1b6f",
+    "64e911e33fc727fc82bc18663d642033bef78de271480b1ecdcca5b179d00d63"
+  ],
+  "reading-original-intermedio-5-0": [
+    "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+    "6fe4a71f1e858e9ce4343a06a3f34698df861403d68b363c7ad26de53a066d83"
+  ]
+};
+// Tres interpretaciones parciales o no sustentadas por estímulo.
+const errors = {
+ 'espanol-basico-0': [
+  ['Los vecinos celebraron la recuperación del parque local','Recuperar el parque era el propósito. El enunciado no informa que se haya logrado.'],
+  ['Numerosos visitantes acudieron al parque durante la jornada','La plaza fue el punto de reunión y los asistentes participaron en la siembra.'],
+  ['La comunidad transformó una plaza en parque','La plaza y el parque son lugares mencionados con funciones distintas.']],
+ 'espanol-basico-1': [
+  ['La campaña estudiantil logró reducir los residuos plásticos','Se presenta una meta. Para afirmar que se alcanzó haría falta medir la reducción.'],
+  ['El colegio organizó una campaña para aumentar el reciclaje de sus alumnos','La iniciativa se atribuye al grupo estudiantil y no se especifica el reciclaje como método.'],
+  ['Un grupo de estudiantes midió los residuos de plástico que genera su colegio','La acción descrita fue organizar una campaña. No se menciona una medición.']],
+ 'espanol-basico-2': [
+  ['Las familias inauguraron la biblioteca comunitaria meses después','Abrir la biblioteca era el objetivo. La inauguración no se confirma.'],
+  ['Una biblioteca repartió sus libros entre las familias del barrio','Las familias reunieron los libros. La entrega en sentido inverso no aparece.'],
+  ['Las familias ampliaron sus propias bibliotecas','El destino previsto era una biblioteca comunal.']],
+ 'espanol-basico-3': [
+  ['Atender en clase facilita dormir más horas','La opción invierte la relación que examinó la investigación.'],
+  ['Dormir suficiente garantiza mejores calificaciones escolares','Se estudió la atención. Las notas quedan fuera del resultado.'],
+  ['El estudio fijó un horario de sueño para cada alumno','El hallazgo describe un beneficio y no prescribe un horario individual.']],
+ 'reading-original-basico-0-0': [
+  ['Los vecinos cuantificaron el aprendizaje individual','La coordinadora explica por qué aún no pueden cuantificar ese aprendizaje.'],
+  ['El aumento de préstamos motivó la ampliación del horario','El aumento se registró después de la ampliación.'],
+  ['Los estudiantes entrevistaron a los vecinos de Los Pinos','La entrevista fue un paso del proyecto y deja fuera el cambio de horario.']],
+ 'reading-original-basico-1-0': [
+  ['Un estudio del consumo de agua escolar','Mantener el agua constante era un control del cultivo.'],
+  ['Una comparación entre suelos','Los docentes pidieron mantener constante el tipo de tierra.'],
+  ['Un registro de iluminación solar','Los estudiantes señalaron ese dato como necesario para comparar resultados.']],
+ 'reading-original-basico-2-0': [
+  ['Conocer las preferencias musicales de la región','La música forma parte del programa y no se describe una encuesta.'],
+  ['Medir la participación del público','La asistencia es un dato de la primera semana y no abarca el programa.'],
+  ['Preparar una exposición de relatos familiares','Los relatos se comparten en encuentros. Las exposiciones tratan las tradiciones regionales.']],
+ 'reading-original-intermedio-5-0': [
+  ['Preferir la versión con más testimonios','El equipo buscó documentos de la época en vez de contar versiones.'],
+  ['Publicar fechas controvertidas como definitivas','La exposición distingue lo confirmado de lo que sigue en estudio.'],
+  ['Descartar testimonios orales discrepantes','La discrepancia motivó la consulta de otras fuentes antes de descartar testimonios.']]
+};
+
+function signal(q){
+ const sizes=q.options.map(x=>x.trim().length);
+ const unique=n=>sizes.filter(k=>k===n).length===1&&sizes[q.correct]===n;
+ return {longest:unique(Math.max(...sizes)),shortest:unique(Math.min(...sizes))};
+}
+
+export function projectMainIdeas(bank=BANK){
+ return Object.entries(pins).map(([id,[prior,private_hash]])=>{
+  const matches=bank.filter(q=>q.id===id);
+  assert.equal(matches.length,1,'inventory drift');
+  const [original]=matches;
+  assert.equal(digest(original),prior,'predecessor drift');
+  const q=structuredClone(original);
+  if(!q.passage)q.prompt+=' ¿Qué opción expresa mejor la idea principal del enunciado?';
+  if(id==='espanol-basico-0'){
+   q.options[q.correct]='Los vecinos sembraron árboles para recuperar un parque';
+   q.explanation='La acción principal fue sembrar árboles para recuperar el parque. La recuperación era el propósito de los vecinos y el texto no informa su resultado.';
+  }
+  Object.assign(q,{candidateOnly:true,semantic_status:'REVIEW',reviewStatus:'REVIEW',wrongExplanation:q.explanation,optionExplanations:{}});
+  const before=signal(q);
+  const stimulus=stimulusKey(q);
+  let n=0;
+  for(let i=0;i<4;i++){
+   if(i===q.correct){q.optionExplanations[i]=q.explanation;continue;}
+   const [option,feedback]=errors[id][n++];
+   q.options[i]=option;
+   q.optionExplanations[i]=feedback+' '+q.explanation;
+  }
+  assert.equal(stimulusKey(q),stimulus);
+  assert.equal(bank.filter(x=>x.id!==id&&stimulusKey(x)===stimulusKey(q)).length,0);
+  return {id,prior,private_hash,objective:q.passage?'IP-02':'IP-01',before,after:verifyMainIdea(q),candidate_digest:digest(q),candidate:q};
+ });
+}
+
+export function verifyMainIdea(q){
+ assert.ok(Object.hasOwn(errors,q.id)&&q.candidateOnly===true&&q.reviewStatus==='REVIEW'&&q.semantic_status==='REVIEW','scope drift');
+ assert.equal(q.options.length,4);
+ assert.equal(new Set(q.options.map(s=>s.trim())).size,4,'duplicate option');
+ for(const [text,reason] of errors[q.id]){
+  const i=q.options.indexOf(text);
+  assert.ok(i>=0&&i!==q.correct,'distractor drift');
+  assert.equal(distinctOptionFeedback(q,i),reason,'feedback drift');
+ }
+ assert.equal(q.optionExplanations[q.correct],q.explanation);
+ return signal(q);
+}
