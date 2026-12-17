@@ -5,6 +5,7 @@
 // both succeed: the loser receives CAS_REJECTED and must re-read before retrying.
 // It never force-pushes, never rewrites history and grants no PASS or admission.
 import {execFileSync, spawnSync} from 'node:child_process';
+import {isDeepStrictEqual} from 'node:util';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, rmSync, readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -91,8 +92,21 @@ export function claimCurrentBatch({cwd='.',remote='origin',branch,expectHead,che
   attempt.moments.length<2,'foreign or completed native attempt');
  const plan=report.production_batches,cursor=currentContinuityCursor(plan);
  need(createHash('sha256').update(JSON.stringify(plan)).digest('hex')===source.production_batches_sha256,'unreviewed batch plan');
- need(report.continuity_attempt?.attempt===attempt.attempt&&report.continuity_attempt?.checkout===checkout&&
-  report.continuity_attempt?.repository===attempt.repository,'foreign batch receipt');
+ // Observations can advance the local checkout while other writers claim
+ // independent lanes. Neither side can invent or discard a logical moment.
+ const observed=report.continuity_attempt;
+ need(validAttempt(observed)&&observed.scope===attempt.scope&&observed.attempt===attempt.attempt&&
+  observed.checkout===checkout,'foreign batch receipt');
+ let common=0;
+ while(common<Math.min(observed.history.length,attempt.history.length)&&
+  isDeepStrictEqual(observed.history[common],attempt.history[common]))common++;
+ need(observed.history.slice(common).every(e=>e.event==='OBSERVED')&&
+  attempt.history.slice(common).every(e=>e.event==='WRITER_CLAIMED'),'foreign batch receipt');
+ // Never trust a truncated checklist, even with a valid frozen plan.
+ // The producer appends a SAC observation after computing the cursor.
+ const {sac,...reported}=report.next??{};
+ need(isDeepStrictEqual(reported,cursor)&&
+  (sac===undefined||isDeepStrictEqual(sac,report.productivity?.cell_sim)),'native cursor drift');
  need(ids.every(id=>cursor.ids.includes(id)),'outside current cursor');
  const batch=plan.adm_operational.first_wave.find(b=>ids.every(id=>b.items.some(item=>item.id===id)));
  need(batch,'cross-batch writer claim');

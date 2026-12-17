@@ -73,6 +73,14 @@
       "job": 154246360901,
       "artifact": 17107847810,
       "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+      "production_batches_sha256": "7b5ed68f20dd0b7270c7f154106d50e67ab37bff656dffeb833a9252231a7235"
+    },
+    "writer_source_original_50036206810": {
+      "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+      "run": 50036206810,
+      "job": 154246360901,
+      "artifact": 17107847810,
+      "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
       "production_batches_sha256": "a07cf12c7a0b1023f75451230ed3c7604d87b8bddf62d4797c102ded29ea492a"
     },
     "writer_source_50010041508": {
@@ -461,5 +469,17 @@
     "change": "Seleccionar primero las tres últimas positivas. Medir sin atribuir ritmo si falta una duración. Conservar estancamiento y revocaciones.",
     "verification": "node --test tests/phuma-pair-certification.test.js tests/stem-adm-mechanisms.test.js (26/26, exit 0)",
     "next_action": "Recuperar CI por identidad de revisión. Revisar preparation del cursor y controles Célula, sin compartir decisiones. Mantener el productor Play fijado por revisión. Sin nueva campaña ni publicación manual."
+  },
+  "sac_wave_binding_20261217": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "checkout": "2d8ceae29197ba52999ae92da1f137efa1d209d9",
+    "run": 50158180451,
+    "job": 154673620262,
+    "attempt": 1,
+    "artifact": 17166071695,
+    "digest": "sha256:56689d7a36e843d7b6f190514ee27846a42622bf6a8bc24721ab596071897904",
+    "cause": "STEM-06/11. El pin a07cf12c no reproduce el recibo 17107847810. JSON.stringify(production_batches) coincide byte por byte entre 17107847810 y 17166071695. La reserva tampoco contrastaba el cursor y el historial.",
+    "result": "989 IDs, 364 lotes, 257 en primera ola, 90 escritores y 36 grupos. CAS en remoto temporal con el recibo real pasó de unreviewed batch plan a CLAIMED y CAS_REJECTED. Sin reserva real.",
+    "next_action": "Recuperar CI del sucesor y revisar artefacto por checkout. MEASURE_AND_CONTINUE. Coste y horas activas UNKNOWN. Sin publicación por STEM."
   }
 }
