@@ -159,7 +159,7 @@ test('served SHA rejects invalid expected identity or insecure URL before any re
  }
 });
 
-import {compatibleM0} from '../scripts/wait-exact-ci.mjs';
+import {compatibleM0,verifiedProducer} from '../scripts/wait-exact-ci.mjs';
 import {testObservation} from '../scripts/qa-module.mjs';
 test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=>{
  const runtime={checkout:SHA};
@@ -173,6 +173,13 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.equal(testObservation(runtime,tap,{...env,GITHUB_EVENT_NAME:'pull_request'}),null);
  const run={id:1,run_attempt:2,head_sha:SHA,head_repository:{full_name:env.GITHUB_REPOSITORY},
   status:'completed',conclusion:'success',event:'push',head_branch:'main',path:'.github/workflows/deploy.yml'};
+ const job={id:3,name:'validate',run_id:1,run_attempt:2,head_sha:SHA,status:'completed',conclusion:'success'};
+ const page={total_count:1,jobs:[job]};
+ assert.equal(verifiedProducer(page,run),true);
+ for(const change of [{run_id:2},{run_attempt:1},{head_sha:OTHER},{conclusion:'failure'},{name:'browser-adm'}])
+  assert.equal(verifiedProducer({...page,jobs:[{...job,...change}]},run),false);
+ assert.equal(verifiedProducer({total_count:2,jobs:[job,job]},run),false);
+ assert.equal(verifiedProducer({total_count:2,jobs:[job]},run),false);
  const report={ok:true,module:'M0',gitSha:SHA,results:['syntax','tests','coverage','quality','games','inventory','build']
   .map(stage=>({stage,status:'PASS',exitCode:0,observation}))};
  assert.equal(compatibleM0(report,run,runtime),false);

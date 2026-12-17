@@ -72,7 +72,7 @@ const inventories=["bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function compatibleM0(report,run,runtime){
  const stages=['syntax','tests','coverage','quality','games','inventory','build'];
- if(!runtime||!report?.ok||report.module!=='M0'||report.gitSha!==runtime.checkout||
+ if(!runtime||report?.ok!==true||report.module!=='M0'||report.gitSha!==runtime.checkout||
     run.head_sha!==runtime.checkout||run.event!=='push'||run.head_branch!=='main'||
     run.path!=='.github/workflows/deploy.yml'||run.conclusion!=='success'||run.status!=='completed'||
     run.head_repository?.full_name!=='c2melendez/academia-paa-phuma'||
@@ -88,6 +88,15 @@ export function compatibleM0(report,run,runtime){
   inventories.includes(digest(JSON.stringify([...o.tests].sort())));
 }
 
+export function verifiedProducer(page,run){
+ if(!Array.isArray(page?.jobs)||page.total_count!==page.jobs.length)return false;
+ const matches=page.jobs.filter(j=>j.name==='validate');
+ if(matches.length!==1)return false;
+ const j=matches[0];
+ return Number.isSafeInteger(j.id)&&j.id>0&&j.run_id===run.id&&j.run_attempt===run.run_attempt&&
+  j.head_sha===run.head_sha&&j.status==='completed'&&j.conclusion==='success';
+}
+
 function recoverM0(run){
  const env=process.env;
  if(env.GITHUB_EVENT_NAME!=='workflow_run'||env.GITHUB_JOB!=='build'||
@@ -101,6 +110,8 @@ function recoverM0(run){
   if(!runtime||runtime.checkout!==run.head_sha)return false;
   const api=path=>execFileSync('gh',['api','repos/'+env.GITHUB_REPOSITORY+'/actions/'+path],
    {timeout:30000,maxBuffer:32*1024*1024});
+  const jobs=JSON.parse(api('runs/'+run.id+'/attempts/'+run.run_attempt+'/jobs?per_page=100'));
+  if(!verifiedProducer(jobs,run))return false;
   const list=JSON.parse(api('runs/'+run.id+'/artifacts?name=m0-verification'));
   if(list.total_count!==1)return false;
   artifact=list.artifacts[0];
