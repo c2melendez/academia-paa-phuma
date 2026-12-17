@@ -4,11 +4,15 @@
 import {cpSync,mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {projectMainIdeas} from '../qa/certification/main-idea-repairs.mjs';
 const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const playwrightRoot=process.env.ADM_PLAYWRIGHT_ROOT;
+assert.ok(playwrightRoot,'ADM_PLAYWRIGHT_ROOT required');
+const playwrightVersion=JSON.parse(readFileSync(join(playwrightRoot,'node_modules/playwright/package.json'),'utf8')).version;
 const rows=projectMainIdeas();
 assert.equal(rows.length,8,'repair inventory drift');
 const candidates=rows.map(r=>r.candidate);
@@ -52,6 +56,10 @@ try{
   assert.equal(r.H_status,'BROWSER_SUBCHECK_EXECUTED');
  }
  report.scope='8 repaired Idea principal identities in isolated temporary projection; active production bank unchanged';
+ report.checkout=checkout;
+ report.command='ADM_PLAYWRIGHT_ROOT=<root> node scripts/audit-main-idea-repairs-browser.mjs';
+ report.exit_code=0;
+ report.playwright_version=playwrightVersion;
  report.runner_source_sha256=createHash('sha256').update(original).digest('hex');
  report.runner_sha256=createHash('sha256').update(readFileSync(join(temp,'scripts/audit-main-idea-repairs-runner.mjs'))).digest('hex');
  report.projection_sha256=createHash('sha256').update(readFileSync(join(temp,'data/mainIdeaRepairProjection.js'))).digest('hex');

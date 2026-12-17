@@ -1,0 +1,717 @@
+{
+ "schema": 1,
+ "authority": "INDIVIDUAL_M2_REVIEW_NO_PASS_NO_EXPORT",
+ "repository": "c2melendez/academia-paa-phuma",
+ "scope": "ESPANOL-01 · Idea principal · ocho proyecciones reparadas de Estudio",
+ "criteria_revision": "7.11",
+ "policy_version": "8.0",
+ "checkout": "e412db06ca39424efb25794116a3b30676cb93e8",
+ "m1_source": {
+  "pr": 310,
+  "head": "2164aece1f44f4b85c987973c0dc472175e1ae22",
+  "instrument": "qa/certification/main-idea-repairs.mjs",
+  "test": "tests/adm-main-idea-repairs.test.js",
+  "local_result": "PASS 1/1 en checkout de rama"
+ },
+ "h_evidence": {
+  "source": "reports/adm-main-idea-repairs-browser.json",
+  "sha256": "a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238",
+  "authority": "ISOLATED_CANDIDATE_BROWSER_NO_PASS_NO_ACTIVATION",
+  "records": 8,
+  "study_paths": 32,
+  "exam_review_paths": 32,
+  "ci_artifact": null,
+  "limits": "Chromium de escritorio; sin lector de pantalla, contraste ni dispositivo físico."
+ },
+ "family_review": {
+  "alternatives_justified_once_per_family": true,
+  "reference": "Plan ESPANOL-01-Idea-principal: objectives IP-01/IP-02/IP-03, fundamentos, puentes y errores comunes; tres actividades y tres transferencias.",
+  "distribution": "Ocho identidades sobre dos objetivos y un nivel básico/intermedio; la familia se consolida sin exigir novedad estructural por ID."
+ },
+ "records": [
+  {
+   "id": "espanol-basico-0",
+   "objective": "IP-01",
+   "level": "basico",
+   "prior_hash": "64476a511438dfefecf304fd84cfb0b3bbf4c8045eb9708363e01f219ed55073",
+   "private_hash": "ff94db2275fcda9e9e096730ad51480b53be3a56f376bc8e7902ee86b92067ae",
+   "content_sha256": "27f3e197c5c387db4496cd0f75b1aea5923da5c53d3347121a3d4b6b8dfe1394",
+   "browser_content_hash": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (identificar la proposición que engloba un enunciado breve) corresponde al objetivo IP-01 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A1 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El enunciado atribuye a los vecinos una acción (sembrar árboles) y un propósito (recuperar un parque). La opción 1 conserva ambas; la 0 afirma que la recuperación ocurrió (celebraron), la 2 añade visitantes que el texto no menciona y la 3 cambia el parque por una plaza como resultado. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A1",
+    "transfer": "transfer_tasks[0] (IP-01)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "espanol-basico-1",
+   "objective": "IP-01",
+   "level": "basico",
+   "prior_hash": "b2f63b40eb1980603162f9a73da38c75a046165a9e8ed00050e4ff5786339450",
+   "private_hash": "8d7ac71413cfc40acff6db1adda27893d4ef34a1008028db1c6f8c14e1a9a5d2",
+   "content_sha256": "3cd086356f1b3c1b4c109e775885b161123e4a70caba81e3b44ca451e3db9bf0",
+   "browser_content_hash": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (identificar la proposición que engloba un enunciado breve) corresponde al objetivo IP-01 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A1 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El texto dice que se organizó una campaña para reducir desechos plásticos. La opción 0 expresa el propósito sin afirmar éxito; la 1 afirma una reducción lograda, la 2 atribuye la iniciativa al colegio y habla de reciclaje de alumnos y la 3 afirma una medición inexistente. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A1",
+    "transfer": "transfer_tasks[0] (IP-01)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "espanol-basico-2",
+   "objective": "IP-01",
+   "level": "basico",
+   "prior_hash": "1903bbb15601f295ea4133da9e81daede2e6957abcfba005bd1240070c787445",
+   "private_hash": "b9f7c10373a1f170f656ed331d16dc5df4ede859180cdad5c4ea5a3e4af22e5d",
+   "content_sha256": "87d81a09400c07b5a624a87d68e8bf4b541669fcfccf3638ccdcb017a103efa1",
+   "browser_content_hash": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (identificar la proposición que engloba un enunciado breve) corresponde al objetivo IP-01 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A1 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "Las familias reunieron libros durante meses para abrir una biblioteca comunal. La opción 1 resume la colaboración con ese fin; la 0 afirma una inauguración no informada, la 2 invierte la dirección de la entrega y la 3 habla de bibliotecas propias. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A1",
+    "transfer": "transfer_tasks[0] (IP-01)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "espanol-basico-3",
+   "objective": "IP-01",
+   "level": "basico",
+   "prior_hash": "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+   "private_hash": "1931cb613090e75556815da5452675b0fa80db9b7a5b8f061e57c4ceda4dcd0a",
+   "content_sha256": "6c2c76923b4a5e0a6efd23f8067d68e33cac2a83e62b7f2461337304691d64ee",
+   "browser_content_hash": "53bf8f3f27dbf7a9c47aa556c4bc4b83ae964ad5ef9c25cbb0a48b9557d16787",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (identificar la proposición que engloba un enunciado breve) corresponde al objetivo IP-01 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A1 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "La investigación encontró que dormir suficientes horas favorece la atención en clase. La opción 2 expresa ese beneficio posible; la 0 invierte la relación, la 1 extiende el hallazgo a calificaciones y la 3 prescribe horarios individuales. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A1",
+    "transfer": "transfer_tasks[0] (IP-01)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "reading-original-basico-0-0",
+   "objective": "IP-02",
+   "level": "basico",
+   "prior_hash": "659a41a5a6003321819d89ce60d4c4afeffef6ca3d07b85320c0aff472d3a437",
+   "private_hash": "8a82851f9be5ae1d53f0b5db7eb81888ba288d91ac0f8f32d4b70df6be7d2b42",
+   "content_sha256": "e7fcc4f994bdd40b6cb9f159a5b9d8dad284433cd18261164e80aae1d32cafee",
+   "browser_content_hash": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (integrar evidencias de todo el pasaje) corresponde al objetivo IP-02 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A2 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El relato: estudiantes detectaron el horario limitado, reunieron voluntarios y la biblioteca amplió su horario; la coordinadora aclara que aún no se puede cuantificar el aprendizaje individual. La opción 0 sintetiza la ampliación; la 1 contradice la aclaración, la 2 invierte la cronología y la 3 toma un paso por la idea central. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A2",
+    "transfer": "transfer_tasks[1] (IP-02)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "reading-original-basico-1-0",
+   "objective": "IP-02",
+   "level": "basico",
+   "prior_hash": "c0ff699e56738ec8dc4734615bf4fcb028b3bca15f90fcb6acd8873760d00cf3",
+   "private_hash": "5f67fac673d1eed52d0ec0aa0aaa2753675f2848668745a37924eb7ba6611dd5",
+   "content_sha256": "d1d0870a39745c297d9f3a4b1f1f24817b1df04b22e287dedd7544c681f7dd9f",
+   "browser_content_hash": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (integrar evidencias de todo el pasaje) corresponde al objetivo IP-02 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A2 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El pasaje describe siembra, registro de altura y control de tierra y agua en un huerto escolar. La opción 3 nombra el experimento escolar con plantas; las opciones 0 a 2 elevan un control o un dato a propósito central. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A2",
+    "transfer": "transfer_tasks[1] (IP-02)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "reading-original-basico-2-0",
+   "objective": "IP-02",
+   "level": "basico",
+   "prior_hash": "70bfe435c61da5e99941e390439453a17e209e8e7389df3d019914a11f6c1b6f",
+   "private_hash": "64e911e33fc727fc82bc18663d642033bef78de271480b1ecdcca5b179d00d63",
+   "content_sha256": "aa16f719618413007c2ad1211e6cb637f52f3ef70d78ba6c2e1a6bf6a651f0ed",
+   "browser_content_hash": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (integrar evidencias de todo el pasaje) corresponde al objetivo IP-02 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A2 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El centro cultural ofrece talleres de música, encuentros de relatos y exposiciones. La opción 2 expresa esas actividades culturales; la 0 confunde la música con una encuesta, la 1 toma la asistencia como propósito y la 3 toma una parte del programa. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Aplicación directa de idea principal sobre un enunciado breve o un pasaje corto: identifica la oración que engloba y descarta detalles. Ancla básica del plan (literal, oración central frente a ejemplos).",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A2",
+    "transfer": "transfer_tasks[1] (IP-02)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  },
+  {
+   "id": "reading-original-intermedio-5-0",
+   "objective": "IP-02",
+   "level": "intermedio",
+   "prior_hash": "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+   "private_hash": "6fe4a71f1e858e9ce4343a06a3f34698df861403d68b363c7ad26de53a066d83",
+   "content_sha256": "0897a1a8b6f2eed4b6222ddeb6ef8aeef8882f72bb1a60d9505412e3c39e742f",
+   "browser_content_hash": "75f7d5d4a5a9d6353275458e17c9a166111dc6b96bef361f3ca7beb2eea15357",
+   "criteria": {
+    "A": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "La operación visible (integrar evidencias de todo el pasaje) corresponde al objetivo IP-02 y a la competencia de Comprensión lectora · Idea principal. PC verificada contra la ruta Repaso RDG_READY del plan ESPANOL-01-Idea-principal (lección IP-A2 y transferencia inédita del mismo objetivo); no basta coincidir en tema porque la actividad ejercita la misma operación.",
+     "evidence_ref": "Play qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json (route_specs[0].objectives/activities/transfer_tasks)"
+    },
+    "B": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "oracle_status": "VERIFIED",
+     "reason": "El museo comparó testimonios, detectó discrepancias, consultó documentos contemporáneos y distinguió lo confirmado de lo que sigue en investigación. La opción 3 lo sintetiza; las opciones 0 a 2 describen acciones que el museo no realizó. Clave única.",
+     "evidence_ref": "Reconstrucción independiente desde el estímulo visible registrada en este expediente; no se usó la clave del generador como entrada."
+    },
+    "C": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Cuatro alternativas distintas; cada distractor materializa un error identificado (detalle verdadero estrecho, inversión causal o cronológica, generalización no sustentada, invención) y no hay implicación trivial entre opciones. Las claves del lote ocupan índices distintos (1,0,1,2,0,3,2,3), sin patrón por posición.",
+     "evidence_ref": "qa/certification/main-idea-repairs.mjs (errors[ID]) + auditoría H servida"
+    },
+    "D": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Enunciado completo y autosuficiente; cuando hay pasaje es suficiente para resolver; la pregunta es inequívoca y las cuatro opciones son legibles y distintas.",
+     "evidence_ref": "Proyección verificada por tests/adm-main-idea-repairs.test.js"
+    },
+    "E": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Feedback causal por alternativa: cada distractor recibe la causa específica de su error más la regla; el acierto conserva la explicación. Cuatro textos distintos por ID. La auditoría H comprobó feedback visible y por opción en todos los caminos servidos.",
+     "evidence_ref": "optionExplanations proyectadas + reports/adm-main-idea-repairs-browser.json (per_option_feedback)"
+    },
+    "F": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Integración de varios indicios de un pasaje para formular la idea implícita y descartar generalizaciones no sustentadas. Ancla inferencial IP-02 del plan.",
+     "evidence_ref": "Plan ESPANOL-01-Idea-principal objectives (profundidad por objetivo)"
+    },
+    "G": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Variante pedagógica controlada de la misma familia: el alumno resuelve de nuevo con datos y decisión propios, sin duplicado material. La proyección exige clave de estímulo única contra el banco completo; los ocho ID no aparecen en el baseline de colisiones ni en la revisión estructural de PAA. Función de consolidación y límite de alternativas justificados por familia en el plan RDG.",
+     "evidence_ref": "phuma-pair-baseline (artefacto m0-verification) + assert de colisión en main-idea-repairs.mjs"
+    },
+    "H": {
+     "score": 3,
+     "status": "ASSESSED_SUFFICIENT",
+     "reason": "Navegador real Chromium con Playwright 1.56.1 sobre la proyección aislada en el checkout e412db06ca39424efb25794116a3b30676cb93e8: 4 caminos de Estudio (uno por alternativa) y 4 de examen/revisión. Verificados teclado Enter/Espacio, foco al feedback, opciones deshabilitadas tras responder, ausencia de clave durante el examen, aria-pressed, estado textual en revisión y feedback por opción. Límite: un navegador de escritorio; sin lector de pantalla ni dispositivo físico; no es H completo ni PASS.",
+     "evidence_ref": "reports/adm-main-idea-repairs-browser.json sha256:a06b9a3f7e75d5efad9e5d6542ebeefb5893645e549347f9579ef7258f1d6238"
+    }
+   },
+   "pc": {
+    "lesson": "IP-A2",
+    "transfer": "transfer_tasks[1] (IP-02)",
+    "status": "VERIFIED_PLAY_LINK"
+   },
+   "pf": {
+    "anchor": "PHUMA-UNAH-2026 pp. 6 y 68 según el plan RDG; pp. 6 y 13 según el expediente de reparación",
+    "form": "Estudio: enunciado o pasaje breve, cuatro alternativas, una clave, sin Inglés",
+    "status": "STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC"
+   },
+   "before": {
+    "longest": true,
+    "shortest": false
+   },
+   "after": {
+    "longest": false,
+    "shortest": false
+   },
+   "semantic_status": "REVIEW",
+   "decision": "M2_REVIEWED_H_EXECUTED_PENDING_C09_AND_NATIVE_ADMISSION",
+   "pending": [
+    "C09 bidireccional",
+    "segmento nativo de admisión y exportación al banco"
+   ],
+   "blocker": "NO_NATIVE_ADMISSION_EXPORT"
+  }
+ ],
+ "teacher_status": "PENDING",
+ "empirical_status": "NOT_RUN",
+ "new_pass": 0,
+ "limits": "Revisión técnica y semántica individual con H real en proyección aislada. No hay PASS, admisión nativa, exportación al banco, C09 cerrado, aval docente ni evidencia empírica. No habilita Simulacro ni examen."
+}
