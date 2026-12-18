@@ -72,12 +72,15 @@ import {isDeepStrictEqual} from 'node:util';
 // retaining all five skips. The successor adds one SAC regression test.
 // 50158180451 (457 checks, consumed in Pages) → 50193071637 (460 checks):
 // PR 318/319/320 add three reviewed checks and keep the five skips.
+// 50193071637 (460 checks) → 50203443317 (461 checks): PR 321 adds one
+// reviewed matrix check in tests/stem-adm-mechanisms.test.js, same five skips.
 // Require exact multisets, including every skip marker, on the SAME tree.
 const inventories=[
  "4ef2ca432102538e9b91768a4d1b4605a493888d27719eaa9faa59ef0e4b4630",
  "99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77",
  "bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b",
- "beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"];
+ "beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5",
+ "7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function compatibleM0(report,run,runtime,options={}){
  const allowed=options.inventories??inventories;

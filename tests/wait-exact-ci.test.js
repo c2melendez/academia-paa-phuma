@@ -191,5 +191,6 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.equal(compatibleM0(report,run,runtime,{inventories:['0'.repeat(64)]}),false);
  const source=readFileSync(new URL('../scripts/wait-exact-ci.mjs',import.meta.url),'utf8');
  assert.ok(source.includes('"beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"'));
+ assert.ok(source.includes('"7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956"'));
  assert.ok(source.includes('"99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77"'));
 });
