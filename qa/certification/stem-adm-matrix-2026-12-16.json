@@ -619,13 +619,20 @@
       "mechanism": "STEM-09",
       "instrument": "wait-exact-ci + CI/Pages exact checkout",
       "consumer": "academia-paa-phuma CI/build/Pages",
-      "evidence": "El instrumento existe; no hay recibo 09 específico positivo/negativo en el HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Reutilización entre etapas sin E1 09 aislada.",
-      "next_action": "Recuperar run/job/attempt/artifact y probar checkout, intento y artefacto incorrectos.",
+      "evidence": "PR 322 head 5b6b2578bf5d28e0d926ca4b38bec1769265da45: validate run 50201022808 job 154822096877 success, browser 154822096503 success, Pages build 50201022826 success. Native wait-exact-ci suite passed 13/13 locally.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Checkout/run/attempt/artifact reuse is verified; publication is not counted as STEM PASS.",
+      "next_action": "Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "browser_job": 154822096503,
+        "pages_run": 50201022826,
+        "local_wait_tests": "13/13"
       }
     },
     {
@@ -645,13 +652,19 @@
       "mechanism": "STEM-11",
       "instrument": "production-batches.mjs + continuity cursor",
       "consumer": "academia-paa-phuma M1/M2",
-      "evidence": "Los instrumentos existen; falta recibo fresco de partición, adjudicación individual y CAS.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Lote y adjudicación individual no certificados en esta ventana.",
-      "next_action": "Recuperar M1/M2/CAS exactos y probar 450/450/1, duplicado, colisión y recuperación.",
+      "evidence": "PR 322 validate run 50201022808 success; the pair suite passed STEM-11 continue-writer tests (10/10), and the mechanism suite passed continuation, overlapping-writer and batch behavior. CAS local in this environment is blocked only by GPG author mismatch.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No live product lease is asserted; CAS closure remains scoped to the reviewed run and native tests.",
+      "next_action": "Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "pair_tests": "10/10",
+        "local_cas_environment_residual": "GPG author mismatch"
       }
     },
     {
@@ -697,13 +710,18 @@
       "mechanism": "STEM-15",
       "instrument": "pace/native observations",
       "consumer": "academia-paa-phuma productividad/SAC",
-      "evidence": "Las estructuras existen; faltan ventanas comparables y horas activas.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "PASS neto, conversión y ahorro desconocidos.",
-      "next_action": "MEASURE_AND_CONTINUE con observaciones revisadas.",
+      "evidence": "The pair suite passed 10/10 including three-positive-window and missing-active-time cases; PR 322 validate run 50201022808 success. No PASS or savings is inferred.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "The native selector is verified; comparable active-time and admitted/published product windows remain UNKNOWN.",
+      "next_action": "MEASURE_AND_CONTINUE until a valid before/after window exists.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989",
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "pair_tests": "10/10",
         "active_hours": "UNKNOWN",
         "saved_seconds": "UNKNOWN",
         "cost": "UNKNOWN"
