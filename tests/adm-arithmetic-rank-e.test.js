@@ -39,9 +39,9 @@ function check(ev,map){
  assert.deepEqual(ev.anchors,{path:'qa/certification/evidence/ADM-arithmetic-review-anchors.json',digest:anchorsDigest});
  assert.equal(ev.observed_script_sha256,scriptSha,'script digest');
  assert.deepEqual(ev.oracles.map(o=>[o.path,o.digest]),oracleDigests,'oracle digest');
- assert.deepEqual(ev.summary,{families:29,ids:290,pct_ids:150,frac_ids:140,verified_feedback_ids:290,repaired_feedback_ids:31,new_pass:0});
- assert.equal(ev.repaired_feedback_ids.length,31);
- assert.equal(new Set(ev.repaired_feedback_ids).size,31);
+ assert.deepEqual(ev.summary,{families:29,ids:290,pct_ids:150,frac_ids:140,verified_feedback_ids:290,repaired_feedback_ids:33,new_pass:0});
+ assert.equal(ev.repaired_feedback_ids.length,33);
+ assert.equal(new Set(ev.repaired_feedback_ids).size,33);
  assert.ok(ev.repaired_feedback_ids.every(id=>map.get(id)?.familyId.startsWith('r208-')),'repaired ids in fraction families');
  assert.equal(ev.records.length,290,'records');
  assert.equal(new Set(ev.records.map(r=>r.id)).size,290,'duplicate ID');
@@ -88,7 +88,7 @@ function check(ev,map){
   assert.equal(r.semantic_status,'REVIEW');
   assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');
  }
- assert.equal(repaired,31);
+ assert.equal(repaired,33);
 }
 
 test('ADM rango E: 290 ID con feedback causal individual verificado desde el estímulo, sin PASS',()=>{
@@ -122,7 +122,7 @@ test('ADM rango E: rechaza causa genérica, opción sin causa, regla vacía y de
  neg(e=>{e.observed_script_sha256='0'.repeat(64)},/script digest/);
  neg(e=>{e.oracles[0].digest='0'.repeat(64)},/oracle digest/);
  neg(e=>{e.anchors.digest='0'.repeat(64)},/anchors/);
- neg(e=>{e.repaired_feedback_ids=e.repaired_feedback_ids.slice(1)},/31|repaired/);
+ neg(e=>{e.repaired_feedback_ids=e.repaired_feedback_ids.slice(1)},/33|repaired/);
  neg(e=>{e.summary.verified_feedback_ids=289},/summary|Expected/);
  neg(e=>{e.records.pop()},/records/);
  neg(e=>{e.records[0].E={...e.records[0].E,score:2}},/score|E/);

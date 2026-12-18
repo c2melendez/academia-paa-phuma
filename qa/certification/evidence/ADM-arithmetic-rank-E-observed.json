@@ -12,7 +12,7 @@
     "path": "qa/certification/evidence/ADM-arithmetic-review-anchors.json",
     "digest": "4390f7a9d878111c2be969a7c0901572d8cc5e5ab3c028d53887f3d6ccf1c471"
   },
-  "observed_script_sha256": "b1dd498da2ecf8b2e06f1732f8c853257a89c433a00b85822b70f595aafa1bf0",
+  "observed_script_sha256": "5ab4acc1432d3b9da9bc55929af76fb3b137a0691b03324176ad04e7fa511d6b",
   "oracles": [
     {
       "path": "qa/certification/percentages-r207-oracle.mjs",
@@ -79,6 +79,11 @@
       "family": "r208-cociente",
       "code": "sumDen",
       "change": "La opción 5n/[8(n+11)] ahora dice \"Sumaste 5 a 3 en el denominador.\"."
+    },
+    {
+      "family": "r208-division-suma",
+      "code": "designs[3,7]",
+      "change": "Tras corregir multiplyBy5/addFactor, los ítems 3 y 7 usan el trío sumInstead, addFactor e inverseResult para conservar el histograma sin pista de rango [2,3,2,3] de la familia."
     }
   ],
   "summary": {
@@ -87,14 +92,16 @@
     "pct_ids": 150,
     "frac_ids": 140,
     "verified_feedback_ids": 290,
-    "repaired_feedback_ids": 31,
+    "repaired_feedback_ids": 33,
     "new_pass": 0
   },
   "repaired_feedback_ids": [
     "adm-r208-fracciones-avanzado-1-0",
     "adm-r208-fracciones-avanzado-1-1",
+    "adm-r208-fracciones-avanzado-1-3",
     "adm-r208-fracciones-avanzado-1-5",
     "adm-r208-fracciones-avanzado-1-6",
+    "adm-r208-fracciones-avanzado-1-7",
     "adm-r208-fracciones-avanzado-2-2",
     "adm-r208-fracciones-basico-0-2",
     "adm-r208-fracciones-basico-0-3",
@@ -128,7 +135,7 @@
     "La evidencia es revisión individual en estado REVIEW; no concede PASS, admisión ni publicación.",
     "F (dificultad relativa), A–D completos, C09, exclusividad bilateral y selector publicado siguen pendientes por ID.",
     "La revisión E valida clave, regla/procedimiento, causa específica y correspondencia con la opción; no sustituye juicio docente ni evidencia empírica.",
-    "Las correcciones cambiaron 31 ID privados: 1 precedente preservado pasó a sucesor material; quedan 283 sucesores materiales y 7 precedentes preservados.",
+    "Las correcciones cambiaron 33 ID privados: 1 precedente preservado pasó a sucesor material; quedan 283 sucesores materiales y 7 precedentes preservados.",
     "Los oráculos de rango son revisiones individuales de estas 29 familias; no se declaran gate universal para errores o redacciones nuevas."
   ],
   "records": [
@@ -719,38 +726,38 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-3",
-      "content_hash": "39b8dfaf33225afa803b62654866ce0f78ea56c8ef32ff6350498fe6f8830c15",
+      "content_hash": "b0036a3e57cb51c59bebc337ace508621311b69d138a330209b56c32d7098f75",
       "family_id": "r208-division-suma",
       "subtopic": "Fracciones",
       "level": "avanzado",
       "key": "5/8",
       "answer_index": 2,
       "options": [
-        "1/4",
-        "1/10",
+        "5/4",
+        "13/20",
         "5/8",
-        "5/4"
+        "8/5"
       ],
-      "option_explanations_sha256": "89b09c66c206f6d15a45bb6d66820878f95ed7a3b62c9143a46bd7e522c21804",
+      "option_explanations_sha256": "4e82f55141b0a23f1faa69a71faa32dbe1d555704ba7d75b6605af4e10920a3a",
       "correct_feedback_sha256": "ede27f4de33ad084318c227d1c18d31822f9bbe2ac9e734160ebda069ab9ae7c",
       "wrong_causes": [
         {
           "index": 0,
-          "option": "1/4",
-          "cause": "Omitiste la división final."
+          "option": "5/4",
+          "cause": "Sumaste en vez de restar."
         },
         {
           "index": 1,
-          "option": "1/10",
-          "cause": "Multiplicaste por 2/5."
+          "option": "13/20",
+          "cause": "Sumaste 2/5 en lugar de dividir."
         },
         {
           "index": 3,
-          "option": "5/4",
-          "cause": "Sumaste en vez de restar."
+          "option": "8/5",
+          "cause": "Invertiste el resultado."
         }
       ],
-      "feedback_repaired": false,
+      "feedback_repaired": true,
       "E": {
         "criterion": "E",
         "status": "ASSESSED_SUFFICIENT",
@@ -899,30 +906,30 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-7",
-      "content_hash": "fc0918cc061cbabe7d5720a3cb4fe4529db0578c9cae3d01f48b2302792e838a",
+      "content_hash": "963a497706be70376a65fbe20606ef12d68734b33285eb5a63ebf1f406d28b1d",
       "family_id": "r208-division-suma",
       "subtopic": "Fracciones",
       "level": "avanzado",
       "key": "5/12",
       "answer_index": 2,
       "options": [
-        "1/12",
-        "5/24",
+        "5/6",
+        "17/30",
         "5/12",
         "12/5"
       ],
-      "option_explanations_sha256": "d08c7491cd7d248dd90013a38ea9387128624f74abf7c391c13a6c89b3701f61",
+      "option_explanations_sha256": "ecf5fd883e4b1510c3dca9df935408fcacf66d1095045cc185ff2686fdb4f628",
       "correct_feedback_sha256": "2ae61a70eb2349ae02a20de5ac5b67f6d2633fc695b909635f03a359ab8dc518",
       "wrong_causes": [
         {
           "index": 0,
-          "option": "1/12",
-          "cause": "Dividiste entre cinco el resultado."
+          "option": "5/6",
+          "cause": "Sumaste en vez de restar."
         },
         {
           "index": 1,
-          "option": "5/24",
-          "cause": "Dividiste entre dos el resultado."
+          "option": "17/30",
+          "cause": "Sumaste 2/5 en lugar de dividir."
         },
         {
           "index": 3,
@@ -930,7 +937,7 @@
           "cause": "Invertiste el resultado."
         }
       ],
-      "feedback_repaired": false,
+      "feedback_repaired": true,
       "E": {
         "criterion": "E",
         "status": "ASSESSED_SUFFICIENT",

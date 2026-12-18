@@ -12,7 +12,7 @@
     "path": "qa/certification/evidence/ADM-arithmetic-review-anchors.json",
     "digest": "4390f7a9d878111c2be969a7c0901572d8cc5e5ab3c028d53887f3d6ccf1c471"
   },
-  "observed_script_sha256": "b1dd498da2ecf8b2e06f1732f8c853257a89c433a00b85822b70f595aafa1bf0",
+  "observed_script_sha256": "5ab4acc1432d3b9da9bc55929af76fb3b137a0691b03324176ad04e7fa511d6b",
   "method": {
     "projection_instrument": "scripts/audit-adm-arithmetic-study-browser.mjs",
     "oracles": [
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-3",
-      "content_hash": "39b8dfaf33225afa803b62654866ce0f78ea56c8ef32ff6350498fe6f8830c15",
+      "content_hash": "b0036a3e57cb51c59bebc337ace508621311b69d138a330209b56c32d7098f75",
       "prior_hash": "d8e71fb46dd31674f378afca0cdd2e3d4be1eecffd8bc5d2f21641206840c92f",
       "material_change": true,
       "identity_delta": {
@@ -1151,10 +1151,10 @@
       "transfer": "FR-T4",
       "variation_class": "CONSOLIDACION_PARAMETRICA",
       "options": [
-        "1/4",
-        "1/10",
+        "5/4",
+        "13/20",
         "5/8",
-        "5/4"
+        "8/5"
       ],
       "answer_index": 2,
       "key": "5/8",
@@ -1286,7 +1286,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-7",
-      "content_hash": "fc0918cc061cbabe7d5720a3cb4fe4529db0578c9cae3d01f48b2302792e838a",
+      "content_hash": "963a497706be70376a65fbe20606ef12d68734b33285eb5a63ebf1f406d28b1d",
       "prior_hash": "d4ccd9a9f9997f794ed8e5e099d7273b567571dfd8c42b151b4574969ca7c2bd",
       "material_change": true,
       "identity_delta": {
@@ -1303,8 +1303,8 @@
       "transfer": "FR-T4",
       "variation_class": "CONSOLIDACION_PARAMETRICA",
       "options": [
-        "1/12",
-        "5/24",
+        "5/6",
+        "17/30",
         "5/12",
         "12/5"
       ],

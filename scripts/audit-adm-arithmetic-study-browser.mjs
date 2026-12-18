@@ -438,7 +438,7 @@ const fractionRankDesigns={
  'r208-division-suma':{
   pin:'8240ce173a6e57320aa0f330dbee467182840dd4549027692c1c6b5327d9fb36',
   pattern:/^Calcula \(3\/(\d+) − 1\/(\d+)\) ÷ 2\/5\.$/,
-  designs:[['sumInstead','multiplyByFactor','addFactor'],['omitDivision','sumInstead','addFactor'],['halfKey','sumInstead','inverseResult'],['omitDivision','multiplyByFactor','sumInstead'],['omitDivision','multiplyByFactor','halfKey'],['sumInstead','multiplyByFactor','addFactor'],['multiplyByFactor','sumInstead','addFactor'],['divideBy5','halfKey','inverseResult'],['divideBy5','omitDivision','multiplyByFactor'],['halfKey','divideBy5','multiplyByFactor']],
+  designs:[['sumInstead','multiplyByFactor','addFactor'],['omitDivision','sumInstead','addFactor'],['halfKey','sumInstead','inverseResult'],['sumInstead','addFactor','inverseResult'],['omitDivision','multiplyByFactor','halfKey'],['sumInstead','multiplyByFactor','addFactor'],['multiplyByFactor','sumInstead','addFactor'],['sumInstead','addFactor','inverseResult'],['divideBy5','omitDivision','multiplyByFactor'],['halfKey','divideBy5','multiplyByFactor']],
   errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n);return{
    multiplyByFactor:[fr(4,5*n),'Multiplicaste por 2/5.'],
    omitDivision:[fr(2,n),'Omitiste la división final.'],
