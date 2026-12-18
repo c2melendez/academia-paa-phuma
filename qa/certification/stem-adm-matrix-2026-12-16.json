@@ -706,13 +706,18 @@
       "mechanism": "STEM-14",
       "instrument": "profile/plan/validate + consumer baseline",
       "consumer": "academia-paa-phuma contrato/perfil/consumidor",
-      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Integridad sustantiva no cerrada.",
-      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "evidence": "Focused PAA PC/PF/C09 tests passed 5/5; the broader PAA Cell suite passed 25/25 executed with 5 skips and no failures, including current C09 hash, PC decision-specific, PF repairs and no PASS transfer.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Scoped profile/plan/consumer/C09 integrity is verified; no learning, RDG_READY, empirical or product PASS is asserted.",
+      "next_action": "Revalidate only if profile, plan, producer, consumer, PC/PF or C09 contract changes.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "focused_test": "adm-cell-uni-procedure-links.test.js",
+        "focused_pass": 5,
+        "broad_pass": 25,
+        "broad_fail": 0,
+        "broad_skip": 5,
+        "scope": "PAA Operaciones/Célula PC/PF/C09; no PASS transfer"
       }
     },
     {
