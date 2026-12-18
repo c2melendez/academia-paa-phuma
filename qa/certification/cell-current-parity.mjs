@@ -2,6 +2,11 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {digest} from './incremental-index.mjs';
 
+// Historical C09 receipts remain bound to their original validator.
+const validators=new Map([
+ ['5566cdf1a7d753e06b17ffa113208b034b092af0','3d6b77fa3e011145edef1091e6aebe503130861dbfede87c9cfa8b6fad41c3f4'],
+ ['39f4a460e458db7f69f01e79c4c3e07f423d3115','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330']
+]);
 const links={
  'CE-01':['La célula como unidad funcional, continuidad de linaje y niveles de organización','Separar observación puntual de seguimiento y distinguir número de células de tamaño.','CE-T1','CE-T5-R4'],
  'CE-02':['ADN, ribosomas y envoltura nuclear','Localizar el material genético. Distinguir ausencia comprobada de una observación incompleta.','CE-T2'],
@@ -15,7 +20,7 @@ const sorted=a=>[...a].sort();
 // Curricular trace, not a native admission. A complete path can still need
 // individual adjudication of stimulus form, difficulty and procedural support.
 export function traceCellRoute({route,play,rows}){
- assert.equal(route.checkout,'5566cdf1a7d753e06b17ffa113208b034b092af0');
+ assert.ok(validators.has(route.checkout),'foreign Play revision');
  assert.deepEqual(sorted(route.chapters.map(c=>c.id)),Object.keys(links));
  const old=new Map(play.games.map(q=>[q.id,q]));
  assert.equal(old.size,450);
@@ -119,11 +124,12 @@ export function tracePlayProfiles(route,read){
   ['NATURALES-01','NATURALES-01-Celula-R4','NATURALES-01-Celula-R4','CellReviewR4',4],
   ['MAT-ARIT-01','MAT-ARIT-01-R6','MAT-ARIT-01-R5','OperationsReviewR6',8]
  ];
- assert.equal(route.checkout,'5566cdf1a7d753e06b17ffa113208b034b092af0');
+ assert.ok(validators.has(route.checkout),'foreign Play revision');
  assert.equal(route.profiles?.length,expected.length,'missing Play profiles');
  return expected.map(([block,name,prior,component,count],i)=>{
   const receipt=route.profiles[i],r=receipt.report;
   assert.equal(receipt.checkout,route.checkout,'foreign profile checkout');
+  assert.equal(receipt.validator_sha256,validators.get(route.checkout),'validator revision drift');
   assert.equal(receipt.validator_sha256,hash(read('qa/certification/rdg/validate.mjs')));
   const path='qa/certification/rdg/plans/'+name+'-UNI-candidate.json';
   const bytes=read(path),plan=JSON.parse(bytes);
@@ -146,7 +152,18 @@ export function tracePlayProfiles(route,read){
   const impacted=Object.entries(contract.dependency_hashes)
    .filter(([file,pin])=>hash(read(file))!==pin).map(([file])=>file);
   const view='src/components/review/'+component+'.tsx';
-  return {block,checkout:route.checkout,plan:path,plan_sha256:r.sha256,profiles:count,
+  // Identify the dispatch branch separately from the proposed plan.
+  const dispatcher=read('src/routes/index.tsx').toString();
+  const dispatched=block==='MAT-ARIT-01'?'OperationsReviewR5':'CellReviewR4';
+  const guard=block==='MAT-ARIT-01'?'supportsReview(selected.area,selected.tema,selected.subtema)':
+   'selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula"';
+  assert.ok(dispatcher.includes('if('+guard+')return <'+dispatched+' back={back}/>;'),'route dispatch drift');
+  const active='src/components/review/'+dispatched+'.tsx';
+  const bytesActive=read(active).toString();
+  const bridge=bytesActive.indexOf('<LearningBridge '),prediction=bytesActive.indexOf('aria-label="Descubrimiento"');
+  return {dispatcher_sha256:hash(dispatcher),dispatched_component:active,dispatched_sha256:hash(bytesActive),
+   same_component:active===view,bridge_before_prediction:block==='MAT-ARIT-01'?bridge>=0&&bridge<prediction:null,
+   block,checkout:route.checkout,plan:path,plan_sha256:r.sha256,profiles:count,
    validator_sha256:receipt.validator_sha256,source:source.source_id,pages:source.pages,
    contract:contractPath,contract_sha256:hash(raw),impacted,
    same_plan:contract.plan_path===path&&contract.plan_sha256===r.sha256,
