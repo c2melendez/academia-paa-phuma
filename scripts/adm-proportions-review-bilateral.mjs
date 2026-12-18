@@ -208,16 +208,38 @@ if(values.export){
   const {rows:live,staged,dependencies,candidateDependencies}=await playProjection();
   assert.deepEqual(exp.rows,live,'Play export does not match checkout');
   assert.deepEqual(exp.dependencies,dependencies,'Play dependency drift');
-  const published=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
+  // BANK also feeds legacy exams. The three Study selectors replace some
+  // positions or use a separate pool. Preserve both sides of that transition.
+  const {OPERATIONS_STUDY_PUBLISHED:operations}=await build('data/operationsStudyPublished.js');
+  const {PROPORTIONS_STUDY:proportions}=await build('data/approvedProportions.js');
+  const {CELL_STUDY_PUBLISHED:cell}=await build('data/cellStudyPublished.js');
+  const shared=new Map(BANK.map(q=>[q.id,project(q,'SHARED_BANK')]));
+  assert.equal(shared.size,BANK.length,'duplicate BANK ID');
+  const selectedStudy=new Set();
+  for(const cohort of [operations,proportions,cell]){
+   assert.equal(cohort.length,150,'incomplete Study selector');
+   for(const level of CONTRACT.levels)assert.equal(cohort.filter(q=>q.level===level).length,50);
+   for(const q of cohort){
+    assert.ok(!selectedStudy.has(q.id)&&!bankById.has(q.id),'Study ID overlap');
+    selectedStudy.add(q.id);
+    const record=project(q,'STUDY');
+    if(shared.has(q.id))assert.equal(shared.get(q.id).hash,record.hash,'Study content drift: '+q.id);
+    else shared.set(q.id,record);
+   }
+  }
+  const published=[...shared.values(),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
   const peers=[...live,...published];
   const ids=new Set(published.map(q=>q.id));
+  assert.equal(ids.size,published.length,'exclusive ID overlap');
   const observations=staged.map((q,i)=>{
    assert.ok(!ids.has(q.id),'Play candidate ID already in PAA');
    // Include the predecessor and compare each pair of successors once.
    return {...screen(q,[...peers,...staged.slice(i+1)]),previous_hash:q.previous_hash};
   });
   gameReview={authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',dependencies:candidateDependencies,
-   published_paa:published.length,live_play:live.length,records:observations,
+   selector_dependencies:Object.fromEntries(['data/operationsStudyPublished.js','data/approvedProportions.js',
+    'data/cellStudyPublished.js'].map(path=>[path,sha(readFileSync(resolve(dist,path)))])),
+   published_paa:published.length,study_selectors:selectedStudy.size,live_play:live.length,records:observations,
    comparisons:observations.reduce((n,row)=>n+row.compared,0),new_pass:0};
  }
  const report={game_review:gameReview,authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
