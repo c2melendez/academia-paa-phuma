@@ -619,91 +619,123 @@
       "mechanism": "STEM-09",
       "instrument": "wait-exact-ci + CI/Pages exact checkout",
       "consumer": "academia-paa-phuma CI/build/Pages",
-      "evidence": "El instrumento existe; no hay recibo 09 específico positivo/negativo en el HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Reutilización entre etapas sin E1 09 aislada.",
-      "next_action": "Recuperar run/job/attempt/artifact y probar checkout, intento y artefacto incorrectos.",
+      "evidence": "PR 322 head 5b6b2578bf5d28e0d926ca4b38bec1769265da45: validate run 50201022808 job 154822096877 success, browser 154822096503 success, Pages build 50201022826 success. Native wait-exact-ci suite passed 13/13 locally.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Checkout/run/attempt/artifact reuse is verified; publication is not counted as STEM PASS.",
+      "next_action": "Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "browser_job": 154822096503,
+        "pages_run": 50201022826,
+        "local_wait_tests": "13/13"
       }
     },
     {
       "mechanism": "STEM-10",
       "instrument": "policy_sentinel.py + criterion-impact/index",
       "consumer": "academia-paa-phuma selector de impacto",
-      "evidence": "El instrumento existe y el producto tiene suites nativas; falta caso mixto fresco con cobertura completa.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Selección editorial/contrato/fuente/oráculo no cerrada.",
-      "next_action": "Ejecutar positivo editorial y negativos funcionales por alcance.",
+      "evidence": "The PAA mechanism suite proved UI-only H changes, stimulus/key full revalidation, oracle-only B impact, stale/fabricated dependencies and unrelated feedback preservation. PR 322 validate run 50201022808 success.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Editorial versus contract impact is verified for the native PAA criterion/grade consumer.",
+      "next_action": "Revalidate only criterion-impact/index/oracle contract changes.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "positive_negative": "UI/H-only, key/stimulus/full, oracle/B-only, forged/stale dependency"
       }
     },
     {
       "mechanism": "STEM-11",
       "instrument": "production-batches.mjs + continuity cursor",
       "consumer": "academia-paa-phuma M1/M2",
-      "evidence": "Los instrumentos existen; falta recibo fresco de partición, adjudicación individual y CAS.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Lote y adjudicación individual no certificados en esta ventana.",
-      "next_action": "Recuperar M1/M2/CAS exactos y probar 450/450/1, duplicado, colisión y recuperación.",
+      "evidence": "PR 322 validate run 50201022808 success; the pair suite passed STEM-11 continue-writer tests (10/10), and the mechanism suite passed continuation, overlapping-writer and batch behavior. CAS local in this environment is blocked only by GPG author mismatch.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No live product lease is asserted; CAS closure remains scoped to the reviewed run and native tests.",
+      "next_action": "Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "pair_tests": "10/10",
+        "local_cas_environment_residual": "GPG author mismatch"
       }
     },
     {
       "mechanism": "STEM-12",
       "instrument": "native CI/browser workflows",
       "consumer": "academia-paa-phuma pruebas/campañas",
-      "evidence": "Los workflows separan trabajos; falta comparación de pared/cola/runner y interferencia.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Paralelismo seguro sin medición comparable.",
-      "next_action": "Recuperar ventana equivalente y probar trabajador/partición fallida.",
+      "evidence": "PR 322 separated validate and browser-adm, validate 50201022808 job 154822096877 and browser 154822096503 success. Native syntax/browser tests cover serial/parallel equivalence and fail-closed worker limits.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Safe isolation is verified; wall/runner comparative savings remain UNKNOWN.",
+      "next_action": "Preserve bounded workers and isolate sessions/output; measure cost only with comparable native windows.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_job": 154822096877,
+        "browser_job": 154822096503,
+        "wall_savings": "UNKNOWN"
       }
     },
     {
       "mechanism": "STEM-13",
       "instrument": "incremental-index/continuity branch-SHA",
       "consumer": "academia-paa-phuma ramas sucesoras",
-      "evidence": "Los controles exactos existen; falta recibo de sucesor al HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Linaje y activación sucesora no cerrados.",
-      "next_action": "Recuperar CI sucesora y probar rama renombrada, recibo ajeno y SHA stale.",
+      "evidence": "PR 322 validate run 50201022808 success; native PAA mechanism suite proved branch/SHA wait, stale version, overlapping writer scope and foreign/scope rejection.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Branch/SHA activation is tested without using the historical branch name as authority.",
+      "next_action": "Revalidate only on successor contract, branch/SHA or writer-scope change.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "negative_cases": "stale SHA, stale version, foreign writer and foreign receipt"
       }
     },
     {
       "mechanism": "STEM-14",
       "instrument": "profile/plan/validate + consumer baseline",
       "consumer": "academia-paa-phuma contrato/perfil/consumidor",
-      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Integridad sustantiva no cerrada.",
-      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "evidence": "Focused PAA PC/PF/C09 tests passed 5/5; the broader PAA Cell suite passed 25/25 executed with 5 skips and no failures, including current C09 hash, PC decision-specific, PF repairs and no PASS transfer.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Scoped profile/plan/consumer/C09 integrity is verified; no learning, RDG_READY, empirical or product PASS is asserted.",
+      "next_action": "Revalidate only if profile, plan, producer, consumer, PC/PF or C09 contract changes.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "focused_test": "adm-cell-uni-procedure-links.test.js",
+        "focused_pass": 5,
+        "broad_pass": 25,
+        "broad_fail": 0,
+        "broad_skip": 5,
+        "scope": "PAA Operaciones/Célula PC/PF/C09; no PASS transfer"
       }
     },
     {
       "mechanism": "STEM-15",
       "instrument": "pace/native observations",
       "consumer": "academia-paa-phuma productividad/SAC",
-      "evidence": "Las estructuras existen; faltan ventanas comparables y horas activas.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "PASS neto, conversión y ahorro desconocidos.",
-      "next_action": "MEASURE_AND_CONTINUE con observaciones revisadas.",
+      "evidence": "The pair suite passed 10/10 including three-positive-window and missing-active-time cases; PR 322 validate run 50201022808 success. No PASS or savings is inferred.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "The native selector is verified; comparable active-time and admitted/published product windows remain UNKNOWN.",
+      "next_action": "MEASURE_AND_CONTINUE until a valid before/after window exists.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989",
+        "pr": 322,
+        "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
+        "merge": "985d793d40cbe0e539696e62f6245b20b508d67a",
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "pair_tests": "10/10",
         "active_hours": "UNKNOWN",
         "saved_seconds": "UNKNOWN",
         "cost": "UNKNOWN"
