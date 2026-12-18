@@ -145,8 +145,11 @@ test('R207/R208: contraste de rango por familia desde datos visibles, sin adjudi
   }
   return [...cells].map(([familyId,bins])=>({familyId,count:bins.reduce((s,x)=>s+x,0),maximum:Math.max(...bins)}));
  };
- const before=[...observe(cohort,checkPercentage),...observe(fractionsR208Candidates,checkFraction)];
- assert.equal(before.length,30);assert.ok(before.every(row=>row.count===10));
+ // R208-FV1: r208-comparacion usa afirmaciones, no valores; el rango numérico no aplica.
+ const numeric=fractionsR208Candidates.filter(q=>q.familyId!=='r208-comparacion');
+ assert.ok(fractionsR208Candidates.filter(q=>q.familyId==='r208-comparacion').every(q=>q.options.every(t=>!/^-?\d+(?:\/\d+)?$/.test(t))));
+ const before=[...observe(cohort,checkPercentage),...observe(numeric,checkFraction)];
+ assert.equal(before.length,29);assert.ok(before.every(row=>row.count===10));
  const review=projectParteReview();
  const [after]=observe(review,checkPercentage);
  assert.equal(after.maximum,3);

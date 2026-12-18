@@ -142,9 +142,14 @@ test('R207/R208: vincular las huellas docentes a las referencias de Repaso sin t
  assert.equal(evidence.authority,'REVIEW_ONLY_NO_ADMISSION');
  assert.equal(evidence.new_pass,0);
  const records=[],all=[...cohort,...fractionsR208Candidates];
+ // R208-FV1: una familia reparada solo se acepta por linaje explícito desde la huella anclada.
+ const lineage=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-R208-FV1-fractions-visible-form-successors.json',import.meta.url)));
+ assert.equal(lineage.new_pass,0);
  const verify=(rows,expected)=>{
   assert.equal(rows.length,10);
-  assert.equal(digest(rows.map(q=>[q.id,digest(q)])),expected,'review content drift');
+  const got=digest(rows.map(q=>[q.id,digest(q)]));
+  const succ=Object.values(lineage.families).find(f=>f.predecessor_review_hash===expected);
+  assert.ok(got===expected||(succ&&got===succ.successor_review_hash),'review content drift');
  };
  for(const [topic,plan] of Object.entries(evidence.plans)){
   for(const {objective,guided,transfer,families,review_hashes} of plan.groups){
