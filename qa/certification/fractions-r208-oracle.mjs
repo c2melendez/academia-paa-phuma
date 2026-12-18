@@ -186,3 +186,113 @@ export function inspectFractionCausal(q){
  }
  return {id:q.id,key,wrong,subcheck:'VISIBLE_MISCONCEPTION_RESULTS_AND_FEEDBACK_ALIGNMENT',semantic_status:'REVIEW'};
 }
+
+// Individual causal review for the private R208 fraction rank projections.
+// Values and causes are rebuilt from each visible prompt with exact rational
+// arithmetic. The projection generator and its error maps are not imported.
+const rq=(n,d=1)=>canon(R(BigInt(n),BigInt(d)));
+const fracRankRules=[
+ ['r208-parte-entero',/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/],
+ ['r208-equivalencia',/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/],
+ ['r208-simplificacion',/^Reduce (\d+)\/(\d+) a su mínima expresión\.$/],
+ ['r208-suma-homogenea',/^Calcula 2\/(\d+) \+ 3\/(\d+)\.$/],
+ ['r208-suma-heterogenea',/^Calcula 1\/(\d+) \+ 2\/(\d+)\.$/],
+ ['r208-resta-heterogenea',/^Calcula 3\/(\d+) − 1\/(\d+)\.$/],
+ ['r208-producto',/^Calcula (\d+)\/(\d+) × 2\/7\.$/],
+ ['r208-cociente',/^Calcula (\d+)\/(\d+) ÷ 3\/5\.$/],
+ ['r208-fraccion-de-cantidad',/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/],
+ ['r208-operacion-compuesta',/^Calcula \(1\/(\d+) \+ 1\/(\d+)\) × 2\/3\.$/],
+ ['r208-division-suma',/^Calcula \(3\/(\d+) − 1\/(\d+)\) ÷ 2\/5\.$/],
+ ['r208-fraccion-restante',/^Hay (\d+) litros de agua\. Se consume 1\/3 del total y después 1\/4 de lo que queda\. ¿Cuántos litros quedan al final\?$/],
+ ['r208-recuperacion-total',/^De un fondo se usa 1\/4 del total y después 1\/3 del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/],
+ ['r208-diferencia-productos',/^Calcula \(3\/(\d+) × 4\/5\) − \(1\/(\d+) × 2\/5\)\.$/]
+];
+const fracRankErrors={
+ 'r208-parte-entero':m=>{const T=Number(m[1]),n=Number(m[2]),A=T-n;return[
+  [rq(A,T),'Contaste las no azules.'],[rq(n,A),'Comparaste con las no azules.'],[rq(T,n),'Invertiste parte y total.'],
+  [rq(2*n,T),'Duplicaste las fichas azules.'],[rq(1,T),'Contaste una sola ficha azul como parte.'],
+  [rq(n,2*T),'Multiplicaste el total por dos.'],[rq(n,3*T),'Multiplicaste el total por tres.']];},
+ 'r208-equivalencia':m=>{const n=Number(m[1]),den=Number(m[2]),target=Number(m[3]);return[
+  [rq(n),'No escalaste el numerador.'],[rq(2*n),'Duplicaste en vez de triplicar.'],[rq(4*n),'Cuadruplicaste en vez de triplicar.'],
+  [rq(5*n),'Multiplicaste por cinco en vez de tres.'],[rq(n+target-den),'Sumaste el aumento del denominador al numerador.'],
+  [rq(target),'Diste el denominador común en lugar del numerador.'],[rq(3*n-2),'Restaste dos al numerador.']];},
+ 'r208-simplificacion':m=>{const A=Number(m[1]),B=Number(m[2]),m1=A/6,d1=B/6;if(!Number.isInteger(m1)||!Number.isInteger(d1)||m1<1)throw Error('unreviewed reduction');return[
+  [m1+'/'+B,'Solo dividiste el numerador.'],[A+'/'+d1,'Solo dividiste el denominador.'],[rq(d1,m1),'Invertiste la fracción.'],
+  [m1+'/'+(2*d1),'Multiplicaste el denominador por dos.'],[rq(m1-1,d1),'Restaste uno al numerador.'],
+  [rq(2,d1),'Calculaste el complemento de la fracción respecto a uno.'],[rq(2*m1,d1),'Duplicaste el numerador.'],
+  [rq(m1+6,d1),'Sumaste seis al numerador.']];},
+ 'r208-suma-homogenea':m=>{const D=Number(m[1]),D2=Number(m[2]);if(D!==D2)throw Error('unreviewed unequal sum');return[
+  [rq(5,2*D),'Sumaste los denominadores.'],[rq(1,D),'Restaste los numeradores.'],[rq(2,D),'Tomaste solo el primer sumando.'],
+  [rq(3,D),'Tomaste solo el segundo sumando.'],[rq(5,D*D),'Multiplicaste también los denominadores.'],[rq(6,D),'Multiplicaste los numeradores.'],
+  [rq(10,D),'Duplicaste el numerador.'],[rq(D,5),'Invertiste la fracción.'],[rq(5,D-1),'Restaste uno al denominador.']];},
+ 'r208-suma-heterogenea':m=>{const n=Number(m[1]),n2=Number(m[2]),num=n2+2*n,den=n*n2;return[
+  [rq(3,n),'Sumaste los numeradores y conservaste solo el primer denominador.'],[rq(den,num),'Invertiste el resultado.'],
+  [rq(2*num,den),'Duplicaste el resultado.'],[rq(3,n+n2),'Sumaste los denominadores.'],[rq(3,den),'No ajustaste los numeradores.'],
+  [rq(3,n2),'Sumaste los numeradores y conservaste solo el segundo denominador.'],
+  [rq(1,n),'Tomaste solo el primer sumando.'],[rq(2,n2),'Tomaste solo el segundo sumando.']];},
+ 'r208-resta-heterogenea':m=>{const n=Number(m[1]),n2=Number(m[2]),num=3*n2-n,den=n*n2;return[
+  [rq(3*n2+n,den),'Sumaste en vez de restar.'],[rq(3,n),'Tomaste solo el primer término.'],[rq(den,num),'Invertiste el resultado.'],
+  [rq(2*num,den),'Duplicaste el resultado.'],[rq(2,n),'Restaste sin igualar denominadores.'],[rq(2,den),'No ajustaste numeradores.'],
+  [rq(2,n2),'Restaste los numeradores y conservaste solo el segundo denominador.'],[rq(1,n2),'Tomaste solo el segundo término.']];},
+ 'r208-producto':m=>{const n=Number(m[1]),b=Number(m[2]);return[
+  [rq(n+2,b+7),'Sumaste numeradores y denominadores.'],[rq(2*n,b+7),'Sumaste los denominadores.'],[rq(7*b,2*n),'Invertiste el resultado.'],
+  [rq(2,7),'Diste solo el factor 2/7 sin la fracción.'],[rq(7*n,2*b),'Multiplicaste por 7/2 en vez de 2/7.'],
+  [rq(4*n,7*b),'Duplicaste el resultado.'],[rq(n,7*b),'Multiplicaste por 1/7 en lugar de 2/7.'],
+  [rq(2*n,49*b),'Dividiste entre siete otra vez.'],[rq(1,7*b),'Escribiste 1 en el numerador sobre el denominador común.']];},
+ 'r208-cociente':m=>{const n=Number(m[1]),b=Number(m[2]);return[
+  [rq(3*n,5*b),'Multiplicaste sin invertir el divisor.'],[rq(5*n,5*b),'Multiplicaste por 5/5 en lugar de usar el recíproco 5/3.'],
+  [rq(3*n,b),'Multiplicaste por 3 y omitiste el denominador del factor.'],[rq(5*n,15*b),'Dividiste entre cinco otra vez.'],
+  [rq(5*n,9*b),'Dividiste entre tres el resultado.'],[rq(5*n,8*b),'Sumaste 5 a 3 en el denominador.'],
+  [rq(3*b,5*n),'Invertiste el cociente.'],[rq(10*n,3*b),'Duplicaste el resultado.'],[rq(5,3),'Diste solo el recíproco del divisor.']];},
+ 'r208-fraccion-de-cantidad':m=>{const T=Number(m[1]);if(T%12)throw Error('unreviewed total');const n=T/12;return[
+  [rq(3*n),'Calculaste los restantes.'],[rq(12*n),'Omitiste aplicar la fracción.'],[rq(36*n),'Omitiste dividir entre cuatro.'],
+  [rq(21*n),'Sumaste lo despachado al total.'],[rq(15*n),'Sumaste el numerador al total.'],
+  [rq(n),'Dividiste el total entre doce en lugar de entre cuatro.'],[rq(4*n),'Dividiste el total entre tres en lugar de multiplicar por tres cuartos.']];},
+ 'r208-operacion-compuesta':m=>{const n=Number(m[1]),n2=Number(m[2]),num=n+n2,den=n*n2;return[
+  [rq(num,den),'Omitiste multiplicar por 2/3.'],[rq(3*num,2*den),'Invertiste el factor 2/3.'],[rq(4*num,3*den),'Duplicaste el resultado.'],
+  [rq(2,3),'Diste solo el factor 2/3.'],[rq(4,3*num),'Sumaste los denominadores.'],
+  [rq(num,3*den),'Multiplicaste por 1/3 en lugar de 2/3.'],[rq(2*(n2-n),3*den),'Restaste en vez de sumar.']];},
+ 'r208-division-suma':m=>{const n=Number(m[1]),n2=Number(m[2]),x=R(3,n),y=R(1,n2),d=minus(x,y),key=mul(d,R(5,2));return[
+  [canon(mul(d,R(2,5))),'Multiplicaste por 2/5.'],[canon(d),'Omitiste la división final.'],
+  [canon(mul(plus(x,y),R(5,2))),'Sumaste en vez de restar.'],[canon(mul(d,R(5,1))),'Multiplicaste por 5 sin dividir entre dos.'],
+  [canon(plus(d,R(2,5))),'Sumaste 2/5 en lugar de dividir.'],[canon(mul(key,R(1,2))),'Dividiste entre dos el resultado.'],
+  [canon(mul(key,R(1,5))),'Dividiste entre cinco el resultado.'],[canon(R(key[1],key[0])),'Invertiste el resultado.']];},
+ 'r208-fraccion-restante':m=>{const T=Number(m[1]);if(T%12)throw Error('unreviewed total');const n=T/12;return[
+  [rq(5*n),'Restaste ambas fracciones del total inicial.'],[rq(8*n),'Omitiste el segundo consumo.'],
+  [rq(2*n),'Diste solo el segundo consumo.'],[rq(3*n),'Dividiste entre dos el resultado.'],
+  [rq(9*n),'Restaste solo un cuarto al total.'],[rq(12*n),'No aplicaste ningún consumo.'],
+  [rq(11*n),'Sumaste un cuarto del total al saldo en vez de restar un cuarto del saldo.']];},
+ 'r208-recuperacion-total':m=>{const B=Number(m[1]);if(B%12)throw Error('unreviewed balance');const n=B/12;return[
+  [rq(12*n),'Confundiste saldo con total.'],[rq(16*n),'Solo recuperaste una de las etapas.'],
+  [rq(36*n),'Supusiste que el saldo era un tercio.'],[rq(6*n),'Dividiste entre cuatro el total recuperado.'],
+  [rq(5*n),'Restaste ambas fracciones del saldo.'],[rq(48*n),'Duplicaste el total recuperado.'],
+  [rq(30*n),'Sumaste la mitad del saldo al total recuperado.']];},
+ 'r208-diferencia-productos':m=>{const n=Number(m[1]),n2=Number(m[2]),P=mul(R(3,n),R(4,5)),Q=mul(R(1,n2),R(2,5)),key=minus(P,Q);return[
+  [canon(plus(P,Q)),'Sumaste los productos.'],[canon(minus(R(12,n),R(2,n2))),'Omitiste el denominador cinco.'],
+  [canon(P),'Omitiste el segundo producto.'],[canon(mul(R(2),key)),'Duplicaste el resultado.'],
+  [canon(R(key[1],key[0])),'Invertiste el resultado.'],[canon(mul(key,R(1,2))),'Dividiste entre dos el resultado.'],
+  [canon(mul(key,R(1,5))),'Dividiste entre cinco el resultado.'],[canon(R(4,5*n)),'Restaste numeradores y denominadores de los factores.']];}
+};
+export function inspectFractionRankCausal(q){
+ const {key,option_index}=checkFraction(q);
+ const matches=fracRankRules.map(([family,pattern])=>({family,m:pattern.exec(q.prompt)})).filter(x=>x.m);
+ if(matches.length!==1)throw Error('unreviewed visible rank family '+q.id);
+ const {family,m}=matches[0];
+ const entries=fracRankErrors[family](m),byValue=new Map();
+ for(const [value,reason] of entries){if(!byValue.has(value))byValue.set(value,[]);byValue.get(value).push(reason);}
+ if(!Array.isArray(q.options)||q.options.length!==4||q.options[option_index]!==key)throw Error('rank key option '+q.id);
+ if(typeof q.explanation!=='string'||!q.explanation.endsWith(' Resultado: '+key+'.')||q.explanation.slice(0,q.explanation.lastIndexOf(' Resultado:')).length<30)throw Error('rank correct rule '+q.id);
+ const exps=q.optionExplanations;
+ if(!exps||Object.keys(exps).length!==4||exps[option_index]!==q.explanation)throw Error('rank correct feedback '+q.id);
+ const matched=[];
+ for(let i=0;i<4;i++){
+  if(i===option_index)continue;
+  const reasons=byValue.get(q.options[i]);
+  if(!reasons)throw Error('rank option without reviewed cause '+q.id+' '+q.options[i]);
+  const hit=reasons.find(reason=>exps[i]===reason+' '+q.explanation);
+  if(!hit)throw Error('rank wrong feedback not causal '+q.id+' '+q.options[i]);
+  matched.push(hit);
+ }
+ if(new Set(matched).size!==3)throw Error('rank repeated cause '+q.id);
+ return {id:q.id,family,key,wrong:matched,subcheck:'VISIBLE_MISCONCEPTION_RESULTS_AND_FEEDBACK_ALIGNMENT',semantic_status:'REVIEW'};
+}

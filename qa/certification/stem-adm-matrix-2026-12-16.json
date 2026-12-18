@@ -883,5 +883,34 @@
         "next_action": "MEASURE_AND_CONTINUE; conservar observación sin forzar enums; verificar en el head sucesor el consumo real del recibo M0 en Pages."
       }
     }
+  },
+  "stem_09_reuse_observation_20261218": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "scope": "Revalidación compatible de STEM-09 tras extender el inventario M0 revisado. Conserva sin cambios stem_09_15_observations_20261217, cells, continuity_attempt, checkpoint y enums.",
+    "checkout": "666b5920ff84202b15f1b565ef2b69b11c8db0fe",
+    "ci_run": 50308579679,
+    "ci_jobs": {
+      "validate": "success",
+      "browser_adm": "success"
+    },
+    "pages_run": 50310800580,
+    "pages_jobs": {
+      "build": 155188247559,
+      "deploy": 155190485283
+    },
+    "pages_conclusion": "success",
+    "m0": {
+      "source": "log job build 155188247559",
+      "run": 50308579679,
+      "attempt": 1,
+      "checkout": "666b5920ff84202b15f1b565ef2b69b11c8db0fe",
+      "artifact": 17233186943,
+      "digest": "sha256:47fcf93afe11ff572ab0da0fa3d5ea24395db4d1a71b201c273e18ef69ccd57e",
+      "tests": 473
+    },
+    "revision_docente_served": "666b5920ff84202b15f1b565ef2b69b11c8db0fe",
+    "verification": "gh run view 50308579679 y 50310800580 (success, head 666b592); log build 155188247559 muestra STEM-09 M0 validate con run 50308579679, checkout 666b592, artifact 17233186943 y tests 473; curl revision-docente.txt devolvió 666b5920ff84202b15f1b565ef2b69b11c8db0fe.",
+    "residual": "Pendiente observar el recibo M0 en Pages del head sucesor; PASS netos 0; horas activas y coste UNKNOWN (UNKNOWN no es cero).",
+    "next_action": "Verificar en Pages del nuevo head el recibo M0 y el marcador exacto; conservar la observación sin forzar enums ni crear otro ledger."
   }
 }

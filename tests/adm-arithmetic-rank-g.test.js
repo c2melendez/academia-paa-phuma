@@ -48,7 +48,7 @@ async function check(ev,map){
  assert.equal(ev.anchors.digest,anchorsDigest,'anchors drift');
  assert.equal(ev.observed_script_sha256,scriptSha,'script digest');
  assert.deepEqual(ev.source,['data/percentagesR207Candidates.js','data/fractionsR208Candidates.js']);
- assert.deepEqual(ev.summary,{families:29,ids:290,material_successors:282,preserved_predecessors:8,distribution_pools:6,sessions:30,pool_slots:300,duplicate_exact_external:0,new_pass:0});
+ assert.deepEqual(ev.summary,{families:29,ids:290,material_successors:283,preserved_predecessors:7,distribution_pools:6,sessions:30,pool_slots:300,duplicate_exact_external:0,new_pass:0});
  assert.equal(map.size,290);
  assert.equal(ev.records.length,290);
  assert.deepEqual(ev.records.map(r=>r.id),sorted.map(q=>q.id),'record order');
@@ -81,7 +81,7 @@ async function check(ev,map){
   assert.equal(r.semantic_status,'REVIEW');
  }
  assert.deepEqual(ev.preserved_ids,preserved,'preserved ids');
- assert.equal(preserved.length,8);
+ assert.equal(preserved.length,7);
  assert.equal(ev.summary.material_successors+ev.summary.preserved_predecessors,290);
  const vc={};for(const q of sorted)vc[q.variationClass]=(vc[q.variationClass]||0)+1;
  assert.deepEqual(ev.variation_classes,vc);
@@ -142,7 +142,7 @@ async function check(ev,map){
  assert.equal(ev.method.oracles.length,2);
 }
 
-test('ADM rango G: 290 ID observados (282 sucesores, 8 preservados), sin PASS',async()=>{
+test('ADM rango G: 290 ID observados (283 sucesores, 7 preservados), sin PASS',async()=>{
  await check(evidence,byId);
  console.log('ADM_ARITHMETIC_RANK_G '+JSON.stringify({...evidence.summary,preserved:evidence.preserved_ids,new_pass:0}));
 });

@@ -11,7 +11,7 @@
     "execution": "local Windows host, system Chrome executable, playwright-core 1.56.1",
     "checkout_field": "base_checkout del árbol servido (data, src, index); el script observado se fija por observed_script_sha256"
   },
-  "observed_script_sha256": "95514aa140190f9ddb4b348cd9efb3e0c82f5549815da3c90181df2652537f61",
+  "observed_script_sha256": "b1dd498da2ecf8b2e06f1732f8c853257a89c433a00b85822b70f595aafa1bf0",
   "environment": {
     "browser": "159.0.8154.112",
     "playwright": "1.56.1",
@@ -3115,7 +3115,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-2",
-      "content_hash": "2b34ad27cbbe1f557ab79c1979b71b4fcf98313f0a67099ce5fd285a77d2ddab",
+      "content_hash": "63ed40be56f407703346b05298babace117bf27231e471404c18185951a60097",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3133,7 +3133,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-3",
-      "content_hash": "27453e26626c72e3f6f070ec190822a39ceaa09e9a91c514410b694c8d80de6b",
+      "content_hash": "411200ce18f3dbb623e4c6af601b4fe83d8f7d506645292478ab8fda8b224169",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3151,7 +3151,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-4",
-      "content_hash": "6550b40185c400f71352044064aca31943d61122c9f9d5f0c1a58c4f03ba52c2",
+      "content_hash": "007f2a62880df3ce0fe7feecc8bcc999e9d70d373c3b2c3eb2baaefec708a704",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3187,7 +3187,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-6",
-      "content_hash": "8cb785cf24117ce4aa002b3db0bf588e6c5e50d2d40f0eb47ae6f44df6b7d120",
+      "content_hash": "9ed630a93bfb8725f7fdb3e2f6d040df2a9228092d81a80c9b61756f3fede8c8",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3205,7 +3205,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-7",
-      "content_hash": "35688ef9937e10c4ef9dac1d96cc1cc670c10c0aa261ab5ad6b224cf637156b3",
+      "content_hash": "fffd5243f615ad465cdec3c01c1c17126f64b35682e52ac7b2e900f6f7de68ae",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3223,7 +3223,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-8",
-      "content_hash": "d88656a602cff4889a87c2f487afe3032bee271c14f84ea66645fc0c719b6e59",
+      "content_hash": "1e57842225a409e7741d3b5a5d0bbf389e2be38b62ef47cd1ace152f29119e1a",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3241,7 +3241,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-0-9",
-      "content_hash": "9aa3a475de73e5b6c30812e879c1ed0b6bf0390459d09d5e76e89144c9f48e3f",
+      "content_hash": "bd8094ae3382eb4cadfef626cd69a4b43c04ac08196c313df4030db35389b943",
       "family_id": "r208-parte-entero",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3475,7 +3475,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-2",
-      "content_hash": "90c53c807636658aefab9560fb4d643a17f3b12647a7431840cdb126831824dc",
+      "content_hash": "a2dec9b498a274438f214b9878875efcb20890c53f2bd3a0c89bdbf99c55f4ee",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3493,7 +3493,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-3",
-      "content_hash": "33a9d403dbd2d9a6f03e547ad01358721f8179deac974889e4ad5edd1c3ff4af",
+      "content_hash": "16501cd48a86466588572281338f1d546f47119ed0059fc08b9ae2fa251abb46",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3511,7 +3511,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-4",
-      "content_hash": "eb0c70d9d1876e171edee233bf83bd4a45030ee244bb8657d7ee72cb2b7cea09",
+      "content_hash": "6b872c5a81354e6936e0ca5dc840fa5df139aa2ef0458718e987ac668ac6dfd0",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3565,7 +3565,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-7",
-      "content_hash": "78ba811ac2590752ece93b449f6f04b42691c9c14020fd035129a8b0b94266b8",
+      "content_hash": "ca02111a82bb7151f7cd17a703fbd21e5c9a85170d78e7a8bf5605e9f8cc7711",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3583,7 +3583,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-8",
-      "content_hash": "5d5d10ac30669e4ed7d08b4af83cf64edbdbcc25d014efc9323aa70c0c0d02af",
+      "content_hash": "f7b95484d23808d7d42315ae719b88ad9c9d9cc8b7bdaa0f477b93ef71d7b84b",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "adm-r208-fracciones-basico-2-9",
-      "content_hash": "5b7b1ef8edb1e5cfb803e87dfc8932c2ddb7476bbd7661e75cb4c09a3a59f636",
+      "content_hash": "6aa56199a2ae1807eca27342097998098fa8b6f57f86985666897af91db7bdd2",
       "family_id": "r208-simplificacion",
       "level": "basico",
       "subtopic": "Fracciones",
@@ -4159,7 +4159,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-0",
-      "content_hash": "48344aa340e89d61f9ef34005ad1afffae2afbfa6e3bf06d4194c3e72140cf7d",
+      "content_hash": "ca653fcc77b3f1b13adf869f5d054bab807806a8c970f25f885a7ae7a8dc5dae",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4177,7 +4177,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-1",
-      "content_hash": "d1662e18234bd1e67664f381029094e73b370d89de086b1eb98041e4eb1797ec",
+      "content_hash": "42c48f1a3b6292b49d6b13a70811717cea7e5b774aad38acae01a3ee6a652fb5",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4195,7 +4195,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-2",
-      "content_hash": "1fc44574c43444d6176e947a8da99d1db6b22c61449eb6f6ac8fcdfadc9f6415",
+      "content_hash": "6e6acb9b728c2c57b0eb4259462e63b4a1fe00c384abc7bb67dbfcc559d5767f",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4213,7 +4213,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-3",
-      "content_hash": "6a61a44661b1fbfa057501bf4a479ea181c67b5db0a43c1c3155ab31efc1aa93",
+      "content_hash": "9bcc0722f3a245c5f6773a63cd281a1accb07558a2c08c5653efc2e6036de069",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4231,7 +4231,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-4",
-      "content_hash": "48a2135e1afd7c8293f85048654da507b4c4d3be9ad6c3819cb754853654c162",
+      "content_hash": "b78438f323035dbc075fd2751e222b374a40a17088d1a349faeb73154c9b2f5f",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4249,7 +4249,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-5",
-      "content_hash": "d73714888c76ec885387cc89ae5ab44d845edf236b3968718ab5c342f3e81c83",
+      "content_hash": "ee01894473e331599192ededace3dbace3f936c856fad2b69d6719a00ae5675a",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4267,7 +4267,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-6",
-      "content_hash": "fa83f4286ea5d2d046f49ab5760d0fb57fe0fcfde8203328567c621cab5ecba1",
+      "content_hash": "5458a61a1f3158db96cd59c432beb2426fc9ea69a0ab50c8b43497137b438313",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4285,7 +4285,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-7",
-      "content_hash": "e6b2800d9535f5a01348295f1ecd2e52276ca75fc8e4d64b159aa2501d54e6ea",
+      "content_hash": "64a7d02ca6b4f0a93c3f1558404b9289337008a33578947e2a83fb775714b84a",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4303,7 +4303,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-8",
-      "content_hash": "4a53fa3946aef048d28931eb2dfd64f42657cded29d32bced4be06b325cc8815",
+      "content_hash": "081c853c406f3f4aa12dc1de50f277d1d26ed2d12e11cdbbeca72d4479ea61d2",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4321,7 +4321,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-2-9",
-      "content_hash": "aee09a5c95d6709973ea46045e23e24171c955bb6cc693f47ecaf3956a63af20",
+      "content_hash": "3476566a3a42c6e735c894006f503ebca1b2150010531599fb02e4af50fef51b",
       "family_id": "r208-producto",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4465,7 +4465,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-3-7",
-      "content_hash": "7271010aad07c539e0a3ab83c0f1234cf107a0a79082f778143a5c60eb389f67",
+      "content_hash": "4757cfc57cb61b0697236fe8cce8f28f8fa944d8906c2a7556b7ca74e50422cc",
       "family_id": "r208-cociente",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4483,7 +4483,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-3-8",
-      "content_hash": "34df5b741ffafc42679849da87dcb3171657838e094dcfdba6f42ceab47fc262",
+      "content_hash": "44a43a8f1b49196867cbc86d0d2d4e1e6bcc07831b8745478555de83b9af9553",
       "family_id": "r208-cociente",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4501,7 +4501,7 @@
     },
     {
       "id": "adm-r208-fracciones-intermedio-3-9",
-      "content_hash": "3047bf43eb63207024aab25bb591d1f19bbeb593cacd4ec182d1ac5929b3ae10",
+      "content_hash": "ce0fe0f17b7403e5e91989b5c27fcbca979abd232f53e01bdbcaf33c064eb35e",
       "family_id": "r208-cociente",
       "level": "intermedio",
       "subtopic": "Fracciones",
@@ -4879,7 +4879,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-0",
-      "content_hash": "b91d0f0ca84aac8ee44bdffd0607da2d10a0da97eb23fbbe4bb55dacab59e073",
+      "content_hash": "c0080186ed42b9a72a5aba07306bd13132dbf86bb856aed09259d8f501e9ff00",
       "family_id": "r208-division-suma",
       "level": "avanzado",
       "subtopic": "Fracciones",
@@ -4897,7 +4897,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-1",
-      "content_hash": "0ba2b02f35a3eacafb2bc58462669f9bd16899101a456de19213d433c23f55ea",
+      "content_hash": "48d1bb1c840d16670e2dfc781084b2eeffbc78e10fc536d81c0516c09ea7e200",
       "family_id": "r208-division-suma",
       "level": "avanzado",
       "subtopic": "Fracciones",
@@ -4969,7 +4969,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-5",
-      "content_hash": "a4dfc4ebfa2ec59933c998bacdbc64e6c0f95ffb0a8036023702674af0729173",
+      "content_hash": "bd1e8832d2a7c08ab14eebe7ac1c99d5f14898a530bbd50f3410b3a936f11551",
       "family_id": "r208-division-suma",
       "level": "avanzado",
       "subtopic": "Fracciones",
@@ -4987,7 +4987,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-1-6",
-      "content_hash": "896ec087f2065b0eade90da23f8dcbbe3345716a57416818ad2f5e0e9acb4fe4",
+      "content_hash": "3d0d4ec062101188c7602670c61dbb876e7c89b1f489bc10e2e04020f24577b1",
       "family_id": "r208-division-suma",
       "level": "avanzado",
       "subtopic": "Fracciones",
@@ -5095,7 +5095,7 @@
     },
     {
       "id": "adm-r208-fracciones-avanzado-2-2",
-      "content_hash": "16f41b91953057bee6a6a6519edc9f6064d13ab8e1cee8d4d73a6ffcea4e5ba0",
+      "content_hash": "e300e4d04d33e414561982e85133abef1fb5ad0bc79dc80fb95ce0baa927578e",
       "family_id": "r208-fraccion-restante",
       "level": "avanzado",
       "subtopic": "Fracciones",

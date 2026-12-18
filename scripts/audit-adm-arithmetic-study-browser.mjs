@@ -306,8 +306,8 @@ const fractionRankDesigns={
    totalOverN:[fr(T,n),'Invertiste parte y total.'],
    partDouble:[fr(2*n,T),'Duplicaste las fichas azules.'],
    oneOverT:[fr(1,T),'Contaste una sola ficha azul como parte.'],
-   nOver2T:[fr(n,2*T),'Dividiste el total entre dos.'],
-   nOver3T:[fr(n,3*T),'Dividiste el total entre tres.']};}
+   nOver2T:[fr(n,2*T),'Multiplicaste el total por dos.'],
+   nOver3T:[fr(n,3*T),'Multiplicaste el total por tres.']};}
  },
  'r208-equivalencia':{
   pin:'598c2a8c624a37732053382ccd53673a9f4141b104122e813266e6dcb6c2c287',
@@ -326,13 +326,13 @@ const fractionRankDesigns={
   pin:'caa61b79d8444e7285ce9c50016ab4ef08bc61f2d7283b1cac15d042bb0c8b19',
   pattern:/^Reduce (\d+)\/(\d+) a su mínima expresión\.$/,
   designs:[['inverse','divDen','doubleNum'],['divNum','inverse','divDen'],['half','doubleNum','plusSix'],['divNum','complement','inverse'],['divNum','complement','minusOne'],['inverse','divDen','doubleNum'],['minusOne','inverse','divDen'],['half','minusOne','doubleNum'],['divNum','half','complement'],['divNum','minusOne','complement']],
-  errors:m=>{const A=Number(m[1]),B=Number(m[2]);const m1=A/6,d1=B/6;assert.ok(Number.isInteger(m1)&&Number.isInteger(d1)&&m1>1);return{
+  errors:m=>{const A=Number(m[1]),B=Number(m[2]);const m1=A/6,d1=B/6;assert.ok(Number.isInteger(m1)&&Number.isInteger(d1)&&m1>1);assert.equal(d1-m1,2,'complement cause');return{
    divNum:[fraw(m1,B),'Solo dividiste el numerador.'],
    divDen:[fraw(A,d1),'Solo dividiste el denominador.'],
    inverse:[fr(d1,m1),'Invertiste la fracción.'],
-   half:[fraw(m1,2*d1),'Dividiste el denominador dos veces entre seis.'],
+   half:[fraw(m1,2*d1),'Multiplicaste el denominador por dos.'],
    minusOne:[fr(m1-1,d1),'Restaste uno al numerador.'],
-   complement:[fr(2,d1),'Restaste los términos del denominador.'],
+   complement:[fr(2,d1),'Calculaste el complemento de la fracción respecto a uno.'],
    doubleNum:[fr(2*m1,d1),'Duplicaste el numerador.'],
    plusSix:[fr(m1+6,d1),'Sumaste seis al numerador.']};}
  },
@@ -384,7 +384,7 @@ const fractionRankDesigns={
   pattern:/^Calcula (\d+)\/(\d+) × 2\/7\.$/,
   designs:[['sumTerms','sumDen','inverse'],['keyOver2','sumTerms','sumDen'],['keyOver7','sumTerms','factorOnly'],['keyOver2','keyOver7','sumTerms'],['keyOver2','keyOver7','oneOverDen'],['sumTerms','sumDen','inverse'],['oneOverDen','sumDen','doubleKey'],['oneOverDen','keyOver2','sumDen'],['keyOver2','keyOver7','oneOverDen'],['keyOver2','keyOver7','oneOverDen']],
   errors:m=>{const n=Number(m[1]),b=Number(m[2]);assert.equal(b,n+11);return{
-   sumTerms:[fr(n+2,n+18),'Sumaste términos.'],
+   sumTerms:[fr(n+2,n+18),'Sumaste numeradores y denominadores.'],
    sumDen:[fr(2*n,n+18),'Sumaste los denominadores.'],
    inverse:[fr(7*(n+11),2*n),'Invertiste el resultado.'],
    factorOnly:[fr(2,7),'Diste solo el factor 2/7 sin la fracción.'],
@@ -392,7 +392,7 @@ const fractionRankDesigns={
    doubleKey:[fr(4*n,7*(n+11)),'Duplicaste el resultado.'],
    keyOver2:[fr(n,7*(n+11)),'Multiplicaste por 1/7 en lugar de 2/7.'],
    keyOver7:[fr(2*n,49*(n+11)),'Dividiste entre siete otra vez.'],
-   oneOverDen:[fr(1,7*(n+11)),'Dejaste solo el denominador común.']};}
+   oneOverDen:[fr(1,7*(n+11)),'Escribiste 1 en el numerador sobre el denominador común.']};}
  },
  'r208-cociente':{
   pin:'c1122d2ef8a0c14459a0ff66d26b235902d84bdde120c34908170fa25340ecf1',
@@ -404,7 +404,7 @@ const fractionRankDesigns={
    multBy3:[fr(3*n,n+11),'Multiplicaste por 3 y omitiste el denominador del factor.'],
    keyOver5:[fr(5*n,15*(n+11)),'Dividiste entre cinco otra vez.'],
    keyOver3:[fr(5*n,9*(n+11)),'Dividiste entre tres el resultado.'],
-   sumDen:[fr(5*n,8*(n+11)),'Sumaste el divisor al denominador.'],
+   sumDen:[fr(5*n,8*(n+11)),'Sumaste 5 a 3 en el denominador.'],
    inverseBoth:[fr(3*(n+11),5*n),'Invertiste el cociente.'],
    doubleKey:[fr(10*n,3*(n+11)),'Duplicaste el resultado.'],
    onlyDivisorInverse:[fr(5,3),'Diste solo el recíproco del divisor.']};}
@@ -438,13 +438,13 @@ const fractionRankDesigns={
  'r208-division-suma':{
   pin:'8240ce173a6e57320aa0f330dbee467182840dd4549027692c1c6b5327d9fb36',
   pattern:/^Calcula \(3\/(\d+) − 1\/(\d+)\) ÷ 2\/5\.$/,
-  designs:[['sumInstead','multiplyBy5','addFactor'],['omitDivision','sumInstead','addFactor'],['halfKey','sumInstead','inverseResult'],['omitDivision','multiplyByFactor','sumInstead'],['omitDivision','multiplyByFactor','halfKey'],['sumInstead','multiplyBy5','addFactor'],['multiplyByFactor','sumInstead','addFactor'],['divideBy5','halfKey','inverseResult'],['divideBy5','omitDivision','multiplyByFactor'],['halfKey','divideBy5','multiplyByFactor']],
+  designs:[['sumInstead','multiplyByFactor','addFactor'],['omitDivision','sumInstead','addFactor'],['halfKey','sumInstead','inverseResult'],['omitDivision','multiplyByFactor','sumInstead'],['omitDivision','multiplyByFactor','halfKey'],['sumInstead','multiplyByFactor','addFactor'],['multiplyByFactor','sumInstead','addFactor'],['divideBy5','halfKey','inverseResult'],['divideBy5','omitDivision','multiplyByFactor'],['halfKey','divideBy5','multiplyByFactor']],
   errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n);return{
    multiplyByFactor:[fr(4,5*n),'Multiplicaste por 2/5.'],
    omitDivision:[fr(2,n),'Omitiste la división final.'],
    sumInstead:[fr(10,n),'Sumaste en vez de restar.'],
-   multiplyBy5:[fr(25,n),'Multiplicaste por 5 sin dividir entre dos.'],
-   addFactor:[fr(25+2*n,5*n),'Sumaste 2/5 en lugar de dividir.'],
+   multiplyBy5:[fr(10,n),'Multiplicaste por 5 sin dividir entre dos.'],
+   addFactor:[fr(2*n+10,5*n),'Sumaste 2/5 en lugar de dividir.'],
    halfKey:[fr(5,2*n),'Dividiste entre dos el resultado.'],
    divideBy5:[fr(1,n),'Dividiste entre cinco el resultado.'],
    inverseResult:[fr(n,5),'Invertiste el resultado.']};}
@@ -460,7 +460,7 @@ const fractionRankDesigns={
    keyHalf:[String(3*n),'Dividiste entre dos el resultado.'],
    firstAsFinal:[String(9*n),'Restaste solo un cuarto al total.'],
    noConsumption:[String(12*n),'No aplicaste ningún consumo.'],
-   sumQuarter:[String(11*n),'Sumaste el cuarto en vez de restarlo.']};}
+   sumQuarter:[String(11*n),'Sumaste un cuarto del total al saldo en vez de restar un cuarto del saldo.']};}
  },
  'r208-recuperacion-total':{
   pin:'c0bd918740360312bdc185cb759484a37f946504a44f41aa92bbd76c87345781',
