@@ -912,5 +912,37 @@
     "verification": "gh run view 50308579679 y 50310800580 (success, head 666b592); log build 155188247559 muestra STEM-09 M0 validate con run 50308579679, checkout 666b592, artifact 17233186943 y tests 473; curl revision-docente.txt devolvió 666b5920ff84202b15f1b565ef2b69b11c8db0fe.",
     "residual": "Pendiente observar el recibo M0 en Pages del head sucesor; PASS netos 0; horas activas y coste UNKNOWN (UNKNOWN no es cero).",
     "next_action": "Verificar en Pages del nuevo head el recibo M0 y el marcador exacto; conservar la observación sin forzar enums ni crear otro ledger."
+  },
+  "stem_09_reuse_observation_26a664f_20261218": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "scope": "Observación compatible de STEM-09 tras el checkout 26a664f. Conserva sin cambios stem_09_reuse_observation_20261218, stem_09_15_observations_20261217, cells, continuity_attempt, checkpoint y enums.",
+    "checkout": "26a664fd507727ee0011efe060b2c73ad645e74c",
+    "ci_run": 50328476870,
+    "ci_jobs": {
+      "validate": "success",
+      "browser_adm": "success"
+    },
+    "r54_run": 50328477181,
+    "pages_run": 50331139194,
+    "pages_build_job": 155258789338,
+    "pages_deploy_job": 155266685164,
+    "pages_conclusion": "success",
+    "revision_docente_served": "26a664fd507727ee0011efe060b2c73ad645e74c",
+    "m0": {
+      "source": "artifacts de run 50328476870",
+      "artifact": 17240024862,
+      "artifact_digest": "sha256:90260441ba33a202923519550cd6cb1532240b161a82cb36dae1a303637c5e97",
+      "run": 50328476870,
+      "attempt": 1,
+      "checkout": "26a664f",
+      "tests": 475,
+      "omitted": 5,
+      "inventory_digest": "d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6"
+    },
+    "observed": "El job build 155258789338 de Pages 50331139194 no reutilizó M0 (sin salida STEM-09 M0 validate reuse_tests; ejecutó npm test completo) porque el inventario revisado de scripts/wait-exact-ci.mjs no incluía todavía el digest del inventario de 475 pruebas de 26a664f.",
+    "action": "Se añade el digest revisado d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6 a scripts/wait-exact-ci.mjs y a tests/wait-exact-ci.test.js, sin cambiar nombres ni cantidad de pruebas. Requiere observar reutilización real en Pages del head sucesor.",
+    "verification": "gh run view 50328476870 y 50331139194 (success, head 26a664f); log build 155258789338 muestra npm test; curl revision-docente.txt devolvió 26a664fd507727ee0011efe060b2c73ad645e74c; qa-m0.json de artifact 17240024862: 475 pruebas, 5 omisiones, inventario d3ecc7b4...",
+    "residual": "PENDIENTE: verificar reuse_tests=true y npm test omitido en Pages del nuevo head. PASS netos 0; horas activas y coste UNKNOWN (UNKNOWN no es cero).",
+    "next_action": "Comprobar en Pages del head sucesor que el log del job build muestra STEM-09 M0 validate con reuse_tests=true y sin npm test; confirmar marcador exacto."
   }
 }

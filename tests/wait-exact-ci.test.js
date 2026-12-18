@@ -194,4 +194,5 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.ok(source.includes('"7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956"'));
  assert.ok(source.includes('"99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77"'));
  assert.ok(source.includes('"e9000feb0e8e4b1ea447c3a28f2e7a30b08406a2a4418a826f6b120b41bf0332"'));
+ assert.ok(source.includes('"d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6"'));
 });
