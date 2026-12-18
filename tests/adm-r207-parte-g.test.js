@@ -283,7 +283,7 @@ test('R207 intermedio y avanzado: proyecciones privadas sin pista de rango',asyn
   return bins;
  };
  const beforeBins={
-  'r207-total-inverso':[0,0,0,10],'r207-precio-inicial':[0,0,0,10],'r207-variacion-relativa':[0,10,0,0],
+  'r207-total-inverso':[0,0,0,10],'r207-precio-inicial':[0,0,0,10],'r207-puntos-porcentuales':[8,2,0,0],'r207-variacion-relativa':[0,10,0,0],'r207-composicion':[2,8,0,0],
   'r207-rebajas-sucesivas':[0,10,0,0],'r207-recuperacion':[0,10,0,0],'r207-cambio-de-base':[0,10,0,0],
   'r207-promedio-ponderado':[0,0,10,0],'r207-reparto-condicionado':[0,10,0,0]
  };
@@ -323,13 +323,13 @@ test('R207 intermedio y avanzado: proyecciones privadas sin pista de rango',asyn
   console.log('ADM_R207_RANK '+JSON.stringify({family,level:next[0].level,items:10,histogram:[2,3,2,3],new_pass:0}));
  }
  const tuple=q=>[...q.prompt.match(/\d+/g),checkPercentage(q).key].join('|');
- const repaired=[...projectParteReview(),...['tasa','complemento','aumento','total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].flatMap(f=>projectBasicRankReview('r207-'+f)),...projectDiscountReview()];
- assert.equal(repaired.length,130);
- assert.equal(new Set(repaired.map(q=>q.id)).size,130);
- assert.equal(new Set(repaired.map(tuple)).size,130);
+ const repairedAll=[...projectParteReview(),...['tasa','complemento','aumento','total-inverso','precio-inicial','puntos-porcentuales','variacion-relativa','composicion','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].flatMap(f=>projectBasicRankReview('r207-'+f)),...projectDiscountReview()];
+ assert.equal(repairedAll.length,150);
+ assert.equal(new Set(repairedAll.map(q=>q.id)).size,150);
+ assert.equal(new Set(repairedAll.map(tuple)).size,150);
  for(const level of ['intermedio','avanzado']){
   const source=cohort.filter(q=>q.level===level);
-  const projected=['total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].filter(f=>repairedFamilies['r207-'+f]&&repairedFamilies['r207-'+f][0].level===level);
+  const projected=['total-inverso','precio-inicial','puntos-porcentuales','variacion-relativa','composicion','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].filter(f=>repairedFamilies['r207-'+f]&&repairedFamilies['r207-'+f][0].level===level);
   const pool=source.filter(q=>!repairedFamilies[q.familyId]).concat(projected.flatMap(f=>repairedFamilies['r207-'+f]));
   assert.equal(pool.length,50);assert.equal(new Set(pool.map(tuple)).size,50);
   let seed=213;

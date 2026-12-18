@@ -238,6 +238,32 @@ const rankDesigns={
    halfKey:[key/2,'Dividiste entre dos el fondo sin asignar.'],
    doubleTransport:[total*(100-a)*(100-2*c)/10000,'Aplicaste dos veces el porcentaje de transporte.'],
    doubleMaterials:[total*(100-2*a)*(100-c)/10000,'Aplicaste dos veces el porcentaje de materiales.']};}
+ },
+ 'r207-puntos-porcentuales':{
+  pin:'d1acde77a4e133588916d849d2cbae490e57cc27ed8c37c388f0e23b4e9e72f5',
+  pattern:/^La participación de un curso pasó de (\d+)% a (\d+)%\. ¿En cuántos puntos porcentuales aumentó\?$/,
+  designs:[['finalRate','initialRate','relativeIncrease'],['pMinus5','finalRate','initialRate'],['halfKey','finalRate','relativeIncrease'],['pMinus5','halfKey','finalRate'],['pMinus5','halfKey','pOver100'],['finalRate','initialRate','relativeIncrease'],['pMinus5','initialRate','sumRates'],['pMinus5','pOver100','finalRate'],['pMinus5','halfKey','pOver100'],['pMinus5','halfKey','pOver100']],
+  errors:(m,key)=>{const old=Number(m[1]),newRate=Number(m[2]),p=key;return{
+   finalRate:[newRate,'Diste la tasa final.'],
+   initialRate:[old,'Diste la tasa inicial.'],
+   relativeIncrease:[round4(100*(newRate-old)/old),'Calculaste el aumento relativo respecto a la tasa inicial, no la diferencia en puntos porcentuales.'],
+   sumRates:[old+newRate,'Sumaste las tasas inicial y final en vez de restarlas.'],
+   pMinus5:[p-5,'Usaste cinco puntos porcentuales menos.'],
+   halfKey:[p/2,'Dividiste los puntos porcentuales entre dos.'],
+   pOver100:[p/100,'Convertiste los puntos porcentuales a proporción.']};}
+ },
+ 'r207-composicion':{
+  pin:'27cb905cc60843d2c8a94b039ad80b123a6ab13564654250b1c2a44f4b6d4a80',
+  pattern:/^Un grupo tiene (\d+) integrantes\. El (\d+)% practica teatro y el (\d+)% practica música; nadie participa en ambos\. ¿Cuántos no practican ninguna de esas actividades\?$/,
+  designs:[['noMusic','noTheater','noneApplied'],['doubleMusic','noMusic','noTheater'],['doubleTheater','noMusic','noTheater'],['doubleMusic','doubleTheater','noMusic'],['doubleMusic','doubleTheater','halfKey'],['noMusic','noTheater','noneApplied'],['doubleMusic','noMusic','noTheater'],['doubleMusic','halfKey','noneApplied'],['doubleMusic','doubleTheater','halfKey'],['doubleMusic','doubleTheater','halfKey']],
+  errors:(m,key)=>{const T=Number(m[1]),a=Number(m[2]),c=Number(m[3]);return{
+   noMusic:[T*(100-a)/100,'Ignoraste a quienes practican música.'],
+   noTheater:[T*(100-c)/100,'Ignoraste a quienes practican teatro.'],
+   noneApplied:[T,'No aplicaste ningún porcentaje.'],
+   bothParticipants:[T*(a+c)/100,'Contaste quienes sí practican alguna actividad.'],
+   doubleMusic:[T*(100-a-2*c)/100,'Descontaste dos veces a quienes practican música.'],
+   doubleTheater:[T*(100-2*a-c)/100,'Descontaste dos veces a quienes practican teatro.'],
+   halfKey:[key/2,'Dividiste entre dos el resultado.']};}
  }
 };
 export function projectBasicRankReview(familyId,source=pct.filter(q=>q.familyId===familyId)){
@@ -491,7 +517,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const {BANK}=await import('../data/questionBank.js');
 const {fractionsR208Candidates:frac}=await import('../data/fractionsR208Candidates.js');
 const {checkFraction}=await import('../qa/certification/fractions-r208-oracle.mjs');
-const rankFamilies=['tasa','complemento','aumento','total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'];
+const rankFamilies=['tasa','complemento','aumento','total-inverso','precio-inicial','puntos-porcentuales','variacion-relativa','composicion','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'];
 const fractionRankFamilies=['parte-entero','equivalencia','simplificacion','suma-homogenea','suma-heterogenea','resta-heterogenea','producto','cociente','fraccion-de-cantidad','operacion-compuesta','division-suma','fraccion-restante','recuperacion-total','diferencia-productos'];
 const focusedFlags=['parte','descuento',...rankFamilies,...fractionRankFamilies.map(f=>'fra-'+f)].filter(f=>process.argv.includes('--'+f));
 assert.ok(focusedFlags.length<=1,focusedFlags.join(' '));
