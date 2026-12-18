@@ -639,13 +639,16 @@
       "mechanism": "STEM-10",
       "instrument": "policy_sentinel.py + criterion-impact/index",
       "consumer": "academia-paa-phuma selector de impacto",
-      "evidence": "El instrumento existe y el producto tiene suites nativas; falta caso mixto fresco con cobertura completa.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Selección editorial/contrato/fuente/oráculo no cerrada.",
-      "next_action": "Ejecutar positivo editorial y negativos funcionales por alcance.",
+      "evidence": "The PAA mechanism suite proved UI-only H changes, stimulus/key full revalidation, oracle-only B impact, stale/fabricated dependencies and unrelated feedback preservation. PR 322 validate run 50201022808 success.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Editorial versus contract impact is verified for the native PAA criterion/grade consumer.",
+      "next_action": "Revalidate only criterion-impact/index/oracle contract changes.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "positive_negative": "UI/H-only, key/stimulus/full, oracle/B-only, forged/stale dependency"
       }
     },
     {
@@ -671,26 +674,32 @@
       "mechanism": "STEM-12",
       "instrument": "native CI/browser workflows",
       "consumer": "academia-paa-phuma pruebas/campañas",
-      "evidence": "Los workflows separan trabajos; falta comparación de pared/cola/runner y interferencia.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Paralelismo seguro sin medición comparable.",
-      "next_action": "Recuperar ventana equivalente y probar trabajador/partición fallida.",
+      "evidence": "PR 322 separated validate and browser-adm, validate 50201022808 job 154822096877 and browser 154822096503 success. Native syntax/browser tests cover serial/parallel equivalence and fail-closed worker limits.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Safe isolation is verified; wall/runner comparative savings remain UNKNOWN.",
+      "next_action": "Preserve bounded workers and isolate sessions/output; measure cost only with comparable native windows.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_job": 154822096877,
+        "browser_job": 154822096503,
+        "wall_savings": "UNKNOWN"
       }
     },
     {
       "mechanism": "STEM-13",
       "instrument": "incremental-index/continuity branch-SHA",
       "consumer": "academia-paa-phuma ramas sucesoras",
-      "evidence": "Los controles exactos existen; falta recibo de sucesor al HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Linaje y activación sucesora no cerrados.",
-      "next_action": "Recuperar CI sucesora y probar rama renombrada, recibo ajeno y SHA stale.",
+      "evidence": "PR 322 validate run 50201022808 success; native PAA mechanism suite proved branch/SHA wait, stale version, overlapping writer scope and foreign/scope rejection.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Branch/SHA activation is tested without using the historical branch name as authority.",
+      "next_action": "Revalidate only on successor contract, branch/SHA or writer-scope change.",
       "receipts": {
-        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+        "pr": 322,
+        "validate_run": 50201022808,
+        "validate_job": 154822096877,
+        "negative_cases": "stale SHA, stale version, foreign writer and foreign receipt"
       }
     },
     {
