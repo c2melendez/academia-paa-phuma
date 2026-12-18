@@ -71,6 +71,7 @@ export function projectDiscountReview(source=pct.filter(q=>q.familyId==='r207-de
 // preserves ID, prompt, key, explanation and correct index; it varies only the
 // three distractors and their causal reasons. Candidate-only, REVIEW.
 const round2=v=>Math.round(v*100)/100;
+const round4=v=>Math.round(v*1e4)/1e4;
 const rankDesigns={
  'r207-tasa':{
   pin:'85a8d365306e01af25ee75e276cfdfe49e0b750527bfe16270c7fe6fddf901a1',
@@ -117,10 +118,128 @@ const rankDesigns={
    halfInc:[round2(base+inc/2),'Sumaste solo la mitad del incremento.'],
    onePercent:[base/100,'Calculaste solo el 1% del precio, sin aplicar la tasa.'],
    compound:[round2(key*(100+rate)/100),'Aplicaste el aumento sobre el precio ya aumentado en lugar del precio original.']};}
+ },
+ 'r207-total-inverso':{
+  pin:'d4d3bba4cbab43154fe64cbafc9cb7e6804388bb8db2d8d93f2b9a8d0ad8a864',
+  pattern:/^En una biblioteca, (\d+) libros representan el (\d+)% de la colección\. ¿Cuántos libros contiene la colección\?$/,
+  designs:[['keyPlusPart','twicePartAdded','doubleKey'],['partAsTotal','keyPlusPart','doubleKey'],['rateAsCount','keyPlusPart','doubleKey'],['partAsTotal','halfKey','keyPlusPart'],['partAsTotal','halfKey','keyMinusRate'],['keyPlusPart','twicePartAdded','doubleKey'],['decreasePart','keyPlusPart','twicePartAdded'],['decreasePart','keyMinusRate','doubleKey'],['partAsTotal','rateAsCount','halfKey'],['decreasePart','incPart','keyMinusRate']],
+  errors:(m,key)=>{const part=Number(m[1]),rate=Number(m[2]);return{
+   keyPlusPart:[key+part,'Sumaste la parte conocida al total en lugar de dividir.'],
+   twicePartAdded:[key+2*part,'Sumaste dos veces la parte conocida al total.'],
+   doubleKey:[2*key,'Duplicaste el total recuperado.'],
+   partAsTotal:[part,'Confundiste la parte con el total.'],
+   rateAsCount:[rate,'Confundiste la tasa con una cantidad de libros.'],
+   decreasePart:[part*(100-rate)/100,'Descontaste esa tasa de la parte conocida en lugar de dividir por la fracción que representa.'],
+   incPart:[part*(100+rate)/100,'Aumentaste la parte conocida en la tasa indicada en vez de recuperar el total.'],
+   halfKey:[key/2,'Dividiste entre dos el total recuperado.'],
+   keyMinusRate:[key*(100-rate)/100,'Descontaste la tasa al total recuperado.']};}
+ },
+ 'r207-precio-inicial':{
+  pin:'fbdf4115371932db6bda913739de329a303df3d61ee3c7f289533a0f15283a11',
+  pattern:/^Tras un descuento de (\d+)%, se pagan L (\d+) por una silla\. ¿Cuál era su precio antes del descuento\?$/,
+  designs:[['keyPlusRate','keyPlusPaid','doubleKey'],['paidAsOriginal','keyPlusRate','doubleKey'],['rateAsCount','keyPlusRate','keyPlusPaid'],['paidAsOriginal','addPercentPaid','keyPlusRate'],['paidAsOriginal','doubleDiscount','addPercentPaid'],['keyPlusRate','keyPlusPaid','doubleKey'],['halfKey','keyPlusRate','doubleKey'],['doubleDiscount','discountAmount','keyPlusPaid'],['paidAsOriginal','doubleDiscount','keyMinusRate'],['paidMinusRate','doubleDiscount','addPercentPaid']],
+  errors:(m,key)=>{const rate=Number(m[1]),paid=Number(m[2]);return{
+   keyPlusRate:[key+rate,'Sumaste la tasa como cantidad de lempiras al precio original.'],
+   keyPlusPaid:[key+paid,'Sumaste el precio pagado al precio original.'],
+   doubleKey:[2*key,'Duplicaste el precio original.'],
+   paidAsOriginal:[paid,'Tomaste el precio final como original.'],
+   rateAsCount:[rate,'Confundiste la tasa con una cantidad de lempiras.'],
+   halfKey:[key/2,'Dividiste entre dos el precio original.'],
+   addPercentPaid:[paid*(100+rate)/100,'Aumentaste el precio pagado en el mismo porcentaje, sin recuperar la base original.'],
+   keyMinusRate:[key-rate,'Restaste la tasa como cantidad de lempiras al precio original.'],
+   doubleDiscount:[paid*(100-rate)/100,'Volviste a descontar.'],
+   discountAmount:[key-paid,'Diste el monto del descuento en lugar del precio original.'],
+   paidMinusRate:[paid-rate,'Restaste la tasa como cantidad de lempiras al precio pagado.']};}
+ },
+ 'r207-variacion-relativa':{
+  pin:'233a1ef3a2f0cce5efcbc0f8951deffaae2d8f31462c0a1722a333aec18a06cb',
+  pattern:/^Una cooperativa produjo (\d+) cajas el mes anterior y (\d+) este mes\. ¿Cuál es el aumento porcentual respecto al mes anterior\?$/,
+  designs:[['increaseAbs','finalPercent','newValue'],['finalBase','increaseAbs','finalPercent'],['halfKey','increaseAbs','newValue'],['finalBase','halfKey','increaseAbs'],['finalBase','keyMinus5','halfKey'],['increaseAbs','finalPercent','newValue'],['finalBase','increaseAbs','doubleKey'],['finalBase','newOver100','finalPercent'],['finalBase','halfKey','newOver100'],['finalBase','keyMinus5','halfKey']],
+  errors:(m,key)=>{const old=Number(m[1]),current=Number(m[2]),rate=key;return{
+   increaseAbs:[current-old,'Diste el aumento absoluto.'],
+   finalPercent:[100+rate,'Diste el porcentaje del valor final respecto al inicial.'],
+   newValue:[current,'Diste la producción del mes actual como porcentaje.'],
+   doubleKey:[2*key,'Duplicaste el porcentaje de aumento.'],
+   finalBase:[round4(100*(current-old)/current),'Usaste la producción final como base del aumento.'],
+   halfKey:[key/2,'Dividiste el porcentaje de aumento entre dos.'],
+   newOver100:[round4(current/100),'Dividiste la producción actual entre cien.'],
+   keyMinus5:[key-5,'Usaste una tasa cinco puntos porcentuales menor.']};}
+ },
+ 'r207-rebajas-sucesivas':{
+  pin:'7702b1c5be7424f70ec9ab7472bbec231ba4406079669bbccc7acb7c0fd07b3d',
+  pattern:/^Una bicicleta cuesta L (\d+)\. Recibe primero un descuento de (\d+)% y luego otro de (\d+)% sobre el precio rebajado\. ¿Cuál es el precio final en lempiras\?$/,
+  designs:[['onlyFirst','onlySecond','ignoreBoth'],['sumOnBase','onlyFirst','onlySecond'],['sumOnBase','onlySecond','addBoth'],['sumOnBase','doubleSecond','ignoreBoth'],['sumOnBase','doubleSecond','doubleFirst'],['onlyFirst','ignoreBoth','addBoth'],['doubleSecond','onlyFirst','onlySecond'],['sumOnBase','doubleSecond','onlySecond'],['sumOnBase','doubleSecond','halfKey'],['sumOnBase','doubleSecond','doubleFirst']],
+  errors:(m,key)=>{const base=Number(m[1]),first=Number(m[2]),second=Number(m[3]);return{
+   onlyFirst:[base*(100-first)/100,'Omitiste el segundo descuento.'],
+   onlySecond:[base*(100-second)/100,'Omitiste el primer descuento.'],
+   ignoreBoth:[base,'Omitiste ambos descuentos.'],
+   addBoth:[base*(100+first+second)/100,'Sumaste los descuentos al precio inicial.'],
+   sumOnBase:[base*(100-first-second)/100,'Sumaste los descuentos como si tuvieran la misma base.'],
+   doubleSecond:[base*(100-first)*(100-2*second)/10000,'Aplicaste dos veces el segundo descuento.'],
+   doubleFirst:[base*(100-2*first)*(100-second)/10000,'Aplicaste dos veces el primer descuento.'],
+   halfKey:[key/2,'Dividiste entre dos el precio final.']};}
+ },
+ 'r207-recuperacion':{
+  pin:'75214fe6b1bb45e634c77c7505e29286d794fb9c6a8472f8fc84aae1cbe8acaf',
+  pattern:/^Una reserva de (\d+) unidades disminuye (\d+)% y queda en (\d+)\. ¿Qué porcentaje del valor reducido debe aumentarse para recuperar el inicial\?$/,
+  designs:[['initialAsPercent','delta','doubleKey'],['lossRate','delta','keyPlusLoss'],['lossRate','delta','initialAsPercent'],['lossRate','retainedPercent','delta'],['lossRate','retainedPercent','halfKey'],['initialAsPercent','delta','doubleKey'],['lossRate','delta','keyPlusLoss'],['lossRate','retainedPercent','delta'],['lossRate','retainedPercent','keyMinusLoss'],['lossRate','retainedPercent','keyMinusLoss']],
+  errors:(m,key)=>{const base=Number(m[1]),loss=Number(m[2]),after=Number(m[3]);return{
+   initialAsPercent:[key+100,'Diste el valor inicial como porcentaje del reducido, no el aumento.'],
+   delta:[base-after,'Diste la cantidad de unidades perdidas como si fuera el porcentaje de recuperación.'],
+   doubleKey:[2*key,'Duplicaste el porcentaje de recuperación.'],
+   keyPlusLoss:[key+loss,'Sumaste la tasa de pérdida al porcentaje de recuperación.'],
+   lossRate:[loss,'Usaste la tasa de pérdida respecto a la base inicial.'],
+   retainedPercent:[100-loss,'Calculaste el porcentaje que quedó respecto al valor inicial, no el aumento requerido.'],
+   halfKey:[key/2,'Dividiste entre dos el porcentaje de recuperación.'],
+   keyMinusLoss:[key-loss,'Restaste la tasa de pérdida al porcentaje de recuperación.']};}
+ },
+ 'r207-cambio-de-base':{
+  pin:'f2f711768c8ba60efb77ffba4855250a11c197b589b3bfbbed17bb5a2ccb57f1',
+  pattern:/^Un taller tenía (\d+) piezas\. El inventario aumentó (\d+)% y luego se vendió el (\d+)% del inventario actualizado\. ¿Cuántas piezas quedaron\?$/,
+  designs:[['mixedBase','noSale','baseOriginal'],['increaseOnly','mixedBase','noSale'],['halfKey','mixedBase','keyPlusRate'],['increaseOnly','halfKey','noSale'],['increaseOnly','halfKey','keyMinusRate'],['mixedBase','noSale','baseOriginal'],['noIncrease','mixedBase','baseOriginal'],['noIncrease','keyMinusRate','mixedBase'],['noIncrease','increaseOnly','halfKey'],['noIncrease','increaseOnly','halfKey']],
+  errors:(m,key)=>{const base=Number(m[1]),rate=Number(m[2]),sale=Number(m[3]),after=base*(100+rate)/100;return{
+   mixedBase:[base*(100+rate-sale)/100,'Restaste porcentajes con bases diferentes.'],
+   noSale:[after,'Ignoraste la venta.'],
+   baseOriginal:[base,'Conservaste el inventario inicial sin aplicar cambios.'],
+   keyPlusRate:[key+rate,'Sumaste la tasa como cantidad de piezas al resultado.'],
+   keyMinusRate:[key-rate,'Restaste la tasa como cantidad de piezas al resultado.'],
+   increaseOnly:[base*rate/100,'Diste solo el aumento del inventario.'],
+   halfKey:[key/2,'Dividiste entre dos las piezas que quedaron.'],
+   noIncrease:[base*(100-sale)/100,'Ignoraste el aumento inicial.']};}
+ },
+ 'r207-promedio-ponderado':{
+  pin:'f975d6b7e685136537761deea6d59ff75dfc9bc495b1b030565098c04cb40753',
+  pattern:/^En dos sedes de una campaña, (\d+) personas tienen una participación del (\d+)% y (\d+) personas tienen una participación del (\d+)%\. ¿Qué porcentaje del conjunto participa\?$/,
+  designs:[['firstSizeAsPercent','secondSizeAsPercent','sumRates'],['halfKey','firstSizeAsPercent','sumRates'],['keyMinus5','firstSizeAsPercent','secondOnly'],['simpleAverage','halfKey','firstSizeAsPercent'],['simpleAverage','diffRates','reversedWeights'],['firstSizeAsPercent','secondSizeAsPercent','sumRates'],['firstOnly','firstSizeAsPercent','sumRates'],['diffRates','halfKey','secondSizeAsPercent'],['simpleAverage','reversedWeights','halfKey'],['halfKey','keyMinus5','reversedWeights']],
+  errors:(m,key)=>{const a=Number(m[1]),x=Number(m[2]),c=Number(m[3]),y=Number(m[4]);return{
+   firstSizeAsPercent:[a,'Confundiste la cantidad de la primera sede con un porcentaje.'],
+   secondSizeAsPercent:[c,'Confundiste la cantidad de la segunda sede con un porcentaje.'],
+   sumRates:[x+y,'Sumaste ambas tasas en lugar de ponderarlas.'],
+   halfKey:[key/2,'Dividiste entre dos el porcentaje conjunto.'],
+   secondOnly:[y,'Usaste solo la tasa de la segunda sede.'],
+   keyMinus5:[key-5,'Restaste cinco puntos porcentuales al porcentaje conjunto.'],
+   firstOnly:[x,'Usaste solo la tasa de la primera sede.'],
+   simpleAverage:[(x+y)/2,'Promediaste las tasas sin ponderar los tamaños.'],
+   diffRates:[y-x,'Restaste la tasa de la primera sede a la de la segunda.'],
+   reversedWeights:[(3*x+y)/4,'Invertiste los tamaños de las sedes al ponderar.']};}
+ },
+ 'r207-reparto-condicionado':{
+  pin:'b766a00aecbbebc9475fa498f12adf082d2388a5d0d981e1cdcc870616396f99',
+  pattern:/^Una beca dispone de L (\d+)\. Se destina (\d+)% a materiales y después (\d+)% del saldo a transporte\. ¿Cuántos lempiras quedan sin asignar\?$/,
+  designs:[['noTransport','noMaterials','ignoreAll'],['sumOnBase','noTransport','addBase'],['halfKey','noTransport','noMaterials'],['sumOnBase','halfKey','noMaterials'],['sumOnBase','doubleTransport','doubleMaterials'],['noTransport','ignoreAll','addBase'],['sumOnBase','noTransport','ignoreAll'],['sumOnBase','doubleTransport','ignoreAll'],['sumOnBase','doubleTransport','doubleMaterials'],['sumOnBase','doubleTransport','halfKey']],
+  errors:(m,key)=>{const total=Number(m[1]),a=Number(m[2]),c=Number(m[3]);return{
+   noTransport:[total*(100-a)/100,'No descontaste transporte.'],
+   noMaterials:[total*(100-c)/100,'No descontaste materiales.'],
+   ignoreAll:[total,'No descontaste ninguna partida.'],
+   addBase:[total*(100+a+c)/100,'Sumaste los porcentajes al fondo en lugar de restarlos.'],
+   sumOnBase:[total*(100-a-c)/100,'Descontaste ambos porcentajes sobre el fondo inicial.'],
+   halfKey:[key/2,'Dividiste entre dos el fondo sin asignar.'],
+   doubleTransport:[total*(100-a)*(100-2*c)/10000,'Aplicaste dos veces el porcentaje de transporte.'],
+   doubleMaterials:[total*(100-2*a)*(100-c)/10000,'Aplicaste dos veces el porcentaje de materiales.']};}
  }
 };
 export function projectBasicRankReview(familyId,source=pct.filter(q=>q.familyId===familyId)){
- const design=rankDesigns[familyId];assert.ok(design,'unsupported basic rank family '+familyId);
+   const design=rankDesigns[familyId];assert.ok(design,'unsupported rank family '+familyId);
  assert.equal(digest(source),design.pin,'source drift '+familyId);
  assert.equal(source.length,10);assert.equal(new Set(source.map(q=>q.id)).size,10);
  return source.map((q,i)=>{
@@ -147,10 +266,11 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const {BANK}=await import('../data/questionBank.js');
 const {fractionsR208Candidates:frac}=await import('../data/fractionsR208Candidates.js');
 const {checkFraction}=await import('../qa/certification/fractions-r208-oracle.mjs');
-const focusedFlags=['parte','descuento','tasa','complemento','aumento'].filter(f=>process.argv.includes('--'+f));
+const rankFamilies=['tasa','complemento','aumento','total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'];
+const focusedFlags=['parte','descuento',...rankFamilies].filter(f=>process.argv.includes('--'+f));
 assert.ok(focusedFlags.length<=1,focusedFlags.join(' '));
 const discount=process.argv.includes('--descuento'),parte=process.argv.includes('--parte');
-const rankFocus=['tasa','complemento','aumento'].find(f=>process.argv.includes('--'+f));
+const rankFocus=rankFamilies.find(f=>process.argv.includes('--'+f));
 const focused=discount||parte||!!rankFocus;
 const require=createRequire(import.meta.url);
 const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright':'playwright';

@@ -259,7 +259,7 @@ test('R207 básico: proyecciones privadas de tasa, complemento y aumento sin pis
   }
   console.log('ADM_R207_BASIC_RANK '+JSON.stringify({family,items:10,histogram:[2,3,2,3],new_pass:0}));
  }
- assert.throws(()=>projectBasicRankReview('r207-desconocida'),/unsupported basic rank family/);
+ assert.throws(()=>projectBasicRankReview('r207-desconocida'),/unsupported rank family/);
  const repaired=[...projectParteReview(),...['tasa','complemento','aumento'].flatMap(f=>projectBasicRankReview('r207-'+f)),...projectDiscountReview()];
  const tuple=q=>[...q.prompt.match(/\d+/g),checkPercentage(q).key].join('|');
  assert.equal(repaired.length,50);
@@ -268,4 +268,72 @@ test('R207 básico: proyecciones privadas de tasa, complemento y aumento sin pis
  let seed=213;
  const forms=measureFiveSessions(repaired,(b,h)=>assembleFreshStudy(b,{area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level:'basico'},h,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)));
  assert.equal(forms.complete,true);assert.equal(forms.distinct,50);
+});
+
+test('R207 intermedio y avanzado: proyecciones privadas sin pista de rango',async()=>{
+ const mod=await import('../scripts/audit-adm-arithmetic-study-browser.mjs');
+ const {projectBasicRankReview,projectParteReview,projectDiscountReview}=mod;
+ const show=q=>checkPercentage(q);
+ const histogram=items=>{
+  const bins=[0,0,0,0];
+  for(const q of items){
+   const {key}=show(q);
+   bins[q.options.filter(v=>Number(v)<key).length]++;
+  }
+  return bins;
+ };
+ const beforeBins={
+  'r207-total-inverso':[0,0,0,10],'r207-precio-inicial':[0,0,0,10],'r207-variacion-relativa':[0,10,0,0],
+  'r207-rebajas-sucesivas':[0,10,0,0],'r207-recuperacion':[0,10,0,0],'r207-cambio-de-base':[0,10,0,0],
+  'r207-promedio-ponderado':[0,0,10,0],'r207-reparto-condicionado':[0,10,0,0]
+ };
+ const repairedFamilies={};
+ for(const family of Object.keys(beforeBins)){
+  const before=cohort.filter(q=>q.familyId===family);
+  const next=projectBasicRankReview(family);
+  assert.equal(next.length,10);assert.equal(new Set(next.map(stimulusKey)).size,10);
+  assert.deepEqual(histogram(before),beforeBins[family],family);
+  assert.deepEqual(histogram(next),[2,3,2,3],family);
+  for(const [i,q] of next.entries()){
+   const old=before[i];
+   assert.equal(q.id,old.id);assert.equal(q.prompt,old.prompt);assert.equal(q.correct,old.correct);
+   assert.equal(q.explanation,old.explanation);assert.equal(q.wrongExplanation,old.wrongExplanation);
+   assert.equal(q.familyId,family);assert.equal(q.level,old.level);
+   assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');
+   const {key}=show(q);
+   assert.equal(Number(q.options[q.correct]),key);
+   assert.equal(q.optionExplanations[q.correct],q.explanation);
+   assert.equal(Object.keys(q.optionExplanations).length,4);
+   for(let j=0;j<4;j++){
+    if(j===q.correct)continue;
+    const message=q.optionExplanations[j];
+    assert.ok(message.endsWith(' '+q.explanation),q.id+' '+j);
+    assert.ok(message.length>q.explanation.length+1,q.id+' '+j);
+    assert.ok(Number(q.options[j])>=0,q.id+' '+j);
+    assert.notEqual(Number(q.options[j]),key,q.id+' '+j);
+   }
+   assert.throws(()=>checkPercentage({...q,correct:(q.correct+1)%4}));
+   const duplicate=q.options.slice();duplicate[(q.correct+1)%4]=duplicate[q.correct];
+   assert.throws(()=>checkPercentage({...q,options:duplicate}));
+   const stale=structuredClone(before);stale[i].prompt+='!';
+   assert.throws(()=>projectBasicRankReview(family,stale),/source drift/);
+   console.log('ADM_R207_RANK_ID '+JSON.stringify({id:q.id,family,level:q.level,prior:digest(old),successor:digest(q),rank:q.options.filter(v=>Number(v)<key).length,new_pass:0}));
+  }
+  repairedFamilies[family]=next;
+  console.log('ADM_R207_RANK '+JSON.stringify({family,level:next[0].level,items:10,histogram:[2,3,2,3],new_pass:0}));
+ }
+ const tuple=q=>[...q.prompt.match(/\d+/g),checkPercentage(q).key].join('|');
+ const repaired=[...projectParteReview(),...['tasa','complemento','aumento','total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].flatMap(f=>projectBasicRankReview('r207-'+f)),...projectDiscountReview()];
+ assert.equal(repaired.length,130);
+ assert.equal(new Set(repaired.map(q=>q.id)).size,130);
+ assert.equal(new Set(repaired.map(tuple)).size,130);
+ for(const level of ['intermedio','avanzado']){
+  const source=cohort.filter(q=>q.level===level);
+  const projected=['total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'].filter(f=>repairedFamilies['r207-'+f]&&repairedFamilies['r207-'+f][0].level===level);
+  const pool=source.filter(q=>!repairedFamilies[q.familyId]).concat(projected.flatMap(f=>repairedFamilies['r207-'+f]));
+  assert.equal(pool.length,50);assert.equal(new Set(pool.map(tuple)).size,50);
+  let seed=213;
+  const forms=measureFiveSessions(pool,(b,h)=>assembleFreshStudy(b,{area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level},h,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)));
+  assert.equal(forms.complete,true,level);assert.equal(forms.distinct,50,level);
+ }
 });
