@@ -106,3 +106,25 @@ test('R208 exact C/E witness for 150 existing IDs and 450 reconstructed misconce
  assert.ok([...families.values()].every(n=>n===10));assert.equal(negatives,900);
  console.log('ADM_R208_CAUSAL '+JSON.stringify({authority:'INDIVIDUAL_VISIBLE_CE_SUBCHECK_NO_PASS',records,wrong_paths:450,negative_controls:negatives,new_pass:0}));
 });
+
+test('R208-FV1: la forma visible del error y de la comparación no se canoniza',()=>{
+ const g=(a,b)=>b?g(b,a%b):a,red=s=>{const [n,d]=s.split('/').map(Number),k=g(n,d);return n/k+'/'+d/k;};
+ let reduced=0;
+ for(const q of cohort.filter(q=>q.familyId==='r208-simplificacion')){
+  for(const [i,t] of q.options.entries()){
+   if(i===q.correct||red(t)===t)continue;
+   assert.throws(()=>inspectFractionCausal({...q,options:q.options.with(i,red(t))}),/wrong feedback not causal|wrong option not reconstructed/,q.id);reduced++;
+  }
+ }
+ assert.equal(reduced,6);
+ const cmp=cohort.filter(q=>q.familyId==='r208-comparacion');assert.equal(cmp.length,10);
+ for(const q of cmp){
+  const [,a,b]=/: (\d+\/\d+) y (\d+\/\d+)\./.exec(q.prompt);
+  assert.equal(q.options[q.correct],b+' es mayor que '+a);
+  assert.ok(q.options.filter(t=>t.includes(a)&&t.includes(b)).length===3);
+  const w=[0,1,2,3].find(i=>i!==q.correct);
+  assert.throws(()=>checkFraction({...q,options:q.options.with(w,a+' es menor que '+b)}),/second true claim/,q.id);
+  assert.throws(()=>checkFraction({...q,options:q.options.with(w,red(a)+' y '+red(b)+' son iguales')}),/relation outside stimulus|equivalent options/,q.id);
+ }
+ console.log('ADM_R208_FV1 '+JSON.stringify({successors:16,reduced_negatives:reduced,comparison_negatives:20,new_pass:0}));
+});

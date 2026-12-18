@@ -18,8 +18,25 @@ function expression(s){
 }
 // Contextual parts must be within their whole; arithmetic expressions retain their full rational domain.
 const part=(n,d)=>{const a=R(n,d);if(BigInt(n)>BigInt(d))throw Error('part exceeds whole');return a;};
+// R208-FV1: comparación de dos fracciones del mismo entero con afirmaciones.
+// La clave se construye con los términos literales del enunciado.
+const RELATION=/^Dos fracciones del mismo entero: (\d+)\/(\d+) y (\d+)\/(\d+)\. ¿Qué afirmación es correcta\?$/;
+function relationTruth(prompt){
+ const m=RELATION.exec(prompt);if(!m)return null;
+ const s1=m[1]+'/'+m[2],s2=m[3]+'/'+m[4],delta=minus(R(m[1],m[2]),R(m[3],m[4]))[0];
+ const claim=t=>{let x;
+  if((x=/^(\d+\/\d+) es mayor que (\d+\/\d+)$/.exec(t)))return [x[1],x[2],1];
+  if((x=/^(\d+\/\d+) es menor que (\d+\/\d+)$/.exec(t)))return [x[1],x[2],-1];
+  if((x=/^(\d+\/\d+) y (\d+\/\d+) son iguales$/.exec(t)))return [x[1],x[2],0];
+  return null;};
+ const sign=(u,v)=>{const [a,b]=u.split('/'),[c,d]=v.split('/'),z=minus(R(a,b),R(c,d))[0];return z>0n?1:z<0n?-1:0;};
+ const key=delta>0n?s1+' es mayor que '+s2:delta<0n?s2+' es mayor que '+s1:s1+' y '+s2+' son iguales';
+ const small=delta>0n?s2:s1,big=delta>0n?s1:s2;
+ return {m,s1,s2,key,small,big,claim,sign};
+}
 export function reconstructFraction(prompt){
  let m;
+ {const r=relationTruth(prompt);if(r)return r.key;}
  if((m=/^Calcula (?:la diferencia )?(.+)\.$/.exec(prompt)))return canon(expression(m[1]));
  if((m=/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/.exec(prompt)))return canon(part(m[2],m[1]));
  if((m=/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/.exec(prompt))){
@@ -34,6 +51,22 @@ export function reconstructFraction(prompt){
  throw Error('unsupported visible prompt');
 }
 export function checkFraction(q){
+ const rel=relationTruth(q.prompt);
+ if(rel){
+  if(!Array.isArray(q.options)||q.options.length!==4||Array.from(q.options).some(v=>typeof v!=='string'))throw Error('invalid options');
+  if(new Set(q.options).size!==4)throw Error('equivalent options');
+  // Solo la clave puede ser una afirmación verdadera; toda afirmación debe
+  // referirse a los términos literales del enunciado.
+  for(const [i,t] of q.options.entries()){
+   const c=rel.claim(t);
+   if(c){
+    if(new Set([c[0],c[1]]).size!==2||![c[0],c[1]].every(v=>v===rel.s1||v===rel.s2))throw Error('relation outside stimulus');
+    if((rel.sign(c[0],c[1])===c[2])!==(t===rel.key))throw Error('second true claim');
+   }
+  }
+  const i=q.options.indexOf(rel.key);if(i<0||q.correct!==i)throw Error('incorrect key');
+  return {id:q.id,key:rel.key,option_index:i,subcheck:'VISIBLE_RELATION_KEY_ONLY',semantic_status:'REVIEW'};
+ }
  const key=reconstructFraction(q.prompt);
  if(!Array.isArray(q.options)||q.options.length!==4||Array.from(q.options).some(v=>typeof v!=='string'||!/^\d+(?:\/\d+)?$/.test(v)))throw Error('invalid options');
  const values=q.options.map(v=>{const [n,d='1']=v.split('/');return canon(R(n,d));});
@@ -64,8 +97,13 @@ function fractionErrors(prompt){
   error(R(a*4n),'Cuadruplicaste en vez de triplicar.')];
  if(prompt.startsWith('Reduce')&&gcd(a,b)===6n)return [
   error(R(b,a),'Invertiste la fracción.'),
-  error(R(a,b/6n),'Solo dividiste el denominador.'),
-  error(R(a/6n,b),'Solo dividiste el numerador.')];
+  // R208-FV1: el término sin dividir se muestra literal; reducirlo borraba la causa.
+  [a+'/'+b/6n,'Solo dividiste el denominador.'],
+  [a/6n+'/'+b,'Solo dividiste el numerador.']];
+ {const r=relationTruth(prompt);if(r)return [
+  [r.small+' es mayor que '+r.big,'Elegiste el numerador menor.'],
+  [r.s1+' y '+r.s2+' son iguales','Supusiste que el mismo denominador implica el mismo valor.'],
+  ['No se puede saber sin conocer el tamaño del entero','Las dos fracciones son del mismo entero.']];}
  if(prompt.startsWith('¿Qué fracción')&&b===d&&c>a)return [
   error(R(a,b),'Elegiste el numerador menor.'),
   error(minus(R(c,d),R(a,b)),'Calculaste la diferencia.'),

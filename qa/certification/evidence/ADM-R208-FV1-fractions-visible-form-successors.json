@@ -1,0 +1,159 @@
+{
+ "schema": "ADM-R208-FV1-fractions-visible-form-successors/1",
+ "authority": "REVIEW_ONLY_NO_ADMISSION",
+ "new_pass": 0,
+ "base": {
+  "repo": "c2melendez/academia-paa-phuma",
+  "main": "57d1c21d",
+  "anchors": "qa/certification/evidence/ADM-arithmetic-review-anchors.json"
+ },
+ "scope": "Sucesores de 16 ID de Estudio R208 (6 de r208-simplificacion y 10 de r208-comparacion). Los otros 134 ID conservan sus bytes. Todos siguen candidateOnly y REVIEW.",
+ "repair": {
+  "r208-simplificacion": "Mostrar literal el término no dividido (a/(b/6) y (a/6)/b); la clave sigue en mínima expresión.",
+  "r208-comparacion": "Enunciado con el mismo entero y cuatro afirmaciones sobre las fracciones literales: la verdadera, la relación invertida, la igualdad por denominador común y la dependencia del tamaño del entero."
+ },
+ "sac": "El oráculo y el control causal canonizaban el valor de cada distractor; aceptaban opciones reducidas que ya no mostraban el error ni el término del enunciado. Ahora la ruta de error se compara como texto literal y la comparación se resuelve sobre los términos del estímulo, con rechazo de una segunda afirmación verdadera.",
+ "invalidated": "Para los 16 ID cambiados, la observación docente y de navegador (H) y el cotejo con Repaso de la huella anterior quedan en REVALIDACIÓN PENDIENTE. No se transfieren a los sucesores.",
+ "pending": [
+  "G de familia",
+  "H observada de los sucesores",
+  "F/PF integral",
+  "revisión semántica individual"
+ ],
+ "families": {
+  "r208-simplificacion": {
+   "defect": "C/E: el resultado de dividir un solo término se mostraba reducido (p. ej. 26/5 por 78/15) y dejaba de corresponder al error que nombra la retroalimentación.",
+   "predecessor_review_hash": "cb62f2aedc48b418e82efbc9b8d51c07f9caf57f9003a57d5391ec4a48fdf1dd",
+   "successor_review_hash": "dfd2dc077132a0644a171235b9aed5b10ab2a5437994b62cbbc9d29ecccd3b93",
+   "items": [
+    {
+     "id": "adm-r208-fracciones-basico-2-0",
+     "predecessor_hash": "3b0eb55bb1e6733499712cf3860d796cd84c701b57631a0cc38e90616ec153a1",
+     "successor_hash": "3b0eb55bb1e6733499712cf3860d796cd84c701b57631a0cc38e90616ec153a1",
+     "changed": false
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-1",
+     "predecessor_hash": "47c8975f19f136a4f4ca7e8721edaa63d2eb325fb160ab52a7a6713e1b8cf082",
+     "successor_hash": "b05d83f99e418536d30cc20d00cf22c7627d62e2ad81346dcfbaa7d72551de72",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-2",
+     "predecessor_hash": "bb5434dde8d1336ec5dc7430ebcd23e2e4f72022f0f6355f850d8a7f2db0ca75",
+     "successor_hash": "d8495877dbd578fca3877d1d26e632901a19ab3cb16af225fd1cc546734ca73b",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-3",
+     "predecessor_hash": "b99802b17f185b949df500b2a88b641ee508ee0410af57b0b01f15d564d19323",
+     "successor_hash": "b99802b17f185b949df500b2a88b641ee508ee0410af57b0b01f15d564d19323",
+     "changed": false
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-4",
+     "predecessor_hash": "cc2d560dee30bb7e2474fe9ab17b554e2068c0a51b00bd90800420fc1471925e",
+     "successor_hash": "6ef2b4715affc0ddf17e48a930fa96b7f655207d219c8ab6da665d9f228f3c58",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-5",
+     "predecessor_hash": "d330eb6df1ebad7f6a86bc8861d5e8ec9cb96dad1394d159533502feb856eb93",
+     "successor_hash": "ba94db7b5edd5b421abadc89de26ade8d833380e69ea37f82e188212497d1425",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-6",
+     "predecessor_hash": "095d50b6c53c6b595fdbf502e054b0e41f9d5f47b2fedef9cceb8661d41c5967",
+     "successor_hash": "095d50b6c53c6b595fdbf502e054b0e41f9d5f47b2fedef9cceb8661d41c5967",
+     "changed": false
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-7",
+     "predecessor_hash": "5847b0ea2f7b65b4745d97d3751473b4190d85cf07632cf0e60de49af29dfb5b",
+     "successor_hash": "4c8b13599ea4477b6e6ca227bdf082f9a621767490ce95f068ee3480e59860fe",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-8",
+     "predecessor_hash": "0dc5d0b9f1c3b75f02419fd1da4a2120ce34ad53cf2e1b1cff4e7a6a2adf1d98",
+     "successor_hash": "bab1d105ed8322711ce4f914b71f591a4ea875208f30a2bdb6ff489ff2b49bee",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-2-9",
+     "predecessor_hash": "98a71033280066ae38c676e5f10136055b3988a8aaa02b28d172be7fd1093ecc",
+     "successor_hash": "98a71033280066ae38c676e5f10136055b3988a8aaa02b28d172be7fd1093ecc",
+     "changed": false
+    }
+   ]
+  },
+  "r208-comparacion": {
+   "defect": "C/D: las opciones 1/d y 5/d no responden a «¿cuál es mayor?» y se descartan sin comparar; en siete ID una o ambas fracciones del enunciado aparecían reducidas (p. ej. 1/9 por 3/27, y 1/10 y 1/15 en basico-4-4), sin opción literal del estímulo.",
+   "predecessor_review_hash": "0f7a127f5a5894826aeedf544aedd52027b4cf2dd685f27050021456cf8e7e4c",
+   "successor_review_hash": "a2ef89aa0544f50d02eab6bea596cd55558373b6a53805a2d4ccc958270b5b1f",
+   "items": [
+    {
+     "id": "adm-r208-fracciones-basico-4-0",
+     "predecessor_hash": "fa37d575f0ae69b4813db7b7ced8216a6b6a9817ba8ee55950a054e06ee57137",
+     "successor_hash": "2af67456cee464d154f0238916c319c5d941165ba6eca76435fe5dde6ddebb95",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-1",
+     "predecessor_hash": "ab453123c19fe8d899ebc29b59725dc48a88dbe6b9d6c2f46e0d729cb006b391",
+     "successor_hash": "5f736fbb07ef8328f7fe75da070c1d483a75fb988b6bb9662a2aa680e8534e1b",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-2",
+     "predecessor_hash": "7a293defe6dd56e9c67df8a4564eed982093261f638a721b31fcb3ad715b7692",
+     "successor_hash": "fdd77efe1bb79e3730cbb30939945977c9928c75a4dd6570a705f52d9c6044dd",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-3",
+     "predecessor_hash": "b6778591db4ba38008efc498fb8dbb60ab2680b51b79478b4ad992c17a506a66",
+     "successor_hash": "0b5c76a9036417ef0be2e0c8a18695f4afddf6aff5ed7fdd22153057835cc3c4",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-4",
+     "predecessor_hash": "77065dc305359f6e527a248015c6b46025dda7df05d01731698e68df431aaf6a",
+     "successor_hash": "9b6c2b12532079f7823326c385d9f563edbb724be437bcdeb92d08d21aa5b978",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-5",
+     "predecessor_hash": "c996383165d7c42f0f4753811cd91c7da1ff2d227e267e3bc48d9df6648d6f09",
+     "successor_hash": "238459611b7266fa47d42c677aa67c269ed30a6aa847fe87bae8ccd2b3d174e9",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-6",
+     "predecessor_hash": "cac63e02224215d707775fe783c856678c37070400ce31cbd6ff9d73d6161926",
+     "successor_hash": "d36802541b9af4427fe4c24870d4280b9679bbf540c2dc0595370d364358230f",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-7",
+     "predecessor_hash": "3f7c900f15154772abdf18ce3cd68fe6016b4e71d6acae357d1742ccd221d1a0",
+     "successor_hash": "44b1402e37d672299fdb182f1db44234090b11c39d7469f251260503262a1ad8",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-8",
+     "predecessor_hash": "669fb2f868ce02e70963bdc29d101be302ffd2b39741b0945d1e8bac82336d60",
+     "successor_hash": "d2bc47b1bcccfdc688a8624b8ca94641af5fcd0f37526416b199e050f63099ec",
+     "changed": true
+    },
+    {
+     "id": "adm-r208-fracciones-basico-4-9",
+     "predecessor_hash": "f80f0aa6b3601f0352c441c0481f9efc0f1e4f1e5c6c3353ab9807b2d7a69789",
+     "successor_hash": "2e85de743198809eddad4f740a4f57a14eaa87a3dd72f8f2f1b4b5c9a6fdabb5",
+     "changed": true
+    }
+   ]
+  }
+ }
+}

@@ -3,12 +3,15 @@
 const levels=['basico','intermedio','avanzado'];
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const f=(a,b=1)=>{const g=gcd(a,b);return b/g===1?String(a/g):a/g+'/'+b/g;};
+// R208-FV1 forma visible: el resultado de un error se muestra tal como lo escribe
+// el alumno; reducirlo ocultaba la causa o el término del enunciado.
+const raw=(a,b)=>a+'/'+b;
 const specs=[
  ['parte-entero',(n)=>['Una caja contiene '+(n+20)+' fichas y '+n+' son azules. ¿Qué fracción del total es azul?',f(n,n+20),[[f(20,n+20),'Contaste las no azules.'],[f(n,20),'Comparaste con las no azules.'],[f(n+20,n),'Invertiste parte y total.']],'Divide la parte azul entre el total.']],
  ['equivalencia',n=>['Completa '+n+'/'+(n+11)+' = ?/'+(3*(n+11))+'. ¿Qué numerador falta?',f(3*n),[[f(n),'No escalaste el numerador.'],[f(2*n),'Duplicaste en vez de triplicar.'],[f(4*n),'Cuadruplicaste en vez de triplicar.']],'Multiplica ambos términos por tres.']],
- ['simplificacion',n=>['Reduce '+(6*(2*n+1))+'/'+(6*(2*n+3))+' a su mínima expresión.',f(2*n+1,2*n+3),[[f(2*n+3,2*n+1),'Invertiste la fracción.'],[f(6*(2*n+1),2*n+3),'Solo dividiste el denominador.'],[f(2*n+1,6*(2*n+3)),'Solo dividiste el numerador.']],'Divide ambos términos entre su máximo común divisor, seis.']],
+ ['simplificacion',n=>['Reduce '+(6*(2*n+1))+'/'+(6*(2*n+3))+' a su mínima expresión.',f(2*n+1,2*n+3),[[f(2*n+3,2*n+1),'Invertiste la fracción.'],[raw(6*(2*n+1),2*n+3),'Solo dividiste el denominador.'],[raw(2*n+1,6*(2*n+3)),'Solo dividiste el numerador.']],'Divide ambos términos entre su máximo común divisor, seis.']],
  ['suma-homogenea',n=>['Calcula 2/'+(n+11)+' + 3/'+(n+11)+'.',f(5,n+11),[[f(5,2*(n+11)),'Sumaste los denominadores.'],[f(6,n+11),'Multiplicaste los numeradores.'],[f(1,n+11),'Restaste los numeradores.']],'Suma los numeradores y conserva el denominador común.']],
- ['comparacion',n=>['¿Qué fracción es mayor: 2/'+(n+21)+' o 3/'+(n+21)+'?',f(3,n+21),[[f(2,n+21),'Elegiste el numerador menor.'],[f(1,n+21),'Calculaste la diferencia.'],[f(5,n+21),'Calculaste la suma.']],'Con denominador positivo común, el numerador mayor determina la fracción mayor.']],
+ ['comparacion',n=>{const a=raw(2,n+21),b=raw(3,n+21);return ['Dos fracciones del mismo entero: '+a+' y '+b+'. ¿Qué afirmación es correcta?',b+' es mayor que '+a,[[a+' es mayor que '+b,'Elegiste el numerador menor.'],[a+' y '+b+' son iguales','Supusiste que el mismo denominador implica el mismo valor.'],['No se puede saber sin conocer el tamaño del entero','Las dos fracciones son del mismo entero.']],'Con el mismo entero y el mismo denominador, las partes tienen igual tamaño; es mayor la fracción que toma más partes.'];}],
  ['suma-heterogenea',n=>['Calcula 1/'+n+' + 2/'+(n+1)+'.',f(3*n+1,n*(n+1)),[[f(3,2*n+1),'Sumaste los denominadores.'],[f(3,n*(n+1)),'No ajustaste los numeradores.'],[f(3,n),'Sumaste los numeradores y conservaste solo el primer denominador.']],'Convierte al denominador común '+n*(n+1)+' y suma.']],
  ['resta-heterogenea',n=>['Calcula 3/'+n+' − 1/'+(n+1)+'.',f(2*n+3,n*(n+1)),[[f(2,n),'Restaste sin igualar denominadores.'],[f(2,n*(n+1)),'No ajustaste numeradores.'],[f(4*n+3,n*(n+1)),'Sumaste en vez de restar.']],'Convierte al denominador común y resta los numeradores ajustados.']],
  ['producto',n=>['Calcula '+n+'/'+(n+11)+' × 2/7.',f(2*n,7*(n+11)),[[f(n+2,n+18),'Sumaste términos.'],[f(2*n,n+18),'Sumaste los denominadores.'],[f(7*(n+11),2*n),'Invertiste el resultado.']],'Multiplica los numeradores y los denominadores por separado.']],
