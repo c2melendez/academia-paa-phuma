@@ -74,13 +74,17 @@ import {isDeepStrictEqual} from 'node:util';
 // PR 318/319/320 add three reviewed checks and keep the five skips.
 // 50193071637 (460 checks) → 50203443317 (461 checks): PR 321 adds one
 // reviewed matrix check in tests/stem-adm-mechanisms.test.js, same five skips.
+// 50203443317 (461 checks) → 50305024700 (473 checks): adds reviewed rank
+// projection and observation checks (R207/R208 H, G and PC/PF) through fee1206,
+// same five skips. Digest taken from the m0-verification artifact of run 50305024700.
 // Require exact multisets, including every skip marker, on the SAME tree.
 const inventories=[
  "4ef2ca432102538e9b91768a4d1b4605a493888d27719eaa9faa59ef0e4b4630",
  "99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77",
  "bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b",
  "beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5",
- "7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956"];
+ "7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956",
+ "e9000feb0e8e4b1ea447c3a28f2e7a30b08406a2a4418a826f6b120b41bf0332"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function compatibleM0(report,run,runtime,options={}){
  const allowed=options.inventories??inventories;
