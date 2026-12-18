@@ -2,6 +2,8 @@
 // Run from PAA. For export, use Node with Play's scripts/ts-resolve.mjs loader,
 // supply the Play worktree with --play-dir, and pass the observed --play-sha.
 // For comparison, supply the fingerprint JSON, report path and Pages snapshot.
+// --compare --review-games --play-dir <clean Play checkout> uses the same
+// Node --import loader as export. It adds a separate candidate observation.
 // Explicit --play-sha and --paa-sha apply to the export and the Pages marker;
 // defaults preserve the historical audit references.
 import assert from 'node:assert/strict';
@@ -18,6 +20,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
  options:{
   export:{type:'boolean'},
   compare:{type:'boolean'},
+  'review-games':{type:'boolean'},
   'play-dir':{type:'string'},
   'play-sha':{type:'string',default:'31266e218897d5267695abefb14ad6f87c7bd706'},
   'paa-sha':{type:'string',default:'fcc37c18f41f12982e51f6f06a24390daa36bfaa'},
@@ -29,8 +32,10 @@ for(const [name,revision] of [['Play',expectedPlay],['PAA',expectedSim]])
  assert.match(revision,/^[a-f0-9]{40}$/,name+' requires an exact SHA');
 assert.notEqual(Boolean(values.export),Boolean(values.compare),'select --export or --compare');
 assert.ok(input,'supply a fingerprint input or output file');
-if(values.export){
- const exportPath=input;
+const reviewGames=values['review-games'];
+assert.ok(!reviewGames||(values.compare&&values['play-dir']),'review requires --compare and --play-dir');
+const gameFields=q=>[q.prompt,...(q.mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):q.mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])];
+async function playProjection(){
  const playDir=resolve(values['play-dir']??'.');
  assert.equal(checkout(playDir),expectedPlay,'unexpected Play checkout');
  execFileSync('git',['-C',playDir,'diff','--quiet','HEAD','--']);
@@ -48,7 +53,7 @@ if(values.export){
  const games=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>{
   const pool=mathM3R197CandidatePool('Aritmética','Proporciones',level,mode);
   assert.equal(pool.length,({principiante:30,intermedio:50,avanzado:70})[level]);
-  return pool.map(q=>project(q.id,'PLAY',q,[q.prompt,...(mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])]));
+  return pool.map(q=>project(q.id,'PLAY',q,gameFields(q)));
  }));
  assert.equal(games.length,450);
  const guided=review.lessons.map(q=>project(q.id,'GUIDED',q,[q.prompt],q.objectiveIds));
@@ -59,9 +64,39 @@ if(values.export){
  });
  const rows=[...games,...guided,...transfer,...examples];assert.equal(new Set(rows.map(q=>q.id)).size,471);
  const dependencies=Object.fromEntries([planPath,'src/lib/rdg/proportions-candidate.ts','src/lib/math-m3.ts','src/lib/math-m1.ts','src/components/review/SharedReview.tsx'].map(p=>[p,sha(readFileSync(resolve(playDir,p)))]));
+ const staged=[],candidateDependencies={};
+ if(reviewGames){
+  const path='qa/certification/rdg/proportions-game-candidates.mjs';
+  const dossier='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-adjudicacion-R244.json';
+  const bytes=readFileSync(resolve(playDir,dossier));
+  const {records,contract_ref,contract_sha256}=JSON.parse(bytes);
+  assert.equal(contract_ref,'qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json');
+  assert.equal(sha(readFileSync(resolve(playDir,contract_ref))),contract_sha256,'RDG contract drift');
+  const {projectProportionsGames}=await playFile(path);
+  const models=projectProportionsGames();
+  assert.equal(records.length,15);
+  assert.equal(new Set(records.map(r=>r.id)).size,records.length);
+  assert.deepEqual(models.map(r=>r.id).sort(),records.map(r=>r.id).sort(),'incomplete candidate set');
+  for(const {id,model,objective} of models){
+   const pin=records.find(r=>r.id===id);
+   const prior=games.find(q=>q.id===id);
+   assert.ok(prior,id);
+   assert.equal(prior.hash,pin.previous_live_hash,id);
+   const candidate=project(id,'PLAY_REVIEW',model,gameFields(model),[objective]);
+   assert.equal(candidate.hash,pin.content_sha256,id);
+   assert.notEqual(candidate.hash,prior.hash,id);
+   assert.deepEqual([model.id,model.mode,model.level,objective],[id,pin.mode,pin.level,pin.objective]);
+   staged.push({...candidate,previous_hash:prior.hash});
+  }
+  Object.assign(candidateDependencies,{[path]:sha(readFileSync(resolve(playDir,path))),[dossier]:sha(bytes),[contract_ref]:contract_sha256});
+ }
  assert.equal(checkout(playDir),expectedPlay,'Play checkout changed during export');
  execFileSync('git',['-C',playDir,'diff','--quiet','HEAD','--']);
- writeFileSync(exportPath,JSON.stringify({authority:'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY',checkout:expectedPlay,dependencies,rows})+'\n');
+ return {dependencies,rows,staged,candidateDependencies};
+}
+if(values.export){
+ const {dependencies,rows}=await playProjection();
+ writeFileSync(input,JSON.stringify({authority:'PROPORTIONS_NATIVE_FINGERPRINTS_ONLY',checkout:expectedPlay,dependencies,rows})+'\n');
 }else{
  assert.ok(out,'supply a comparison report output file');
  const {fingerprintVisible}=await import('./adm-r140-bilateral-g.mjs');
@@ -168,11 +203,28 @@ if(values.export){
    new_pass:0
   };
  }
- const report={authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
+ let gameReview;
+ if(reviewGames){
+  const {rows:live,staged,dependencies,candidateDependencies}=await playProjection();
+  assert.deepEqual(exp.rows,live,'Play export does not match checkout');
+  assert.deepEqual(exp.dependencies,dependencies,'Play dependency drift');
+  const published=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
+  const peers=[...live,...published];
+  const ids=new Set(published.map(q=>q.id));
+  const observations=staged.map((q,i)=>{
+   assert.ok(!ids.has(q.id),'Play candidate ID already in PAA');
+   // Include the predecessor and compare each pair of successors once.
+   return {...screen(q,[...peers,...staged.slice(i+1)]),previous_hash:q.previous_hash};
+  });
+  gameReview={authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',dependencies:candidateDependencies,
+   published_paa:published.length,live_play:live.length,records:observations,
+   comparisons:observations.reduce((n,row)=>n+row.compared,0),new_pass:0};
+ }
+ const report={game_review:gameReview,authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
   sim_dependencies:Object.fromEntries(['qa/certification/proportions-r191-publication.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),
   sim_build_dependencies:Object.fromEntries(['data/questionBank.js','data/contractualPublished.js','src/main.js'].map(p=>[p,sha(readFileSync(resolve(dist,p)))])),
   counts:{games:games.length,study:study.length,study_admitted:studyProof.semantic_pass,guided:7,transfer:7,examples:7,comparisons:rows.reduce((n,r)=>n+r.compared,0),signal_ids:rows.filter(r=>r.signals.length).length,exact_signal_ids:rows.filter(r=>r.signals.some(s=>s.exact)).length},
   rows,games_study:gamesStudy,candidate_screen:candidateCheck,exclusive:{per_level:perLevel,screen:exclusivePairs},legacy:{pool:legacy.length,sampled,screen:legacyPairs,shared_study_ids:sharedStudyIds},pc:'PENDING',pf:'PENDING',c09:'PENDING',new_pass:0};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n');
- console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
+ console.log('ADM_PROPORTIONS_REVIEW_CURRENT '+JSON.stringify({...report.counts,review_comparisons:gameReview?.comparisons,games_study_comparisons:gamesStudy.comparisons,exclusive:perLevel,exclusive_pairs:exclusivePairs.comparisons,legacy_pairs:legacyPairs.comparisons,legacy_shared_study_ids:sharedStudyIds.length,play_checkout:report.play_checkout,sim_release:report.sim_release,new_pass:0}));
 }
