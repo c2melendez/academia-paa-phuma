@@ -481,5 +481,97 @@
     "cause": "STEM-06/11. El pin a07cf12c no reproduce el recibo 17107847810. JSON.stringify(production_batches) coincide byte por byte entre 17107847810 y 17166071695. La reserva tampoco contrastaba el cursor y el historial.",
     "result": "989 IDs, 364 lotes, 257 en primera ola, 90 escritores y 36 grupos. CAS en remoto temporal con el recibo real pasó de unreviewed batch plan a CLAIMED y CAS_REJECTED. Sin reserva real.",
     "next_action": "Recuperar CI del sucesor y revisar artefacto por checkout. MEASURE_AND_CONTINUE. Coste y horas activas UNKNOWN. Sin publicación por STEM."
+  },
+  "stem_09_15_observations_20261217": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "scope": "Observaciones compatibles STEM-09..STEM-15. Sin PASS, sin neto semántico y sin reutilización.",
+    "checkout": "f51c31089ed4f4e3a00354611780429f6eda1989",
+    "run": 50193071637,
+    "r54_run": 50193071739,
+    "pages_run": 50195205511,
+    "pages_build_job": 154802309147,
+    "pages_deploy_job": 154808453661,
+    "revision_docente": "f51c31089ed4f4e3a00354611780429f6eda1989",
+    "compatibility": "Los lectores nativos (qa/certification/continuity-cas.mjs, scripts/phuma-pair-baseline.mjs, tests/stem-adm-mechanisms.test.js, tests/adm-current-continuity-cursor.test.js, tests/adm-cell-continuation-admission.test.js) consumen solo cells STEM-01..08, checkpoint y continuity_attempt. Este bloque se añade como observación compatible sin tocar cells, continuity_attempt, enums ni checkpoint.",
+    "metrics": "PASS netos 0; horas activas y coste UNKNOWN; UNKNOWN no es cero. Línea base histórica en la matriz: Célula Simulacro 18/18 en Pages histórico, M0 parcial 12/18.",
+    "mechanisms": {
+      "STEM-09": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_AND_INTERVENTION_CANDIDATE",
+        "cause": "El recibo M0 de CI no estaba ligado por intento y entorno al consumidor Pages ni exigía el job validate del intento; tras añadirse tres pruebas revisadas (PR #318 y #320), el inventario TAP pasó de 457 a 460 y el pin revisado no se extendió: Pages volvió a ejecutar npm test completo (fail-closed) en 152d680 y f51c310.",
+        "instrument": ".github/workflows/pages-docente.yml; scripts/wait-exact-ci.mjs; scripts/qa-module.mjs; tests/wait-exact-ci.test.js",
+        "consumer": "job build de pages-docente.yml: node scripts/wait-exact-ci.mjs deploy.yml <RELEASE_SHA> --m0 y salida reuse_tests",
+        "evidence": "PR #309 (48e6312; 9b3d936, e216deb), PR #316 (af19313; 83ec7d7), presente PR: pin revisado del inventario 460 de f51c310 en scripts/wait-exact-ci.mjs con prueba extendida sin cambiar nombres ni número de pruebas",
+        "verification": "Antes: consumo real en 2d8ceae (Pages run 50160354705: STEM-09 M0 validate run 50158180451, reuse_tests=true, npm test omitido, build 2m33s). En 152d680 (Pages run 50175126870, CI 50173355070) y f51c310 (Pages run 50195205511, CI 50193071637) reuse_tests vacío y npm test re-ejecutado (build 10m55s y 12m07s). compatibleM0 sobre qa-m0.json real del artefacto 17181682567 (run 50193071637, 460 pruebas, 5 omisiones): false antes, true tras añadir el digest beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5; SHA distinto sigue false. Local node --test tests/wait-exact-ci.test.js: 13 pruebas, 10 pasan, 3 omitidas (solo bash en Windows), 0 fallos.",
+        "residual": "La reutilización del recibo en Pages del head sucesor queda pendiente de observar; el ahorro de un job no es ahorro global; sin PASS de producto; horas y coste UNKNOWN.",
+        "next_action": "Tras fusionar este PR, verificar en Pages del nuevo head que aparece STEM-09 M0 validate con reuse_tests=true, que se omite npm test y que revision-docente.txt público iguala el SHA; medir tiempo de comprobación, trabajo evitado y duración hasta publicación."
+      },
+      "STEM-10": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "deploy.yml ejecutaba los controles de navegador R146/R184 y sucesores de Célula en todo PR sin resolver alcance y linaje por diff; R98 se ejecutaba siempre sin aislar salidas.",
+        "instrument": ".github/workflows/deploy.yml (cell_scope); scripts/run-adm-browser-cohorts.mjs",
+        "consumer": "jobs validate y browser-adm de deploy.yml",
+        "evidence": "PR #308 (fab4fa6; 053f34b resuelve cell_scope por diff de PR y excluye solo README editorial), PR #318 (115020e; 0790f19 aísla salidas R98 y verifica recorridos por cohorte)",
+        "verification": "CI run 50193071637 en f51c310: validate 154795073740 success y browser-adm 154795074412 success. CI del PR #319 en 903f59ef (run 50167403772): browser-adm success con paso \"Resolve Cell candidate controls on the tested PR tree\" (21:57:43-22:09:52 UTC).",
+        "residual": "La selección por impacto no elimina gates requeridos; sin medición comparada de duración; sin PASS.",
+        "next_action": "Conservar cobertura amplia ante linaje incompleto o diff mixto; comparar duración y cobertura en ventanas comparables."
+      },
+      "STEM-11": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "La primera ola se recuperaba truncada a 80 IDs sin exponer el resto del intento; la preparación de grupos no compartía carga compatible y la reserva del escritor no contrastaba cursor ni historial.",
+        "instrument": "qa/certification/current-continuity-cursor.mjs; qa/certification/macro-coverage.mjs; qa/certification/continuity-cas.mjs",
+        "consumer": "scripts/phuma-pair-baseline.mjs y tests nativos de cursor y continuidad",
+        "evidence": "PR #307 (1a8645c; f549c30), PR #312 (25232b2; b6d82ce), PR #317 (bed19c2; 5f022b9)",
+        "verification": "CI run 50193071637 validate success; local en f51c310: lote rápido de 6 archivos (wait-exact-ci, phuma-pair-certification, adm-current-continuity-cursor, adm-browser-cohort-receipts, adm-cell-focused-executed-subchecks, adm-main-idea-repairs) 49 pruebas, 46 pasan, 0 fallan, 3 omitidas (bash solo Windows), exit 0; tests/adm-cell-study-local-g-review.test.js 3/3 pasan exit 0 (376 s); tests/stem-adm-mechanisms.test.js 15/16 pasan, 1 fallo solo Windows (spawnSync mkdir ENOENT en prueba POSIX).",
+        "residual": "Sin PASS; la prueba sintética no sustituye adjudicación real; el fallo Windows de mecanismos no aplica en CI ubuntu.",
+        "next_action": "Consumir la primera ola completa en el siguiente intento real sin duplicar preparación ni compartir decisiones."
+      },
+      "STEM-12": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "Salidas R146, R184, R98 y cohortes de Célula compartían directorios y artefactos entre recorridos de browser-adm con riesgo de colisión y particiones faltantes.",
+        "instrument": ".github/workflows/deploy.yml; scripts/run-adm-browser-cohorts.mjs; tests/adm-browser-cohort-receipts.test.js",
+        "consumer": "job browser-adm de deploy.yml y agregador de cohortes",
+        "evidence": "PR #308 (fab4fa6; 053f34b), PR #318 (115020e; 0790f19)",
+        "verification": "CI run 50193071637 browser-adm 154795074412 success (00:31:25-00:38:59 UTC). Artefactos distintos en el run: adm-r146-published-browser-h 17179684093 (sha256:0d9e53e0e113f388effc1697d73f1d4854243297b4b0736d0a7bfd09ac84e83a), adm-r184-proportions-published-browser-h 17181610153 (sha256:341e500b03e529ea8f0417fd7acdc512c6adbf2e9cb5f93f7a1c6ad3a3ac8285), adm-r88-browser-h 17179834008, adm-r92-browser-h 17179734107, adm-r121-browser-h 17179644286, adm-r94-browser-h 17179444401, adm-cell-partial-publication 17181235783. CI PR #319 run 50167403772 browser-adm success.",
+        "residual": "Tiempo de pared y runner acumulado UNKNOWN; sin coste medido; sin PASS.",
+        "next_action": "Mantener aislamiento por directorio, puerto y recibo; recuperar solo particiones compatibles pendientes."
+      },
+      "STEM-13": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "La condición histórica por branch head_ref (adm/celula-m2-witness-visible-binding) activaba pruebas de controlador exclusivo y Estudio; una rama sucesora podía perder el control o requerir commits artificiales, y cuatro publicaciones pendientes bloqueaban familias completas.",
+        "instrument": ".github/workflows/deploy.yml (Resolve Cell candidate controls); qa/certification/cell-publication-e1.mjs; qa/certification/cell-study-current-evidence.mjs; qa/certification/cell-family-reconciliation.mjs; qa/certification/cell-focus-dossiers.mjs; scripts/adm-cell-ce03-study-g.mjs",
+        "consumer": "jobs browser-adm y validaciones de Célula en deploy.yml",
+        "evidence": "PR #308 (fab4fa6; 053f34b activa controles por alcance y linaje en PR, 6063fff observación histórica solo para cambio revisado, a72776c cotejo R243 estricto, 82a8c02 cuatro publicaciones pendientes quedan en revisión sin bloquear familias)",
+        "verification": "CI del PR #319 en 903f59ef (run 50167403772): browser-adm success con pasos \"Resolve Cell candidate controls on the tested PR tree\" (21:57:43), \"Verify repaired Cell exclusive controller in real browser (isolated candidate)\" y \"Verify repaired Cell Study through actual UI (isolated candidate)\"; CI run 50193071637 browser-adm 154795074412 success.",
+        "residual": "El nombre histórico por sí solo no concede evidencia; la prueba se observa en el PR sucesor; sin PASS de producto ni publicación nueva por STEM-13.",
+        "next_action": "Conservar la decisión única por alcance para prueba, recibo y recuperación; verificar rama no confiable y recibo ausente."
+      },
+      "STEM-14": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "Faltaba cotejo estricto de publicación R243 leyendo ambos perfiles validados por Play; el perfil UNI no estaba ligado al validador y componente activo y el negativo de ruta caducada CE03 se confundía con candidato alterado.",
+        "instrument": "qa/certification/cell-current-parity.mjs; qa/certification/cell-study-local-g-review.mjs; scripts/adm-cell-ce03-study-g.mjs; scripts/adm-cell-current-route.mjs",
+        "consumer": "qa/certification/cell-current-parity.mjs, revisión local G y flujo ADM Célula CE03",
+        "evidence": "PR #308 (a72776c coteja R243 y lee ambos perfiles validados por Play), PR #319 (f51c310; 052bc84 vincula perfil UNI al validador y componente activo; 903f59e separa negativo de ruta caducada)",
+        "verification": "Workflow ADM Célula CE-03 en 903f59ef (run 50167403597): energy-browser 154706179856 success 21:57:44-21:59:33 UTC y compare-ce03 154707385633 success 21:59:36-22:01:23 UTC. Local en f51c310: tests/adm-cell-study-local-g-review.test.js 3/3 pasan exit 0 en 376 s, incluye \"R244 scoped reserved contrast preserves both exact identities, rejects mutations and never grants full G\".",
+        "residual": "La revisión técnica no concede APROBAR_DISEÑO ni PASS pedagógico; sin segundo validador en PAA.",
+        "next_action": "Mantener lectura histórica de C09 y consumo del perfil validado por Play; probar perfil ausente o recibo de otra ruta."
+      },
+      "STEM-15": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "La mediana SAC omitía una ventana positiva sin reloj y mezclaba conversiones de cohortes distintas; la matriz no exponía observación compatible de 09-15.",
+        "instrument": "qa/certification/macro-coverage.mjs; qa/certification/current-continuity-cursor.mjs; qa/certification/stem-adm-matrix-2026-12-16.json",
+        "consumer": "scripts/phuma-pair-baseline.mjs (productivity) y tests de certificación PHUMA pair",
+        "evidence": "PR #307 (f549c30), PR #311 (790712e; cf1f17f valida ventanas sin duración y separa conversiones), PR #315 (2d8ceae; 78f2c65 conserva ventana positiva sin reloj; añade sac_observation_20261217)",
+        "verification": "CI run 50193071637 validate 154795073740 success; local en f51c310 lote rápido con tests/phuma-pair-certification.test.js: 49 pruebas, 46 pasan, 0 fallan, 3 omitidas (bash solo Windows), exit 0; Pages run 50195205511 success con revision-docente.txt público igual a f51c310 el 18-dic-2026 00:57 UTC.",
+        "residual": "PASS netos 0; horas activas, coste y ahorro UNKNOWN; la ventana positiva sin reloj no atribuye ritmo; sin publicación nueva por SAC.",
+        "next_action": "MEASURE_AND_CONTINUE; conservar observación sin forzar enums; verificar en el head sucesor el consumo real del recibo M0 en Pages."
+      }
+    }
   }
 }

@@ -70,13 +70,17 @@ import {isDeepStrictEqual} from 'node:util';
 // Unknown inventories always run the full suite, never update pins at runtime.
 // 50100018121 → 50144463939 adds exactly three Idea principal checks,
 // retaining all five skips. The successor adds one SAC regression test.
+// 50158180451 (457 checks, consumed in Pages) → 50193071637 (460 checks):
+// PR 318/319/320 add three reviewed checks and keep the five skips.
 // Require exact multisets, including every skip marker, on the SAME tree.
 const inventories=[
  "4ef2ca432102538e9b91768a4d1b4605a493888d27719eaa9faa59ef0e4b4630",
  "99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77",
- "bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b"];
+ "bf88d760a7a2b28eea5c65c93dafaaf015d65515b3ceda891e601fb52b07c6c4","182cb9a541135962c75c6a9bc65db20569f233e6a86ed9b10b6daabaa805c26b",
+ "beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
-export function compatibleM0(report,run,runtime){
+export function compatibleM0(report,run,runtime,options={}){
+ const allowed=options.inventories??inventories;
  const stages=['syntax','tests','coverage','quality','games','inventory','build'];
  if(!runtime||report?.ok!==true||report.module!=='M0'||report.gitSha!==runtime.checkout||
     run.head_sha!==runtime.checkout||run.event!=='push'||run.head_branch!=='main'||
@@ -91,7 +95,7 @@ export function compatibleM0(report,run,runtime){
   o.attempt===String(run.run_attempt)&&o.command==='npm test'&&isDeepStrictEqual(o.runtime,runtime)&&
   Array.isArray(o.tests)&&o.tests.every(x=>typeof x==='string')&&
   isDeepStrictEqual(o.omitted,o.tests.filter(s=>s.endsWith(' # SKIP')).map(s=>s.slice(0,-7)).sort())&&
-  inventories.includes(digest(JSON.stringify([...o.tests].sort())));
+  allowed.includes(digest(JSON.stringify([...o.tests].sort())));
 }
 
 export function verifiedProducer(page,run){

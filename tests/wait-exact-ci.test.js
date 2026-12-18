@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join,delimiter} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -185,4 +186,10 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.equal(compatibleM0(report,run,runtime),false);
  assert.equal(compatibleM0(report,{...run,run_attempt:1},runtime),false);
  assert.equal(compatibleM0(report,run,{checkout:OTHER}),false);
+ const current=createHash('sha256').update(JSON.stringify([...observation.tests].sort())).digest('hex');
+ assert.equal(compatibleM0(report,run,runtime,{inventories:[current]}),true);
+ assert.equal(compatibleM0(report,run,runtime,{inventories:['0'.repeat(64)]}),false);
+ const source=readFileSync(new URL('../scripts/wait-exact-ci.mjs',import.meta.url),'utf8');
+ assert.ok(source.includes('"beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"'));
+ assert.ok(source.includes('"99f69893a1ea4a2dfd025d73a82c2a1e777aa7a2aeec475ae0d5806758afbc77"'));
 });
