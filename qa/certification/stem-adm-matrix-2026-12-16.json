@@ -14,7 +14,7 @@
     ]
   },
   "checkpoint": {
-    "checkout": "5771f2b497352605dc75e086fb2f85b9bf0a124c",
+    "checkout": "f51c31089ed4f4e3a00354611780429f6eda1989",
     "ci_run": 49822018770,
     "ci_jobs": {
       "validate": 153506686180,
@@ -180,7 +180,22 @@
       "gap": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
       "next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement.",
       "receipts": {
-        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"criterion":"7.11","scope":"Native criterion planner only. Preserve historical 7.9/7.10. Cross-repository audit remains partial.","reuse_authorized":false},
+        "review_50036206810": {
+          "source": {
+            "repository": "c2melendez/academia-paa-phuma",
+            "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+            "run": 50036206810,
+            "job": 154246360901,
+            "attempt": 1,
+            "artifact": 17107847810,
+            "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+            "command": "npm run qa:m0 && node scripts/phuma-pair-baseline.mjs",
+            "exit": 0
+          },
+          "criterion": "7.11",
+          "scope": "Native criterion planner only. Preserve historical 7.9/7.10. Cross-repository audit remains partial.",
+          "reuse_authorized": false
+        },
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
@@ -206,8 +221,40 @@
       "gap": "Shared Git CAS validated on isolated remotes. No live product leases requested. Keep full reports outside the shared state.",
       "next_action": "Read continuity_attempt and require a frozen batch, matching checkout and expected head for each explicit claim.",
       "receipts": {
-        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"attempt":1,"restarted":false,"moments":0,"writers":0,"checks":[421,422,423],"next":"Recover committed history before any claim. No product lease."},
-        "claim_batch": {"checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","run":50028907065,"job":154221236972,"artifact":17104951883,"digest":"sha256:786679c18c95cf2b9574bfb4bf8bf492a46a67e42072d8cda49465de8ab18111","isolated_input":17096566059,"isolated_checkout":"b32460503c796ea9c836983b6e6efa674175ad6f","claim_exit":0,"stale_exit":3},
+        "review_50036206810": {
+          "source": {
+            "repository": "c2melendez/academia-paa-phuma",
+            "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+            "run": 50036206810,
+            "job": 154246360901,
+            "attempt": 1,
+            "artifact": 17107847810,
+            "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+            "command": "npm run qa:m0 && node scripts/phuma-pair-baseline.mjs",
+            "exit": 0
+          },
+          "attempt": 1,
+          "restarted": false,
+          "moments": 0,
+          "writers": 0,
+          "checks": [
+            421,
+            422,
+            423
+          ],
+          "next": "Recover committed history before any claim. No product lease."
+        },
+        "claim_batch": {
+          "checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+          "run": 50028907065,
+          "job": 154221236972,
+          "artifact": 17104951883,
+          "digest": "sha256:786679c18c95cf2b9574bfb4bf8bf492a46a67e42072d8cda49465de8ab18111",
+          "isolated_input": 17096566059,
+          "isolated_checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+          "claim_exit": 0,
+          "stale_exit": 3
+        },
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
@@ -344,8 +391,145 @@
       "gap": "Scope limited to the 18 native Cell SIM admissions. Active hours, savings, cost and global completion unknown.",
       "next_action": "Preserve both stages. Verify the next exact Pages release independently, especially if the roster or the proof changes.",
       "receipts": {
-        "review_50036206810": {"source":{"repository":"c2melendez/academia-paa-phuma","checkout":"e8aaaa0c1efb334766878401295d717b9900752a","run":50036206810,"job":154246360901,"attempt":1,"artifact":17107847810,"digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","command":"npm run qa:m0 && node scripts/phuma-pair-baseline.mjs","exit":0},"scope":"NATURALES-01/SIM","m0_artifact":17107847810,"m0_digest":"sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b","stage_seconds_sum":483.503,"executed_stages":7,"shared_obligations":0,"causal_saved_seconds":null,"curricular_active_hours":null,"historical_through":"0b15897cd5786ec9cd64f305f7a913089180d5a1","windows":2,"net_semantic_pass":0,"integrated":18,"published":18,"eligible_to_published":1,"live_verified_now":false,"next":"MEASURE comparable active intervals and baseline before attributing savings. Keep partial build distinct from historical Pages."},
-        "cell_pages_windows": {"diagnosis":{"line":"ADM","scope":"NATURALES-01/SIM","repository":"c2melendez/academia-paa-phuma","criterion":"PASS_SEMANTIC","cohort_sha256":"d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4","denominator":18,"before_sha":"b32460503c796ea9c836983b6e6efa674175ad6f","after_sha":"0b15897cd5786ec9cd64f305f7a913089180d5a1","start":"2026-12-17T08:46:07Z","end":"2026-12-17T10:37:51Z","evidence_ref":"17095269662 -> 17105526571","added":0,"revoked":0,"net":0,"coverage":1,"wall_hours":1.8622222222222222,"rate_wall":0,"rate_active":null,"baseline":null,"rate_basis":"rate_wall","signals":[],"decision":"COMPLETE_COHORT","comparable_windows":2,"history_boundary":"START_OF_HISTORY","accepted_count":18,"remaining_in_cohort":0},"last":{"ci":50028907065,"job":154221236972,"pages":50031447729,"deploy":154236604089,"marker":"0b15897cd5786ec9cd64f305f7a913089180d5a1","checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","artifact":17105526571,"digest":"sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393","ts":"2026-12-17T10:37:51Z","cellStudyPublished":"8fa327fe8cb5530ae28b416313f889158f842ec53c76198255a2004f5211c761","contractualPublished":"803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d","published_sha256":"e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db","published":18},"cuts":[{"ci":50001296997,"job":154128014714,"pages":50003415832,"deploy":154142379554,"marker":"4d5cbefabb22914969fab46fa2c36696e71b290e","checkout":"4d5cbefabb22914969fab46fa2c36696e71b290e","artifact":17093232868,"digest":"sha256:a582744957571023e38cb97264e1343eda5672740b8a52a7a780444b178add39","ts":"2026-12-17T07:59:26Z"},{"ci":50010041508,"job":154157105361,"pages":50011676631,"deploy":154168351992,"marker":"b32460503c796ea9c836983b6e6efa674175ad6f","checkout":"b32460503c796ea9c836983b6e6efa674175ad6f","artifact":17095269662,"digest":"sha256:c94bdb5d08101bbac5c0817f5ddf9f641b493f6318b275684976a8b789691ff3","ts":"2026-12-17T08:46:07Z"},{"ci":50028907065,"job":154221236972,"pages":50031447729,"deploy":154236604089,"marker":"0b15897cd5786ec9cd64f305f7a913089180d5a1","checkout":"0b15897cd5786ec9cd64f305f7a913089180d5a1","artifact":17105526571,"digest":"sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393","ts":"2026-12-17T10:37:51Z"}],"partial":{"line":"ADM","scope":"NATURALES-01/SIM","repository":"c2melendez/academia-paa-phuma","criterion":"PASS_SEMANTIC","cohort_sha256":"d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4","denominator":18,"before_sha":"ceab384db877ecc855e63c491eb4bda4eb04b0d5","after_sha":"0b15897cd5786ec9cd64f305f7a913089180d5a1","start":"2026-12-17T09:58:53Z","end":"2026-12-17T10:27:04Z","evidence_ref":"17101673094 -> 17104951883","added":0,"revoked":0,"net":0,"coverage":0.6666666666666666,"wall_hours":0.4697222222222222,"rate_wall":0,"rate_active":null,"baseline":null,"rate_basis":"rate_wall","signals":["STALLED"],"decision":"DIAGNOSE","comparable_windows":2,"history_boundary":"START_OF_HISTORY","accepted_count":12,"remaining_in_cohort":6}},
+        "review_50036206810": {
+          "source": {
+            "repository": "c2melendez/academia-paa-phuma",
+            "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+            "run": 50036206810,
+            "job": 154246360901,
+            "attempt": 1,
+            "artifact": 17107847810,
+            "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+            "command": "npm run qa:m0 && node scripts/phuma-pair-baseline.mjs",
+            "exit": 0
+          },
+          "scope": "NATURALES-01/SIM",
+          "m0_artifact": 17107847810,
+          "m0_digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+          "stage_seconds_sum": 483.503,
+          "executed_stages": 7,
+          "shared_obligations": 0,
+          "causal_saved_seconds": null,
+          "curricular_active_hours": null,
+          "historical_through": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+          "windows": 2,
+          "net_semantic_pass": 0,
+          "integrated": 18,
+          "published": 18,
+          "eligible_to_published": 1,
+          "live_verified_now": false,
+          "next": "MEASURE comparable active intervals and baseline before attributing savings. Keep partial build distinct from historical Pages."
+        },
+        "cell_pages_windows": {
+          "diagnosis": {
+            "line": "ADM",
+            "scope": "NATURALES-01/SIM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "PASS_SEMANTIC",
+            "cohort_sha256": "d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4",
+            "denominator": 18,
+            "before_sha": "b32460503c796ea9c836983b6e6efa674175ad6f",
+            "after_sha": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+            "start": "2026-12-17T08:46:07Z",
+            "end": "2026-12-17T10:37:51Z",
+            "evidence_ref": "17095269662 -> 17105526571",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 1,
+            "wall_hours": 1.8622222222222222,
+            "rate_wall": 0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "COMPLETE_COHORT",
+            "comparable_windows": 2,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 18,
+            "remaining_in_cohort": 0
+          },
+          "last": {
+            "ci": 50028907065,
+            "job": 154221236972,
+            "pages": 50031447729,
+            "deploy": 154236604089,
+            "marker": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+            "checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+            "artifact": 17105526571,
+            "digest": "sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393",
+            "ts": "2026-12-17T10:37:51Z",
+            "cellStudyPublished": "8fa327fe8cb5530ae28b416313f889158f842ec53c76198255a2004f5211c761",
+            "contractualPublished": "803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d",
+            "published_sha256": "e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db",
+            "published": 18
+          },
+          "cuts": [
+            {
+              "ci": 50001296997,
+              "job": 154128014714,
+              "pages": 50003415832,
+              "deploy": 154142379554,
+              "marker": "4d5cbefabb22914969fab46fa2c36696e71b290e",
+              "checkout": "4d5cbefabb22914969fab46fa2c36696e71b290e",
+              "artifact": 17093232868,
+              "digest": "sha256:a582744957571023e38cb97264e1343eda5672740b8a52a7a780444b178add39",
+              "ts": "2026-12-17T07:59:26Z"
+            },
+            {
+              "ci": 50010041508,
+              "job": 154157105361,
+              "pages": 50011676631,
+              "deploy": 154168351992,
+              "marker": "b32460503c796ea9c836983b6e6efa674175ad6f",
+              "checkout": "b32460503c796ea9c836983b6e6efa674175ad6f",
+              "artifact": 17095269662,
+              "digest": "sha256:c94bdb5d08101bbac5c0817f5ddf9f641b493f6318b275684976a8b789691ff3",
+              "ts": "2026-12-17T08:46:07Z"
+            },
+            {
+              "ci": 50028907065,
+              "job": 154221236972,
+              "pages": 50031447729,
+              "deploy": 154236604089,
+              "marker": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+              "checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+              "artifact": 17105526571,
+              "digest": "sha256:edd4fedac542a788223814c4e0f10c3d37d829fce448a8d06f6398e77fb67393",
+              "ts": "2026-12-17T10:37:51Z"
+            }
+          ],
+          "partial": {
+            "line": "ADM",
+            "scope": "NATURALES-01/SIM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "PASS_SEMANTIC",
+            "cohort_sha256": "d462558195808be52be81bea7156a2d2a4d320822bec98dce584aed5ab6935f4",
+            "denominator": 18,
+            "before_sha": "ceab384db877ecc855e63c491eb4bda4eb04b0d5",
+            "after_sha": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+            "start": "2026-12-17T09:58:53Z",
+            "end": "2026-12-17T10:27:04Z",
+            "evidence_ref": "17101673094 -> 17104951883",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.6666666666666666,
+            "wall_hours": 0.4697222222222222,
+            "rate_wall": 0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [
+              "STALLED"
+            ],
+            "decision": "DIAGNOSE",
+            "comparable_windows": 2,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 12,
+            "remaining_in_cohort": 6
+          }
+        },
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
@@ -398,7 +582,7 @@
             "net": 0,
             "coverage": 0.6666666666666666,
             "wall_hours": 4.837939444444444,
-            "rate_wall": 0.0,
+            "rate_wall": 0,
             "rate_active": null,
             "baseline": null,
             "rate_basis": "rate_wall",
@@ -429,6 +613,100 @@
           "prior_admissions": 12,
           "admitted_successors": 6
         }
+      }
+    },
+    {
+      "mechanism": "STEM-09",
+      "instrument": "wait-exact-ci + CI/Pages exact checkout",
+      "consumer": "academia-paa-phuma CI/build/Pages",
+      "evidence": "El instrumento existe; no hay recibo 09 específico positivo/negativo en el HEAD actual.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Reutilización entre etapas sin E1 09 aislada.",
+      "next_action": "Recuperar run/job/attempt/artifact y probar checkout, intento y artefacto incorrectos.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-10",
+      "instrument": "policy_sentinel.py + criterion-impact/index",
+      "consumer": "academia-paa-phuma selector de impacto",
+      "evidence": "El instrumento existe y el producto tiene suites nativas; falta caso mixto fresco con cobertura completa.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Selección editorial/contrato/fuente/oráculo no cerrada.",
+      "next_action": "Ejecutar positivo editorial y negativos funcionales por alcance.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-11",
+      "instrument": "production-batches.mjs + continuity cursor",
+      "consumer": "academia-paa-phuma M1/M2",
+      "evidence": "Los instrumentos existen; falta recibo fresco de partición, adjudicación individual y CAS.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Lote y adjudicación individual no certificados en esta ventana.",
+      "next_action": "Recuperar M1/M2/CAS exactos y probar 450/450/1, duplicado, colisión y recuperación.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-12",
+      "instrument": "native CI/browser workflows",
+      "consumer": "academia-paa-phuma pruebas/campañas",
+      "evidence": "Los workflows separan trabajos; falta comparación de pared/cola/runner y interferencia.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Paralelismo seguro sin medición comparable.",
+      "next_action": "Recuperar ventana equivalente y probar trabajador/partición fallida.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-13",
+      "instrument": "incremental-index/continuity branch-SHA",
+      "consumer": "academia-paa-phuma ramas sucesoras",
+      "evidence": "Los controles exactos existen; falta recibo de sucesor al HEAD actual.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Linaje y activación sucesora no cerrados.",
+      "next_action": "Recuperar CI sucesora y probar rama renombrada, recibo ajeno y SHA stale.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-14",
+      "instrument": "profile/plan/validate + consumer baseline",
+      "consumer": "academia-paa-phuma contrato/perfil/consumidor",
+      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Integridad sustantiva no cerrada.",
+      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989"
+      }
+    },
+    {
+      "mechanism": "STEM-15",
+      "instrument": "pace/native observations",
+      "consumer": "academia-paa-phuma productividad/SAC",
+      "evidence": "Las estructuras existen; faltan ventanas comparables y horas activas.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "PASS neto, conversión y ahorro desconocidos.",
+      "next_action": "MEASURE_AND_CONTINUE con observaciones revisadas.",
+      "receipts": {
+        "current_head": "f51c31089ed4f4e3a00354611780429f6eda1989",
+        "active_hours": "UNKNOWN",
+        "saved_seconds": "UNKNOWN",
+        "cost": "UNKNOWN"
       }
     }
   ],
