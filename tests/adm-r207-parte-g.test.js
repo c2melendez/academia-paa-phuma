@@ -214,3 +214,58 @@ test('R207 descuento privado: base, tasa, decisión y explicación de cada opci�
  const ids=new Set(next.map(q=>q.id));
  assert.deepEqual(forms.forms.map(f=>f.filter(id=>ids.has(id)).length),[2,2,2,2,2]);
 });
+
+test('R207 básico: proyecciones privadas de tasa, complemento y aumento sin pista de rango',async()=>{
+ const {projectBasicRankReview,projectParteReview,projectDiscountReview}=await import('../scripts/audit-adm-arithmetic-study-browser.mjs');
+ const histogram=items=>{
+  const bins=[0,0,0,0];
+  for(const q of items){
+   const {key}=checkPercentage(q);
+   bins[q.options.filter(v=>Number(v)<key).length]++;
+  }
+  return bins;
+ };
+ const expectedBefore={'r207-tasa':[10,0,0,0],'r207-complemento':[0,10,0,0],'r207-aumento':[0,0,0,10]};
+ for(const family of Object.keys(expectedBefore)){
+  const before=cohort.filter(q=>q.familyId===family);
+  const next=projectBasicRankReview(family);
+  assert.equal(next.length,10);
+  assert.equal(new Set(next.map(stimulusKey)).size,10);
+  assert.deepEqual(histogram(before),expectedBefore[family]);
+  assert.deepEqual(histogram(next),[2,3,2,3]);
+  for(const [i,q] of next.entries()){
+   const old=before[i];
+   assert.equal(q.id,old.id);assert.equal(q.prompt,old.prompt);assert.equal(q.correct,old.correct);
+   assert.equal(q.explanation,old.explanation);assert.equal(q.wrongExplanation,old.wrongExplanation);
+   assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');
+   const {key}=checkPercentage(q);
+   assert.equal(Number(q.options[q.correct]),key);
+   assert.equal(q.optionExplanations[q.correct],q.explanation);
+   assert.equal(Object.keys(q.optionExplanations).length,4);
+   for(let j=0;j<4;j++){
+    if(j===q.correct)continue;
+    const message=q.optionExplanations[j];
+    assert.ok(message.endsWith(' '+q.explanation),q.id+' '+j);
+    assert.ok(message.length>q.explanation.length+1,q.id+' '+j);
+    assert.ok(Number(q.options[j])>=0,q.id+' '+j);
+    assert.notEqual(Number(q.options[j]),key,q.id+' '+j);
+   }
+   assert.throws(()=>checkPercentage({...q,correct:(q.correct+1)%4}));
+   const duplicate=q.options.slice();duplicate[(q.correct+1)%4]=duplicate[q.correct];
+   assert.throws(()=>checkPercentage({...q,options:duplicate}));
+   const stale=structuredClone(before);stale[i].prompt+='!';
+   assert.throws(()=>projectBasicRankReview(family,stale),/source drift/);
+   console.log('ADM_R207_BASIC_RANK_ID '+JSON.stringify({id:q.id,family,prior:digest(old),successor:digest(q),rank:q.options.filter(v=>Number(v)<key).length,new_pass:0}));
+  }
+  console.log('ADM_R207_BASIC_RANK '+JSON.stringify({family,items:10,histogram:[2,3,2,3],new_pass:0}));
+ }
+ assert.throws(()=>projectBasicRankReview('r207-desconocida'),/unsupported basic rank family/);
+ const repaired=[...projectParteReview(),...['tasa','complemento','aumento'].flatMap(f=>projectBasicRankReview('r207-'+f)),...projectDiscountReview()];
+ const tuple=q=>[...q.prompt.match(/\d+/g),checkPercentage(q).key].join('|');
+ assert.equal(repaired.length,50);
+ assert.equal(new Set(repaired.map(q=>q.id)).size,50);
+ assert.equal(new Set(repaired.map(tuple)).size,50);
+ let seed=213;
+ const forms=measureFiveSessions(repaired,(b,h)=>assembleFreshStudy(b,{area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level:'basico'},h,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)));
+ assert.equal(forms.complete,true);assert.equal(forms.distinct,50);
+});

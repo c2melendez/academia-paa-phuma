@@ -66,19 +66,98 @@ export function projectDiscountReview(source=pct.filter(q=>q.familyId==='r207-de
  });
 }
 
+// Private alternatives for the three remaining basic percentage families whose
+// key kept a constant numeric rank across all ten variants. Each successor
+// preserves ID, prompt, key, explanation and correct index; it varies only the
+// three distractors and their causal reasons. Candidate-only, REVIEW.
+const round2=v=>Math.round(v*100)/100;
+const rankDesigns={
+ 'r207-tasa':{
+  pin:'85a8d365306e01af25ee75e276cfdfe49e0b750527bfe16270c7fe6fddf901a1',
+  pattern:/^De (\d+) formularios, (\d+) se enviaron por internet\. ¿Qué porcentaje del total se envió por internet\?$/,
+  designs:[['complement','wrongBase','count'],['minusFive','complement','double'],['minusTen','plusFive','wrongBase'],['minusTen','minusFive','complement'],['minusTen','minusFive','half'],['complement','wrongBase','count'],['minusTen','count','plusTen'],['minusTen','half','plusFive'],['minusTen','minusFive','onePercent'],['minusTen','minusFive','half']],
+  errors:(m,key)=>{const total=Number(m[1]),part=Number(m[2]);return{
+   complement:[100-key,'Calculaste el porcentaje no enviado por internet.'],
+   wrongBase:[round2(100*part/(total-part)),'Usaste como base los formularios no enviados por internet en vez del total.'],
+   count:[part,'Confundiste el conteo de formularios con el porcentaje.'],
+   double:[2*key,'Duplicaste el porcentaje indicado.'],
+   half:[key/2,'Dividiste el porcentaje entre dos.'],
+   plusFive:[key+5,'Usaste una tasa cinco puntos porcentuales mayor.'],
+   minusFive:[key-5,'Usaste una tasa cinco puntos porcentuales menor.'],
+   plusTen:[key+10,'Usaste una tasa diez puntos porcentuales mayor.'],
+   minusTen:[key-10,'Usaste una tasa diez puntos porcentuales menor.'],
+   onePercent:[round2(part/100),'Desplazaste la coma decimal al dividir entre cien.']};}
+ },
+ 'r207-complemento':{
+  pin:'9c251abb0556f787131adba58e342320c173bfd0f399c36c136cbf5a02573f39',
+  pattern:/^Un depósito contiene (\d+) litros\. Se utiliza el (\d+)% del contenido\. ¿Cuántos litros quedan\?$/,
+  designs:[['ignore','plusRate','doubleKey'],['used','ignore','plusRate'],['onePercent','ignore','doubleKey'],['used','rate','ignore'],['used','doubleUsed','rate'],['ignore','minusRate','doubleKey'],['used','plusUsed','minusRate'],['doubleUsed','onePercent','doubleKey'],['used','doubleUsed','onePercent'],['used','doubleUsed','onePercent']],
+  errors:(m,key)=>{const base=Number(m[1]),rate=Number(m[2]),used=base*rate/100;return{
+   ignore:[base,'Ignoraste el consumo.'],
+   used:[used,'Diste el volumen utilizado.'],
+   minusRate:[base-rate,'Restaste la tasa como si fuera una cantidad de litros.'],
+   plusRate:[base+rate,'Sumaste la tasa como si fuera una cantidad de litros.'],
+   doubleUsed:[base-2*used,'Restaste dos veces el volumen utilizado.'],
+   plusUsed:[base+used,'Sumaste el volumen utilizado en lugar de restarlo.'],
+   onePercent:[base/100,'Calculaste solo el 1% del volumen, sin considerar el porcentaje consumido.'],
+   rate:[rate,'Confundiste la tasa con una cantidad de litros.'],
+   doubleKey:[2*key,'Duplicaste el volumen restante.']};}
+ },
+ 'r207-aumento':{
+  pin:'3960f95c82cab67043c4ac4ba8235f43781576f7591d8d3c4d172fd7d30dbdf4',
+  pattern:/^Un servicio cuesta L (\d+)\. Su precio aumenta (\d+)%\. ¿Cuál es el precio nuevo en lempiras\?$/,
+  designs:[['doubleInc','plusFive','compound'],['inc','doubleInc','compound'],['onePercent','doubleInc','plusFive'],['base','minusFive','doubleInc'],['inc','base','minusFive'],['doubleInc','plusFive','compound'],['halfInc','doubleInc','compound'],['inc','halfInc','compound'],['inc','decrease','halfInc'],['inc','decrease','minusFive']],
+  errors:(m,key)=>{const base=Number(m[1]),rate=Number(m[2]),inc=base*rate/100;return{
+   inc:[inc,'Diste solo el incremento.'],
+   decrease:[base*(100-rate)/100,'Aplicaste una disminución.'],
+   base:[base,'Omitiste el incremento.'],
+   doubleInc:[base+2*inc,'Sumaste dos veces el incremento.'],
+   plusFive:[base*(100+rate+5)/100,'Usaste una tasa cinco puntos porcentuales mayor.'],
+   minusFive:[base*(100+rate-5)/100,'Usaste una tasa cinco puntos porcentuales menor.'],
+   halfInc:[round2(base+inc/2),'Sumaste solo la mitad del incremento.'],
+   onePercent:[base/100,'Calculaste solo el 1% del precio, sin aplicar la tasa.'],
+   compound:[round2(key*(100+rate)/100),'Aplicaste el aumento sobre el precio ya aumentado en lugar del precio original.']};}
+ }
+};
+export function projectBasicRankReview(familyId,source=pct.filter(q=>q.familyId===familyId)){
+ const design=rankDesigns[familyId];assert.ok(design,'unsupported basic rank family '+familyId);
+ assert.equal(digest(source),design.pin,'source drift '+familyId);
+ assert.equal(source.length,10);assert.equal(new Set(source.map(q=>q.id)).size,10);
+ return source.map((q,i)=>{
+  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&q.familyId===familyId);
+  const m=design.pattern.exec(q.prompt);assert.ok(m,'unreviewed prompt '+q.id);
+  const {key}=checkPercentage(q);assert.equal(q.options[q.correct],String(key));
+  const errors=design.errors(m,key),codes=design.designs[i];assert.equal(codes.length,3);
+  const choices=codes.map(code=>{
+   const entry=errors[code];assert.ok(entry,code+' '+q.id);
+   const [value,reason]=entry;
+   assert.ok(Number.isFinite(value)&&value>=0&&Math.abs(value-key)>1e-9,code+' '+q.id);
+   assert.ok(typeof reason==='string'&&reason.length>0);
+   return [String(Number(value.toFixed(4))),reason];
+  });
+  assert.equal(new Set([...choices.map(c=>c[0]),String(key)]).size,4,'duplicate successor options '+q.id);
+  const all=[...choices];all.splice(q.correct,0,[String(key),'']);
+  const item={...q,options:all.map(([v])=>v),optionExplanations:Object.fromEntries(all.map(([,why],j)=>[j,why?why+' '+q.explanation:q.explanation]))};
+  checkPercentage(item);
+  return item;
+ });
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const {BANK}=await import('../data/questionBank.js');
 const {fractionsR208Candidates:frac}=await import('../data/fractionsR208Candidates.js');
 const {checkFraction}=await import('../qa/certification/fractions-r208-oracle.mjs');
-const discount=process.argv.includes('--descuento');
-assert.ok(!discount||!process.argv.includes('--parte'));
-const focused=discount||process.argv.includes('--parte');
+const focusedFlags=['parte','descuento','tasa','complemento','aumento'].filter(f=>process.argv.includes('--'+f));
+assert.ok(focusedFlags.length<=1,focusedFlags.join(' '));
+const discount=process.argv.includes('--descuento'),parte=process.argv.includes('--parte');
+const rankFocus=['tasa','complemento','aumento'].find(f=>process.argv.includes('--'+f));
+const focused=discount||parte||!!rankFocus;
 const require=createRequire(import.meta.url);
 const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright':'playwright';
 const {chromium}=require(playwrightModule);
 const playwrightVersion=require(playwrightModule+'/package.json').version;
 assert.match(playwrightVersion,/^\d+\.\d+\.\d+/);
-const items=discount?projectDiscountReview():focused?projectParteReview():[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
+const items=discount?projectDiscountReview():parte?projectParteReview():rankFocus?projectBasicRankReview('r207-'+rankFocus):[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
 assert.equal(byPrompt.size,focused?10:300);
 for(const q of items){
  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&!BANK.some(x=>x.id===q.id));
@@ -149,9 +228,9 @@ try{
  assert.deepEqual(errors,[]);assert.equal(records.size,items.length);
  for(const row of records.values()){row.paths.sort();assert.equal(new Set(row.paths).size,8)}
  const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:playwrightVersion,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
- writeFileSync(discount?'adm-descuento-study-h.json':focused?'adm-parte-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
+ writeFileSync(discount?'adm-descuento-study-h.json':parte?'adm-parte-study-h.json':rankFocus?'adm-'+rankFocus+'-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
  console.log('ADM_R213_ENV '+JSON.stringify({...report,records:undefined}));
  for(const row of report.records)console.log('ADM_R213_H_ID '+JSON.stringify(row));
- console.log(discount?'DESCUENTO STUDY H':focused?'PARTE STUDY H':'R213 STUDY H',browser.version(),records.size,'IDs,',records.size*8,'paths, no activation');
+ console.log(discount?'DESCUENTO STUDY H':parte?'PARTE STUDY H':rankFocus?rankFocus.toUpperCase()+' STUDY H':'R213 STUDY H',browser.version(),records.size,'IDs,',records.size*8,'paths, no activation');
 }finally{await browser.close()}
 }
