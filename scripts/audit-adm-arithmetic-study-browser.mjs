@@ -5,8 +5,10 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {percentagesR207Candidates as pct} from '../data/percentagesR207Candidates.js';
+import {fractionsR208Candidates as frac} from '../data/fractionsR208Candidates.js';
 import {pathToFileURL} from 'node:url';
 import {checkPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
+import {checkFraction} from '../qa/certification/fractions-r208-oracle.mjs';
 
 // Keep the published inputs immutable. The historical G record binds each predecessor.
 export function projectParteReview(source=pct.filter(q=>q.familyId==='r207-parte'),review=JSON.parse(
@@ -262,22 +264,247 @@ export function projectBasicRankReview(familyId,source=pct.filter(q=>q.familyId=
  });
 }
 
+const fgcd=(a,b)=>b?fgcd(b,a%b):Math.abs(a);
+const fr=(n,d=1)=>{assert.ok(Number.isInteger(n)&&Number.isInteger(d)&&d>0&&n>=0,'bad fraction '+n+'/'+d);const g=fgcd(n,d);return d/g===1?String(n/g):n/g+'/'+d/g;};
+const fraw=(n,d)=>n+'/'+d;
+// Private Study projection for R208 numeric families with a fixed key-rank cue.
+// The anchored candidate file and the FV1 lineage stay untouched.
+const fractionRankDesigns={
+ 'r208-parte-entero':{
+  pin:'9ebf2c31d4aa4930123a6e9093c62697d172671fc8c8f76bf174b5e7eea6c50d',
+  pattern:/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/,
+  designs:[['noAzules','nOverNoAzules','totalOverN'],['oneOverT','noAzules','totalOverN'],['nOver3T','nOverNoAzules','partDouble'],['oneOverT','nOver2T','noAzules'],['oneOverT','nOver2T','nOver3T'],['noAzules','nOverNoAzules','totalOverN'],['nOver2T','noAzules','totalOverN'],['nOver3T','oneOverT','partDouble'],['oneOverT','nOver2T','nOver3T'],['oneOverT','nOver2T','nOver3T']],
+  errors:m=>{const T=Number(m[1]),n=Number(m[2]),A=T-n;assert.equal(m[0].includes('caja'),true);return{
+   noAzules:[fr(A,T),'Contaste las no azules.'],
+   nOverNoAzules:[fr(n,A),'Comparaste con las no azules.'],
+   totalOverN:[fr(T,n),'Invertiste parte y total.'],
+   partDouble:[fr(2*n,T),'Duplicaste las fichas azules.'],
+   oneOverT:[fr(1,T),'Contaste una sola ficha azul como parte.'],
+   nOver2T:[fr(n,2*T),'Dividiste el total entre dos.'],
+   nOver3T:[fr(n,3*T),'Dividiste el total entre tres.']};}
+ },
+ 'r208-equivalencia':{
+  pin:'598c2a8c624a37732053382ccd53673a9f4141b104122e813266e6dcb6c2c287',
+  pattern:/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/,
+  designs:[['four','five','denomCommon'],['noScale','four','addDenGap'],['double','five','denomCommon'],['noScale','double','addDenGap'],['noScale','double','keyMinus2'],['four','five','denomCommon'],['noScale','four','addDenGap'],['noScale','keyMinus2','four'],['noScale','double','keyMinus2'],['noScale','double','keyMinus2']],
+  errors:m=>{const n=Number(m[1]),target=Number(m[3]);assert.equal(target,3*(n+11));return{
+   noScale:[String(n),'No escalaste el numerador.'],
+   double:[String(2*n),'Duplicaste en vez de triplicar.'],
+   four:[String(4*n),'Cuadruplicaste en vez de triplicar.'],
+   five:[String(5*n),'Multiplicaste por cinco en vez de tres.'],
+   addDenGap:[String(3*n+22),'Sumaste el aumento del denominador al numerador.'],
+   denomCommon:[String(target),'Diste el denominador común en lugar del numerador.'],
+   keyMinus2:[String(3*n-2),'Restaste dos al numerador.']};}
+ },
+ 'r208-simplificacion':{
+  pin:'caa61b79d8444e7285ce9c50016ab4ef08bc61f2d7283b1cac15d042bb0c8b19',
+  pattern:/^Reduce (\d+)\/(\d+) a su mínima expresión\.$/,
+  designs:[['inverse','divDen','doubleNum'],['divNum','inverse','divDen'],['half','doubleNum','plusSix'],['divNum','complement','inverse'],['divNum','complement','minusOne'],['inverse','divDen','doubleNum'],['minusOne','inverse','divDen'],['half','minusOne','doubleNum'],['divNum','half','complement'],['divNum','minusOne','complement']],
+  errors:m=>{const A=Number(m[1]),B=Number(m[2]);const m1=A/6,d1=B/6;assert.ok(Number.isInteger(m1)&&Number.isInteger(d1)&&m1>1);return{
+   divNum:[fraw(m1,B),'Solo dividiste el numerador.'],
+   divDen:[fraw(A,d1),'Solo dividiste el denominador.'],
+   inverse:[fr(d1,m1),'Invertiste la fracción.'],
+   half:[fraw(m1,2*d1),'Dividiste el denominador dos veces entre seis.'],
+   minusOne:[fr(m1-1,d1),'Restaste uno al numerador.'],
+   complement:[fr(2,d1),'Restaste los términos del denominador.'],
+   doubleNum:[fr(2*m1,d1),'Duplicaste el numerador.'],
+   plusSix:[fr(m1+6,d1),'Sumaste seis al numerador.']};}
+ },
+ 'r208-suma-homogenea':{
+  pin:'7253a8c9263b351c47a082707ace31c11468176628664b9a24a378a51cb7e378',
+  pattern:/^Calcula 2\/(\d+) \+ 3\/(\d+)\.$/,
+  designs:[['multNum','doubleNum','inverse'],['sumDen','multNum','inverse'],['productDen','doubleNum','inverse'],['sumDen','onlySecond','multNum'],['sumDen','restNum','onlyFirst'],['multNum','doubleNum','inverse'],['onlyFirst','multNum','denMinus1'],['onlyFirst','onlySecond','doubleNum'],['productDen','restNum','onlySecond'],['sumDen','onlyFirst','onlySecond']],
+  errors:m=>{const D=Number(m[1]);assert.equal(m[2],String(D));return{
+   sumDen:[fr(5,2*D),'Sumaste los denominadores.'],
+   restNum:[fr(1,D),'Restaste los numeradores.'],
+   onlyFirst:[fr(2,D),'Tomaste solo el primer sumando.'],
+   onlySecond:[fr(3,D),'Tomaste solo el segundo sumando.'],
+   productDen:[fr(5,D*D),'Multiplicaste también los denominadores.'],
+   multNum:[fr(6,D),'Multiplicaste los numeradores.'],
+   doubleNum:[fr(10,D),'Duplicaste el numerador.'],
+   inverse:[fr(D,5),'Invertiste la fracción.'],
+   denMinus1:[fr(5,D-1),'Restaste uno al denominador.']};}
+ },
+ 'r208-suma-heterogenea':{
+  pin:'319a50198262f61146d046b1ead38e3abba55bfb703e2f33d84ec2dea9458a6e',
+  pattern:/^Calcula 1\/(\d+) \+ 2\/(\d+)\.$/,
+  designs:[['sumNumFirstDen','inverse','doubleKey'],['sumDen','sumNumFirstDen','inverse'],['noAdjust','sumNumFirstDen','doubleKey'],['sumDen','noAdjust','sumNumFirstDen'],['sumDen','noAdjust','sumNumSecondDen'],['sumNumFirstDen','inverse','doubleKey'],['sumNumSecondDen','sumNumFirstDen','inverse'],['onlyFirst','onlySecond','doubleKey'],['sumNumSecondDen','onlyFirst','onlySecond'],['sumDen','noAdjust','onlyFirst']],
+  errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n+1);const num=3*n+1,den=n*(n+1);return{
+   sumNumFirstDen:[fr(3,n),'Sumaste los numeradores y conservaste solo el primer denominador.'],
+   inverse:[fr(den,num),'Invertiste el resultado.'],
+   doubleKey:[fr(2*num,den),'Duplicaste el resultado.'],
+   sumDen:[fr(3,2*n+1),'Sumaste los denominadores.'],
+   noAdjust:[fr(3,den),'No ajustaste los numeradores.'],
+   sumNumSecondDen:[fr(3,n2),'Sumaste los numeradores y conservaste solo el segundo denominador.'],
+   onlyFirst:[fr(1,n),'Tomaste solo el primer sumando.'],
+   onlySecond:[fr(2,n2),'Tomaste solo el segundo sumando.']};}
+ },
+ 'r208-resta-heterogenea':{
+  pin:'bb8b6b51aca72108a2bc92beb340fc4e6b8f036d68d3d64b9ce49113fcd0075d',
+  pattern:/^Calcula 3\/(\d+) − 1\/(\d+)\.$/,
+  designs:[['sumInstead','onlyFirst','inverse'],['diffNoCommon','sumInstead','onlyFirst'],['noAdjust','sumInstead','inverse'],['diffNoCommon','noAdjust','sumInstead'],['diffNoCommon','diffNumSecondDen','noAdjust'],['sumInstead','onlyFirst','inverse'],['diffNumSecondDen','onlyFirst','doubleKey'],['onlySecond','noAdjust','onlyFirst'],['diffNumSecondDen','onlySecond','noAdjust'],['diffNoCommon','diffNumSecondDen','onlySecond']],
+  errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n+1);const num=2*n+3,den=n*(n+1);return{
+   sumInstead:[fr(4*n+3,den),'Sumaste en vez de restar.'],
+   onlyFirst:[fr(3,n),'Tomaste solo el primer término.'],
+   inverse:[fr(den,num),'Invertiste el resultado.'],
+   doubleKey:[fr(2*num,den),'Duplicaste el resultado.'],
+   diffNoCommon:[fr(2,n),'Restaste sin igualar denominadores.'],
+   noAdjust:[fr(2,den),'No ajustaste numeradores.'],
+   diffNumSecondDen:[fr(2,n2),'Restaste los numeradores y conservaste solo el segundo denominador.'],
+   onlySecond:[fr(1,n2),'Tomaste solo el segundo término.']};}
+ },
+ 'r208-producto':{
+  pin:'1fb65e5649b1f03b96087f05ddf13a10d4719443f7c3007ce0f21b0bccad9c12',
+  pattern:/^Calcula (\d+)\/(\d+) × 2\/7\.$/,
+  designs:[['sumTerms','sumDen','inverse'],['keyOver2','sumTerms','sumDen'],['keyOver7','sumTerms','factorOnly'],['keyOver2','keyOver7','sumTerms'],['keyOver2','keyOver7','oneOverDen'],['sumTerms','sumDen','inverse'],['oneOverDen','sumDen','doubleKey'],['oneOverDen','keyOver2','sumDen'],['keyOver2','keyOver7','oneOverDen'],['keyOver2','keyOver7','oneOverDen']],
+  errors:m=>{const n=Number(m[1]),b=Number(m[2]);assert.equal(b,n+11);return{
+   sumTerms:[fr(n+2,n+18),'Sumaste términos.'],
+   sumDen:[fr(2*n,n+18),'Sumaste los denominadores.'],
+   inverse:[fr(7*(n+11),2*n),'Invertiste el resultado.'],
+   factorOnly:[fr(2,7),'Diste solo el factor 2/7 sin la fracción.'],
+   invertFactor:[fr(7*n,2*(n+11)),'Multiplicaste por 7/2 en vez de 2/7.'],
+   doubleKey:[fr(4*n,7*(n+11)),'Duplicaste el resultado.'],
+   keyOver2:[fr(n,7*(n+11)),'Multiplicaste por 1/7 en lugar de 2/7.'],
+   keyOver7:[fr(2*n,49*(n+11)),'Dividiste entre siete otra vez.'],
+   oneOverDen:[fr(1,7*(n+11)),'Dejaste solo el denominador común.']};}
+ },
+ 'r208-cociente':{
+  pin:'c1122d2ef8a0c14459a0ff66d26b235902d84bdde120c34908170fa25340ecf1',
+  pattern:/^Calcula (\d+)\/(\d+) ÷ 3\/5\.$/,
+  designs:[['multBy3','inverseBoth','onlyDivisorInverse'],['noInvert','multBy3','inverseBoth'],['timesFiveFifths','doubleKey','onlyDivisorInverse'],['noInvert','timesFiveFifths','multBy3'],['noInvert','timesFiveFifths','keyOver3'],['multBy3','inverseBoth','onlyDivisorInverse'],['keyOver5','multBy3','inverseBoth'],['keyOver5','sumDen','inverseBoth'],['noInvert','sumDen','keyOver5'],['timesFiveFifths','keyOver3','sumDen']],
+  errors:m=>{const n=Number(m[1]),b=Number(m[2]);assert.equal(b,n+11);return{
+   noInvert:[fr(3*n,5*(n+11)),'Multiplicaste sin invertir el divisor.'],
+   timesFiveFifths:[fr(5*n,5*(n+11)),'Multiplicaste por 5/5 en lugar de usar el recíproco 5/3.'],
+   multBy3:[fr(3*n,n+11),'Multiplicaste por 3 y omitiste el denominador del factor.'],
+   keyOver5:[fr(5*n,15*(n+11)),'Dividiste entre cinco otra vez.'],
+   keyOver3:[fr(5*n,9*(n+11)),'Dividiste entre tres el resultado.'],
+   sumDen:[fr(5*n,8*(n+11)),'Sumaste el divisor al denominador.'],
+   inverseBoth:[fr(3*(n+11),5*n),'Invertiste el cociente.'],
+   doubleKey:[fr(10*n,3*(n+11)),'Duplicaste el resultado.'],
+   onlyDivisorInverse:[fr(5,3),'Diste solo el recíproco del divisor.']};}
+ },
+ 'r208-fraccion-de-cantidad':{
+  pin:'2fc167a24d3ee1f8af0007669a61d51a992e969d268d27e6e1336ad0092c6a9f',
+  pattern:/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/,
+  designs:[['total','times3','totalPlusKey'],['rest','total','times3'],['divideByThree','total','totalPlusKey'],['rest','divideByThree','total'],['rest','divByTwelve','divideByThree'],['total','times3','totalPlusKey'],['divByTwelve','total','addNumT'],['divByTwelve','divideByThree','times3'],['rest','divByTwelve','divideByThree'],['rest','divByTwelve','divideByThree']],
+  errors:m=>{const total=Number(m[1]);assert.equal(total%12,0);const n=total/12;return{
+   rest:[String(3*n),'Calculaste los restantes.'],
+   total:[String(12*n),'Omitiste aplicar la fracción.'],
+   times3:[String(36*n),'Omitiste dividir entre cuatro.'],
+   totalPlusKey:[String(21*n),'Sumaste lo despachado al total.'],
+   addNumT:[String(15*n),'Sumaste el numerador al total.'],
+   divByTwelve:[String(n),'Dividiste el total entre doce en lugar de entre cuatro.'],
+   divideByThree:[String(4*n),'Dividiste el total entre tres en lugar de multiplicar por tres cuartos.']};}
+ },
+ 'r208-operacion-compuesta':{
+  pin:'bee9dc45a5b24c07c7578319fe01f3c0d1e6f775da925862b4a886e48ddfb692',
+  pattern:/^Calcula \(1\/(\d+) \+ 1\/(\d+)\) × 2\/3\.$/,
+  designs:[['sumOnly','invertFactor','onlyFactor'],['sumDen','sumOnly','invertFactor'],['sumDiv3','sumOnly','doubleKey'],['sumDen','sumDiv3','sumOnly'],['sumDen','sumDiv3','difference'],['sumOnly','invertFactor','onlyFactor'],['difference','sumOnly','invertFactor'],['difference','sumDiv3','sumOnly'],['sumDen','sumDiv3','difference'],['sumDen','sumDiv3','difference']],
+  errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n+1);const num=2*n+1,den=n*(n+1);return{
+   sumOnly:[fr(num,den),'Omitiste multiplicar por 2/3.'],
+   invertFactor:[fr(3*num,2*den),'Invertiste el factor 2/3.'],
+   doubleKey:[fr(4*num,3*den),'Duplicaste el resultado.'],
+   onlyFactor:[fr(2,3),'Diste solo el factor 2/3.'],
+   sumDen:[fr(4,3*(2*n+1)),'Sumaste los denominadores.'],
+   sumDiv3:[fr(num,3*den),'Multiplicaste por 1/3 en lugar de 2/3.'],
+   difference:[fr(2,3*den),'Restaste en vez de sumar.']};}
+ },
+ 'r208-division-suma':{
+  pin:'8240ce173a6e57320aa0f330dbee467182840dd4549027692c1c6b5327d9fb36',
+  pattern:/^Calcula \(3\/(\d+) − 1\/(\d+)\) ÷ 2\/5\.$/,
+  designs:[['sumInstead','multiplyBy5','addFactor'],['omitDivision','sumInstead','addFactor'],['halfKey','sumInstead','inverseResult'],['omitDivision','multiplyByFactor','sumInstead'],['omitDivision','multiplyByFactor','halfKey'],['sumInstead','multiplyBy5','addFactor'],['multiplyByFactor','sumInstead','addFactor'],['divideBy5','halfKey','inverseResult'],['divideBy5','omitDivision','multiplyByFactor'],['halfKey','divideBy5','multiplyByFactor']],
+  errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n);return{
+   multiplyByFactor:[fr(4,5*n),'Multiplicaste por 2/5.'],
+   omitDivision:[fr(2,n),'Omitiste la división final.'],
+   sumInstead:[fr(10,n),'Sumaste en vez de restar.'],
+   multiplyBy5:[fr(25,n),'Multiplicaste por 5 sin dividir entre dos.'],
+   addFactor:[fr(25+2*n,5*n),'Sumaste 2/5 en lugar de dividir.'],
+   halfKey:[fr(5,2*n),'Dividiste entre dos el resultado.'],
+   divideBy5:[fr(1,n),'Dividiste entre cinco el resultado.'],
+   inverseResult:[fr(n,5),'Invertiste el resultado.']};}
+ },
+ 'r208-fraccion-restante':{
+  pin:'ce1d5fb8cd8fcc30f038fd81b5d317152198fae570b92df57e5c8f452738f4b1',
+  pattern:/^Hay (\d+) litros de agua\. Se consume 1\/3 del total y después 1\/4 de lo que queda\. ¿Cuántos litros quedan al final\?$/,
+  designs:[['omitSecond','firstAsFinal','noConsumption'],['subtractBoth','omitSecond','firstAsFinal'],['keyHalf','omitSecond','sumQuarter'],['subtractBoth','keyHalf','omitSecond'],['subtractBoth','keyHalf','secondOnly'],['omitSecond','firstAsFinal','noConsumption'],['keyHalf','firstAsFinal','noConsumption'],['secondOnly','keyHalf','firstAsFinal'],['subtractBoth','secondOnly','keyHalf'],['subtractBoth','secondOnly','keyHalf']],
+  errors:m=>{const total=Number(m[1]);assert.equal(total%12,0);const n=total/12;return{
+   subtractBoth:[String(5*n),'Restaste ambas fracciones del total inicial.'],
+   omitSecond:[String(8*n),'Omitiste el segundo consumo.'],
+   secondOnly:[String(2*n),'Diste solo el segundo consumo.'],
+   keyHalf:[String(3*n),'Dividiste entre dos el resultado.'],
+   firstAsFinal:[String(9*n),'Restaste solo un cuarto al total.'],
+   noConsumption:[String(12*n),'No aplicaste ningún consumo.'],
+   sumQuarter:[String(11*n),'Sumaste el cuarto en vez de restarlo.']};}
+ },
+ 'r208-recuperacion-total':{
+  pin:'c0bd918740360312bdc185cb759484a37f946504a44f41aa92bbd76c87345781',
+  pattern:/^De un fondo se usa 1\/4 del total y después 1\/3 del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/,
+  designs:[['thirdBalance','doubleKey','keyPlusHalfBalance'],['balanceAsTotal','thirdBalance','doubleKey'],['subtractFractions','thirdBalance','keyPlusHalfBalance'],['balanceAsTotal','oneStage','thirdBalance'],['balanceAsTotal','oneStage','keyOver4'],['thirdBalance','doubleKey','keyPlusHalfBalance'],['oneStage','thirdBalance','doubleKey'],['keyOver4','subtractFractions','doubleKey'],['oneStage','subtractFractions','keyOver4'],['balanceAsTotal','keyOver4','subtractFractions']],
+  errors:m=>{const bal=Number(m[1]);assert.equal(bal%12,0);const n=bal/12;return{
+   balanceAsTotal:[String(12*n),'Confundiste saldo con total.'],
+   oneStage:[String(16*n),'Solo recuperaste una de las etapas.'],
+   thirdBalance:[String(36*n),'Supusiste que el saldo era un tercio.'],
+   keyOver4:[String(6*n),'Dividiste entre cuatro el total recuperado.'],
+   subtractFractions:[String(5*n),'Restaste ambas fracciones del saldo.'],
+   doubleKey:[String(48*n),'Duplicaste el total recuperado.'],
+   keyPlusHalfBalance:[String(30*n),'Sumaste la mitad del saldo al total recuperado.']};}
+ },
+ 'r208-diferencia-productos':{
+  pin:'82dcb763bcf89452b51a32c9174a157a44cb064871e37d71b1a6b3628508384f',
+  pattern:/^Calcula \(3\/(\d+) × 4\/5\) − \(1\/(\d+) × 2\/5\)\.$/,
+  designs:[['sumProducts','omitDen','inverse'],['halfKey','sumProducts','omitSecond'],['differenceFactors','sumProducts','omitDen'],['halfKey','differenceFactors','sumProducts'],['halfKey','differenceFactors','keyOver5'],['sumProducts','omitSecond','doubleKey'],['keyOver5','sumProducts','doubleKey'],['keyOver5','halfKey','omitSecond'],['halfKey','differenceFactors','keyOver5'],['halfKey','differenceFactors','keyOver5']],
+  errors:m=>{const n=Number(m[1]),n2=Number(m[2]);assert.equal(n2,n);return{
+   sumProducts:[fr(14,5*n),'Sumaste los productos.'],
+   omitDen:[fr(10,n),'Omitiste el denominador cinco.'],
+   omitSecond:[fr(12,5*n),'Omitiste el segundo producto.'],
+   doubleKey:[fr(4,n),'Duplicaste el resultado.'],
+   inverse:[fr(n,2),'Invertiste el resultado.'],
+   halfKey:[fr(1,n),'Dividiste entre dos el resultado.'],
+   keyOver5:[fr(2,5*n),'Dividiste entre cinco el resultado.'],
+   differenceFactors:[fr(4,5*n),'Restaste numeradores y denominadores de los factores.']};}
+ }
+};
+export function projectFractionRankReview(familyId,source=frac.filter(q=>q.familyId===familyId)){
+ const design=fractionRankDesigns[familyId];assert.ok(design,'unsupported fraction rank family '+familyId);
+ assert.equal(digest(source),design.pin,'source drift '+familyId);
+ assert.equal(source.length,10);assert.equal(new Set(source.map(q=>q.id)).size,10);
+ return source.map((q,i)=>{
+  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&q.familyId===familyId);
+  const m=design.pattern.exec(q.prompt);assert.ok(m,'unreviewed prompt '+q.id);
+  const {key}=checkFraction(q);assert.equal(q.options[q.correct],key);
+  const errors=design.errors(m),codes=design.designs[i];assert.equal(codes.length,3);
+  const choices=codes.map(code=>{
+   const entry=errors[code];assert.ok(entry,code+' '+q.id);
+   const [value,reason]=entry;
+   assert.match(value,/^\d+(?:\/\d+)?$/,code+' '+q.id);
+   assert.ok(typeof reason==='string'&&reason.length>0);
+   return [value,reason];
+  });
+  const all=[...choices];all.splice(q.correct,0,[q.options[q.correct],'']);
+  const item={...q,options:all.map(([v])=>v),optionExplanations:Object.fromEntries(all.map(([,why],j)=>[j,why?why+' '+q.explanation:q.explanation]))};
+  const check=checkFraction(item);assert.equal(check.key,key);
+  return item;
+ });
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const {BANK}=await import('../data/questionBank.js');
 const {fractionsR208Candidates:frac}=await import('../data/fractionsR208Candidates.js');
 const {checkFraction}=await import('../qa/certification/fractions-r208-oracle.mjs');
 const rankFamilies=['tasa','complemento','aumento','total-inverso','precio-inicial','variacion-relativa','rebajas-sucesivas','recuperacion','cambio-de-base','promedio-ponderado','reparto-condicionado'];
-const focusedFlags=['parte','descuento',...rankFamilies].filter(f=>process.argv.includes('--'+f));
+const fractionRankFamilies=['parte-entero','equivalencia','simplificacion','suma-homogenea','suma-heterogenea','resta-heterogenea','producto','cociente','fraccion-de-cantidad','operacion-compuesta','division-suma','fraccion-restante','recuperacion-total','diferencia-productos'];
+const focusedFlags=['parte','descuento',...rankFamilies,...fractionRankFamilies.map(f=>'fra-'+f)].filter(f=>process.argv.includes('--'+f));
 assert.ok(focusedFlags.length<=1,focusedFlags.join(' '));
 const discount=process.argv.includes('--descuento'),parte=process.argv.includes('--parte');
 const rankFocus=rankFamilies.find(f=>process.argv.includes('--'+f));
-const focused=discount||parte||!!rankFocus;
+const fractionRankFocus=fractionRankFamilies.find(f=>process.argv.includes('--fra-'+f));
+const focused=discount||parte||!!rankFocus||!!fractionRankFocus;
 const require=createRequire(import.meta.url);
 const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGHT_ROOT+'/node_modules/playwright':'playwright';
 const {chromium}=require(playwrightModule);
 const playwrightVersion=require(playwrightModule+'/package.json').version;
 assert.match(playwrightVersion,/^\d+\.\d+\.\d+/);
-const items=discount?projectDiscountReview():parte?projectParteReview():rankFocus?projectBasicRankReview('r207-'+rankFocus):[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
+const items=discount?projectDiscountReview():parte?projectParteReview():rankFocus?projectBasicRankReview('r207-'+rankFocus):fractionRankFocus?projectFractionRankReview('r208-'+fractionRankFocus):[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
 assert.equal(byPrompt.size,focused?10:300);
 for(const q of items){
  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&!BANK.some(x=>x.id===q.id));
@@ -285,9 +512,9 @@ for(const q of items){
 }
 const origin='http://localhost:4173', errors=[], sources={}, records=new Map();
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
-const tasks=[];
+const tasks=[],focusSpec=focused?{subtopic:items[0].subtopic,level:items[0].level}:null;
 for(const width of [390,1365])for(const subtopic of ['Porcentajes','Fracciones'])
- for(const level of ['basico','intermedio','avanzado'])for(let choice=0;choice<4;choice++)if(!focused||(subtopic==='Porcentajes'&&level==='basico'))tasks.push({width,subtopic,level,choice});
+ for(const level of ['basico','intermedio','avanzado'])for(let choice=0;choice<4;choice++)if(!focusSpec||(subtopic===focusSpec.subtopic&&level===focusSpec.level))tasks.push({width,subtopic,level,choice});
 async function worker(){
  while(tasks.length){
  const {width,subtopic,level,choice}=tasks.shift();
@@ -348,9 +575,9 @@ try{
  assert.deepEqual(errors,[]);assert.equal(records.size,items.length);
  for(const row of records.values()){row.paths.sort();assert.equal(new Set(row.paths).size,8)}
  const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:playwrightVersion,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
- writeFileSync(discount?'adm-descuento-study-h.json':parte?'adm-parte-study-h.json':rankFocus?'adm-'+rankFocus+'-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
+ writeFileSync(discount?'adm-descuento-study-h.json':parte?'adm-parte-study-h.json':rankFocus?'adm-'+rankFocus+'-study-h.json':fractionRankFocus?'adm-fra-'+fractionRankFocus+'-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
  console.log('ADM_R213_ENV '+JSON.stringify({...report,records:undefined}));
  for(const row of report.records)console.log('ADM_R213_H_ID '+JSON.stringify(row));
- console.log(discount?'DESCUENTO STUDY H':parte?'PARTE STUDY H':rankFocus?rankFocus.toUpperCase()+' STUDY H':'R213 STUDY H',browser.version(),records.size,'IDs,',records.size*8,'paths, no activation');
+ console.log(discount?'DESCUENTO STUDY H':parte?'PARTE STUDY H':rankFocus?rankFocus.toUpperCase()+' STUDY H':fractionRankFocus?'FRA '+fractionRankFocus.toUpperCase()+' STUDY H':'R213 STUDY H',browser.version(),records.size,'IDs,',records.size*8,'paths, no activation');
 }finally{await browser.close()}
 }

@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fractionsR208Candidates as cohort} from '../data/fractionsR208Candidates.js';
+import {digest} from '../qa/certification/incremental-index.mjs';
+import {measureFiveSessions,assembleFreshStudy} from '../src/certification/freshExam.js';
+import {checkFraction} from '../qa/certification/fractions-r208-oracle.mjs';
+import {projectFractionRankReview} from '../scripts/audit-adm-arithmetic-study-browser.mjs';
+
+const value=s=>{const [a,b]=s.split('/').map(Number);return b?a/b:a;};
+const tuple=q=>[...q.prompt.match(/\d+/g),checkFraction(q).key].join('|');
+const histogram=items=>{
+ const bins=[0,0,0,0];
+ for(const q of items){
+  const {key}=checkFraction(q);
+  bins[q.options.filter(t=>value(t)<value(key)-1e-9).length]++;
+ }
+ return bins;
+};
+
+test('R208 numérico: proyecciones privadas sin pista de rango en las catorce familias',()=>{
+ const beforeBins={
+  'r208-parte-entero':[10,0,0,0],'r208-equivalencia':[0,0,10,0],'r208-simplificacion':[0,10,0,0],'r208-suma-homogenea':[0,0,10,0],
+  'r208-suma-heterogenea':[0,0,10,0],'r208-resta-heterogenea':[0,0,10,0],'r208-producto':[10,0,0,0],'r208-cociente':[0,0,10,0],'r208-fraccion-de-cantidad':[0,10,0,0],
+  'r208-operacion-compuesta':[0,10,0,0],'r208-division-suma':[0,0,10,0],'r208-fraccion-restante':[0,0,10,0],'r208-recuperacion-total':[0,0,10,0],'r208-diferencia-productos':[10,0,0,0]
+ };
+ const repaired={};
+ for(const family of Object.keys(beforeBins)){
+  const before=cohort.filter(q=>q.familyId===family);
+  const next=projectFractionRankReview(family);
+  assert.equal(next.length,10,family);
+  assert.equal(new Set(next.map(q=>q.id)).size,10,family);
+  assert.deepEqual(histogram(before),beforeBins[family],family);
+  assert.deepEqual(histogram(next),[2,3,2,3],family);
+  for(const [i,q] of next.entries()){
+   const old=before[i];
+   assert.equal(q.id,old.id);assert.equal(q.prompt,old.prompt);assert.equal(q.correct,old.correct);
+   assert.equal(q.options[q.correct],old.options[old.correct]);
+   assert.equal(q.explanation,old.explanation);assert.equal(q.wrongExplanation,old.wrongExplanation);
+   assert.equal(q.familyId,family);assert.equal(q.level,old.level);
+   assert.equal(q.candidateOnly,true);assert.equal(q.reviewStatus,'REVIEW');
+   const {key,option_index}=checkFraction(q);
+   assert.equal(option_index,q.correct);
+   assert.equal(q.options[q.correct],key);
+   assert.ok(q.explanation.endsWith(' Resultado: '+key+'.'),q.id);
+   assert.equal(q.optionExplanations[q.correct],q.explanation);
+   assert.equal(Object.keys(q.optionExplanations).length,4);
+   for(let j=0;j<4;j++){
+    if(j===q.correct)continue;
+    const message=q.optionExplanations[j];
+    assert.ok(message.endsWith(' '+q.explanation),q.id+' '+j);
+    assert.ok(message.length>q.explanation.length+1,q.id+' '+j);
+    assert.match(q.options[j],/^\d+(?:\/\d+)?$/,q.id+' '+j);
+    assert.notEqual(value(q.options[j]),value(key),q.id+' '+j);
+   }
+   assert.throws(()=>checkFraction({...q,correct:(q.correct+1)%4}),/incorrect key/,q.id);
+   const duplicate=q.options.slice();duplicate[(q.correct+1)%4]=duplicate[q.correct];
+   assert.throws(()=>checkFraction({...q,options:duplicate}),/equivalent options/,q.id);
+   const stale=structuredClone(before);stale[i].prompt+='!';
+   assert.throws(()=>projectFractionRankReview(family,stale),/source drift/,family);
+   console.log('ADM_R208_RANK_ID '+JSON.stringify({id:q.id,family,level:q.level,prior:digest(old),successor:digest(q),rank:q.options.filter(t=>value(t)<value(key)-1e-9).length,new_pass:0}));
+  }
+  repaired[family]=next;
+  console.log('ADM_R208_RANK '+JSON.stringify({family,level:next[0].level,items:10,histogram:[2,3,2,3],new_pass:0}));
+ }
+ assert.throws(()=>projectFractionRankReview('r208-comparacion'),/unsupported fraction rank family/);
+ assert.throws(()=>projectFractionRankReview('r208-desconocida'),/unsupported fraction rank family/);
+ const all=[...Object.values(repaired).flat(),...cohort.filter(q=>q.familyId==='r208-comparacion')];
+ assert.equal(all.length,150);
+ assert.equal(new Set(all.map(q=>q.id)).size,150);
+ assert.equal(new Set(all.map(tuple)).size,150);
+ for(const level of ['basico','intermedio','avanzado']){
+  const pool=all.filter(q=>q.level===level);
+  assert.equal(pool.length,50,level);
+  assert.equal(new Set(pool.map(tuple)).size,50,level);
+  let seed=213;
+  const forms=measureFiveSessions(pool,(b,h)=>assembleFreshStudy(b,{area:'matematicas',topic:'Aritmética',subtopic:'Fracciones',level},h,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)));
+  assert.equal(forms.complete,true,level);
+  assert.equal(forms.distinct,50,level);
+ }
+});
