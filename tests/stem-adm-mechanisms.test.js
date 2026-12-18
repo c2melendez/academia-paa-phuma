@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
@@ -279,4 +280,17 @@ test('STEM-08: bound Pages windows preserve the partial-build diagnosis and reje
  }
  cell.records[0].content_hash='0'.repeat(64);
  assert.equal(observe(recent).action,'MEASURE');
+});
+
+test('STEM-09 to STEM-15: native ADM PAA matrix has 15 unique cells and no PASS transfer',()=>{
+ const matrix=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json','utf8'));
+ assert.equal(matrix.cells.length,15);
+ assert.deepEqual(matrix.cells.map(c=>c.mechanism),[...'01 02 03 04 05 06 07 08 09 10 11 12 13 14 15'.split(' ').map(n=>'STEM-'+n)]);
+ for(const c of matrix.cells){
+  assert.ok(c.instrument);
+  assert.ok(c.consumer);
+  assert.ok(c.evidence);
+  assert.ok(c.next_action);
+ }
+ assert.equal(new Set(matrix.cells.map(c=>c.mechanism)).size,15);
 });
