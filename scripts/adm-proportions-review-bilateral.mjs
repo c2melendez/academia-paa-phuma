@@ -4,6 +4,8 @@
 // For comparison, supply the fingerprint JSON, report path and Pages snapshot.
 // --compare --review-games --play-dir <clean Play checkout> uses the same
 // Node --import loader as export. It adds a separate candidate observation.
+// --exam-only with --review-games accepts the private fourth positional input
+// after PR-07 Study admission. Preserve the mixed historical contract by default.
 // Explicit --play-sha and --paa-sha apply to the export and the Pages marker;
 // defaults preserve the historical audit references.
 import assert from 'node:assert/strict';
@@ -20,6 +22,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
  options:{
   export:{type:'boolean'},
   compare:{type:'boolean'},
+  'exam-only':{type:'boolean'},
   'review-games':{type:'boolean'},
   'play-dir':{type:'string'},
   'play-sha':{type:'string',default:'31266e218897d5267695abefb14ad6f87c7bd706'},
@@ -34,6 +37,9 @@ assert.notEqual(Boolean(values.export),Boolean(values.compare),'select --export 
 assert.ok(input,'supply a fingerprint input or output file');
 const reviewGames=values['review-games'];
 assert.ok(!reviewGames||(values.compare&&values['play-dir']),'review requires --compare and --play-dir');
+// After PR-07 admission the private projection contains only the reserved exam.
+const examOnly=values['exam-only'];
+assert.ok(!examOnly||(reviewGames&&reservedCandidatePath),'--exam-only requires --review-games and private input');
 const gameFields=q=>[q.prompt,...(q.mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):q.mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])];
 async function playProjection(){
  const playDir=resolve(values['play-dir']??'.');
@@ -163,47 +169,7 @@ if(values.export){
  const exclusivePairs=compare(exclusive,[...games,...study,...repaso]);
  const legacyPairs=compare(legacy,[...games,...study,...repaso]);
  const sharedStudyIds=legacy.filter(q=>studyIds.has(q.id)).map(q=>q.id);
- // Optional private candidate input. Only fingerprints and IDs go into the report.
- let candidateCheck;
- if(reservedCandidatePath){
-  const inputBytes=readFileSync(reservedCandidatePath);
-  const {simulacro,estudio}=JSON.parse(inputBytes);
-  assert.equal(simulacro.length,quota.total);
-  assert.equal(estudio.length,CONTRACT.levels.length);
-  for(const [items,role] of [[simulacro,'simulacro'],[estudio,'estudio']]){
-   for(const q of items){
-    assert.ok(scope(q)&&q.candidateOnly===true&&q.semantic_status==='REVIEW'&&q.bankRole===role);
-    assert.ok(typeof q.prompt==='string'&&q.prompt.trim()&&typeof q.id==='string'&&q.id.trim());
-    if(role==='estudio')assert.equal(q.objective,'PR-07');
-   }
-   for(const level of CONTRACT.levels)
-    assert.equal(items.filter(q=>q.level===level).length,role==='simulacro'?quota.per_level:1);
-  }
-  const candidates=[
-   ...estudio.map(q=>project(q,'STUDY_PR07_CANDIDATE')),
-   ...simulacro.map(q=>project(q,'SIMULACRO_CANDIDATE'))
-  ];
-  assert.equal(new Set(candidates.map(q=>q.id)).size,candidates.length,'ID candidato duplicado');
-  const liveBank=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
-  const liveComparison=compare(candidates,[...exp.rows,...liveBank]);
-  const internalSignals=candidates.flatMap((q,i)=>screen(q,candidates.slice(i+1)).signals);
-  const materialPairs=[...liveComparison.rows.flatMap(r=>r.signals),...internalSignals].filter(s=>s.exact||s.compound);
-  const existingIds=new Set([...exp.rows,...liveBank].map(q=>q.id));
-  assert.deepEqual(candidates.filter(q=>existingIds.has(q.id)).map(q=>q.id),[],'ID reservado ya existente');
-  assert.deepEqual(materialPairs,[],'Coincidencia material de un candidato reservado');
-  candidateCheck={
-   authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
-   input_sha256:sha(inputBytes),
-   study_pr07:estudio.length,
-   simulacro:simulacro.length,
-   external_comparisons:liveComparison.comparisons,
-   internal_pairs:candidates.length*(candidates.length-1)/2,
-   external_signals:liveComparison.rows,
-   internal_signals:internalSignals,
-   new_pass:0
-  };
- }
- let gameReview;
+ let gameReview,reviewPeers;
  if(reviewGames){
   const {rows:live,staged,dependencies,candidateDependencies}=await playProjection();
   assert.deepEqual(exp.rows,live,'Play export does not match checkout');
@@ -229,6 +195,7 @@ if(values.export){
   }
   const published=[...shared.values(),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
   const peers=[...live,...published];
+  reviewPeers=[...peers,...staged];
   const ids=new Set(published.map(q=>q.id));
   assert.equal(ids.size,published.length,'exclusive ID overlap');
   const observations=staged.map((q,i)=>{
@@ -241,6 +208,66 @@ if(values.export){
     'data/cellStudyPublished.js'].map(path=>[path,sha(readFileSync(resolve(dist,path)))])),
    published_paa:published.length,study_selectors:selectedStudy.size,live_play:live.length,records:observations,
    comparisons:observations.reduce((n,row)=>n+row.compared,0),new_pass:0};
+ }
+ // Optional private candidate input. Only fingerprints and IDs go into the report.
+ let candidateCheck;
+ if(reservedCandidatePath){
+  const inputBytes=readFileSync(reservedCandidatePath);
+  const payload=JSON.parse(inputBytes);
+  const {simulacro}=payload;
+  const estudio=examOnly?[]:payload.estudio;
+  if(examOnly){
+   assert.ok(!Object.hasOwn(payload,'estudio'),'mixed private input');
+   assert.equal(payload.repository,'c2melendez/academia-paa-phuma');
+   assert.equal(payload.scope,'MATEMATICAS-01-PROPORCIONES');
+   assert.equal(payload.authority,'PRIVATE_CANDIDATE_PREVIEW_ONLY');
+   assert.equal(payload.full_exam_enabled,false);
+   assert.equal(payload.new_pass,0);
+   const path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-simulacro-native-admissions.json';
+   const bytes=readFileSync(path);
+   assert.equal(payload.source_segment,path);
+   assert.equal(payload.source_segment_sha256,sha(bytes),'segment drift');
+   const {records}=JSON.parse(bytes);
+   assert.equal(records.length,quota.total);
+   assert.deepEqual(simulacro.map(q=>[q.id,q.level]),records.map(q=>[q.id,q.level]),'reserved lineage');
+  }
+  assert.equal(simulacro.length,quota.total);
+  assert.equal(estudio.length,examOnly?0:CONTRACT.levels.length);
+  for(const [items,role] of [[simulacro,'simulacro'],[estudio,'estudio']]){
+   for(const q of items){
+    assert.ok(scope(q)&&q.candidateOnly===true&&q.semantic_status==='REVIEW'&&q.bankRole===role);
+    assert.ok(typeof q.prompt==='string'&&q.prompt.trim()&&typeof q.id==='string'&&q.id.trim());
+    if(role==='estudio')assert.equal(q.objective,'PR-07');
+   }
+   for(const level of CONTRACT.levels)
+    assert.equal(items.filter(q=>q.level===level).length,role==='simulacro'?quota.per_level:examOnly?0:1);
+  }
+  const candidates=[
+   ...estudio.map(q=>project(q,'STUDY_PR07_CANDIDATE')),
+   ...simulacro.map(q=>project(q,'SIMULACRO_CANDIDATE'))
+  ];
+  assert.equal(new Set(candidates.map(q=>q.id)).size,candidates.length,'ID candidato duplicado');
+  const liveBank=[...BANK.map(q=>project(q,'SHARED_BANK')),...EXCLUSIVE_BANK.map(q=>project(q,'EXCLUSIVE_BANK'))];
+  const comparisonPeers=examOnly?reviewPeers:[...exp.rows,...liveBank];
+  const liveComparison=compare(candidates,comparisonPeers);
+  const internalSignals=candidates.flatMap((q,i)=>screen(q,candidates.slice(i+1)).signals);
+  const materialPairs=[...liveComparison.rows.flatMap(r=>r.signals),...internalSignals].filter(s=>s.exact||s.compound);
+  const existingIds=new Set(comparisonPeers.map(q=>q.id));
+  assert.deepEqual(candidates.filter(q=>existingIds.has(q.id)).map(q=>q.id),[],'ID reservado ya existente');
+  assert.deepEqual(materialPairs,[],'Coincidencia material de un candidato reservado');
+  candidateCheck={
+   authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
+   input_sha256:sha(inputBytes),
+   ...(examOnly?{scope:'SIMULACRO_ONLY',source_segment_sha256:payload.source_segment_sha256,
+    peers:comparisonPeers.length}:{}),
+   study_pr07:estudio.length,
+   simulacro:simulacro.length,
+   external_comparisons:liveComparison.comparisons,
+   internal_pairs:candidates.length*(candidates.length-1)/2,
+   external_signals:liveComparison.rows,
+   internal_signals:internalSignals,
+   new_pass:0
+  };
  }
  const report={game_review:gameReview,authority:'SCOPED_CURRENT_REVIEW_IDENTITY_SCREEN_NO_PASS',play_checkout:exp.checkout,sim_checkout:checkout(),sim_release:simRelease,dependencies:exp.dependencies,
   sim_dependencies:Object.fromEntries(['qa/certification/proportions-r191-publication.mjs','scripts/adm-r140-bilateral-g.mjs','scripts/adm-operations-c09-current.mjs','scripts/adm-proportions-review-bilateral.mjs'].map(p=>[p,sha(readFileSync(p))])),
