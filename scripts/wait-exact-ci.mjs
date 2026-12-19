@@ -80,6 +80,11 @@ import {isDeepStrictEqual} from 'node:util';
 // 50305024700 (473 checks) → 50328476870 (475 checks): adds reviewed rank E
 // check (tests/adm-arithmetic-rank-e.test.js) through 26a664f, same five skips.
 // Digest taken from the m0-verification artifact of run 50328476870 (checkout 26a664f).
+// 50328476870 (475 checks) → 50338837850 (478 checks): adds exactly three reviewed
+// F checks (F evidence structure, F inspector monotonic, F load score finite) in
+// 05389dd, nothing removed, same five skips. Digest recomputed from the validate job
+// log of run 50338837850 (job 155285662606) with the same parser; the same method
+// reproduces the pinned digest of run 50328476870 exactly.
 // Require exact multisets, including every skip marker, on the SAME tree.
 const inventories=[
  "4ef2ca432102538e9b91768a4d1b4605a493888d27719eaa9faa59ef0e4b4630",
@@ -88,7 +93,8 @@ const inventories=[
  "beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5",
  "7e87ca781873ce6e52f5b573f0672bb81700a47f5b8781d7c764bf38d4edf956",
  "e9000feb0e8e4b1ea447c3a28f2e7a30b08406a2a4418a826f6b120b41bf0332",
- "d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6"];
+ "d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6",
+ "475e001d6cd1ee4ff0cc35ce041c06dd907fb379aada67bd07197ddd49581f1f"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function compatibleM0(report,run,runtime,options={}){
  const allowed=options.inventories??inventories;
