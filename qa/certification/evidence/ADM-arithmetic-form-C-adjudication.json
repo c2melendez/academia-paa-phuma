@@ -1,0 +1,1185 @@
+{
+  "schema": "ADM-arithmetic-form-C-adjudication/1",
+  "authority": "INDIVIDUAL_FORM_C_ADJUDICATION_NO_PASS",
+  "repository": "c2melendez/academia-paa-phuma",
+  "base_checkout": "ab7c7a71ab30633fd3065d5da34b5388b55d39dd",
+  "scope": {
+    "subtopics": [
+      "Fracciones",
+      "Porcentajes"
+    ],
+    "families": 9,
+    "ids": 20
+  },
+  "source": {
+    "observed_path": "qa/certification/evidence/ADM-arithmetic-rank-C-observed.json",
+    "observed_sha256": "f8ee9dbee2c5e2f264319f48f01635a6d49469c3b22a2ac8cc0e36a7fcaddcff",
+    "generators": [
+      "data/percentagesR207Candidates.js",
+      "data/fractionsR208Candidates.js"
+    ],
+    "oracles": [
+      "qa/certification/percentages-r207-oracle.mjs",
+      "qa/certification/fractions-r208-oracle.mjs"
+    ]
+  },
+  "method": "Decisión individual por ID y huella sobre las señales de forma de C: mide la opción clave frente a los distractores visibles, registra la causa concreta y fija REVIEW_NO_PASS. No repara generadores ni cambia claves; no concede PASS ni activación.",
+  "summary": {
+    "signals": 20,
+    "unique_length_extreme": 19,
+    "unique_format_class": 1,
+    "reviewed": 20,
+    "review_no_pass": 20,
+    "pass": 0,
+    "fail": 0,
+    "new_pass": 0,
+    "active": false
+  },
+  "limits": [
+    "La señal de forma es indicio de revisión, no FAIL automático; la decisión individual queda en REVIEW_NO_PASS.",
+    "La reparación exige cambiar generadores y oráculos por familia y recongelar C–H y PC/PF; no se ejecutó aquí.",
+    "Los 270 IDs sin señal no se re-adjudican en este expediente."
+  ],
+  "records": [
+    {
+      "id": "adm-r207-porcentajes-avanzado-2-5",
+      "content_hash": "963a9c268bf0b5ca823aa04d737956019e70a7dcc08f289405265bea37d3b004",
+      "family_id": "r207-cambio-de-base",
+      "subtopic": "Porcentajes",
+      "level": "avanzado",
+      "key": "920",
+      "key_index": 3,
+      "option_values": [
+        "1040",
+        "1840",
+        "1600",
+        "920"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          4,
+          4,
+          4
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Restaste porcentajes con bases diferentes.",
+        "Ignoraste la venta.",
+        "Conservaste el inventario inicial sin aplicar cambios."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 920 es la opción única más corta en caracteres (3 frente a 4, 4, 4; opciones 1040, 1840, 1600, 920). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r207-porcentajes-avanzado-3-5",
+      "content_hash": "21273f08528000df217603fa2b5b53d65ab5e121cb5183e904376b7d722bce31",
+      "family_id": "r207-promedio-ponderado",
+      "subtopic": "Porcentajes",
+      "level": "avanzado",
+      "key": "52.5",
+      "key_index": 2,
+      "option_values": [
+        "600",
+        "1800",
+        "52.5",
+        "90"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "decimal",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": false,
+      "unique_format_class": true,
+      "cue": "UNIQUE_FORMAT_CLASS",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          4,
+          4,
+          2
+        ],
+        "key_length": 4,
+        "other_lengths": [
+          3,
+          4,
+          2
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Confundiste la cantidad de la primera sede con un porcentaje.",
+        "Confundiste la cantidad de la segunda sede con un porcentaje.",
+        "Sumaste ambas tasas en lugar de ponderarlas."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 52.5 es la única opción con formato decimal frente a integer/integer/integer (opciones 600, 1800, 52.5, 90). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r207-porcentajes-intermedio-0-6",
+      "content_hash": "6da68433834756fde575b1c70820daeb4d2ef61a90822207efde7f2257b0825b",
+      "family_id": "r207-total-inverso",
+      "subtopic": "Porcentajes",
+      "level": "intermedio",
+      "key": "900",
+      "key_index": 1,
+      "option_values": [
+        "114.75",
+        "900",
+        "1035",
+        "1170"
+      ],
+      "format_classes": [
+        "decimal",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          6,
+          3,
+          4,
+          4
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          6,
+          4,
+          4
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Descontaste esa tasa de la parte conocida en lugar de dividir por la fracción que representa.",
+        "Sumaste la parte conocida al total en lugar de dividir.",
+        "Sumaste dos veces la parte conocida al total."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 900 es la opción única más corta en caracteres (3 frente a 6, 4, 4; opciones 114.75, 900, 1035, 1170). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r207-porcentajes-intermedio-0-8",
+      "content_hash": "ac259546bb212df943817310406f13a740e61429757b4f0faf74ce40b4c382cf",
+      "family_id": "r207-total-inverso",
+      "subtopic": "Porcentajes",
+      "level": "intermedio",
+      "key": "1100",
+      "key_index": 3,
+      "option_values": [
+        "275",
+        "25",
+        "550",
+        "1100"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          2,
+          3,
+          4
+        ],
+        "key_length": 4,
+        "other_lengths": [
+          3,
+          2,
+          3
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Confundiste la parte con el total.",
+        "Confundiste la tasa con una cantidad de libros.",
+        "Dividiste entre dos el total recuperado."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 1100 es la opción única más larga en caracteres (4 frente a 3, 2, 3; opciones 275, 25, 550, 1100). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r207-porcentajes-intermedio-0-9",
+      "content_hash": "0d93ad1a4f640e9940591e36cca3daec939a0e4378afd7b1e88eef6213397174",
+      "family_id": "r207-total-inverso",
+      "subtopic": "Porcentajes",
+      "level": "intermedio",
+      "key": "1200",
+      "key_index": 2,
+      "option_values": [
+        "252",
+        "468",
+        "1200",
+        "840"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          3,
+          4,
+          3
+        ],
+        "key_length": 4,
+        "other_lengths": [
+          3,
+          3,
+          3
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Descontaste esa tasa de la parte conocida en lugar de dividir por la fracción que representa.",
+        "Aumentaste la parte conocida en la tasa indicada en vez de recuperar el total.",
+        "Descontaste la tasa al total recuperado."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 1200 es la opción única más larga en caracteres (4 frente a 3, 3, 3; opciones 252, 468, 1200, 840). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-4-9",
+      "content_hash": "c874d25714199c246e918be871f4a6bf317f85bed222ecf4fa7375ee69a4ef3b",
+      "family_id": "r208-diferencia-productos",
+      "subtopic": "Fracciones",
+      "level": "avanzado",
+      "key": "1/7",
+      "key_index": 1,
+      "option_values": [
+        "1/14",
+        "1/7",
+        "2/35",
+        "1/35"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          4,
+          3,
+          4,
+          4
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          4,
+          4,
+          4
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Dividiste entre dos el resultado.",
+        "Restaste numeradores y denominadores de los factores.",
+        "Dividiste entre cinco el resultado."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 1/7 es la opción única más corta en caracteres (3 frente a 4, 4, 4; opciones 1/14, 1/7, 2/35, 1/35). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-basico-3-9",
+      "content_hash": "42812ba60845d9d1313ebfa34eeb3d2fc0397f2b6a35090db355d80b8bcd6fe6",
+      "family_id": "r208-suma-homogenea",
+      "subtopic": "Fracciones",
+      "level": "basico",
+      "key": "1/5",
+      "key_index": 0,
+      "option_values": [
+        "1/5",
+        "1/10",
+        "2/25",
+        "3/25"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          4,
+          4,
+          4
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Sumaste los denominadores.",
+        "Tomaste solo el primer sumando.",
+        "Tomaste solo el segundo sumando."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 1/5 es la opción única más corta en caracteres (3 frente a 4, 4, 4; opciones 1/5, 1/10, 2/25, 3/25). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-0-3",
+      "content_hash": "2757490b21aaa895983c34b34467bfd20e4964f117056dd5dfdca8fcdbc989d8",
+      "family_id": "r208-suma-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "25/72",
+      "key_index": 0,
+      "option_values": [
+        "25/72",
+        "3/17",
+        "1/24",
+        "3/8"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          5,
+          4,
+          4,
+          3
+        ],
+        "key_length": 5,
+        "other_lengths": [
+          4,
+          4,
+          3
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Sumaste los denominadores.",
+        "No ajustaste los numeradores.",
+        "Sumaste los numeradores y conservaste solo el primer denominador."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 25/72 es la opción única más larga en caracteres (5 frente a 4, 4, 3; opciones 25/72, 3/17, 1/24, 3/8). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-0-4",
+      "content_hash": "6b1c821bc3fd4864b7176936d007d64af030e24f20f42df803e01131d930cbb7",
+      "family_id": "r208-suma-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "14/45",
+      "key_index": 3,
+      "option_values": [
+        "3/19",
+        "1/30",
+        "3/10",
+        "14/45"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          4,
+          4,
+          4,
+          5
+        ],
+        "key_length": 5,
+        "other_lengths": [
+          4,
+          4,
+          4
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Sumaste los denominadores.",
+        "No ajustaste los numeradores.",
+        "Sumaste los numeradores y conservaste solo el segundo denominador."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 14/45 es la opción única más larga en caracteres (5 frente a 4, 4, 4; opciones 3/19, 1/30, 3/10, 14/45). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-0-7",
+      "content_hash": "74264d2009837ec0c250be002944bb316d99c9c192646606b4e46e2eb1811d80",
+      "family_id": "r208-suma-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "37/156",
+      "key_index": 0,
+      "option_values": [
+        "37/156",
+        "1/12",
+        "2/13",
+        "37/78"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          6,
+          4,
+          4,
+          5
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          4,
+          4,
+          5
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Tomaste solo el primer sumando.",
+        "Tomaste solo el segundo sumando.",
+        "Duplicaste el resultado."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 37/156 es la opción única más larga en caracteres (6 frente a 4, 4, 5; opciones 37/156, 1/12, 2/13, 37/78). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-0-8",
+      "content_hash": "a3f4e1127ba0882757257b7d8e3a4ad6c26aa6cef58fc2cadde6d830c8a04c14",
+      "family_id": "r208-suma-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "20/91",
+      "key_index": 3,
+      "option_values": [
+        "3/14",
+        "1/13",
+        "1/7",
+        "20/91"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          4,
+          4,
+          3,
+          5
+        ],
+        "key_length": 5,
+        "other_lengths": [
+          4,
+          4,
+          3
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Sumaste los numeradores y conservaste solo el segundo denominador.",
+        "Tomaste solo el primer sumando.",
+        "Tomaste solo el segundo sumando."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 20/91 es la opción única más larga en caracteres (5 frente a 4, 4, 3; opciones 3/14, 1/13, 1/7, 20/91). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-0-9",
+      "content_hash": "3128956186a564d33c4a2836fa54372c0a971fa834c07707b7dfc4a110d78dca",
+      "family_id": "r208-suma-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "43/210",
+      "key_index": 2,
+      "option_values": [
+        "3/29",
+        "1/70",
+        "43/210",
+        "1/14"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          4,
+          4,
+          6,
+          4
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          4,
+          4,
+          4
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Sumaste los denominadores.",
+        "No ajustaste los numeradores.",
+        "Tomaste solo el primer sumando."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 43/210 es la opción única más larga en caracteres (6 frente a 4, 4, 4; opciones 3/29, 1/70, 43/210, 1/14). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-1-6",
+      "content_hash": "5f87178c0d1b9843fc7d0cbc2b80ff340ef96671cef18627ff6ec4135c6dba52",
+      "family_id": "r208-resta-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "25/132",
+      "key_index": 0,
+      "option_values": [
+        "25/132",
+        "1/6",
+        "3/11",
+        "25/66"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          6,
+          3,
+          4,
+          5
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          3,
+          4,
+          5
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Restaste los numeradores y conservaste solo el segundo denominador.",
+        "Tomaste solo el primer término.",
+        "Duplicaste el resultado."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 25/132 es la opción única más larga en caracteres (6 frente a 3, 4, 5; opciones 25/132, 1/6, 3/11, 25/66). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-1-8",
+      "content_hash": "c240d3443097a52b2d8dfa7da5ac37bf8dfb0d564ca15607036488ae537a3cbd",
+      "family_id": "r208-resta-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "29/182",
+      "key_index": 2,
+      "option_values": [
+        "1/7",
+        "1/14",
+        "29/182",
+        "1/91"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          4,
+          6,
+          4
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          3,
+          4,
+          4
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Restaste los numeradores y conservaste solo el segundo denominador.",
+        "Tomaste solo el segundo término.",
+        "No ajustaste numeradores."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 29/182 es la opción única más larga en caracteres (6 frente a 3, 4, 4; opciones 1/7, 1/14, 29/182, 1/91). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-1-9",
+      "content_hash": "0f8f8e39c1d0b71dd2cf64bdde30275526198bfe4da41cd1575561709522dfe2",
+      "family_id": "r208-resta-heterogenea",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "31/210",
+      "key_index": 1,
+      "option_values": [
+        "1/7",
+        "31/210",
+        "2/15",
+        "1/15"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          6,
+          4,
+          4
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          3,
+          4,
+          4
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Restaste sin igualar denominadores.",
+        "Restaste los numeradores y conservaste solo el segundo denominador.",
+        "Tomaste solo el segundo término."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 31/210 es la opción única más larga en caracteres (6 frente a 3, 4, 4; opciones 1/7, 31/210, 2/15, 1/15). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-2-1",
+      "content_hash": "42c48f1a3b6292b49d6b13a70811717cea7e5b774aad38acae01a3ee6a652fb5",
+      "family_id": "r208-producto",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "12/119",
+      "key_index": 0,
+      "option_values": [
+        "12/119",
+        "6/119",
+        "1/3",
+        "1/2"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          6,
+          5,
+          3,
+          3
+        ],
+        "key_length": 6,
+        "other_lengths": [
+          5,
+          3,
+          3
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Multiplicaste por 1/7 en lugar de 2/7.",
+        "Sumaste numeradores y denominadores.",
+        "Sumaste los denominadores."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 12/119 es la opción única más larga en caracteres (6 frente a 5, 3, 3; opciones 12/119, 6/119, 1/3, 1/2). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-2-4",
+      "content_hash": "b78438f323035dbc075fd2751e222b374a40a17088d1a349faeb73154c9b2f5f",
+      "family_id": "r208-producto",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "9/70",
+      "key_index": 1,
+      "option_values": [
+        "9/140",
+        "9/70",
+        "9/490",
+        "1/140"
+      ],
+      "format_classes": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "key_length": 4,
+        "other_lengths": [
+          5,
+          5,
+          5
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Multiplicaste por 1/7 en lugar de 2/7.",
+        "Dividiste entre siete otra vez.",
+        "Escribiste 1 en el numerador sobre el denominador común."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 9/70 es la opción única más corta en caracteres (4 frente a 5, 5, 5; opciones 9/140, 9/70, 9/490, 1/140). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-4-5",
+      "content_hash": "3a96959c778ed8ed49bede982ec5f1aef38a7329bf98b7d55feb5c1efef60b3f",
+      "family_id": "r208-fraccion-de-cantidad",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "90",
+      "key_index": 2,
+      "option_values": [
+        "120",
+        "360",
+        "90",
+        "210"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          3,
+          3,
+          2,
+          3
+        ],
+        "key_length": 2,
+        "other_lengths": [
+          3,
+          3,
+          3
+        ],
+        "key_is_unique_longest": false,
+        "key_is_unique_shortest": true
+      },
+      "distractor_causes": [
+        "Omitiste aplicar la fracción.",
+        "Omitiste dividir entre cuatro.",
+        "Sumaste lo despachado al total."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 90 es la opción única más corta en caracteres (2 frente a 3, 3, 3; opciones 120, 360, 90, 210). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-4-8",
+      "content_hash": "0d70912a084d411f01ec583d092a5ccf520fc1012f0fd006838560ffb8f9a60c",
+      "family_id": "r208-fraccion-de-cantidad",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "117",
+      "key_index": 3,
+      "option_values": [
+        "39",
+        "13",
+        "52",
+        "117"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          2,
+          2,
+          2
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Calculaste los restantes.",
+        "Dividiste el total entre doce en lugar de entre cuatro.",
+        "Dividiste el total entre tres en lugar de multiplicar por tres cuartos."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 117 es la opción única más larga en caracteres (3 frente a 2, 2, 2; opciones 39, 13, 52, 117). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    },
+    {
+      "id": "adm-r208-fracciones-intermedio-4-9",
+      "content_hash": "a160319ac55cc5704ed280fcf5edfce61c94f6b9c78d25dbc66f6dbd425e2e9d",
+      "family_id": "r208-fraccion-de-cantidad",
+      "subtopic": "Fracciones",
+      "level": "intermedio",
+      "key": "126",
+      "key_index": 2,
+      "option_values": [
+        "42",
+        "14",
+        "126",
+        "56"
+      ],
+      "format_classes": [
+        "integer",
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "form_signal": true,
+      "unique_length_extreme": true,
+      "unique_format_class": false,
+      "cue": "UNIQUE_LENGTH_EXTREME",
+      "length_fact": {
+        "option_lengths": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "key_length": 3,
+        "other_lengths": [
+          2,
+          2,
+          2
+        ],
+        "key_is_unique_longest": true,
+        "key_is_unique_shortest": false
+      },
+      "distractor_causes": [
+        "Calculaste los restantes.",
+        "Dividiste el total entre doce en lugar de entre cuatro.",
+        "Dividiste el total entre tres en lugar de multiplicar por tres cuartos."
+      ],
+      "C": {
+        "criterion": "C",
+        "status": "REVIEW_FORM_SIGNAL",
+        "score": null,
+        "form_signal": true
+      },
+      "decision": "REVIEW_NO_PASS",
+      "semantic_status": "REVIEW",
+      "new_pass": 0,
+      "active": false,
+      "reason": "La clave 126 es la opción única más larga en caracteres (3 frente a 2, 2, 2; opciones 42, 14, 126, 56). Señal de forma visible: C no alcanza 3; se mantiene REVIEW_NO_PASS hasta reparar la familia sin cambiar clave ni causa."
+    }
+  ]
+}
