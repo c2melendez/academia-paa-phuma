@@ -6,6 +6,9 @@
 // Node --import loader as export. It adds a separate candidate observation.
 // --exam-only with --review-games accepts the private fourth positional input
 // after PR-07 Study admission. Preserve the mixed historical contract by default.
+// With --adm-current, pass - as the last positional argument for private JSONL.
+// One {item} per position, plus optional {decision,play_checkout,paa_checkout,plan_sha256}
+// records in any order. Never route private input to CI logs or the Pages directory.
 // Explicit --play-sha and --paa-sha apply to the export and the Pages marker;
 // defaults preserve the historical audit references.
 import assert from 'node:assert/strict';
@@ -250,8 +253,13 @@ if(values.export){
  // Optional private candidate input. Only fingerprints and IDs go into the report.
  let candidateCheck,recovery;
  if(reservedCandidatePath){
-  const inputBytes=readFileSync(reservedCandidatePath);
-  const payload=JSON.parse(inputBytes);
+  const fromStream=reservedCandidatePath==='-';
+  assert.ok(!fromStream||currentAdm,'stdin requires --adm-current');
+  const inputBytes=readFileSync(fromStream?0:reservedCandidatePath);
+  const payload=fromStream
+   ?(await import('../qa/certification/native-dossier-gate-current.mjs')).assembleProportionsReview(
+     inputBytes,repaso,quota,expectedPlay,exp.dependencies['qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json'],simRelease)
+   :JSON.parse(inputBytes);
   const {simulacro}=payload;
   const estudio=examOnly?[]:payload.estudio;
   if(examOnly){
