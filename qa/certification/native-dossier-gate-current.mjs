@@ -75,3 +75,49 @@ export function assessCurrentProportions(payload,repaso,quota,playSha,planHash,s
  }
  return {authority:'CURRENT_ADM_REVIEW_NO_PASS',rows,new_pass:0,activation:false,full_exam_enabled:false};
 }
+
+// Private JSON Lines on stdin. Keep the full roster mandatory, but permit
+// independent delivery of evidence. A missing receipt has no assessed scores.
+export function assembleProportionsReview(bytes,repaso,quota,play,plan,paa){
+ const simulacro=[],receipts=new Map();
+ assert.match(paa,/^[a-f0-9]{40}$/);
+ for(const line of bytes.toString('utf8').split(/\r?\n/)){
+  if(!line.trim())continue;
+  let r;
+  try{r=JSON.parse(line);}catch{throw Error('Invalid private record');}
+  assert.ok(r&&typeof r==='object'&&!Array.isArray(r),'private record');
+  if(Object.hasOwn(r,'item')){
+   assert.ok(Object.keys(r).length===1&&r.item?.candidateOnly===true,'item envelope');
+   simulacro.push(r.item);
+   continue;
+  }
+  assert.ok(Object.keys(r).length===4&&r.play_checkout===play&&r.plan_sha256===plan&&
+   r.paa_checkout===paa&&r.decision?.id,'unbound decision');
+  const d=r.decision;
+  assert.ok(!receipts.has(d.id)&&d.criteria&&d.semantic_status==='REVIEW','duplicate or invalid decision');
+  receipts.set(d.id,d);
+ }
+ assert.equal(simulacro.length,quota.total,'incomplete roster');
+ assert.equal(new Set(simulacro.map(q=>q.id)).size,quota.total,'duplicate ID');
+ const decisions=simulacro.map(q=>{
+  if(receipts.has(q.id)){
+   const d=receipts.get(q.id);
+   receipts.delete(q.id);
+   assert.equal(d.reviewed_content_hash,digest(q),'current content drift');
+   assert.equal(d.dossier_sha256,digest(d.criteria),'criteria drift');
+   return d;
+  }
+  const link=kind=>{
+   const matches=repaso.filter(t=>t.kind===kind&&t.objective_ids.includes(q.objective));
+   assert.equal(matches.length,1,'unresolved Repaso link');
+   return matches[0].id;
+  };
+  return {id:q.id,level:q.level,objective:q.objective,family:q.familyId,bank_role:'simulacro',
+   semantic_status:'REVIEW',lesson:link('GUIDED'),transfer:link('TRANSFER'),
+   reviewed_content_hash:digest(q),criteria:{},dossier_sha256:digest({})};
+ });
+ assert.equal(receipts.size,0,'foreign decision');
+ return {repository:'c2melendez/academia-paa-phuma',scope:'MATEMATICAS-01-PROPORCIONES',
+  authority:'PRIVATE_CANDIDATE_PREVIEW_ONLY',adm_version:'2.2',criteria_revision:'7.11',
+  activation:false,new_pass:0,full_exam_enabled:false,play_checkout:play,plan_sha256:plan,simulacro,decisions};
+}
