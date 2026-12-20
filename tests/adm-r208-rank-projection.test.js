@@ -95,8 +95,21 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
   for(const k of row.pending)pending[k]=(pending[k]??0)+1;
  }
  assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
- assert.deepEqual(pending,{C:10,G:10,H:60});
- assert.equal(queue.adm_operational.admission_candidates,90);
+ assert.deepEqual(pending,{C:10,G:10,H:50});
+ assert.equal(queue.adm_operational.admission_candidates,100);
+ const equivalent=bank.filter(q=>q.familyId==='r208-equivalencia');
+ assert.equal(equivalent.length,10);
+ for(const q of equivalent){
+  const row=dossiers.records.find(r=>r.id===q.id);
+  assert.match(row.criteria.H.reason,/p. 54, pregunta 26/);
+  assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');
+  const check=(delta,objective='FR-01')=>reviewShortForm({...q,...delta},{objective});
+  assert.throws(()=>check({},'FR-02'));
+  for(const delta of [{level:'avanzado'},{familyId:'r208-comparacion'},
+   {correct:(q.correct+1)%4},{options:q.options.with((q.correct+1)%4,q.options[q.correct])},
+   {prompt:q.prompt.replace(/= .+?\./,'= ?/0.')}])assert.throws(()=>check(delta));
+  assert.equal(check({prompt:'Otra tarea'}),null);
+ }
  const priors=studyProjection(projectFractionRankReview);
  const changes=bank.filter((q,i)=>digest(q)!==digest(priors[i]));
  assert.equal(changes.length,26);
