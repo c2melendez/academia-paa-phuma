@@ -14,3 +14,64 @@ export function decideNativeDossier(d,{identityHold=false,staleCriteria=[]}={}){
  }
  return historicalDecision(view,{identityHold,staleCriteria});
 }
+
+// Owner decision 2026-12-20. For Proporciones only, assess current private
+// candidates on their own evidence. Never import a historical PASS or key.
+import assert from 'node:assert/strict';
+import {digest} from './incremental-index.mjs';
+export function assessCurrentProportions(payload,repaso,quota,playSha,planHash,signals=[]){
+ const {simulacro,decisions}=payload;
+ assert.equal(payload.scope,'MATEMATICAS-01-PROPORCIONES');
+ assert.equal(payload.repository,'c2melendez/academia-paa-phuma');
+ assert.equal(payload.authority,'PRIVATE_CANDIDATE_PREVIEW_ONLY');
+ assert.equal(payload.full_exam_enabled,false);
+ assert.equal(payload.new_pass,0);
+ assert.equal(payload.activation,false);
+ assert.equal(payload.adm_version,'2.2');
+ assert.equal(payload.criteria_revision,'7.11');
+ assert.match(playSha,/^[a-f0-9]{40}$/);
+ assert.match(planHash,/^[a-f0-9]{64}$/);
+ assert.equal(payload.play_checkout,playSha,'foreign Play checkout');
+ assert.equal(payload.plan_sha256,planHash,'stale plan');
+ assert.equal(quota.total,3*quota.per_level);
+ assert.equal(simulacro.length,quota.total);
+ assert.equal(decisions.length,simulacro.length);
+ const byId=new Map(decisions.map(d=>[d.id,d]));
+ const objectives=new Set(repaso.filter(t=>t.kind==='GUIDED').flatMap(t=>t.objective_ids));
+ assert.equal(objectives.size,7,'Repaso scope');
+ const held=new Set(signals.map(s=>s.left));
+ for(const s of signals)held.add(s.right);
+ const ids=new Set();
+ const rows=simulacro.map(q=>{
+  assert.ok(typeof q.id==='string'&&q.id.trim()&&!ids.has(q.id),'duplicate or missing ID');
+  ids.add(q.id);
+  assert.ok(q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Proporciones'&&
+   q.bankRole==='simulacro'&&q.candidateOnly===true&&q.reviewStatus==='REVIEW'&&q.semantic_status==='REVIEW','wrong scope');
+  const d=byId.get(q.id);
+  assert.ok(d&&d.level===q.level&&d.objective===q.objective&&d.family===q.familyId&&d.family?.trim(),'identity mismatch');
+  assert.ok(d.semantic_status==='REVIEW'&&d.bank_role==='simulacro','not a current review');
+  assert.equal(d.reviewed_content_hash,digest(q),'current content drift');
+  assert.equal(d.dossier_sha256,digest(d.criteria),'criteria drift');
+  assert.ok(q.options.length===4&&q.options.every(s=>typeof s==='string'&&s.trim())&&
+   new Set(q.options.map(s=>s.normalize('NFKC').trim())).size===4,'four distinct choices');
+  assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4,'invalid choice');
+  assert.ok(q.prompt.trim()&&q.explanation.trim()&&q.options.every((_,i)=>i===q.correct||q.optionExplanations?.[i]?.trim()),'feedback');
+  for(const [kind,id] of [['GUIDED',d.lesson],['TRANSFER',d.transfer]]){
+   assert.equal(repaso.filter(t=>t.kind===kind&&t.id===id&&t.objective_ids.includes(q.objective)).length,1,'Repaso link');
+  }
+  const staleCriteria=[];
+  if(d.pc!=='VERIFIED'||!d.criteria.A?.reason?.includes(d.lesson))staleCriteria.push('A');
+  if(d.oracle?.stimulus_sha256!==digest(q.prompt)||d.oracle?.result!==q.options[q.correct]||
+   d.oracle?.source!=='VISIBLE_STIMULUS'||!d.oracle?.method?.trim())staleCriteria.push('B');
+  if(d.pf!=='VERIFIED'||d.browser_status!=='VERIFIED')staleCriteria.push('H');
+  const decision=decideNativeDossier(d,{identityHold:held.has(q.id),staleCriteria});
+  return {id:q.id,level:q.level,objective:q.objective,lesson:d.lesson,transfer:d.transfer,
+   reviewed_content_hash:d.reviewed_content_hash,dossier_sha256:d.dossier_sha256,...decision};
+ });
+ for(const level of ['basico','intermedio','avanzado']){
+  const group=rows.filter(r=>r.level===level);
+  assert.equal(group.length,quota.per_level,'level quota');
+  assert.deepEqual(new Set(group.map(r=>r.objective)),objectives,'reverse Repaso coverage');
+ }
+ return {authority:'CURRENT_ADM_REVIEW_NO_PASS',rows,new_pass:0,activation:false,full_exam_enabled:false};
+}
