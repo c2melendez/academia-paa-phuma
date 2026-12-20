@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fractionsR208Candidates as base} from '../../data/fractionsR208Candidates.js';
-import {projectFractionRankReview,projectFractionBoundReview} from '../../scripts/audit-adm-arithmetic-study-browser.mjs';
+import {projectFractionRankReview} from '../../scripts/audit-adm-arithmetic-study-browser.mjs';
 import {checkFraction,inspectFractionRankCausal} from './fractions-r208-oracle.mjs';
 import {inspectFractionCausal} from './fractions-r215-causal.mjs';
 import {inspectRankClarity,inspectRankDistractors} from './adm-arithmetic-rank-cd.mjs';
@@ -15,7 +15,23 @@ import {simBatches} from './production-batches.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const evidence=name=>JSON.parse(read('qa/certification/evidence/ADM-'+name+'.json'));
 const comparison='r208-comparacion';
-export function studyProjection(project=projectFractionBoundReview){
+// Keep the original provider byte-identical for historical E/G/H/PC-PF.
+// Apply only the observed distractor deltas, never the keyed response.
+export function studyProjection(project){
+ const {bounds}=evidence('R208-FV1-fractions-visible-form-successors').recovery;
+ assert.deepEqual(Object.keys(bounds.patches).sort(),bounds.records.map(x=>x.id).sort());
+ const overlay=family=>projectFractionRankReview(family).map(q=>{
+  const changes=bounds.patches[q.id];
+  if(!changes)return q;
+  const next=structuredClone(q);
+  for(const [i,value,reason] of changes){
+   assert.ok(Number.isInteger(i)&&i>=0&&i<4&&i!==q.correct&&reason);
+   next.options[i]=value;
+   next.optionExplanations[i]=reason+' '+q.explanation;
+  }
+  return next;
+ });
+ project??=overlay;
  return [...new Set(base.map(q=>q.familyId))].flatMap(f=>f===comparison?
   base.filter(q=>q.familyId===f):project(f));
 }
