@@ -103,6 +103,11 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
      actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
+  // R208 updates only the candidate rows of the teacher bundle, after both
+  // selector files are written. Preserve the historical observation only.
+  if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='a1bb53f360999074767fb8899ea4a5fdc3871f37'&&
+     gitBlob(read('qa/certification/fractions-r208-teacher.mjs'))==='c209d6c0349d8e10241a15c9a387f4a7afb02e13'&&
+     gitBlob(Buffer.from(read(path).toString().replace("bundle.rows=(await import('../qa/certification/fractions-r208-teacher.mjs')).projectReviewedFractions(bundle).rows;\n",'')))===expected)continue;
   assert.equal(actual,expected,'Study E1 impacted dependency '+path);
  }
  assert.deepEqual(p.cohort,{"historical":150,"retained":147,"successors":3,"per_level":50,"prior_selector_digest":"34319ee79702bea9ce63f5f9141f68b5346c949e23cb8c68b67557b942d7a8b6","current_selector_digest":"7f1bfa7d68699430f19f78bbe5d65f0858eb7290556eb9cb257df3da033d0c6b","legacy_digest":"b3d896fc8bf9efd22538107b3d99b823b3c07f4afdd1360f1bc9fd0bfac325b5","exclusive_digest":"ce2dbf924bd04007f0fd164b52642cae47c2b43b67798f261db1f459c5f20dd4","unchanged_legacy_and_exclusive_ids":1331,"exclusive_admissions":42},'Study E1 cohort observation');

@@ -24,6 +24,7 @@ writeFileSync(data,before+'\nexport const PROPORTIONS_STUDY='+JSON.stringify(stu
 writeFileSync(bank,sources.bank);
 writeFileSync(ui,sources.ui);
 const bundle={...prepareArithmeticTeacherBundle(study),checkout,access:'PUBLIC_TEMPORARY_TEACHER_REVIEW'};
+bundle.rows=(await import('../qa/certification/fractions-r208-teacher.mjs')).projectReviewedFractions(bundle).rows;
 validateTeacherBundle(bundle);
 assert.equal(bundle.rows.length,792);
 const out='dist/revision-docente-publica.json';

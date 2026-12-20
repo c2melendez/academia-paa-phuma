@@ -110,3 +110,34 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
  assert.throws(()=>recoverFractions(bank.slice(1)));
  console.log('ADM_R208_M2',JSON.stringify({ids:queue.unique_ids,pending,paths:1200,new_pass:0}));
 });
+
+import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
+import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
+import {readFileSync as readEvidence} from 'node:fs';
+test('R208 M2 updates only the 29 reviewed hashes on the teacher surface, never the exam',()=>{
+ const original=prepareArithmeticTeacherBundle(),before=digest(original);
+ const output=projectReviewedFractions(original);
+ assert.equal(digest(original),before);
+ const bank=new Map(studyProjection().map(q=>[q.id,q]));
+ const updates=output.rows.filter((r,i)=>r!==original.rows[i]);
+ assert.equal(updates.length,29);
+ for(const r of updates){
+  const q=bank.get(r.id);
+  assert.deepEqual([r.subtopic,r.role,r.level,r.hash,r.candidate_only,r.review_status],
+    ['Fracciones','estudio','avanzado',digest(q),true,'REVIEW_DOCENTE']);
+  assert.deepEqual([r.options,r.correct,r.optionExplanations],[q.options,q.correct,q.optionExplanations]);
+ }
+ const bad=structuredClone(original);
+ const target=bad.rows.find(q=>q.id===updates[0].id);
+ target.hash='0'.repeat(64);
+ assert.throws(()=>projectReviewedFractions(bad));
+ target.id='unexpected-id';
+ assert.throws(()=>projectReviewedFractions(bad),/missing reviewed IDs/);
+ for(const change of [a=>a.records.pop(),a=>a.records.push(a.records[0]),a=>a.records[0].oracle_status='REVIEW',a=>a.records[0].dossier_sha256='0'.repeat(64)]){
+  assert.throws(()=>projectReviewedFractions(original,p=>{
+   const raw=readEvidence(new URL('../'+p,import.meta.url));
+   if(!p.includes('FRACCIONES-estudio'))return raw;
+   const a=JSON.parse(raw);change(a);return JSON.stringify(a);
+  }));
+ }
+});
