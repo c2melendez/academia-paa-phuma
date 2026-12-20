@@ -57,11 +57,18 @@ export function checkFraction(q){
   if(new Set(q.options).size!==4)throw Error('equivalent options');
   // Solo la clave puede ser una afirmación verdadera; toda afirmación debe
   // referirse a los términos literales del enunciado.
-  for(const [i,t] of q.options.entries()){
+  const decisions=new Set();
+  for(const t of q.options){
    const c=rel.claim(t);
    if(c){
     if(new Set([c[0],c[1]]).size!==2||![c[0],c[1]].every(v=>v===rel.s1||v===rel.s2))throw Error('relation outside stimulus');
     if((rel.sign(c[0],c[1])===c[2])!==(t===rel.key))throw Error('second true claim');
+    // Normalize direction: a < b and b > a are the same decision.
+    const decision=c[0]===rel.s1?c[2]:-c[2];
+    if(decisions.has(decision))throw Error('equivalent options');
+    decisions.add(decision);
+   }else if(t!=='No se puede saber sin conocer el tamaño del entero'){
+    throw Error('unsupported relation claim');
    }
   }
   const i=q.options.indexOf(rel.key);if(i<0||q.correct!==i)throw Error('incorrect key');

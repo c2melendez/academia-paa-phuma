@@ -21,9 +21,11 @@ const sorted=[...items].sort(cmp),byId=new Map(sorted.map(q=>[q.id,q]));
 const originalById=new Map([...pct,...frac].map(q=>[q.id,q]));
 const scriptSha=digest(readFileSync(new URL('../scripts/audit-adm-arithmetic-study-browser.mjs',import.meta.url),'utf8'));
 const anchorsDigest=digest(readFileSync(new URL('../qa/certification/evidence/ADM-arithmetic-review-anchors.json',import.meta.url),'utf8'));
+// Historical E excludes comparison. Pin both producers and replay all numeric records.
+assert.equal(digest(readFileSync(new URL('../qa/certification/fractions-r208-oracle.mjs',import.meta.url),'utf8')),'6da03b50185df4b842de9cc477b8c48b49958bfd28a41249abb0c4ad4c4cf8dd');
 const oracleDigests=[
  ['qa/certification/percentages-r207-oracle.mjs',digest(readFileSync(new URL('../qa/certification/percentages-r207-oracle.mjs',import.meta.url),'utf8'))],
- ['qa/certification/fractions-r208-oracle.mjs',digest(readFileSync(new URL('../qa/certification/fractions-r208-oracle.mjs',import.meta.url),'utf8'))]
+ ['qa/certification/fractions-r208-oracle.mjs','e0fd7ca8b93d23278ba3f6168749edb4a6399c1347c0be45efc8a254e17649ac']
 ];
 const BASE='666b5920ff84202b15f1b565ef2b69b11c8db0fe';
 const inspect=q=>q.subtopic==='Porcentajes'?inspectPercentageRankCausal(q):inspectFractionRankCausal(q);

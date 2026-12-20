@@ -7,6 +7,7 @@ import {proportionsR169Candidates as candidates} from '../data/proportionsR169Ca
 import {activateReviewedR128,readActivation} from '../qa/certification/r128-admission.mjs';
 import {candidateBank} from './phuma-pair-preventive-screen.mjs';
 import {projectR116} from '../data/disciplinaryR116Successors.js';
+import {assertBilateralInventory} from './adm-bilateral-inventory.mjs';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 // Independent reconstruction of the stated error routes, from visible quantities only.
@@ -50,7 +51,7 @@ function compare(a,bank){
 export function audit(play){
  assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');assert.equal(play.checkout,'6d3826ea9ba9ed46b9960684a5da943b47bd14ba');assert.equal(play.scope,'Proporciones');assert.equal(play.records.length,450);
  const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];
- assert.equal(live.length,1139);
+ assertBilateralInventory(live,150);
  const refs=[...live,...candidateBank(),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116'),...candidates].map(q=>({id:q.id,fields:fields(q)}));
  const records=candidates.map(q=>{
   const {value,wrong}=reconstruct(q.prompt);

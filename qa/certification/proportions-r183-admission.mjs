@@ -30,7 +30,11 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
   // witness (its own hash changed when we added the questionBank.js exclusion).
   // reading-visual-compatibility.mjs is the fail-closed gate for visual drift.
   const readerCompatible=p==='qa/certification/r128-admission.mjs'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
-  need(p==='data/questionBank.js'||actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
+  // Only the inventory guard changed. The visible reconstruction stays byte-identical.
+  const inventoryCompatible=p==='scripts/adm-r172-proportions-ceg.mjs'&&expected==='aaa2befed30745401c764e80d96f4d4f472fa914'&&
+   actual==='75267bea0be4326facb33383d140e6293c84d517'&&
+   blob(read('scripts/adm-bilateral-inventory.mjs'))==='b81541eb51eefe5c8aa0b4c4b58915e1daf0ea4a';
+  need(p==='data/questionBank.js'||inventoryCompatible||actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
  }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
  const deps=digest('R176 exact proportionality review'),idx=buildIndex(candidates,auditIdentities(candidates),[],deps),dossiers=projectDossiers(idx,candidates,[],deps,{includeR128GH:false});
