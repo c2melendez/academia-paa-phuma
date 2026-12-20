@@ -24,3 +24,13 @@ test('R191 retains only the exact historical build after excluding Cell candidat
  assert.equal(reconcileProportionsPublication(b).semantic_pass,150);
  assert.throws(()=>reconcileProportionsPublication(b,{read:p=>p==='scripts/build.mjs'?Buffer.concat([actual,Buffer.from('\n// unrelated drift')]):readFileSync(p)}),/stale publication dependency scripts\/build\.mjs/);
 });
+
+test('Proporciones rejects shared bank drift including the added Study import',()=>{
+ for(const changed of ['data/questionBank.js','data/ideaPrincipalStudyBank.js','qa/certification/r128-admission.mjs']){
+  const read=path=>path===changed?Buffer.from('unexpected change'):readFileSync(path);
+  assert.throws(()=>prepareProportions({read}),/stale dependency/);
+ }
+ const prior=receipt();
+ prior.git_blob_dependencies['data/questionBank.js']='0'.repeat(40);
+ assert.throws(()=>reconcileProportionsPublication(bank(),{receipt:prior}),/stale publication dependency/);
+});

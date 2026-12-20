@@ -75,6 +75,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {digest} from './incremental-index.mjs';
 import {decideNativeDossier} from './native-dossier-gate-current.mjs';
+import {matchesProportionsBank} from './proportions-r183-admission.mjs';
 import {stimulusKey} from '../../src/certification/identity.js';
 export const proportionsStudyE1Path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-publication-e1.json';
 const studyScope='MATEMATICAS-01-PROPORCIONES';
@@ -93,15 +94,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  assert.deepEqual(p.source,{"private_adjudication_sha256":"5503cf3fff32c64736aba45d7f74a4876a7679c8df2c02bb38f8a4b3c3ffeb11","private_projection_sha256":"930b0504d26928729367f7594c9485a54db7d9bbeb136b9a4e20af6d96a627e6","prior_checkout":"f914010272954755e327a6ee2b86eb7e88b679c3","prior_artifact":16834449518,"prior_artifact_sha256":"c66050f8cef4c18b3944b86f9a0944d5e53a2e1912c382f64bcf1d74d90182e0"},'Study E1 source provenance');
  assert.equal(p.source.private_adjudication_sha256,a.source.private_adjudication.sha256);
  assert.equal(p.source.private_projection_sha256,a.source.private_projection.sha256);
- const filteredPins=Object.fromEntries(Object.entries(p.git_blob_dependencies).filter(([k])=>k!=='data/questionBank.js'));
- const filteredExpected=Object.fromEntries(Object.entries(nativeStudyPins).filter(([k])=>k!=='data/questionBank.js'));
- assert.deepEqual(filteredPins,filteredExpected);
+ assert.deepEqual(p.git_blob_dependencies,nativeStudyPins);
  // #309 only changes how the upstream test obligation is verified.
  // The Study projection, marker and deploy steps remain byte-identical.
  // This preserves the old observation only, never proof of a new deploy.
  for(const [path,expected] of Object.entries(nativeStudyPins)){
-  if(path==='data/questionBank.js')continue;
   const actual=gitBlob(read(path));
+  if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
      actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
   assert.equal(actual,expected,'Study E1 impacted dependency '+path);
@@ -153,4 +152,61 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  }
  assert.equal(replaced.size,3);assert.equal(admissions.length,3);
  return {schema:1,authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',repository:p.repository,scope:studyScope,checkout:p.checkout,inventory:150,semantic_pass:150,retained:147,successor_semantic_pass:3,retired_from_study_only:[...replaced].sort(),records:rows,admissions,publication:p.pages,exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
+}
+
+// A successor can share an ID with an adjudicated original. Only the exact
+// reviewed bytes can consume its private evidence, never the ID alone.
+export function checkReservedProjection(q,record){
+ const {candidateOnly,reviewStatus,semantic_status,...live}=q;
+ assert.ok(candidateOnly===true&&reviewStatus==='REVIEW'&&semantic_status==='REVIEW','reserved status');
+ assert.ok(record.bank_role==='simulacro'&&q.bankRole===record.bank_role&&q.level===record.level&&q.id===record.id,'reserved identity');
+ assert.equal(digest(q),record.reviewed_content_hash,'reserved reviewed hash');
+ assert.equal(digest(live),record.proposed_live_content_hash,'reserved projection hash');
+ return live;
+}
+
+export function recoverProportionsExam(simulacro,repaso,readPrivate){
+ const a=readNativeAdmissionSegment(studyScope,'simulacro');
+ assert.ok(a.publication_pending===true&&a.publication===null&&a.activation===false&&a.full_exam_enabled===false&&a.new_pass===0,'reserved segment status');
+ const readProof=pin=>{
+  const bytes=readPrivate(pin.filename);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),pin.sha256,'private evidence drift');
+  return JSON.parse(bytes);
+ };
+ const adjudication=readProof(a.source.private_adjudication);
+ const projection=readProof(a.source.private_projection);
+ assert.equal(adjudication.criteria_revision,a.criteria_revision);
+ const decisions=new Map(adjudication.decisions.map(d=>[d.id,d]));
+ const projections=new Map(projection.records.map(d=>[d.id,d]));
+ const quota=JSON.parse(defaultRead('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json')).areas
+  .find(x=>x.id==='matematicas').subtopics.find(x=>x.topic==='Aritmética'&&x.subtopic==='Proporciones');
+ assert.equal(a.records.length,quota.total);
+ assert.equal(simulacro.length,quota.total);
+ const rows=simulacro.map((q,i)=>{
+  const r=a.records[i],d=decisions.get(q.id),p=projections.get(q.id);
+  checkReservedProjection(q,r);
+  assert.ok(d&&p&&d.reviewed_content_hash===r.reviewed_content_hash&&p.reviewed_content_hash===r.reviewed_content_hash&&
+   p.proposed_live_content_hash===r.proposed_live_content_hash&&p.level===q.level&&p.role===q.bankRole,'projection lineage');
+  assert.ok(d.level===q.level&&d.bank_role===q.bankRole&&d.objective===q.objective&&
+   d.decision===r.decision&&r.decision==='ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION'&&
+   d.semantic_status==='REVIEW'&&r.semantic_status==='REVIEW'&&d.oracle_status==='VERIFIED','adjudication lineage');
+  assert.equal(digest(d.criteria),d.dossier_sha256,'private rubric digest');
+  assert.equal([...'ABCDEFGH'].map(k=>d.criteria[k].score).join(''),r.criteria_scores,'private scores');
+  assert.equal(decideNativeDossier(d).decision,'SUBMIT_NATIVE_ADJUDICATION','private rubric');
+  for(const [kind,id] of [['GUIDED',d.lesson],['TRANSFER',d.transfer]]){
+   const links=repaso.filter(t=>t.kind===kind&&t.id===id&&t.objective_ids.includes(q.objective));
+   assert.equal(links.length,1,'reserved Repaso link');
+  }
+  return {id:q.id,level:q.level,objective:q.objective,lesson:d.lesson,transfer:d.transfer,
+   reviewed_content_hash:r.reviewed_content_hash,proposed_live_content_hash:r.proposed_live_content_hash,
+   dossier_sha256:d.dossier_sha256,semantic_status:'REVIEW'};
+ });
+ const objectives=new Set(repaso.filter(t=>t.kind==='GUIDED').flatMap(t=>t.objective_ids));
+ assert.equal(objectives.size,7,'Repaso scope');
+ for(const level of ['basico','intermedio','avanzado']){
+  const items=rows.filter(r=>r.level===level);
+  assert.equal(items.length,quota.per_level);
+  assert.deepEqual(new Set(items.map(r=>r.objective)),objectives,'reverse Repaso coverage');
+ }
+ return {authority:'EXACT_PRIVATE_RECOVERY_NO_PASS',rows,new_pass:0,activation:false,full_exam_enabled:false};
 }

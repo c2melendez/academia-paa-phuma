@@ -22,6 +22,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
  options:{
   export:{type:'boolean'},
   compare:{type:'boolean'},
+  'recover-originals':{type:'string'}, // private evidence directory, never copied into dist
   'exam-only':{type:'boolean'},
   'review-games':{type:'boolean'},
   'play-dir':{type:'string'},
@@ -40,6 +41,8 @@ assert.ok(!reviewGames||(values.compare&&values['play-dir']),'review requires --
 // After PR-07 admission the private projection contains only the reserved exam.
 const examOnly=values['exam-only'];
 assert.ok(!examOnly||(reviewGames&&reservedCandidatePath),'--exam-only requires --review-games and private input');
+const recoveryDir=values['recover-originals'];
+if(recoveryDir!==undefined)assert.ok(examOnly&&recoveryDir.trim(),'--recover-originals requires --exam-only and private directory');
 const gameFields=q=>[q.prompt,...(q.mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):q.mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])];
 async function playProjection(){
  const playDir=resolve(values['play-dir']??'.');
@@ -210,7 +213,7 @@ if(values.export){
    comparisons:observations.reduce((n,row)=>n+row.compared,0),new_pass:0};
  }
  // Optional private candidate input. Only fingerprints and IDs go into the report.
- let candidateCheck;
+ let candidateCheck,recovery;
  if(reservedCandidatePath){
   const inputBytes=readFileSync(reservedCandidatePath);
   const payload=JSON.parse(inputBytes);
@@ -229,6 +232,10 @@ if(values.export){
    assert.equal(payload.source_segment_sha256,sha(bytes),'segment drift');
    const {records}=JSON.parse(bytes);
    assert.equal(records.length,quota.total);
+   if(recoveryDir){
+    const {recoverProportionsExam}=await import('../qa/certification/native-admission-segment-current.mjs');
+    recovery=recoverProportionsExam(simulacro,repaso,name=>readFileSync(resolve(recoveryDir,name)));
+   }
    assert.deepEqual(simulacro.map(q=>[q.id,q.level]),records.map(q=>[q.id,q.level]),'reserved lineage');
   }
   assert.equal(simulacro.length,quota.total);
@@ -259,7 +266,7 @@ if(values.export){
    authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
    input_sha256:sha(inputBytes),
    ...(examOnly?{scope:'SIMULACRO_ONLY',source_segment_sha256:payload.source_segment_sha256,
-    peers:comparisonPeers.length}:{}),
+    recovery:recovery??null,peers:comparisonPeers.length}:{}),
    study_pr07:estudio.length,
    simulacro:simulacro.length,
    external_comparisons:liveComparison.comparisons,

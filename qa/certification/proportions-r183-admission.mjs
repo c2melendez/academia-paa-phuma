@@ -23,14 +23,8 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
  need(Object.keys(evidence.git_blob_dependencies).sort().join('|')===required.slice().sort().join('|'),'dependency coverage');
  for(const p of required){
   const expected=evidence.git_blob_dependencies[p],actual=blob(read(p));
-  // questionBank.js is a living document (study questions); the certified
-  // Proportions cohort lives in proportionsR169Candidates.js, so additions do
-  // not invalidate R183.
-  // r128-admission.mjs is checked only through the visual-compatibility
-  // witness (its own hash changed when we added the questionBank.js exclusion).
-  // reading-visual-compatibility.mjs is the fail-closed gate for visual drift.
-  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
-  need(p==='data/questionBank.js'||actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
+  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='a1dadeed99e6e2814cc259f0a7d57efaa4491596'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
+  need(p==='data/questionBank.js'?matchesProportionsBank(expected,actual,read):actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
  }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
  const deps=digest('R176 exact proportionality review'),idx=buildIndex(candidates,auditIdentities(candidates),[],deps),dossiers=projectDossiers(idx,candidates,[],deps,{includeR128GH:false});
@@ -58,4 +52,12 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
   const m=measureFiveSessions(pool,(b,h)=>assembleFreshStudy(b,scope,h,rng));need(m.complete&&m.distinct===50,'five session selection '+level);
  }
  return {authority:'NATIVE_ACTIVATION_PROPOSAL_NO_PASS',repository:evidence.repository,scope:evidence.scope,criteria_revision:'7.10',records,new_pass:0,publication_required:true};
+}
+
+// The only reviewed change to the shared provider adds the Idea principal
+// import and spread. Pin its transitive data as well as the provider itself.
+export function matchesProportionsBank(expected,actual,read){
+ return expected==='725aa6e5429b142c5920f845e2c9693f44e72039'&&
+  (actual===expected||(actual==='703dad5979e50a27ce271cfee6304a560d1319a1'&&
+   blob(read('data/ideaPrincipalStudyBank.js'))==='a269dbfa93dace43de8792035fcd01c405ffe18c'));
 }
