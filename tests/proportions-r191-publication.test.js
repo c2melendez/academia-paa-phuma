@@ -47,3 +47,8 @@ test('bilateral screens include current additions and reject losses and same-siz
  }
  assert.throws(()=>checkBilateralInventory(full.with(0,full[1]),true),/duplicate/);
 });
+
+test('the R184 browser cohort still rejects unreviewed changes to the runner',()=>{
+ const read=path=>path==='scripts/audit-adm-r184-published-browser.mjs'?Buffer.concat([readFileSync(path),Buffer.from('// drift')]):readFileSync(path);
+ assert.throws(()=>reconcileProportionsPublication(bank(),{read}),/stale publication dependency/);
+});

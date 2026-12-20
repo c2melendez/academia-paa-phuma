@@ -1,3 +1,4 @@
+import {checkBilateralInventory} from './adm-r172-proportions-ceg.mjs';
 // Reuse the full browser cohort against exact production dist (not a synthetic bank).
 import {cpSync,mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -37,7 +38,7 @@ try{
  await Promise.all([worker(),worker()]);const all=results.sort((a,b)=>a.id.localeCompare(b.id));
  const {BANK,validateBank,nextStudy}=await import('../dist/data/questionBank.js');
  const {digest}=await import('../qa/certification/incremental-index.mjs');
- assert.deepEqual(validateBank(),[]);assert.equal(BANK.length,1289);assert.equal(new Set(BANK.map(q=>q.id)).size,BANK.length);
+ assert.deepEqual(validateBank(),[]);checkBilateralInventory(BANK,true);assert.equal(new Set(BANK.map(q=>q.id)).size,BANK.length);
  const byId=new Map(BANK.map(q=>[q.id,q]));for(const r of rows){const q=byId.get(r.id);assert.ok(q&&!q.candidateOnly&&!q.reviewStatus);assert.equal(digest(q),r.live_content_hash);}
  for(const r of all){const q=byId.get(r.id);assert.equal(r.content_hash,createHash('sha256').update(JSON.stringify(q)).digest('hex'));assert.equal(r.study_paths,4);assert.equal(r.exam_review_paths,4);}
  for(const level of levels){const history=[],sessions=[];for(let i=0;i<5;i++){const batch=[];for(let j=0;j<10;j++){const p=nextStudy({area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level,history});assert.ok(p.question&&!p.recycled);history.push(p.question.id);batch.push(p.question);}assert.equal(new Set(batch.map(q=>q.familyId)).size,5);for(const q of batch)assert.equal(batch.filter(x=>x.familyId===q.familyId).length,2);sessions.push(batch.map(q=>q.id));}assert.equal(new Set(history).size,50);assert.equal(nextStudy({area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',level,history}).exhausted,true);console.log('ADM_R184_STUDY '+JSON.stringify({level,forms:sessions.length,distinct:history.length,recycles:0}));}
