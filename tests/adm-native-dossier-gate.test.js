@@ -174,3 +174,44 @@ test('Proporciones ties the reviewed original and its projection to separate has
  assert.throws(()=>checkReservedProjection(original,{...record,proposed_live_content_hash:record.reviewed_content_hash}),/projection hash/);
  assert.throws(()=>recoverProportionsExam([],[],()=>Buffer.from('{}')),/private evidence drift/);
 });
+
+import {assessCurrentProportions} from '../qa/certification/native-dossier-gate-current.mjs';
+test('ADM 2.2 Proporciones reviews current items independently of archived files and never activates them',()=>{
+ const play='b'.repeat(40),plan='c'.repeat(64),repaso=[];
+ for(let i=1;i<=7;i++)for(const kind of ['GUIDED','TRANSFER'])
+  repaso.push({kind,id:kind+i,objective_ids:['PR-0'+i]});
+ const data={repository:'c2melendez/academia-paa-phuma',scope:'MATEMATICAS-01-PROPORCIONES',
+  authority:'PRIVATE_CANDIDATE_PREVIEW_ONLY',adm_version:'2.2',criteria_revision:'7.11',
+  activation:false,new_pass:0,full_exam_enabled:false,play_checkout:play,plan_sha256:plan,simulacro:[],decisions:[]};
+ for(const level of ['basico','intermedio','avanzado'])for(let j=0;j<8;j++){
+  const n=j%7+1,id='fixture-'+level+j,objective='PR-0'+n;
+  const q={id,level,objective,area:'matematicas',topic:'Aritmética',subtopic:'Proporciones',familyId:'fixture',
+   bankRole:'simulacro',candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW',
+   prompt:'test '+id,options:['1','2','3','4'],correct:1,explanation:'test',optionExplanations:['a','b','c','d']};
+  const criteria=rubric();criteria.A.reason='GUIDED'+n;criteria.B.oracle_status='VERIFIED';
+  data.simulacro.push(q);
+  data.decisions.push({id,level,objective,lesson:'GUIDED'+n,transfer:'TRANSFER'+n,family:q.familyId,
+   bank_role:'simulacro',semantic_status:'REVIEW',reviewed_content_hash:reservedDigest(q),criteria,dossier_sha256:reservedDigest(criteria),
+   pc:'VERIFIED',pf:'VERIFIED',browser_status:'VERIFIED',
+   oracle:{source:'VISIBLE_STIMULUS',stimulus_sha256:reservedDigest(q.prompt),method:'fixture',result:'2'}});
+ }
+ const run=(d,signals=[])=>assessCurrentProportions(d,repaso,{total:24,per_level:8},play,plan,signals);
+ const ok=run(data);
+ assert.equal(ok.rows.length,24);
+ assert.ok(ok.rows.every(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION'&&r.semantic_status==='REVIEW'&&r.new_pass===0));
+ assert.equal(ok.activation,false);assert.equal(ok.full_exam_enabled,false);
+ for(const change of [d=>d.simulacro.pop(),d=>d.simulacro[0].correct=0,d=>d.simulacro[0].prompt='changed',
+  d=>d.simulacro[1]=d.simulacro[0],d=>d.decisions[0].transfer='TRANSFER2',d=>d.decisions[0].criteria.F.score=2,
+  d=>d.activation=true,d=>d.plan_sha256='other',d=>d.play_checkout='other',d=>d.scope='other']){
+  const bad=structuredClone(data);change(bad);assert.throws(()=>run(bad));
+ }
+ const partial=structuredClone(data);
+ partial.decisions[0].oracle.result='4';
+ partial.decisions[1].browser_status='PENDING';
+ partial.decisions[2].pc='PENDING';
+ partial.decisions[3].pf='PENDING';
+ const out=run(partial,[{left:data.simulacro[4].id,right:'peer'}]);
+ assert.deepEqual(out.rows.slice(0,4).map(r=>r.pending),[['B'],['H'],['A'],['H']]);
+ assert.equal(out.rows[4].decision,'ADJUDICATE_IDENTITY_SIGNAL');
+ assert.equal(out.rows[5].decision,'SUBMIT_NATIVE_ADJUDICATION');
+});

@@ -22,6 +22,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
  options:{
   export:{type:'boolean'},
   compare:{type:'boolean'},
+  'adm-current':{type:'boolean'}, // current ADM 2.2 review, independent of historical recovery
   'recover-originals':{type:'string'}, // private evidence directory, never copied into dist
   'exam-only':{type:'boolean'},
   'price-repairs':{type:'boolean'}, // extend the fifteen R244 witnesses to all 450 QA successors
@@ -44,6 +45,8 @@ assert.ok(!reviewGames||(values.compare&&values['play-dir']),'review requires --
 const examOnly=values['exam-only'];
 assert.ok(!examOnly||(reviewGames&&reservedCandidatePath),'--exam-only requires --review-games and private input');
 const recoveryDir=values['recover-originals'];
+const currentAdm=values['adm-current'];
+if(currentAdm)assert.ok(examOnly&&values['price-repairs']&&recoveryDir===undefined,'--adm-current requires --exam-only --review-games --price-repairs and no recovery');
 if(recoveryDir!==undefined)assert.ok(examOnly&&recoveryDir.trim(),'--recover-originals requires --exam-only and private directory');
 const gameFields=q=>[q.prompt,...(q.mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):q.mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])];
 async function playProjection(){
@@ -258,17 +261,19 @@ if(values.export){
    assert.equal(payload.authority,'PRIVATE_CANDIDATE_PREVIEW_ONLY');
    assert.equal(payload.full_exam_enabled,false);
    assert.equal(payload.new_pass,0);
-   const path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-simulacro-native-admissions.json';
-   const bytes=readFileSync(path);
-   assert.equal(payload.source_segment,path);
-   assert.equal(payload.source_segment_sha256,sha(bytes),'segment drift');
-   const {records}=JSON.parse(bytes);
-   assert.equal(records.length,quota.total);
-   if(recoveryDir){
-    const {recoverProportionsExam}=await import('../qa/certification/native-admission-segment-current.mjs');
-    recovery=recoverProportionsExam(simulacro,repaso,name=>readFileSync(resolve(recoveryDir,name)));
+   if(!currentAdm){
+    const path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-simulacro-native-admissions.json';
+    const bytes=readFileSync(path);
+    assert.equal(payload.source_segment,path);
+    assert.equal(payload.source_segment_sha256,sha(bytes),'segment drift');
+    const {records}=JSON.parse(bytes);
+    assert.equal(records.length,quota.total);
+    if(recoveryDir){
+     const {recoverProportionsExam}=await import('../qa/certification/native-admission-segment-current.mjs');
+     recovery=recoverProportionsExam(simulacro,repaso,name=>readFileSync(resolve(recoveryDir,name)));
+    }
+    assert.deepEqual(simulacro.map(q=>[q.id,q.level]),records.map(q=>[q.id,q.level]),'reserved lineage');
    }
-   assert.deepEqual(simulacro.map(q=>[q.id,q.level]),records.map(q=>[q.id,q.level]),'reserved lineage');
   }
   assert.equal(simulacro.length,quota.total);
   assert.equal(estudio.length,examOnly?0:CONTRACT.levels.length);
@@ -294,11 +299,32 @@ if(values.export){
   const existingIds=new Set(comparisonPeers.map(q=>q.id));
   assert.deepEqual(candidates.filter(q=>existingIds.has(q.id)).map(q=>q.id),[],'ID reservado ya existente');
   assert.deepEqual(materialPairs,[],'Coincidencia material de un candidato reservado');
+  let currentReview;
+  if(currentAdm){
+   const {assessCurrentProportions}=await import('../qa/certification/native-dossier-gate-current.mjs');
+   const plan='qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json';
+   const dir=resolve(values['play-dir']);
+   const rdg=JSON.parse(readFileSync(resolve(dir,'qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json'),'utf8'));
+   assert.equal(rdg.status,'RDG_READY');
+   assert.equal(rdg.plan_sha256,exp.dependencies[plan]);
+   assert.equal(rdg.data_sha256,exp.dependencies['src/lib/rdg/proportions-candidate.ts']);
+   assert.equal(checkout(dir),expectedPlay,'Play changed during comparison');
+   const checks=execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs',plan,'--uni'],
+    {cwd:resolve(values['play-dir']),encoding:'utf8'});
+   const result=JSON.parse(checks);
+   assert.equal(result.status,'PASS_STRUCTURAL');
+   assert.equal(result.sha256,exp.dependencies[plan],'plan drift');
+   assert.equal(result.uni?.[0]?.status,'PASS_STRUCTURAL');
+   assert.equal(checkout(dir),expectedPlay,'Play changed during validation');
+   execFileSync('git',['-C',dir,'diff','--quiet','HEAD','--']);
+   currentReview=assessCurrentProportions(payload,repaso,quota,expectedPlay,result.sha256,
+    [...liveComparison.rows.flatMap(r=>r.signals),...internalSignals]);
+  }
   candidateCheck={
    authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',
    input_sha256:sha(inputBytes),
-   ...(examOnly?{scope:'SIMULACRO_ONLY',source_segment_sha256:payload.source_segment_sha256,
-    recovery:recovery??null,peers:comparisonPeers.length}:{}),
+   ...(examOnly?{scope:'SIMULACRO_ONLY',peers:comparisonPeers.length,
+    ...(currentAdm?{current_review:currentReview}:{source_segment_sha256:payload.source_segment_sha256,recovery:recovery??null})}:{}),
    study_pr07:estudio.length,
    simulacro:simulacro.length,
    external_comparisons:liveComparison.comparisons,
