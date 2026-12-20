@@ -30,7 +30,10 @@ export function reconcileProportionsPublication(liveBank,{read=readDefault,recei
  need(Object.keys(receipt.git_blob_dependencies).sort().join('|')===paths.slice().sort().join('|'),'publication dependency coverage');
  for(const path of paths){if(path==='data/questionBank.js')continue;const actual=read(path),expected=receipt.git_blob_dependencies[path];const observed=blob(path==='scripts/build.mjs'?historicalProportionsBuild(actual,expected):actual);
   const readerCompatible=path==='qa/certification/proportions-r183-admission.mjs'&&reviewedVisualScope('R191',receipt,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
-  need(observed===expected||readerCompatible,'stale publication dependency '+path);}
+  // R184 still checks all 150 projections and the original 989 bank identities.
+  const inventoryCompatible=path==='scripts/audit-adm-r184-published-browser.mjs'&&expected==='8a873cc090771db1670a709761e9710d5c8d7dea'&&
+   observed==='fce87c5572ecd6cd611ecc45b71159a3b3f2e904'&&blob(read('scripts/adm-bilateral-inventory.mjs'))==='b81541eb51eefe5c8aa0b4c4b58915e1daf0ea4a';
+  need(observed===expected||inventoryCompatible||readerCompatible,'stale publication dependency '+path);}
  need(receipt.records.length===active.length&&new Set(receipt.records.map(r=>r.id)).size===active.length,'incomplete publication cohort');
  const evidence=new Map(receipt.records.map(r=>[r.id,r]));
  const records=active.map(r=>{const e=evidence.get(r.id);need(e&&e.content_hash===r.browser_hash&&e.study_paths===4&&e.exam_review_paths===4&&JSON.stringify(e.checks)===JSON.stringify(checks)&&e.H_status==='BROWSER_SUBCHECK_EXECUTED'&&r.pending.length===0&&r.oracle_status==='VERIFIED'&&[...'ABCDEFGH'].every(k=>r.criteria[k].status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3),'incomplete published individual evidence '+r.id);

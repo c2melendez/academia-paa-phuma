@@ -78,3 +78,31 @@ test('R208 numérico: proyecciones privadas sin pista de rango en las catorce fa
   assert.equal(forms.distinct,50,level);
  }
 });
+
+import {recoverFractions,studyProjection} from '../qa/certification/fractions-r208-dossiers.mjs';
+test('R208 M2 reconciles rank successors, FV1 and individual causal decisions without activating either bank',()=>{
+ const bank=studyProjection();
+ const {dossiers,queue}=recoverFractions(bank);
+ assert.equal(queue.unique_ids,150);
+ assert.equal(queue.new_pass,0);
+ const pending={};
+ for(const row of dossiers.records){
+  assert.equal(row.content_hash,digest(bank.find(q=>q.id===row.id)));
+  assert.equal(row.criteria.B.oracle_status,'VERIFIED');
+  assert.equal(row.browser_paths_observed,8);
+  assert.equal(row.semantic_status,'REVIEW');
+  assert.ok(row.pending.includes('H'));
+  for(const k of row.pending)pending[k]=(pending[k]??0)+1;
+ }
+ assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
+ assert.deepEqual(pending,{C:25,G:10,H:150});
+ for(const f of ['r208-comparacion','r208-cociente']){
+  const i=bank.findIndex(q=>q.familyId===f);
+  const altered=structuredClone(bank);
+  altered[i].correct=(altered[i].correct+1)%4;
+  assert.throws(()=>recoverFractions(altered),/browser lineage|unreviewed successor/);
+ }
+ assert.throws(()=>recoverFractions(bank.with(1,bank[0])));
+ assert.throws(()=>recoverFractions(bank.slice(1)));
+ console.log('ADM_R208_M2',JSON.stringify({ids:queue.unique_ids,pending,paths:1200,new_pass:0}));
+});

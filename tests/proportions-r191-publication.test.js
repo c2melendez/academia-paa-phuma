@@ -24,3 +24,9 @@ test('R191 retains only the exact historical build after excluding Cell candidat
  assert.equal(reconcileProportionsPublication(b).semantic_pass,150);
  assert.throws(()=>reconcileProportionsPublication(b,{read:p=>p==='scripts/build.mjs'?Buffer.concat([actual,Buffer.from('\n// unrelated drift')]):readFileSync(p)}),/stale publication dependency scripts\/build\.mjs/);
 });
+test('R184 inventory compatibility cannot hide drift of runner or guard',()=>{
+ const b=bank();
+ for(const file of ['scripts/audit-adm-r184-published-browser.mjs','scripts/adm-bilateral-inventory.mjs']){
+  assert.throws(()=>reconcileProportionsPublication(b,{read:p=>p===file?Buffer.concat([readFileSync(p),Buffer.from(' ')]):readFileSync(p)}),/stale (publication )?dependency/);
+ }
+});

@@ -303,7 +303,23 @@
   ],
   "scope": "Proyección privada del proveedor base R208 FV1. 150 ID × 8 recorridos por teclado, incluidas las 16 revisiones. La huella por familia conserva el orden del proveedor y cada par ID/hash. No cubre alternativas privadas de rango, publicación ni admisión.",
   "sac": "R54 se detuvo en R160, run 50642401859 job 156265319016. Se conservan 989 identidades con contenido de 748cbc71 y se cotejan también las 53 adicionales. Oráculo FV1: 30 afirmaciones no interpretadas admitidas antes, 0 después. Se rechazan también 10 alias.",
-  "next": "Recuperar artefacto R214 del sucesor. Resolver G, PC/PF, F y H integral por ID en la proyección elegida. No transferir E1 a otra huella.",
-  "new_pass": 0
+  "next": "M2: consumir los expedientes por ID, resolver señales C y PF con la revisión exacta elegida. Excepción material de CI en R184 job 156269437123: el mismo tope fijo bloqueó el banco de 1342. Verificar la extensión y conservar negativos antes de integrar.",
+  "new_pass": 0,
+  "rank": {
+   "source": "scripts/audit-adm-arithmetic-study-browser.mjs --fra-<familia>",
+   "scope": "14 ejecuciones privadas en Chromium, 140 ID de rango y 1120 caminos. Las diez comparaciones usan FV1. La interfaz y el banco servido son los de la recuperación base. No se hereda la H anterior de questionBank.js.",
+   "records_digest": "00dced8a1dd4dc387755104378a4c0486cf6a8266b03ae5621a8f30b925a1395",
+   "ids": 140
+  },
+  "r214": {
+   "run": 50643709089,
+   "job": 156269437219,
+   "attempt": 1,
+   "artifact": 17372847766,
+   "sha256": "039cb95d544fa9c951101ae3fa6cc47ed4ae01dcb9b572b6e9979f1b1d8c57fc",
+   "checkout": "63ebce7ce40657ebbc96c50b54c61cc102f6fcec",
+   "play": "baf7517635342ff52e0755b827ef598d6286a2c7",
+   "scope": "150 ID/hash de base cotejados con R214. 470 señales locales aceptadas, cero coincidencias exactas o compuestas. No cubre la proyección de rango ni los juegos de Play #520."
+  }
  }
 }
