@@ -98,7 +98,7 @@ test('R208 exact C/E witness for 150 existing IDs and 450 reconstructed misconce
    let changed=structuredClone(q);changed.optionExplanations[i]=q.optionExplanations[other];
    assert.throws(()=>inspectFractionCausal(changed),/wrong feedback not causal/,q.id);negatives++;
    changed=structuredClone(q);changed.options[i]='999999999';
-   assert.throws(()=>inspectFractionCausal(changed),/wrong feedback not causal/,q.id);negatives++;
+   assert.throws(()=>inspectFractionCausal(changed),q.familyId==='r208-comparacion'?/unsupported relation claim/:/wrong feedback not causal/,q.id);negatives++;
   }
   records.push({id:q.id,content_hash:digest(q),family:q.familyId,paths:3,subcheck:r.subcheck,semantic_status:'REVIEW'});
  }
@@ -127,4 +127,14 @@ test('R208-FV1: la forma visible del error y de la comparación no se canoniza',
   assert.throws(()=>checkFraction({...q,options:q.options.with(w,red(a)+' y '+red(b)+' son iguales')}),/relation outside stimulus|equivalent options/,q.id);
  }
  console.log('ADM_R208_FV1 '+JSON.stringify({successors:16,reduced_negatives:reduced,comparison_negatives:20,new_pass:0}));
+});
+
+test('FV1 rejects unparsed claims and semantic aliases in all ten comparisons',()=>{
+ for(const q of cohort.filter(r=>r.familyId==='r208-comparacion')){
+  const [b,a]=q.options[q.correct].split(' es mayor que ');
+  const i=q.options.findIndex(t=>t.startsWith('No se'));
+  for(const text of ['Ambas respuestas anteriores',b+' supera a '+a,b+' > '+a,b+' es menor que '+a]){
+   assert.throws(()=>checkFraction({...q,options:q.options.with(i,text)}),/unsupported relation claim|equivalent options/,q.id);
+  }
+ }
 });

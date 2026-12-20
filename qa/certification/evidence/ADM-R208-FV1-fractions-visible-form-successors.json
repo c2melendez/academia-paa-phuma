@@ -155,5 +155,451 @@
     }
    ]
   }
+ },
+ "recovery": {
+  "date": "2026-12-20",
+  "base_checkout": "a8551082e6d911c4cce8d7ea6e2b49e2b81f481a",
+  "play": "e793663d973e2810a942f3086b2e4f8caa0384ea",
+  "plan": "24593fec38aadb6559a91f269555de6211f32fb701d32c456461067ba6b79400",
+  "authority": "ISOLATED_STUDY_H_SUBCHECK_NO_PASS",
+  "command": "node scripts/audit-adm-arithmetic-study-browser.mjs",
+  "environment": [
+   "158.0.8127.0",
+   "1.62.1",
+   "v24.24.0"
+  ],
+  "sources": {
+   "index.html": "6f6dc9819d1e3212df800f7196b2cbfc851b73bdd30305aaffdc6c36af672111",
+   "src/style.css": "7d7a6aeab1167b7195c780d895d0cb15a53d0d2c5c4d70d9a3444423579a8c6b",
+   "src/main.js": "9eae4aa76562fe445578d661723d390218dedb8795497d58af91fc7ab71eb8e3",
+   "src/feedback.js": "86b337a8f1d330614d191435be00491117814615d986ddc1d381caf78751203e",
+   "data/gameBank.js": "ee32f971ec79e68a1d80875e782197268f13cd6a826959b0dcdf84bc8e6c061a",
+   "src/games.js": "4bdc0909c8c6d411b1d13dcb894535a568e904046f8228a1a28a5e0508a0728d",
+   "src/visualRenderer.js": "966fd91bd9fb3d1d2c7c9ff54e129b98da0462acee9804e81cb472ca8c98f5ab",
+   "src/reporting.js": "7b282089f2bcad8e02bf7211419f5b426f854330ec9b51999bbb8043412d5730",
+   "src/metrics.js": "944df44e405f8efdc6e675bc16f743e6612815a568159e8194dc69f5d9618043",
+   "src/scoring.js": "a01025f04d01324847227d6ba92390a60a876a74c9eabd00eeb3d1954a213c4c",
+   "src/catalog.js": "f616e3e1ad1d84d584b95b0c8b4d2fe8fda2330e32c76dacdb238d993b7d5809",
+   "data/questionBank.js": "81598b8579d6d1f0dfe52259c9537edddc865d39233f5072b17a36f4a3563061",
+   "data/gameM1Extended.js": "d8c5736138635bf2be03b76507f89c5de56a40cff16aefa3eed9f6f83ac901f5",
+   "data/gameM1Basic.js": "8bd2859aaf49a44994828fd04a2333d045190e17a2aea33dc25372b4ea16ac56",
+   "data/mathEngine.js": "ebde6cf484f7d1c6018089e5984cc67d78f8df93183eef6e1467d21ee6656cd7",
+   "data/operationsR1.js": "4d43d8582be42a36c108d3ad691451bc97b63f2a52cb8d4b418fffde72812932",
+   "data/spanishR1.js": "f1a199cf4f8fdfbff189b3d254a6e946cadade6846fffda8ae84356ffa3c4175",
+   "data/spanishEditorialBank.js": "70c64d7e0dafafea44239805ea757e7020ef0fd15d4a246ebd547931e5b0f4b7",
+   "data/disciplinaryBank.js": "1e45d30236cbbba51584e65dbc32cabdb26f992268cf00df8883b882341b4236",
+   "data/spanishExplanations.js": "bc7e6ce933d266be6c4b3fbeb004431b12c8c99072ae42f9407a82426d3e7d31",
+   "data/visualBank.js": "288eb98c94310f4135341da2880502f94bc2fb8b46a11096d2a1617be5d502e9",
+   "data/readingBank.js": "e200892f6bd4b760a63dda173d0f08b74103ca5ba3c603254a94965b52a72b7a",
+   "data/ideaPrincipalStudyBank.js": "6b1fe86e893a5684e76174051641d60c0922f5f7434d5674c5e5ea06d7911cbc",
+   "data/precisionBank.js": "31d94206d2f87ea3ad29c0ccac75d036a19680f6603cd51fae6fea393d5e55ef",
+   "data/advancedVisualBank.js": "bb30ff406caea593cf2dad55d61913df19cdbd2c65b213894835929644f17756",
+   "data/enrichmentBank.js": "d1317128aa0da47cc3210ff6fb5915fdf4950303521646f20a819c75cea9d5be",
+   "data/foundationBank.js": "a5c3ac5e3202df18cc5b69a662ef8eba5430290471530bc8de5af7a975818c00",
+   "data/gapClosureBank.js": "cb1afd1604cff719979b2f285188b1ba249415d51fc2afe0dc0e0d79f0614ecc",
+   "data/curated.js": "74fb67eda5a90e62ebb96e3fd385ff86f21ebc86e74b3d2644fa8d1a68dcf2f6",
+   "data/operationsR3Candidates.js": "acc9f75ca6e8f1ee462b5b48407726b8f35f7d9ba029c76c0f6cf0e28976a33a",
+   "data/capacityR55Candidates.js": "220b86654e8d886c7e0403bb7794a361902d0e25902255e0c5dd129391154f02",
+   "data/capacityR56Candidates.js": "dc8dfea9b54b2ac6e586a542d90b4479a9abeede384c81e85c2fa3c78be4aed4",
+   "data/capacityR57Candidates.js": "a9be108f93f9d6516a603ec46b51de7f1b5f56979f9667b42e9a5e4e4fc105d9",
+   "data/geneticsIndependentCandidates.js": "d6d93747b38e0325791f28ac67dd76ee09585cf42e8f0b11d18fec9246577fbf",
+   "src/certification/candidateIsolation.js": "aa64a0582a883a8958e12db844de1ae4224243a4154fd9f4f3b8234fbc7e0000"
+  },
+  "paths": [
+   "1365/0",
+   "1365/1",
+   "1365/2",
+   "1365/3",
+   "390/0",
+   "390/1",
+   "390/2",
+   "390/3"
+  ],
+  "groups": [
+   {
+    "objective": "FR-01",
+    "guided": "FR-A1",
+    "transfer": "FR-T1",
+    "families": [
+     "r208-parte-entero",
+     "r208-equivalencia",
+     "r208-simplificacion"
+    ],
+    "review_hashes": {
+     "r208-parte-entero": "f0c28927e896c5215383f6abaad6f848108b6a43487d75a2f1ef2282a9d46a24",
+     "r208-equivalencia": "1892a0fd4acfd689f8a9df1fc3a270d76fbdc984d2a946a3e6388b86ff04734b",
+     "r208-simplificacion": "dfd2dc077132a0644a171235b9aed5b10ab2a5437994b62cbbc9d29ecccd3b93"
+    }
+   },
+   {
+    "objective": "FR-02",
+    "guided": "FR-A2",
+    "transfer": "FR-T2",
+    "families": [
+     "r208-comparacion"
+    ],
+    "review_hashes": {
+     "r208-comparacion": "a2ef89aa0544f50d02eab6bea596cd55558373b6a53805a2d4ccc958270b5b1f"
+    }
+   },
+   {
+    "objective": "FR-03",
+    "guided": "FR-A3",
+    "transfer": "FR-T3",
+    "families": [
+     "r208-fraccion-de-cantidad"
+    ],
+    "review_hashes": {
+     "r208-fraccion-de-cantidad": "8bcc69820412552efbc11c7271237c2b148d3bdcb42b7eb06c21f590a6b034a3"
+    }
+   },
+   {
+    "objective": "FR-04",
+    "guided": "FR-A4",
+    "transfer": "FR-T4",
+    "families": [
+     "r208-suma-homogenea",
+     "r208-suma-heterogenea",
+     "r208-resta-heterogenea",
+     "r208-cociente",
+     "r208-division-suma"
+    ],
+    "review_hashes": {
+     "r208-suma-homogenea": "f963b5b44e718f885efa19874122757f5c3cf70df6393088c5d4a975da7f5432",
+     "r208-suma-heterogenea": "185c4a360a2ab6b3195d964e421796fe797659fa7d853714ec72ceb86356b040",
+     "r208-resta-heterogenea": "b89ce7b04b8bc99f79fb595fbafc90cd817779b3db9aa2f4134e3b7d658c66d3",
+     "r208-cociente": "fad2588b6db7a6a6c891d7d162994b655a62175aede1ac15f6e609a0036071fc",
+     "r208-division-suma": "6cfb03366103c19fb2920423391ffcc6ef1fae8953b2395ff73df656ec48c9e9"
+    }
+   },
+   {
+    "objective": "FR-05",
+    "guided": "FR-A5",
+    "transfer": "FR-T5",
+    "families": [
+     "r208-fraccion-restante",
+     "r208-recuperacion-total"
+    ],
+    "review_hashes": {
+     "r208-fraccion-restante": "12f5af36cbbed48a32f48cd35c30a60b9f6353fa4f180d390c208aa85bc0c3bc",
+     "r208-recuperacion-total": "83f02a31b074c4545e613315b837da12ec37f538ae1f83107cbef1a7d417512c"
+    }
+   },
+   {
+    "objective": "FR-06",
+    "guided": "FR-A6",
+    "transfer": "FR-T6",
+    "families": [
+     "r208-producto",
+     "r208-operacion-compuesta",
+     "r208-diferencia-productos"
+    ],
+    "review_hashes": {
+     "r208-producto": "ca50e9d409d838ad7fb779f6cdf22907c1af79d7e7784b975f96d8bb91ee496c",
+     "r208-operacion-compuesta": "aab591cb4bd25f4613210c7c9988bb570cd3f8b56d605a95d70db968af3435d3",
+     "r208-diferencia-productos": "157c0ded50e6da5b4841bce28950928356eac9965f73a8bf2493f7b53a4c1d4d"
+    }
+   }
+  ],
+  "scope": "Proyección privada del proveedor base R208 FV1. 150 ID × 8 recorridos por teclado, incluidas las 16 revisiones. La huella por familia conserva el orden del proveedor y cada par ID/hash. No cubre alternativas privadas de rango, publicación ni admisión.",
+  "sac": "R54 se detuvo en R160, run 50642401859 job 156265319016. Se conservan 989 identidades con contenido de 748cbc71 y se cotejan también las 53 adicionales. Oráculo FV1: 30 afirmaciones no interpretadas admitidas antes, 0 después. Se rechazan también 10 alias.",
+  "next": "Reconciliado con #332: preservar su verificador de inventarios y el control R184. Excepción de linaje tras el conflicto con main. Recuperar CI exacta y adjudicar mediante el segmento nativo únicamente los ID sin pendientes. Forma de 12 familias sin acreditar y C/G por ID. Sin activación ni PASS.",
+  "new_pass": 0,
+  "rank": {
+   "source": "scripts/audit-adm-arithmetic-study-browser.mjs --fra-<familia>",
+   "scope": "14 ejecuciones privadas en Chromium, 140 ID de rango y 1120 caminos. Las diez comparaciones usan FV1. La interfaz y el banco servido son los de la recuperación base. No se hereda la H anterior de questionBank.js.",
+   "records_digest": "00dced8a1dd4dc387755104378a4c0486cf6a8266b03ae5621a8f30b925a1395",
+   "ids": 140
+  },
+  "r214": {
+   "run": 50643709089,
+   "job": 156269437219,
+   "attempt": 1,
+   "artifact": 17372847766,
+   "sha256": "039cb95d544fa9c951101ae3fa6cc47ed4ae01dcb9b572b6e9979f1b1d8c57fc",
+   "checkout": "63ebce7ce40657ebbc96c50b54c61cc102f6fcec",
+   "play": "baf7517635342ff52e0755b827ef598d6286a2c7",
+   "scope": "150 ID/hash de base cotejados con R214. 470 señales locales aceptadas, cero coincidencias exactas o compuestas. No cubre la proyección de rango ni los juegos de Play #520."
+  },
+  "form_review": {
+   "source": "e793663d973e2810a942f3086b2e4f8caa0384ea",
+   "page_printed": 57,
+   "page_pdf": 58,
+   "question": 39,
+   "source_sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+   "reason": "Guía Pre-U UNAH 2026, pregunta 39. Expresión racional autosuficiente, orden de operaciones, reescritura en una unidad común y selección de un valor entre cuatro números. La raíz en el ejemplo es una operación previa, no una condición para toda composición. Se comparan agrupación y cálculo combinado de longitud semejante, no equivalencia psicométrica ni literal. No extender a ejercicios de operación simple, contexto, comparación o saldo.",
+   "decisions": [
+    {
+     "id": "adm-r208-fracciones-avanzado-0-0",
+     "content_hash": "4731d8f39f5aa9ad7bfa7639775237a642fc68c70712da5acba1445156fd1e5f",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-1",
+     "content_hash": "2373b448be8c7e9acd7704af4d9a79d932aa3871ae5fc6a33bc8e0bfccb2e59d",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-2",
+     "content_hash": "f7dc80b9b4d91e0e17991c0f0c19993ab4f72f79fe628ddba78f4df40f842512",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-3",
+     "content_hash": "0fef911d462f3516a4f96cdd1e96a613ed35957867dd87865aac3e991a916ba7",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-4",
+     "content_hash": "e2cef95556b206381a1ffb7769d3ca0b8ed60d98eb987a30b77cf2201de8bd98",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-5",
+     "content_hash": "1ccdb4b1b08caff72ffb745860b78c1906712eed40993d7da1a3fefe18f4f583",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-6",
+     "content_hash": "d7c815197a6f18edafa8f773ff689a11b497048dc1ff02d0279932e19d730725",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-7",
+     "content_hash": "ff2ec5b86748dbb7dcb856e4aa40c9a3963bfdf4af21b7927c033a251175ac58",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-8",
+     "content_hash": "ab4ee2652b527b7f3be6c575071ed3925d069eaf746197bd95e26283eb9185e1",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-0-9",
+     "content_hash": "32a947f94c0e4dfc168ca03bc47cee398212c22b0f47bba9111d2a483b09e9e5",
+     "family": "r208-operacion-compuesta",
+     "comparison": "Unificar dos denominadores antes de multiplicar el resultado por una fracción.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-0",
+     "content_hash": "c0080186ed42b9a72a5aba07306bd13132dbf86bb856aed09259d8f501e9ff00",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-1",
+     "content_hash": "48d1bb1c840d16670e2dfc781084b2eeffbc78e10fc536d81c0516c09ea7e200",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-2",
+     "content_hash": "b8af0ac292f0d65850494cb6dd510afbad82b0df7fe314c91e7fb518da9b9c72",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-3",
+     "content_hash": "b0036a3e57cb51c59bebc337ace508621311b69d138a330209b56c32d7098f75",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-4",
+     "content_hash": "ed5519f34440f76298b1b444e548582995396805623dac83be1e6d6d82e47de7",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-5",
+     "content_hash": "bd1e8832d2a7c08ab14eebe7ac1c99d5f14898a530bbd50f3410b3a936f11551",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-6",
+     "content_hash": "3d0d4ec062101188c7602670c61dbb876e7c89b1f489bc10e2e04020f24577b1",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-7",
+     "content_hash": "963a497706be70376a65fbe20606ef12d68734b33285eb5a63ebf1f406d28b1d",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-8",
+     "content_hash": "0e7d448684942c90395595e578ce467028ade11fcf468a55b1a391a9aa9d1815",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-1-9",
+     "content_hash": "9463796be61a46ac4a5ba01a17ba5d5dcd06161627e6948a8f987c757e5f3c12",
+     "family": "r208-division-suma",
+     "comparison": "Resolver la resta agrupada antes de dividir por una fracción no nula.",
+     "numeric_options": 4,
+     "visible_terms": 3,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-0",
+     "content_hash": "49b0eb0c19145ef4c015dc1b834c388c477ec50880b297c97973de857c58b7b3",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-1",
+     "content_hash": "bb4d18ac285dad9d241f2c6a7861f35c1f1f07425aaa54c1e32f763fb70fec9f",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-2",
+     "content_hash": "018d39d99d9600b15d1eef0ccece1ae56e98cc163cb2737c37d84c96a74c9cf6",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-3",
+     "content_hash": "5fa130f560bdda22b9d9f5afcbfa324a6bef0f375a9bcdc94974e59eb153847e",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-4",
+     "content_hash": "cdc81885ac739693f01dfbfe7f78e28d1800027f291338a60a5047d6719e8348",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-5",
+     "content_hash": "827449217fb8b26bdeb3fb8099bece65daffd0b31dbdc7518c7f2663e1286f7b",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-6",
+     "content_hash": "1427cb8d08af6c4c4ed396d8002931c2f2aa96f909c07cfb8acb4318efb1589c",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-7",
+     "content_hash": "6320e2c3570d430f18301be79985058fd466cb099777a9bfd3be8f306e4b7954",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-8",
+     "content_hash": "d78d28566e2c484842e33cf136edf4206cdfbb2c054ba4e0cef3d799697ae5a9",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-9",
+     "content_hash": "c874d25714199c246e918be871f4a6bf317f85bed222ecf4fa7375ee69a4ef3b",
+     "family": "r208-diferencia-productos",
+     "comparison": "Hallar los dos productos antes de restar en una unidad común.",
+     "numeric_options": 4,
+     "visible_terms": 4,
+     "unique": true
+    }
+   ]
+  }
  }
 }
