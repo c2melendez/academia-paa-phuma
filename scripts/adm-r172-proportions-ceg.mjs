@@ -1,3 +1,4 @@
+import {ideaPrincipalStudyQuestions} from '../data/ideaPrincipalStudyBank.js';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -50,7 +51,7 @@ function compare(a,bank){
 export function audit(play){
  assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');assert.equal(play.checkout,'6d3826ea9ba9ed46b9960684a5da943b47bd14ba');assert.equal(play.scope,'Proporciones');assert.equal(play.records.length,450);
  const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];
- assert.equal(live.length,1139);
+ checkBilateralInventory(live);
  const refs=[...live,...candidateBank(),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116'),...candidates].map(q=>({id:q.id,fields:fields(q)}));
  const records=candidates.map(q=>{
   const {value,wrong}=reconstruct(q.prompt);
@@ -68,4 +69,25 @@ const r=audit(JSON.parse(readFileSync(process.argv[2],'utf8')));
 writeFileSync(process.argv[3],JSON.stringify(r,null,2)+'\n');
 console.log('ADM_R172 '+JSON.stringify({ids:r.records.length,causal_decisions:r.records.reduce((n,x)=>n+x.checks.length,0),holds:r.records.filter(x=>x.decision==='HOLD_IDENTITY_SIGNAL').length,new_pass:0}));
 
+}
+
+
+// Historical coverage is a set of IDs, not an upper bound on the live bank.
+// Keep every added question in the comparison. Check each source separately
+// so a replacement cannot hide a missing item behind an unchanged total.
+export function checkBilateralInventory(live,includeProportions=false){
+ const signature=rows=>digest(rows.map(q=>q.id).sort());
+ assert.ok(live.every(q=>typeof q.id==='string'&&q.id.trim()),'missing live ID');
+ assert.equal(new Set(live.map(q=>q.id)).size,live.length,'duplicate live ID');
+ const base=live.slice(0,BANK.length);
+ assert.equal(signature(base.filter(q=>q.id.startsWith('idea-principal-study-'))),signature(ideaPrincipalStudyQuestions),'missing new cohort');
+ assert.equal(signature(base),signature(BANK),'shared provider drift');
+ assert.equal(signature(base.filter(q=>!q.id.startsWith('idea-principal-study-'))),
+  'b959160cc11630ef864bb1b1f78f2f18e50a023c085abf1459effa3a2db56b18','historical provider drift');
+ assert.equal(signature(live.slice(BANK.length,BANK.length+150)),
+  '7094cbea085401693d60c0a3d91c773f04aced44922d250e6720115b9cfe0534','R128 identity drift');
+ const study=live.slice(BANK.length+150);
+ if(includeProportions)assert.equal(signature(study),
+  'c9f7acf655e69a47ee1854f245eca4b45490e5b69094bfd3f97db7792bcec91c','Proporciones identity drift');
+ else assert.equal(study.length,0,'unexpected cohort');
 }

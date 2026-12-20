@@ -24,3 +24,31 @@ test('R191 retains only the exact historical build after excluding Cell candidat
  assert.equal(reconcileProportionsPublication(b).semantic_pass,150);
  assert.throws(()=>reconcileProportionsPublication(b,{read:p=>p==='scripts/build.mjs'?Buffer.concat([actual,Buffer.from('\n// unrelated drift')]):readFileSync(p)}),/stale publication dependency scripts\/build\.mjs/);
 });
+
+test('Proporciones rejects shared bank drift including the added Study import',()=>{
+ for(const changed of ['data/questionBank.js','data/ideaPrincipalStudyBank.js','qa/certification/r128-admission.mjs']){
+  const read=path=>path===changed?Buffer.from('unexpected change'):readFileSync(path);
+  assert.throws(()=>prepareProportions({read}),/stale dependency/);
+ }
+ const prior=receipt();
+ prior.git_blob_dependencies['data/questionBank.js']='0'.repeat(40);
+ assert.throws(()=>reconcileProportionsPublication(bank(),{receipt:prior}),/stale publication dependency/);
+});
+
+import {checkBilateralInventory} from '../scripts/adm-r172-proportions-ceg.mjs';
+test('bilateral screens include current additions and reject losses and same-size substitutions',()=>{
+ const full=bank(),prior=full.slice(0,BANK.length+150);
+ checkBilateralInventory(prior);
+ checkBilateralInventory(full,true);
+ for(const i of [0,BANK.findIndex(q=>q.id.startsWith('idea-principal-study-')),BANK.length,full.length-1]){
+  assert.ok(i>=0);
+  assert.throws(()=>checkBilateralInventory(full.with(i,{id:'substitute'}),true));
+  assert.throws(()=>checkBilateralInventory(full.toSpliced(i,1),true));
+ }
+ assert.throws(()=>checkBilateralInventory(full.with(0,full[1]),true),/duplicate/);
+});
+
+test('the R184 browser cohort still rejects unreviewed changes to the runner',()=>{
+ const read=path=>path==='scripts/audit-adm-r184-published-browser.mjs'?Buffer.concat([readFileSync(path),Buffer.from('// drift')]):readFileSync(path);
+ assert.throws(()=>reconcileProportionsPublication(bank(),{read}),/stale publication dependency/);
+});
