@@ -41,6 +41,28 @@ export function studyProjection(project){
 export function reviewShortForm(q,pc){
  const simple=/^Calcula (\d+)\/(\d+) ([+−×÷]) (\d+)\/(\d+)\.$/.exec(q.prompt);
  const stock=/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/.exec(q.prompt);
+ const equivalent=/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/.exec(q.prompt);
+ if(equivalent){
+  assert.equal(q.familyId,'r208-equivalencia');
+  assert.equal(pc.objective,'FR-01');
+  assert.equal(q.level,'basico');
+  const [part,whole,target]=equivalent.slice(1).map(Number);
+  assert.ok([part,whole,target].every(Number.isSafeInteger));
+  assert.ok(part>0&&part<whole&&target>whole&&target%whole===0);
+  assert.equal(q.options.length,4);
+  assert.ok(q.options.every(s=>/^[1-9]\d*$/.test(s)&&Number.isSafeInteger(Number(s))));
+  assert.equal(new Set(q.options).size,4);
+  const witness=checkFraction(q);
+  const scale=target/whole;
+  assert.equal(String(witness.key),String(part*scale));
+  // Only the demand is shared with 26. The notation and response format
+  // are anchored separately. Never infer adequacy from the objective alone.
+  const comparison='Guía PRE-U UNAH 2026 p. 54, pregunta 26 y p. 57, pregunta 39. '+
+   'Como en 26, se conoce una razón y un término correspondiente. Se busca el otro por escala directa. '+
+   'Aquí la igualdad sustituye al contexto verbal. Como en 39 se lee una expresión autónoma con fracciones y se elige un valor entre cuatro, sin exigir operación combinada. '+
+   'De '+whole+' a '+target+' el factor es '+scale+'. Se aplica a '+part+' para hallar el numerador. Nivel básico.';
+  return {comparison,rangeClue:q.options.filter(s=>Number(s)>part&&Number(s)<target).length<2};
+ }
  if(!simple&&!stock)return null;
  const values=q.options.map(x=>{
   assert.match(x,/^\d+(?:\/[1-9]\d*)?$/);
