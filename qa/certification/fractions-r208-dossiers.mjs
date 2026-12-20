@@ -20,7 +20,7 @@ export function studyProjection(){
   base.filter(q=>q.familyId===f):projectFractionRankReview(f));
 }
 const adequate=(reason,...evidence)=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence});
-export function recoverFractions(bank=studyProjection()){
+export function recoverFractions(bank=studyProjection(),reader=read){
  const {recovery:r}=evidence('R208-FV1-fractions-visible-form-successors');
  const anchors=evidence('arithmetic-review-anchors');
  assert.equal(r.plan,anchors.plans.Fracciones.sha256);
@@ -42,7 +42,12 @@ export function recoverFractions(bank=studyProjection()){
  }
  const paths=['1365/0','1365/1','1365/2','1365/3','390/0','390/1','390/2','390/3'];
  assert.deepEqual(r.paths,paths);
- const ui=Object.entries(r.sources).every(([p,h])=>digest(read(p))===h);
+ const ui=Object.entries(r.sources).every(([p,h])=>digest(reader(p))===h);
+ const form=r.form_review;
+ assert.equal(form.source_sha256,anchors.source_sha256);
+ assert.deepEqual([form.source,form.page_printed,form.page_pdf,form.question],[r.play,57,58,39]);
+ const comparisons=new Map(form.decisions.map(d=>[d.id,d]));
+ assert.equal(comparisons.size,form.decisions.length);
  const numeric=bank.filter(q=>q.familyId!==comparison);
  const difficulty=new Map(inspectRankDifficulty(numeric).records.map(x=>[x.id,x]));
  const priorF=new Map(evidence('arithmetic-rank-F-observed').records.map(x=>[x.id,x]));
@@ -112,6 +117,18 @@ export function recoverFractions(bank=studyProjection()){
   criteria.A=adequate(operation+' '+link+' — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.',ref,r.plan,anchors.source_sha256);
   criteria.B={...adequate('Solución exacta desde «'+q.prompt+'». Coincide una sola opción, sin equivalentes.',ref,witness.subcheck),oracle_status:'VERIFIED'};
   criteria.E=adequate('Procedimiento del estímulo y tres rutas de error contrastadas con las explicaciones visibles de '+q.familyId+'.',ref,actual.subcheck);
+  const comparisonRecord=comparisons.get(q.id);
+  if(ui&&comparisonRecord){
+   const d=comparisonRecord;
+   assert.equal(d.content_hash,hash);
+   assert.equal(d.family,q.familyId);
+   assert.equal(d.numeric_options,4);
+   assert.equal(q.options.length,4);
+   assert.ok(d.unique&&d.comparison&&q.level==='avanzado'&&q.options.every(x=>/^\d+(?:\/\d+)?$/.test(x)));
+   assert.ok(d.visible_terms>=3&&d.visible_terms===q.prompt.match(/\d+\/\d+/g)?.length);
+   assert.match(q.prompt,/^Calcula \(.+\) [×÷−] /);
+   criteria.H=adequate(d.comparison+' '+form.reason+' Cuatro respuestas por teclado en 390 y 1365 px, con foco y explicación posterior.',ref,r.rank.records_digest,form.source_sha256);
+  }
   const routed=routeCurrentDossier(entries.get(q.id),{...record,criteria});
   return {...routed,review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
    form_signal:cmp?null:observed.C.form_signal};

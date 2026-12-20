@@ -1,3 +1,4 @@
+import {checkBilateralInventory} from './adm-r172-proportions-ceg.mjs';
 
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -6,7 +7,6 @@ import {BANK} from '../data/questionBank.js';
 import {candidateBank} from './phuma-pair-preventive-screen.mjs';
 import {projectR116} from '../data/disciplinaryR116Successors.js';
 import {activateReviewedR128,readActivation} from '../qa/certification/r128-admission.mjs';
-import {assertBilateralInventory} from './adm-bilateral-inventory.mjs';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 const classificationRun=process.env.ADM_CLASSIFICATION_G==='1';
 const EXPECTED_PLAY=classificationRun?'5b2c194de19528a0ec11686a9a2fcd09fa86405b':'9730515e434d8a53b9ec384d9ebf0837e1877bbc';
@@ -26,7 +26,7 @@ const play=JSON.parse(readFileSync(process.argv[2]));
 assert.equal(play.authority,'CURRENT_PLAY_FINGERPRINTS_ONLY');assert.equal(play.checkout,EXPECTED_PLAY);assert.equal(play.sessions,864);assert.equal(play.records.length,450);assert.equal(new Set(play.records.map(q=>q.id)).size,450);
 assert.ok(play.records.every(q=>hex(q.hash)&&q.fields.length&&q.appearances>0&&q.max_family>0&&q.max_family<=3));
 const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];
-assertBilateralInventory(live,150);
+checkBilateralInventory(live);
 const sim=[...live,...candidateBank(),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116')].map(q=>({id:q.id,fields:fields(q)}));
 const pending=play.records.filter(q=>q.pending);assert.equal(pending.length,classificationRun?33:146);
 const records=pending.map(q=>{

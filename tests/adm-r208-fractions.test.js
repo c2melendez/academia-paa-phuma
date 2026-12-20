@@ -138,15 +138,3 @@ test('FV1 rejects unparsed claims and semantic aliases in all ten comparisons',(
   }
  }
 });
-test('R54 checks actual growth without tolerating loss, replacement or duplicates',async()=>{
- const {assertBilateralInventory:check}=await import('../scripts/adm-bilateral-inventory.mjs');
- const {activateReviewedR128,readActivation}=await import('../qa/certification/r128-admission.mjs');
- const rows=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];
- check(rows,150);
- assert.throws(()=>check(rows.slice(1),150),/incomplete/);
- assert.throws(()=>check(rows.with(0,rows[1]),150),/duplicate/);
- for(const i of [0,rows.findIndex(q=>q.id.startsWith('idea-principal-study-'))]){
-  assert.ok(i>=0);
-  assert.throws(()=>check(rows.with(i,{...rows[i],prompt:'alterado'}),150),/missing or changed/);
- }
-});

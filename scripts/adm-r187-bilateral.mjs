@@ -1,3 +1,4 @@
+import {checkBilateralInventory} from './adm-r172-proportions-ceg.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -7,13 +8,12 @@ import {candidateBank} from './phuma-pair-preventive-screen.mjs';
 import {projectR116} from '../data/disciplinaryR116Successors.js';
 import {activateReviewedR128,readActivation} from '../qa/certification/r128-admission.mjs';
 import {prepareProportions} from '../qa/certification/proportions-r183-admission.mjs';
-import {assertBilateralInventory} from './adm-bilateral-inventory.mjs';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 const play=JSON.parse(readFileSync(process.argv[2],'utf8'));
 assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');assert.equal(play.checkout,'02aec82a70136ccc3db6f4ac1bec380759158ba9');
 assert.equal(play.candidates.length,13);assert.equal(play.counts.cell_candidates,450);assert.equal(play.counts.math,450);assert.equal(play.counts.sessions,864);
 const proportions=prepareProportions();assert.equal(proportions.records.length,150);assert.ok(proportions.records.every(r=>r.pending.length===0&&r.oracle_status==='VERIFIED'));
-const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live),...proportions.records.map(r=>r.live)];assertBilateralInventory(live,300);
+const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live),...proportions.records.map(r=>r.live)];checkBilateralInventory(live,true);
 const refs=[...live,...candidateBank(),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116'),...proportionsR169Candidates].map(q=>({id:q.id,fields:[q.prompt,q.passage,[q.passage,q.prompt].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()).map(fingerprintVisible)}));
 function compare(a,rows,lexical=false){
  const exact=[],compound=[],structural=[],near=[];

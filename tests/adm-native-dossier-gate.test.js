@@ -160,3 +160,17 @@ test('Proporciones: exact Pages observation remains scoped to three Study select
  assert.equal(damaged.new_pass,0);
  const report=observeNativeSegments(registry);assert.equal(report.distinct_ids,105);assert.equal(report.new_pass,0);
 });
+
+import {checkReservedProjection,recoverProportionsExam} from '../qa/certification/native-admission-segment-current.mjs';
+import {digest as reservedDigest} from '../qa/certification/incremental-index.mjs';
+test('Proporciones ties the reviewed original and its projection to separate hashes',()=>{
+ const live={id:'fixture',bankRole:'simulacro',level:'basico',prompt:'fixture',correct:0};
+ const original={...live,candidateOnly:true,reviewStatus:'REVIEW',semantic_status:'REVIEW'};
+ const record={id:live.id,level:live.level,bank_role:live.bankRole,
+  reviewed_content_hash:reservedDigest(original),proposed_live_content_hash:reservedDigest(live)};
+ assert.deepEqual(checkReservedProjection(original,record),live);
+ for(const delta of [{correct:1},{prompt:'other'},{level:'avanzado'},{bankRole:'estudio'},{id:'alias'},{candidateOnly:false},{semantic_status:'PASS_SEMANTIC'}])
+  assert.throws(()=>checkReservedProjection({...original,...delta},record),/reserved/);
+ assert.throws(()=>checkReservedProjection(original,{...record,proposed_live_content_hash:record.reviewed_content_hash}),/projection hash/);
+ assert.throws(()=>recoverProportionsExam([],[],()=>Buffer.from('{}')),/private evidence drift/);
+});

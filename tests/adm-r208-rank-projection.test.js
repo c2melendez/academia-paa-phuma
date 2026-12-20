@@ -91,11 +91,15 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
   assert.equal(row.criteria.B.oracle_status,'VERIFIED');
   assert.equal(row.browser_paths_observed,8);
   assert.equal(row.semantic_status,'REVIEW');
-  assert.ok(row.pending.includes('H'));
+  if(!row.pending.includes('H'))assert.match(row.criteria.H.reason,/pregunta 39/);
   for(const k of row.pending)pending[k]=(pending[k]??0)+1;
  }
  assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
- assert.deepEqual(pending,{C:25,G:10,H:150});
+ assert.deepEqual(pending,{C:25,G:10,H:120});
+ assert.equal(queue.adm_operational.admission_candidates,29);
+ const stale=recoverFractions(bank,()=> 'stale UI');
+ assert.equal(stale.queue.adm_operational.admission_candidates,0);
+ assert.ok(stale.dossiers.records.every(r=>r.pending.includes('H')));
  for(const f of ['r208-comparacion','r208-cociente']){
   const i=bank.findIndex(q=>q.familyId===f);
   const altered=structuredClone(bank);
