@@ -19,6 +19,49 @@ export function studyProjection(){
  return [...new Set(base.map(q=>q.familyId))].flatMap(f=>f===comparison?
   base.filter(q=>q.familyId===f):projectFractionRankReview(f));
 }
+// Compare the operation actually displayed, independently of the keyed index.
+// PHUMA Pre-U 2026, printed pp. 56–57 and 60. Same response form at lower
+// load: no claim that the guide assigns a difficulty to these exercises.
+function reviewShortForm(q,pc){
+ const simple=/^Calcula (\d+)\/(\d+) ([+−×÷]) (\d+)\/(\d+)\.$/.exec(q.prompt);
+ const stock=/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/.exec(q.prompt);
+ if(!simple&&!stock)return null;
+ const values=q.options.map(x=>{
+  assert.match(x,/^\d+(?:\/[1-9]\d*)?$/);
+  const [a,b=1]=x.split('/').map(Number);
+  return a/b;
+ });
+ assert.equal(new Set(values).size,4);
+ let comparison,objective,family,plausible;
+ if(stock){
+  const total=Number(stock[1]);
+  assert.ok(q.options.every(v=>/^\d+$/.test(v)));
+  objective='FR-03';family='fraccion-de-cantidad';
+  comparison='Guía UNAH 2026 p. 56, pregunta 36. Base explícita y tasa directa. Se pide la parte, no el saldo. La tasa se expresa como fracción y las cuatro cantidades en sacos toman la unidad del enunciado. Total: '+total+'.';
+  plausible=values.filter(v=>v>0&&v<total);
+ }else{
+  const [,a,b,op,c,d]=simple;
+  const left=Number(a)/Number(b),right=Number(c)/Number(d);
+  assert.ok(left>0&&left<1&&right>0&&right<1);
+  objective=op==='×'?'FR-06':'FR-04';
+  const operation={
+   '+':b===d?'Sumar partes iguales sin cambiar la unidad':'Igualar unidades y sumar numeradores ajustados',
+   '−':'Igualar unidades y restar los numeradores en orden',
+   '×':'Multiplicar los dos numeradores y los dos denominadores',
+   '÷':'Invertir el divisor y multiplicar'
+  }[op];
+  family={'+':b===d?'suma-homogenea':'suma-heterogenea','−':'resta-heterogenea','×':'producto','÷':'cociente'}[op];
+  comparison='Guía UNAH 2026 p. 57, pregunta 39'+(['×','÷'].includes(op)?' y p. 60, pregunta 50':'')+
+    '. Expresión numérica autónoma, petición de valor único y cuatro resultados numéricos. Se aísla una operación de la combinación, sin radical ni datos de contexto. '+operation+' en '+q.prompt.slice(8);
+  plausible=values.filter(v=>op==='+'?v>Math.max(left,right):op==='−'?v<left:
+    op==='×'?v<Math.min(left,right):v>left);
+ }
+ assert.equal(q.familyId,'r208-'+family);
+ assert.equal(pc.objective,objective);
+ assert.equal(q.level,family==='suma-homogenea'?'basico':'intermedio');
+ return {comparison,rangeClue:plausible.length<2};
+}
+
 const adequate=(reason,...evidence)=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence});
 export function recoverFractions(bank=studyProjection(),reader=read){
  const {recovery:r}=evidence('R208-FV1-fractions-visible-form-successors');
@@ -117,6 +160,14 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   criteria.A=adequate(operation+' '+link+' — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.',ref,r.plan,anchors.source_sha256);
   criteria.B={...adequate('Solución exacta desde «'+q.prompt+'». Coincide una sola opción, sin equivalentes.',ref,witness.subcheck),oracle_status:'VERIFIED'};
   criteria.E=adequate('Procedimiento del estímulo y tres rutas de error contrastadas con las explicaciones visibles de '+q.familyId+'.',ref,actual.subcheck);
+  const short=cmp?null:reviewShortForm(q,observed['PC-PF']);
+  if(short){
+   if(short.rangeClue)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,
+    reason:'Solo una alternativa satisface la cota inmediata del enunciado. Revisar distractores.',evidence:[ref]};
+   if(q.familyId==='r208-fraccion-de-cantidad'&&actual.wrong.includes('Sumaste el numerador al total.'))
+    criteria.E={status:'ASSESSED_INSUFFICIENT',score:2,reason:'Se añadió la cuarta parte del total, no el numerador 3.',evidence:[ref]};
+   if(ui)criteria.H=adequate(short.comparison+' Teclado, foco y explicación posterior en 390 y 1365 px.',ref,r.rank.records_digest,form.source_sha256);
+  }
   const comparisonRecord=comparisons.get(q.id);
   if(ui&&comparisonRecord){
    const d=comparisonRecord;
@@ -130,7 +181,7 @@ export function recoverFractions(bank=studyProjection(),reader=read){
    criteria.H=adequate(d.comparison+' '+form.reason+' Cuatro respuestas por teclado en 390 y 1365 px, con foco y explicación posterior.',ref,r.rank.records_digest,form.source_sha256);
   }
   const routed=routeCurrentDossier(entries.get(q.id),{...record,criteria});
-  return {...routed,review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
+  return {...routed,...(short?.rangeClue?{range_clue:true}:{}),review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
    form_signal:cmp?null:observed.C.form_signal};
  });
  return {dossiers,queue:simBatches(index,dossiers,bank),new_pass:0};

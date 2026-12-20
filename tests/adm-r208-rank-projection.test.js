@@ -91,12 +91,17 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
   assert.equal(row.criteria.B.oracle_status,'VERIFIED');
   assert.equal(row.browser_paths_observed,8);
   assert.equal(row.semantic_status,'REVIEW');
-  if(!row.pending.includes('H'))assert.match(row.criteria.H.reason,/pregunta 39/);
+  if(!row.pending.includes('H'))assert.match(row.criteria.H.reason,row.id.includes('intermedio-4-')?/p. 56, pregunta 36/:/pregunta 39/);
   for(const k of row.pending)pending[k]=(pending[k]??0)+1;
  }
  assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
- assert.deepEqual(pending,{C:25,G:10,H:120});
- assert.equal(queue.adm_operational.admission_candidates,29);
+ assert.deepEqual(pending,{C:35,E:1,G:10,H:60});
+ assert.equal(queue.adm_operational.admission_candidates,64);
+ const clues=dossiers.records.filter(x=>x.range_clue);
+ assert.equal(clues.length,13);
+ assert.ok(clues.every(x=>x.insufficient.includes('C')&&x.decision==='REPAIR'));
+ assert.ok(dossiers.records.find(x=>x.id.endsWith('intermedio-4-6')).insufficient.includes('E'));
+ assert.equal(dossiers.records.filter(x=>x.pending.includes('C')&&!x.range_clue).length,22);
  const stale=recoverFractions(bank,()=> 'stale UI');
  assert.equal(stale.queue.adm_operational.admission_candidates,0);
  assert.ok(stale.dossiers.records.every(r=>r.pending.includes('H')));
@@ -114,17 +119,18 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
 import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
 import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
 import {readFileSync as readEvidence} from 'node:fs';
-test('R208 M2 updates only the 29 reviewed hashes on the teacher surface, never the exam',()=>{
+test('R208 M2 updates only the 64 reviewed hashes on the teacher surface, never the exam',()=>{
  const original=prepareArithmeticTeacherBundle(),before=digest(original);
  const output=projectReviewedFractions(original);
  assert.equal(digest(original),before);
  const bank=new Map(studyProjection().map(q=>[q.id,q]));
  const updates=output.rows.filter((r,i)=>r!==original.rows[i]);
- assert.equal(updates.length,29);
+ assert.equal(updates.length,64);
+ assert.deepEqual(['basico','intermedio','avanzado'].map(l=>updates.filter(q=>q.level===l).length),[7,28,29]);
  for(const r of updates){
   const q=bank.get(r.id);
   assert.deepEqual([r.subtopic,r.role,r.level,r.hash,r.candidate_only,r.review_status],
-    ['Fracciones','estudio','avanzado',digest(q),true,'REVIEW_DOCENTE']);
+    ['Fracciones','estudio',q.level,digest(q),true,'REVIEW_DOCENTE']);
   assert.deepEqual([r.options,r.correct,r.optionExplanations],[q.options,q.correct,q.optionExplanations]);
  }
  const bad=structuredClone(original);
