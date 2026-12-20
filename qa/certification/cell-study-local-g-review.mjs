@@ -466,7 +466,7 @@ export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReserve
   // reads the actual CI file and rejects any unreviewed successor.
   if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='4e3f7c2e334849e7d6018738473f524aff61a1a0'){
    assert.equal(blob(reader('qa/certification/cell-publication-e1.mjs')),
-    'bb363a2297d9243ffd0916943b9de4a75ba9d719','stale R243 workflow reader');
+    '6c1dae514649cb43ecbe5e42e4ffdd733e3e14a9','stale R243 workflow reader');
    bytes=Buffer.from(bytes.toString()
     .replace("import {assertCellWorkflow} from './cell-publication-e1.mjs';\n",'')
     .replace("assertCellWorkflow(reader('.github/workflows/deploy.yml'));",
