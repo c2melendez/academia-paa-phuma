@@ -24,6 +24,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
   compare:{type:'boolean'},
   'recover-originals':{type:'string'}, // private evidence directory, never copied into dist
   'exam-only':{type:'boolean'},
+  'price-repairs':{type:'boolean'}, // extend the fifteen R244 witnesses to all 450 QA successors
   'review-games':{type:'boolean'},
   'play-dir':{type:'string'},
   'play-sha':{type:'string',default:'31266e218897d5267695abefb14ad6f87c7bd706'},
@@ -37,6 +38,7 @@ for(const [name,revision] of [['Play',expectedPlay],['PAA',expectedSim]])
 assert.notEqual(Boolean(values.export),Boolean(values.compare),'select --export or --compare');
 assert.ok(input,'supply a fingerprint input or output file');
 const reviewGames=values['review-games'];
+assert.ok(!values['price-repairs']||reviewGames,'--price-repairs requires --review-games');
 assert.ok(!reviewGames||(values.compare&&values['play-dir']),'review requires --compare and --play-dir');
 // After PR-07 admission the private projection contains only the reserved exam.
 const examOnly=values['exam-only'];
@@ -59,9 +61,11 @@ async function playProjection(){
  assert.deepEqual(review.lessons.map(q=>[q.id,q.prompt,q.objectiveIds]),plan.activities.map(q=>[q.id,q.prompt,q.objective_ids]));
  assert.deepEqual(review.transfer.map(q=>[q.prompt,q.objectiveIds]),plan.transfer_tasks.map(q=>[q.prompt,q.objective_ids]));
  const project=(id,kind,q,parts,objective_ids=[])=>({id,kind,hash:sha(JSON.stringify(q)),objective_ids,fields:[...new Set(parts)].map(fingerprintVisible)});
+ const strata=new Map();
  const games=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>{
   const pool=mathM3R197CandidatePool('Aritmética','Proporciones',level,mode);
   assert.equal(pool.length,({principiante:30,intermedio:50,avanzado:70})[level]);
+  for(const q of pool)strata.set(q.id,[level,mode]);
   return pool.map(q=>project(q.id,'PLAY',q,gameFields(q)));
  }));
  assert.equal(games.length,450);
@@ -98,6 +102,34 @@ async function playProjection(){
    staged.push({...candidate,previous_hash:prior.hash});
   }
   Object.assign(candidateDependencies,{[path]:sha(readFileSync(resolve(playDir,path))),[dossier]:sha(bytes),[contract_ref]:contract_sha256});
+  if(values['price-repairs']){
+   const pricePath='qa/certification/rdg/proportions-price-repairs.mjs';
+   const {projectPriceRepairs}=await playFile(pricePath);
+   const projection=projectPriceRepairs();
+   const frozen=new Map(staged.map(q=>[q.id,q]));
+   assert.equal(projection.length,games.length,'incomplete price review');
+   assert.equal(new Set(projection.map(r=>r.id)).size,games.length,'duplicate price review');
+   for(const row of projection){
+    const {id,model,objective,lesson,transfer:target}=row;
+    const prior=games.find(q=>q.id===id);
+    assert.ok(prior&&model.id===id&&row.status==='REVIEW','unknown or activated price review');
+    assert.equal(prior.hash,row.previous_hash,'price predecessor drift');
+    const candidate=project(id,'PLAY_REVIEW',model,gameFields(model),[objective]);
+    assert.equal(candidate.hash,row.candidate_hash,'price content drift');
+    assert.notEqual(candidate.hash,prior.hash,'unchanged price review');
+    assert.ok(guided.some(q=>q.id===lesson&&q.objective_ids.includes(objective)),'price lesson drift');
+    assert.ok(transfer.some(q=>q.id===target&&q.objective_ids.includes(objective)),'price transfer drift');
+    if(frozen.has(id)){
+     assert.deepEqual({...candidate,previous_hash:prior.hash},frozen.get(id),'R244 drift');
+     continue;
+    }
+    assert.deepEqual([model.level,model.mode],strata.get(id),'price stratum drift');
+    assert.equal(objective,model.level==='principiante'?'PR-01':'PR-07','price objective drift');
+    staged.push({...candidate,previous_hash:prior.hash});
+   }
+   assert.equal(staged.length,games.length,'incomplete price comparison');
+   candidateDependencies[pricePath]=sha(readFileSync(resolve(playDir,pricePath)));
+  }
  }
  assert.equal(checkout(playDir),expectedPlay,'Play checkout changed during export');
  execFileSync('git',['-C',playDir,'diff','--quiet','HEAD','--']);
