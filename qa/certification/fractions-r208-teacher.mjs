@@ -10,8 +10,9 @@ import {validateTeacherBundle} from '../../src/revision-docente.js';
 export function projectReviewedFractions(bundle,read){
  validateTeacherBundle(bundle);
  const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio',read);
- assert.equal(digest(segment),'f01971fcaba43f636c113c880296568c1bb44cb0e31f999188fcaa3b0ac12291','adjudication drift');
+ assert.equal(digest(segment),'fec9af261b1f24a62f98ffe4124b6e0c3ed64d6f5f0f07e0fd0e25f405e39c8a','adjudication drift');
  const bank=studyProjection(),byId=new Map(bank.map(q=>[q.id,q]));
+ assert.equal(digest(bank),segment.source.short_form.study_projection);
  const decisions=new Map(segment.records.map(r=>[r.id,r]));
  const dossiers=new Map(recoverFractions(bank).dossiers.records.map(d=>[d.id,d]));
  const raw=id=>createHash('sha256').update(JSON.stringify(byId.get(id))).digest('hex');
@@ -30,8 +31,9 @@ export function projectReviewedFractions(bundle,read){
   assert.equal(digest(d),r.dossier_sha256);
   assert.equal(digest(q),r.reviewed_content_hash);
   assert.equal(d.content_hash,r.reviewed_content_hash);
+  assert.equal(q.level,r.level);
   assert.deepEqual([row.hash,row.candidate_only,row.subtopic,row.role,row.level,row.prompt],
-   [d.prior_hash,true,'Fracciones','estudio','avanzado',q.prompt]);
+   [d.prior_hash,true,'Fracciones','estudio',q.level,q.prompt]);
   const {candidateOnly,reviewStatus,...live}=q;
   assert.equal(digest(live),r.proposed_live_content_hash);
   decisions.delete(row.id);

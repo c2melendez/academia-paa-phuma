@@ -600,6 +600,746 @@
      "unique": true
     }
    ]
+  },
+  "bounds": {
+   "date": "2026-12-20",
+   "base": "f6efdb13a32768b168d52dc30c01b41282b61cab",
+   "environment": "Local Node 24.24.0, Chromium 141.0.7390.0, Playwright 1.62.1",
+   "command": "node scripts/audit-adm-arithmetic-study-browser.mjs --fra-<family> --bounds",
+   "scope": "7 × 10 ID × 8 recorridos. 26 sucesores. Los otros 44 controles de conservación no suman decisiones. Fuentes y paths idénticos a recovery.sources y recovery.paths.",
+   "records": [
+    {
+     "id": "adm-r208-fracciones-intermedio-3-4",
+     "content_hash": "c0ba552982dd5446d4709ab32baa4179c5e61cbdb1991bd2424d41bde63d434d",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "e48441280cc1a3473f7a7ee6cba7bc9d2457550e893c494415f18929435a2358"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-3-8",
+     "content_hash": "847657c3c743c79479579eede92f761c60856cfe1268c96c5e0555934fd5f400",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "44a43a8f1b49196867cbc86d0d2d4e1e6bcc07831b8745478555de83b9af9553"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-3-9",
+     "content_hash": "ffa7dc64112cef3ae8e2b60a0faa05e4c84b0dc803a907c38eee80199324f520",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "ce0fe0f17b7403e5e91989b5c27fcbca979abd232f53e01bdbcaf33c064eb35e"
+    },
+    {
+     "id": "adm-r208-fracciones-avanzado-4-9",
+     "content_hash": "af851c7fb184d23d208b3bc6400105ba58e5f6334b37d7758c5bcb1a0330343c",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "c874d25714199c246e918be871f4a6bf317f85bed222ecf4fa7375ee69a4ef3b"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-4-0",
+     "content_hash": "7b74e708fa50d870a934d38b0c112d830d17d12004fd2625baf290e7a96bd585",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "ca51e0dabfdd63760221e0f571eeb7cb85fbeeafb83c0fd5ff80d611ca5fc836"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-4-5",
+     "content_hash": "15e753cc61269413fc4b568569a914479addeae0f249e7e9cebc3445b130de64",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "3a96959c778ed8ed49bede982ec5f1aef38a7329bf98b7d55feb5c1efef60b3f"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-4-6",
+     "content_hash": "4e519d6103646ac9deb87e7e09d9a226407e12d701204ebeec4201c63f2a4d72",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "83eb05ea3d594f17e2a427e07aea798b37ff8e1ca31b35f97bb5ffa81523c617"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-4-8",
+     "content_hash": "ab24669aa3d63207c5773ca1a408d29681dbf53cc2ddf0dac855d76c3d6e87df",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "0d70912a084d411f01ec583d092a5ccf520fc1012f0fd006838560ffb8f9a60c"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-4-9",
+     "content_hash": "f703b2e1ee93e4bead4bdb07e33516699566b3fa7e5b02ae01d8335612a9f8ad",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "a160319ac55cc5704ed280fcf5edfce61c94f6b9c78d25dbc66f6dbd425e2e9d"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-2-0",
+     "content_hash": "3f5e7a3dc324bc9229c8c006fc0a41640a3227c6674c5f39e6fc31cf9c830db7",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "ca653fcc77b3f1b13adf869f5d054bab807806a8c970f25f885a7ae7a8dc5dae"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-2-1",
+     "content_hash": "5f824c4f3d51d506de47b75fdd150914ba6e97266ec87543b2346e068e2cf5d9",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "42c48f1a3b6292b49d6b13a70811717cea7e5b774aad38acae01a3ee6a652fb5"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-2-4",
+     "content_hash": "c32b286d0c7b1922d0da8fb3f239cd34995d873bde6a0eb9c8667f13c1350c71",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "b78438f323035dbc075fd2751e222b374a40a17088d1a349faeb73154c9b2f5f"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-2-5",
+     "content_hash": "be439f0558f9eb3970eef3422e1d32927aab9c8e2f56d28549f37774bf07c21f",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "ee01894473e331599192ededace3dbace3f936c856fad2b69d6719a00ae5675a"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-1-0",
+     "content_hash": "7f4847018908300247cbed5a3d2450afe29c12ea3cb4653e068fd5098e7973d3",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "06e0ffaafbfa4525028675f2c0e0afe58507838a8112056ca1e1490f0e108352"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-1-5",
+     "content_hash": "bcbac4e807eb15346326fca6c213d5c99d271a8743a1f2515d187d8392d2c487",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "2ed612dbcacfc5c2b2ceefac4ec2d409a1f454c2a24bf93f8c969ff4a289ce1c"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-1-6",
+     "content_hash": "c92c887b43ceee8459f16f743bfac56fa681fafa8336a83a1c6a098ac3ca0a99",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "5f87178c0d1b9843fc7d0cbc2b80ff340ef96671cef18627ff6ec4135c6dba52"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-1-8",
+     "content_hash": "e2d7e2265f4061e2ba841388431bd903312c38d8e67f98a6a50bbbe85ca7771a",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "c240d3443097a52b2d8dfa7da5ac37bf8dfb0d564ca15607036488ae537a3cbd"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-1-9",
+     "content_hash": "2a6630fd46e154a453f71b39cbfb215a9bb2a1580e79ffc6a4e95e8a181c7bd8",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "0f8f8e39c1d0b71dd2cf64bdde30275526198bfe4da41cd1575561709522dfe2"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-0-3",
+     "content_hash": "a1b7b5b821e5c868eb3af0bca9b499c17c866ce01a0de9e51c9975ba28cc8559",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "2757490b21aaa895983c34b34467bfd20e4964f117056dd5dfdca8fcdbc989d8"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-0-4",
+     "content_hash": "d1f7bc39e5e983181943dd16cfdd2a9de54d092ede1be5124fcd17240116e4c7",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "6b1c821bc3fd4864b7176936d007d64af030e24f20f42df803e01131d930cbb7"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-0-7",
+     "content_hash": "54662ab13ef8bba1706ff6bda8a63db038de5879148f08cbc220e7a626539c63",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "74264d2009837ec0c250be002944bb316d99c9c192646606b4e46e2eb1811d80"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-0-8",
+     "content_hash": "639604f9518b7764605d4e8463b4b23e08b298d72754d3443ff92520c78ed47d",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "a3f4e1127ba0882757257b7d8e3a4ad6c26aa6cef58fc2cadde6d830c8a04c14"
+    },
+    {
+     "id": "adm-r208-fracciones-intermedio-0-9",
+     "content_hash": "4577ed023b72f97c317a739d63e7d0b410d6db30c42a9a7189e3f4625538549f",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "3128956186a564d33c4a2836fa54372c0a971fa834c07707b7dfc4a110d78dca"
+    },
+    {
+     "id": "adm-r208-fracciones-basico-3-4",
+     "content_hash": "443943cba009bfbf2d043797004d660f28bac93741433edb3c25a0414e5fe919",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "16684dda40e3c4d46a77ea771ad6f4ccfae28b7801b8e44001b1d653d55703e2"
+    },
+    {
+     "id": "adm-r208-fracciones-basico-3-8",
+     "content_hash": "1edb4e19bfc19b351b58530704b96f0ecf26da61afd551e2e0d4d5b8f9363b5a",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "41773d381277f19ab0abc0d1af83243ee6ac4293f90f381f4406e51a1450e3aa"
+    },
+    {
+     "id": "adm-r208-fracciones-basico-3-9",
+     "content_hash": "856509a27c85868b0ce3922de5e3ac333040d94b16544f1883081945ab845a07",
+     "paths": [
+      "1365/0",
+      "1365/1",
+      "1365/2",
+      "1365/3",
+      "390/0",
+      "390/1",
+      "390/2",
+      "390/3"
+     ],
+     "prior": "42812ba60845d9d1313ebfa34eeb3d2fc0397f2b6a35090db355d80b8bcd6fe6"
+    }
+   ],
+   "browser_revision": "e09057918343483185e46cf979f2b84822ad8db0",
+   "script_sha256": "4a5aac864ec1087d413731f79f8e40b35a9667e7cae526ec4917e9af5482b0f7",
+   "patches": {
+    "adm-r208-fracciones-intermedio-3-4": [
+     [
+      3,
+      "4/3",
+      "Invertiste el cociente."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-3-8": [
+     [
+      2,
+      "13/8",
+      "Multiplicaste por 3 y omitiste el denominador del factor."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-3-9": [
+     [
+      1,
+      "42/25",
+      "Multiplicaste por 3 y omitiste el denominador del factor."
+     ],
+     [
+      2,
+      "14/45",
+      "Dividiste entre tres el resultado."
+     ]
+    ],
+    "adm-r208-fracciones-avanzado-4-9": [
+     [
+      0,
+      "1/5",
+      "Sumaste los productos."
+     ],
+     [
+      2,
+      "1/14",
+      "Dividiste entre dos el resultado."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-4-0": [
+     [
+      0,
+      "15",
+      "Calculaste los restantes."
+     ],
+     [
+      1,
+      "60",
+      "Omitiste aplicar la fracción."
+     ],
+     [
+      2,
+      "180",
+      "Omitiste dividir entre cuatro."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-4-5": [
+     [
+      0,
+      "30",
+      "Calculaste los restantes."
+     ],
+     [
+      1,
+      "120",
+      "Omitiste aplicar la fracción."
+     ],
+     [
+      3,
+      "360",
+      "Omitiste dividir entre cuatro."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-4-6": [
+     [
+      0,
+      "132",
+      "Omitiste aplicar la fracción."
+     ],
+     [
+      2,
+      "396",
+      "Omitiste dividir entre cuatro."
+     ],
+     [
+      3,
+      "11",
+      "Dividiste el total entre doce en lugar de entre cuatro."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-4-8": [
+     [
+      1,
+      "156",
+      "Omitiste aplicar la fracción."
+     ],
+     [
+      2,
+      "13",
+      "Dividiste el total entre doce en lugar de entre cuatro."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-4-9": [
+     [
+      1,
+      "168",
+      "Omitiste aplicar la fracción."
+     ],
+     [
+      3,
+      "14",
+      "Dividiste el total entre doce en lugar de entre cuatro."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-2-0": [
+     [
+      3,
+      "5/28",
+      "Duplicaste el resultado."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-2-1": [
+     [
+      1,
+      "1/3",
+      "Sumaste numeradores y denominadores."
+     ],
+     [
+      2,
+      "1/2",
+      "Sumaste los denominadores."
+     ],
+     [
+      3,
+      "12/833",
+      "Dividiste entre siete otra vez."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-2-4": [
+     [
+      0,
+      "2/3",
+      "Sumaste los denominadores."
+     ],
+     [
+      2,
+      "9/140",
+      "Multiplicaste por 1/7 en lugar de 2/7."
+     ],
+     [
+      3,
+      "9/490",
+      "Dividiste entre siete otra vez."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-2-5": [
+     [
+      3,
+      "40/147",
+      "Duplicaste el resultado."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-1-0": [
+     [
+      3,
+      "2/5",
+      "Restaste sin igualar denominadores."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-1-5": [
+     [
+      3,
+      "1/5",
+      "Restaste sin igualar denominadores."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-1-6": [
+     [
+      1,
+      "47/132",
+      "Sumaste en vez de restar."
+     ],
+     [
+      3,
+      "1/6",
+      "Restaste los numeradores y conservaste solo el segundo denominador."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-1-8": [
+     [
+      0,
+      "55/182",
+      "Sumaste en vez de restar."
+     ],
+     [
+      1,
+      "1/91",
+      "No ajustaste numeradores."
+     ],
+     [
+      3,
+      "1/7",
+      "Restaste los numeradores y conservaste solo el segundo denominador."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-1-9": [
+     [
+      0,
+      "59/210",
+      "Sumaste en vez de restar."
+     ],
+     [
+      2,
+      "1/7",
+      "Restaste sin igualar denominadores."
+     ],
+     [
+      3,
+      "2/15",
+      "Restaste los numeradores y conservaste solo el segundo denominador."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-0-3": [
+     [
+      1,
+      "25/36",
+      "Duplicaste el resultado."
+     ],
+     [
+      2,
+      "3/17",
+      "Sumaste los denominadores."
+     ],
+     [
+      3,
+      "1/24",
+      "No ajustaste los numeradores."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-0-4": [
+     [
+      0,
+      "28/45",
+      "Duplicaste el resultado."
+     ],
+     [
+      1,
+      "3/19",
+      "Sumaste los denominadores."
+     ],
+     [
+      2,
+      "1/30",
+      "No ajustaste los numeradores."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-0-7": [
+     [
+      1,
+      "156/37",
+      "Invertiste el resultado."
+     ],
+     [
+      2,
+      "1/12",
+      "Tomaste solo el primer sumando."
+     ],
+     [
+      3,
+      "2/13",
+      "Tomaste solo el segundo sumando."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-0-8": [
+     [
+      0,
+      "3/182",
+      "No ajustaste los numeradores."
+     ],
+     [
+      1,
+      "3/14",
+      "Sumaste los numeradores y conservaste solo el segundo denominador."
+     ],
+     [
+      2,
+      "1/13",
+      "Tomaste solo el primer sumando."
+     ]
+    ],
+    "adm-r208-fracciones-intermedio-0-9": [
+     [
+      0,
+      "43/105",
+      "Duplicaste el resultado."
+     ],
+     [
+      1,
+      "3/29",
+      "Sumaste los denominadores."
+     ],
+     [
+      3,
+      "1/70",
+      "No ajustaste los numeradores."
+     ]
+    ],
+    "adm-r208-fracciones-basico-3-4": [
+     [
+      3,
+      "3/10",
+      "Multiplicaste los numeradores."
+     ]
+    ],
+    "adm-r208-fracciones-basico-3-8": [
+     [
+      0,
+      "1/24",
+      "Restaste los numeradores."
+     ],
+     [
+      2,
+      "1/8",
+      "Tomaste solo el segundo sumando."
+     ],
+     [
+      3,
+      "1/4",
+      "Multiplicaste los numeradores."
+     ]
+    ],
+    "adm-r208-fracciones-basico-3-9": [
+     [
+      3,
+      "2/5",
+      "Duplicaste el numerador."
+     ]
+    ]
+   }
   }
  }
 }

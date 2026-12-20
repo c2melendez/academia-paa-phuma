@@ -15,10 +15,69 @@ import {simBatches} from './production-batches.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const evidence=name=>JSON.parse(read('qa/certification/evidence/ADM-'+name+'.json'));
 const comparison='r208-comparacion';
-export function studyProjection(){
+// Keep the original provider byte-identical for historical E/G/H/PC-PF.
+// Apply only the observed distractor deltas, never the keyed response.
+export function studyProjection(project){
+ const {bounds}=evidence('R208-FV1-fractions-visible-form-successors').recovery;
+ assert.deepEqual(Object.keys(bounds.patches).sort(),bounds.records.map(x=>x.id).sort());
+ const overlay=family=>projectFractionRankReview(family).map(q=>{
+  const changes=bounds.patches[q.id];
+  if(!changes)return q;
+  const next=structuredClone(q);
+  for(const [i,value,reason] of changes){
+   assert.ok(Number.isInteger(i)&&i>=0&&i<4&&i!==q.correct&&reason);
+   next.options[i]=value;
+   next.optionExplanations[i]=reason+' '+q.explanation;
+  }
+  return next;
+ });
+ project??=overlay;
  return [...new Set(base.map(q=>q.familyId))].flatMap(f=>f===comparison?
-  base.filter(q=>q.familyId===f):projectFractionRankReview(f));
+  base.filter(q=>q.familyId===f):project(f));
 }
+// Compare the operation actually displayed, independently of the keyed index.
+// PHUMA Pre-U 2026, printed pp. 56–57 and 60. Same response form at lower
+// load: no claim that the guide assigns a difficulty to these exercises.
+export function reviewShortForm(q,pc){
+ const simple=/^Calcula (\d+)\/(\d+) ([+−×÷]) (\d+)\/(\d+)\.$/.exec(q.prompt);
+ const stock=/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/.exec(q.prompt);
+ if(!simple&&!stock)return null;
+ const values=q.options.map(x=>{
+  assert.match(x,/^\d+(?:\/[1-9]\d*)?$/);
+  const [a,b=1]=x.split('/').map(Number);
+  return a/b;
+ });
+ assert.equal(new Set(values).size,4);
+ let comparison,objective,family,plausible;
+ if(stock){
+  const total=Number(stock[1]);
+  assert.ok(q.options.every(v=>/^\d+$/.test(v)));
+  objective='FR-03';family='fraccion-de-cantidad';
+  comparison='Guía UNAH 2026 p. 56, pregunta 36. Base explícita y tasa directa. Se pide la parte, no el saldo. La tasa se expresa como fracción y las cuatro cantidades en sacos toman la unidad del enunciado. Total: '+total+'.';
+  plausible=values.filter(v=>v>0&&v<total);
+ }else{
+  const [,a,b,op,c,d]=simple;
+  const left=Number(a)/Number(b),right=Number(c)/Number(d);
+  assert.ok(left>0&&left<1&&right>0&&right<1);
+  objective=op==='×'?'FR-06':'FR-04';
+  const operation={
+   '+':b===d?'Sumar partes iguales sin cambiar la unidad':'Igualar unidades y sumar numeradores ajustados',
+   '−':'Igualar unidades y restar los numeradores en orden',
+   '×':'Multiplicar los dos numeradores y los dos denominadores',
+   '÷':'Invertir el divisor y multiplicar'
+  }[op];
+  family={'+':b===d?'suma-homogenea':'suma-heterogenea','−':'resta-heterogenea','×':'producto','÷':'cociente'}[op];
+  comparison='Guía UNAH 2026 p. 57, pregunta 39'+(['×','÷'].includes(op)?' y p. 60, pregunta 50':'')+
+    '. Expresión numérica autónoma, petición de valor único y cuatro resultados numéricos. Se aísla una operación de la combinación, sin radical ni datos de contexto. '+operation+' en '+q.prompt.slice(8);
+  plausible=values.filter(v=>op==='+'?v>Math.max(left,right):op==='−'?v<left:
+    op==='×'?v<Math.min(left,right):v>left);
+ }
+ assert.equal(q.familyId,'r208-'+family);
+ assert.equal(pc.objective,objective);
+ assert.equal(q.level,family==='suma-homogenea'?'basico':'intermedio');
+ return {comparison,rangeClue:plausible.length<2};
+}
+
 const adequate=(reason,...evidence)=>({status:'ASSESSED_SUFFICIENT',score:3,reason,evidence});
 export function recoverFractions(bank=studyProjection(),reader=read){
  const {recovery:r}=evidence('R208-FV1-fractions-visible-form-successors');
@@ -51,7 +110,11 @@ export function recoverFractions(bank=studyProjection(),reader=read){
  const numeric=bank.filter(q=>q.familyId!==comparison);
  const difficulty=new Map(inspectRankDifficulty(numeric).records.map(x=>[x.id,x]));
  const priorF=new Map(evidence('arithmetic-rank-F-observed').records.map(x=>[x.id,x]));
- const browser=numeric.map(q=>({id:q.id,content_hash:digest(q),paths})).sort((a,b)=>a.id.localeCompare(b.id));
+ const before=new Map(studyProjection(projectFractionRankReview).map(q=>[q.id,q]));
+ const repairs=new Map(r.bounds.records.map(d=>[d.id,d]));
+ assert.equal(repairs.size,26);
+ assert.deepEqual([...repairs.keys()].sort(),bank.filter(q=>digest(q)!==digest(before.get(q.id))).map(q=>q.id).sort(),'unreviewed successor');
+ const browser=numeric.map(q=>before.get(q.id)).map(q=>({id:q.id,content_hash:digest(q),paths})).sort((a,b)=>a.id.localeCompare(b.id));
  assert.equal(digest(browser),r.rank.records_digest,'browser lineage');
  const deps=digest({plan:r.plan,source:anchors.source_sha256,oracle:digest(read('qa/certification/fractions-r208-oracle.mjs')),rank:r.rank.records_digest});
  const index=buildIndex(bank,auditIdentities(bank),[],deps);
@@ -69,6 +132,14 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   const members=base.filter(x=>x.familyId===q.familyId);
   assert.equal(digest(members.map(x=>[x.id,digest(x)])),group.review_hashes[q.familyId]);
   const cmp=q.familyId===comparison;
+  const prior=before.get(q.id),repair=repairs.get(q.id);
+  if(repair){
+   assert.equal(repair.prior,digest(prior));
+   assert.equal(repair.content_hash,hash);
+   assert.deepEqual(repair.paths,paths);
+   assert.deepEqual({...q,options:prior.options,optionExplanations:prior.optionExplanations},prior);
+   assert.equal(checkFraction(prior).key,checkFraction(q).key);
+  }
   const witness=checkFraction(q);
   const procedure=inspectFractionCausal(old);
   const actual=cmp?procedure:inspectFractionRankCausal(q);
@@ -80,15 +151,23 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   if(!cmp){
    for(const [k,map] of Object.entries(byCriterion)){
     const row=map.get(q.id);
-    assert.equal(row.content_hash,hash,k+' identity');
+    assert.equal(row.content_hash,digest(prior),k+' identity');
     assert.equal(row.family_id,q.familyId);
     observed[k]=row;
    }
    const pc=observed['PC-PF'];
    assert.equal([pc.objective,pc.guided,pc.transfer].join('/'),link);
    assert.deepEqual(observed.H.paths,paths);
-   assert.deepEqual(inspectRankDistractors(q),observed.C);
-   assert.deepEqual(inspectRankClarity(q),observed.D);
+   assert.deepEqual(inspectRankDistractors(prior),observed.C);
+   assert.deepEqual(inspectRankClarity(prior),observed.D);
+   if(repair){
+    observed.C=inspectRankDistractors(q);
+    observed.D=inspectRankClarity(q);
+    assert.equal(observed.C.form_signal,false);
+    assert.equal(actual.wrong.includes('Sumaste el numerador al total.'),false);
+    assert.equal(observed.G.key,witness.key);
+    assert.equal(observed.G.answer_index,q.correct);
+   }
    if(!observed.C.form_signal&&observed.C.C.status==='ASSESSED_SUFFICIENT')
     criteria.C=adequate(observed.C.wrong_causes.join(' / '),ref,'ADM-arithmetic-rank-C-observed');
    if(observed.D.D.status==='ASSESSED_SUFFICIENT')
@@ -117,10 +196,19 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   criteria.A=adequate(operation+' '+link+' — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.',ref,r.plan,anchors.source_sha256);
   criteria.B={...adequate('Solución exacta desde «'+q.prompt+'». Coincide una sola opción, sin equivalentes.',ref,witness.subcheck),oracle_status:'VERIFIED'};
   criteria.E=adequate('Procedimiento del estímulo y tres rutas de error contrastadas con las explicaciones visibles de '+q.familyId+'.',ref,actual.subcheck);
+  const short=cmp?null:reviewShortForm(q,observed['PC-PF']);
+  if(short){
+   if(repair)assert.equal(short.rangeClue,false);
+   if(short.rangeClue)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,
+    reason:'Solo una alternativa satisface la cota inmediata del enunciado. Revisar distractores.',evidence:[ref]};
+   if(q.familyId==='r208-fraccion-de-cantidad'&&actual.wrong.includes('Sumaste el numerador al total.'))
+    criteria.E={status:'ASSESSED_INSUFFICIENT',score:2,reason:'Se añadió la cuarta parte del total, no el numerador 3.',evidence:[ref]};
+   if(ui)criteria.H=adequate(short.comparison+' Teclado, foco y explicación posterior en 390 y 1365 px.',ref,r.rank.records_digest,form.source_sha256);
+  }
   const comparisonRecord=comparisons.get(q.id);
   if(ui&&comparisonRecord){
    const d=comparisonRecord;
-   assert.equal(d.content_hash,hash);
+   assert.equal(d.content_hash,digest(prior));
    assert.equal(d.family,q.familyId);
    assert.equal(d.numeric_options,4);
    assert.equal(q.options.length,4);
@@ -129,8 +217,14 @@ export function recoverFractions(bank=studyProjection(),reader=read){
    assert.match(q.prompt,/^Calcula \(.+\) [×÷−] /);
    criteria.H=adequate(d.comparison+' '+form.reason+' Cuatro respuestas por teclado en 390 y 1365 px, con foco y explicación posterior.',ref,r.rank.records_digest,form.source_sha256);
   }
+  if(repair){
+   const receipt='R208/bounds/'+digest(repair);
+   for(const k of ['C','D','E','G','H'])if(criteria[k].score>=3)
+    criteria[k]={...criteria[k],evidence:[...criteria[k].evidence,receipt]};
+   if(criteria.G.score>=3)criteria.G.reason+=' Se mantienen enunciado, objetivo y resultado, con nuevas opciones contrastadas por causa.';
+  }
   const routed=routeCurrentDossier(entries.get(q.id),{...record,criteria});
-  return {...routed,review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
+  return {...routed,...(short?.rangeClue?{range_clue:true}:{}),review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
    form_signal:cmp?null:observed.C.form_signal};
  });
  return {dossiers,queue:simBatches(index,dossiers,bank),new_pass:0};
