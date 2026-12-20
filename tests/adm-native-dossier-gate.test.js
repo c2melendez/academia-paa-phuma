@@ -199,6 +199,27 @@ test('ADM 2.2 Proporciones reviews current items independently of archived files
  const paa='a'.repeat(40),items=data.simulacro.map(item=>({item}));
  const proofs=data.decisions.map(decision=>({decision,play_checkout:play,paa_checkout:paa,plan_sha256:plan}));
  const assemble=parts=>assembleProportionsReview(Buffer.from(parts.map(r=>JSON.stringify(r)).join('\n')),repaso,{total:24,per_level:8},play,plan,paa);
+ const subset=parts=>{
+  const quota={total:24,per_level:8},opts={slice:true};
+  const payload=assembleProportionsReview(Buffer.from(parts.map(r=>JSON.stringify(r)).join('\n')),repaso,quota,play,plan,paa,opts);
+  return assessCurrentProportions(payload,repaso,quota,play,plan,[],opts);
+ };
+ const one=subset([proofs[0],items[0]]);
+ assert.equal(one.missing,23);
+ assert.equal(one.reverse_coverage,'PENDING');
+ assert.equal(one.exclusive,'PENDING');
+ assert.equal(one.activation,false);
+ assert.equal(one.full_exam_enabled,false);
+ assert.equal(one.new_pass,0);
+ assert.equal(one.rows[0].decision,'COMPLETE_CRITERIA');
+ assert.deepEqual(one.rows[0].pending,['G']);
+ assert.equal(subset(items.slice(0,12)).rows.length,12);
+ assert.equal(subset(items.slice(0,23)).missing,1);
+ assert.ok(!JSON.stringify(one).includes('test fixture-'));
+ for(const bad of [[],items,[items[0],items[0]],[items[0],proofs[1]],
+  [{item:{...items[0].item,level:'other'}}],
+  [...items.slice(0,8),{item:{...items[8].item,level:'basico'}}]])assert.throws(()=>subset(bad));
+ assert.throws(()=>assemble([items[0]]));
  const bare=run(assemble(items));
  assert.ok(bare.rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='ABCDEFGH'));
  const split=run(assemble([...proofs.slice(1).reverse(),...items]));
