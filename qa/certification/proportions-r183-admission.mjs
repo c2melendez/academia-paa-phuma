@@ -24,7 +24,9 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
  for(const p of required){
   const expected=evidence.git_blob_dependencies[p],actual=blob(read(p));
   const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='a1dadeed99e6e2814cc259f0a7d57efaa4491596'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
-  need(p==='data/questionBank.js'?matchesProportionsBank(expected,actual,read):actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
+  const scopedInventory=p==='scripts/adm-r172-proportions-ceg.mjs'&&
+   expected==='aaa2befed30745401c764e80d96f4d4f472fa914'&&actual==='30c3c9a80caff23be274cd147b483d7e7a959459';
+  need(p==='data/questionBank.js'?matchesProportionsBank(expected,actual,read):actual===expected||scopedInventory||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
  }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
  const deps=digest('R176 exact proportionality review'),idx=buildIndex(candidates,auditIdentities(candidates),[],deps),dossiers=projectDossiers(idx,candidates,[],deps,{includeR128GH:false});

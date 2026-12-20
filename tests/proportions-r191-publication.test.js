@@ -34,3 +34,16 @@ test('Proporciones rejects shared bank drift including the added Study import',(
  prior.git_blob_dependencies['data/questionBank.js']='0'.repeat(40);
  assert.throws(()=>reconcileProportionsPublication(bank(),{receipt:prior}),/stale publication dependency/);
 });
+
+import {checkBilateralInventory} from '../scripts/adm-r172-proportions-ceg.mjs';
+test('bilateral screens include current additions and reject losses and same-size substitutions',()=>{
+ const full=bank(),prior=full.slice(0,BANK.length+150);
+ checkBilateralInventory(prior);
+ checkBilateralInventory(full,true);
+ for(const i of [0,BANK.findIndex(q=>q.id.startsWith('idea-principal-study-')),BANK.length,full.length-1]){
+  assert.ok(i>=0);
+  assert.throws(()=>checkBilateralInventory(full.with(i,{id:'substitute'}),true));
+  assert.throws(()=>checkBilateralInventory(full.toSpliced(i,1),true));
+ }
+ assert.throws(()=>checkBilateralInventory(full.with(0,full[1]),true),/duplicate/);
+});

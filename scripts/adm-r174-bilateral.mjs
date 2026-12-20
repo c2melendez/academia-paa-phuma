@@ -1,3 +1,4 @@
+import {checkBilateralInventory} from './adm-r172-proportions-ceg.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -10,7 +11,7 @@ import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 const play=JSON.parse(readFileSync(process.argv[2],'utf8'));
 assert.equal(play.authority,'FINGERPRINTS_ONLY_NO_PASS');assert.equal(play.checkout,'0c8aa742860b060e550924c635e539f08c08487f');
 assert.equal(play.candidates.length,13);assert.equal(play.counts.math,450);assert.equal(play.counts.sessions,864);
-const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];assert.equal(live.length,1139);
+const live=[...BANK,...activateReviewedR128(readActivation()).map(r=>r.live)];checkBilateralInventory(live);
 const refs=[...live,...candidateBank(),...projectR116(BANK).filter(q=>q.editorialRevision==='ADM-R116'),...proportionsR169Candidates].map(q=>({id:q.id,fields:[q.prompt,q.passage,[q.passage,q.prompt].filter(Boolean).join(' ')].filter(s=>typeof s==='string'&&s.trim()).map(fingerprintVisible)}));
 function compare(a,rows,lexical=false){
  const exact=[],compound=[],structural=[],near=[];
