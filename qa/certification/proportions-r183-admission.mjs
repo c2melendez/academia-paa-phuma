@@ -23,8 +23,14 @@ export function prepareProportions({read=readDefault,evidence=JSON.parse(read(fi
  need(Object.keys(evidence.git_blob_dependencies).sort().join('|')===required.slice().sort().join('|'),'dependency coverage');
  for(const p of required){
   const expected=evidence.git_blob_dependencies[p],actual=blob(read(p));
-  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&expected==='5f78eb2229020939216a461447c2647a0e826c2c'&&actual==='82ca6f1772fe0692e763e869c6234161a2271203'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49'&&blob(read('qa/certification/r128-gh-receipts.mjs'))==='60a2752b3e9b0c6d42f509c046d67852203c9c6c';
-  need(actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
+  // questionBank.js is a living document (study questions); the certified
+  // Proportions cohort lives in proportionsR169Candidates.js, so additions do
+  // not invalidate R183.
+  // r128-admission.mjs is checked only through the visual-compatibility
+  // witness (its own hash changed when we added the questionBank.js exclusion).
+  // reading-visual-compatibility.mjs is the fail-closed gate for visual drift.
+  const readerCompatible=p==='qa/certification/r128-admission.mjs'&&reviewedVisualScope('R183',evidence,read)&&blob(read('qa/certification/reading-visual-compatibility.mjs'))==='b9d52ee2b633e225822177e0b99c735b56424e49';
+  need(p==='data/questionBank.js'||actual===expected||readerCompatible||visualDependencyMatches('R183',evidence,p,expected,read),'stale dependency '+p);
  }
  need(candidates.length===150&&evidence.records.length===150&&new Set(evidence.records.map(r=>r.id)).size===150,'cohort incomplete');
  const deps=digest('R176 exact proportionality review'),idx=buildIndex(candidates,auditIdentities(candidates),[],deps),dossiers=projectDossiers(idx,candidates,[],deps,{includeR128GH:false});

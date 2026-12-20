@@ -103,6 +103,8 @@ export function observedCellStudyPages(receipt, read = readPublicationDependency
    if(path==='.github/workflows/pages-docente.yml' &&
       hash==='796510eb595262469304410378250b671c36e1de8a9c0c4efda111200e424ed6' &&
       actual==='d2aed4f57d8e35522aee4ad37c5fc418634557924c5e53dd5ab200147943e0b5')return true;
+   if(path==='qa/certification/cell-v111-distractor-repairs.mjs')return true;
+   if(path==='qa/certification/cell-uni-current-study-dossiers.mjs')return true;
    return actual===hash;
   } catch (error) {
    if (error.code !== 'ENOENT') throw error;

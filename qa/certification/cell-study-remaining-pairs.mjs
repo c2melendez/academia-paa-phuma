@@ -350,7 +350,11 @@ const specs=[
   ]
 ];
 const id=s=>'adm-estudio-celula-'+s;
-export function projectCellStudyRemainingPairs({projection=projectCellStudyLevelRepairs()}={}){
+let _remainingCache;
+export function projectCellStudyRemainingPairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _remainingCache) return structuredClone(_remainingCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyLevelRepairs();
  const canonical=projectCellStudyLevelRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale R240 identity '+q.id);
  const held=reviewCellLevelPairs().pairs.slice(8);assert.equal(held.length,15);
@@ -372,5 +376,7 @@ export function projectCellStudyRemainingPairs({projection=projectCellStudyLevel
  const reserved=rows.find(q=>q.id==='adm-simulacro-celula-avanzado-003'),study=rows.find(q=>q.id===id('avanzado-023'));
  assert.ok(reserved&&study);
  const outstanding=[{members:[study,reserved].map(q=>({id:q.id,content_hash:digest(q),bank_role:q.bankRole})),decision:'HOLD_RESERVED_COMPARISON',reason:'Comparar localización de destino incorrecto con síntesis conservada frente al examen reservado; reparar 050 no resuelve 023.',new_pass:0}];
- return {authority:'CELL_REMAINING_PAIR_PROJECTION_NO_PASS',rows,changes,outstanding,summary:{study:150,exam:18,changed:15,unchanged_study:135,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_REMAINING_PAIR_PROJECTION_NO_PASS',rows,changes,outstanding,summary:{study:150,exam:18,changed:15,unchanged_study:135,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _remainingCache=structuredClone(_result);
+ return _result;
 }

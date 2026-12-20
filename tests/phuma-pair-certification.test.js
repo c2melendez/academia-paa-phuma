@@ -82,7 +82,7 @@ test('R6: four vocabulary successors preserve competency and distinguish the con
   assert.equal(new Set(q.options).size,4);
   for(let i=0;i<4;i++)if(i!==q.correct){assert.ok(q.optionExplanations[i].endsWith(q.explanation));assert.ok(q.optionExplanations[i].length>q.explanation.length+10);}
  }
- assert.equal(index.size,989);
+ assert.equal(index.size,1042);
 });
 
 test('R83: twelve original successors of cosmetic aliases with independently reviewed responses',()=>{

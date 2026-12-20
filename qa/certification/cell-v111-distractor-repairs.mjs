@@ -6,7 +6,11 @@ import {auditIdentities,stimulusKey} from '../../src/certification/identity.js';
 
 // V1.11: keep the existing six repairs and remove only material answer cues in
 // two intermediate Study items. This successor is isolated from admission.
-export function projectCellV111DistractorRepairs({projection=projectCellUniSingleDecisionRepair()}={}){
+let _distractorCache;
+export function projectCellV111DistractorRepairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _distractorCache) return structuredClone(_distractorCache);
+ const projection = hasProjection ? _opts.projection : projectCellUniSingleDecisionRepair();
  const canonical=projectCellUniSingleDecisionRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale distractor repair scope '+q.id);
@@ -50,5 +54,7 @@ export function projectCellV111DistractorRepairs({projection=projectCellUniSingl
  assert.equal(changes.length,2);
  assert.equal(rows.filter(q=>digest(q)!==digest(by.get(q.id))).length,2);
  const audit=auditIdentities(rows);assert.deepEqual(audit.duplicateIds,[]);assert.deepEqual(audit.stimulusCollisions,[]);
- return {...projection,authority:'CELL_V111_DISTRACTOR_SUCCESSORS_NO_PASS',rows,distractor_changes:changes,publication_authorized:false,new_pass:0};
+ const _result={...projection,authority:'CELL_V111_DISTRACTOR_SUCCESSORS_NO_PASS',rows,distractor_changes:changes,publication_authorized:false,new_pass:0};
+ if(!hasProjection) _distractorCache=structuredClone(_result);
+ return _result;
 }

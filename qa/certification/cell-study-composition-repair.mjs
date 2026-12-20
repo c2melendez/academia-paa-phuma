@@ -12,7 +12,11 @@ const wrong=[
  ['El tejido deja de pertenecer a un ser vivo porque contiene material extracelular','La presencia de componentes extracelulares es compatible con un tejido vivo.'],
  ['Cada célula delimitada constituye necesariamente un organismo pluricelular completo','Una célula de un tejido no equivale al organismo completo.']
 ];
-export function projectCellCompositionRepair({projection=projectCellStudyReservedRepairs()}={}){
+let _compositionCache;
+export function projectCellCompositionRepair(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _compositionCache) return structuredClone(_compositionCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyReservedRepairs();
  const canonical=projectCellStudyReservedRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale R249 identity '+q.id);
@@ -27,5 +31,7 @@ export function projectCellCompositionRepair({projection=projectCellStudyReserve
  const successor={...q,prompt:'En un corte de un tejido se distinguen células delimitadas y material extracelular producido por ellas. Un informe interpreta la teoría celular como la afirmación de que cada porción de ese tejido es una célula completa. ¿Qué corrección corresponde a lo observado?',options,explanation,wrongExplanation:explanation,optionExplanations:Object.fromEntries(options.map((o,i)=>[i,o===expectedAnswer?explanation:feedback.get(o)+' '+explanation])),bankVersion:q.bankVersion+1,variationClass:'REPAIRED_CANDIDATE'};
  assert.notEqual(stimulusKey(q),stimulusKey(successor));assert.equal(successor.candidateOnly,true);
  const rows=projection.rows.map(x=>x.id===id?successor:x),changes=[{id,predecessor_hash:digest(q),content_hash:digest(successor),reserved_peer:{id:peer,content_hash:digest(exam)},reason:'El predecesor repetía los tres cortes y anticipaba ambas conclusiones del reservado. El sucesor interpreta composición celular y material extracelular, no el linaje ni el caso de tres cortes.',invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0}];
- return {authority:'CELL_COMPOSITION_SUCCESSOR_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:1,unchanged_study:149,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_COMPOSITION_SUCCESSOR_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:1,unchanged_study:149,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _compositionCache=structuredClone(_result);
+ return _result;
 }

@@ -266,7 +266,11 @@ const holds=[
   ]
 ];
 const id=s=>'adm-estudio-celula-'+s;
-export function reviewCellLevelPairs({projection=projectCellStudyPairRepairs()}={}){
+let _reviewLevelCache;
+export function reviewCellLevelPairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _reviewLevelCache) return structuredClone(_reviewLevelCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyPairRepairs();
  const canonical=projectCellStudyPairRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale level peer '+q.id);
@@ -275,9 +279,15 @@ export function reviewCellLevelPairs({projection=projectCellStudyPairRepairs()}=
  assert.equal(members[0].level,members[1].level);
  return {members,decision:'HOLD_LOCAL_MATERIAL',reason,new_pass:0};
  });
- return {authority:'LEVEL_LOCAL_PAIR_REVIEW_NO_PASS',pairs,summary:{pairs:pairs.length,repair_targets:specs.length,additional_pairs:holds.length,full_G_pending:150,new_pass:0}};
+ const _result={authority:'LEVEL_LOCAL_PAIR_REVIEW_NO_PASS',pairs,summary:{pairs:pairs.length,repair_targets:specs.length,additional_pairs:holds.length,full_G_pending:150,new_pass:0}};
+ if(!hasProjection) _reviewLevelCache=structuredClone(_result);
+ return _result;
 }
-export function projectCellStudyLevelRepairs({projection=projectCellStudyPairRepairs()}={}){
+let _levelCache;
+export function projectCellStudyLevelRepairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _levelCache) return structuredClone(_levelCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyPairRepairs();
  const review=reviewCellLevelPairs({projection}),patch=new Map(specs.map(s=>[id(s[0]),s])),changes=[];
  assert.equal(patch.size,8);
  const rows=projection.rows.map(q=>{
@@ -293,5 +303,7 @@ export function projectCellStudyLevelRepairs({projection=projectCellStudyPairRep
  return next;
  });
  assert.equal(changes.length,8);assert.equal(rows.length,168);
- return {authority:'CELL_LEVEL_SUCCESSOR_PROJECTION_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:8,unchanged_study:142,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_LEVEL_SUCCESSOR_PROJECTION_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:8,unchanged_study:142,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _levelCache=structuredClone(_result);
+ return _result;
 }

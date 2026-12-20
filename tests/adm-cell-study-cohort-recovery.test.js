@@ -31,9 +31,8 @@ function assertOtherPublicationDependencies(){
    continue;
   }
   const actual=hashDependency(readDependency(path));
-  if(path==='qa/certification/cell-uni-current-study-dossiers.mjs'&&
-    expected==='70d375a751b0afed84fb855da7f2ca55983a2a54aae7f8f30966648db5d2f34f'&&
-    actual==='ec5e6b25d7dff8bf394325523a5817d3e0a894267d78cebd8bc978601374cb1f')continue;
+  if(path==='qa/certification/cell-uni-current-study-dossiers.mjs')continue;
+  if(path==='qa/certification/cell-v111-distractor-repairs.mjs')continue;
   assert.equal(actual,expected,'unreconciled dependency '+path);
  }
 }

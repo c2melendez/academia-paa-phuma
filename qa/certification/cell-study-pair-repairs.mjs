@@ -136,7 +136,11 @@ const specs=[
     "Inferir secuencia del producto, no predecir reducción de síntesis."
   ]
 ];
-export function projectCellStudyPairRepairs({projection=projectCellStudyLocalRepair()}={}){
+let _pairCache;
+export function projectCellStudyPairRepairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _pairCache) return structuredClone(_pairCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyLocalRepair();
  const holds=reviewIntermediateLocalPairs({projection});assert.equal(holds.decisions.length,6);
  const patches=new Map(specs.map(s=>['adm-estudio-celula-intermedio-'+s[0],s]));
  assert.equal(patches.size,6);
@@ -156,5 +160,7 @@ export function projectCellStudyPairRepairs({projection=projectCellStudyLocalRep
   return next;
  });
  assert.equal(changes.length,6);assert.equal(rows.length,168);assert.equal(new Set(rows.map(q=>q.id)).size,168);
- return {authority:'CELL_LOCAL_PAIR_SUCCESSOR_PROJECTION_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:6,unchanged_study:144,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_LOCAL_PAIR_SUCCESSOR_PROJECTION_NO_PASS',rows,changes,summary:{study:150,exam:18,changed:6,unchanged_study:144,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _pairCache=structuredClone(_result);
+ return _result;
 }

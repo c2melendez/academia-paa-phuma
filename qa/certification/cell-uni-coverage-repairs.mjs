@@ -63,7 +63,11 @@ const specs=[
   ],node:'CE-T3',reason:'El predecesor repetía la predicción de aporte mitocondrial afectado con otras vías conservadas. El sucesor pide diseñar la medición discriminante cuando esa localización aún no se conoce; conserva la regla curricular.'}
 
 ];
-export function projectCellUniCoverageRepairs({projection=projectCellUniLocalRepair()}={}){
+let _coverageCache;
+export function projectCellUniCoverageRepairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _coverageCache) return structuredClone(_coverageCache);
+ const projection = hasProjection ? _opts.projection : projectCellUniLocalRepair();
  const canonical=projectCellUniLocalRepair(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale coverage identity '+q.id);
@@ -87,14 +91,20 @@ export function projectCellUniCoverageRepairs({projection=projectCellUniLocalRep
  assert.equal(changes.length,specs.length);assert.equal(rows.filter(q=>digest(q)!==digest(by.get(q.id))).length,specs.length);
  const audit=auditIdentities(rows);assert.deepEqual(audit.duplicateIds,[]);assert.deepEqual(audit.stimulusCollisions,[]);
  assert.ok(rows.filter(q=>q.bankRole==='simulacro').every(q=>digest(q)===digest(by.get(q.id))));
- return {...projection,authority:'CELL_UNI_COVERAGE_SUCCESSORS_NO_PASS',rows,coverage_changes:changes,coverage_summary:{study:150,exam:18,changed:specs.length,unchanged_study:150-specs.length,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ const _result={...projection,authority:'CELL_UNI_COVERAGE_SUCCESSORS_NO_PASS',rows,coverage_changes:changes,coverage_summary:{study:150,exam:18,changed:specs.length,unchanged_study:150-specs.length,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _coverageCache=structuredClone(_result);
+ return _result;
 }
 
 // ADM v1.11: replace the one residual compound-form question, not the five
 // compatible dossiers. Keep projectCellUniCoverageRepairs() immutable in
 // output so historical H/G receipts remain bound to their original payloads.
 // This new successor is candidate-only and needs fresh individual A-H.
-export function projectCellUniSingleDecisionRepair({projection=projectCellUniCoverageRepairs()}={}){
+let _singleDecisionCache;
+export function projectCellUniSingleDecisionRepair(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _singleDecisionCache) return structuredClone(_singleDecisionCache);
+ const projection = hasProjection ? _opts.projection : projectCellUniCoverageRepairs();
  const canonical=projectCellUniCoverageRepairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(projection.rows.length,168);assert.equal(by.size,168);
  for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale single-decision repair scope '+q.id);
@@ -119,5 +129,7 @@ export function projectCellUniSingleDecisionRepair({projection=projectCellUniCov
  const audit=auditIdentities(rows);assert.deepEqual(audit.duplicateIds,[]);assert.deepEqual(audit.stimulusCollisions,[]);
  assert.equal(rows.filter(q=>digest(q)!==digest(by.get(q.id))).length,1);
  const change={id,node:'CE-T6-R4',predecessor_hash:digest(before),content_hash:digest(successor),previous_family:before.familyId,family:successor.familyId,reason:'ADM v1.11: una sola cantidad solicitada, forma de cálculo contextual de Guía PHUMA 2026 p. impresa 72 práctica 88; conserva la reconstrucción de dos pasos y la igualdad medida, sin pedir una segunda afirmación.',invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0};
- return {...projection,authority:'CELL_UNI_SINGLE_DECISION_SUCCESSOR_NO_PASS',rows,single_decision_changes:[change],publication_authorized:false,new_pass:0};
+ const _result={...projection,authority:'CELL_UNI_SINGLE_DECISION_SUCCESSOR_NO_PASS',rows,single_decision_changes:[change],publication_authorized:false,new_pass:0};
+ if(!hasProjection) _singleDecisionCache=structuredClone(_result);
+ return _result;
 }

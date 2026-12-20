@@ -9,7 +9,7 @@ import {digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {decideNativeDossier} from '../qa/certification/native-dossier-gate.mjs';
 const source='tests/adm-cell-study-focused-oracle.test.js';
 const repairPath='../qa/certification/cell-study-reconciliation.mjs';
-const pin='2b80a86aba9a112d817d5043b3c551dc9caa1bbb';
+const pin='f63c2d1b5f623afce3dc57c4a65682b66924f214';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const p=projectCellStudyFocusedRepairs();

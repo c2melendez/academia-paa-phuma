@@ -16,7 +16,11 @@ const wrong=[
  ['Copiar la información del ADN nuclear','No se está observando la copia del material hereditario.'],
  ['Producir ATP mediante respiración aerobia','Añadir azúcares a una proteína no es el proceso de respiración mitocondrial.']
 ];
-export function projectCellUniLocalRepair({projection}={}){
+let _localRepairCache;
+export function projectCellUniLocalRepair(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _localRepairCache) return structuredClone(_localRepairCache);
+ let projection = hasProjection ? _opts.projection : undefined;
  const canonical=projectCellCompositionRepair();
  if(projection===undefined)projection=canonical;
  const by=new Map(projection.rows.map(q=>[q.id,q]));
@@ -45,5 +49,7 @@ export function projectCellUniLocalRepair({projection}={}){
  const changes=rows.filter(q=>digest(q)!==digest(by.get(q.id)));assert.deepEqual(changes.map(q=>q.id),[studyId]);
  const reason='El predecesor identifica Golgi por separación de cargas según destino, anticipando la decisión reservada. El sucesor reconoce modificación de una proteína ya fabricada por incorporación de azúcares, sin decidir distribución ni destino. Se conserva CE-03 y nivel básico. La coincidencia curricular con procesamiento químico en nivel avanzado requiere revisión de materialidad, no una prohibición por tema.';
  const local={id:studyId,predecessor_hash:digest(study),content_hash:digest(successor),reserved_peer:{id:examId,content_hash:digest(exam)},reason,invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0};
- return {authority:'CELL_UNI_LOCAL_REPAIR_CANDIDATE_NO_PASS',rows,changes:[local],held:priorHeld,summary:{study:150,exam:18,changed:1,unchanged_study:149,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_UNI_LOCAL_REPAIR_CANDIDATE_NO_PASS',rows,changes:[local],held:priorHeld,summary:{study:150,exam:18,changed:1,unchanged_study:149,unchanged_exam:18,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _localRepairCache=structuredClone(_result);
+ return _result;
 }

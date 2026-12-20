@@ -51,7 +51,11 @@ const specs=[
   ]
 ];
 const sid=s=>'adm-estudio-celula-'+s,eid=s=>'adm-simulacro-celula-'+s;
-export function projectCellStudyReservedRepairs({projection=projectCellStudyRemainingPairs()}={}){
+let _reservedCache;
+export function projectCellStudyReservedRepairs(_opts){
+ const hasProjection = !!(_opts && _opts.projection !== undefined);
+ if(!hasProjection && _reservedCache) return structuredClone(_reservedCache);
+ const projection = hasProjection ? _opts.projection : projectCellStudyRemainingPairs();
  const canonical=projectCellStudyRemainingPairs(),by=new Map(projection.rows.map(q=>[q.id,q]));
  assert.equal(by.size,168);for(const q of canonical.rows)assert.equal(digest(by.get(q.id)),digest(q),'stale R241 identity '+q.id);
  const pairs=specs.map(([s,e])=>{const q=by.get(sid(s)),r=by.get(eid(e));assert.ok(q&&r&&r.bankRole==='simulacro');
@@ -68,5 +72,7 @@ export function projectCellStudyReservedRepairs({projection=projectCellStudyRema
  assert.notEqual(digest(q),digest(next));assert.equal(next.candidateOnly,true);assert.equal(next.semantic_status,'REVIEW');
  changes.push({id:q.id,bank_role:q.bankRole,predecessor_hash:digest(q),content_hash:digest(next),reserved_peer:pair.members[1],reason,invalidated:[...'ABCDEFGH'],decision:'REVIEW',new_pass:0});return next;});
  assert.equal(changes.length,2);assert.equal(rows.length,168);assert.equal(new Set(rows.map(q=>q.id)).size,168);
- return {authority:'CELL_RESERVED_REPAIR_PROJECTION_NO_PASS',rows,changes,pairs,summary:{study:150,exam:18,changed:2,unchanged_study:148,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ const _result={authority:'CELL_RESERVED_REPAIR_PROJECTION_NO_PASS',rows,changes,pairs,summary:{study:150,exam:18,changed:2,unchanged_study:148,unchanged_exam:18,full_G_pending:150,new_pass:0},publication_authorized:false};
+ if(!hasProjection) _reservedCache=structuredClone(_result);
+ return _result;
 }
