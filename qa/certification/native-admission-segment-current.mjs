@@ -78,6 +78,14 @@ import {decideNativeDossier} from './native-dossier-gate-current.mjs';
 import {matchesProportionsBank} from './proportions-r183-admission.mjs';
 import {stimulusKey} from '../../src/certification/identity.js';
 export const proportionsStudyE1Path='qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-publication-e1.json';
+// The teacher overlay runs after the Study selector has been written. Keep
+// historical readers intact and bind the expanded projection to its segment.
+function reviewedFractionOverlay(read){
+ const projection=gitBlob(read('qa/certification/fractions-r208-teacher.mjs'));
+ if(['c209d6c0349d8e10241a15c9a387f4a7afb02e13','2ca0b3dbf89757aaeccfc061a5d598e202edbfad'].includes(projection))return true;
+ return projection==='de1b3e4e8584d280d6bba43ed78c1e9a8dc3ac32'&&
+  gitBlob(read('qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-native-admissions.json'))==='8d1ad3350b04ef4cbbb19ffc94d997506a5422eb';
+}
 const studyScope='MATEMATICAS-01-PROPORCIONES';
 const proofCheckout='59dac1457195db86e67a7f9543b1bd8bd2e8f431';
 const nativeStudyPins={"qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-native-admissions.json":"d4696aaf15d95edcf93aa3e155d0052342529d31","scripts/export-revision-docente.mjs":"f5ae0e00323e432040a48b479cf857e5181f1444","scripts/publish-revision-docente-publica.mjs":"887e042c3b806b4dac7392cdae9a4f29db43f9b8","scripts/audit-teacher-pages.py":"d15219a4112c547582018925d286af5d59f75afc",".github/workflows/pages-docente.yml":"8e699a7d318ef1d6ea6157ac90e7771deefafde5","scripts/publish-proportions.mjs":"33e0fab21c4639d85109a07444635a3df296ed75","scripts/build-current.mjs":"f313d5ba8ffdf9c632686971540f2969861bde1d","scripts/build.mjs":"b257337a1630b52655286a92e157295a5324c388","scripts/publish-cell-c09-pages.mjs":"7c10f9bcfd18561fccfa5bffd9ec0ae3d4b8f88d","scripts/publish-cell-study-pages.mjs":"3ab43d2d0f202b7fd47b7c519a195d7dcd8550a7","scripts/publish-study-c09.mjs":"12e1847967e3a6b8c36c6c2a7e826794cbe3f2da","src/main.js":"2647960f1560756bfcecf367aaaeab3ba0609ac1","src/feedback.js":"7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf","src/certification/identity.js":"ca3a30d20868b78871e94c313be6437cd3110462","data/questionBank.js":"725aa6e5429b142c5920f845e2c9693f44e72039"};
@@ -106,7 +114,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   // R208 updates only the candidate rows of the teacher bundle, after both
   // selector files are written. Preserve the historical observation only.
   if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='a1bb53f360999074767fb8899ea4a5fdc3871f37'&&
-     ['c209d6c0349d8e10241a15c9a387f4a7afb02e13','2ca0b3dbf89757aaeccfc061a5d598e202edbfad'].includes(gitBlob(read('qa/certification/fractions-r208-teacher.mjs')))&&
+     reviewedFractionOverlay(read)&&
      gitBlob(Buffer.from(read(path).toString().replace("bundle.rows=(await import('../qa/certification/fractions-r208-teacher.mjs')).projectReviewedFractions(bundle).rows;\n",'')))===expected)continue;
   assert.equal(actual,expected,'Study E1 impacted dependency '+path);
  }
