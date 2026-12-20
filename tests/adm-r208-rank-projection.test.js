@@ -79,7 +79,7 @@ test('R208 numérico: proyecciones privadas sin pista de rango en las catorce fa
  }
 });
 
-import {recoverFractions,studyProjection} from '../qa/certification/fractions-r208-dossiers.mjs';
+import {recoverFractions,studyProjection,reviewShortForm} from '../qa/certification/fractions-r208-dossiers.mjs';
 test('R208 M2 reconciles rank successors, FV1 and individual causal decisions without activating either bank',()=>{
  const bank=studyProjection();
  const {dossiers,queue}=recoverFractions(bank);
@@ -95,13 +95,28 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
   for(const k of row.pending)pending[k]=(pending[k]??0)+1;
  }
  assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
- assert.deepEqual(pending,{C:35,E:1,G:10,H:60});
- assert.equal(queue.adm_operational.admission_candidates,64);
- const clues=dossiers.records.filter(x=>x.range_clue);
- assert.equal(clues.length,13);
- assert.ok(clues.every(x=>x.insufficient.includes('C')&&x.decision==='REPAIR'));
- assert.ok(dossiers.records.find(x=>x.id.endsWith('intermedio-4-6')).insufficient.includes('E'));
- assert.equal(dossiers.records.filter(x=>x.pending.includes('C')&&!x.range_clue).length,22);
+ assert.deepEqual(pending,{C:10,G:10,H:60});
+ assert.equal(queue.adm_operational.admission_candidates,90);
+ const priors=studyProjection(projectFractionRankReview);
+ const changes=bank.filter((q,i)=>digest(q)!==digest(priors[i]));
+ assert.equal(changes.length,26);
+ let priorClues=0;
+ for(const [i,q] of bank.entries()){
+  const row=dossiers.records.find(x=>x.id===q.id);
+  if(row.pending.length)continue;
+  const pc={objective:row.review_nodes.split('/')[0]};
+  if(reviewShortForm(priors[i],pc)?.rangeClue)priorClues++;
+  assert.ok(!reviewShortForm(q,pc)?.rangeClue);
+  assert.equal(row.criteria.E.reason.includes('Sumaste el numerador al total.'),false);
+  assert.ok(!Object.values(q.optionExplanations).some(t=>t.includes('Sumaste el numerador al total.')));
+  assert.deepEqual([q.prompt,q.correct,q.explanation],[priors[i].prompt,priors[i].correct,priors[i].explanation]);
+ }
+ assert.equal(priorClues,13);
+ assert.throws(()=>recoverFractions(priors),/unreviewed successor/);
+ for(const family of new Set(changes.map(q=>q.familyId))){
+  const bins=histogram(bank.filter(q=>q.familyId===family));
+  assert.ok(bins.filter(Boolean).length>=3&&Math.max(...bins)<=5);
+ }
  const stale=recoverFractions(bank,()=> 'stale UI');
  assert.equal(stale.queue.adm_operational.admission_candidates,0);
  assert.ok(stale.dossiers.records.every(r=>r.pending.includes('H')));
@@ -119,14 +134,14 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
 import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
 import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
 import {readFileSync as readEvidence} from 'node:fs';
-test('R208 M2 updates only the 64 reviewed hashes on the teacher surface, never the exam',()=>{
+test('R208 M2 updates only the 90 reviewed hashes on the teacher surface, never the exam',()=>{
  const original=prepareArithmeticTeacherBundle(),before=digest(original);
  const output=projectReviewedFractions(original);
  assert.equal(digest(original),before);
  const bank=new Map(studyProjection().map(q=>[q.id,q]));
  const updates=output.rows.filter((r,i)=>r!==original.rows[i]);
- assert.equal(updates.length,64);
- assert.deepEqual(['basico','intermedio','avanzado'].map(l=>updates.filter(q=>q.level===l).length),[7,28,29]);
+ assert.equal(updates.length,90);
+ assert.deepEqual(['basico','intermedio','avanzado'].map(l=>updates.filter(q=>q.level===l).length),[10,50,30]);
  for(const r of updates){
   const q=bank.get(r.id);
   assert.deepEqual([r.subtopic,r.role,r.level,r.hash,r.candidate_only,r.review_status],

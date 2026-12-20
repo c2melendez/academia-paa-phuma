@@ -10,7 +10,7 @@ import {validateTeacherBundle} from '../../src/revision-docente.js';
 export function projectReviewedFractions(bundle,read){
  validateTeacherBundle(bundle);
  const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio',read);
- assert.equal(digest(segment),'b2696626a015d34db775a4d645015a1107e8586ae4e277cef5adae81e19546fe','adjudication drift');
+ assert.equal(digest(segment),'fec9af261b1f24a62f98ffe4124b6e0c3ed64d6f5f0f07e0fd0e25f405e39c8a','adjudication drift');
  const bank=studyProjection(),byId=new Map(bank.map(q=>[q.id,q]));
  assert.equal(digest(bank),segment.source.short_form.study_projection);
  const decisions=new Map(segment.records.map(r=>[r.id,r]));

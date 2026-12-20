@@ -513,6 +513,52 @@ export function projectFractionRankReview(familyId,source=frac.filter(q=>q.famil
  });
 }
 
+// Private M2 corrections only. The original projections remain reproducible
+// for the frozen browser, criterion and interface receipts.
+const boundRepairs={
+ 'basico-3-4':['sumDen', 'restNum', 'multNum'],
+ 'basico-3-8':['restNum', 'onlySecond', 'multNum'],
+ 'basico-3-9':['sumDen', 'onlyFirst', 'doubleNum'],
+ 'intermedio-0-3':['doubleKey', 'sumDen', 'noAdjust'],
+ 'intermedio-0-4':['doubleKey', 'sumDen', 'noAdjust'],
+ 'intermedio-0-7':['inverse', 'onlyFirst', 'onlySecond'],
+ 'intermedio-0-8':['noAdjust', 'sumNumSecondDen', 'onlyFirst'],
+ 'intermedio-0-9':['doubleKey', 'sumDen', 'noAdjust'],
+ 'intermedio-1-0':['sumInstead', 'onlyFirst', 'diffNoCommon'],
+ 'intermedio-1-5':['sumInstead', 'onlyFirst', 'diffNoCommon'],
+ 'intermedio-1-6':['sumInstead', 'onlyFirst', 'diffNumSecondDen'],
+ 'intermedio-1-8':['sumInstead', 'noAdjust', 'diffNumSecondDen'],
+ 'intermedio-1-9':['sumInstead', 'diffNoCommon', 'diffNumSecondDen'],
+ 'intermedio-2-0':['sumTerms', 'sumDen', 'doubleKey'],
+ 'intermedio-2-1':['sumTerms', 'sumDen', 'keyOver7'],
+ 'intermedio-2-4':['sumDen', 'keyOver2', 'keyOver7'],
+ 'intermedio-2-5':['sumTerms', 'sumDen', 'doubleKey'],
+ 'intermedio-3-4':['noInvert', 'timesFiveFifths', 'inverseBoth'],
+ 'intermedio-3-8':['noInvert', 'multBy3', 'keyOver5'],
+ 'intermedio-3-9':['timesFiveFifths', 'multBy3', 'keyOver3'],
+ 'intermedio-4-0':['rest', 'total', 'times3'],
+ 'intermedio-4-5':['rest', 'total', 'times3'],
+ 'intermedio-4-6':['total', 'times3', 'divByTwelve'],
+ 'intermedio-4-8':['rest', 'total', 'divByTwelve'],
+ 'intermedio-4-9':['rest', 'total', 'divByTwelve'],
+ 'avanzado-4-9':['sumProducts', 'halfKey', 'keyOver5'],
+};
+export function projectFractionBoundReview(familyId){
+ const prior=projectFractionRankReview(familyId);
+ const design=fractionRankDesigns[familyId];
+ return prior.map(q=>{
+  const codes=boundRepairs[q.id.slice('adm-r208-fracciones-'.length)];
+  if(!codes)return q;
+  const errors=design.errors(design.pattern.exec(q.prompt));
+  const options=codes.map(code=>errors[code]);
+  options.splice(q.correct,0,[checkFraction(q).key,'']);
+  const next={...q,options:options.map(([v])=>v),optionExplanations:Object.fromEntries(
+   options.map(([,reason],i)=>[i,reason?reason+' '+q.explanation:q.explanation]))};
+  assert.equal(checkFraction(next).key,checkFraction(q).key);
+  return next;
+ });
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const {BANK}=await import('../data/questionBank.js');
 const {fractionsR208Candidates:frac}=await import('../data/fractionsR208Candidates.js');
@@ -530,7 +576,7 @@ const playwrightModule=process.env.ADM_PLAYWRIGHT_ROOT?process.env.ADM_PLAYWRIGH
 const {chromium}=require(playwrightModule);
 const playwrightVersion=require(playwrightModule+'/package.json').version;
 assert.match(playwrightVersion,/^\d+\.\d+\.\d+/);
-const items=discount?projectDiscountReview():parte?projectParteReview():rankFocus?projectBasicRankReview('r207-'+rankFocus):fractionRankFocus?projectFractionRankReview('r208-'+fractionRankFocus):[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
+const items=discount?projectDiscountReview():parte?projectParteReview():rankFocus?projectBasicRankReview('r207-'+rankFocus):fractionRankFocus?(process.argv.includes('--bounds')?projectFractionBoundReview:projectFractionRankReview)('r208-'+fractionRankFocus):[...pct,...frac], byPrompt=new Map(items.map(q=>[q.prompt,q]));
 assert.equal(byPrompt.size,focused?10:300);
 for(const q of items){
  assert.ok(q.candidateOnly&&q.reviewStatus==='REVIEW'&&!BANK.some(x=>x.id===q.id));
@@ -601,7 +647,7 @@ try{
  assert.deepEqual(errors,[]);assert.equal(records.size,items.length);
  for(const row of records.values()){row.paths.sort();assert.equal(new Set(row.paths).size,8)}
  const report={run_id:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,authority:'ISOLATED_STUDY_H_SUBCHECK_NO_PASS',checkout:process.env.GITHUB_SHA??null,browser:browser.version(),playwright:playwrightVersion,node:process.version,sources,records:[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)),new_pass:0,activation:false};
- writeFileSync(discount?'adm-descuento-study-h.json':parte?'adm-parte-study-h.json':rankFocus?'adm-'+rankFocus+'-study-h.json':fractionRankFocus?'adm-fra-'+fractionRankFocus+'-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
+ writeFileSync(discount?'adm-descuento-study-h.json':parte?'adm-parte-study-h.json':rankFocus?'adm-'+rankFocus+'-study-h.json':fractionRankFocus?(process.argv.includes('--bounds')?'adm-fra-bounds-':'adm-fra-')+fractionRankFocus+'-study-h.json':'adm-arithmetic-study-h.json',JSON.stringify(report,null,2)+'\n');
  console.log('ADM_R213_ENV '+JSON.stringify({...report,records:undefined}));
  for(const row of report.records)console.log('ADM_R213_H_ID '+JSON.stringify(row));
  console.log(discount?'DESCUENTO STUDY H':parte?'PARTE STUDY H':rankFocus?rankFocus.toUpperCase()+' STUDY H':fractionRankFocus?'FRA '+fractionRankFocus.toUpperCase()+' STUDY H':'R213 STUDY H',browser.version(),records.size,'IDs,',records.size*8,'paths, no activation');

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fractionsR208Candidates as base} from '../../data/fractionsR208Candidates.js';
-import {projectFractionRankReview} from '../../scripts/audit-adm-arithmetic-study-browser.mjs';
+import {projectFractionRankReview,projectFractionBoundReview} from '../../scripts/audit-adm-arithmetic-study-browser.mjs';
 import {checkFraction,inspectFractionRankCausal} from './fractions-r208-oracle.mjs';
 import {inspectFractionCausal} from './fractions-r215-causal.mjs';
 import {inspectRankClarity,inspectRankDistractors} from './adm-arithmetic-rank-cd.mjs';
@@ -15,14 +15,14 @@ import {simBatches} from './production-batches.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const evidence=name=>JSON.parse(read('qa/certification/evidence/ADM-'+name+'.json'));
 const comparison='r208-comparacion';
-export function studyProjection(){
+export function studyProjection(project=projectFractionBoundReview){
  return [...new Set(base.map(q=>q.familyId))].flatMap(f=>f===comparison?
-  base.filter(q=>q.familyId===f):projectFractionRankReview(f));
+  base.filter(q=>q.familyId===f):project(f));
 }
 // Compare the operation actually displayed, independently of the keyed index.
 // PHUMA Pre-U 2026, printed pp. 56–57 and 60. Same response form at lower
 // load: no claim that the guide assigns a difficulty to these exercises.
-function reviewShortForm(q,pc){
+export function reviewShortForm(q,pc){
  const simple=/^Calcula (\d+)\/(\d+) ([+−×÷]) (\d+)\/(\d+)\.$/.exec(q.prompt);
  const stock=/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/.exec(q.prompt);
  if(!simple&&!stock)return null;
@@ -94,7 +94,11 @@ export function recoverFractions(bank=studyProjection(),reader=read){
  const numeric=bank.filter(q=>q.familyId!==comparison);
  const difficulty=new Map(inspectRankDifficulty(numeric).records.map(x=>[x.id,x]));
  const priorF=new Map(evidence('arithmetic-rank-F-observed').records.map(x=>[x.id,x]));
- const browser=numeric.map(q=>({id:q.id,content_hash:digest(q),paths})).sort((a,b)=>a.id.localeCompare(b.id));
+ const before=new Map(studyProjection(projectFractionRankReview).map(q=>[q.id,q]));
+ const repairs=new Map(r.bounds.records.map(d=>[d.id,d]));
+ assert.equal(repairs.size,26);
+ assert.deepEqual([...repairs.keys()].sort(),bank.filter(q=>digest(q)!==digest(before.get(q.id))).map(q=>q.id).sort(),'unreviewed successor');
+ const browser=numeric.map(q=>before.get(q.id)).map(q=>({id:q.id,content_hash:digest(q),paths})).sort((a,b)=>a.id.localeCompare(b.id));
  assert.equal(digest(browser),r.rank.records_digest,'browser lineage');
  const deps=digest({plan:r.plan,source:anchors.source_sha256,oracle:digest(read('qa/certification/fractions-r208-oracle.mjs')),rank:r.rank.records_digest});
  const index=buildIndex(bank,auditIdentities(bank),[],deps);
@@ -112,6 +116,14 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   const members=base.filter(x=>x.familyId===q.familyId);
   assert.equal(digest(members.map(x=>[x.id,digest(x)])),group.review_hashes[q.familyId]);
   const cmp=q.familyId===comparison;
+  const prior=before.get(q.id),repair=repairs.get(q.id);
+  if(repair){
+   assert.equal(repair.prior,digest(prior));
+   assert.equal(repair.content_hash,hash);
+   assert.deepEqual(repair.paths,paths);
+   assert.deepEqual({...q,options:prior.options,optionExplanations:prior.optionExplanations},prior);
+   assert.equal(checkFraction(prior).key,checkFraction(q).key);
+  }
   const witness=checkFraction(q);
   const procedure=inspectFractionCausal(old);
   const actual=cmp?procedure:inspectFractionRankCausal(q);
@@ -123,15 +135,23 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   if(!cmp){
    for(const [k,map] of Object.entries(byCriterion)){
     const row=map.get(q.id);
-    assert.equal(row.content_hash,hash,k+' identity');
+    assert.equal(row.content_hash,digest(prior),k+' identity');
     assert.equal(row.family_id,q.familyId);
     observed[k]=row;
    }
    const pc=observed['PC-PF'];
    assert.equal([pc.objective,pc.guided,pc.transfer].join('/'),link);
    assert.deepEqual(observed.H.paths,paths);
-   assert.deepEqual(inspectRankDistractors(q),observed.C);
-   assert.deepEqual(inspectRankClarity(q),observed.D);
+   assert.deepEqual(inspectRankDistractors(prior),observed.C);
+   assert.deepEqual(inspectRankClarity(prior),observed.D);
+   if(repair){
+    observed.C=inspectRankDistractors(q);
+    observed.D=inspectRankClarity(q);
+    assert.equal(observed.C.form_signal,false);
+    assert.equal(actual.wrong.includes('Sumaste el numerador al total.'),false);
+    assert.equal(observed.G.key,witness.key);
+    assert.equal(observed.G.answer_index,q.correct);
+   }
    if(!observed.C.form_signal&&observed.C.C.status==='ASSESSED_SUFFICIENT')
     criteria.C=adequate(observed.C.wrong_causes.join(' / '),ref,'ADM-arithmetic-rank-C-observed');
    if(observed.D.D.status==='ASSESSED_SUFFICIENT')
@@ -162,6 +182,7 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   criteria.E=adequate('Procedimiento del estímulo y tres rutas de error contrastadas con las explicaciones visibles de '+q.familyId+'.',ref,actual.subcheck);
   const short=cmp?null:reviewShortForm(q,observed['PC-PF']);
   if(short){
+   if(repair)assert.equal(short.rangeClue,false);
    if(short.rangeClue)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,
     reason:'Solo una alternativa satisface la cota inmediata del enunciado. Revisar distractores.',evidence:[ref]};
    if(q.familyId==='r208-fraccion-de-cantidad'&&actual.wrong.includes('Sumaste el numerador al total.'))
@@ -171,7 +192,7 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   const comparisonRecord=comparisons.get(q.id);
   if(ui&&comparisonRecord){
    const d=comparisonRecord;
-   assert.equal(d.content_hash,hash);
+   assert.equal(d.content_hash,digest(prior));
    assert.equal(d.family,q.familyId);
    assert.equal(d.numeric_options,4);
    assert.equal(q.options.length,4);
@@ -179,6 +200,12 @@ export function recoverFractions(bank=studyProjection(),reader=read){
    assert.ok(d.visible_terms>=3&&d.visible_terms===q.prompt.match(/\d+\/\d+/g)?.length);
    assert.match(q.prompt,/^Calcula \(.+\) [×÷−] /);
    criteria.H=adequate(d.comparison+' '+form.reason+' Cuatro respuestas por teclado en 390 y 1365 px, con foco y explicación posterior.',ref,r.rank.records_digest,form.source_sha256);
+  }
+  if(repair){
+   const receipt='R208/bounds/'+digest(repair);
+   for(const k of ['C','D','E','G','H'])if(criteria[k].score>=3)
+    criteria[k]={...criteria[k],evidence:[...criteria[k].evidence,receipt]};
+   if(criteria.G.score>=3)criteria.G.reason+=' Se mantienen enunciado, objetivo y resultado, con nuevas opciones contrastadas por causa.';
   }
   const routed=routeCurrentDossier(entries.get(q.id),{...record,criteria});
   return {...routed,...(short?.rangeClue?{range_clue:true}:{}),review_nodes:link,prior_hash:digest(old),browser_paths_observed:ui?paths.length:null,
