@@ -15,8 +15,11 @@ def audit(browser, base):
         patch = Path('qa/certification/adm92-preview.patch').resolve()
         subprocess.run(['git','apply',str(patch)],cwd=folder,check=True)
         candidate = target.read_text()
+        # The probe must never silently omit a second change to the application.
     def shell(text):
         return text[text.index('function shell(content)'):text.index('function home()')]
+    assert candidate == candidate.splitlines()[0]+'\n'+original.read_text().replace(
+        shell(original.read_text()),shell(candidate))
     app = Path('dist/src/main.js').read_text()
     before = shell(original.read_text())
     assert app.count(before)==1
@@ -25,6 +28,12 @@ def audit(browser, base):
     errors = []
     page.on('pageerror',lambda error: errors.append(str(error)))
     probe = Path('scripts/probe-adm92.js').read_text()
+    reference = browser.new_page(viewport={'width':390,'height':844},has_touch=True)
+    reference.on('pageerror',lambda error: errors.append(str(error)))
+    reference.route('**/src/main.js*',lambda route:route.fulfill(content_type='text/javascript',body=app+'\n'+probe))
+    reference.goto(base)
+    baseline = reference.evaluate('() => window.auditCandidate(false)')
+    reference.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
     result = page.evaluate('() => window.auditCandidate()')
@@ -46,6 +55,12 @@ def audit(browser, base):
     assert not errors, errors
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
     assert hashlib.sha256(observed).hexdigest() == 'c57f18aa133d958e5f63979e7522cc9c64cd59c6b9a385e3e34cc6b070b6dced'
+    snapshots = result.pop('snapshots')
+    assert baseline == {'snapshots':snapshots, 'paths':2064}
+    assert len(snapshots) == 516
+    # Compare locally via stdin. No item-level report is written or uploaded.
+    subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
+                   input=json.dumps(sorted(snapshots)).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 

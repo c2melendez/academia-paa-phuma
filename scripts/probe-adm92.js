@@ -1,5 +1,30 @@
 // Loaded by audit_adm92.py only. Exercise renderers without starting a real exam.
-window.auditCandidate=async()=>{
+// Decode the rendered DOM independently of the TeX templates. Unknown structures fail closed.
+function verifyMath(host,id){
+ const decode=node=>{
+   const children=[...node.children].map(decode);
+   switch(node.localName){
+     case 'math': case 'mrow': case 'mpadded':return children.join('');
+     case 'mspace':return '';
+     case 'mn': case 'mo': case 'mi': case 'mtext':return node.textContent;
+     case 'msqrt':return '√'+children.join('');
+     case 'mfrac':case 'msup':case 'msub':
+       if(children.length===2)return children.join({mfrac:'/',msup:'^',msub:'_'}[node.localName]);
+   }
+   throw Error(id+' unexpected MathML '+node.localName);
+ };
+ const normalize=s=>s.replace(/\s/gu,'').replaceAll('−','-');
+ const source=normalize(host.textContent).replaceAll('²','^2').replaceAll('³','^3')
+   .replace(/^(CO|O|H)[₂2]/,'$1_2');
+ const root=host.shadowRoot;
+ const math=root.querySelectorAll('[aria-hidden=true] math');
+ if(math.length!==1 || root.querySelectorAll('slot').length!==1 ||
+    root.querySelector('slot').assignedNodes().map(n=>n.textContent).join('')!==host.textContent ||
+    normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
+}
+
+window.auditCandidate=async(candidate=true)=>{
+ const snapshots={};
  const {CELL_STUDY_PUBLISHED:c}=await import('../data/cellStudyPublished.js');
  const {OPERATIONS_STUDY_PUBLISHED:o}=await import('../data/operationsStudyPublished.js');
  const {PROPORTIONS_STUDY:p}=await import('../data/approvedProportions.js');
@@ -8,19 +33,26 @@ window.auditCandidate=async()=>{
  let paths=0;
  for(const q of [...c,...o,...p,...b]){
    const test=(ok,what)=>{if(!ok)throw Error(q.id+' '+what)};
+   const frames=[];
    const sim=q.bankRole==='simulacro';
    function inspect(done){
      const panel=APP.querySelector('.question-panel');
+     frames.push(panel.textContent);
      test(panel.querySelector('h2').textContent===q.prompt,'prompt');
      const options=[...panel.querySelectorAll('.option')];
-     test(options.length===4 && options.every((el,i)=>el.textContent.includes(q.options[i])),'options');
-     if(!done)test(!panel.querySelector('.correct,.incorrect,.feedback')&&!panel.textContent.includes(q.explanation),'early feedback');
+     test(options.length===4 && options.every((el,i)=>el.firstElementChild?.textContent==='ABCD'[i] &&
+       (sim?el.textContent.slice(1).replace(/ (✓ Correcta|✕ Tu respuesta)$/u,''):el.children[1].textContent)===q.options[i]),'options');
+     if(!done){
+       test(!panel.querySelector('.correct,.incorrect,.feedback,.tick,[data-correct],[data-answer]')&&!panel.textContent.includes(q.explanation),'early feedback');
+       for(const el of options)test(!el.querySelector('[aria-label],[title]')&&!el.matches('[aria-label],[title]'),'unexpected option hint');
+     }
      else {
        test(options[q.correct].classList.contains('correct')&&panel.querySelectorAll('.correct').length===1,'key');
        test(panel.querySelector('.feedback p').textContent===q.explanation,'feedback');
      }
      for(const host of panel.querySelectorAll('[data-adm92]')){
        test(host.shadowRoot?.querySelector('[aria-hidden=true] math')&&host.shadowRoot.querySelector('slot'),'math');
+       verifyMath(host,q.id);
        hits.add(q.id);
        if(done && host.closest('.feedback') && (q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'))cases.add(q.id);
      }
@@ -52,7 +84,10 @@ window.auditCandidate=async()=>{
      inspect(true);
      paths++;
    }
+   const bytes=new TextEncoder().encode(JSON.stringify(frames));
+   snapshots[q.id]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
  }
+ if(!candidate)return {snapshots,paths};
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
  // Isolate native button events from persistence and exam handlers.
  const {notation}=await import('./notation.mjs');
@@ -64,5 +99,5 @@ window.auditCandidate=async()=>{
    e.stopPropagation();
    window.choicesSeen.push(e.target.closest('.option').dataset.choice);
  });
- return {ids:[...hits].sort(),paths,math:hits.size,cases:cases.size,new_pass:0};
+ return {snapshots,ids:[...hits].sort(),paths,math:hits.size,cases:cases.size,new_pass:0};
 };
