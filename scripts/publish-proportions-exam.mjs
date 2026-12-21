@@ -1,3 +1,4 @@
+import {reconcile} from './adm92-c09.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -28,6 +29,9 @@ export async function publishExam(root){
   const {id,subtopic,level,objective,prompt,options,correct,explanation,optionExplanations}=q;
   bundle.rows.push({id,hash:digest(q),subtopic,level,objective,prompt,options,correct,explanation,optionExplanations,role:'simulacro',review_status:'REVIEW_DOCENTE'});
  }
+ const {CELL_STUDY_PUBLISHED}=await load('data/cellStudyPublished.js');
+ const {OPERATIONS_STUDY_PUBLISHED}=await load('data/operationsStudyPublished.js');
+ reconcile([...CELL_STUDY_PUBLISHED,...OPERATIONS_STUDY_PUBLISHED,...PROPORTIONS_STUDY,...bank],bundle);
  validateTeacherBundle(bundle);
  writeFileSync(review,JSON.stringify(bundle)+'\n');
  writeFileSync(file,Object.entries({CONTRACT,EXCLUSIVE_BANK:bank,EXCLUSIVE_ADMISSIONS:admissions})

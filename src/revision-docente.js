@@ -56,7 +56,7 @@ if(typeof document!=='undefined'){
  loadPublicReview();
  function render(){
   card.hidden=false;const q=rows[index];idText.textContent=(index+1)+' de '+rows.length+' · '+q.id+' · '+q.objective;
-  prompt.textContent=q.prompt;present(prompt); if(q.candidate_only)idText.textContent+=' · Candidato de práctica en revisión (no admitido)';clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
+  prompt.textContent=q.prompt;present(prompt); if(q.adm92_review_variant)idText.textContent+=' · Variante docente en revisión, distinta de la versión admitida'; if(q.candidate_only)idText.textContent+=' · Candidato de práctica en revisión (no admitido)';clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
   individualNav.hidden=!individual();if(individual()){itemId.value=q.id;previous.disabled=index===0;}
   for(const [i,o] of q.options.entries()){
    const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=String.fromCharCode(65+i)+'. '+o;
