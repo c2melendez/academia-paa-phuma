@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {project} from '../qa/certification/proportions-release.mjs';
+import {project,reconcilePublishedExam} from '../qa/certification/proportions-release.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {prepareContractualPlan} from '../src/certification/contractualExam.js';
 import {validateTeacherBundle,PROPORTIONS_PROFILE} from '../src/revision-docente.js';
@@ -18,7 +18,10 @@ export async function publishExam(root){
  assert.equal(bundle.checkout,process.env.RELEASE_SHA);
  const batch=project(CONTRACT,[...BANK,...EXCLUSIVE_BANK,...bundle.rows],PROPORTIONS_STUDY);
  const bank=[...EXCLUSIVE_BANK,...batch];
- const admissions=EXCLUSIVE_ADMISSIONS;
+ const closure=reconcilePublishedExam(batch);
+ const admissions=[...EXCLUSIVE_ADMISSIONS,...closure.admissions];
+ assert.equal(new Set(admissions.map(a=>a.id)).size,admissions.length);
+ assert.equal(admissions.length,bank.length);
  await assert.rejects(()=>prepareContractualPlan(bank,CONTRACT,admissions),/Déficit/);
  bundle.profile=PROPORTIONS_PROFILE;
  for(const q of batch){
