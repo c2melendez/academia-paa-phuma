@@ -17,13 +17,13 @@ function verifyMath(host,id){
  const source=normalize(host.textContent).replaceAll('²','^2').replaceAll('³','^3')
    .replace(/^(CO|O|H)[₂2]/,'$1_2');
  const root=host.shadowRoot;
- const math=root.querySelectorAll('[aria-hidden=true] math');
+ const math=root.querySelectorAll('[aria-hidden=true][inert] math');
  if(math.length!==1 || root.querySelectorAll('slot').length!==1 ||
     root.querySelector('slot').assignedNodes().map(n=>n.textContent).join('')!==host.textContent ||
     normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
 }
 
-window.auditCandidate=async(candidate=true)=>{
+window.auditCandidate=async function*(candidate=true){
  const snapshots={};
  const {CELL_STUDY_PUBLISHED:c}=await import('../data/cellStudyPublished.js');
  const {OPERATIONS_STUDY_PUBLISHED:o}=await import('../data/operationsStudyPublished.js');
@@ -66,6 +66,8 @@ window.auditCandidate=async(candidate=true)=>{
      shell(studySession());
    }
    inspect(false);
+   // Let the driver send real Tab events before scoring or rendering feedback.
+   if(candidate)yield q.id;
    if(q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'){
      const active=APP.querySelector('.question-panel');
      test(!active.querySelector('[data-adm92],.tick,math'),'unexpected cue');

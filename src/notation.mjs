@@ -54,6 +54,8 @@ export function typeset(span, tex) {
   source.append(document.createElement('slot'));
   const visual = document.createElement('span');
   visual.setAttribute('aria-hidden','true');
+  // Scrollable MathML must never add a Tab stop inside an answer button.
+  visual.setAttribute('inert','');
   visual.style.cssText='display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;padding-block:0.1em';
   try {
     temml.render(tex,visual,{throwOnError:true,trust:false,displayMode:false});

@@ -15,7 +15,7 @@ def audit(browser, base):
         patch = Path('qa/certification/adm92-preview.patch').resolve()
         subprocess.run(['git','apply',str(patch)],cwd=folder,check=True)
         candidate = target.read_text()
-        # The probe must never silently omit a second change to the application.
+    # The probe must never silently omit a second change to the application.
     def shell(text):
         return text[text.index('function shell(content)'):text.index('function home()')]
     assert candidate == candidate.splitlines()[0]+'\n'+original.read_text().replace(
@@ -32,11 +32,32 @@ def audit(browser, base):
     reference.on('pageerror',lambda error: errors.append(str(error)))
     reference.route('**/src/main.js*',lambda route:route.fulfill(content_type='text/javascript',body=app+'\n'+probe))
     reference.goto(base)
-    baseline = reference.evaluate('() => window.auditCandidate(false)')
+    baseline = reference.evaluate('async() => (await window.auditCandidate(false).next()).value')
     reference.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
-    result = page.evaluate('() => window.auditCandidate()')
+    page.evaluate('window.probeStream=window.auditCandidate();true')
+    cdp = page.context.new_cdp_session(page)
+    visited = set()
+    options = page.locator('.question-panel .option')
+    while True:
+        frame = page.evaluate('() => window.probeStream.next()')
+        if frame['done']:
+            result = frame['value']
+            break
+        assert frame['value'] not in visited
+        visited.add(frame['value'])
+        expected = [''.join(t.split()) for t in options.all_text_contents()]
+        nodes = cdp.send('Accessibility.getFullAXTree')['nodes']
+        labels = [''.join(n.get('name',{}).get('value','').split()) for n in nodes
+                  if not n['ignored'] and n['role']['value']=='button']
+        assert len(expected)==4 and all(labels.count(t)==1 for t in expected)
+        options.first.focus()
+        for i in range(1,4):
+            page.keyboard.press('Tab')
+            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
+    assert len(visited)==516 and visited==set(result['snapshots'])
+    print('ADM92_ACCESS',len(visited),'questions',len(visited)*3,'Tab transitions')
     page.evaluate("document.documentElement.style.zoom='2'")
     buttons = page.locator('.question-panel .option')
     target = buttons.filter(has=page.locator('[data-adm92]')).first
@@ -44,7 +65,7 @@ def audit(browser, base):
     target.focus()
     page.keyboard.press('Enter')
     page.keyboard.press('Tab')
-    assert not target.evaluate('e=>e===document.activeElement')
+    assert int(choice)<3 and buttons.nth(int(choice)+1).evaluate('e=>e===document.activeElement')
     target.tap()
     assert page.evaluate('window.choicesSeen') == [choice, choice]
     for button in buttons.all():
