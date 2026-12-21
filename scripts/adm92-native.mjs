@@ -176,3 +176,60 @@ for(const r of plan.records){
 const observed=JSON.parse(readFileSync(0,'utf8'));
 assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
 console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.stale_ids.length,new_pass:0});
+// Teacher variants were already pinned by reconcile(). Recheck their visible
+// content, separately from the live evidence above. No key or per-ID report leaves CI.
+import {reconstructOperationsContextualForm} from '../qa/certification/operations-uni-procedure-links.mjs';
+function inspectOperationsForm(q) {
+ let oracle;
+ if(q.id==='adm-sim-exam-operaciones-avanzado-05'){
+  // This successor changes the number of groups. The historical solver
+  // requires equal counts. Work backwards from the target with the new facts.
+  // The caller verifies the exact reviewed stimulus fingerprint first.
+  const quantities=q.prompt.match(/\d+/g);
+  assert.equal(quantities?.length,5);
+  const [a,b,c,d,e]=quantities.map(Number);
+  assert(a!==d&&b>c&&c>0&&d*e>a*b);
+  const gap=d*e-a*b+a*c;
+  assert.equal(gap+a*(b-c),d*e);
+  oracle={answer:String(gap),printed_page:53,example:23,wrong:[
+   [String(d*e-a*b),'total inicial'],[String(d*e),'total deseado'],
+   [String(d*(e-b+c)),'cantidad de bandejas']
+  ]};
+ }else oracle=reconstructOperationsContextualForm(q.prompt);
+ assert.equal(q.options.length,4);
+ assert.equal(new Set(q.options).size,4);
+ assert.equal(q.options.indexOf(oracle.answer),q.correct,'Visible decision changed');
+ assert.deepEqual(q.options.filter((_,i)=>i!==q.correct).sort(),oracle.wrong.map(([s])=>s).sort());
+ for(const [option,reason] of oracle.wrong)
+  assert(q.optionExplanations[q.options.indexOf(option)]?.includes(reason),'Missing causal feedback');
+ assert.equal(q.optionExplanations[q.correct],q.explanation);
+ // Official printed anchors are analogues, not semantic admissions.
+ assert(['53/23','55/33','56/38'].includes(oracle.printed_page+'/'+oracle.example));
+ return {form:[oracle.printed_page,oracle.example],fractionalCount:q.options.some(s=>s.includes('/'))};
+}
+function inspectTeacherVersions(rows,items){
+ const byID=new Map(items.map(q=>[q.id,q]));
+ const variants=rows.filter(q=>q.adm92_review_variant===true);
+ assert.equal(new Set(variants.map(q=>q.id)).size,36);
+ const visible=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations??{}];
+ const delta=variants.map(t=>[t.id,digest(visible(t))]).sort(([a],[b])=>a<b?-1:1);
+ assert.equal(digest(delta),'b8e03ef460061d9dbe7a3ed6702bcc6dc6ad734ef79efb5a8b9ce2bc4dbaccf1');
+ let operations=0,cell=0,reviewCounts=0;
+ for(const t of variants){
+  const source=byID.get(t.id);
+  assert.deepEqual([t.subtopic,t.role,t.level],[source.subtopic,source.bankRole??'estudio',source.level]);
+  assert.notEqual(digest(visible(source)),digest(visible(t)));
+  assert.equal(new Set(t.options).size,4);
+  assert(t.options.length===4&&t.options.every((_,i)=>t.optionExplanations[i]?.trim()));
+  if(t.subtopic==='Célula'){cell++;continue}
+  assert.equal(t.subtopic,'Operaciones');
+  const check=inspectOperationsForm(t);
+  if(check.fractionalCount)reviewCounts++;
+  operations++;
+  assert.throws(()=>inspectOperationsForm({...t,correct:(t.correct+1)%4}),/Visible decision changed/);
+  assert.throws(()=>inspectOperationsForm({...t,optionExplanations:{}}),/Missing causal feedback/);
+ }
+ assert.deepEqual([operations,cell,reviewCounts],[19,17,3]);
+ console.log('ADM92_VARIANT_REVIEW',{visibleOracles:operations,cellVersions:cell,reviewCounts,new_pass:0});
+}
+inspectTeacherVersions(JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows,bank);

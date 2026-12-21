@@ -23,7 +23,7 @@ function verifyMath(host,id){
     normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
 }
 
-window.auditCandidate=async function*(candidate=true){
+window.auditCandidate=async function*(candidate=true,variants=null){
  const snapshots={};
  const {CELL_STUDY_PUBLISHED:c}=await import('../data/cellStudyPublished.js');
  const {OPERATIONS_STUDY_PUBLISHED:o}=await import('../data/operationsStudyPublished.js');
@@ -31,7 +31,17 @@ window.auditCandidate=async function*(candidate=true){
  const {EXCLUSIVE_BANK:b}=await import('../data/contractualPublished.js');
  const hits=new Set(), cases=new Set();
  let paths=0;
- for(const q of [...c,...o,...p,...b]){
+ const admitted=[...c,...o,...p,...b];
+ const byId=new Map(admitted.map(q=>[q.id,q]));
+ // Separate instances for the same ID. Never mutate admitted items or their keys.
+ const cohort=variants===null?admitted:variants.map(r=>{
+   const q=byId.get(r.id);
+   if(!q||q.level!==r.level||q.subtopic!==r.subtopic||(q.bankRole??'estudio')!==r.role)
+     throw Error('Unexpected variant scope');
+   const {prompt,options,correct,explanation,optionExplanations}=r;
+   return {...q,prompt,options,correct,explanation,optionExplanations,bankRole:r.role};
+ });
+ for(const q of cohort){
    const test=(ok,what)=>{if(!ok)throw Error(q.id+' '+what)};
    const frames=[];
    const sim=q.bankRole==='simulacro';
@@ -89,7 +99,7 @@ window.auditCandidate=async function*(candidate=true){
    const bytes=new TextEncoder().encode(JSON.stringify(frames));
    snapshots[q.id]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
  }
- if(!candidate)return {snapshots,paths};
+ if(!candidate||variants!==null)return {snapshots,paths};
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
  // Isolate native button events from persistence and exam handlers.
  const {notation}=await import('./notation.mjs');
