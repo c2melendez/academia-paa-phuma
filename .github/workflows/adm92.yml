@@ -1,0 +1,64 @@
+name: ADM 9.2 - interfaces C09
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/adm92.yml'
+      - 'scripts/*adm92*'
+      - 'scripts/publish-proportions-exam.mjs'
+      - 'qa/certification/adm92*'
+      - 'src/**'
+permissions:
+  contents: read
+env:
+  RELEASE_SHA: ${{ github.event.pull_request.head.sha }}
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ env.RELEASE_SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Proyección temporal sin publicar
+        run: |
+          npm run build
+          node scripts/publish-cell-exclusive.mjs
+          node scripts/publish-revision-docente-publica.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 9605b5c5d109994491ac19a4ee497f9c7d129845
+          path: play-cell-reference
+          persist-credentials: false
+      - name: Proyectar Estudio de Célula con la evidencia de Repaso publicada
+        run: node scripts/publish-cell-c09-pages.mjs play-cell-reference
+      - name: Verificar salida pública y registrar revisión
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -s dist/revision-docente-publica.json
+          test ! -e dist/revision-docente-cifrada.json
+          test ! -e dist/ADM_revision_docente_342.json
+          test ! -e dist/revision-docente-public.pem
+          for file in cellCandidates.js cellExamDesigns.js cellStudyBasicDesigns.js cellStudyIntermediateDesigns.js cellStudyAdvancedDesigns.js operationsExamCandidates.js; do
+            test ! -e "dist/data/$file"
+          done
+          printf '%s\n' "$RELEASE_SHA" > dist/revision-docente.txt
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          touch dist/.nojekyll
+      - name: Verificar acceso docente directo e inspección por ID en Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          python3 scripts/audit_adm92.py
