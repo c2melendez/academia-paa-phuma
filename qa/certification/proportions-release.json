@@ -1,0 +1,626 @@
+[
+  {
+    "id": "adm-simulacro-proporciones-basico-tasa-taller",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-01",
+    "familyId": "tasa-taller",
+    "prompt": "Un taller corta 84 listones en 7 minutos a ritmo constante. ¿Cuántos listones corta por minuto?",
+    "options": [
+      "12",
+      "77",
+      "7",
+      "588"
+    ],
+    "optionExplanations": {
+      "0": "La tasa se obtiene dividiendo la producción entre el tiempo. 84 ÷ 7 = 12 listones por minuto.",
+      "1": "Restaste los minutos al número de listones.",
+      "2": "Elegiste el tiempo total.",
+      "3": "Multiplicaste por el tiempo en lugar de dividir."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-escala-plano",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-02",
+    "familyId": "escala-plano",
+    "prompt": "En un plano, 1 cm representa 35 m. ¿Qué distancia real, en metros, representa un segmento de 6 cm?",
+    "options": [
+      "175",
+      "41",
+      "210",
+      "35"
+    ],
+    "optionExplanations": {
+      "0": "Contaste cinco centímetros en lugar de seis.",
+      "1": "Sumaste la medida del dibujo y la equivalencia.",
+      "2": "Cada centímetro representa la misma distancia. 6 × 35 = 210 m.",
+      "3": "Consideraste solo un centímetro."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-doble-equipo",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-03",
+    "familyId": "doble-equipo",
+    "prompt": "Una tarea requiere 18 horas con 3 operarios. Si trabajan 6 operarios al mismo ritmo individual y sin interferencias, ¿cuántas horas tardan?",
+    "options": [
+      "36",
+      "18",
+      "54",
+      "9"
+    ],
+    "optionExplanations": {
+      "0": "Duplicaste el tiempo al duplicar la cuadrilla.",
+      "1": "Ignoraste el aumento de personal.",
+      "2": "Calculaste las horas de trabajo de una sola persona.",
+      "3": "El trabajo se conserva. Hay 3 × 18 = 54 horas de trabajo individual. Al repartirlas entre 6 se requieren 9 horas."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-reparto-mosaicos",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-04",
+    "familyId": "reparto-mosaicos",
+    "prompt": "En un panel hay 96 mosaicos verdes y blancos en razón 5 a 3, respectivamente. ¿Cuántos son blancos?",
+    "options": [
+      "12",
+      "60",
+      "32",
+      "36"
+    ],
+    "optionExplanations": {
+      "0": "Hallaste solo una parte.",
+      "1": "Calculaste los verdes.",
+      "2": "Dividiste por las partes blancas en vez de por todas.",
+      "3": "Las 8 partes suman 96. Cada parte vale 12 y las 3 blancas suman 36."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-tasa-horas",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-05",
+    "familyId": "tasa-horas",
+    "prompt": "Dos impresoras iguales producen en conjunto 90 etiquetas por hora. Si mantienen ese ritmo, ¿cuántas etiquetas producen juntas en 4 horas?",
+    "options": [
+      "180",
+      "360",
+      "720",
+      "94"
+    ],
+    "optionExplanations": {
+      "0": "Calculaste la producción de una sola impresora en cuatro horas.",
+      "1": "La tasa ya incluye ambas impresoras. En 4 horas producen 90 × 4 = 360 etiquetas.",
+      "2": "Contaste dos veces las impresoras.",
+      "3": "Sumaste horas y etiquetas."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-partes-sellador",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-06",
+    "familyId": "partes-sellador",
+    "prompt": "Un sellador contiene resina y agua en razón 2 a 7. ¿Cuántos litros de resina hay en 45 litros de sellador?",
+    "options": [
+      "10",
+      "35",
+      "45",
+      "22.5"
+    ],
+    "optionExplanations": {
+      "0": "De cada 9 partes, 2 son resina. Por tanto, 45 × 2 ÷ 9 = 10 litros.",
+      "1": "Calculaste el agua.",
+      "2": "Tomaste todo el sellador como si fuera resina.",
+      "3": "Dividiste el volumen entre dos como si los componentes estuvieran en partes iguales."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-pieza-cortesia",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-07",
+    "familyId": "pieza-cortesia",
+    "prompt": "Una pieza cuesta L 16. Un cliente recibe 13 piezas y 2 de ellas son gratuitas. ¿Cuánto paga en lempiras?",
+    "options": [
+      "240",
+      "176",
+      "32",
+      "208"
+    ],
+    "optionExplanations": {
+      "0": "Sumaste la cortesía al pedido en lugar de descontarla.",
+      "1": "Solo se cobran 13 − 2 = 11 piezas. A L 16 por pieza se pagan L 176.",
+      "2": "Calculaste el valor de la cortesía.",
+      "3": "Cobraste las piezas gratuitas."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-basico-tasa-alfareria",
+    "level": "basico",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-01",
+    "familyId": "tasa-alfareria",
+    "prompt": "Para decorar 6 vasijas iguales se usan 54 gramos de esmalte. ¿Cuántos gramos se necesitan para 11 vasijas con el mismo consumo por pieza?",
+    "options": [
+      "9",
+      "45",
+      "99",
+      "54"
+    ],
+    "optionExplanations": {
+      "0": "Calculaste el consumo por pieza.",
+      "1": "Calculaste el consumo de las cinco adicionales.",
+      "2": "Cada vasija requiere 54 ÷ 6 = 9 gramos. Para 11 vasijas se necesitan 99 gramos.",
+      "3": "Conservaste el consumo de las seis vasijas iniciales."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-comparacion-cera",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-01",
+    "familyId": "comparacion-cera",
+    "prompt": "El paquete A contiene 8 barras de cera por L 136 y el B ofrece 12 por L 180. ¿Cuántos lempiras se ahorran por barra al elegir B?",
+    "options": [
+      "4",
+      "2",
+      "44",
+      "15"
+    ],
+    "optionExplanations": {
+      "0": "Comparaste las cantidades de barras.",
+      "1": "Compara precios por barra. A cuesta 136 ÷ 8 = 17 y B cuesta 180 ÷ 12 = 15. La diferencia es L 2.",
+      "2": "Comparaste los precios de paquetes de distinto tamaño.",
+      "3": "Hallaste el precio unitario de B."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-escala-mural",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-02",
+    "familyId": "escala-mural",
+    "prompt": "En el boceto de un mural a escala 1 a 250, el ancho mide 12 cm. ¿Cuántos metros mide el ancho real?",
+    "options": [
+      "300",
+      "3000",
+      "30",
+      "3"
+    ],
+    "optionExplanations": {
+      "0": "Dividiste entre diez en lugar de cien.",
+      "1": "Conservaste el resultado en centímetros.",
+      "2": "La escala conserva las unidades. El ancho real es 12 × 250 = 3000 cm, equivalentes a 30 m.",
+      "3": "Dividiste entre mil en lugar de cien."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-turno-clasificado",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-03",
+    "familyId": "turno-clasificado",
+    "prompt": "Un turno de 9 personas clasifica un lote en 16 horas. Tras 4 horas se incorporan 3 personas. Con igual ritmo individual y sin interferencias, ¿cuántas horas más hacen falta?",
+    "options": [
+      "13",
+      "12",
+      "9",
+      "36"
+    ],
+    "optionExplanations": {
+      "0": "Incluiste las cuatro horas ya transcurridas.",
+      "1": "Ignoraste el refuerzo al calcular el tiempo restante.",
+      "2": "Quedan 9 × (16 − 4) = 108 horas de trabajo individual. Las 12 personas completan el lote en 108 ÷ 12 = 9 horas más.",
+      "3": "Dividiste el trabajo pendiente solo entre quienes llegaron."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-saldo-razon",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-04",
+    "familyId": "saldo-razon",
+    "prompt": "Dos grupos reparten L 225 en razón 4 a 5, respectivamente. El primero gasta L 37 de su parte. ¿Cuántos lempiras le quedan al primero?",
+    "options": [
+      "8",
+      "25",
+      "37",
+      "63"
+    ],
+    "optionExplanations": {
+      "0": "Dividiste el fondo entre cinco y restaste el gasto, sin repartir las nueve partes.",
+      "1": "Calculaste el valor de una parte de la razón.",
+      "2": "Elegiste lo gastado, no el saldo.",
+      "3": "La primera parte es 225 × 4 ÷ 9 = 100. Al restar el gasto quedan L 63."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-registro-turnos",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-05",
+    "familyId": "registro-turnos",
+    "prompt": "Una máquina registra 32 cajas por minuto durante 6 minutos y luego 24 por minuto durante 5 minutos. ¿Cuántas cajas registra en total?",
+    "options": [
+      "264",
+      "312",
+      "352",
+      "192"
+    ],
+    "optionExplanations": {
+      "0": "Aplicaste la segunda tasa en ambos tramos.",
+      "1": "Cada tramo usa su propia tasa. El total es 32 × 6 + 24 × 5 = 192 + 120 = 312 cajas.",
+      "2": "Aplicaste la primera tasa durante los once minutos.",
+      "3": "Omitiste el segundo tramo."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-mezcla-complemento",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-06",
+    "familyId": "mezcla-complemento",
+    "prompt": "En 72 litros de mezcla, la razón de concentrado a agua es 3 a 5. Se retiran 16 litros de mezcla homogénea. ¿Cuántos litros de agua quedan?",
+    "options": [
+      "35",
+      "29",
+      "10",
+      "21"
+    ],
+    "optionExplanations": {
+      "0": "La mezcla conserva la razón al retirar una parte homogénea. Quedan 56 litros, de los cuales 5 de cada 8 son agua. El resultado es 35 litros.",
+      "1": "Restaste los dieciséis litros como si fueran solo agua.",
+      "2": "Calculaste el agua que se retiró.",
+      "3": "Calculaste el concentrado restante."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-compra-reducida",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-07",
+    "familyId": "compra-reducida",
+    "prompt": "Un lote de 5 reglas cuesta L 120. Si se aplica una rebaja del 25 % al precio unitario, ¿cuántos lempiras cuestan 7 reglas?",
+    "options": [
+      "90",
+      "42",
+      "168",
+      "126"
+    ],
+    "optionExplanations": {
+      "0": "Aplicaste la rebaja al lote de cinco.",
+      "1": "Hallaste el ahorro total.",
+      "2": "No aplicaste la rebaja.",
+      "3": "Cada regla cuesta 120 ÷ 5 = 24. Se paga el 75 % de L 24, es decir, L 18. Las 7 cuestan L 126."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-intermedio-envase-intercambio",
+    "level": "intermedio",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-01",
+    "familyId": "envase-intercambio",
+    "prompt": "Se canjean 7 envases vacíos por 3 fichas. Si se entregan 56 envases y luego se usan 5 fichas, ¿cuántas fichas quedan del canje?",
+    "options": [
+      "19",
+      "51",
+      "3",
+      "24"
+    ],
+    "optionExplanations": {
+      "0": "Con 56 ÷ 7 = 8 grupos se reciben 8 × 3 = 24 fichas. Después de usar 5 quedan 19.",
+      "1": "Restaste fichas a la cantidad de envases.",
+      "2": "Restaste cinco a los grupos de envases.",
+      "3": "Omitiste las fichas utilizadas."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-umbral-velocidad",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-01",
+    "familyId": "umbral-velocidad",
+    "prompt": "Una línea dispone de 96 minutos para envasar un pedido. El ajuste inicial toma 12 minutos. Si envasa 45 frascos cada 3 minutos a ritmo constante, ¿cuántos frascos puede envasar como máximo?",
+    "options": [
+      "1440",
+      "1260",
+      "3780",
+      "1620"
+    ],
+    "optionExplanations": {
+      "0": "Usaste los 96 minutos completos para envasar.",
+      "1": "Quedan 96 − 12 = 84 minutos. Cada minuto se envasan 45 ÷ 3 = 15 frascos. El máximo es 84 × 15 = 1260 frascos.",
+      "2": "Contaste 45 frascos por minuto en vez de por cada tres.",
+      "3": "Sumaste el ajuste al tiempo disponible."
+    },
+    "source": "Guía PRE-U UNAH 2026, p. 6. Forma adaptada de p. 55, ejercicio 33, p. 54, ejercicio 26. Reactivo original de dificultad cualitativa.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 5
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-escala-ampliada",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-02",
+    "familyId": "escala-ampliada",
+    "prompt": "Un mapa original a escala 1 a 4000 se amplía al 150 % de sus dimensiones lineales. En la copia, un camino mide 24 cm. ¿Cuál es su longitud real en metros?",
+    "options": [
+      "960",
+      "1440",
+      "64000",
+      "640"
+    ],
+    "optionExplanations": {
+      "0": "Aplicaste la escala a la copia ampliada.",
+      "1": "Multiplicaste por el factor en vez de deshacer la ampliación.",
+      "2": "No convertiste centímetros a metros.",
+      "3": "La medida original es 24 ÷ 1,5 = 16 cm. En la realidad son 16 × 4000 = 64000 cm, es decir, 640 m."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-equipo-parcial",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-03",
+    "familyId": "equipo-parcial",
+    "prompt": "Para reparar un camino, 12 personas necesitan 15 días. Tras trabajar juntas 5 días, quedan solo 8 personas. Si todas rinden por igual y a ritmo constante, ¿en cuántos días en total se terminará la reparación?",
+    "options": [
+      "15",
+      "25",
+      "20",
+      "30"
+    ],
+    "optionExplanations": {
+      "0": "Conservaste el plazo de la cuadrilla inicial.",
+      "1": "Sumaste los diez días pendientes de la primera estimación a los quince de la nueva.",
+      "2": "Quedan 12 × (15 − 5) = 120 jornadas individuales. Con 8 personas se requieren 120 ÷ 8 = 15 días más. En total son 5 + 15 = 20 días.",
+      "3": "Duplicaste el plazo inicial como si quedara la mitad del personal desde el inicio."
+    },
+    "source": "Guía PRE-U UNAH 2026, p. 6. Forma adaptada de p. 55, ejercicio 33, p. 53, ejercicio 23. Reactivo original de dificultad cualitativa.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 5
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-razon-aportes",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-04",
+    "familyId": "razon-aportes",
+    "prompt": "Dos fondos A y B suman L 780 en razón 5 a 8. Se añaden L 75 a A y L 40 a B. ¿Cuántos lempiras adicionales necesita B para restablecer la razón original?",
+    "options": [
+      "75",
+      "35",
+      "40",
+      "80"
+    ],
+    "optionExplanations": {
+      "0": "Copiaste el aporte de A sin ajustarlo a la razón ni descontar el aporte de B.",
+      "1": "Igualaste los aumentos en vez de conservar la razón.",
+      "2": "Confundiste el aporte realizado con el que falta.",
+      "3": "El aumento de A exige que B aumente 75 × 8 ÷ 5 = 120. Como B ya recibió 40, faltan L 80."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-rendimiento-relevo",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-05",
+    "familyId": "rendimiento-relevo",
+    "prompt": "Un pedido consta de 540 cajas. El primer turno empacó 216. En el segundo turno trabajan 3 equipos, cada uno a razón de 18 cajas por hora. ¿Cuántas horas necesita el segundo turno para terminar el pedido?",
+    "options": [
+      "6",
+      "10",
+      "18",
+      "4"
+    ],
+    "optionExplanations": {
+      "0": "Faltan 540 − 216 = 324 cajas. Juntos los equipos empacan 3 × 18 = 54 cajas por hora. Necesitan 324 ÷ 54 = 6 horas.",
+      "1": "Incluiste las cajas que ya estaban empacadas.",
+      "2": "Atribuiste todo el trabajo pendiente a un solo equipo.",
+      "3": "Calculaste el tiempo para empacar las 216 cajas del primer turno."
+    },
+    "source": "Guía PRE-U UNAH 2026, p. 6. Forma adaptada de p. 55, ejercicio 33, p. 54, ejercicio 26. Reactivo original de dificultad cualitativa.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 5
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-mezcla-proporcion-final",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-06",
+    "familyId": "mezcla-proporcion-final",
+    "prompt": "Una pintura contiene pigmento y agua en razón de 2 a 3. Se agregan 20 litros de agua a 30 litros de esta pintura. Sin pérdida de volumen, ¿qué porcentaje de la mezcla final corresponde al pigmento?",
+    "options": [
+      "40",
+      "24",
+      "60",
+      "76"
+    ],
+    "optionExplanations": {
+      "0": "Usaste la concentración inicial sin contar el agua añadida.",
+      "1": "Los 30 litros contienen 30 × 2 ÷ (2 + 3) = 12 litros de pigmento. Al agregar agua cambia el volumen a 50 litros. El pigmento representa 12 ÷ 50 × 100 = 24 %.",
+      "2": "Calculaste el porcentaje inicial de agua.",
+      "3": "Calculaste el porcentaje final de agua."
+    },
+    "source": "Guía PRE-U UNAH 2026, p. 6. Forma adaptada de p. 54, ejercicio 26, p. 56, ejercicio 36. Reactivo original de dificultad cualitativa.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 5
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-factura-condicion-acumulada",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-07",
+    "familyId": "factura-condicion-acumulada",
+    "prompt": "Por 8 filtros se pagan L 560 al precio ordinario. De un pedido de 19 filtros, 4 son gratuitos y los demás tienen un descuento del 20 %. ¿Cuántos lempiras debe pagar el comprador?",
+    "options": [
+      "840",
+      "1050",
+      "1330",
+      "1064"
+    ],
+    "optionExplanations": {
+      "0": "El precio ordinario es L 70 por filtro. Se cobran 15 al 80 % de ese precio, de modo que 15 × 56 = 840 lempiras.",
+      "1": "Omitiste la rebaja sobre los filtros cobrados.",
+      "2": "Cobraste los diecinueve filtros a precio ordinario.",
+      "3": "Aplicaste el descuento a los diecinueve filtros."
+    },
+    "source": "Guía PRE-U UNAH 2026, pp. impresas 6 y 17. Reactivo original. Nivel cualitativo.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 4
+  },
+  {
+    "id": "adm-simulacro-proporciones-avanzado-rendimiento-meta",
+    "level": "avanzado",
+    "bankRole": "simulacro",
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones",
+    "objective": "PR-05",
+    "familyId": "rendimiento-meta",
+    "prompt": "Una fábrica debe entregar 1800 metros de tela en 5 días. Ya tiene 300 metros disponibles. Si cada telar produce 50 metros por día a ritmo constante, ¿cuántos telares como mínimo deben trabajar los 5 días para cumplir la meta?",
+    "options": [
+      "30",
+      "5",
+      "6",
+      "8"
+    ],
+    "optionExplanations": {
+      "0": "Calculaste jornadas de telar sin repartirlas entre los cinco días.",
+      "1": "Cinco telares producen 1250 metros. Incluso con las existencias, faltarían 250 metros.",
+      "2": "Faltan 1800 − 300 = 1500 metros. Cada telar produce 50 × 5 = 250 metros en el plazo. Se necesitan 1500 ÷ 250 = 6 telares.",
+      "3": "Ignoraste las existencias y redondeaste hacia arriba la cantidad de telares para 1800 metros."
+    },
+    "source": "Guía PRE-U UNAH 2026, p. 6. Forma adaptada de p. 55, ejercicio 33, p. 54, ejercicio 26. Reactivo original de dificultad cualitativa.",
+    "anchorPrintedPage": 6,
+    "bankVersion": 5
+  }
+]

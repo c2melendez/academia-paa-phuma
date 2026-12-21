@@ -1,0 +1,899 @@
+{
+  "scope": "MATEMATICAS-01-PROPORCIONES",
+  "criteria_revision": "7.11",
+  "authority": "NATIVE_ADJUDICATION_PENDING_CONTROLLED_PAGES_PUBLICATION",
+  "play": "334f207faca9b00efc40fa444a96f4965f8a2580",
+  "paa": "9e0ac7c94829798a416b06b3ea4651799852ee33",
+  "plan": "8fbb6241a4787845fcaeeebbcfd3a4c146cc0e66638c2f9354677e5f3e6931a9",
+  "releases": [
+    {
+      "sha": "334f207faca9b00efc40fa444a96f4965f8a2580",
+      "run_id": 50720344834,
+      "deploy": 156511559422,
+      "build": 156510892946,
+      "mark": "2026-12-21T03:21:29.5411158Z PAGES_SHA_VERIFICADO 334f207faca9b00efc40fa444a96f4965f8a2580 intento=1",
+      "artifact": 17404137584,
+      "digest": "sha256:e52dd99e20950b2e7eb3dc92688e53797ed78cf3cebc94d777b99b2d0771147d"
+    },
+    {
+      "sha": "9e0ac7c94829798a416b06b3ea4651799852ee33",
+      "run_id": 50721529948,
+      "deploy": 156515271876,
+      "build": 156514691482,
+      "mark": "2026-12-21T03:31:36.7283276Z PAGES_SHA_VERIFICADO 9e0ac7c94829798a416b06b3ea4651799852ee33 intento=1",
+      "artifact": 17404871839,
+      "digest": "sha256:5a3d69a0bec03c6d4c37934b99f4254a50fcaef761d7a7eabb8f0a9fe47cd77e"
+    }
+  ],
+  "study": "7b624e445402776c99169955ba72e90910776ab60ebc2e3434406712c070f657",
+  "games": "e780d0c5508cbb0d4362fca983cfb283eb17cb750014406e3bbababc8b18ee7f",
+  "screen": {
+    "external_comparisons": 60072,
+    "internal_pairs": 276,
+    "external_signals": [],
+    "internal_signals": [],
+    "input_sha256": "ec332e106d94e9d848c79d05315cc1022e4c024b15336a25a33b65ad49a180fb"
+  },
+  "records": [
+    {
+      "id": "adm-simulacro-proporciones-basico-tasa-taller",
+      "family": "tasa-taller",
+      "objective": "PR-01",
+      "level": "basico",
+      "lesson": "PR-A1",
+      "transfer": "PR-T1",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "6d8f7255514bd099f658129e44ded6de4da3082ad123b127509ff8230e4dd2a8",
+      "reviewed_content_hash": "c50af6e56471fc3bce55f1a066e23ea4a0f43dead1b00a77e17260a821817c37",
+      "dossier_sha256": "e6d66339813eea0e23c9a36b81e1a679aaeae9ef508cf92ca9e4928ef65c1093",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "Distingue producción acumulada de tasa por minuto."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-escala-plano",
+      "family": "escala-plano",
+      "objective": "PR-02",
+      "level": "basico",
+      "lesson": "PR-A2",
+      "transfer": "PR-T2",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "70ec22cffb93d8c7896370f981d505c85b9464cea172226fbbcb19c237418110",
+      "reviewed_content_hash": "e3257f7441839e825f9113c08f024deef694fcb7092076b6bcaa769f93b55291",
+      "dossier_sha256": "a44c580d3201db7a8199782699d4c4580831bb3f7689d4972a3fe100b2ee0a03",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "Conserva unidad solicitada y factor lineal."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-doble-equipo",
+      "family": "doble-equipo",
+      "objective": "PR-03",
+      "level": "basico",
+      "lesson": "PR-A3",
+      "transfer": "PR-T3",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "a6e594058eaf0799477569deb5b27f24ad463dc76b00a6f07ebc25084e2f9cfc",
+      "reviewed_content_hash": "bd7a498a32581555aea1c384c7d039bbbaacc2c913d15b29f41d5bbd16b5ae53",
+      "dossier_sha256": "6efd5be9281277ca189b9deaa97d06b8b93e1673ee1a41eef7c454558b221c09",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "El trabajo fijo exige dividir entre la nueva capacidad. Se especifican ritmo uniforme y ausencia de interferencia."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-reparto-mosaicos",
+      "family": "reparto-mosaicos",
+      "objective": "PR-04",
+      "level": "basico",
+      "lesson": "PR-A4",
+      "transfer": "PR-T4",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "3240243f56d9a9e1b415dd3c7325a74b3274868fce3c6eba6c9165d9ed9a4ed1",
+      "reviewed_content_hash": "a5972ee6f3c016053ed6eb7643b461d780a326b7019d8efa47cbec11b02c783c",
+      "dossier_sha256": "7920025ccf5c872da6ff733d246f2230eafc9bcfc35903ceb7482637916cfd4c",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La etiqueta de color fija el componente que debe recuperarse."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-tasa-horas",
+      "family": "tasa-horas",
+      "objective": "PR-05",
+      "level": "basico",
+      "lesson": "PR-A5",
+      "transfer": "PR-T5",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "03e08a0cd89614f793703b4b0933351d88d4f4096bb3c0def7869c3aa8bad3df",
+      "reviewed_content_hash": "025bbce7c8eecdba393a0bc52cbf701dbf1708a8859423e4d263b24ad2af1f3c",
+      "dossier_sha256": "abce16ea51db96532daa1bae9d12778523cf36460a49a141c72e786b318a793e",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La tasa conjunta ya incluye ambos recursos."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-partes-sellador",
+      "family": "partes-sellador",
+      "objective": "PR-06",
+      "level": "basico",
+      "lesson": "PR-A6",
+      "transfer": "PR-T6",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "d678802fd18a743cb9fb6755fc353b102553e7c8fefb6bb994b5773f7954881c",
+      "reviewed_content_hash": "80a3144f23ed9a4d0b30e0c05ec749419c02f05b53ec5331d06bb85654a37dff",
+      "dossier_sha256": "89facf8337e710072f866526480de752b972b3fdae65bb502fb8930c39a5cfbc",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La suma de partes fija el denominador, con unidades de volumen explícitas."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-pieza-cortesia",
+      "family": "pieza-cortesia",
+      "objective": "PR-07",
+      "level": "basico",
+      "lesson": "PR-A7",
+      "transfer": "PR-T7",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "6891b546202a24e5c8e4486c53697b1ecb8b1facb3be98a1ec04e5557a98f42a",
+      "reviewed_content_hash": "2be1141d178984c02ecf310ab29a70de874b2e525e37c16d466ecd4dc039d686",
+      "dossier_sha256": "57851bcdf091f509e6dba58d3fbb0acd15701fcc02ed8b6226b79bead3c984e9",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 53,
+        "item": 23,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "Separa cantidad cobrada de la entregada."
+    },
+    {
+      "id": "adm-simulacro-proporciones-basico-tasa-alfareria",
+      "family": "tasa-alfareria",
+      "objective": "PR-01",
+      "level": "basico",
+      "lesson": "PR-A1",
+      "transfer": "PR-T1",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "d54c1765f56080fcd39353364adebfcd5482fddf2d4afde6606ae02ed670b8f1",
+      "reviewed_content_hash": "3d020d6509f287374546097a7f4ccc4d80d1edb5f77202e71d6e447271bfb67d",
+      "dossier_sha256": "5f8a33f73f4464ae3bdd06d38d1c9a11dc5c4a053911227cc46c25c8e86eb5c5",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "El consumo por pieza es constante y el cambio de lote requiere recomponer el total."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-comparacion-cera",
+      "family": "comparacion-cera",
+      "objective": "PR-01",
+      "level": "intermedio",
+      "lesson": "PR-A1",
+      "transfer": "PR-T1",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "970b9de5162055431770e984f595e5858745aef9078c87f9c6e357930f74137f",
+      "reviewed_content_hash": "6045e073b268923f1126ace792b7e02b845cb5c858f01958ac71b8a5a447d013",
+      "dossier_sha256": "2880599455f787412e56c74a83b3a35bdef47d6000480c06ea7190e58e6230c9",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 53,
+            "item": 21
+          },
+          {
+            "page": 54,
+            "item": 26
+          },
+          {
+            "page": 56,
+            "item": 38
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "La diferencia solicitada corresponde a precios comparables por unidad."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-escala-mural",
+      "family": "escala-mural",
+      "objective": "PR-02",
+      "level": "intermedio",
+      "lesson": "PR-A2",
+      "transfer": "PR-T2",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "2d50f9a2970154654a4817a69c65b359b03fcf99e7c1bbe05fd6745e34e29779",
+      "reviewed_content_hash": "b79f016cd4b705fc88b226471c3bab8d4732388e609cc24702bf89147e9ed00a",
+      "dossier_sha256": "d1c15cb78363f5bb4f767e76da9f264dbfb4ae5fc6ab215f9f19d0d6f93cab32",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "El dibujo y la realidad requieren una conversión de unidad al final."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-turno-clasificado",
+      "family": "turno-clasificado",
+      "objective": "PR-03",
+      "level": "intermedio",
+      "lesson": "PR-A3",
+      "transfer": "PR-T3",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "7d812009fa0f021cd7c8031abe49f3e9bcd1b6d9dc386cd382fc203b871b6ade",
+      "reviewed_content_hash": "d9f30d499f5756fdc817663d52e5e7be0452952f2df142c84e3dc00d75e80b68",
+      "dossier_sha256": "c56b71c68c02529bbadd17fcefb68dc34aca5b88bfdfad5390c9a802a3819a7a",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "El tiempo adicional usa la capacidad del grupo ampliado y el trabajo restante."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-saldo-razon",
+      "family": "saldo-razon",
+      "objective": "PR-04",
+      "level": "intermedio",
+      "lesson": "PR-A4",
+      "transfer": "PR-T4",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "d489970ae603ed9d3be82a2283300643c5bc85567fa477475aa961460be45eb6",
+      "reviewed_content_hash": "919c0dd92bbc4c7f4769ca40f499ac49fd8ed15f74e1d90421a62ed860f59ca4",
+      "dossier_sha256": "c422def0349e172a96171b9675321f54db3dfecc461ba374ddf5de905f6edbea",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 53,
+        "item": 23,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La pregunta fija el grupo y el saldo tras el gasto."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-registro-turnos",
+      "family": "registro-turnos",
+      "objective": "PR-05",
+      "level": "intermedio",
+      "lesson": "PR-A5",
+      "transfer": "PR-T5",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "95fe8ce244dd5392965d9048bc7bd99b58b69ef07c97be17d599978aa43a157f",
+      "reviewed_content_hash": "18592c3dec461095e66bb7697d9392040d3c99110f78cb5573837eca03c296dc",
+      "dossier_sha256": "4667e716d116ce8e150f15961a2da051a8968e4c22d517204a84820b0a0fd685",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 53,
+        "item": 23,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "Los intervalos consecutivos fijan dos aportes aditivos."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-mezcla-complemento",
+      "family": "mezcla-complemento",
+      "objective": "PR-06",
+      "level": "intermedio",
+      "lesson": "PR-A6",
+      "transfer": "PR-T6",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "10724965a017abeeabc0a8ca5249288cde332e361a86bc90e0855d9dee58ec72",
+      "reviewed_content_hash": "5272eed967a75ec8bf6f7844260c5037d766650cb35515762350bf9e563729fc",
+      "dossier_sha256": "fb421324cc1619d674f5e2bd4ca8e32a01969e79d67cc89e3fa69ebd9dbea689",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 54,
+            "item": 26
+          },
+          {
+            "page": 55,
+            "item": 33
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "La homogeneidad permite aplicar la razón a la mezcla restante."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-compra-reducida",
+      "family": "compra-reducida",
+      "objective": "PR-07",
+      "level": "intermedio",
+      "lesson": "PR-A7",
+      "transfer": "PR-T7",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "30a6208b7833c3f02a6575e7015253e03a9117e6d6bbbd91857c5f52ff93aefb",
+      "reviewed_content_hash": "c2f86e5eba51b89d5f7192f2a19a7c81caa8a78c25346acd03162f93c1575765",
+      "dossier_sha256": "97cebedc8a8a47a05cc7616cbd7975cb0d57c25738febe809a6881a1fa6fe1da",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 56,
+        "item": 36,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La base de la rebaja es el precio unitario ordinario."
+    },
+    {
+      "id": "adm-simulacro-proporciones-intermedio-envase-intercambio",
+      "family": "envase-intercambio",
+      "objective": "PR-01",
+      "level": "intermedio",
+      "lesson": "PR-A1",
+      "transfer": "PR-T1",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "f0e31eed685881ca7fceadd7c5b587fa9760327b4af7299326f7b40215ce02ea",
+      "reviewed_content_hash": "b212c90e348b386d22c797cfb9d53cd584542d651ed050a4a9da7c3cef5a7bc5",
+      "dossier_sha256": "397c03cee253061756c23aaec6913f98b33953c8fa780866d2709b27986a97aa",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "page": 54,
+        "item": 26,
+        "scope": "forma contextual de respuesta numérica"
+      },
+      "rationale": "La equivalencia se aplica antes de sustraer unidades del mismo tipo."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-umbral-velocidad",
+      "family": "umbral-velocidad",
+      "objective": "PR-01",
+      "level": "avanzado",
+      "lesson": "PR-A1",
+      "transfer": "PR-T1",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "cb3abb8b01aabfe3dde7e418441c1f4d7aa55e7b1ca5d4eaa7931e5c7d861fb7",
+      "reviewed_content_hash": "6976a8cabf83fb46d91b25c85267fe3cb1c3d9b405261fcbefbbbcf699a0e7a4",
+      "dossier_sha256": "d248888ecd81dee9d08538614c6c0c28997926aeb04eac3f16812019a75b4281",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PRE-U UNAH 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Capacidad máxima con tiempo fijo no productivo. Se debe normalizar una tasa por intervalo antes de aplicarla al tiempo útil."
+      },
+      "rationale": "Capacidad máxima con tiempo fijo no productivo. Se debe normalizar una tasa por intervalo antes de aplicarla al tiempo útil."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-escala-ampliada",
+      "family": "escala-ampliada",
+      "objective": "PR-02",
+      "level": "avanzado",
+      "lesson": "PR-A2",
+      "transfer": "PR-T2",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "ea3d577e08ed40493def544d7256c074fb2921c2b03aad22974892902839eb29",
+      "reviewed_content_hash": "ae8137b90cca6e5581f0edb47e9983b91e0fdb05412209a3b538c7c676069130",
+      "dossier_sha256": "07eb49cacefe541bd2147160403b79be9bd135500fd22ece0ec684f0cf0c8c8c",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 56,
+            "item": 36
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "Se revierte la ampliación lineal y se convierte la distancia con la escala original."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-equipo-parcial",
+      "family": "equipo-parcial",
+      "objective": "PR-03",
+      "level": "avanzado",
+      "lesson": "PR-A3",
+      "transfer": "PR-T3",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "2713c420717333b6331e1fb792460386cd0c363da8ec486e198820ddf261dbfc",
+      "reviewed_content_hash": "10ef8fb14043424c962ac26d24d13a606787f7e81f8c1a9fbbf0bb8961585399",
+      "dossier_sha256": "fd7cf9d93118b1e332eb148ea0ab0b0e2a3a7ddacaa2ab5262490c7696b11372",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PRE-U UNAH 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 53,
+            "item": 23
+          }
+        ],
+        "scope": "El recurso restante se divide por la capacidad diaria de la cuadrilla reducida. La duración total incluye la etapa ya cumplida."
+      },
+      "rationale": "El recurso restante se divide por la capacidad diaria de la cuadrilla reducida. La duración total incluye la etapa ya cumplida."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-razon-aportes",
+      "family": "razon-aportes",
+      "objective": "PR-04",
+      "level": "avanzado",
+      "lesson": "PR-A4",
+      "transfer": "PR-T4",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "df930ee9c8bb6f4339d88d4eea835137fa7320a5ccb50b44aa94db6976912fc0",
+      "reviewed_content_hash": "0946cc01524729a282f79b54e4876000ef2d6d3478d58737288725c6033beefe",
+      "dossier_sha256": "a7500c1f3078ba2a1bdd02043d8c43025b90a1d29cf79ab4ff4c4d120fbe607d",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 54,
+            "item": 26
+          },
+          {
+            "page": 55,
+            "item": 33
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "Para restaurar la razón importa el incremento requerido, descontando la aportación realizada."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-rendimiento-relevo",
+      "family": "rendimiento-relevo",
+      "objective": "PR-05",
+      "level": "avanzado",
+      "lesson": "PR-A5",
+      "transfer": "PR-T5",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "15ae59370e8296e7d124866dab3ba92c613e52f350e25a7af9617981e64252ef",
+      "reviewed_content_hash": "d6e844735c8067a8d3e9062c73179529588cca64bcb6a62efdf60c2fec6dfb23",
+      "dossier_sha256": "58e733679d32e5524f7a2c89b2fdde5b655c2f1f29726f3ec2269261e202101b",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PRE-U UNAH 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Se descuenta la producción previa y se obtiene el rendimiento colectivo antes de dividir el saldo. Se pide solo el tiempo adicional."
+      },
+      "rationale": "Se descuenta la producción previa y se obtiene el rendimiento colectivo antes de dividir el saldo. Se pide solo el tiempo adicional."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-mezcla-proporcion-final",
+      "family": "mezcla-proporcion-final",
+      "objective": "PR-06",
+      "level": "avanzado",
+      "lesson": "PR-A6",
+      "transfer": "PR-T6",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "e012c36fceef60fe0316bcddcc4f3135885788b621c9bfa81bacd427bc4609b1",
+      "reviewed_content_hash": "194029a3951fc40a16ee12c4d62d052a50fa348e9f0f66cab17d006ba5a03dc8",
+      "dossier_sha256": "03ac2986d582bedee8f5785a55fe07bca2bab5c2661ac3baffe23bc361465d84",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PRE-U UNAH 2026",
+        "anchors": [
+          {
+            "page": 54,
+            "item": 26
+          },
+          {
+            "page": 56,
+            "item": 36
+          }
+        ],
+        "scope": "Una sola razón determina la parte conservada. Al cambiar la base se expresa esa parte por cada cien unidades del nuevo total."
+      },
+      "rationale": "Una sola razón determina la parte conservada. Al cambiar la base se expresa esa parte por cada cien unidades del nuevo total."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-factura-condicion-acumulada",
+      "family": "factura-condicion-acumulada",
+      "objective": "PR-07",
+      "level": "avanzado",
+      "lesson": "PR-A7",
+      "transfer": "PR-T7",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "f0839d8909f1c321e4d7a387bd3339cffce9082228e49222581f14695cf902bf",
+      "reviewed_content_hash": "b546bd095ef94354560a478089c9abeb8b5f97fd3c8b90b6e9f5b243ac2a378f",
+      "dossier_sha256": "d2f0f5784559206f6c4cc7be1f7a7cb0395e3693c3112571340435637bb56b8d",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PHUMA 2026",
+        "anchors": [
+          {
+            "page": 53,
+            "item": 23
+          },
+          {
+            "page": 56,
+            "item": 36
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Correspondencia de forma combinada, sin equivalencia psicométrica."
+      },
+      "rationale": "La tarifa original solo se descuenta para la cantidad facturable."
+    },
+    {
+      "id": "adm-simulacro-proporciones-avanzado-rendimiento-meta",
+      "family": "rendimiento-meta",
+      "objective": "PR-05",
+      "level": "avanzado",
+      "lesson": "PR-A5",
+      "transfer": "PR-T5",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "proposed_live_content_hash": "cd244cea8f14ca1099ae3dd73858ba38bfe300d47b381ce05a4883a2a6edcd98",
+      "reviewed_content_hash": "ca0df49202fb458830d9dec43ee5c7ab76c88b5fc73f21ab8d5c912efd3c841f",
+      "dossier_sha256": "9c62aacd94fa4ea7e12935ef482fe3e0c5712a0cfd7196e0d304a0211f313e86",
+      "oracle_status": "VERIFIED",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 3,
+        "E": 3,
+        "F": 3,
+        "G": 3,
+        "H": 3
+      },
+      "form": {
+        "source": "Guía PRE-U UNAH 2026",
+        "anchors": [
+          {
+            "page": 55,
+            "item": 33
+          },
+          {
+            "page": 54,
+            "item": 26
+          }
+        ],
+        "scope": "Se pide el mínimo de unidades de producción para cubrir un saldo. Se convierte primero la tasa diaria a capacidad por plazo."
+      },
+      "rationale": "Se pide el mínimo de unidades de producción para cubrir un saldo. Se convierte primero la tasa diaria a capacidad por plazo."
+    }
+  ]
+}
