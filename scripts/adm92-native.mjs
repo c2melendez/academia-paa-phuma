@@ -1,3 +1,5 @@
+import {decideNativeDossier} from '../qa/certification/native-dossier-gate-current.mjs';
+import {reconstruct} from './adm-r172-proportions-ceg.mjs';
 import {prepareStudyC09Publication} from '../qa/certification/operations-study-c09-admission.mjs';
 import {readActivation,reconcileR128Publication} from '../qa/certification/r128-admission.mjs';
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
@@ -54,6 +56,89 @@ for(const [bank,rows] of groups)for(const q of bank){
  assert.equal(row.semantic_status,'PASS_SEMANTIC',q.id);
  evidence.push({id:q.id,hash:digest(q),historical_scores:check(row)});
 }
+// Historical evidence only. The 147 surviving R183 rows predate the array
+// representation for A, D, F and G. Never modify the receipt or its scores.
+function reviewProportionsStudy(){
+ const source='qa/certification/evidence/ADM-R183-proportions-AGH-observed.json';
+ const bytes=readFileSync(source);
+ const sourceHash=createHash('sha256').update(bytes).digest('hex');
+ assert.equal(sourceHash,'ae967bcf5bd13408bebf4f4c7882218006a25ca64217347e744d2d5a580bcc29');
+ const raw=JSON.parse(bytes);
+ assert.equal(raw.AG.conclusion,'success');
+ const observed=unique(raw.records);
+ const live=groups.find(([bank])=>bank===study)[1];
+ const successors=unique(pr.admissions);
+ let recovered=0;
+ for(const q of study){
+  const row=live.get(q.id);
+  const review=structuredClone(row);
+  const before=observed.get(q.id);
+  if(before){
+   assert(!successors.has(q.id));
+   assert.equal(before.content_hash,row.reviewed_content_hash,q.id);
+   assert.deepEqual(decideNativeDossier(row).pending,[...'ADFG'],q.id);
+   for(const key of 'ADFG'){
+    const c=review.criteria[key];
+    assert.deepEqual(c,before.criteria[key],q.id);
+    if(key==='G')assert.equal(c.evidence.distribution.level,q.level,q.id);
+    else assert(c.reason.includes(q.prompt),q.id);
+    c.evidence=[{source_ref:source,source_sha256:sourceHash,id:q.id,criterion:key,
+     reviewed_content_hash:before.content_hash,content_hash:row.content_hash,
+     run:raw.AG.run,job:raw.AG.job,observation:c.evidence??c.reason}];
+   }
+   recovered++;
+  }else assert.equal(successors.get(q.id)?.content_hash,digest(q),q.id);
+
+  // Compute from visible quantities first. Never pass the key to the solver.
+  const {value,wrong}=before?reconstruct(q.prompt):solveSuccessor(q.prompt);
+  const visible=q.options.map(Number);
+  assert.equal(visible.length,4,q.id);
+  assert.equal(new Set(visible).size,4,q.id);
+  assert.deepEqual(new Set(visible),new Set([value,...wrong.map(w=>w.value)]),q.id);
+  const valid=i=>visible[i]===value;
+  assert(valid(q.correct),q.id);
+  for(const i of visible.keys())if(i!==q.correct)assert(!valid(i),q.id);
+
+  const gate=decideNativeDossier(review);
+  assert.equal(gate.decision,'SUBMIT_NATIVE_ADJUDICATION',q.id);
+  assert.equal(gate.new_pass,0);
+  for(const key of 'ADFG'){
+   const copy=structuredClone(review);
+   copy.criteria[key].evidence=[];
+   assert.deepEqual(decideNativeDossier(copy).pending,[key],q.id);
+  }
+  const unverified=structuredClone(review);
+  unverified.criteria.B.oracle_status='REVIEW';
+  assert.deepEqual(decideNativeDossier(unverified).pending,['B'],q.id);
+  assert.deepEqual(decideNativeDossier(review,{staleCriteria:['H']}).pending,['H'],q.id);
+ }
+ assert.deepEqual([recovered,study.length,successors.size],[147,150,3]);
+ console.log('ADM92_STUDY_PROPORTIONS',{recovered,oracles:study.length,preview:'REVIEW',new_pass:0});
+}
+
+function solveSuccessor(prompt){
+ const numbers=prompt.match(/\d+/g).map(Number);
+ let value,errors;
+ if(prompt.startsWith('Cada carpeta')){
+  const [price,delivered,billed]=numbers;
+  assert(delivered>billed);
+  value=price*billed;
+  errors=[price*delivered,price*(delivered-billed),price*(billed+1)];
+ }else if(prompt.startsWith('Tres cuadernos')){
+  const [cost,count,discount]=numbers;
+  const total=cost*count/3;
+  value=total*(100-discount)/100;
+  errors=[total,total-value,total-discount];
+ }else{
+  assert(prompt.startsWith('Un paquete de'));
+  const [size,cost,count,free,discount]=numbers;
+  const unit=cost/size;
+  value=unit*(count-free)*(100-discount)/100;
+  errors=[unit*count*(100-discount)/100,unit*(count-free),unit*count-value];
+ }
+ return {value,wrong:errors.map(value=>({value}))};
+}
+reviewProportionsStudy();
 const prior=unique(prepareCellStudyNativeAdjudication().records);
 const decisions=unique(receipt.decisions);
 const published=unique(proof.rows);
