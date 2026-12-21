@@ -11,12 +11,12 @@ export function present(root) {
   for (const node of nodes) {
     const parts = notation(node.data);
     if (!parts.some(p=>p.math)) continue;
-    node.replaceWith(...parts.map(({raw,math})=>{
-      if (!math) return document.createTextNode(raw);
+    node.replaceWith(...parts.map(({raw,tex})=>{
+      if (!tex) return document.createTextNode(raw);
       const span = document.createElement('span');
       span.dataset.adm92 = '';
       span.textContent = raw;
-      typeset(span,math);
+      typeset(span,tex);
       return span;
     }));
   }

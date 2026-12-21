@@ -31,13 +31,14 @@ export function notation(text, render = temml.renderToString) {
         (raw.includes('/') && /(?:fecha|día|código)\s*:?\s*$/iu.test(text.slice(0,index)))) continue;
     // A colon can be a time. Admit only an explicitly named ratio or scale.
     if (raw.includes(':') && !/(?:razón(?: entre dos cantidades es)?|escala)\s*$/iu.test(text.slice(0,index))) continue;
+    const tex = toTex(raw);
     let math;
     try {
-      math = render(toTex(raw), {throwOnError:true,trust:false,displayMode:false});
+      math = render(tex, {throwOnError:true,trust:false,displayMode:false});
       if (!math.startsWith('<math')) continue;
     } catch { continue; }
     if (cursor < index) parts.push({raw:text.slice(cursor,index)});
-    parts.push({raw,math});
+    parts.push({raw,math,tex});
     cursor = index + raw.length;
   }
   if (cursor < text.length) parts.push({raw:text.slice(cursor)});
@@ -46,15 +47,20 @@ export function notation(text, render = temml.renderToString) {
 
 // Keep the source in the light DOM for assistive technology, copy and native
 // identity checks. The decorative shadow tree has no interactive descendants.
-export function typeset(span, math) {
+export function typeset(span, tex) {
   if (!span?.attachShadow || !globalThis.MathMLElement) return;
-  const root = span.shadowRoot ?? span.attachShadow({mode:'open'});
   const source = document.createElement('span');
   source.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
   source.append(document.createElement('slot'));
   const visual = document.createElement('span');
   visual.setAttribute('aria-hidden','true');
   visual.style.cssText='display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;padding-block:0.1em';
-  visual.innerHTML = math;
+  try {
+    temml.render(tex,visual,{throwOnError:true,trust:false,displayMode:false});
+  } catch {
+    span.shadowRoot?.replaceChildren(document.createElement('slot'));
+    return;
+  }
+  const root = span.shadowRoot ?? span.attachShadow({mode:'open'});
   root.replaceChildren(source,visual);
 }
