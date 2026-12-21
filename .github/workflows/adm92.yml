@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 6d99a61f78bd91575477f6b85d935d7f76a1bc3f
+          ref: 53da0b93a9a386caf93138aea2e46eded20e44d2
           path: play-adm92
           persist-credentials: false
           sparse-checkout-cone-mode: false
