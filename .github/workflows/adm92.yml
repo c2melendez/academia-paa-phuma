@@ -51,6 +51,18 @@ jobs:
           printf '%s\n' "$RELEASE_SHA" > dist/revision-docente.txt
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           touch dist/.nojekyll
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: c3f1ef15f9e00993e0c76ac641a2c2d642ce374f
+          path: play-adm92
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/certification/adm92-c09.json
+            /qa/certification/rdg/continuity-v242.json
+      - name: Cotejar los tres recibos y los nueve índices con Play
+        run: node --input-type=module -e "import {verifyPlay} from './scripts/adm92-c09.mjs'; verifyPlay('play-adm92')"
       - name: Verificar acceso docente directo e inspección por ID en Chromium
         shell: bash
         run: |

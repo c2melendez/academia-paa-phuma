@@ -34,6 +34,11 @@ window.auditCandidate=async()=>{
      shell(studySession());
    }
    inspect(false);
+   if(q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'){
+     const active=APP.querySelector('.question-panel');
+     test(!active.querySelector('[data-adm92],.tick,math'),'unexpected cue');
+     test(!/Correcta|Tu respuesta/.test(active.innerText),'key exposed');
+   }
    for(let i=0;i<4;i++){
      if(sim){
        exam.answers[q.id]=i;
@@ -49,5 +54,15 @@ window.auditCandidate=async()=>{
    }
  }
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
+ // Isolate native button events from persistence and exam handlers.
+ const {notation}=await import('./notation.mjs');
+ const sample=o.find(q=>q.options.some(v=>notation(v).some(p=>p.math)));
+ study={...study,q:sample,level:sample.level,selected:null};
+ shell(studySession());
+ window.choicesSeen=[];
+ APP.querySelector('.question-panel').addEventListener('click',e=>{
+   e.stopPropagation();
+   window.choicesSeen.push(e.target.closest('.option').dataset.choice);
+ });
  return {ids:[...hits].sort(),paths,math:hits.size,cases:cases.size,new_pass:0};
 };
