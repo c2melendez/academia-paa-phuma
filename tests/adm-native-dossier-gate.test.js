@@ -226,6 +226,27 @@ test('ADM 2.2 Proporciones reviews current items independently of archived files
  assert.deepEqual(split.rows[0],bare.rows[0]);
  assert.deepEqual(split.rows.slice(1),run(data).rows.slice(1));
  assert.deepEqual(run(assemble([...items,...proofs.reverse()])),run(data));
+ const signed=assemble([...items,...proofs]),d=signed.decisions[0];
+ const {candidateOnly,reviewStatus,semantic_status,...live}=signed.simulacro[0];
+ d.adjudication={id:d.id,bank_role:'simulacro',reviewer:'fixture',play_checkout:play,paa_checkout:paa,
+  plan_sha256:plan,dossier_sha256:d.dossier_sha256,reviewed_content_hash:d.reviewed_content_hash,
+  proposed_live_content_hash:reservedDigest(live),teacher_status:'PENDING',empirical_status:'NOT_RUN',
+  decision:'ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION'};
+ const signedReview=run(signed);
+ assert.deepEqual(signedReview.rows.filter(r=>r.adjudication).map(r=>r.id),[d.id]);
+ assert.equal(signedReview.new_pass,0);
+ assert.equal(signedReview.activation,false);
+ assert.equal(run(signed,[{left:d.id,right:'peer'}]).rows[0].adjudication,undefined);
+ assert.ok(!JSON.stringify(signedReview).includes('test fixture-'));
+ for(const field of Object.keys(d.adjudication)){
+  const stale=structuredClone(signed);
+  delete stale.decisions[0].adjudication[field];
+  assert.throws(()=>run(stale),field);
+ }
+ const first={...proofs.find(x=>x.decision.id===d.id),decision:d};
+ assert.equal(subset([items[0],first]).rows[0].adjudication,undefined);
+ d.pf='PENDING';
+ assert.equal(run(signed).rows[0].adjudication,undefined);
  const receipt=proofs[0];
  for(const invalid of [items.slice(1),[...items,receipt,receipt],[...items,{...receipt,paa_checkout:play}],
   [...items,{...receipt,plan_sha256:'wrong'}],[...items,{...receipt,play_checkout:paa}],

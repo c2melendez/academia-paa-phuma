@@ -76,7 +76,25 @@ export function assessCurrentProportions(payload,repaso,quota,playSha,planHash,s
    d.oracle?.source!=='VISIBLE_STIMULUS'||!d.oracle?.method?.trim())staleCriteria.push('B');
   if(d.pf!=='VERIFIED'||d.browser_status!=='VERIFIED')staleCriteria.push('H');
   const decision=decideNativeDossier(d,{identityHold:held.has(q.id),staleCriteria});
+  // A separate reviewer decision is meaningful only for the exact, complete
+  // comparison. Never inherit a predecessor's decision or project its key.
+  let adjudication;
+  if(d.adjudication!==undefined&&!slice&&decision.decision==='SUBMIT_NATIVE_ADJUDICATION'){
+   const a=d.adjudication;
+   assert.ok(a?.decision==='ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION'&&
+    a.id===q.id&&a.bank_role==='simulacro'&&a.reviewed_content_hash===digest(q)&&
+    a.dossier_sha256===d.dossier_sha256&&a.play_checkout===playSha&&a.plan_sha256===planHash&&
+    a.paa_checkout===payload.paa_checkout&&/^[a-f0-9]{40}$/.test(a.paa_checkout)&&
+    a.teacher_status==='PENDING'&&a.empirical_status==='NOT_RUN'&&
+    typeof a.reviewer==='string'&&a.reviewer.trim(),'unbound private adjudication');
+   const {candidateOnly,reviewStatus,semantic_status,...live}=q;
+   assert.equal(a.proposed_live_content_hash,digest(live),'changed publication projection');
+   adjudication={decision:a.decision,proposed_live_content_hash:a.proposed_live_content_hash,
+    reviewed_content_hash:d.reviewed_content_hash,dossier_sha256:d.dossier_sha256,
+    oracle_status:d.criteria.B.oracle_status,teacher_status:a.teacher_status,empirical_status:a.empirical_status};
+  }
   return {id:q.id,level:q.level,objective:q.objective,lesson:d.lesson,transfer:d.transfer,
+   ...(adjudication?{adjudication}:{}),
    reviewed_content_hash:d.reviewed_content_hash,dossier_sha256:d.dossier_sha256,...decision};
  });
  if(slice)return {authority:'PARTIAL_ADM_REVIEW_NO_PASS',rows,missing:quota.total-rows.length,
@@ -132,5 +150,5 @@ export function assembleProportionsReview(bytes,repaso,quota,play,plan,paa,{slic
  assert.equal(receipts.size,0,'foreign decision');
  return {repository:'c2melendez/academia-paa-phuma',scope:'MATEMATICAS-01-PROPORCIONES',
   authority:'PRIVATE_CANDIDATE_PREVIEW_ONLY',adm_version:'2.2',criteria_revision:'7.11',
-  activation:false,new_pass:0,full_exam_enabled:false,play_checkout:play,plan_sha256:plan,simulacro,decisions};
+  activation:false,new_pass:0,full_exam_enabled:false,play_checkout:play,plan_sha256:plan,paa_checkout:paa,simulacro,decisions};
 }
