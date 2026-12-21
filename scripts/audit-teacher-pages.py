@@ -245,8 +245,5 @@ with sync_playwright() as p:
     expect(page.locator('#status')).to_contain_text('La revisión publicada no coincide')
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
-    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
-        from audit_adm92 import audit
-        audit(browser, base)
     browser.close()
 print(f'ADM_TEACHER_BROWSER: 816 unique IDs, 24 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')

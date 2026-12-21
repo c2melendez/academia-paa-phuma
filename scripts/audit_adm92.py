@@ -29,3 +29,12 @@ def audit(browser, base):
     assert not errors, errors
     print('ADM92_PAA_BROWSER',result)
     page.close()
+
+if __name__ == '__main__':
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            audit(browser, 'http://127.0.0.1:8766/')
+        finally:
+            browser.close()
