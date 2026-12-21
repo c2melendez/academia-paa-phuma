@@ -1,0 +1,354 @@
+{
+  "authority": "ADM_9_2_C09_IMPACT_ONLY_NO_PASS_NO_DEPLOY",
+  "new_pass": 0,
+  "reviewed_heads": [
+    "eea2a557716cde4c05deff7f51307f9f3ddef45b",
+    "c730e140ffccaea18da3d263f0314edff28b602e"
+  ],
+  "proportions_study": {
+    "r169-precio-unitario": "PR-01",
+    "r169-tasa-unitaria": "PR-01",
+    "r169-lotes-equivalentes": "PR-01",
+    "r169-proporcion-no-entera": "PR-01",
+    "r169-comparacion-tasas": "PR-01",
+    "r169-escala-mapa": "PR-02",
+    "r169-escala-unidades": "PR-02",
+    "r169-proporcion-inversa": "PR-03",
+    "r169-trabajo-restante": "PR-03",
+    "r169-razon-equivalente": "PR-04",
+    "r169-parte-de-razon": "PR-04",
+    "r169-restaurar-razon": "PR-04",
+    "r169-tasa-por-tramos": "PR-05",
+    "r169-proporcion-compuesta": "PR-05",
+    "r169-mezcla-compuesta": "PR-06",
+    "estudio-pr-pago-entrega": "PR-07",
+    "estudio-pr-precio-unitario-rebajado": "PR-07",
+    "estudio-pr-bonificacion-y-rebaja": "PR-07"
+  },
+  "topics": {
+    "Operaciones": {
+      "plan": "qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json",
+      "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+      "receipt_sha256": "df32ad5ef8ff7b4a9a0e866f6dc36c91310fa02b10eb2878a477ac33749d8bde",
+      "objectives": {
+        "OP-01": {
+          "lessons": [
+            "A1",
+            "A11",
+            "A12",
+            "A2",
+            "A3",
+            "A13",
+            "A25-R5",
+            "A21-R5",
+            "A22-R5",
+            "A23-R5",
+            "A20",
+            "A24-R5"
+          ],
+          "transfer_positions": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            9,
+            13,
+            15
+          ]
+        },
+        "OP-02": {
+          "lessons": [
+            "A4",
+            "A7",
+            "A10",
+            "A17",
+            "A18",
+            "A19"
+          ],
+          "transfer_positions": [
+            3,
+            6,
+            10,
+            12,
+            14
+          ]
+        },
+        "OP-03": {
+          "lessons": [
+            "A5",
+            "A14",
+            "A15",
+            "A8",
+            "A16",
+            "A25-R5",
+            "A21-R5",
+            "A22-R5",
+            "A23-R5",
+            "A24-R5"
+          ],
+          "transfer_positions": [
+            7,
+            11,
+            12,
+            13,
+            16
+          ]
+        },
+        "OP-04": {
+          "lessons": [
+            "A6",
+            "A9",
+            "A20",
+            "A24-R5"
+          ],
+          "transfer_positions": [
+            1,
+            5,
+            8,
+            13,
+            17
+          ]
+        }
+      },
+      "banks": {
+        "juegos": {
+          "size": 450,
+          "index": "305f903e8f513af88b33c4295d056a7f7df642587c82e0f6bd7b1c2af5d7cbb2",
+          "coverage": {
+            "OP-01": 165,
+            "OP-02": 123,
+            "OP-04": 87,
+            "OP-03": 156
+          },
+          "family_level_index": "2afbf6dcfd7150bb229dc334675b53c34ee5d38f35884d5ef2b57bfd7355b5f8",
+          "math_ids": "f9965777a588eef401b305a06e066c109b4dcb69ae211b1efdf91b7335bb27a6"
+        },
+        "estudio": {
+          "size": 150,
+          "index": "a301db9741fa78e318ece440cc223b32ee78149d239ed077a398f58adb237eae",
+          "coverage": {
+            "OP-01": 105,
+            "OP-02": 15,
+            "OP-03": 15,
+            "OP-04": 15
+          },
+          "family_level_index": "4a776d31e50a8e8ffeebd6b468bf8542f794ba7331decc6697a352ca28e87561",
+          "math_ids": "8817bd3317d17f60a39ec6aebf05c004b34fc9b19de14527cd812b353c688b27"
+        },
+        "simulacro": {
+          "size": 24,
+          "index": "31848a510c1c06c3727afd4039dd023337f7cca09d17a5dc4319e3a848fd87b9",
+          "coverage": {
+            "OP-01": 6,
+            "OP-02": 6,
+            "OP-03": 6,
+            "OP-04": 6
+          },
+          "family_level_index": "5660c9e518de6102359524af46556ab6a108b786f5bc33c1d40561a4e12a4ff6",
+          "math_ids": "0cb0306483aa18c0d3f224a620bda936c3fb36c36ee37ffa74b131e3107cf452"
+        }
+      }
+    },
+    "Proporciones": {
+      "plan": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json",
+      "plan_sha256": "8fbb6241a4787845fcaeeebbcfd3a4c146cc0e66638c2f9354677e5f3e6931a9",
+      "receipt_sha256": "02f2d65a2de51483354ebf127de84fc9a791c9f59d63c4ac2b2e2b94b8b89805",
+      "objectives": {
+        "PR-01": {
+          "lessons": [
+            "PR-A1"
+          ],
+          "transfer_positions": [
+            1
+          ]
+        },
+        "PR-02": {
+          "lessons": [
+            "PR-A2"
+          ],
+          "transfer_positions": [
+            2
+          ]
+        },
+        "PR-03": {
+          "lessons": [
+            "PR-A3"
+          ],
+          "transfer_positions": [
+            3
+          ]
+        },
+        "PR-04": {
+          "lessons": [
+            "PR-A4"
+          ],
+          "transfer_positions": [
+            4
+          ]
+        },
+        "PR-05": {
+          "lessons": [
+            "PR-A5"
+          ],
+          "transfer_positions": [
+            5
+          ]
+        },
+        "PR-06": {
+          "lessons": [
+            "PR-A6"
+          ],
+          "transfer_positions": [
+            6
+          ]
+        },
+        "PR-07": {
+          "lessons": [
+            "PR-A7"
+          ],
+          "transfer_positions": [
+            7
+          ]
+        }
+      },
+      "banks": {
+        "juegos": {
+          "size": 450,
+          "index": "9ed1595394aae49127b40727be0357c2cb30b3035d9bd77fc35800989e611034",
+          "coverage": {
+            "PR-01": 90,
+            "PR-07": 345,
+            "PR-02": 3,
+            "PR-03": 3,
+            "PR-04": 3,
+            "PR-05": 3,
+            "PR-06": 3
+          },
+          "family_level_index": "656f83e23acb84b8fec3735e929283b67597e92fe9171eca8b82a9e15296dd60",
+          "math_ids": "c60e470d2da95864177b64aaf387ee4e1fd52482130c4ef087de045777416b95"
+        },
+        "estudio": {
+          "size": 150,
+          "index": "b5c825ecdac9b1e8f6e943bc4aa8d8531f4e21d4e176639f1e0df3999da3f32a",
+          "coverage": {
+            "PR-01": 48,
+            "PR-07": 3,
+            "PR-02": 20,
+            "PR-04": 30,
+            "PR-03": 20,
+            "PR-05": 19,
+            "PR-06": 10
+          },
+          "family_level_index": "e1d2026693784a225d5ade31785ed932927c8673402db305b908d6968487b5ed",
+          "math_ids": "ea2383de8395f505f795e9f491f3c34afc4675d601d4c2b19f92f92c80444ba6"
+        },
+        "simulacro": {
+          "size": 24,
+          "index": "5e7a9766ddc7aa131e3e78381a63b8030930bfa461feb8d540c7d87c8ff62683",
+          "coverage": {
+            "PR-01": 5,
+            "PR-02": 3,
+            "PR-03": 3,
+            "PR-04": 3,
+            "PR-05": 4,
+            "PR-06": 3,
+            "PR-07": 3
+          },
+          "family_level_index": "7444963961cd2659712879cbdd074a4fa6936018c138ebeb6fe3c20521bc3da8",
+          "math_ids": "4dcbd7955e7e3a24509259c8907be7b6ad210091a59d720a674e1c2beee8b586"
+        }
+      }
+    },
+    "Célula": {
+      "plan": "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
+      "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+      "receipt_sha256": "6ded330a00c26fc581f56df7aa6da462b0172729161a8ced536a781b37d5c0e4",
+      "objectives": {
+        "CE-01": {
+          "lessons": [
+            "CE-A1",
+            "CE-R2-LINAGE",
+            "CE-R2-APP-0",
+            "CE-R2-APP-1",
+            "CE-R2-APP-2"
+          ],
+          "transfer_positions": [
+            1,
+            5
+          ]
+        },
+        "CE-02": {
+          "lessons": [
+            "CE-A2",
+            "CE-R2-EVIDENCE"
+          ],
+          "transfer_positions": [
+            2
+          ]
+        },
+        "CE-03": {
+          "lessons": [
+            "CE-A3",
+            "CE-R2-APP-3",
+            "CE-R2-APP-4",
+            "CE-R2-APP-5"
+          ],
+          "transfer_positions": [
+            3,
+            6
+          ]
+        },
+        "CE-04": {
+          "lessons": [
+            "CE-A4",
+            "CE-R2-APP-6",
+            "CE-R2-APP-7"
+          ],
+          "transfer_positions": [
+            4
+          ]
+        }
+      },
+      "banks": {
+        "juegos": {
+          "size": 450,
+          "index": "33c721aede49d35c3b8b7833f14ce52de5541afb7cf31366b3e141bac338f709",
+          "coverage": {
+            "CE-01": 109,
+            "CE-02": 197,
+            "CE-03": 323,
+            "CE-04": 222
+          },
+          "family_level_index": "76103f9a28029cf5926276ebcfb639287b23a5da663fc044ec61291b95c23f38",
+          "math_ids": "9f0ce16a6e5d09ee0112dede45208fb86e0feab1b13e4982eb71783111202061"
+        },
+        "estudio": {
+          "size": 150,
+          "index": "10e1c4d0eaa7ee98d363b94fa870ec5c7c3ac2d363cfbec821a8193e319e0565",
+          "coverage": {
+            "CE-01": 30,
+            "CE-02": 30,
+            "CE-03": 60,
+            "CE-04": 30
+          },
+          "family_level_index": "c6b7b89c672026883bcecfb60ad9de2b7715b3d1d9f314b9644eb64d99f7dd48",
+          "math_ids": "37630509591a945d52cafbb7da7c409d8e401cd1cab8f99ed36a05de0211a5ef"
+        },
+        "simulacro": {
+          "size": 18,
+          "index": "b10c7f4aa5078f6cbf867089d18c2b3cb9f96279d4622b724bdb82ab057bb313",
+          "coverage": {
+            "CE-01": 4,
+            "CE-03": 6,
+            "CE-04": 5,
+            "CE-02": 3
+          },
+          "family_level_index": "65c49f392351586a791a3b223341eb4d12e5387ca99fd2a0fdf85ae965366026",
+          "math_ids": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    }
+  },
+  "counting": "One ID per objective. Preserve all native tags in index. family_level_index binds ID, family or operation, native level and distinct objectives."
+}
