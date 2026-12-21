@@ -49,5 +49,5 @@ window.auditCandidate=async()=>{
    }
  }
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
- return {paths,math:hits.size,cases:cases.size,new_pass:0};
+ return {ids:[...hits].sort(),paths,math:hits.size,cases:cases.size,new_pass:0};
 };

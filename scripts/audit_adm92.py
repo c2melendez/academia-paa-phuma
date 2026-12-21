@@ -3,6 +3,8 @@ from pathlib import Path
 import tempfile
 import subprocess
 import shutil
+import hashlib
+import json
 
 def audit(browser, base):
     original = Path('src/main.js')
@@ -27,6 +29,8 @@ def audit(browser, base):
     page.goto(base)
     result = page.evaluate('() => window.auditCandidate()')
     assert not errors, errors
+    observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
+    assert hashlib.sha256(observed).hexdigest() == 'c57f18aa133d958e5f63979e7522cc9c64cd59c6b9a385e3e34cc6b070b6dced'
     print('ADM92_PAA_BROWSER',result)
     page.close()
 

@@ -3,6 +3,19 @@ import {readFileSync} from 'node:fs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {notation} from '../src/notation.mjs';
 
+function mathSignal(q){
+  function scan(x){
+    if(typeof x==='string'){
+      const parts=notation(x);
+      assert.equal(parts.map(p=>p.raw).join(''),x,q.id);
+      return parts.some(p=>p.math);
+    }
+    return !!x&&typeof x==='object'&&Object.values(x).map(scan).some(Boolean);
+  }
+  return scan([q.prompt,q.explanation,q.formula,q.assertions,q.assertionExplanations,q.steps,
+    q.options,q.optionExplanations,q.stepOptionExplanations,q.feedbackConcept,q.causalFeedback]);
+}
+const byId=([a],[b])=>a<b?-1:a>b?1:0;
 const pair=JSON.parse(readFileSync(new URL('../qa/certification/adm92-c09.json',import.meta.url)));
 const view=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations??{}];
 export function reconcile(items,bundle){
@@ -14,7 +27,7 @@ export function reconcile(items,bundle){
   const variants=[];
   for(const [topic,spec] of Object.entries(pair.topics)){
     for(const role of ['estudio','simulacro']){
-      const index=[], coverage={};
+      const index=[],families=[],math=[], coverage={};
       for(const q of items){
         if(q.subtopic!==topic || (q.bankRole==='simulacro'?'simulacro':'estudio')!==role) continue;
         const t=rows.get(q.id);
@@ -23,10 +36,13 @@ export function reconcile(items,bundle){
         const obj=topic==='Proporciones' && role==='estudio'?pair.proportions_study[q.familyId]:q.objective;
         assert(spec.objectives[obj]?.lessons.length && spec.objectives[obj].transfer_positions.length);
         coverage[obj]=(coverage[obj]??0)+1;
+        families.push([q.id,q.familyId??q.operation,q.level,[obj]]);
+        if(mathSignal(q))math.push(q.id);
         index.push([q.id,digest(q),q.level,[obj]]);
       }
       assert.deepEqual(Object.keys(coverage).sort(),Object.keys(spec.objectives).sort());
-      assert.deepEqual({size:index.length,index:digest(index.sort(([a],[b])=>a<b?-1:1)),coverage},spec.banks[role]);
+      assert.deepEqual({size:index.length,index:digest(index.sort(byId)),coverage,
+        family_level_index:digest(families.sort(byId)),math_ids:digest(math.sort())},spec.banks[role]);
     }
   }
   // Review-only successors cannot inherit the admitted version's evidence.
