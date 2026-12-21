@@ -18,3 +18,12 @@ test('ADM 9.2 leaves prose, dates, chained divisions and custom commands inert',
   const raw='CO₂ y 1/2';
   assert.deepEqual(notation(raw,()=>{throw Error('offline')}),[{raw}]);
 });
+
+test("keeps scales distinct from times and preserves factor order",()=>{
+  assert.deepEqual(notation("Hora 10:30"),[{raw:"Hora 10:30"}]);
+  for(const raw of ["escala 1:2500","razón 3:4","operarios × horas","11(x + 5) − 6 = 5x + 115"]){
+    const parts=notation(raw);
+    assert.equal(parts.map(p=>p.raw).join(""),raw);
+    assert.ok(parts.some(p=>p.math));
+  }
+});
