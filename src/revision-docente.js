@@ -6,11 +6,13 @@ const expandedQuotas=Object.freeze({...baseQuotas,Proporciones:{estudio:50}});
 export const EXPANDED_TEACHER_PROFILE='ADM_REVIEW_PROPORTIONS_STUDY_1';
 export const ARITHMETIC_TEACHER_PROFILE='ADM_REVIEW_ARITHMETIC_BATCH_1';
 const arithmeticQuotas=Object.freeze({...expandedQuotas,Fracciones:{estudio:50},Porcentajes:{estudio:50}});
-export function teacherQuotas(b){return b?.profile===ARITHMETIC_TEACHER_PROFILE?arithmeticQuotas:b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
+export const PROPORTIONS_PROFILE='ADM_REVIEW_PROPORTIONS_EXAM_1';
+const proportionsQuotas=Object.freeze({...arithmeticQuotas,Proporciones:{estudio:50,simulacro:8}});
+export function teacherQuotas(b){return b?.profile===PROPORTIONS_PROFILE?proportionsQuotas: b?.profile===ARITHMETIC_TEACHER_PROFILE?arithmeticQuotas:b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
 const countFor=quotas=>Object.values(quotas).reduce((total,roles)=>total+Object.values(roles).reduce((sum,n)=>sum+n*levels.length,0),0);
 
 export function validateTeacherBundle(b){
- if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&![EXPANDED_TEACHER_PROFILE,ARITHMETIC_TEACHER_PROFILE].includes(b.profile))||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
+ if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&![EXPANDED_TEACHER_PROFILE,ARITHMETIC_TEACHER_PROFILE,PROPORTIONS_PROFILE].includes(b.profile))||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
  const quotas=teacherQuotas(b);
  if(b.rows.length!==countFor(quotas))throw Error('Cobertura incompleta: se requieren '+countFor(quotas)+' reactivos.');
  const ids=new Set(),buckets=new Map();

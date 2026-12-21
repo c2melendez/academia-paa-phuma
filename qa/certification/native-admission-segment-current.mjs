@@ -98,7 +98,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // #309 only changes how the upstream test obligation is verified.
  // The Study projection, marker and deploy steps remain byte-identical.
  // This preserves the old observation only, never proof of a new deploy.
+ // R3 extends the teacher and exclusive outputs after Study. Accept only
+ // the reviewed pair together. The original Study cohort is checked below.
+ const r3Audit='scripts/audit-teacher-pages.py',r3Pages='scripts/publish-cell-c09-pages.mjs';
+ const r3=gitBlob(read(r3Audit))==='fb207de4c4b5450fd0aae2081ad733e94b666b6e'&&
+  gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
  for(const [path,expected] of Object.entries(nativeStudyPins)){
+  if(r3&&(path===r3Audit||path===r3Pages))continue;
   const actual=gitBlob(read(path));
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&

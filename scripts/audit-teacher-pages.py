@@ -133,7 +133,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('792 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('816 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
@@ -141,15 +141,15 @@ with sync_playwright() as p:
     all_ids = set()
     for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
         page.locator('#scope').select_option(scope)
-        if scope in ('Proporciones', 'Fracciones', 'Porcentajes'):
-            expect(page.locator('#role option[value=simulacro]')).to_be_disabled()
+        if scope in ('Fracciones', 'Porcentajes'):
+            expect(page.locator('#role option[value=simulacro]')).to_have_js_property("disabled", True)
             expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope in ('Proporciones', 'Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
+        for role in (['estudio'] if scope in ('Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
                 page.locator('#start').click()
-                count = 50 if role == 'estudio' else 8 if scope == 'Operaciones' else 6
+                count = 50 if role == 'estudio' else 8 if scope in ('Operaciones', 'Proporciones') else 6
                 selector = page.locator('#item-id')
                 expect(selector.locator('option')).to_have_count(count)
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
@@ -158,14 +158,14 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes'):
+                if scope in ('Fracciones', 'Porcentajes') or (scope == 'Proporciones' and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
                       const select=document.getElementById('item-id'), retry=document.getElementById('retry');
                       let paths=0;
                       for(const id of ids){
-                        const q=rows.get(id); if(!q?.candidate_only) throw Error('candidate state '+id);
+                        const q=rows.get(id); if(!q || (q.role==='estudio' ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
                         select.value=id; select.dispatchEvent(new Event('change'));
                         for(let i=0;i<4;i++){
                           retry.click();
@@ -179,7 +179,7 @@ with sync_playwright() as p:
                       }
                       return {ids:ids.length,paths};
                     }""", ids)
-                    assert result == {'ids': 50, 'paths': 200}
+                    assert result == {'ids': count, 'paths': count*4}
                     print('ADM_ARITHMETIC_REVIEW_H ' + json.dumps({'scope':scope,'level':level,**result,'semantic_pass':0}, ensure_ascii=False))
                 selector.select_option(ids[-1])
                 expect(page.locator('#identity')).to_contain_text(f'{count} de {count} · {ids[-1]}')
@@ -193,7 +193,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 792
+    assert len(all_ids) == 816
     # Validate the exact dedicated Study pool on the actual Pages artifact.
     projection = page.evaluate("""async () => {
       const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
@@ -246,4 +246,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 792 unique IDs, 21 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: 816 unique IDs, 24 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
