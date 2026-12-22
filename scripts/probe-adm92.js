@@ -145,7 +145,39 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      for(const span of panel().querySelectorAll('[data-adm92]'))verifyMath(span,q.id);
    }
    // Let the driver send real Tab events before scoring or rendering feedback.
-   if(candidate)yield q.id;
+   if(candidate){
+     // Only this disposable browser context exercises the actual application.
+     // Never finish or generate an exam. Restore storage between versions.
+     const old={state,page,study,exam,stored:localStorage.getItem(KEY)};
+     state=empty();
+     page=sim?'exam':'study';
+     if(sim)exam={...exam,answers:{},elapsedByQuestion:{},activeSince:null};
+     else study={...study,session:1,correct:0,selected:null};
+     try{
+       yield q.id;
+       const saved=JSON.parse(localStorage.getItem(KEY));
+       if(sim){
+         test(exam.answers[q.id]===1&&saved.draft.answers[q.id]===1&&
+           saved.draft.answersCount===1&&Object.keys(saved.draft.answers).length===1,'replace selection');
+         test(!saved.exams.length&&!Object.keys(saved.itemMetrics).length,'premature score');
+         const opts=APP.querySelectorAll('.question-panel .option');
+         test(document.activeElement===opts[1]&&opts[1].getAttribute('aria-pressed')==='true'&&
+          [...opts].filter(b=>b.getAttribute('aria-pressed')==='true').length===1,'exam focus');
+         test(!APP.querySelector('.question-panel .feedback,.question-panel .correct,.question-panel .incorrect'),'early key');
+       }else{
+         const metric=saved.itemMetrics[q.id];
+         test(study.selected===0&&saved.studyAnswered===1&&metric.attempts===1&&
+           metric.correct===Number(q.correct===0)&&saved.studyCorrect===metric.correct,'study observation');
+         test(document.activeElement?.id==='study-feedback'&&document.activeElement.textContent.includes(q.explanation),'feedback focus');
+         test([...APP.querySelectorAll('.question-panel .option')].every(b=>b.disabled),'duplicate response');
+       }
+     }finally{
+       clearInterval(timer);timer=null;
+       state=old.state;page=old.page;study=old.study;exam=old.exam;
+       if(old.stored===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,old.stored);
+       shell(sim?examInProgress():studySession());
+     }
+   }
    if(q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'){
      const active=APP.querySelector('.question-panel');
      test(!active.querySelector('[data-adm92],.tick,math'),'unexpected cue');
