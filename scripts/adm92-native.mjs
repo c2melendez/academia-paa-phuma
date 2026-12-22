@@ -233,3 +233,75 @@ function inspectTeacherVersions(rows,items){
  console.log('ADM92_VARIANT_REVIEW',{visibleOracles:operations,cellVersions:cell,reviewCounts,new_pass:0});
 }
 inspectTeacherVersions(JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows,bank);
+
+import {nextStudy} from '../dist/data/questionBank.js';
+import {stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
+
+// Separate versions of one ID. Never append the teacher rows to the student bank.
+function checkDistribution(items,rows){
+ const live=new Map(items.map(q=>[q.id,q]));
+ const variants=rows.filter(t=>t.adm92_review_variant);
+ const byId=new Map(variants.map(t=>[t.id,t]));
+ assert.equal(byId.size,36);
+ const owner=new Map();
+ for(const q of [...rows,...items]){
+  const key=stimulusKey(q);
+  if(!owner.has(key))owner.set(key,new Set());
+  owner.get(key).add(q.id);
+ }
+ const families=new Map(),seen=new Set(),changed=[];
+ for(const t of variants){
+  const q=live.get(t.id);
+  assert.deepEqual([t.objective,t.role,t.level],[q.objective,q.bankRole??'estudio',q.level]);
+  assert.deepEqual([...owner.get(stimulusKey(t))],[t.id],t.id);
+  const template=canonicalPrompt(t.prompt).replace(/\d+(?:[.,]\d+)?/gu,'#');
+  if(!families.has(template))families.set(template,[]);
+  families.get(template).push(t);
+  if(canonicalPrompt(q.prompt)!==canonicalPrompt(t.prompt))changed.push(t.id);
+ }
+ let pairs=0;
+ for(const group of families.values()){
+  for(const [i,a] of group.entries())for(const b of group.slice(i+1)){
+   assert.equal(a.subtopic,'Operaciones');
+   assert.equal(a.role,'estudio');
+   assert.equal(a.level,b.level);
+   assert.notDeepEqual(a.prompt.match(/\d+/g),b.prompt.match(/\d+/g));
+   pairs++;
+  }
+ }
+ assert.equal(pairs,30);
+ assert.equal(changed.length,33);
+ for(const q of items.filter(q=>q.subtopic==='Proporciones')){
+  assert.deepEqual([...owner.get(stimulusKey(q))],[q.id],q.id);
+ }
+ const traces=[];
+ for(const topic of ['Proporciones','Operaciones','Célula']){
+  for(const level of ['basico','intermedio','avanzado']){
+   const pool=items.filter(q=>q.subtopic===topic && q.level===level && q.bankRole!=='simulacro');
+   const pending=new Map(pool.map(q=>[q.id,q]));
+   assert.equal(pending.size,50);
+   const history=[],counts=new Map();
+   while(pending.size){
+    const {question:q,recycled}=nextStudy({...pool[0],history});
+    assert(q&&!recycled&&pending.has(q.id));
+    assert.equal(digest(q),digest(pending.get(q.id)));
+    const n=counts.get(q.familyId)??0;
+    if(topic!=='Célula')assert.equal(n,Math.min(...Array.from(pending.values(),x=>counts.get(x.familyId)??0)));
+    counts.set(q.familyId,n+1);
+    pending.delete(q.id);
+    history.push(q.id);
+    seen.add(q.id);
+   }
+   const end=nextStudy({...pool[0],history});
+   assert(end.exhausted&&!end.question&&!end.recycled);
+   traces.push([topic,level,[...counts].sort()]);
+  }
+ }
+ assert.equal(seen.size,450);
+ for(const q of items)assert.equal(seen.has(q.id),q.bankRole!=='simulacro');
+ assert.equal(variants.filter(t=>seen.has(t.id)).length,28);
+ assert.equal(digest(traces),'a419670910aa8cdaaa2ba268e107fea68bc582ca6e31275ad07702675c3112d1');
+ console.log('ADM92_G_LOCAL',{study:seen.size,exclusive:items.length-seen.size,
+  changed:changed.length,pairs,distribution:digest(traces),new_pass:0});
+}
+checkDistribution(bank,JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows);
