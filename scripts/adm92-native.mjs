@@ -412,6 +412,11 @@ function inspectForm(q,criteria,view){
 
 // Bind the physical follow-up to the actual projection, including the
 // stylesheet and built application. Do not manufacture a hardware receipt.
+assert.match(browser.browserVersion,/^\d+\./);
+const environment={engine:'Chromium',version:browser.browserVersion,viewport:[390,844],
+ magnification:{viewport:[780,844],cssZoom:2,states:'prompt, alternatives, feedback'},
+ probe:sha(readFileSync('scripts/probe-adm92.js')),driver:sha(readFileSync('scripts/audit_adm92.py')),
+ mandate_sha256:'a4286398414a02f3d2c597ef5b267a8e76e2abc87a47c8934046510418202331'};
 const physicalQueue=new Map();
 const surfaceVersion=digest([preview.dependency_hashes.ui,...['dist/src/main.js','dist/src/style.css','dist/index.html'].map(p=>sha(readFileSync(p)))]);
 function pendingAccess(role,id,hash,view){
@@ -423,7 +428,7 @@ function pendingAccess(role,id,hash,view){
  const binding=digest([id,hash,view,key]);
  assert(!bindings.has(binding));
  bindings.add(binding);
- return {component,key,binding,navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'};
+ return {component,key,binding,environment,navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'};
 }
 function inspectCandidate(q,source,view){
  assert.match(view,/^[a-f0-9]{64}$/);
@@ -517,6 +522,7 @@ console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=PARTIAL 
 // observation is scoped to the exact stimulus and unordered set of choices.
 // No generated key, ID or answer position enters the visible reasoning step.
 const reviewedScience=new Map([
+ ["ffaa62ad300e58e40f8e712312e484b006e59a0cfedc9384f4ebb8db4da480ea",["^I está sustentada","Las tres muestras presentan células. Una sola observación por organismo no reconstruye el origen de las células nuevas.",92]],
  ["a589aee4bcfb6e7dc8c3775ad052a50e2166f6186da517c55cf30078f02fbad3",["^Organismo constituido","La unidad observada realiza por sí misma las funciones de un organismo.",86]],
  ["e83f6d83b24a84d43cbc406da20c46f36eb3e169484e09e74174f43c73e35249",["^Cloroplasto","La captación de luz en una hoja identifica el orgánulo fotosintético.",86]],
  ["ed01048480b76805b82bfb73ababe3a9f997c3b607ec6ae8271ec410fcf0b1b7",["^Mitocondria","El aporte respiratorio de ATP en la célula aerobia identifica el orgánulo.",86]],
@@ -556,8 +562,9 @@ function scienceDecision(prompt,options){
  assert.equal(matches.length,1);
  return {index:matches[0],reason,item,page:item<91?72:73,signature,hold};
 }
-// Individual distractor and feedback review of the twelve science repairs.
+// Individual distractor and feedback review of the science repairs.
 const reviewedFeedback=new Map([
+ ["ffaa62ad300e58e40f8e712312e484b006e59a0cfedc9384f4ebb8db4da480ea",["a499bcc014fe5bd26486ec5641890595d0f17f8c1d163fd07e9a09fe8e3f2938","La presencia en las tres muestras sustenta I. Para II se necesita evidencia de descendencia. Ni la delimitación ni el metabolismo establecen el linaje."]],
  ["6dfc673185dfb576d5c9a64882fd6dbee378c40a235bb53b4d5ae6fa8aba0ef0",["fc6760020317d9b054833bea07a9428e1172034014cf3b5bcc1be32bbc2488bf","Medir tamaño o genoma inicial no controla viabilidad. Cambiar dos condiciones introduce confusión."]],
  ["e69df89d35cd4e5c2466f23df051c8a87d407a3173b3c29345e8d9430aa0e8ec",["887c3d7145f02214b8e2a5e2bc5f5fcdfae6f50f582b7eedfb405e00d9064cb5","Ni ADN, ni ribosomas, ni un marcador negativo permiten por separado asignar la organización propuesta."]],
  ["8963adb45ecaecb851850bb76d4031a75c0f035f4af836a1bdfbbf4358b51f4a",["0486b0907c46f4372389b4c6b311e9ffa5ac4ad4febaa1803d89667c59fee418","El control de A y la trayectoria de B descartan una falla general de síntesis, transporte o entrada."]],
@@ -571,13 +578,52 @@ const reviewedFeedback=new Map([
  ["a9ddbc3ff887e0870b590c8232feca59ec490571b235faa2e32d282d45d9c0af",["16d79d9a99d9d3cf98232e08bfaedd6cc91577067bc02b7e3f3bbbc4d7a4a8dd","Las alternativas afirman más de lo que permite el control de B o descartan el dato válido de A."]],
  ["1121352f647c23e1ca2cd294096cfc93715d21ee018d69385f513d57b874df1a",["b2a4d0dcc5a3cb8b01ca9b742583577ab8775046b591a7cbd2ebb2b857f2c3fc","Transporte y presión permanecen estables. La envoltura nuclear no justifica la reducción de resistencia."]]
 ]);
+// Remaining teacher versions without a later private replacement.
+// Pin order and causal feedback separately from the unordered B oracle.
+const cellFeedbackById=new Map([
+ ['adm-estudio-celula-basico-010',['c75d6ffe8b49b435285b6aee5340746e9498b33f308afc17814df61400e7ef3a','El organismo completo se distingue de una parte subcelular, de un tejido y de un órgano pluricelular.']],
+ ['adm-estudio-celula-basico-031',['6397245733760d304ea68b22d0735fb58a1db6f92e24b24057bbfcfb8eb117cf','El pigmento que capta luz permite discriminar fotosíntesis frente a respiración, síntesis de proteínas y organización del ADN.']],
+ ['adm-estudio-celula-basico-032',['69eb938c6ec4438a795ff12c7278f8557398814952b3870efc4a0e335edfdc6f','La fuente de ATP especificada es respiratoria. La devolución diferencia captación de luz, traducción y almacenamiento de ADN.']],
+ ['adm-estudio-celula-intermedio-022',['73db44b8d967543c6580b17f40db29464838e433364e85fa03d50b8edf302e45','La localización externa de la carga orienta a investigar el ingreso antes de buscar fallos de clasificación o entrega.']],
+ ['adm-estudio-celula-intermedio-028',['f6903e755f6c22806b1b381b2d924fdee048d2ace385e51a31cd6587f010496b','La pérdida de agua con pared intacta distingue la presión vacuolar del soporte estructural, la permeabilidad y la organización del genoma.']],
+ ['adm-estudio-celula-intermedio-049',['b98f1469432d69ba34cb86d2988d0a2ae9bb468980157c99de2847c5cfbdfa96','El efecto inmediato del bloqueo es específico del soluto. Las demás opciones atribuyen fallos a organelos que siguen funcionando.']],
+ ['adm-estudio-celula-avanzado-022',['dc4f7a201732c27349952bfb3dca6ccf42de68a12892fa01faa933e014986b6b','La síntesis normal y la ausencia de entrada al retículo ordenan las etapas y excluyen como primer fallo la clasificación o entrega.']],
+ ['adm-simulacro-celula-basico-002',['50479826193457dd7c4c91fdee8d5db7e714a8696cdcb6fa9983d24152f978a4','Composición, metabolismo y procedencia son afirmaciones compatibles. Solo la equivalencia de órgano y célula confunde niveles.']],
+ ['adm-simulacro-celula-basico-004',['40cac1d678e9b61cb686fa00676d9b5e02a3662fd1dc43b9ea95569377eef770','Tras el procesamiento se distingue la clasificación de la copia del ADN, la traducción y el almacenamiento de agua.']],
+ ['adm-simulacro-celula-intermedio-001',['2c51ceb51da54de54f08346d833c14e07e7a1ce58106eeac9b4efb746cc6c564','La observación estructural y el seguimiento de linajes requieren datos distintos. La medición de metabolismo no acredita procedencia.']]
+]);
+const trayId='adm-sim-exam-operaciones-avanzado-05';
+function trayReview(q){
+ assert.equal(q.id,trayId);
+ const base=teacherById.get(q.id);
+ assert.equal(q.prompt,base.prompt.replace('17 bandejas de 28','18 bandejas de 28'));
+ const {form:[page,item]}=inspectOperationsForm(q);
+ const [a,b,c,d,e]=q.prompt.match(/\d+/g).map(Number);
+ const stock=a*(b-c),target=d*e;
+ assert.equal(stock,238);
+ assert.notEqual(target-stock,stock);
+ assert.deepEqual(q.options.filter(x=>stock+Number(x)===target),['266']);
+ assert.equal(q.explanation,'Quedan 14 × (26 − 9) = 238 piezas. La meta es 18 × 28 = 504. Faltan 504 − 238 = 266 piezas.');
+ return {page,item,reason:'Solo 266 completa la meta de 504 desde 238. El inventario restante ya no coincide con el incremento.'};
+}
 function reviewFeedback(q,o){
  const causes=q.options.map((_,i)=>q.optionExplanations[i]);
  assert.equal(new Set(causes).size,4);
  if(q.subtopic==='Célula'){
-  const [pin,reason]=reviewedFeedback.get(o.signature);
+  const [pin,reason]=o.teacher?cellFeedbackById.get(q.id):reviewedFeedback.get(o.signature);
   assert.equal(digest([q.prompt,q.options,q.explanation,q.optionExplanations]),pin);
   return reason;
+ }
+ if(q.id===trayId){
+   trayReview(q);
+   return 'Se distingue omitir los retiros, dar la meta y aplicar el número de bandejas nuevo al inventario previo.';
+ }
+ if(q.adm92_review_variant&&o.original){
+   const model=reconstructOperationsContextualForm(q.prompt);
+   assert.equal(q.explanation,model.solution);
+   for(const [value,error] of model.wrong)
+     assert.equal(causes[q.options.indexOf(value)],error+' '+model.solution);
+   return model.wrong.map(([,why])=>why).join(' ');
  }
  const oracle=reconstructOperationsContextualForm(q.prompt);
  const extra=Number(q.prompt.match(/\d+/)[0]);
@@ -599,14 +645,21 @@ function privateOracle(q,series){
    assert.throws(()=>scienceDecision(q.prompt+' ?',q.options));
    assert.throws(()=>scienceDecision(q.prompt,[q.options[1],...q.options.slice(1)]));
    assert.equal(o.index,q.correct);
-   return o;
+   return {...o,teacher:series==='variants'};
  }
  assert.equal(q.subtopic,'Operaciones');
  if(series==='variants'){
    const {form:[page,item],fractionalCount}=inspectOperationsForm(q);
-   return {page,item,reason:'Resolución desde los datos visibles y reconstrucción de los tres modelos de error.',
+   if(q.id===trayId){
+     const [a,b,c,d,e]=q.prompt.match(/\d+/g).map(Number);
+     assert.equal(d*e,2*a*(b-c));
+     return {page,item,reason:'El incremento es único, pero coincide con el inventario.',
+       repair:'Se puede acertar calculando solo las existencias, sin comparar con la meta.'};
+   }
+   return {page,item,original:true,reason:'Resolución desde los datos visibles y reconstrucción de los tres modelos de error.',
      repair:fractionalCount?'Una fracción de caja contradice la unidad discreta solicitada.':null};
  }
+ if(series==='tray')return trayReview(q);
  assert.equal(series,'study');
  const model=reconstructOperationsContextualForm(q.prompt);
  const [extra,a,removed,b,added]=q.prompt.match(/\d+/g).map(Number);
@@ -622,12 +675,28 @@ function privateOracle(q,series){
  assert(q.optionExplanations[q.options.indexOf(String(common+extra))].includes('adicionales'));
  return {item:model.example,page:model.printed_page,reason:'La igualdad de inventarios determina la parte común. Contar también las cajas adicionales es un error entero distinto.'};
 }
+function operationDemand(q){
+ const rules=[
+  [/^En un pedido/,'basico','Se pide el saldo en lempiras, con cantidad cobrada y precio unitario.','Resta directa de cantidades y conversión a importe.'],
+  [/^Hay /,'intermedio','Distingue el aumento por caja de la cantidad final.','Reconstruir el reparto uniforme y descontar el contenido previo.'],
+  [/^Dos bodegas/,'avanzado','La incógnita es el número común de cajas, sin las adicionales.','Igualar dos inventarios con tasas distintas y compensar retiros y adiciones.'],
+  [/^Para una actividad/,'basico','Se separan inscripción y precio por boleto.','Descontar un cargo fijo y dividir el saldo por una tarifa.'],
+  [/^Se preparan .* bolsas/,'intermedio','Se piden grupos completos tras el retiro por bolsa.','Distinguir cantidad por bolsa, total remanente y tamaño del grupo.'],
+  [/^Se preparan .* bandejas/,'avanzado','La meta y las existencias usan cantidades distintas de bandejas.','Reconstruir el total tras el retiro y compararlo con una agrupación nueva.'],
+  [/^Un centro recibe/,'avanzado','Se solicitan los inscritos antes de los retiros.','Calcular sobrante por caja, reunirlo, repartir y revertir el cambio de equipos.']
+ ];
+ const matched=rules.filter(([re])=>re.test(q.prompt));
+ assert.equal(matched.length,1);
+ const [[,level,clarity,load]]=matched;
+ assert.equal(q.level,level);
+ return [clarity,load];
+}
 const teacherRows=JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows;
 const teacherById=unique(teacherRows.filter(t=>t.adm92_review_variant));
 const liveById=unique(bank);
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
-for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]){
+for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],['tray',1],['section',1]]){
  const source=series==='variants'?teacherById:unique(browser.privateRows[series]);
  assert.equal(source.size,n);
  assert.deepEqual([...source.keys()].sort(),Object.keys(browser[series]).sort());
@@ -659,7 +728,8 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]
     H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Validación física pendiente.',evidence:[support]}
   };
   if(o.repair)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,reason:o.repair,evidence:[support]};
-  if(series!=='variants'){
+  const completeFeedback=series!=='variants'||cellFeedbackById.has(id)||(q.subtopic==='Operaciones'&&!o.repair);
+  if(completeFeedback){
     const reason=reviewFeedback(q,o);
     const wrong=structuredClone(q);
     const i=(q.correct+1)%4,j=(q.correct+2)%4;
@@ -669,23 +739,55 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]
     criteria.C={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[review]};
     criteria.E={status:'ASSESSED_SUFFICIENT',score:3,reason:reason+' '+o.reason,evidence:[review]};
   }
+  if(q.subtopic==='Operaciones'&&!o.repair){
+    assert.equal(q.objective,'OP-03');
+    const [clarity,load]=operationDemand(q);
+    const ref={...support,objective:q.objective,level:q.level,role:q.role};
+    // A numerical result does not establish which equivalent expression
+    // the learner used. Keep the OP-03 alignment question explicit.
+    criteria.A={status:'PARTIAL',reason:'La elección numérica no distingue la transformación distributiva de otro cálculo válido. '+load,
+      evidence:[{...ref,plan:'MAT-ARIT-01-R6-UNI-candidate.json',plan_sha256:'c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b'}]};
+    assert.throws(()=>operationDemand({...q,level:'unknown'}));
+    for(const [key,reason] of Object.entries({D:clarity,F:load}))criteria[key]={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ref]};
+  }
+  if(q.subtopic==='Célula'&&completeFeedback){
+    assert(o.teacher?cellFeedbackById.has(id):reviewedFeedback.has(o.signature));
+    assert.equal(q.prompt.match(/¿/g)?.length,1);
+    assert(q.prompt.endsWith('?'));
+    if(o.teacher&&id==='adm-simulacro-celula-intermedio-001'){
+      criteria.D={status:'PARTIAL',reason:'Se indica que hay cortes simultáneos, pero falta explicitar qué se observó en ellos.',evidence:[support]};
+    }else criteria.D={status:'ASSESSED_SUFFICIENT',score:3,
+      reason:'El estímulo delimita la observación y la inferencia solicitada. '+o.reason,
+      evidence:[{...support,stimulus:o.signature}]};
+  }
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
   assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert(verdict.pending.includes('H'));
-  if(series!=='variants')for(const k of 'CE'){
+  for(const k of 'BCDEF')if(criteria[k]?.score===3){
     assert(!verdict.pending.includes(k));
     const stripped=structuredClone(row);
     stripped.criteria[k].evidence=[];
     assert(decideNativeDossier(stripped).pending.includes(k));
   }
-  privateDecisions.push({id,hash,view,series,decision:verdict.decision,pending:verdict.pending});
+  privateDecisions.push({id,hash,view,series,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
 }
-assert.equal(observedScience.size,29);
-assert.equal(privateDecisions.length,51);
+assert.equal(observedScience.size,30);
+for(const topic of ['Operaciones','Célula']){
+ const rows=privateDecisions.filter(r=>liveById.get(r.id).subtopic===topic);
+ const counts={};
+ for(const r of rows){
+   const key=r.decision+'/'+r.pending.join('');
+   counts[key]=(counts[key]??0)+1;
+ }
+ console.log('ADM92_PRIVATE_PENDING',topic,counts);
+}
+assert.equal(privateDecisions.filter(r=>r.decision==='REPAIR').length,4);
+assert.equal(privateDecisions.filter(r=>!r.pending.includes('E')).length,42);
+assert.equal(privateDecisions.length,53);
 console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Set(privateDecisions.map(r=>r.id)).size,
  B_verified:privateDecisions.filter(x=>!x.pending.includes('B')).length,
  B_review:privateDecisions.filter(x=>x.pending.includes('B')).length,
@@ -694,6 +796,16 @@ console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Se
  fingerprint:digest(privateDecisions),new_pass:0});
 
 assert.equal(physicalQueue.size,2);
-assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),567);
+assert.deepEqual([...physicalQueue.values()].map(v=>v.bindings.size).sort((a,b)=>a-b),[82,487]);
+assert.equal(privateDecisions.filter(x=>!x.pending.includes('D')).length,41);
+assert.equal(privateDecisions.filter(x=>!x.pending.includes('F')).length,19);
+for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B')||r.pending.includes('D')&&!r.pending.includes('E'))){
+ const successors=privateDecisions.filter(r=>r.id===old.id&&r.series!=='variants'&&r.hash!==old.hash);
+ assert.equal(successors.length,1);
+ const [next]=successors;
+ assert(!next.pending.some(k=>'BCDE'.includes(k)));
+ assert.notEqual(next.dossier,old.dossier);
+}
+assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),569);
 for(const [key,{component,bindings}] of physicalQueue)
  console.log('ADM92_H_COMPONENT',component,key,bindings.size,digest([...bindings].sort()),'physical=PENDING new_pass=0');

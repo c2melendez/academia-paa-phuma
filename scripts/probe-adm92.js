@@ -41,7 +41,7 @@ function recoverFormula(span,id,notation,typeset){
    throw Error(id+' recovery');
 }
 
-window.auditCandidate=async function*(candidate=true,variants=null){
+window.auditCandidate=async function*(candidate=true,variants=null,magnified=false){
  const snapshots={};
  const {notation,typeset}=await import('./notation.mjs');
  let textOnly=0;
@@ -76,6 +76,15 @@ window.auditCandidate=async function*(candidate=true,variants=null){
    function inspect(done,selected){
      const panel=APP.querySelector('.question-panel');
      choiceOnly(panel,q.id);
+     if(magnified){
+       test(candidate&&innerWidth===780&&getComputedStyle(document.documentElement).zoom==='2','zoom');
+       for(const el of panel.querySelectorAll('h2,.option,.feedback p')){
+         const box=el.getBoundingClientRect();
+         test(box.width>0&&box.height>0&&box.left>=-1&&box.right<=innerWidth+1&&
+           el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1,
+           'reflow '+el.localName+' '+[box.left,box.right,el.scrollWidth,el.clientWidth]);
+       }
+     }
      frames.push(panel.textContent);
      test(panel.querySelector('h2').textContent===q.prompt,'prompt');
      const options=[...panel.querySelectorAll('.option')];
@@ -145,7 +154,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      for(const span of panel().querySelectorAll('[data-adm92]'))verifyMath(span,q.id);
    }
    // Let the driver send real Tab events before scoring or rendering feedback.
-   if(candidate){
+   if(candidate&&!magnified){
      // Only this disposable browser context exercises the actual application.
      // Never finish or generate an exam. Restore storage between versions.
      const old={state,page,study,exam,stored:localStorage.getItem(KEY)};
@@ -202,7 +211,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
  if(candidate){
    window.admRecovery={versions:cohort.length,withNotation:hits.size,textOnly};
  }
- if(!candidate||variants!==null)return {snapshots,paths};
+ if(magnified||!candidate||variants!==null)return {snapshots,paths};
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
  // Isolate native button events from persistence and exam handlers.
 
