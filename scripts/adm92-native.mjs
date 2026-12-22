@@ -522,6 +522,8 @@ console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=PARTIAL 
 // observation is scoped to the exact stimulus and unordered set of choices.
 // No generated key, ID or answer position enters the visible reasoning step.
 const reviewedScience=new Map([
+ ["f9a51183d1b1cdd0702a8b4195ae21c6e37d79f82ed8b0064993cceea2d82e7c",["^El efecto sobre el transporte","La serie 80, 20, 80 distingue reversibilidad y el valor estable de Y descarta una pérdida general del transporte.",93]],
+ ["0e0a2e12a8c07add5e84061a44e594e5e67169501ff63a3243960542172e779b",["^Entrada de agua","El aumento de presión con pared estable se explica por la recuperación de agua y de la turgencia.",93]],
  ["ffaa62ad300e58e40f8e712312e484b006e59a0cfedc9384f4ebb8db4da480ea",["^I está sustentada","Las tres muestras presentan células. Una sola observación por organismo no reconstruye el origen de las células nuevas.",92]],
  ["a589aee4bcfb6e7dc8c3775ad052a50e2166f6186da517c55cf30078f02fbad3",["^Organismo constituido","La unidad observada realiza por sí misma las funciones de un organismo.",86]],
  ["e83f6d83b24a84d43cbc406da20c46f36eb3e169484e09e74174f43c73e35249",["^Cloroplasto","La captación de luz en una hoja identifica el orgánulo fotosintético.",86]],
@@ -564,6 +566,8 @@ function scienceDecision(prompt,options){
 }
 // Individual distractor and feedback review of the science repairs.
 const reviewedFeedback=new Map([
+ ["f9a51183d1b1cdd0702a8b4195ae21c6e37d79f82ed8b0064993cceea2d82e7c",["4e275c1abef78c303f35dbf576c3dfcb7ebd809f87b51964e0024c4ae9cff14a","El control estable y la recuperación descartan bloqueo global, compensación e irreversibilidad."]],
+ ["0e0a2e12a8c07add5e84061a44e594e5e67169501ff63a3243960542172e779b",["186733d0bc1190d8b634300857114eb76905d877ee597aa007b61f881a8a80a7","Se distingue el sentido del flujo de agua de un cambio en la pared y de la pérdida de solutos."]],
  ["ffaa62ad300e58e40f8e712312e484b006e59a0cfedc9384f4ebb8db4da480ea",["a499bcc014fe5bd26486ec5641890595d0f17f8c1d163fd07e9a09fe8e3f2938","La presencia en las tres muestras sustenta I. Para II se necesita evidencia de descendencia. Ni la delimitación ni el metabolismo establecen el linaje."]],
  ["6dfc673185dfb576d5c9a64882fd6dbee378c40a235bb53b4d5ae6fa8aba0ef0",["fc6760020317d9b054833bea07a9428e1172034014cf3b5bcc1be32bbc2488bf","Medir tamaño o genoma inicial no controla viabilidad. Cambiar dos condiciones introduce confusión."]],
  ["e69df89d35cd4e5c2466f23df051c8a87d407a3173b3c29345e8d9430aa0e8ec",["887c3d7145f02214b8e2a5e2bc5f5fcdfae6f50f582b7eedfb405e00d9064cb5","Ni ADN, ni ribosomas, ni un marcador negativo permiten por separado asignar la organización propuesta."]],
@@ -578,7 +582,7 @@ const reviewedFeedback=new Map([
  ["a9ddbc3ff887e0870b590c8232feca59ec490571b235faa2e32d282d45d9c0af",["16d79d9a99d9d3cf98232e08bfaedd6cc91577067bc02b7e3f3bbbc4d7a4a8dd","Las alternativas afirman más de lo que permite el control de B o descartan el dato válido de A."]],
  ["1121352f647c23e1ca2cd294096cfc93715d21ee018d69385f513d57b874df1a",["b2a4d0dcc5a3cb8b01ca9b742583577ab8775046b591a7cbd2ebb2b857f2c3fc","Transporte y presión permanecen estables. La envoltura nuclear no justifica la reducción de resistencia."]]
 ]);
-// Remaining teacher versions without a later private replacement.
+// Independent feedback checks of teacher versions, including predecessors.
 // Pin order and causal feedback separately from the unordered B oracle.
 const cellFeedbackById=new Map([
  ['adm-estudio-celula-basico-010',['c75d6ffe8b49b435285b6aee5340746e9498b33f308afc17814df61400e7ef3a','El organismo completo se distingue de una parte subcelular, de un tejido y de un órgano pluricelular.']],
@@ -694,9 +698,18 @@ function operationDemand(q){
 const teacherRows=JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows;
 const teacherById=unique(teacherRows.filter(t=>t.adm92_review_variant));
 const liveById=unique(bank);
+import {cellDemand,privateSignals} from './adm92-private-review.mjs';
+const successors=unique(Object.values(browser.privateRows).flat());
+assert.equal(successors.size,19);
+const current=new Map([...teacherById,...successors]);
+assert.equal(current.size,41);
+const ledgerBank=new Map([...legacyBank,...bank].map(q=>[q.id,q]));
+const {ADM92_PLAY_GAMES:gamesFile,ADM92_PLAY_ROOT:playRoot}=process.env;
+assert.equal(Boolean(gamesFile),Boolean(playRoot));
+const screen=gamesFile?privateSignals([...current.values()],[...ledgerBank.values()],c09,playRoot,gamesFile):null;
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
-for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],['tray',1],['section',1]]){
+for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],['tray',1],['section',1]]){
  const source=series==='variants'?teacherById:unique(browser.privateRows[series]);
  assert.equal(source.size,n);
  assert.deepEqual([...source.keys()].sort(),Object.keys(browser[series]).sort());
@@ -727,6 +740,15 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],
       {status:'ASSESSED_SUFFICIENT',score:3,oracle_status:'VERIFIED',reason:o.reason,evidence:[support]},
     H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Validación física pendiente.',evidence:[support]}
   };
+  const selected=current.get(id)===q;
+  if(selected&&screen){
+    const signal=screen.get(id);
+    assert.equal(signal.item,digest(q));
+    criteria.G={status:'PARTIAL',reason:signal.signals.length?
+      'Consolidación con operandos distintos. Alcance limitado a la comparación de tres subtemas.':
+      'Sin coincidencia en el cotejo acotado. Falta la revisión integral de diversidad.',
+      evidence:[{...signal,content_hash:hash}]};
+  }
   if(o.repair)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,reason:o.repair,evidence:[support]};
   const completeFeedback=series!=='variants'||cellFeedbackById.has(id)||(q.subtopic==='Operaciones'&&!o.repair);
   if(completeFeedback){
@@ -754,6 +776,15 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],
     assert(o.teacher?cellFeedbackById.has(id):reviewedFeedback.has(o.signature));
     assert.equal(q.prompt.match(/¿/g)?.length,1);
     assert(q.prompt.endsWith('?'));
+    if(selected){
+      const demand=cellDemand(q,c09['Célula']);
+      assert.throws(()=>cellDemand({...q,objective:'unknown'},c09['Célula']));
+      const evidence=[{...support,demand,stimulus:o.signature}];
+      for(const [k,hold] of [['A',demand.alignment],['F',demand.hold]]){
+        criteria[k]=hold?{status:'PARTIAL',reason:hold,evidence}:
+          {status:'ASSESSED_SUFFICIENT',score:3,reason:q.level+' · '+demand.reason,evidence};
+      }
+    }
     if(o.teacher&&id==='adm-simulacro-celula-intermedio-001'){
       criteria.D={status:'PARTIAL',reason:'Se indica que hay cortes simultáneos, pero falta explicitar qué se observó en ellos.',evidence:[support]};
     }else criteria.D={status:'ASSESSED_SUFFICIENT',score:3,
@@ -766,16 +797,16 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],
   assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert(verdict.pending.includes('H'));
-  for(const k of 'BCDEF')if(criteria[k]?.score===3){
+  for(const k of 'ABCDEF')if(criteria[k]?.score===3){
     assert(!verdict.pending.includes(k));
     const stripped=structuredClone(row);
     stripped.criteria[k].evidence=[];
     assert(decideNativeDossier(stripped).pending.includes(k));
   }
-  privateDecisions.push({id,hash,view,series,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
+  privateDecisions.push({id,hash,view,series,selected,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
 }
-assert.equal(observedScience.size,30);
+assert.equal(observedScience.size,32);
 for(const topic of ['Operaciones','Célula']){
  const rows=privateDecisions.filter(r=>liveById.get(r.id).subtopic===topic);
  const counts={};
@@ -786,8 +817,8 @@ for(const topic of ['Operaciones','Célula']){
  console.log('ADM92_PRIVATE_PENDING',topic,counts);
 }
 assert.equal(privateDecisions.filter(r=>r.decision==='REPAIR').length,4);
-assert.equal(privateDecisions.filter(r=>!r.pending.includes('E')).length,42);
-assert.equal(privateDecisions.length,53);
+assert.equal(privateDecisions.filter(r=>!r.pending.includes('E')).length,44);
+assert.equal(privateDecisions.length,55);
 console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Set(privateDecisions.map(r=>r.id)).size,
  B_verified:privateDecisions.filter(x=>!x.pending.includes('B')).length,
  B_review:privateDecisions.filter(x=>x.pending.includes('B')).length,
@@ -796,9 +827,14 @@ console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Se
  fingerprint:digest(privateDecisions),new_pass:0});
 
 assert.equal(physicalQueue.size,2);
-assert.deepEqual([...physicalQueue.values()].map(v=>v.bindings.size).sort((a,b)=>a-b),[82,487]);
-assert.equal(privateDecisions.filter(x=>!x.pending.includes('D')).length,41);
-assert.equal(privateDecisions.filter(x=>!x.pending.includes('F')).length,19);
+assert.deepEqual([...physicalQueue.values()].map(v=>v.bindings.size).sort((a,b)=>a-b),[82,489]);
+assert.equal(privateDecisions.filter(x=>!x.pending.includes('D')).length,43);
+const latest=privateDecisions.filter(x=>x.selected);
+assert.equal(latest.length,41);
+assert(latest.every(x=>!x.pending.some(k=>'BCDE'.includes(k))));
+assert.equal(latest.filter(x=>!x.pending.includes('A')).length,20);
+assert.equal(latest.filter(x=>!x.pending.includes('F')).length,40);
+console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=20 BCDE=41 F=40 H=PARTIAL new_pass=0',screen?'G=PARTIAL':'G=NOT_RUN');
 for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B')||r.pending.includes('D')&&!r.pending.includes('E'))){
  const successors=privateDecisions.filter(r=>r.id===old.id&&r.series!=='variants'&&r.hash!==old.hash);
  assert.equal(successors.length,1);
@@ -806,6 +842,6 @@ for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.inc
  assert(!next.pending.some(k=>'BCDE'.includes(k)));
  assert.notEqual(next.dossier,old.dossier);
 }
-assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),569);
+assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),571);
 for(const [key,{component,bindings}] of physicalQueue)
  console.log('ADM92_H_COMPONENT',component,key,bindings.size,digest([...bindings].sort()),'physical=PENDING new_pass=0');
