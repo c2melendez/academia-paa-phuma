@@ -125,7 +125,7 @@ def assistive_sample(page, teacher, alternatives):
     with log.open('rb') as f:
         f.seek(pos)
         lines=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
-        print('ORCA_CONTROL',len(lines),[s[-90:] for s in lines if '305' in s][:1])
+        print('ORCA_CONTROL',len(lines),[s[-115:] for s in lines[-5:]])
     page.evaluate("document.getElementById('audio-check').remove()")
     page.evaluate('rs=>{window.readerStream=window.auditCandidate(true,rs)}',sample)
     matched = 0
@@ -179,7 +179,7 @@ def audit(browser, base, reader=False):
     if reader:
         teacher = json.loads(Path('dist/revision-docente-publica.json').read_text())
         variants = [r for r in teacher['rows'] if r.get('adm92_review_variant') is True]
-        page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\\n'+probe))
+        page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
         page.goto(base)
         page.wait_for_timeout(1500)
         assistive_sample(page, teacher, reviewed_alternatives(variants))
