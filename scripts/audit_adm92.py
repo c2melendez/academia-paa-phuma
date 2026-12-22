@@ -111,6 +111,10 @@ def balanced_cell_exam(rows):
         q.pop('hash')
         q['review_status'] = 'PRIVATE_REVIEW'
     assert sum(map(longest, pool.values())) == 2
+    # A working transport system with a wrong destination is a sorting error.
+    q = pool['003']
+    q['optionExplanations']['2'] = ('La proteína A llega normalmente y la carga desviada de B también se desplaza. '
+        'Un bloqueo general del transporte no explica esos dos resultados. ' + q['explanation'])
     return list(pool.values())
 
 
@@ -151,6 +155,28 @@ def cell_reasoning(variants):
          'Las crestas y la respiración aerobia identifican mitocondrias en ambas muestras, una vegetal y otra animal.',
          'La comparación examinó organelos respiratorios. No se midieron propiedades de la pared ni de la membrana celular.',
          'El núcleo no fue el objeto de la comparación. La evidencia común procede de los organelos respiratorios.'])
+    # All four alternatives answer the same question. Keep one diagnosis per option.
+    for q in out:
+        suffix = q['id'][-3:]
+        if suffix not in ('031','032'):
+            continue
+        if suffix == '031':
+            q['options'] = ['Fermentación láctica', 'Respiración aerobia',
+                            'Glucólisis', 'Fotosíntesis']
+            causes = [
+                'La fermentación láctica permite regenerar NAD⁺ sin emplear oxígeno. No explica la actividad de las crestas.',
+                'Las crestas corresponden a la membrana interna mitocondrial. La disminución del ATP al retirar oxígeno concuerda con la respiración aerobia.',
+                'La glucólisis ocurre en el citosol y no utiliza oxígeno directamente. Aquí se examina un organelo con crestas.',
+                'La fotosíntesis ocurre en cloroplastos. El ensayo muestra que el aporte de ATP en un organelo con crestas disminuye al retirar oxígeno.']
+        else:
+            q['options'] = ['Fermentación alcohólica', 'Glucólisis',
+                            'Respiración aerobia', 'Fotosíntesis']
+            causes = [
+                'La fermentación alcohólica libera dióxido de carbono. El ensayo muestra que su carbono se incorpora a azúcares.',
+                'La glucólisis degrada glucosa en el citosol. El trazador permite seguir la formación de azúcares en el cloroplasto.',
+                'La respiración aerobia consume oxígeno al degradar nutrientes. La muestra libera oxígeno bajo iluminación.',
+                'La fotosíntesis incorpora carbono del CO₂ a compuestos orgánicos y libera oxígeno durante las reacciones dependientes de la luz.']
+        q.update(explanation=causes[q['correct']],optionExplanations={str(i):v for i,v in enumerate(causes)})
     return out
 
 
@@ -333,7 +359,9 @@ def audit(browser, base):
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
                    input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
-                                     'study': repairs['snapshots'], 'exam': cell['snapshots']}).encode())
+                                     'study': repairs['snapshots'], 'exam': cell['snapshots'],
+                                     'reasoning': compared['snapshots'],
+                                     'privateRows': {'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
