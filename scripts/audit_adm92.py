@@ -101,6 +101,41 @@ def inspect_options(page, count, check_input=frozenset()):
     return result
 
 
+def assistive_sample(page, teacher, alternatives):
+    import re, time
+    log = Path('/tmp/adm92-orca.log')
+    def clean(text):
+        return ''.join(re.findall(r'[a-z0-9áéíóúñ]+', text.lower()))
+    sample = [next(r for r in teacher['rows'] if r['subtopic']==t and r['role']==role
+                   and not r.get('adm92_review_variant') and not r.get('candidate_only')
+                   and len(clean(r['options'][0]))>=2)
+              for t in ['Proporciones','Operaciones','Célula'] for role in ['estudio','simulacro']]
+    sample.extend(alternatives)
+    page.bring_to_front()
+    page.evaluate('rs=>{window.readerStream=window.auditCandidate(true,rs)}',sample)
+    matched = 0
+    for row in sample:
+        frame = page.evaluate('()=>window.readerStream.next()')
+        assert frame['value']==row['id']
+        button = page.locator('.question-panel .option').first
+        pos = log.stat().st_size
+        button.focus()
+        deadline = time.monotonic()+3
+        found = False
+        while time.monotonic()<deadline:
+            page.wait_for_timeout(170)
+            with log.open('rb') as f:
+                f.seek(pos)
+                events=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
+            if any(clean(row['options'][0]) in clean(s.split('SPEECH OUTPUT')[-1]) for s in events):
+                found=True
+                break
+        print('ADM92_ORCA',row['id'],'events',len(events),'matched',found,flush=True)
+        matched+=found
+    print('ADM92_ORCA_OBSERVED',matched,len(sample),flush=True)
+    assert matched==len(sample)
+
+
 def audit(browser, base):
     original = Path('src/main.js')
     with tempfile.TemporaryDirectory() as folder:
@@ -176,6 +211,7 @@ def audit(browser, base):
     print('ADM92_PRIVATE_GH', len(alternatives), 'repairs', repairs['paths'], 'paths',
           hashlib.sha256(json.dumps(repairs['snapshots'],sort_keys=True).encode()).hexdigest(),
           'new_pass=0')
+    assistive_sample(page,teacher,alternatives)
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -192,7 +228,7 @@ def audit(browser, base):
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(headless=False,args=['--force-renderer-accessibility'])
         try:
             audit(browser, 'http://127.0.0.1:8766/')
         finally:
