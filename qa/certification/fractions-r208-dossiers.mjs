@@ -39,6 +39,53 @@ export function studyProjection(project){
 // PHUMA Pre-U 2026, printed pp. 56–57 and 60. Same response form at lower
 // load: no claim that the guide assigns a difficulty to these exercises.
 export function reviewShortForm(q,pc){
+ // Compare form and demand separately. A bound that singles out the key
+ // blocks C even if the exact oracle and all UI paths succeed.
+ const part=/^Una caja contiene (\d+) fichas y (\d+) son azules\. ¿Qué fracción del total es azul\?$/.exec(q.prompt);
+ const reduce=/^Reduce (\d+)\/(\d+) a su mínima expresión\.$/.exec(q.prompt);
+ const leftOver=/^Hay (\d+) litros de agua\. Se consume 1\/3 del total y después 1\/4 de lo que queda\. ¿Cuántos litros quedan al final\?$/.exec(q.prompt);
+ const initial=/^De un fondo se usa 1\/4 del total y después 1\/3 del saldo\. Quedan L (\d+)\. ¿Cuántos lempiras había inicialmente\?$/.exec(q.prompt);
+ if(part||reduce||leftOver||initial){
+  const basic=!!(part||reduce);
+  const family=part?'parte-entero':reduce?'simplificacion':leftOver?'fraccion-restante':'recuperacion-total';
+  assert.equal(q.familyId,'r208-'+family);
+  assert.equal(q.level,basic?'basico':'avanzado');
+  assert.equal(pc.objective,basic?'FR-01':'FR-05');
+  const args=(part||reduce||leftOver||initial).slice(1).map(Number);
+  assert.ok(args.every(v=>Number.isSafeInteger(v)&&v>0));
+  const [n,m]=args;
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const pairs=q.options.map(s=>{
+   assert.match(s,basic?/^[1-9]\d*(?:\/[1-9]\d*)?$/:/^[1-9]\d*$/);
+   const [a,b=1]=s.split('/').map(Number);
+   assert.ok(Number.isSafeInteger(a)&&Number.isSafeInteger(b));
+   return [a,b];
+  });
+  assert.equal(pairs.length,4);
+  const witness=checkFraction(q);
+  const [a,b]=pairs[q.correct];
+  assert.equal(q.options[q.correct],String(witness.key));
+  let comparison,plausible;
+  if(basic){
+   const [top,bottom]=part?[m,n]:[n,m];
+   assert.ok(top<bottom);
+   const factor=gcd(top,bottom);
+   if(reduce)assert.equal(factor,6);
+   assert.deepEqual([a,b],[top/factor,bottom/factor]);
+   plausible=pairs.filter(([x,y])=>x<y&&Math.sign(2*x-y)===Math.sign(2*top-bottom)&&(!reduce||gcd(x,y)===1));
+   comparison=part?
+    'Guía PRE-U 2026 p. 56, pregunta 36. La parte y la base están dadas en fichas. Se pide expresar '+m+' de '+n+' como razón, en vez de calcular una cantidad con una tasa.':
+    'Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir '+n+'/'+m+' por el divisor común '+factor+', sin combinar operaciones.';
+  }else{
+   if(leftOver)assert.equal(2*a,n);
+   else assert.equal(a,2*n);
+   plausible=pairs.filter(([x])=>leftOver?3*x<2*n:3*x>4*n);
+   comparison='Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. '+
+    (leftOver?'De '+n+' litros quedan dos tercios y luego tres cuartos del saldo. El resultado debe ser menor que el primer saldo.':
+     'Desde L '+n+' se deshacen en orden inverso las dos reducciones. El fondo supera cuatro tercios del saldo final.');
+  }
+  return {comparison,rangeClue:plausible.length<2};
+ }
  const simple=/^Calcula (\d+)\/(\d+) ([+−×÷]) (\d+)\/(\d+)\.$/.exec(q.prompt);
  const stock=/^Una bodega contiene (\d+) sacos\. Se despachan 3\/4 del total\. ¿Cuántos sacos se despachan\?$/.exec(q.prompt);
  const equivalent=/^Completa (\d+)\/(\d+) = \?\/(\d+)\. ¿Qué numerador falta\?$/.exec(q.prompt);
@@ -222,7 +269,7 @@ export function recoverFractions(bank=studyProjection(),reader=read){
   if(short){
    if(repair)assert.equal(short.rangeClue,false);
    if(short.rangeClue)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,
-    reason:'Solo una alternativa satisface la cota inmediata del enunciado. Revisar distractores.',evidence:[ref]};
+    reason:'Solo una alternativa cumple las restricciones inmediatas de magnitud y forma. Revisar distractores.',evidence:[ref]};
    if(q.familyId==='r208-fraccion-de-cantidad'&&actual.wrong.includes('Sumaste el numerador al total.'))
     criteria.E={status:'ASSESSED_INSUFFICIENT',score:2,reason:'Se añadió la cuarta parte del total, no el numerador 3.',evidence:[ref]};
    if(ui)criteria.H=adequate(short.comparison+' Teclado, foco y explicación posterior en 390 y 1365 px.',ref,r.rank.records_digest,form.source_sha256);
