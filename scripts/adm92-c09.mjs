@@ -82,3 +82,50 @@ export function verifyPlay(root){
   }
   console.log('ADM92_PAIRED_RECEIPTS',Object.keys(pair.topics),{new_pass:0});
 }
+
+// Incremental C09 revalidation: identity changes only where a version was
+// explicitly adjudicated. The earlier nine indices stay immutable.
+export function revalidateVersions(previous,next,changed){
+ const prior=new Map(previous.map(q=>[q.id,q])),remaining=new Set(changed.keys());
+ assert.equal(prior.size,516);
+ assert.equal(next.length,516);
+ const indices={};
+ for(const [topic,spec] of Object.entries(pair.topics)){
+  for(const role of ['estudio','simulacro']){
+   const before=[],after=[],families=[],coverage={},math=[];
+   for(const q of next.filter(r=>r.subtopic===topic&&(r.bankRole??'estudio')===role)){
+     const base=prior.get(q.id);
+     assert(prior.delete(q.id));
+     const objective=topic==='Proporciones'&&role==='estudio'?pair.proportions_study[q.familyId]:q.objective;
+     const route=spec.objectives[objective];
+     assert(route.lessons.length&&route.transfer_positions.length);
+     for(const k of ['area','topic','subtopic','level','bankRole','familyId','objective'])assert.equal(q[k],base[k]);
+     if(remaining.delete(q.id)){
+       const {admission}=changed.get(q.id);
+       assert.equal(admission.prior_hash,digest(base));
+       assert.equal(admission.content_hash,digest(q));
+       assert.equal(admission.semantic_status,'PASS_SEMANTIC');
+       assert.equal(admission.oracle_status,'VERIFIED');
+       const link=admission.criteria.A.evidence[0];
+       assert.deepEqual(link.transfer,route.transfer_positions);
+       assert(route.lessons.includes(link.lesson)||(objective==='CE-03'&&['CE-A4','CE-R2-APP-6'].includes(link.lesson)
+          &&Object.values(spec.objectives).some(v=>v.lessons.includes(link.lesson))));
+     }else assert.equal(digest(base),digest(q));
+     before.push([q.id,digest(base),q.level,[objective]]);
+     after.push([q.id,digest(q),q.level,[objective]]);
+     families.push([q.id,q.familyId??q.operation,q.level,[objective]]);
+     coverage[objective]=(coverage[objective]??0)+1;
+     if(mathSignal(q))math.push(q.id);
+   }
+   const original=spec.banks[role];
+   assert.equal(before.length,original.size);
+   assert.equal(digest(before.sort(byId)),original.index);
+   assert.equal(digest(families.sort(byId)),original.family_level_index);
+   assert.deepEqual(coverage,original.coverage);
+   indices[topic+'/'+role]={count:after.length,index:digest(after.sort(byId)),math_ids:digest(math.sort()),
+    family_level_index:original.family_level_index,prior:original.index,receipt:spec.receipt_sha256};
+  }
+ }
+ assert.equal(prior.size+remaining.size,0);
+ return indices;
+}

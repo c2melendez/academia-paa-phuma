@@ -864,6 +864,9 @@ for(const [id,q] of current){
  assert.throws(()=>reviewedG(id,{...q,prompt:q.prompt+' ?'}));
 }
 if(diversity)assert.equal(digest([...diversity]),gReceipt.review);
+import {versions,admitVersion,selected as releaseSelection} from './adm92-successors.mjs';
+const acceptedVersions=versions();
+assert.deepEqual(releaseSelection({rows:teacherRows}),current);
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
 for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],['tray',1],['section',1],['aligned',22]]){
@@ -992,6 +995,21 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
   if(selected){
     assert.equal(verdict.decision,'SUBMIT_NATIVE_ADJUDICATION');
     const scores=Object.fromEntries(Array.from('ABCDEFGH',k=>[k,criteria[k].score]));
+    const accepted=acceptedVersions.get(id);
+    assert(acceptedVersions.delete(id));
+    assert.equal(accepted.observation.view,view,id);
+    assert.equal(accepted.observation.hash,hash,id);
+    assert.deepEqual(accepted.observation.scores,scores);
+    assert.equal(accepted.series,series);
+    assert.equal(accepted.oracle,o.reason);
+    assert.equal(accepted.feedback,criteria.C.reason);
+    assert.equal(accepted.source_page,o.page);
+    assert.equal(accepted.example,o.item);
+    const {admission}=admitVersion(base,q,accepted);
+    for(const k of 'BCDEFH')assert.equal(admission.criteria[k].reason,criteria[k].reason,id+' '+k);
+    assert.throws(()=>admitVersion(base,{...q,correct:(q.correct+1)%4},accepted));
+    assert.throws(()=>admitVersion({...base,prompt:'changed'},q,accepted));
+    assert.throws(()=>admitVersion(base,q,{...accepted,oracle_status:'REVIEW'}));
     console.log('ADM92_VERSION_EVIDENCE',JSON.stringify({id,hash,view,series,scores,
       dossier:digest(criteria),oracle:criteria.B.oracle_status,base:digest(base),reviewed:digest(q),
       technical:receiptHash,decision:verdict.decision}));
@@ -999,6 +1017,7 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
   privateDecisions.push({id,hash,view,series,selected,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
 }
+assert.equal(acceptedVersions.size,0);
 assert.equal(observedScience.size,35);
 for(const q of aligned){
  const history=privateDecisions.filter(x=>x.id===q.id);
