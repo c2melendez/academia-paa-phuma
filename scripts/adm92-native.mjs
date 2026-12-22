@@ -412,6 +412,11 @@ function inspectForm(q,criteria,view){
 
 // Bind the physical follow-up to the actual projection, including the
 // stylesheet and built application. Do not manufacture a hardware receipt.
+assert.match(browser.browserVersion,/^\d+\./);
+const environment={engine:'Chromium',version:browser.browserVersion,viewport:[390,844],
+ magnification:{viewport:[780,844],cssZoom:2,states:'prompt, alternatives, feedback'},
+ probe:sha(readFileSync('scripts/probe-adm92.js')),driver:sha(readFileSync('scripts/audit_adm92.py')),
+ mandate_sha256:'a4286398414a02f3d2c597ef5b267a8e76e2abc87a47c8934046510418202331'};
 const physicalQueue=new Map();
 const surfaceVersion=digest([preview.dependency_hashes.ui,...['dist/src/main.js','dist/src/style.css','dist/index.html'].map(p=>sha(readFileSync(p)))]);
 function pendingAccess(role,id,hash,view){
@@ -423,7 +428,7 @@ function pendingAccess(role,id,hash,view){
  const binding=digest([id,hash,view,key]);
  assert(!bindings.has(binding));
  bindings.add(binding);
- return {component,key,binding,navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'};
+ return {component,key,binding,environment,navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'};
 }
 function inspectCandidate(q,source,view){
  assert.match(view,/^[a-f0-9]{64}$/);
@@ -571,6 +576,20 @@ const reviewedFeedback=new Map([
  ["a9ddbc3ff887e0870b590c8232feca59ec490571b235faa2e32d282d45d9c0af",["16d79d9a99d9d3cf98232e08bfaedd6cc91577067bc02b7e3f3bbbc4d7a4a8dd","Las alternativas afirman más de lo que permite el control de B o descartan el dato válido de A."]],
  ["1121352f647c23e1ca2cd294096cfc93715d21ee018d69385f513d57b874df1a",["b2a4d0dcc5a3cb8b01ca9b742583577ab8775046b591a7cbd2ebb2b857f2c3fc","Transporte y presión permanecen estables. La envoltura nuclear no justifica la reducción de resistencia."]]
 ]);
+const trayId='adm-sim-exam-operaciones-avanzado-05';
+function trayReview(q){
+ assert.equal(q.id,trayId);
+ const base=teacherById.get(q.id);
+ assert.equal(q.prompt,base.prompt.replace('17 bandejas de 28','18 bandejas de 28'));
+ const {form:[page,item]}=inspectOperationsForm(q);
+ const [a,b,c,d,e]=q.prompt.match(/\d+/g).map(Number);
+ const stock=a*(b-c),target=d*e;
+ assert.equal(stock,238);
+ assert.notEqual(target-stock,stock);
+ assert.deepEqual(q.options.filter(x=>stock+Number(x)===target),['266']);
+ assert.equal(q.explanation,'Quedan 14 × (26 − 9) = 238 piezas. La meta es 18 × 28 = 504. Faltan 504 − 238 = 266 piezas.');
+ return {page,item,reason:'Solo 266 completa la meta de 504 desde 238. El inventario restante ya no coincide con el incremento.'};
+}
 function reviewFeedback(q,o){
  const causes=q.options.map((_,i)=>q.optionExplanations[i]);
  assert.equal(new Set(causes).size,4);
@@ -578,6 +597,17 @@ function reviewFeedback(q,o){
   const [pin,reason]=reviewedFeedback.get(o.signature);
   assert.equal(digest([q.prompt,q.options,q.explanation,q.optionExplanations]),pin);
   return reason;
+ }
+ if(q.id===trayId){
+   trayReview(q);
+   return 'Se distingue omitir los retiros, dar la meta y aplicar el número de bandejas nuevo al inventario previo.';
+ }
+ if(q.adm92_review_variant&&o.original){
+   const model=reconstructOperationsContextualForm(q.prompt);
+   assert.equal(q.explanation,model.solution);
+   for(const [value,error] of model.wrong)
+     assert.equal(causes[q.options.indexOf(value)],error+' '+model.solution);
+   return model.wrong.map(([,why])=>why).join(' ');
  }
  const oracle=reconstructOperationsContextualForm(q.prompt);
  const extra=Number(q.prompt.match(/\d+/)[0]);
@@ -604,9 +634,16 @@ function privateOracle(q,series){
  assert.equal(q.subtopic,'Operaciones');
  if(series==='variants'){
    const {form:[page,item],fractionalCount}=inspectOperationsForm(q);
-   return {page,item,reason:'Resolución desde los datos visibles y reconstrucción de los tres modelos de error.',
+   if(q.id===trayId){
+     const [a,b,c,d,e]=q.prompt.match(/\d+/g).map(Number);
+     assert.equal(d*e,2*a*(b-c));
+     return {page,item,reason:'El incremento es único, pero coincide con el inventario.',
+       repair:'Se puede acertar calculando solo las existencias, sin comparar con la meta.'};
+   }
+   return {page,item,original:true,reason:'Resolución desde los datos visibles y reconstrucción de los tres modelos de error.',
      repair:fractionalCount?'Una fracción de caja contradice la unidad discreta solicitada.':null};
  }
+ if(series==='tray')return trayReview(q);
  assert.equal(series,'study');
  const model=reconstructOperationsContextualForm(q.prompt);
  const [extra,a,removed,b,added]=q.prompt.match(/\d+/g).map(Number);
@@ -622,12 +659,28 @@ function privateOracle(q,series){
  assert(q.optionExplanations[q.options.indexOf(String(common+extra))].includes('adicionales'));
  return {item:model.example,page:model.printed_page,reason:'La igualdad de inventarios determina la parte común. Contar también las cajas adicionales es un error entero distinto.'};
 }
+function operationDemand(q){
+ const rules=[
+  [/^En un pedido/,'basico','Se pide el saldo en lempiras, con cantidad cobrada y precio unitario.','Resta directa de cantidades y conversión a importe.'],
+  [/^Hay /,'intermedio','Distingue el aumento por caja de la cantidad final.','Reconstruir el reparto uniforme y descontar el contenido previo.'],
+  [/^Dos bodegas/,'avanzado','La incógnita es el número común de cajas, sin las adicionales.','Igualar dos inventarios con tasas distintas y compensar retiros y adiciones.'],
+  [/^Para una actividad/,'basico','Se separan inscripción y precio por boleto.','Descontar un cargo fijo y dividir el saldo por una tarifa.'],
+  [/^Se preparan .* bolsas/,'intermedio','Se piden grupos completos tras el retiro por bolsa.','Distinguir cantidad por bolsa, total remanente y tamaño del grupo.'],
+  [/^Se preparan .* bandejas/,'avanzado','La meta y las existencias usan cantidades distintas de bandejas.','Reconstruir el total tras el retiro y compararlo con una agrupación nueva.'],
+  [/^Un centro recibe/,'avanzado','Se solicitan los inscritos antes de los retiros.','Calcular sobrante por caja, reunirlo, repartir y revertir el cambio de equipos.']
+ ];
+ const matched=rules.filter(([re])=>re.test(q.prompt));
+ assert.equal(matched.length,1);
+ const [[,level,clarity,load]]=matched;
+ assert.equal(q.level,level);
+ return [clarity,load];
+}
 const teacherRows=JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows;
 const teacherById=unique(teacherRows.filter(t=>t.adm92_review_variant));
 const liveById=unique(bank);
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
-for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]){
+for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4],['tray',1]]){
  const source=series==='variants'?teacherById:unique(browser.privateRows[series]);
  assert.equal(source.size,n);
  assert.deepEqual([...source.keys()].sort(),Object.keys(browser[series]).sort());
@@ -659,7 +712,8 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]
     H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Validación física pendiente.',evidence:[support]}
   };
   if(o.repair)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,reason:o.repair,evidence:[support]};
-  if(series!=='variants'){
+  const completeFeedback=series!=='variants'||(q.subtopic==='Operaciones'&&!o.repair);
+  if(completeFeedback){
     const reason=reviewFeedback(q,o);
     const wrong=structuredClone(q);
     const i=(q.correct+1)%4,j=(q.correct+2)%4;
@@ -669,23 +723,53 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]
     criteria.C={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[review]};
     criteria.E={status:'ASSESSED_SUFFICIENT',score:3,reason:reason+' '+o.reason,evidence:[review]};
   }
+  if(q.subtopic==='Operaciones'&&!o.repair){
+    assert.equal(q.objective,'OP-03');
+    const [clarity,load]=operationDemand(q);
+    const ref={...support,objective:q.objective,level:q.level,role:q.role};
+    // A numerical result does not establish which equivalent expression
+    // the learner used. Keep the OP-03 alignment question explicit.
+    criteria.A={status:'PARTIAL',reason:'La elección numérica no distingue la transformación distributiva de otro cálculo válido. '+load,
+      evidence:[{...ref,plan:'MAT-ARIT-01-R6-UNI-candidate.json',plan_sha256:'c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b'}]};
+    assert.throws(()=>operationDemand({...q,level:'unknown'}));
+    for(const [key,reason] of Object.entries({D:clarity,F:load}))criteria[key]={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[ref]};
+  }
+  if(q.subtopic==='Célula'&&series!=='variants'){
+    assert(reviewedFeedback.has(o.signature));
+    assert.equal(q.prompt.match(/¿/g)?.length,1);
+    assert(q.prompt.endsWith('?'));
+    criteria.D={status:'ASSESSED_SUFFICIENT',score:3,
+      reason:'El estímulo delimita la observación y la inferencia solicitada. '+o.reason,
+      evidence:[{...support,stimulus:o.signature}]};
+  }
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
   assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert(verdict.pending.includes('H'));
-  if(series!=='variants')for(const k of 'CE'){
+  for(const k of 'BCDEF')if(criteria[k]?.score===3){
     assert(!verdict.pending.includes(k));
     const stripped=structuredClone(row);
     stripped.criteria[k].evidence=[];
     assert(decideNativeDossier(stripped).pending.includes(k));
   }
-  privateDecisions.push({id,hash,view,series,decision:verdict.decision,pending:verdict.pending});
+  privateDecisions.push({id,hash,view,series,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
 }
 assert.equal(observedScience.size,29);
-assert.equal(privateDecisions.length,51);
+for(const topic of ['Operaciones','Célula']){
+ const rows=privateDecisions.filter(r=>liveById.get(r.id).subtopic===topic);
+ const counts={};
+ for(const r of rows){
+   const key=r.decision+'/'+r.pending.join('');
+   counts[key]=(counts[key]??0)+1;
+ }
+ console.log('ADM92_PRIVATE_PENDING',topic,counts);
+}
+assert.equal(privateDecisions.filter(r=>r.decision==='REPAIR').length,4);
+assert.equal(privateDecisions.filter(r=>!r.pending.includes('E')).length,31);
+assert.equal(privateDecisions.length,52);
 console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Set(privateDecisions.map(r=>r.id)).size,
  B_verified:privateDecisions.filter(x=>!x.pending.includes('B')).length,
  B_review:privateDecisions.filter(x=>x.pending.includes('B')).length,
@@ -694,6 +778,16 @@ console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Se
  fingerprint:digest(privateDecisions),new_pass:0});
 
 assert.equal(physicalQueue.size,2);
-assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),567);
+assert.deepEqual([...physicalQueue.values()].map(v=>v.bindings.size).sort((a,b)=>a-b),[81,487]);
+assert.equal(privateDecisions.filter(x=>!x.pending.includes('D')).length,31);
+assert.equal(privateDecisions.filter(x=>!x.pending.includes('F')).length,19);
+for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B'))){
+ const successors=privateDecisions.filter(r=>r.id===old.id&&r.series!=='variants'&&r.hash!==old.hash);
+ assert.equal(successors.length,1);
+ const [next]=successors;
+ assert(!next.pending.some(k=>'BCDE'.includes(k)));
+ assert.notEqual(next.dossier,old.dossier);
+}
+assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),568);
 for(const [key,{component,bindings}] of physicalQueue)
  console.log('ADM92_H_COMPONENT',component,key,bindings.size,digest([...bindings].sort()),'physical=PENDING new_pass=0');

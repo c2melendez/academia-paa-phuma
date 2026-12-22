@@ -62,6 +62,24 @@ def reviewed_alternatives(variants):
     return selected
 
 
+def tray_successor(variants):
+    """Separate inventory from the requested increment in the private exam."""
+    import copy
+    q = copy.deepcopy(next(t for t in variants if t['id']=='adm-sim-exam-operaciones-avanzado-05'))
+    assert q['prompt'].count('17 bandejas de 28') == 1
+    q.pop('hash')
+    q['review_status'] = 'PRIVATE_REVIEW'
+    q['prompt'] = q['prompt'].replace('17 bandejas de 28','18 bandejas de 28')
+    q['options'] = ['140','504','198','266']
+    q['correct'] = 3
+    q['explanation'] = 'Quedan 14 × (26 − 9) = 238 piezas. La meta es 18 × 28 = 504. Faltan 504 − 238 = 266 piezas.'
+    causes = ['Restaste el total inicial, sin descontar las piezas retiradas.',
+              'Calculaste el total deseado, sin restar lo disponible.',
+              'Usaste la cantidad de bandejas de la meta también para el total actual.', '']
+    q['optionExplanations'] = {str(i):(cause+' '+q['explanation']).strip() for i,cause in enumerate(causes)}
+    return [q]
+
+
 def balanced_cell_exam(rows):
     """Private wording only. Preserve the intent and feedback of each option."""
     import copy
@@ -302,7 +320,23 @@ def audit(browser, base):
     reasoning = cell_reasoning(variants)
     before_reasoning = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', reasoning)
+    tray = tray_successor(variants)
+    before_tray = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', tray)
     reference.close()
+    # CSS magnification at a 390 CSS-pixel equivalent width, before and after
+    # each choice. Keep this separate from the 390px input/focus run.
+    enlarged = browser.new_page(viewport={'width':780,'height':844})
+    enlarged.on('pageerror',lambda error: errors.append(str(error)))
+    enlarged.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
+    enlarged.goto(base)
+    enlarged.evaluate("document.documentElement.style.zoom='2'")
+    for cohort, expected in [(None,baseline),(variants,before_variants),(alternatives,before_repairs),
+                             (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray)]:
+        zoomed = enlarged.evaluate('async rows => (await window.auditCandidate(true,rows,true).next()).value',cohort)
+        assert zoomed == expected
+        print('ADM92_H_ZOOM',len(zoomed['snapshots']),zoomed['paths'],'CSS 200%')
+    enlarged.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
     page.evaluate('window.probeStream=window.auditCandidate();true')
@@ -356,6 +390,9 @@ def audit(browser, base):
     assert all(h != after_variants['snapshots'][k] and h != result['snapshots'][k]
                for k,h in compared['snapshots'].items())
     print('ADM92_CELL_REASONING', len(reasoning), 'private versions', compared['paths'], 'paths')
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', tray)
+    adjusted = inspect_options(page, 1, {tray[0]['id']})
+    assert adjusted == before_tray and adjusted['paths'] == 4
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -368,7 +405,8 @@ def audit(browser, base):
                    input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
                                      'study': repairs['snapshots'], 'exam': cell['snapshots'],
                                      'reasoning': compared['snapshots'],
-                                     'privateRows': {'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
+                                     'tray': adjusted['snapshots'], 'browserVersion': browser.version,
+                                     'privateRows': {'tray': tray, 'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
