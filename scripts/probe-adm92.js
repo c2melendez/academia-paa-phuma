@@ -41,7 +41,7 @@ function recoverFormula(span,id,notation,typeset){
    throw Error(id+' recovery');
 }
 
-window.auditCandidate=async function*(candidate=true,variants=null,magnified=false){
+window.auditCandidate=async function*(candidate=true,variants=null,magnified=false,contrast=false){
  const snapshots={};
  const {notation,typeset}=await import('./notation.mjs');
  let textOnly=0;
@@ -69,7 +69,9 @@ window.auditCandidate=async function*(candidate=true,variants=null,magnified=fal
    const {prompt,options,correct,explanation,optionExplanations}=r;
    return {...q,prompt,options,correct,explanation,optionExplanations,bankRole:r.role};
  });
+ if(contrast&&(!candidate||variants!==null||magnified))throw Error('Unexpected contrast scope');
  for(const q of cohort){
+   if(contrast&&q.subtopic!=='Proporciones')continue;
    const test=(ok,what)=>{if(!ok)throw Error(q.id+' '+what)};
    const frames=[];
    const sim=q.bankRole==='simulacro';
@@ -242,7 +244,7 @@ window.auditCandidate=async function*(candidate=true,variants=null,magnified=fal
  if(candidate){
    window.admRecovery={versions:cohort.length,withNotation:hits.size,textOnly};
  }
- if(magnified||!candidate||variants!==null)return {snapshots,paths};
+ if(contrast||magnified||!candidate||variants!==null)return {snapshots,paths};
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
  // Isolate native button events from persistence and exam handlers.
 

@@ -237,6 +237,120 @@ def cell_reasoning(variants):
     return out
 
 
+def aligned_versions(rows):
+    """Further private successors, never input to a selector or teacher export."""
+    import copy
+    import re
+    out = []
+
+    def add(source, prompt, choices, explanations):
+        q = copy.deepcopy(source)
+        q.pop('hash', None)
+        key = q['correct']
+        # Author the solution first, then retain each predecessor's key position.
+        for values in (choices, explanations):
+            values[0], values[key] = values[key], values[0]
+        q.update(prompt=prompt, options=choices, explanation=explanations[key],
+                 review_status='PRIVATE_REVIEW',
+                 optionExplanations={str(i): v for i, v in enumerate(explanations)})
+        out.append(q)
+
+    for q in rows:
+        if q['objective'] != 'OP-03':
+            continue
+        stem = q['prompt'].split('¿')[0]
+        values = list(map(int, re.findall(r'\d+', stem)))
+        if stem.startswith('En un pedido'):
+            a, b, c = values
+            add(q, stem + '¿Qué diferencia de productos representa el saldo por cobrar?',
+                [f'{a} × {b} − {c} × {b}', f'{a} × {b} − {c} × {a}',
+                 f'{a} × {b} + {c} × {b}', f'{a} × {c} − {c} × {b}'],
+                [f'El precio se aplica a ambas cantidades. Al factorizar queda ({a} − {c}) × {b} = {(a-c)*b} lempiras.',
+                 'El segundo producto usa la cantidad pedida como precio de los artículos pagados.',
+                 'El importe ya cobrado debe descontarse del pedido, no sumarse.',
+                 'El primer producto debe multiplicar los artículos por su precio, no por la cantidad ya pagada.'])
+        elif stem.startswith('Hay '):
+            a, b, c = values
+            add(q, stem + 'Si x es el aumento por caja, ¿qué igualdad desarrolla correctamente el total?',
+                [f'{a} × {b} + {a} × x = {c}', f'{a} × {b} + {b} × x = {c}',
+                 f'{a} × {b} − {a} × x = {c}', f'{a} × {a} + {a} × x = {c}'],
+                [f'Cada caja contiene {b} + x piezas. Distribuir el número de cajas da dos productos y x vale {c//a-b}.',
+                 'El aumento se repite una vez por caja, no una vez por pieza inicial.',
+                 'El cambio aumenta el total. Restarlo modelaría un retiro.',
+                 'El primer producto cuenta cajas al cuadrado en lugar de piezas iniciales.'])
+        elif stem.startswith('Dos bodegas'):
+            a, b, c, d, e = values
+            stem = stem.split('Si quedan')[0]
+            add(q, stem + 'Si x es el número común de cajas y quedan iguales inventarios, ¿qué igualdad resulta al reunir los términos con x?',
+                [f'({b} − {d}) × x = {e} + {c} − {a} × {b}',
+                 f'({b} + {d}) × x = {e} + {c} − {a} × {b}',
+                 f'({b} − {d}) × x = {e} − {c} − {a} × {b}',
+                 f'({b} − {d}) × x = {e} + {c} − {a} × {d}'],
+                [f'Al desarrollar {b} × (x + {a}) − {c} y restar {d} × x en ambos lados, se obtiene x = {(e+c-a*b)//(b-d)}.',
+                 'Las cajas comunes aportan a ambos inventarios. Se resta el segundo aporte para aislar x.',
+                 'El retiro de la primera bodega se compensa sumando esa cantidad a ambos lados.',
+                 'Las cajas adicionales se llenan al ritmo de la primera bodega, no de la segunda.'])
+        elif stem.startswith('Para una actividad'):
+            add(q, stem.replace('Si el pago total fue L 59, ', 'El pago total fue L 59. ') + 'Si x representa los boletos, ¿qué igualdad se obtiene al cancelar la inscripción en ambos lados?',
+                ['6 × x = 59 − 11', '6 × x = 59 + 11', '11 × x = 59 − 6', '6 × x = 59 − 6'],
+                ['De 11 + 6 × x = 59 se restan 11 a ambos lados. Quedan 48 lempiras para ocho boletos.',
+                 'Sumar la inscripción al total no elimina el cargo fijo.',
+                 'Se intercambiaron el precio unitario y el cargo fijo.',
+                 'Se descontó un boleto en lugar de la inscripción.'])
+        elif 'bolsas' in stem:
+            add(q, stem + 'Si g cuenta los grupos, ¿qué igualdad distribuye el retiro en todas las bolsas?',
+                ['30 × g = 25 × 20 − 25 × 14', '30 × g = 25 × 20 − 20 × 14',
+                 '30 × g = 25 × 20 + 25 × 14', '30 × g = 25 × 20 − 30 × 14'],
+                ['Se distribuye 25 sobre la diferencia entre 20 y 14. Las 150 fichas forman cinco grupos.',
+                 'Se multiplicó el retiro por las fichas iniciales de una bolsa en lugar del número de bolsas.',
+                 'Se agregaron las fichas retiradas al total inicial.',
+                 'Se confundió el tamaño del grupo final con el número de bolsas.'])
+        elif 'bandejas' in stem:
+            add(q, stem.rstrip(' ,') + ', ¿qué expresión desarrolla la diferencia entre la meta y las existencias?',
+                ['18 × 28 − 14 × 26 + 14 × 9', '18 × 28 − 14 × 26 − 14 × 9',
+                 '18 × 28 − 14 × 26 + 18 × 9', '18 × 28 + 14 × 26 − 14 × 9'],
+                ['Al restar 14 × (26 − 9) de la meta, el retiro cambia de signo. Faltan 266 piezas.',
+                 'Se restó dos veces el efecto del retiro. El inventario que se descuenta ya es menor.',
+                 'Los retiros ocurrieron en las 14 bandejas originales, no en las 18 de la meta.',
+                 'Se sumaron las existencias a la meta en lugar de calcular el faltante.'])
+        else:
+            assert stem.startswith('Un centro recibe')
+            add(q, stem + 'Si n cuenta los equipos iniciales, ¿qué igualdad resulta al distribuir en ambos lados?',
+                ['52 × n − 156 = 960 − 32 × 17', '52 × n − 156 = 960 − 30 × 17',
+                 '52 × n + 156 = 960 − 32 × 17', '52 × n − 96 = 960 − 32 × 17'],
+                ['Desarrolla 52 × (n − 3) = 32 × (30 − 17). Los 416 cuadernos alcanzan para ocho equipos y había once.',
+                 'El retiro de cuadernos se repite por caja, no por cuaderno.',
+                 'Los equipos retirados dejan de recibir cuadernos. Su parte se resta.',
+                 'Cada equipo retirado reduce el reparto en 52 cuadernos, no en el número de cajas.'])
+    assert len(out) == 19
+    by_id = {q['id']: q for q in rows}
+    add(by_id['adm-estudio-celula-intermedio-022'],
+        'Se marca una proteína de secreción ya formada. A los dos minutos está dentro del retículo y a los diez sigue allí. En células de control ya llegó al Golgi. ¿Qué paso conviene examinar primero?',
+        ['Transporte desde el retículo al Golgi', 'Síntesis de la cadena en el ribosoma',
+         'Asignación de destino en el Golgi', 'Fusión de vesículas con la membrana externa'],
+        ['La proteína entró en el retículo, pero se retrasa antes de llegar al Golgi. Hay que investigar ese trayecto.',
+         'El marcador identifica la cadena ya formada dentro del retículo. La síntesis ocurrió.',
+         'La clasificación en el Golgi presupone una llegada que todavía no se observa.',
+         'La liberación al exterior ocurre después del tránsito por el Golgi.'])
+    add(by_id['adm-simulacro-celula-avanzado-005'],
+        'Se comparan una célula animal y una vegetal, en orden desconocido. En agua, X aumenta de volumen y se rompe. Y desarrolla presión contra una pared de celulosa y permanece intacta. ¿Qué predicción se justifica si se retira la pared de Y sin dañar su membrana y se repite el ensayo?',
+        ['Y es vegetal y aumenta su riesgo de ruptura', 'Y es animal y pierde su transporte selectivo',
+         'Y es vegetal y evita la entrada de agua', 'Y es animal y mantiene la presión contra la pared'],
+        ['La pared identifica a Y como vegetal y limita la expansión. Sin ese soporte puede romperse como X.',
+         'La célula animal carece de pared de celulosa. La membrana de Y conserva su selectividad.',
+         'La pared limita la expansión, pero quitarla no impide el paso de agua por la membrana.',
+         'Una célula animal no tiene esa pared y sin pared ya no puede ejercerse presión sobre ella.'])
+    add(by_id['adm-simulacro-celula-avanzado-006'],
+        'Se sabe que una muestra es de músculo animal y la otra de una hoja verde. Ambas consumen oxígeno en oscuridad. Solo P incorpora abundante carbono marcado en azúcares al iluminarla. ¿Qué ocurriría al bloquear la fotosíntesis sin alterar la respiración y con nutrientes suficientes?',
+        ['P es hoja y ambas muestras pueden consumir oxígeno', 'P es músculo y ambas muestras dejan de consumir oxígeno',
+         'P es hoja y solo el músculo puede consumir oxígeno', 'P es músculo y solo la hoja puede consumir oxígeno'],
+        ['La incorporación dependiente de luz identifica la hoja. Ambos tejidos pueden mantener la respiración aerobia.',
+         'El músculo no realiza fotosíntesis y el bloqueo no detiene la respiración.',
+         'La hoja también respira. El ensayo en oscuridad muestra su consumo de oxígeno.',
+         'La fijación fotosintética corresponde a la hoja. El músculo también puede consumir oxígeno.'])
+    return out
+
+
 def inspect_options(page, count, check_input=None):
     cdp = page.context.new_cdp_session(page)
     visited = set()
@@ -311,6 +425,44 @@ def inspect_options(page, count, check_input=None):
     return result
 
 
+def contrast_proportions(browser, base, overlay, probe, expected):
+    """Check system focus indicators at narrow width, separately from touch."""
+    page = browser.new_page(viewport={'width': 320, 'height': 600}, forced_colors='active')
+    page.route('**/src/main.js*', lambda route: route.fulfill(
+        content_type='text/javascript', body=overlay+'\n'+probe))
+    page.goto(base)
+    page.evaluate('window.probeStream=window.auditCandidate(true,null,false,true);true')
+    seen = set()
+    buttons = page.locator('.question-panel .option')
+    while True:
+        frame = page.evaluate('() => window.probeStream.next()')
+        if frame['done']:
+            assert frame['value']['paths'] == 4 * len(expected)
+            break
+        key = frame['value']
+        assert key in expected and key not in seen
+        seen.add(key)
+        buttons.first.focus()
+        for j in range(4):
+            if j:
+                page.keyboard.press('Tab')
+            assert buttons.nth(j).evaluate("""e=>{
+                const s=getComputedStyle(e), r=e.getBoundingClientRect();
+                return document.activeElement===e && matchMedia('(forced-colors:active)').matches &&
+                    s.outlineStyle!=='none' && parseFloat(s.outlineWidth)>0 &&
+                    r.left>=0 && r.right<=innerWidth+1 && e.scrollWidth<=e.clientWidth+1;
+            }"""), (key, j)
+        buttons.first.focus()
+        exam = buttons.first.get_attribute('data-action') == 'exam-answer'
+        page.keyboard.press('Enter')
+        if exam:
+            page.keyboard.press('Tab')
+            page.keyboard.press('Space')
+    assert seen == expected
+    page.close()
+    print('ADM92_PR_FORCED_COLORS', len(seen), 'versions', 4*len(seen), 'focus checks at 320px, emulated')
+
+
 def check_mode_focus(page):
     # Test real keyboard events in Chromium independently of item selection.
     for action, key in [('study','Enter'),('exam','Space'),('study','Enter'),('home','Space')]:
@@ -369,6 +521,10 @@ def audit(browser, base):
     section = section_successor(variants)
     before_section = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', section)
+    latest = {q['id']: q for group in [variants, alternatives, revised, reasoning, tray, section] for q in group}
+    aligned = aligned_versions(latest.values())
+    before_aligned = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', aligned)
     reference.close()
     # CSS magnification at a 390 CSS-pixel equivalent width, before and after
     # each choice. Keep this separate from the 390px input/focus run.
@@ -378,7 +534,7 @@ def audit(browser, base):
     enlarged.goto(base)
     enlarged.evaluate("document.documentElement.style.zoom='2'")
     for cohort, expected in [(None,baseline),(variants,before_variants),(alternatives,before_repairs),
-                             (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray),(section,before_section)]:
+                             (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray),(section,before_section),(aligned,before_aligned)]:
         zoomed = enlarged.evaluate('async rows => (await window.auditCandidate(true,rows,true).next()).value',cohort)
         assert zoomed == expected
         print('ADM92_H_ZOOM',len(zoomed['snapshots']),zoomed['paths'],'CSS 200%')
@@ -389,6 +545,7 @@ def audit(browser, base):
     page.evaluate('window.probeStream=window.auditCandidate();true')
     proportions = {r['id'] for r in teacher['rows'] if r['subtopic'] == 'Proporciones'}
     assert len(proportions) == 174
+    contrast_proportions(browser, base, overlay, probe, proportions)
     result = inspect_options(page, 516, proportions)
     assert proportions <= result['snapshots'].keys()
     print('ADM92_PR_INPUT', len(proportions), 'Enter Space tap', 'Chromium emulation')
@@ -443,6 +600,9 @@ def audit(browser, base):
     page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', section)
     sections = inspect_options(page, 1, {section[0]['id']})
     assert sections == before_section and sections['paths'] == 4
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', aligned)
+    checked = inspect_options(page, 22, {q['id'] for q in aligned})
+    assert checked == before_aligned and checked['paths'] == 88
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -452,11 +612,11 @@ def audit(browser, base):
     assert len(snapshots) == 516
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
-                   input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
+                   input=json.dumps({'views': snapshots, 'aligned': checked['snapshots'], 'variants': after_variants['snapshots'],
                                      'study': repairs['snapshots'], 'exam': cell['snapshots'],
                                      'reasoning': compared['snapshots'],
                                      'section': sections['snapshots'], 'tray': adjusted['snapshots'], 'browserVersion': browser.version,
-                                     'privateRows': {'section': section, 'tray': tray, 'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
+                                     'privateRows': {'aligned': aligned, 'section': section, 'tray': tray, 'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
