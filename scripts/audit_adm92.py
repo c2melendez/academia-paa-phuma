@@ -269,7 +269,8 @@ def audit(browser, base):
     assert len(snapshots) == 516
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
-                   input=json.dumps(sorted(snapshots)).encode())
+                   input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
+                                     'study': repairs['snapshots'], 'exam': cell['snapshots']}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
