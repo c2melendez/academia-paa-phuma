@@ -274,6 +274,9 @@ with sync_playwright() as p:
         # Decode only the display style produced by AMS fractions in Pages.
         probe = Path('scripts/probe-adm92.js').read_bytes()
         assert probe.count(b"case 'math':") == 1
+        # Encode the source charge exactly as the independent msup decoder.
+        assert probe.count(b'normalize(host.textContent)') == 1
+        probe = probe.replace(b'normalize(host.textContent)', "normalize(host.textContent).replaceAll('⁺','^+')".encode())
         display = b'''case 'mstyle':
        if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
           node.firstElementChild.localName==='mfrac')return children[0];
@@ -287,13 +290,13 @@ with sync_playwright() as p:
     assert measured.evaluate('''async () => {
       const {present} = await import('./src/format.mjs');
       const node = document.createElement('p');
-      node.textContent = 'Razón concentrado:agua 2:5, razón a:b, a/(a+b), √(4/25) y CO₂.';
+      node.textContent = 'Razón concentrado:agua 2:5, razón a:b, a/(a+b), √(4/25), CO₂ y NAD⁺.';
       const source = node.textContent;
       present(node);
       present(node);
       const hosts = [...node.querySelectorAll('[data-adm92]')];
-      return node.textContent === source && hosts.length === 5 &&
-        ['mo','mo','mfrac','msqrt mfrac','msub'].every((tag,i) =>
+      return node.textContent === source && hosts.length === 6 &&
+        ['mo','mo','mfrac','msqrt mfrac','msub','msup'].every((tag,i) =>
           hosts[i].shadowRoot?.querySelector('[aria-hidden=true][inert] math '+tag));
     }''')
     observed = measured.evaluate("""async () => {

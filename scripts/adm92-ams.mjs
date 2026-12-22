@@ -6,7 +6,7 @@ const number = String.raw`\d{1,9}(?:[.,]\d{1,6})?`;
 const word = 'operarios × horas|recursos × tiempo|tasa × máquinas × horas|total − aporte conocido|Precio por entrada × \\d+ \\+ cargo fijo|\\(Precio \\+ cargo fijo\\) × \\d+|0 ÷ a = 0|a ≠ 0';
 const symbol = String.raw`(?:${number}[xng]?|[xng□]|L +${number}|entrada)`;
 const token = String.raw`(?:${symbol}(?![\p{L}\d_])|[()\[\]√²³%]|[+−×÷=/]|-|\^\d{1,2})`;
-const atoms = new RegExp(String.raw`(?<![\p{L}\p{N}_/^\\])(?:CO[₂2]|H[₂2]O|O₂|(?:cm|mm|m)[²³]|${word}|a\/\(a\+b\)|b\/a|a\+b|a:b|1:n|\d{1,9}:\d{1,9}|${token}(?: *${token}){0,80})(?![\p{L}\p{N}_/^²³]|[.,]\d)`,'gu');
+const atoms = new RegExp(String.raw`(?<![\p{L}\p{N}_/^\\])(?:NAD⁺|CO[₂2]|H[₂2]O|O₂|(?:cm|mm|m)[²³]|${word}|a\/\(a\+b\)|b\/a|a\+b|a:b|1:n|\d{1,9}:\d{1,9}|${token}(?: *${token}){0,80})(?![\p{L}\p{N}_/^²³]|[.,]\d)`,'gu');
 const ratio = /(?:razón(?: entre dos cantidades es| concentrado:agua)?|escala(?: es)?|plano|reparto)\s*$/iu;
 
 function expression(raw) {
@@ -23,6 +23,7 @@ function expression(raw) {
     return raw.split(' × ').map(w=>'\\text{'+w+'}').join(' \\times ');
   if (/^CO[₂2]$/.test(raw)) return '\\mathrm{CO}_{2}';
   if (/^H[₂2]O$/.test(raw)) return '\\mathrm{H}_{2}\\mathrm{O}';
+  if (raw === 'NAD⁺') return '\\mathrm{NAD}^{+}';
   if (raw === 'O₂') return '\\mathrm{O}_{2}';
   if (/^(cm|mm|m)[²³]$/.test(raw)) return '\\mathrm{'+raw.slice(0,-1)+'}^{'+(raw.endsWith('²')?'2':'3')+'}';
   if (!/[+−×÷=/√²³^%□-]|\d[xng]/.test(raw) || !/[\d□x]/.test(raw)) return;

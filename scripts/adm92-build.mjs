@@ -14,7 +14,7 @@ export function amsSurface(source) {
   const parts=notation(sample);
   assert.deepEqual(parts.filter(p=>p.math).map(p=>p.raw),['a:b','a/(a+b)','2:5','1:3']);
   assert.match(parts.find(p=>p.raw==='a/(a+b)').math,/<mfrac>/);
-  for(const [text,tag] of [['√(4/25) − (3/5 − 1/5)','msqrt'],['(−2)²','msup'],['CO₂','msub'],['42 × 2/7 = 12','mfrac'],['(3−1)/(2×4)','mfrac'],['escala 1:n','mo'],['32 %','mi']]){
+  for(const [text,tag] of [['√(4/25) − (3/5 − 1/5)','msqrt'],['(−2)²','msup'],['CO₂','msub'],['NAD⁺','msup'],['42 × 2/7 = 12','mfrac'],['(3−1)/(2×4)','mfrac'],['escala 1:n','mo'],['32 %','mi']]){
     const p=notation(text);
     assert.equal(p.map(v=>v.raw).join(''),text);
     assert(p.some(v=>v.math?.includes('<'+tag)),text);
