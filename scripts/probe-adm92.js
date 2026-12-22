@@ -79,7 +79,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      frames.push(panel.textContent);
      test(panel.querySelector('h2').textContent===q.prompt,'prompt');
      const options=[...panel.querySelectorAll('.option')];
-     test(options.length===4 && options.every((el,i)=>el.localName==='button' && el.firstElementChild?.textContent==='ABCD'[i] &&
+     test(options.length===4 && options.every((el,i)=>el.localName===(sim&&done?'div':'button') && el.firstElementChild?.textContent==='ABCD'[i] &&
        (sim?el.textContent.slice(1).replace(/ (✓ Correcta|✕ Tu respuesta)$/u,''):el.children[1].textContent)===q.options[i]),'options');
      if(!done){
        test(options.every((el,i)=>el.dataset.choice===String(i)&&!el.disabled&&
