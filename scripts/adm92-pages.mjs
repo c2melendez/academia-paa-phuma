@@ -1,5 +1,6 @@
 // The public projector consumes only the approved shell and CSS changes.
 // The controlled browser continues to compare the original with this surface.
+import {amsSurface} from './adm92-build.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -59,9 +60,23 @@ export function publishPresentation(root,bank,checkout){
  const retained=proportionsIndex(bank);
  const {app,css}=reviewedSurface(readFileSync(source('src/main.js'),'utf8'));
  writeFileSync(source('src/main.js'),app);
- writeFileSync(source('src/style.css'),css);
+ const notation=amsSurface(readFileSync(source('src/notation.mjs'),'utf8'));
+ const finalStyle=Buffer.concat([css,Buffer.from(`
+/* Limit intrinsic math width in grid panels and flex answers at 200%. */
+.question-panel, .options, .option, .option > span, .feedback { min-width: 0; }
+[data-adm92] { display: inline-block; max-width: 100%; vertical-align: middle; }
+.question-panel { overflow-wrap: anywhere; }
+.option { overflow-wrap: anywhere; }
+.option > .letter { flex-shrink: 0; }
+.question-panel .option[data-action="exam-answer"], .question-panel div.option { display: block; }
+.question-panel .option[data-action="exam-answer"] > .letter, .question-panel div.option > .letter {
+  display: inline-flex; vertical-align: middle; margin-inline-end: .6rem;
+}
+`)]);
+ writeFileSync(source('src/notation.mjs'),notation);
+ writeFileSync(source('src/style.css'),finalStyle);
  const receipt={checkout,revision:'ADM-9.2-20261222',run:51005757246,technicalReceipt,retained,
-    main:hash(app),style:hash(css),new_pass:0};
+    main:hash(app),style:hash(finalStyle),ams:hash(notation),new_pass:0};
  writeFileSync(source('adm92.json'),JSON.stringify(receipt));
  console.log('ADM92_PAGES',receipt);
 }

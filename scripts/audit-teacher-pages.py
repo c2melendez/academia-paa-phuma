@@ -271,9 +271,38 @@ with sync_playwright() as p:
     def attach_probe(route):
         response = route.fetch()
         assert response.body() == built
-        route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
+        # Decode only the display style produced by AMS fractions in Pages.
+        probe = Path('scripts/probe-adm92.js').read_bytes()
+        assert probe.count(b"case 'math':") == 1
+        # Encode the source charge exactly as the independent msup decoder.
+        assert probe.count(b'normalize(host.textContent)') == 1
+        probe = probe.replace(b'normalize(host.textContent)', "normalize(host.textContent).replaceAll('⁺','^+')".encode())
+        assert probe.count(b'verifyMath(host,q.id);') == 1
+        probe = probe.replace(b'verifyMath(host,q.id);', b"""verifyMath(host,q.id);
+       const visual=host.shadowRoot.querySelector('[inert]');
+       test(visual.scrollWidth<=visual.clientWidth+1,'overflow inside math '+host.textContent);""")
+        display = b'''case 'mstyle':
+       if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
+          node.firstElementChild.localName==='mfrac')return children[0];
+       throw Error(id+' unexpected AMS style');
+     '''
+        route.fulfill(response=response, body=built + b'\n' + probe.replace(b"case 'math':", display + b"case 'math':"))
     measured.route('**/src/main.js*', attach_probe)
     measured.goto(base)
+    # AMS extension. Preserve every existing R3 assertion below.
+    assert receipt['ams'] == hashlib.sha256(Path('dist/src/notation.mjs').read_bytes()).hexdigest()
+    assert measured.evaluate('''async () => {
+      const {present} = await import('./src/format.mjs');
+      const node = document.createElement('p');
+      node.textContent = 'Razón concentrado:agua 2:5, razón a:b, a/(a+b), √(4/25), CO₂ y NAD⁺.';
+      const source = node.textContent;
+      present(node);
+      present(node);
+      const hosts = [...node.querySelectorAll('[data-adm92]')];
+      return node.textContent === source && hosts.length === 6 &&
+        ['mo','mo','mfrac','msqrt mfrac','msub','msup'].every((tag,i) =>
+          hosts[i].shadowRoot?.querySelector('[aria-hidden=true][inert] math '+tag));
+    }''')
     observed = measured.evaluate("""async () => {
       document.documentElement.style.zoom = '2';
       return (await window.auditCandidate(true,null,true).next()).value;
