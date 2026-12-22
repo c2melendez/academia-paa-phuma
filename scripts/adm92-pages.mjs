@@ -68,6 +68,10 @@ export function publishPresentation(root,bank,checkout){
 .question-panel { overflow-wrap: anywhere; }
 .option { overflow-wrap: anywhere; }
 .option > .letter { flex-shrink: 0; }
+.question-panel .option[data-action="exam-answer"], .question-panel div.option { display: block; }
+.question-panel .option[data-action="exam-answer"] > .letter, .question-panel div.option > .letter {
+  display: inline-flex; vertical-align: middle; margin-inline-end: .6rem;
+}
 `)]);
  writeFileSync(source('src/notation.mjs'),notation);
  writeFileSync(source('src/style.css'),finalStyle);

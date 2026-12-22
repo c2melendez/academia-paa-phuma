@@ -277,6 +277,10 @@ with sync_playwright() as p:
         # Encode the source charge exactly as the independent msup decoder.
         assert probe.count(b'normalize(host.textContent)') == 1
         probe = probe.replace(b'normalize(host.textContent)', "normalize(host.textContent).replaceAll('⁺','^+')".encode())
+        assert probe.count(b'verifyMath(host,q.id);') == 1
+        probe = probe.replace(b'verifyMath(host,q.id);', b"""verifyMath(host,q.id);
+       const visual=host.shadowRoot.querySelector('[inert]');
+       test(visual.scrollWidth<=visual.clientWidth+1,'overflow inside math '+host.textContent);""")
         display = b'''case 'mstyle':
        if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
           node.firstElementChild.localName==='mfrac')return children[0];

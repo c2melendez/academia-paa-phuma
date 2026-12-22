@@ -114,7 +114,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // The AMS browser assertion is additive. Require both the exact enhanced
  // audit and the historical R3 audit after reverting just the two additions.
  const audit=read(r3Audit);
- const originalAudit=gitBlob(audit)==='ddeb9ef270f0db21d28653b56bb884408fcc13c5'
+ const originalAudit=gitBlob(audit)==='4214c5750f68040ce2b75d82967d8eca1f928a6d'
   ? Buffer.from(audit.toString()
     .replace(/        # Decode only the display[\s\S]*?(?=        route\.fulfill\(response=response, body=built)/,'')
     .replace(`probe.replace(b"case 'math':", display + b"case 'math':")`,"Path('scripts/probe-adm92.js').read_bytes()")

@@ -21,6 +21,11 @@ export function amsSurface(source) {
     const failed=notation(text,()=>{throw Error('offline')});
     assert.deepEqual(failed,[{raw:text}]);
   }
+  const long='(11 − 5) × x = 115 − 6 − 5 × 11';
+  const terms=notation(long);
+  assert.equal(terms.map(t=>t.raw).join(''),long);
+  assert(terms.filter(t=>t.tex).length>1);
+  assert(terms.some(t=>t.raw==='(11 − 5)' && t.math));
   for(const s of ['hora 12:30','fecha 7/11','2026/12/22','x/12/34','√2/3','12.5/4/2','ADN','ATP','3 cm'])
     assert.deepEqual(notation(s),[{raw:s}]);
   return source.slice(0,start)+body+'\n'+source.slice(end);
