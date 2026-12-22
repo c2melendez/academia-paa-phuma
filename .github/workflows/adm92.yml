@@ -1,6 +1,7 @@
 name: ADM 9.2 - interfaces C09
 on:
   push:
+    paths: [scripts/audit_adm92.py]
     branches: [adm/run-20261221-1850-gh]
 permissions:
   contents: read
@@ -68,17 +69,19 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
-          sudo apt-get install -y orca speech-dispatcher-espeak-ng dbus-x11 at-spi2-core xvfb xauth pulseaudio
+          sudo apt-get install -y openbox orca speech-dispatcher-espeak-ng dbus-x11 at-spi2-core xvfb xauth pulseaudio
           xvfb-run -a dbus-run-session -- bash -eu <<'SH'
           export GTK_MODULES=gail:atk-bridge
           export NO_AT_BRIDGE=0
           pulseaudio --start
           gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          openbox >/tmp/wm.out 2>&1 &
+          export PYTHONUNBUFFERED=1
           orca --version
           orca --replace --debug-file=/tmp/adm92-orca.log >/tmp/orca.out 2>&1 &
           reader=$!
           trap 'kill "$reader" || true; rm -f /tmp/adm92-orca.log /tmp/orca.out' EXIT
           sleep 5
           kill -0 "$reader"
-          python3 scripts/audit_adm92.py
+          python3 scripts/audit_adm92.py --orca
           SH
