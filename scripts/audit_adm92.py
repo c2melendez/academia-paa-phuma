@@ -80,6 +80,18 @@ def tray_successor(variants):
     return [q]
 
 
+def section_successor(variants):
+    import copy
+    q = copy.deepcopy(next(t for t in variants if t['id']=='adm-simulacro-celula-intermedio-001'))
+    q.pop('hash')
+    q['review_status'] = 'PRIVATE_REVIEW'
+    q['prompt'] = ('En cortes de tres organismos obtenidos al mismo tiempo se observan células en las tres muestras. '
+                   'No se hizo seguimiento de descendientes. Se proponen dos conclusiones. '
+                   'I. Los tres organismos contienen células. II. Cada célula nueva procede de otra anterior. '
+                   '¿Qué conclusión está sustentada directamente por estas observaciones?')
+    return [q]
+
+
 def balanced_cell_exam(rows):
     """Private wording only. Preserve the intent and feedback of each option."""
     import copy
@@ -323,6 +335,9 @@ def audit(browser, base):
     tray = tray_successor(variants)
     before_tray = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', tray)
+    section = section_successor(variants)
+    before_section = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', section)
     reference.close()
     # CSS magnification at a 390 CSS-pixel equivalent width, before and after
     # each choice. Keep this separate from the 390px input/focus run.
@@ -332,7 +347,7 @@ def audit(browser, base):
     enlarged.goto(base)
     enlarged.evaluate("document.documentElement.style.zoom='2'")
     for cohort, expected in [(None,baseline),(variants,before_variants),(alternatives,before_repairs),
-                             (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray)]:
+                             (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray),(section,before_section)]:
         zoomed = enlarged.evaluate('async rows => (await window.auditCandidate(true,rows,true).next()).value',cohort)
         assert zoomed == expected
         print('ADM92_H_ZOOM',len(zoomed['snapshots']),zoomed['paths'],'CSS 200%')
@@ -393,6 +408,9 @@ def audit(browser, base):
     page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', tray)
     adjusted = inspect_options(page, 1, {tray[0]['id']})
     assert adjusted == before_tray and adjusted['paths'] == 4
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', section)
+    sections = inspect_options(page, 1, {section[0]['id']})
+    assert sections == before_section and sections['paths'] == 4
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -405,8 +423,8 @@ def audit(browser, base):
                    input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
                                      'study': repairs['snapshots'], 'exam': cell['snapshots'],
                                      'reasoning': compared['snapshots'],
-                                     'tray': adjusted['snapshots'], 'browserVersion': browser.version,
-                                     'privateRows': {'tray': tray, 'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
+                                     'section': sections['snapshots'], 'tray': adjusted['snapshots'], 'browserVersion': browser.version,
+                                     'privateRows': {'section': section, 'tray': tray, 'study': alternatives, 'exam': revised, 'reasoning': reasoning}}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
