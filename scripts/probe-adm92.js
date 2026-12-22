@@ -4,7 +4,7 @@ function verifyMath(host,id){
  const decode=node=>{
    const children=[...node.children].map(decode);
    switch(node.localName){
-     case 'math': case 'mrow': case 'mpadded':return children.join('');
+     case 'math': case 'mstyle': case 'mrow': case 'mpadded':return children.join('');
      case 'mspace':return '';
      case 'mn': case 'mo': case 'mi': case 'mtext':return node.textContent;
      case 'msqrt':return '√'+children.join('');

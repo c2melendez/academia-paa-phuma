@@ -259,6 +259,7 @@ with sync_playwright() as p:
     assert receipt['checkout'] == os.environ['RELEASE_SHA']
     assert receipt['main'] == hashlib.sha256(built).hexdigest()
     assert receipt['style'] == hashlib.sha256(Path('dist/src/style.css').read_bytes()).hexdigest()
+    assert receipt['ams'] == hashlib.sha256(Path('dist/src/notation.mjs').read_bytes()).hexdigest()
     expected = {}
     for role in ['estudio', 'simulacro']:
         segment = Path('qa/certification/evidence/ADM-PRESENTACION-92-REV1-' + role + '-native-admissions.json')
@@ -274,6 +275,18 @@ with sync_playwright() as p:
         route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
     measured.route('**/src/main.js*', attach_probe)
     measured.goto(base)
+    assert measured.evaluate('''async () => {
+      const {present} = await import('./src/format.mjs');
+      const node = document.createElement('p');
+      node.textContent = 'Razón concentrado:agua 2:5, razón a:b, a/(a+b), √(4/25) y CO₂.';
+      const source = node.textContent;
+      present(node);
+      present(node);
+      const hosts = [...node.querySelectorAll('[data-adm92]')];
+      return node.textContent === source && hosts.length === 5 &&
+        ['mo','mo','mfrac','msqrt mfrac','msub'].every((tag,i) =>
+          hosts[i].shadowRoot?.querySelector('[aria-hidden=true][inert] math '+tag));
+    }''')
     observed = measured.evaluate("""async () => {
       document.documentElement.style.zoom = '2';
       return (await window.auditCandidate(true,null,true).next()).value;
