@@ -453,12 +453,64 @@ assert.throws(()=>validateTechnical({...technical,defects:['focus']}));
 assert.throws(()=>validateTechnical({...technical,sources:{}}));
 assert.throws(()=>validateTechnical({...technical,coverage:{...technical.coverage,views:{paths:0}}}));
 const receiptHash=digest(technical);
-function assessInteraction(h,context){
+// R5 task hashes and the OP-03 LearningBridge rule/example from the exact
+// Play checkout below, as projected by adm-uni-successors-bilateral.mjs.
+const opBytes=readFileSync('qa/certification/adm92-op-support.json');
+assert.equal(sha(opBytes),'c59720c72e9c82c145f33eb15175506a8d31fad3bb900e3620eef4de3313d04b');
+import {reviewOperationsStudyV111Parity,reviewOperationsV111Parity} from '../qa/certification/operations-uni-procedure-links.mjs';
+const support=JSON.parse(opBytes),play_checkout='9edbb4d3add1921b70774e7c05deae72de5a45e2';
+const forms=unique([...reviewOperationsStudyV111Parity({bank:operations,support,play_checkout}).records,
+ ...reviewOperationsV111Parity({bank:exclusiveBank.filter(q=>q.subtopic==='Operaciones'),support,play_checkout}).records]);
+assert.equal(forms.size,174);
+assert.equal([...forms.values()].filter(x=>x.pf.status==='FORM_DEPTH_REVIEW').length,19);
+const guideHash='cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0';
+// Printed pages of the UNAH guide. The family describes the task; individual
+// B, D and F establish the actual decision, clarity and level for this ID.
+const cellTasks=[
+ [72,86,'Identificar una función, estructura o proceso a partir de un indicio.',
+ 'frontera-celular evidencia-nuclear rasgo-diagnostico ruta-proteina limites-soporte energia-informacion modelo-vegetal lectura-esquema escala-organizacion intercambio-frontera asociar-proceso'],
+ [73,96,'Ordenar o localizar etapas de un proceso por la secuencia observada.',
+ 'secuencia-secretora localizar-fallo-secrecion doble-intervencion'],
+ [73,92,'Distinguir un dato ausente, un control o una medición discriminante.',
+ 'seleccionar-prueba control-aporte-oxidativo distinguir-hipotesis diagnostico-por-restricciones comparar-flujo-carga contrastar-soporte control-marcador seleccionar-indicio'],
+ [72,88,'Relacionar dos cantidades y obtener el valor solicitado por cálculo encadenado.',
+ 'balance-reconstruccion balance-energia'],
+ [74,99,'Integrar rasgos del caso para escoger una combinación compatible.',
+ 'comparacion-modelos comparar-evidencias modelos-matriz excepciones-modelo interpretar-representacion inferencia-modelos compartido-diagnostico tabla-rasgos modelo-predictivo rasgo-no-universal tejido-no-verde'],
+ [73,93,'Escoger la consecuencia o explicación compatible con el mecanismo descrito.',
+ 'teoria-alcance crecimiento-proliferacion funcion-tejido evaluar-postulado virus-control frontera-agua energia-diferencial fracciones-energeticas causa-directa control-virus disociar-energia separar-funciones-limite controlar-generalizacion predecir-disociaciones disociacion-turgencia causalidad-control hospedero-contraste evidencia-linaje']
+];
+function formForBase(q,criteria,view){
+ assert.equal(criteria.B.oracle_status,'VERIFIED');
+ assert.equal(new Set(q.options).size,4);
+ assert(q.options.every(v=>String(v).trim()));
+ if(q.subtopic==='Proporciones')return inspectForm(q,criteria,view);
+ if(q.subtopic==='Operaciones'){
+   const r=forms.get(q.id);
+   assert.equal(r.content_hash,digest(q));
+   assert.equal(r.pf.source.sha256,guideHash);
+   assert(r.pf.comparison.trim()&&r.pc.procedure.trim());
+   return {...r.pf,demand:r.pc.procedure,play_checkout};
+ }
+ assert.equal(q.subtopic,'Célula');
+ const family=q.familyId.replace(/^cell-(study|exam)-/,'');
+ const matches=cellTasks.filter(t=>t[3].split(' ').includes(family));
+ assert.equal(matches.length,1,q.id);
+ const [[printed_page,example,demand]]=matches;
+ return {printed_page,example,demand,family,scope:'Analogía de selección única y demanda, sin equivalencia empírica.'};
+}
+function assessInteraction(h,context,form){
  const e=h.evidence[0];
  assert.equal(technical.coverage[e.series??'views'].views[e.id],e.view);
  e.technical={receiptHash,surfaceVersion,paths:4,physical:'COMPLEMENTARY_NOT_OBSERVED'};
  // The browser cannot supply the individual curricular context.
  if(context?.status!=='ASSESSED_SUFFICIENT'||!context.reason?.trim()||!context.evidence?.length)return;
+ assert(form.demand?.trim());
+ e.form={...form,guideHash};
+ if(form.status==='FORM_DEPTH_REVIEW'){
+   h.reason=form.comparison;
+   return;
+ }
  h.status='ASSESSED_SUFFICIENT';
  h.score=3;
  h.reason='Selección entre cuatro opciones, lectura accesible, foco, teclado, toque emulado, ampliación y recuperación en Chromium. '+context.reason;
@@ -472,8 +524,8 @@ function inspectCandidate(q,source,view){
    dependencies:preview.dependency_hashes.ui,revision:'e6a8b504050cfc3818e4a6a7b150a5ebf0d73f8d',
    role:q.bankRole??'estudio',interaction:'SINGLE_CHOICE',production:'NO_APLICA',
    physical:pendingAccess(q.bankRole??'estudio',q.id,digest(q),view)}]};
+ const form=source?formForBase(q,criteria,view):null;
  if(q.subtopic==='Proporciones'){
-  const form=inspectForm(q,criteria,view);
   assert.equal(form.id,q.id);
   assert.equal(form.content_hash,digest(q));
   assert.equal(form.view,view);
@@ -485,7 +537,7 @@ function inspectCandidate(q,source,view){
  }
  assert.equal(q.options.length,4);
  assert(['estudio','simulacro'].includes(q.bankRole??'estudio'));
- assessInteraction(criteria.H,criteria.D);
+ assessInteraction(criteria.H,criteria.D,form);
  const row={id:q.id,criteria,semantic_status:'REVIEW'};
  const result=decideNativeDossier(row);
  assert.equal(result.new_pass,0);
@@ -531,7 +583,7 @@ for(const topic of ['Proporciones','Operaciones','Célula']){
      if(topic==='Célula'&&role==='estudio')source=decisions.has(q.id)?undefined:prior.get(q.id)?.criteria;
      if(recoveredCell.has(q.id))source=recoveredCell.get(q.id);
      const key=inspectCandidate(q,source,browser.views[q.id]);
-     if(topic!=='Célula'||recoveredCell.size)assert.equal(key,'');
+     if(topic!=='Célula'||recoveredCell.size)assert.equal(key,forms.get(q.id)?.pf.status==='FORM_DEPTH_REVIEW'?'H':'');
      const state=key||'SUBMIT_NATIVE_ADJUDICATION';
      counts[state]=(counts[state]??0)+1;
    }
@@ -769,6 +821,35 @@ const distribution=previewDistribution(bank,current,CONTRACT);
 const otherFile=process.env.ADM92_PLAY_OTHER;
 assert(!otherFile||screen,'Full inventory requires C09 games and the reviewed Play checkout');
 const diversity=otherFile?reviewDiversity(current,screen,distribution,teacherRows,otherFile):null;
+// Reuse the private comparison only on this exact inventory. Never attach
+// the decision for a predecessor to a successor sharing the same local ID.
+const gBytes=readFileSync('qa/certification/adm92-private-g.json');
+assert.equal(sha(gBytes),'06034b0d31574f9281e2a638f89a5fc22b850ab64aa5b77c12f2db93bae61316');
+const gReceipt=JSON.parse(gBytes);
+for(const [file,hash] of Object.entries(gReceipt.sources))assert.equal(sha(readFileSync(file)),hash,file);
+assert.equal(digest([...ledgerBank.values()]),gReceipt.bank);
+assert.equal(digest(teacherRows),gReceipt.teacher);
+assert.equal(digest([...distribution].sort()),gReceipt.distribution);
+const gRows=unique(gReceipt.results);
+assert.equal(gRows.size,current.size);
+function reviewedG(id,q){
+ const row=gRows.get(id);
+ assert.equal(row.item,digest(q),id);
+ const scope=distribution.get(id);
+ assert.equal(row.scope,digest(scope));
+ assert.equal(scope.family,liveById.get(id).familyId);
+ assert.equal(scope.role,q.role);
+ assert.equal(scope.level,q.level);
+ for(const p of row.peers)assert(gRows.get(p.id).peers.some(other=>other.id===id));
+ return {status:'ASSESSED_SUFFICIENT',score:3,reason:row.kind+' · '+row.rationale,
+   evidence:[{...row,scope,extra:gReceipt.extra,review:gReceipt.review,play:gReceipt.play,
+   source_ref:'qa/certification/adm92-private-g.json',source_sha256:sha(gBytes),new_pass:0}]};
+}
+for(const [id,q] of current){
+ reviewedG(id,q);
+ assert.throws(()=>reviewedG(id,{...q,prompt:q.prompt+' ?'}));
+}
+if(diversity)assert.equal(digest([...diversity]),gReceipt.review);
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
 for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],['tray',1],['section',1],['aligned',22]]){
@@ -876,11 +957,16 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
       evidence:[{...criteria.G.evidence[0],scope,kind,extra,peers,source:digest(base),
         sameStimulus:stimulusKey(base)===stimulusKey(q),reuseId:true,new_pass:0}]};
   }
-  if(selected)assessInteraction(criteria.H,criteria.D);
+  if(selected){
+    if(!diversity)criteria.G=reviewedG(id,q);
+    if(q.subtopic==='Operaciones')assert.equal(forms.get(id).pf.status,'FORM_DEPTH_REVIEW');
+    assert(Number.isInteger(o.page)&&Number.isInteger(o.item));
+    assessInteraction(criteria.H,criteria.D,{printed_page:o.page,example:o.item,demand:o.reason});
+  }
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
-  assert.equal(verdict.decision,o.repair?'REPAIR':selected&&diversity?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA');
+  assert.equal(verdict.decision,o.repair?'REPAIR':selected?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert.equal(verdict.pending.includes('H'),!selected);
   for(const k of 'ABCDEFG')if(criteria[k]?.score===3){
@@ -925,9 +1011,9 @@ assert.equal(latest.length,41);
 assert(latest.every(x=>!x.pending.some(k=>'BCDE'.includes(k))));
 assert.equal(latest.filter(x=>!x.pending.includes('A')).length,41);
 assert.equal(latest.filter(x=>!x.pending.includes('F')).length,41);
-for(const r of latest)assert.deepEqual(r.pending,diversity?[]:['G']);
+for(const r of latest)assert.deepEqual(r.pending,[]);
 console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=41 BCDE=41 F=41 H=TECHNICAL new_pass=0',
- diversity?'G=41_LOCAL_REVIEW_ONLY':screen?'G=PARTIAL':'G=NOT_RUN');
+ diversity?'G=41_LOCAL_REVIEW_ONLY':'G=41_LOCAL_REPLAY_ONLY');
 for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B')||r.pending.includes('D')&&!r.pending.includes('E'))){
  const successors=privateDecisions.filter(r=>r.id===old.id&&r.selected&&r.hash!==old.hash);
  assert.equal(successors.length,1);

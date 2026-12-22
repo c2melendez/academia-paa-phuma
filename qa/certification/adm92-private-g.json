@@ -1,0 +1,691 @@
+{
+  "authority": "PRIVATE_LOCAL_G_REVIEW_ONLY",
+  "play": "d5a678ef840f79a65802cb3a6efd4b2200b0474a",
+  "paa_base": "6b8eb3496afed08aa34aba0ee9cfa9cd01c5e8ed",
+  "sources": {
+    "scripts/adm92-private-review.mjs": "77b23fe6c05161514816bb7de6fe8ad67a77cba02eebdb6cd08f38d3dda02ff0",
+    "scripts/adm-r140-bilateral-g.mjs": "7fe3e68b7884d7c97893e3629157ad5b87e84bcc1936b6a9bc05023adbd4796e",
+    "scripts/adm-operations-c09-current.mjs": "07b6fe41abd770d93eed5649672d66e627ad0b69dec631464dc66389f89d947f",
+    "qa/certification/adm92-c09.json": "13073d4840c3999ad7a575a7d5f52a98844835ff7aaa6e6e4b9ed3000253cb8e",
+    "qa/certification/native-dossier-gate.mjs": "b8d4fb01a8e1e699061cadf520a678009095402a587a76fb10d0ff046d4a0dc6",
+    "src/certification/identity.js": "3b590bce37850fdd4e5f317414653deaced476082dbb8c1cb4812365b88fd2b1",
+    "scripts/audit_adm92.py": "186d20b4eed321be5d9e5c4478e6121ff6d325909ec0f883fa57d33742830a95"
+  },
+  "bank": "90da9af9fa7fd45a0f923aad3e61a918c077c989a373a9fd68e274c702053184",
+  "teacher": "379d03251f9d84ae9a2ddc581b11f25c5f3469a0cf4e35bf4f0fe04e59ac4270",
+  "distribution": "2171a7b84710b75651c495f3bdc1ee6f36aa15ad649e121e0d630ca5a8e659d9",
+  "extra": {
+    "snapshot": "8a298e3f022dcf964def5b42eaaa27bc577317ea6d46873f93cc4531adce5ffe",
+    "local": "f1c130eb204b237df5aebdb089e7afb1aa28133943ebaa514e72a031bb1cc6df",
+    "compared": 40055
+  },
+  "review": "b1efb1e398d4aa95c047483b1658a0207c264d441ec35f6f519647fe826585e6",
+  "new_pass": 0,
+  "results": [
+    {
+      "id": "adm-estudio-celula-avanzado-012",
+      "item": "c2c6f2da89efddaebbae7d4ccdf9b6a54ab0e18e6e98c8e55c896b0680202c99",
+      "screen": "c05356c33dba471d52e3e0b1a9b238b523307cec4da84393144e4dfea6047756",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "d7c088fc7640163885ce3b279c40a0122da2238c0ab6042995c943efeb33a07b"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-022",
+      "item": "1cd3611f9771a4cff2a4c5f8a452742f54a9869c286770876717f4669abd00d0",
+      "screen": "9b7cd21ae640db2bb97d7351feb35f0ee17da8d7c8f600e0628570b85a796378",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "1687b0a38de3de6c701b6851a84462b185290c1fc808bec94a611fc01359c46a"
+    },
+    {
+      "id": "adm-estudio-celula-avanzado-032",
+      "item": "cbe9e37d47bca192225934c348bd5d5f896287ecac705d5d3e6a3ea49a2219ef",
+      "screen": "6d8e7324959cf0a8d9e940c0a743d329076e0c9a4462b9b31aa5ea3bd74171db",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "6415d8085b4e014aa4df625a7e098808d480bda140a27f97c6db93480c530b71"
+    },
+    {
+      "id": "adm-estudio-celula-basico-010",
+      "item": "91e405aeeac313d5e2e6d3459abeb37a18ffbc318833f7fb607f32747a5208b0",
+      "screen": "831320cce9ea15e38dcf5753974622c47f713e2ae08df8817e7d8fc6f6aa9b16",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "4307ba1d7b5b1cfe345dd0c192d5f7c54caade16b9780cc0d1633b2bcd4ccfa8"
+    },
+    {
+      "id": "adm-estudio-celula-basico-031",
+      "item": "a5332596caa06d0cca7220f0082e92551ba5baf9d0c94d80495643a020029cd6",
+      "screen": "6d0f1d55e9708158592c7a5d608bdca060ae684621c0ae77abc9651c76b92e00",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "e9700670da2e39276c6d6fb6ebbd71c4b9681e136ffb8d5f5a97a695d234a8fb"
+    },
+    {
+      "id": "adm-estudio-celula-basico-032",
+      "item": "0bb1f541a7ce86b8bc049bafd976c354531fdad7addd1c5cb2f5bb3ab96e77b7",
+      "screen": "cab3b513c003328657d6960d951f6d8e1d763dc69be3ea54388bb39107b42372",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "becb15aab2c475fae947d8dba6bc9d10aaa24478fa4d339fd21dceaa23f9488f"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-022",
+      "item": "db01263835f671b7096a2d319a6ade4638271f4318da7efbab666e51c361535b",
+      "screen": "631ad70f46d970af375b971dfc263ad4e7ac092c82617204160fd9f3cd0fc25e",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "22a3f7ecf4429b6dc41d8d7a571bbe70ad0cca41d86df83d8fabfd403dc40147"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-023",
+      "item": "c3548e837587e45c091f247fce369f15fcaa44e7dc576af7371a33a375a4c9fa",
+      "screen": "9896aef27b32fff5d81d22a530ba5de6998e3fc90518b47dce1c93b6ff4e6d87",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "e01ec4d77456389a1c6a7582d73f148053aa7262cc328c0dc68c74b9cb1ac9e5"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-028",
+      "item": "955cadbc66e6bdc159a9a963cb1922e6a5d6c3b949390cf81f082f9f207fa792",
+      "screen": "b3aa874674093d1dbb9f0cc07c65c06e57638b3f1b585ad5e899d6c755ecd782",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "fd4cc8e3f65e055a5655a18623cdf44016a005accdb780f9c5227c09ba819eeb"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-031",
+      "item": "2690df06d07e15bac04eddd9a44b1322f91c73c6b49f6f87103b361b291f7569",
+      "screen": "ca8e1db148c9adab9067d83171534da63d9fa7c5425aca1167c0dfc7459ced5c",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "a2896febbbf69fe09945de6dd4758b785399bd078f235def335ef6b5816ed992"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-032",
+      "item": "e9a60e524afacdb23bfa64c6cdc6e1a788157080cfb28ef68b4a557ad9fa1d7d",
+      "screen": "33c25b07635287ab401cc1d3812863098c847b4fad548158d9d594ed9540d209",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "bc377ece9f4901e5f20d719e67ea2fe82e0cc3163c2fc79d3d942aba0d60b4ec"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-042",
+      "item": "8a671ae32a5569654d4481ca2745f07cf4e81ddb5cfe6bca7d5837e063ce8c57",
+      "screen": "28668bf765a80a6f1924a707cfafda01b7b7aac9bc96b8cfc651cfe2b466d890",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "b2d326ad72148129cbd20f6f2af3afcd9203739d73d700ea8ea06d8bdaf3abbe"
+    },
+    {
+      "id": "adm-estudio-celula-intermedio-049",
+      "item": "bdddd8a6c22d0dd60a6cfc7a95dbcc1ba61241089c47616064aef68191f8d196",
+      "screen": "437ea37e5d9c32d478ca1c1dee1a41a15c09a8a2592be5c0575557b0859ea729",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.",
+      "peers": [],
+      "scope": "6d813257b4af4101324596973749baab859c60c269b9db06cea713ec30643da0"
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-05",
+      "item": "708bde4ce9f8729a1a94edd7ba51794125aa7017478a8e23a824737ded6259fe",
+      "screen": "aa2f6a71c12bfcf29e37c380ec69a0d0e00c998beded8c6ed496dae3ba9df01e",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "54ad4d5f32acf17d9d76d07ec4700dd2c96fe1cfa18c1eab502ee7c0e123bc0e"
+    },
+    {
+      "id": "adm-sim-exam-operaciones-avanzado-06",
+      "item": "427d1798a8afb751fcf4ca79b76506bc7695986bdaed21ffcfca48f62f856317",
+      "screen": "e78fec6529946f7a5ccbec38037bc3748330615162f4d7ec3d47e0ea80cc0e04",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "60cabc072d5d02458ad58484db06af6a87d9479d7424a0d2824b1e6b4c768c90"
+    },
+    {
+      "id": "adm-sim-exam-operaciones-basico-06",
+      "item": "f7c2b0158792690e196ebbf91252707a3b1fc7fd74315068f74ebe1b88a426ca",
+      "screen": "6a17c5baf77ea0219f7fb6717574bd6d1c065c7007e3f8287aabf6429b16ba9a",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "0bab4ce5cb3aa364e8b1fa54e54c1b7fd76cf6b82f731bd1e1e400d90aba2974"
+    },
+    {
+      "id": "adm-sim-exam-operaciones-intermedio-06",
+      "item": "c8cbc50f69af203894665b43d6de3133415feb0fe17a86ce4e40da8c7264308e",
+      "screen": "ebbbc1bb27efda8edd371ac3d8f8228ef74b1de83814d623cf896e21cddc8ad3",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "af8b0aeee6c586900e62ebe47c980ed0a458d570891e718092fae7bbc8ea23e1"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-001",
+      "item": "4b2dc893a492d50ae1eb4dfa0955a1047735dfc7fdbf50c8f023cc6d86ce15c9",
+      "screen": "0ed6604f85c2154af8437c0d2d1ff4e8b9f1a049cbc95a0b90f80febf34540ee",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "7f7b050d269b6b2e655c3e5a18cb646a9f41800d7a7446225bd1da81759424ae"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-002",
+      "item": "827772d08e2cbc43a3a0121d37cd760fb70c88f2b906d92424821df5a9411277",
+      "screen": "b21998a7469b69c6ff043135491c6cacac0b314de96d28a14f7a6bcec30ecc22",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "ad45c68191f4ced1922271ae56f9f74ad1f8dbdd3d726e6fc4ac47946a6833c9"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-003",
+      "item": "1f765736f090598c38d4d788b1807339c5dc48d030f091f627293642f31201f6",
+      "screen": "4ee3ed46615605b6a4303e84ae79036fe8a228c2d7afc36ef9265abd9d7fac65",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "17188469f297cc58ca0a3a59502bb32315c1b5ce85b504770e82c50a65df66ab"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-004",
+      "item": "f45e7d2a64d0f46ef5b528a1e57e21833fc776b4d5b051e27845f763631315cf",
+      "screen": "cc0a05dc2dc3a12790a1c1adde0c6eb477661a56a0777c84e159e6263f35dba2",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "9b6c34e46faac8638438f52b071d30cc4199bbdf8fdd421b2ee01308083a232f"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-005",
+      "item": "ef4f4421411c719151b610711696b9ca9515caef7b4e6732de4aa47fc78b9d63",
+      "screen": "ef5986a3bc829bf6ab6eb8b6727a303bdaf5ba5ad5da764484907c87ddf08865",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "d31331e85248bb92d77c94fef58629e959036eed5236b28a3982a8ddef2a4a4f"
+    },
+    {
+      "id": "adm-simulacro-celula-avanzado-006",
+      "item": "efdc9761148f90bff0f3098adfb6e8c561b51a26da9fd20e0b8fe7b41812fdfa",
+      "screen": "aa92d41b37d47b42012f51a8025a8a745a327a440fe319d2cc77a21bab0e6ff9",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "9208eb760f39eb22f7cbfed3d60c6e7f8a26e4b0e3431d2e92d8a1c148329f50"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-002",
+      "item": "a5c7e3840ac4f2aa8606f4fb0fa70e33991c052682630816637a8606e70f9b8b",
+      "screen": "b8ecdb35c58531285c6eb74975614f07c6a01717bad2f963ab24531c2eab06dc",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "170e838656c99446c2333b202c9ae9e9efee681ac908b4fd230bbfed24a729e2"
+    },
+    {
+      "id": "adm-simulacro-celula-basico-004",
+      "item": "f624700caecb889a30ca32167625b8481b58f2144bd14e2a9d935d6753d09289",
+      "screen": "5762ff62d478134ca8fcea2bbb4ed0e99fd94d5b71a40b93f03b1d722cf06427",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "8129866162da69a6decefc35be7bde78ed26ac592fbce25a29758a89ddc26d5b"
+    },
+    {
+      "id": "adm-simulacro-celula-intermedio-001",
+      "item": "9500b561a9865b878c5f76cf695605558e65fbada9e5d11a3ddf9a75154728bd",
+      "screen": "8bc5747cbd16ad38376de0269341dae45a4ef5db976af72c9c89df6251aa27b2",
+      "compared": 3096,
+      "kind": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "rationale": "La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.",
+      "peers": [],
+      "scope": "75f252a5db6892a44e5f397e877253cf3292ff9b73ccc7ece7b89e1b6ec6ebd4"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-1",
+      "item": "ade741010051afbc3c997a75be4983e4a382d9f7cd95830683479a028cba156c",
+      "screen": "33a4dbd1206661ff92d522065e6fe840afa2d2cb17cda7e5405d6a4fff7840ce",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-2",
+          "hash": "fd7f1839be59802167636779be3d1d641571b47f9ebd0d0693d27cc550b3c858"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-3",
+          "hash": "be58c573354c784fedaeeee72160dec1fe61f482fd8a964b7bc7966d576f44c4"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-4",
+          "hash": "dbc0937c59e531140f03d37ad4c1604a68ed894f53daa7bd0c5fa6f68877761a"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-5",
+          "hash": "a231ede54715fe2a08e501222495b28362fc3185e7732391351c15a3f21a264d"
+        }
+      ],
+      "scope": "39a91a045b03b401a719188f34770b51622b381c12cd50eb7e86732a53b7f438"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-2",
+      "item": "9fd628feea6f896c82878252d20ecd6071299d4b025e375513443e948abf731d",
+      "screen": "0c893f2870d732d0d1f0a2b44f5760f6bc8d7a695fb6e601b4d3db9ff24bbf3e",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-1",
+          "hash": "58ce684ad1801387280f18f93d18a3f406bb2573103e461cd7d657c76053e3b3"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-3",
+          "hash": "32793c84f012d84332bda4a994875f9f3f32860c449f4adfa51c53201b81709d"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-4",
+          "hash": "2280f963b42539840314787d41c8ceff88359ecb39e49e19ed2b9e68ea4aad52"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-5",
+          "hash": "b793207abf90b5c9ae54b4ea4ef1743c785761a23905924ba64796f3ca47eaea"
+        }
+      ],
+      "scope": "e7e194833c2712cd62ea36e0a9597aca006193e8f2a8a5ddb03899411988bd47"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-3",
+      "item": "0b86688a1c51c152f2e367465dc2e322dbd4dd022e5243b9897d2e9508dcb2c5",
+      "screen": "7e53191dea3014c73269da4c6fb5899abe5d12236ebca04f92151366a4a62517",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-1",
+          "hash": "80a4f31c4db6b48cf39777a5f41823b33f36876d48de993a4640a5e0ba9acb5a"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-2",
+          "hash": "1e6346d068efa8a71c0c4aebea2015e579795af68b3b06374e1f587cc463a7b6"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-4",
+          "hash": "c4bc0f9b3a546f3abf12011c6370b5d41ae7b710925b0e8ced4b42d12192ec48"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-5",
+          "hash": "f9393123d4fea2013a6504437b092050dc141877d8d0e6fffeb58f8f9a973052"
+        }
+      ],
+      "scope": "c5588d83ed6c6dedc48212b08c58993a34ac19946e8f48b639e93e7572675f39"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-4",
+      "item": "ace8ec1e057414f3cd4ce4936956815f759988696657cba51e19bc303bdd3990",
+      "screen": "b5e12c6b18ea8aeb894612b75bd56a588465584392a9a45dfca2885b7ad73492",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-1",
+          "hash": "b7f8fe4a007384b9443da79efb075daec84a107cdffefd7b9ffb13c7c4e4a649"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-2",
+          "hash": "d0225457aa38831165b75c3cf532dbba35da41c8bf309b32a9e3d3cab715028f"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-3",
+          "hash": "ee2011d4ebb26a6bd337333c3ceee523473c3c8b191e0c707702609afa8b0a1b"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-5",
+          "hash": "9d484bd02d1d9ecd593ca00cbd99190c2abbb27c965c8123aaa5e61cb1df2caa"
+        }
+      ],
+      "scope": "84f9255675ff2a5ce498a053b2bdd16d7ae2b3ae4d56e09024f734d8c1b42389"
+    },
+    {
+      "id": "adm-study-op-c09-avanzado-op-03-5",
+      "item": "0077329093f34ebafb877dacc6291bb6fa7f9588bdf55ae250118f9d17bdda6f",
+      "screen": "4b435d6f93422c4d76fba56f25e1be17beb0060cbed4691bf4fe444e06391cd3",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-1",
+          "hash": "148d7eb7c8fcdafee3961dd9bb5eeffad0fe52f9c2c1dc210a30cf18016d775b"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-2",
+          "hash": "374d2a4eaed8cf53aab0b3c3c9026eaa1e4f0464ecffbc2b70234e0cbc863d62"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-3",
+          "hash": "735c7870f44d8bb93366e78cb6fdf59bb4ee4c890424d3f3d15df4e11a9ef1fe"
+        },
+        {
+          "id": "adm-study-op-c09-avanzado-op-03-4",
+          "hash": "07bcf0016b4d0d048035f1a5e7c0d84253695bbc1a73ea90fcd87d2a15aef324"
+        }
+      ],
+      "scope": "e54723aaf06fa2dd24bb045b9032eba007e30e05fbdb6981d5567dee564cf081"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-1",
+      "item": "3052305f55d2231718c2a32ebca12aecc5e08d58b970771da4332d6eb75b8144",
+      "screen": "524dfd219174a28922c255a7844cfa918b8160cf12fa2dfa149cec0a235c3ae5",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-basico-op-03-2",
+          "hash": "902950641b8e2032f9abffe2996852d93ae430359231aa5987d37f6b0ef54f16"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-3",
+          "hash": "0a804e4ad7b879795c846ddaf89205bc375147ccfce0907ae92debf769437414"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-4",
+          "hash": "66727e19cd169ae8bdfd71623e935e699a78ee9ba2c0fd6cff32ef7d6340c432"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-5",
+          "hash": "d797293aecb0a82e8c352054ce577557a8e7cff21faff77b3f1d1971662c5705"
+        }
+      ],
+      "scope": "b004c6bd955651ceb760df8e871ea522ae13e18ab0710afc813ce44bab409937"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-2",
+      "item": "32872981f1af961d1af96fd0e0aabd0cc91dac85b776c648599a371b2c1ad4f7",
+      "screen": "8f112c74ea09a746725b8a83ca3524ff584a90666184bd72c6e2e1d975566da0",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-basico-op-03-1",
+          "hash": "39854083d2f2ff60b867a6fe180bcfbf73b97fd3691ded3355d3f1698c6f9e85"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-3",
+          "hash": "b22ab4e8f0ad9517d6423bf03f1a5193dd90eb183720dcaf2e1612fbc9ce6601"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-4",
+          "hash": "8549689b6fa3ebac81a4f1f7619d1d2998b057fa43c3038e47af621fd79e55dd"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-5",
+          "hash": "fc8bd2fc6117dfc1565b897f0e04eef51b88767d2fc4dd111b743e49cb1a86a9"
+        }
+      ],
+      "scope": "6819f85b4af9df8471903c07ca0b32f28d2169afe802bdc0c8a795789cc0a456"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-3",
+      "item": "9c201fce28cc9af6c2c3e31b3d3c06cb5662bd7182b5f570a0343cb1b11c0dfb",
+      "screen": "ab66a1c238a395ec55c97945427fe85d20e114e6c086e21162ac91a0503ab987",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-basico-op-03-1",
+          "hash": "0d3317051fc5fd34af7de4e5dd7ae7ede89754f62c7c834dcf6692826121870d"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-2",
+          "hash": "4a2085e27077cd600b0bc099e3932246532120e582c44f50feae1715fe72fb93"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-4",
+          "hash": "8667fc914d29eb64b7c1639a0b9808f9c5b7482f0efdcd2eab6677eaa564ee4f"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-5",
+          "hash": "f0c45a33559df2107b8de5f92bfed94e7cc3b77ca7abb26468e60e54125f9731"
+        }
+      ],
+      "scope": "dcfe71bb9c8295aa75df64c8cb8eba9b15b82c148198e9d860db33885c78739e"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-4",
+      "item": "06bdc2e4b1bea3fe471b051fd085480592447f9ff82159bf23656335396e1a9a",
+      "screen": "fa74b7e0c7027fdf1165b8cd824e1e6125ea7bc1036ea7ef00d2d7dd6c790e5d",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-basico-op-03-1",
+          "hash": "06399c495d77b17ef184e12d64627224007dedb60401bfde95c6df605caf7a3d"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-2",
+          "hash": "8958354ae91e50ae9adfd547278edd987d8577899476634aa1aecbd27411869d"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-3",
+          "hash": "65a5a5d7c3fc75dd329ea3523427c8a28a00e81e17047a724cdb1fa709295f71"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-5",
+          "hash": "95143886820f27da77ee5473037e87675d676043921fe870721c8beb43afe0c2"
+        }
+      ],
+      "scope": "efc13ac6b0caa798c4fd0c5bc2c7672ccd2255f2cc3a8e9b84112d3a7a799d03"
+    },
+    {
+      "id": "adm-study-op-c09-basico-op-03-5",
+      "item": "699d0f43caab668abfa41a0c5e274330432eae1cb0935ee00594070a984b29e9",
+      "screen": "7cbd51643d62700537ab9d7717b9430d57f998657d6eb045f308466e2383e820",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-basico-op-03-1",
+          "hash": "7dae5c3909f400b5e3e548c8ce5b8e1af005bb42dcde6d85c2d812761d2c5a33"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-2",
+          "hash": "c6d733e6c25fb8ef1585420a5e8221008a81e68b9c3aa4250c2b2b324f5e6979"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-3",
+          "hash": "32a4aad9d2414e243f639968feef7b65664b9b7f9ab528467aee93aea30d6273"
+        },
+        {
+          "id": "adm-study-op-c09-basico-op-03-4",
+          "hash": "750c15e050109d20c64fee104ee889da25c4193291e486272c2abc283f5acfaf"
+        }
+      ],
+      "scope": "33037affbd3c73748c4ba3209eab4a9506f231bf0578eb64613fe13a2b51ca82"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-1",
+      "item": "6d9f032a8d24b85f9d331c2f8ed08668f53b5631ff03ed1e3974040d529a4f76",
+      "screen": "8bf6b41d3cd3f8d40b7a2612c69ef3698dec1fc422b8c7b1762ef19e8de4d467",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-2",
+          "hash": "ee8ead6485798e5de6ace41dc8075b251366ff590506c493cf69ad229132f3a2"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-3",
+          "hash": "934f60330618f6f49c816db101911875e35dd3c24001f9b21a5997af97863ee6"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-4",
+          "hash": "3fc03dae0ab8a31ff7e0a1f074f7677d03ab17a436a498951d23c3a10397ee3c"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-5",
+          "hash": "761e9043f5b16fe88c41564ea7c2d68b38aaeb0c3db1b4f18774d5e631053c0b"
+        }
+      ],
+      "scope": "8e30a96046fd4720ac6558c162877b80890dfa19b31efc21ca9cfc4d733876ea"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-2",
+      "item": "cf0ad2a380818ad91fdf14187dee62e109d790695e50f7cb727eca448d8a0da5",
+      "screen": "4aaa81214ff2022d98f0448754115073319c8f67550f57a96aa521def62be55f",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-1",
+          "hash": "5eb650178bb696e8a43995c0ff3170500cf495b2f27d366fe12d4fae581bea24"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-3",
+          "hash": "183766578baa4e8a8db317fd49abfd6e430fd1f0c0f6ce835362a3646475a618"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-4",
+          "hash": "d10ccc3233bcdda8566654b6b2ebb1b217e4252acbda52d0190dd8f918cef631"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-5",
+          "hash": "88e8e6c0156a281275c5162881b609a2f5e3f3c926bbb57433c941d1cdad8d9b"
+        }
+      ],
+      "scope": "2b21deaceff7fdab3024dd241a6825e249ff9ab1d9cb49803f23d57a3bf8c46c"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-3",
+      "item": "dcdb71485f1b32ffac2e28b30a6373fa8c1da4dd5007bf4993f143e506149878",
+      "screen": "52ec21a06e3378cc62831f1fb77c1b19a35360373d7edbbabbc14cc27fe3f88d",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-1",
+          "hash": "018f203b9f5902c388fc2b65b0cc9e71e68acb8dc3188d2293116fc2dbc8728b"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-2",
+          "hash": "8483df308198ea0453c0c4fc696a1f32ff9c64b4c4f437ecc46e36863e396e99"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-4",
+          "hash": "150a4d452ba59b5c67cf156bd3e4ab51ab3ed44f3889a405b7b77383806ace58"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-5",
+          "hash": "1789efba5557a154f86dcd820b56c63b75325dda68437e94332f97de5f50ebd1"
+        }
+      ],
+      "scope": "e4b9d4feafe3c8f7bd86418b6d285061c0eeef67541f0878f68b468985ee5559"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-4",
+      "item": "cdb420018457c0413fd666aa56cc6a167ba10606806ca5fba01f1dc8df44849d",
+      "screen": "6492dced5e1a8d253e85853aeff70da865c87f86b6f0701f893c925ba88706bd",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-1",
+          "hash": "fa27568fc6c426303006b0ef1b10b8215efd8f89d326769c808f4a3227ecf963"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-2",
+          "hash": "46868e862541bc47a04d5dd202d488e0abdf38c6ee59a7791583b685bfc836ea"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-3",
+          "hash": "5708736d754a6b2a2665ff93eea88633f3354611201831174b2f7959de5f5028"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-5",
+          "hash": "4ec0ca3490044fd0937044f4172697ad7eeef9b26f00703117e12659f0842706"
+        }
+      ],
+      "scope": "e76acd5fe08a10cb576b02afd1f822994cc05f3cbf1f07744c881bb4cb081965"
+    },
+    {
+      "id": "adm-study-op-c09-intermedio-op-03-5",
+      "item": "db0c6d865f8734b5fb1b9e32c645be39ebdd904230f0102b70b40fe07193520d",
+      "screen": "3bf26a8dd766a959e2663260369675c10f8bf46b1d33454d73747aa2a7220116",
+      "compared": 3096,
+      "kind": "CONSOLIDACION_PARAMETRICA",
+      "rationale": "La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.",
+      "peers": [
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-1",
+          "hash": "0976e5f6c1870dfe566ee52f948f2591ac9439854909063f6b52520ec5b5e634"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-2",
+          "hash": "f542e2df4f7896ed0b132662117a54eda757429f6b8418aa5fe943c2b8c1d6ef"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-3",
+          "hash": "c2efba24b9fcacc90f80cec496cece286d9e034379b3e72381e307a67d3dd1fc"
+        },
+        {
+          "id": "adm-study-op-c09-intermedio-op-03-4",
+          "hash": "b8f41f89d534318f70057620c5ef6f556c967a7a60490e68bf471c12db0b174b"
+        }
+      ],
+      "scope": "0e89a924e9637271e03e3527cf6993612c2b3b3e4dc48619d44d834d3a6c7782"
+    }
+  ]
+}
