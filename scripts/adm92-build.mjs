@@ -28,5 +28,14 @@ export function amsSurface(source) {
   assert(terms.some(t=>t.raw==='(11 − 5)' && t.math));
   for(const s of ['hora 12:30','fecha 7/11','2026/12/22','x/12/34','√2/3','12.5/4/2','ADN','ATP','3 cm'])
     assert.deepEqual(notation(s),[{raw:s}]);
-  return source.slice(0,start)+body+'\n'+source.slice(end);
+  // overflow-x:auto also makes the vertical axis scrollable. Chrome
+  // counts MathML ink outside the line box, adding arrows beside fractions.
+  // Keep the breakpoints from lines() and let ascenders/descenders paint.
+  const surface=source.slice(end);
+  const scroll='overflow-x:auto;padding-block:0.1em';
+  assert.equal(surface.split(scroll).length,2);
+  const inline=surface.replace(scroll,'overflow:visible;padding-block:0.3em')
+    .replace('Scrollable MathML','Decorative MathML');
+  assert(!inline.includes('overflow-x:auto'));
+  return source.slice(0,start)+body+'\n'+inline;
 }
