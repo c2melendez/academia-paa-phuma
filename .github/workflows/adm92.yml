@@ -9,6 +9,7 @@ on:
       - 'src/**'
 permissions:
   contents: read
+  actions: read
 env:
   RELEASE_SHA: ${{ github.event.pull_request.head.sha }}
 jobs:
@@ -63,6 +64,29 @@ jobs:
             /qa/certification/rdg/continuity-v242.json
       - name: Cotejar los tres recibos y los nueve índices con Play
         run: node --input-type=module -e "import {verifyPlay} from './scripts/adm92-c09.mjs'; verifyPlay('play-adm92')"
+      - name: Recuperar evidencia nativa de Célula mientras esté disponible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/cell-c09"
+          api="repos/$GITHUB_REPOSITORY/actions/artifacts/16711894549"
+          status=$(gh api "$api" --jq '.expired' 2>"$file.err") || {
+            if grep -Eq 'HTTP (404|410)' "$file.err"; then
+              echo "::warning::Sin archivo histórico de Célula. Conservar los criterios sin expediente en REVIEW."
+              exit 0
+            fi
+            exit 1
+          }
+          if [[ "$status" == true ]]; then
+            echo "::warning::Evidencia caducada. No reutilizar puntuaciones aisladas."
+            exit 0
+          fi
+          gh api "$api/zip" > "$file.zip"
+          echo "43a98663326c5e33bfc481f22de35f23f838debbd750d57ebcd1f03e4bbbd8b8  $file.zip" | sha256sum -c -
+          unzip -p "$file.zip" adm-cell-ce03-g.json > "$file.json"
+          echo "ADM92_CELL_REPORT=$file.json" >> "$GITHUB_ENV"
       - name: Verificar acceso docente directo e inspección por ID en Chromium
         shell: bash
         run: |
