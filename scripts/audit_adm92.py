@@ -177,13 +177,14 @@ def inspect_options(page, count, check_input=None):
         # Capture before persistence. Each option must receive its own three events.
         options.first.evaluate("""el => {
             window.inputEvents = [];
+            window.observeOnly = new AbortController();
             const panel = el.closest('.question-panel');
             const buttons = [...panel.querySelectorAll('.option')];
             panel.addEventListener('click', e => {
                 e.stopPropagation();
                 e.preventDefault();
                 window.inputEvents.push(buttons.indexOf(e.target.closest('.option')));
-            }, true);
+            }, {capture:true,signal:window.observeOnly.signal});
         }""")
         options.first.focus()
         for i in range(4):
@@ -199,6 +200,19 @@ def inspect_options(page, count, check_input=None):
         for i in (2, 1, 0):
             page.keyboard.press('Shift+Tab')
             assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Reverse Tab stop'
+        # Release the interceptor and drive the delegated production handler.
+        page.evaluate('window.observeOnly.abort()')
+        sim = options.first.get_attribute('data-action') == 'exam-answer'
+        if len(visited) % 3 == 0:
+            options.first.tap()
+        else:
+            page.keyboard.press('Enter' if len(visited) % 3 == 1 else 'Space')
+        if sim:
+            assert options.first.evaluate("e=>e===document.activeElement && e.getAttribute('aria-pressed')==='true'")
+            page.keyboard.press('Tab')
+            assert options.nth(1).evaluate('e=>e===document.activeElement')
+            page.keyboard.press('Space')
+    print('ADM92_H_HANDLER', count, 'versions, focus and persisted choice verified, emulation only')
     recovery = page.evaluate('window.admRecovery')
     assert recovery['versions'] == count
     assert 0 <= recovery['textOnly'] <= recovery['withNotation'] <= count
