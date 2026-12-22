@@ -197,3 +197,11 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.ok(source.includes('"d3ecc7b44be70f3b071b63c7da6fe7be56fbd866e351f3e0fa548889fd6fb4d6"'));
  assert.ok(source.includes('"78d862f529c7041aae9bba0ce4b458dc2199894513257355e99784fe26aff625"'));
 });
+
+test('Pages §9.2 rechaza un artefacto de interfaz o inventario ajeno a la revisión',async()=>{
+ const {reviewedSurface,proportionsIndex}=await import('../scripts/adm92-pages.mjs');
+ assert.throws(()=>reviewedSurface('function shell(content){}'));
+ assert.throws(()=>proportionsIndex([]));
+ const workflow=readFileSync(new URL('../.github/workflows/pages-docente.yml',import.meta.url),'utf8');
+ assert.match(workflow,/^name: Revisión docente - GitHub Pages$/m);
+});

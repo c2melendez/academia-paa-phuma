@@ -39,5 +39,9 @@ export async function publishExam(root){
  const built=await import(pathToFileURL(file).href+'?after-proportions');
  assert.equal(digest(built.EXCLUSIVE_BANK),digest(bank));
  assert.equal(digest(built.EXCLUSIVE_ADMISSIONS),digest(admissions));
+ if(process.env.GITHUB_WORKFLOW==='Revisión docente - GitHub Pages'){
+  const {publishPresentation}=await import('./adm92-pages.mjs');
+  publishPresentation(root,[...PROPORTIONS_STUDY,...bank],bundle.checkout);
+ }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
