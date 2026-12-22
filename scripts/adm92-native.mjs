@@ -989,6 +989,13 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
     stripped.criteria[k].evidence=[];
     assert(decideNativeDossier(stripped).pending.includes(k));
   }
+  if(selected){
+    assert.equal(verdict.decision,'SUBMIT_NATIVE_ADJUDICATION');
+    const scores=Object.fromEntries(Array.from('ABCDEFGH',k=>[k,criteria[k].score]));
+    console.log('ADM92_VERSION_EVIDENCE',JSON.stringify({id,hash,view,series,scores,
+      dossier:digest(criteria),oracle:criteria.B.oracle_status,base:digest(base),reviewed:digest(q),
+      technical:receiptHash,decision:verdict.decision}));
+  }
   privateDecisions.push({id,hash,view,series,selected,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
 }
