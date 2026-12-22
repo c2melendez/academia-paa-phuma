@@ -157,7 +157,7 @@ window.auditCandidate=async function*(candidate=true,variants=null,magnified=fal
    if(candidate&&!magnified){
      // Only this disposable browser context exercises the actual application.
      // Never finish or generate an exam. Restore storage between versions.
-     const old={state,page,study,exam,stored:localStorage.getItem(KEY)};
+     const old={state,page,study,exam,studyPresentedAt,reportTarget,examReview,stored:localStorage.getItem(KEY)};
      state=empty();
      page=sim?'exam':'study';
      if(sim)exam={...exam,answers:{},elapsedByQuestion:{},activeSince:null};
@@ -180,8 +180,39 @@ window.auditCandidate=async function*(candidate=true,variants=null,magnified=fal
          test(document.activeElement?.id==='study-feedback'&&document.activeElement.textContent.includes(q.explanation),'feedback focus');
          test([...APP.querySelectorAll('.question-panel .option')].every(b=>b.disabled),'duplicate response');
        }
+       // Navigate through the actual delegated handler. The other mode must
+       // show only its setup, without a previous exercise or its answer.
+       const navigate=action=>{
+         const control=APP.querySelector('.nav [data-action="'+action+'"]');
+         control.focus();
+         control.click();
+         test(page===action&&document.activeElement===APP.querySelector('.nav .active')&&
+           document.activeElement?.dataset.action===action,'mode focus');
+       };
+       const priorText=APP.querySelector('.question-panel').textContent;
+       const deadline=exam?.endsAt;
+       if(sim)study={...study,q:null,selected:null};
+       else exam=null;
+       navigate(sim?'study':'exam');
+       test(!APP.querySelector('.question-panel,.feedback')&&!APP.textContent.includes(q.prompt),'mode leak');
+       navigate(sim?'exam':'study');
+       const panel=APP.querySelector('.question-panel');
+       test(panel.textContent===priorText,'mode return');
+       const persisted=JSON.parse(localStorage.getItem(KEY));
+       if(sim){
+         const selected=panel.querySelectorAll('.option[aria-pressed="true"]');
+         test(selected.length===1&&selected[0].dataset.choice==='1'&&persisted.draft.answers[q.id]===1&&
+           persisted.draft.answersCount===1&&persisted.draft.endsAt===deadline&&exam.endsAt===deadline,'lost exam choice');
+         test(!persisted.exams.length&&!Object.keys(persisted.itemMetrics).length&&
+           !panel.querySelector('.feedback,.correct,.incorrect,.tick,[data-correct]'),'early score on return');
+       }else{
+         test(persisted.studyAnswered===1&&persisted.itemMetrics[q.id].attempts===1&&study.selected===0&&
+           !panel.querySelector('.option:enabled')&&document.getElementById('study-feedback')?.textContent.includes(q.explanation),
+           'study feedback on return');
+       }
      }finally{
        clearInterval(timer);timer=null;
+       studyPresentedAt=old.studyPresentedAt;reportTarget=old.reportTarget;examReview=old.examReview;
        state=old.state;page=old.page;study=old.study;exam=old.exam;
        if(old.stored===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,old.stored);
        shell(sim?examInProgress():studySession());

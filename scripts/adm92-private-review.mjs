@@ -1,0 +1,105 @@
+// Evidence for one successor per local ID. Never alter or activate a selector.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {compareFields} from './adm-operations-c09-current.mjs';
+import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
+import {digest} from '../qa/certification/incremental-index.mjs';
+
+const reviews=new Map([
+ ['estudio-basico-010',['CE-01','CE-R2-APP-1','Distinguir directamente el organismo unicelular de sus partes y de niveles pluricelulares.']],
+ ['estudio-basico-031',['CE-03','CE-A4','Asociar la captación de energía luminosa con su organelo.']],
+ ['estudio-basico-032',['CE-03','CE-R2-APP-5','Identificar el compartimento de la respiración aerobia entre cuatro organelos.']],
+ ['estudio-intermedio-022',['CE-03','CE-R2-APP-4','Situar el compartimento inicial antes de la clasificación y de la entrega.','La opción de entrada repite el compartimento inicial sin exigir reconstruir la secuencia.']],
+ ['estudio-intermedio-023',['CE-03','CE-R2-APP-4','Separar la asignación de destino del desplazamiento y la entrega correctos.']],
+ ['estudio-intermedio-028',['CE-03','CE-R2-APP-6','Inferir la entrada de agua a partir de la recuperación de presión, controlando la pared.']],
+ ['estudio-intermedio-031',['CE-03','CE-R2-APP-5','Combinar morfología de crestas y dependencia del oxígeno para identificar la vía.']],
+ ['estudio-intermedio-032',['CE-03','CE-A4','Relacionar el trazador en azúcares y el desprendimiento de oxígeno con un proceso.']],
+ ['estudio-intermedio-042',['CE-04','CE-R2-APP-7','Reconocer la estructura por sus crestas y limitar la conclusión al rasgo compartido.']],
+ ['estudio-intermedio-049',['CE-03','CE-R2-APP-3','Comparar dos flujos y la recuperación tras retirar el tratamiento.']],
+ ['estudio-avanzado-012',['CE-02','CE-R2-EVIDENCE','Clasificar una población con evidencia positiva y suspender la otra por un control fallido.']],
+ ['estudio-avanzado-022',['CE-03','CE-R2-APP-4','Ordenar fallos posibles de la vía secretora y descartar un defecto de síntesis mediante controles.']],
+ ['estudio-avanzado-032',['CE-03','CE-R2-APP-6','Aislar el efecto mecánico de la celulosa manteniendo turgencia y transporte constantes.']],
+ ['simulacro-basico-002',['CE-01','CE-R2-APP-1','Identificar una confusión directa entre órgano y unidad celular.']],
+ ['simulacro-basico-004',['CE-03','CE-R2-APP-4','Reconocer la función de clasificación después del procesamiento.']],
+ ['simulacro-intermedio-001',['CE-01','CE-R2-LINAGE','Separar evidencia estructural simultánea de la evidencia temporal de procedencia.']],
+ ['simulacro-avanzado-001',['CE-01','CE-A1','Distinguir dependencia de la maquinaria celular y pérdida de viabilidad mediante un control.']],
+ ['simulacro-avanzado-002',['CE-02','CE-R2-EVIDENCE','Evaluar la tinción y sus límites de resolución antes de inferir organización nuclear.']],
+ ['simulacro-avanzado-003',['CE-03','CE-R2-APP-4','Contrastar los destinos de dos proteínas, el control y la cantidad desviada para localizar el fallo.']],
+ ['simulacro-avanzado-004',['CE-03','CE-R2-APP-5','Reconstruir los totales de ATP e identificar el aporte que varía sin generalizar a la fijación de carbono.']],
+ ['simulacro-avanzado-005',['CE-04','CE-R2-APP-6','Predecir por separado dos recuperaciones controlando la integridad de la pared.']],
+ ['simulacro-avanzado-006',['CE-04','CE-A4','Distinguir una función compartida de otra dependiente de luz y tejido.']]
+]);
+
+export function cellDemand(q,spec){
+ const prefix='adm-'+q.role+'-celula-'+q.level+'-';
+ assert(q.id.startsWith(prefix));
+ const [objective,lesson,reason,hold]=reviews.get(q.role+'-'+q.level+'-'+q.id.slice(prefix.length));
+ assert.equal(q.objective,objective);
+ const linked=Object.entries(spec.objectives).filter(([,v])=>v.lessons.includes(lesson));
+ assert.equal(linked.length,1);
+ const route=spec.objectives[objective];
+ assert(route.transfer_positions.length);
+ // Plant support and turgor also occur in the comparison chapter.
+ if(linked[0][0]!==objective)assert(objective==='CE-03'&&['CE-A4','CE-R2-APP-6'].includes(lesson));
+ assert.equal(spec.plan_sha256,'19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97');
+ const alignment=objective==='CE-04'&&q.role==='simulacro'?
+  'Se comparan tejidos o células vegetales. Falta distinguir las células animales de las vegetales.':null;
+ return {objective,source:"PHUMA-UNAH-2026",physicalPage:8,lesson,lessonObjective:linked[0][0],transfer:route.transfer_positions,
+   plan:spec.plan_sha256,reason,hold,alignment};
+}
+
+// Optional paired replay on a trusted local export. From the reviewed Play
+// checkout run node --import ./scripts/ts-resolve.mjs scripts/adm92-c09.mjs
+// <private games file> <private index file>. Set ADM92_PLAY_GAMES to the first
+// file and ADM92_PLAY_ROOT to that checkout for the PAA browser audit.
+export function privateSignals(current,bank,topics,root,file){
+ assert.equal(new Set(current.map(q=>q.id)).size,41);
+ assert.equal(new Set(bank.map(q=>q.id)).size,bank.length);
+ const games=JSON.parse(readFileSync(file));
+ assert.equal(digest(games),'0129a66193eccf7ca1311295d75fbb3a92eb87c8bcdd86b29e6b947142496a25');
+ const project=(q,kind,extra=[])=>({id:q.id,kind,hash:digest(q),
+   fields:[q.prompt,q.passage,...extra].filter(Boolean).map(fingerprintVisible)});
+ const peers=games.map(([,q])=>project(q,'play',(q.mode==='clasificar'?q.assertions.map(x=>x.text):
+   q.mode==='construir'?q.steps.map(x=>x.label):[]).map(s=>q.prompt+' | '+s)));
+ for(const [topic,spec] of Object.entries(topics)){
+   const bytes=readFileSync(join(root,spec.plan));
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),spec.plan_sha256);
+   const r=JSON.parse(bytes).route_specs[0];
+   for(const q of r.activities)peers.push(project(q,'lesson'));
+   for(const [i,q] of r.transfer_tasks.entries())peers.push(project({...q,id:topic+'-t-'+i},'transfer'));
+   for(const [i,prompt] of r.worked_examples.entries())peers.push(project({prompt,id:topic+'-e-'+i},'example'));
+ }
+ peers.push(...bank.map(q=>project(q,'paa')));
+ assert.equal(peers.length,3057);
+ const targets=current.map(q=>project(q,'private'));
+ assert.equal(new Set(targets.map(x=>x.id)).size,41);
+ const evidence=new Map(),pairs=new Set();
+ const snapshot=digest(peers.map(p=>[p.id,p.kind,p.hash]).sort());
+ for(const x of targets){
+   const others=[...peers,...targets].filter(y=>!['paa','private'].includes(y.kind)||y.id!==x.id);
+   assert(compareFields(x,{...x,id:'control'}).exact);
+   const signals=[];
+   for(const y of others){
+     const hit=compareFields(x,y);
+     if(!hit)continue;
+     assert(!hit.exact&&!hit.compound&&y.kind==='private','unreviewed identity signal '+x.id);
+     const a=current.find(q=>q.id===x.id),b=current.find(q=>q.id===y.id);
+     for(const q of [a,b])assert.deepEqual([q.role,q.objective,q.level],['estudio','OP-03',a.level]);
+     const operands=q=>{
+       const [i,j,k,l,m]=q.prompt.match(/\d+/g).map(Number);
+       return q.level==='basico'?[i-k,j]:q.level==='intermedio'?[k/i,j]:[j-l,m-i*j+k];
+     };
+     assert.notDeepEqual(operands(a),operands(b));
+     pairs.add([x.id,y.id].sort().join('|'));
+     signals.push([y.id,y.hash,operands(a),operands(b)]);
+   }
+   evidence.set(x.id,{item:x.hash,snapshot,compared:others.length,signals});
+ }
+ assert.equal(pairs.size,30);
+ assert.equal([...evidence.values()].filter(r=>r.signals.length===4).length,15);
+ console.log('ADM92_PRIVATE_SCREEN',evidence.size,[...evidence.values()].reduce((a,x)=>a+x.compared,0),
+   'comparisons',pairs.size,'controlled pairs',digest([...evidence].sort()),'new_pass=0');
+ return evidence;
+}

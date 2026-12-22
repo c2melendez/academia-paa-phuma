@@ -214,6 +214,26 @@ def cell_reasoning(variants):
                 'La respiración aerobia consume oxígeno al degradar nutrientes. La muestra libera oxígeno bajo iluminación.',
                 'La fotosíntesis incorpora carbono del CO₂ a compuestos orgánicos y libera oxígeno durante las reacciones dependientes de la luz.']
         q.update(explanation=causes[q['correct']],optionExplanations={str(i):v for i,v in enumerate(causes)})
+    # Reconstruct the cause from paired observations instead of repeating
+    # the prediction already rehearsed in CE-R2-APP-6 and CE-R2-APP-3.
+    revise('028',
+        'En un tallo que permanece en el mismo medio, las células pasan de una presión interna baja a una presión alta y el tallo recupera su firmeza. La pared conserva su espesor y composición. ¿Qué cambio explica mejor la recuperación?',
+        ['La salida de agua reduce el volumen vacuolar y disminuye la presión contra la pared.',
+         'La entrada de agua aumenta el volumen vacuolar y la presión contra la pared. Así se recupera la turgencia.',
+         'La pared mantiene su espesor y composición. La recuperación observada se asocia al aumento de presión interna.',
+         'La pérdida de solutos por sí sola reduce la tendencia a captar agua en el mismo medio. No explica la recuperación de presión.'])
+    out[-1]['options'] = ['Salida de agua desde la vacuola', 'Entrada de agua en la vacuola',
+                          'Depósito de celulosa en la pared', 'Pérdida de solutos de la vacuola']
+    revise('049',
+        'Con las mismas concentraciones externas se mide la entrada de dos sustancias en células intactas. Tras un tratamiento, la entrada de X baja de 80 a 20 unidades por minuto y la de Y se mantiene en 60. Al retirar el tratamiento, X vuelve a 80. ¿Qué interpretación respaldan los datos?',
+        ['Un bloqueo de toda la entrada impediría también el ingreso de Y, que permanece en 60.',
+         'La entrada de Y se mantiene en 60. No hay un aumento que compense la caída de X.',
+         'Solo cambia la entrada de X y se recupera al retirar el tratamiento. El efecto es selectivo y reversible.',
+         'La entrada de X recupera su valor inicial. Una pérdida permanente de esa vía no explicaría el retorno a 80.'])
+    out[-1]['options'] = ['El bloqueo del transporte afecta a ambas sustancias',
+                          'Aumenta la entrada de Y para compensar la de X',
+                          'El efecto sobre el transporte es selectivo y reversible',
+                          'Se pierde de forma permanente el paso de X']
     return out
 
 
@@ -275,6 +295,7 @@ def inspect_options(page, count, check_input=None):
             page.keyboard.press('Tab')
             assert options.nth(1).evaluate('e=>e===document.activeElement')
             page.keyboard.press('Space')
+    print('ADM92_H_MODE_RETURN',count,'versions, selection and feedback isolated')
     print('ADM92_H_HANDLER', count, 'versions, focus and persisted choice verified, emulation only')
     recovery = page.evaluate('window.admRecovery')
     assert recovery['versions'] == count
@@ -288,6 +309,16 @@ def inspect_options(page, count, check_input=None):
           count*3, 'reverse Tab', 'Chromium emulation only')
     assert len(visited)==count and visited==set(result['snapshots'])
     return result
+
+
+def check_mode_focus(page):
+    # Test real keyboard events in Chromium independently of item selection.
+    for action, key in [('study','Enter'),('exam','Space'),('study','Enter'),('home','Space')]:
+        button = page.locator(f'.nav [data-action="{action}"]')
+        button.focus()
+        page.keyboard.press(key)
+        assert button.evaluate("e=>e===document.activeElement && e.classList.contains('active')"), action
+        assert page.locator('.question-panel').count() == 0
 
 
 def audit(browser, base):
@@ -354,6 +385,7 @@ def audit(browser, base):
     enlarged.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
+    check_mode_focus(page)
     page.evaluate('window.probeStream=window.auditCandidate();true')
     proportions = {r['id'] for r in teacher['rows'] if r['subtopic'] == 'Proporciones'}
     assert len(proportions) == 174
@@ -400,8 +432,8 @@ def audit(browser, base):
           hashlib.sha256(json.dumps(cell['snapshots'],sort_keys=True).encode()).hexdigest(),
           'new_pass=0')
     page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', reasoning)
-    compared = inspect_options(page, 4, {r['id'] for r in reasoning})
-    assert compared == before_reasoning and compared['paths'] == 16
+    compared = inspect_options(page, 6, {r['id'] for r in reasoning})
+    assert compared == before_reasoning and compared['paths'] == 24
     assert all(h != after_variants['snapshots'][k] and h != result['snapshots'][k]
                for k,h in compared['snapshots'].items())
     print('ADM92_CELL_REASONING', len(reasoning), 'private versions', compared['paths'], 'paths')
