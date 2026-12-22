@@ -96,6 +96,10 @@ test('PR-07 E1: exact published Study role restores three native admissions with
  assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='.github/workflows/pages-docente.yml'?
   Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
  assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='qa/certification/fractions-r208-teacher.mjs'?Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
+ for(const dependency of ['qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-native-admissions.json','scripts/publish-revision-docente-publica.mjs']){
+  assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path===dependency?
+   Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
+ }
  changed(p=>p.pages.marker='0'.repeat(40));changed(p=>p.pages.artifact+=1);
  changed(p=>p.records[0].criteria.B.oracle_status='REVIEW');
  changed(p=>p.records[0].criteria.E.reason+=' alterado');

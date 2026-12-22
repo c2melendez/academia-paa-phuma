@@ -33,7 +33,15 @@ export function reviewedSurface(app){
   assert.equal(app.split(shell(before)).length,2);
   const css=readFileSync(resolve(dir,'src/style.css'));
   assert.equal(hash(css),'b445c3aab7d1f3dfe4f81c055fc63da2951a32f898b9467087416b007a273bfb');
-  return {app:prefix+app.replace(shell(before),shell(after)),css};
+  // Bind the responsive exam grid independently of the original M4 evidence.
+  const responsive=Buffer.concat([css,Buffer.from(`@media (max-width: 720px) {
+  .exam-layout { grid-template-columns: minmax(0, 1fr); }
+  .exam-layout .question-grid { grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr)); }
+  .exam-layout .question-grid button { min-width: 0; padding-inline: 0; min-height: 2rem; }
+}
+`)]);
+  assert.equal(hash(responsive),'2cead7dbf58a684f3c1af0edef3247f203ef94b198dff636c9dcd8fcd4337133');
+  return {app:prefix+app.replace(shell(before),shell(after)),css:responsive};
  }finally{rmSync(dir,{recursive:true,force:true})}
 }
 export function proportionsIndex(bank){

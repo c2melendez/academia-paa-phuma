@@ -10,7 +10,14 @@ import {validateTeacherBundle} from '../../src/revision-docente.js';
 export function projectReviewedFractions(bundle,read){
  validateTeacherBundle(bundle);
  const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio',read);
- assert.equal(digest(segment),'fec9af261b1f24a62f98ffe4124b6e0c3ed64d6f5f0f07e0fd0e25f405e39c8a','adjudication drift');
+ const {equivalence,...previousSource}=segment.source;
+ const previous={...segment,source:previousSource,records:segment.records.slice(0,90)};
+ assert.equal(digest(previous),'fec9af261b1f24a62f98ffe4124b6e0c3ed64d6f5f0f07e0fd0e25f405e39c8a','historical adjudication drift');
+ assert.equal(digest(segment),'28c44aa2ea425ca70893c1ac278a4f0591a7aae43607b934617d40f68b58eea8','adjudication drift');
+ assert.equal(equivalence.prior_segment,digest(previous));
+ const added=segment.records.slice(previous.records.length);
+ assert.equal(added.length,10);
+ assert.equal(digest(added.map(r=>[r.id,r.reviewed_content_hash,r.dossier_sha256])),equivalence.ids_hashes_dossiers);
  const bank=studyProjection(),byId=new Map(bank.map(q=>[q.id,q]));
  assert.equal(digest(bank),segment.source.short_form.study_projection);
  const decisions=new Map(segment.records.map(r=>[r.id,r]));
