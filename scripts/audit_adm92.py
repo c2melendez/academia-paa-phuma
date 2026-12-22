@@ -6,7 +6,63 @@ import shutil
 import hashlib
 import json
 
-def inspect_options(page, count):
+def reviewed_alternatives(variants):
+    """Private projection only. The original 36 are still checked by the native gate."""
+    import copy
+    import re
+    by_id = {r['id']: r for r in variants}
+    selected = []
+    for suffix in (1, 3, 4):
+        q = copy.deepcopy(by_id[f'adm-study-op-c09-avanzado-op-03-{suffix}'])
+        extra, rate_a, removed, rate_b, added = map(int, re.findall(r'\d+', q['prompt']))
+        solutions = [n for n in range(added + 1)
+                     if (n + extra) * rate_a - removed == n * rate_b + added]
+        assert len(solutions) == 1 and rate_a > rate_b
+        common, = solutions
+        assert q['options'][q['correct']] == str(common)
+        i, = [j for j, opt in enumerate(q['options']) if '/' in opt]
+        # Counting the first warehouse's full inventory instead of the common part.
+        q['options'][i] = str(common + extra)
+        q['optionExplanations'][str(i)] = (
+            'Contaste todas las cajas de la primera bodega. Hay que separar las adicionales. '
+            + q['explanation'])
+        assert len(set(q['options'])) == 4
+        assert all(t.isdecimal() and int(t) > 0 for t in q['options'])
+        selected.append(q)
+
+    def cell(suffix, prompt, choices, answer, explanations):
+        q = copy.deepcopy(by_id['adm-estudio-celula-avanzado-' + suffix])
+        assert q['correct'] == answer and len(set(choices)) == len(explanations) == 4
+        q.update(prompt=prompt, options=choices, explanation=explanations[answer],
+                 optionExplanations={str(i): e for i, e in enumerate(explanations)})
+        selected.append(q)
+
+    cell('012',
+         'Dos cultivos contienen células en crecimiento con ADN y ribosomas. En A, una técnica validada localiza el cromosoma en contacto directo con el citoplasma, sin envoltura nuclear. En B, el marcador de envoltura no da señal y tampoco funciona en el control positivo. ¿Qué conclusión permiten los datos?',
+         ['Ambas poblaciones son procariotas', 'A es eucariota y B es procariota',
+          'Ninguna población puede clasificarse', 'A es procariota y B queda sin clasificar'], 3,
+         ['En B también falló el control positivo. La falta de señal no demuestra ausencia de envoltura.',
+          'La posición del cromosoma en A indica organización procariota. El ensayo de B no es concluyente.',
+          'La prueba válida de A sí permite distinguir su organización. Solo en B falló el control.',
+          'En A se comprobó que el cromosoma carece de envoltura nuclear. En B el fallo del control impide interpretar la falta de señal.'])
+    cell('032',
+         'Tras retirar parte de la celulosa, las células de un tejido vegetal se deforman más bajo la misma carga. La presión de turgencia y el transporte selectivo permanecen constantes. ¿Qué cambio explica directamente la deformación?',
+         ['Pérdida de selectividad de la membrana', 'Menor resistencia mecánica de la pared',
+          'Pérdida de la envoltura nuclear', 'Disminución de la presión de turgencia'], 1,
+         ['El transporte selectivo se mantiene. El cambio observado afecta al soporte mecánico externo.',
+          'La celulosa refuerza la pared. Al retirarla, la pared resiste menos la misma carga aunque se conserve la turgencia.',
+          'La envoltura nuclear delimita el núcleo. La intervención afecta a la celulosa de la pared.',
+          'Una menor turgencia podría reducir la firmeza, pero la medición descarta esa explicación.'])
+    for q in selected:
+        assert q['role'] == 'estudio'
+        assert q['optionExplanations'][str(q['correct'])] == q['explanation']
+        # A changed stimulus cannot carry its predecessor's content hash.
+        q.pop('hash')
+        q['review_status'] = 'PRIVATE_REVIEW'
+    return selected
+
+
+def inspect_options(page, count, check_input=frozenset()):
     cdp = page.context.new_cdp_session(page)
     visited = set()
     options = page.locator('.question-panel .option')
@@ -22,6 +78,21 @@ def inspect_options(page, count):
         labels = [''.join(n.get('name',{}).get('value','').split()) for n in nodes
                   if not n['ignored'] and n['role']['value']=='button']
         assert len(expected)==4 and all(labels.count(t)==1 for t in expected)
+        if frame['value'] in check_input:
+            # Intercept before persistence. This measures button activation, not scoring.
+            options.first.evaluate("""el => {
+                window.inputEvents = [];
+                el.closest('.question-panel').addEventListener('click', e => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    window.inputEvents.push(e.target.closest('.option') === el);
+                }, true);
+            }""")
+            options.first.focus()
+            page.keyboard.press('Enter')
+            page.keyboard.press('Space')
+            options.first.tap()
+            assert page.evaluate('window.inputEvents') == [True, True, True]
         options.first.focus()
         for i in range(1,4):
             page.keyboard.press('Tab')
@@ -63,11 +134,18 @@ def audit(browser, base):
     assert len(variants)==36 and len({r['id'] for r in variants})==36
     before_variants = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', variants)
+    alternatives = reviewed_alternatives(variants)
+    before_repairs = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', alternatives)
     reference.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
     page.evaluate('window.probeStream=window.auditCandidate();true')
-    result = inspect_options(page, 516)
+    proportions = {r['id'] for r in teacher['rows'] if r['subtopic'] == 'Proporciones'}
+    assert len(proportions) == 174
+    result = inspect_options(page, 516, proportions)
+    assert proportions <= result['snapshots'].keys()
+    print('ADM92_PR_INPUT', len(proportions), 'Enter Space tap', 'Chromium emulation')
     print('ADM92_ACCESS',516,'questions',1548,'Tab transitions')
     page.evaluate("document.documentElement.style.zoom='2'")
     buttons = page.locator('.question-panel .option')
@@ -90,6 +168,14 @@ def audit(browser, base):
     assert after_variants==before_variants and after_variants['paths']==144
     assert set(after_variants['snapshots'])=={q['id'] for q in variants}
     assert all(h!=result['snapshots'][key] for key,h in after_variants['snapshots'].items())
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', alternatives)
+    repairs = inspect_options(page, 5, {r['id'] for r in alternatives})
+    assert repairs == before_repairs and repairs['paths'] == 20
+    assert set(repairs['snapshots']) == {r['id'] for r in alternatives}
+    assert all(h != after_variants['snapshots'][k] for k,h in repairs['snapshots'].items())
+    print('ADM92_PRIVATE_GH', len(alternatives), 'repairs', repairs['paths'], 'paths',
+          hashlib.sha256(json.dumps(repairs['snapshots'],sort_keys=True).encode()).hexdigest(),
+          'new_pass=0')
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
