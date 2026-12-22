@@ -259,7 +259,6 @@ with sync_playwright() as p:
     assert receipt['checkout'] == os.environ['RELEASE_SHA']
     assert receipt['main'] == hashlib.sha256(built).hexdigest()
     assert receipt['style'] == hashlib.sha256(Path('dist/src/style.css').read_bytes()).hexdigest()
-    assert receipt['ams'] == hashlib.sha256(Path('dist/src/notation.mjs').read_bytes()).hexdigest()
     expected = {}
     for role in ['estudio', 'simulacro']:
         segment = Path('qa/certification/evidence/ADM-PRESENTACION-92-REV1-' + role + '-native-admissions.json')
@@ -275,6 +274,8 @@ with sync_playwright() as p:
         route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
     measured.route('**/src/main.js*', attach_probe)
     measured.goto(base)
+    # AMS extension. Preserve every existing R3 assertion below.
+    assert receipt['ams'] == hashlib.sha256(Path('dist/src/notation.mjs').read_bytes()).hexdigest()
     assert measured.evaluate('''async () => {
       const {present} = await import('./src/format.mjs');
       const node = document.createElement('p');
