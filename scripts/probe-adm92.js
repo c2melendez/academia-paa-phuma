@@ -73,7 +73,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
    const test=(ok,what)=>{if(!ok)throw Error(q.id+' '+what)};
    const frames=[];
    const sim=q.bankRole==='simulacro';
-   function inspect(done){
+   function inspect(done,selected){
      const panel=APP.querySelector('.question-panel');
      frames.push(panel.textContent);
      test(panel.querySelector('h2').textContent===q.prompt,'prompt');
@@ -90,6 +90,18 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      else {
        test(options[q.correct].classList.contains('correct')&&panel.querySelectorAll('.correct').length===1,'key');
        test(panel.querySelector('.feedback p').textContent===q.explanation,'feedback');
+     }
+     if(done){
+       const feedback=[...panel.querySelectorAll('.feedback p')];
+       if(selected===q.correct)test(feedback.length===1,'unexpected remediation');
+       else{
+         const full=q.optionExplanations[selected].trim();
+         const base=q.explanation.trim();
+         const cause=full.endsWith(' '+base)?full.slice(0,-base.length-1).trim():full;
+         const heading=sim?'':'¿Por qué no es correcta tu elección? ';
+         test(cause&&cause!==base&&feedback.length===2&&feedback[1].textContent===heading+cause,
+           'wrong distractor feedback '+selected);
+       }
      }
      for(const host of panel.querySelectorAll('[data-adm92]')){
        test(host.shadowRoot?.querySelector('[aria-hidden=true] math')&&host.shadowRoot.querySelector('slot'),'math');
@@ -148,7 +160,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
        study.selected=i;
        shell(studySession());
      }
-     inspect(true);
+     inspect(true,i);
      paths++;
    }
    const bytes=new TextEncoder().encode(JSON.stringify(frames));
