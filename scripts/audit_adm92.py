@@ -159,6 +159,12 @@ def inspect_options(page, count, check_input=None):
         for i in (2, 1, 0):
             page.keyboard.press('Shift+Tab')
             assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Reverse Tab stop'
+    recovery = page.evaluate('window.admRecovery')
+    assert recovery['versions'] == count
+    assert 0 <= recovery['textOnly'] <= recovery['withNotation'] <= count
+    if count == 516:
+        assert recovery['withNotation'] == 291 and recovery['textOnly'] > 0
+    print('ADM92_RECOVERY', recovery, 'new_pass=0')
     cdp.detach()
     assert check_input is None or check_input <= visited
     print('ADM92_H_AX_INPUT', count, 'headings', count*12, 'activations',
