@@ -23,8 +23,36 @@ function verifyMath(host,id){
     normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
 }
 
+// Exercise the real error path on a mounted formula once per version.
+// Keep the source and focus intact, then recover with the original grammar.
+function recoverFormula(span,id,notation,typeset){
+ const raw=span.textContent, root=span.shadowRoot, focus=document.activeElement;
+ const tex=notation(raw.includes(':')?'razón '+raw:raw).find(p=>p.raw===raw)?.tex;
+ if(!tex||!root)throw Error(id+' missing grammar');
+ const prior=root.innerHTML;
+ typeset(span,'{');
+ const slot=root.querySelector('slot');
+ if(root.children.length!==1||!slot||slot.parentNode!==root||
+    slot.assignedNodes().map(n=>n.textContent).join('')!==raw||
+    root.querySelector('math')||span.textContent!==raw)throw Error(id+' fallback');
+ typeset(span,tex);
+ verifyMath(span,id);
+ if(root.innerHTML!==prior||span.textContent!==raw||document.activeElement!==focus)
+   throw Error(id+' recovery');
+}
+
 window.auditCandidate=async function*(candidate=true,variants=null){
  const snapshots={};
+ const {notation,typeset}=await import('./notation.mjs');
+ let textOnly=0;
+ if(candidate){
+   // Presentation does not evaluate input. Failures must conserve the whole string.
+   for(const s of ['razón 7:11','razón 11:7','cm² y cm','−2² y (−2)²','1/2, 0,5 y 1/3','1/0','H₂O y CO₂']){
+     const failed=notation(s,()=>{throw Error('simulated renderer failure')});
+     if(failed.some(p=>p.math||p.tex)||failed.map(p=>p.raw).join('')!==s)
+       throw Error('unsafe fallback');
+   }
+ }
  const {CELL_STUDY_PUBLISHED:c}=await import('../data/cellStudyPublished.js');
  const {OPERATIONS_STUDY_PUBLISHED:o}=await import('../data/operationsStudyPublished.js');
  const {PROPORTIONS_STUDY:p}=await import('../data/approvedProportions.js');
@@ -53,6 +81,9 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      test(options.length===4 && options.every((el,i)=>el.firstElementChild?.textContent==='ABCD'[i] &&
        (sim?el.textContent.slice(1).replace(/ (✓ Correcta|✕ Tu respuesta)$/u,''):el.children[1].textContent)===q.options[i]),'options');
      if(!done){
+       test(options.every((el,i)=>el.dataset.choice===String(i)&&!el.disabled&&
+         !el.matches('[aria-description],[aria-describedby],[aria-details],[aria-keyshortcuts],[data-key]')&&
+         !el.querySelector('[aria-description],[aria-describedby],[data-key],[data-correct]')),'option oracle');
        test(!panel.querySelector('.correct,.incorrect,.feedback,.tick,[data-correct],[data-answer]')&&!panel.textContent.includes(q.explanation),'early feedback');
        for(const el of options)test(!el.querySelector('[aria-label],[title]')&&!el.matches('[aria-label],[title]'),'unexpected option hint');
      }
@@ -63,6 +94,7 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      for(const host of panel.querySelectorAll('[data-adm92]')){
        test(host.shadowRoot?.querySelector('[aria-hidden=true] math')&&host.shadowRoot.querySelector('slot'),'math');
        verifyMath(host,q.id);
+       if(!hits.has(q.id))recoverFormula(host,q.id,notation,typeset);
        hits.add(q.id);
        if(done && host.closest('.feedback') && (q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'))cases.add(q.id);
      }
@@ -76,6 +108,29 @@ window.auditCandidate=async function*(candidate=true,variants=null){
      shell(studySession());
    }
    inspect(false);
+   if(candidate){
+     // Simulate a browser without native MathML. Restore the API before yielding.
+     const show=()=>shell(sim?examInProgress():studySession());
+     const descriptor=Object.getOwnPropertyDescriptor(window,'MathMLElement');
+     const panel=()=>APP.querySelector('.question-panel');
+     const source=panel().textContent;
+     const count=panel().querySelectorAll('[data-adm92]').length;
+     try{
+       Object.defineProperty(window,'MathMLElement',{configurable:true,value:undefined});
+       show();
+       test(panel().textContent===source,'text-only copy');
+       const spans=[...panel().querySelectorAll('[data-adm92]')];
+       test(spans.length===count&&spans.every(s=>!s.shadowRoot&&s.textContent.trim()&&
+         getComputedStyle(s).visibility==='visible'&&s.getClientRects().length),'hidden fallback');
+       if(count)textOnly++;
+     }finally{
+       if(descriptor)Object.defineProperty(window,'MathMLElement',descriptor);
+       else delete window.MathMLElement;
+     }
+     show();
+     test(panel().textContent===source&&panel().querySelectorAll('[data-adm92]').length===count,'restore');
+     for(const span of panel().querySelectorAll('[data-adm92]'))verifyMath(span,q.id);
+   }
    // Let the driver send real Tab events before scoring or rendering feedback.
    if(candidate)yield q.id;
    if(q.id==='adm-estudio-celula-intermedio-031'||q.id==='adm-simulacro-proporciones-avanzado-rendimiento-meta'){
@@ -99,10 +154,13 @@ window.auditCandidate=async function*(candidate=true,variants=null){
    const bytes=new TextEncoder().encode(JSON.stringify(frames));
    snapshots[q.id]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
  }
+ if(candidate){
+   window.admRecovery={versions:cohort.length,withNotation:hits.size,textOnly};
+ }
  if(!candidate||variants!==null)return {snapshots,paths};
  if(paths!==2064||cases.size!==2)throw Error('Incomplete coverage '+paths+' '+cases.size);
  // Isolate native button events from persistence and exam handlers.
- const {notation}=await import('./notation.mjs');
+
  const sample=o.find(q=>q.options.some(v=>notation(v).some(p=>p.math)));
  study={...study,q:sample,level:sample.level,selected:null};
  shell(studySession());
