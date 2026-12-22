@@ -250,6 +250,38 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
+    # Exercise the actual final assets. Append the readout only in this
+    # isolated context. No candidate rows or replacement styles are supplied.
+    from pathlib import Path
+    import hashlib
+    built = Path('dist/src/main.js').read_bytes()
+    receipt = json.loads(Path('dist/adm92.json').read_text())
+    assert receipt['checkout'] == os.environ['RELEASE_SHA']
+    assert receipt['main'] == hashlib.sha256(built).hexdigest()
+    assert receipt['style'] == hashlib.sha256(Path('dist/src/style.css').read_bytes()).hexdigest()
+    expected = {}
+    for role in ['estudio', 'simulacro']:
+        segment = Path('qa/certification/evidence/ADM-PRESENTACION-92-REV1-' + role + '-native-admissions.json')
+        for row in json.loads(segment.read_text())['records']:
+            assert row['id'] not in expected
+            expected[row['id']] = row['observation']['view']
+    assert len(expected) == 41
+    measured = browser.new_page(viewport={'width': 780, 'height': 844})
+    measured.on('pageerror', lambda error: errors.append(str(error)))
+    def attach_probe(route):
+        response = route.fetch()
+        assert response.body() == built
+        route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
+    measured.route('**/src/main.js*', attach_probe)
+    measured.goto(base)
+    observed = measured.evaluate("""async () => {
+      document.documentElement.style.zoom = '2';
+      return (await window.auditCandidate(true,null,true).next()).value;
+    }""")
+    assert observed['paths'] == 2064 and len(observed['snapshots']) == 516
+    assert all(observed['snapshots'][key] == value for key, value in expected.items())
+    print('ADM92_FINAL_PAGES 516 IDs, 2064 paths, 41 exact replacements, 200%')
+    measured.close()
     pr07_paths = audit_pr07_successors(browser, base)
     assert pr07_paths == 12
     cell_study_paths = audit_cell_study(page, base)

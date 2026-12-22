@@ -1,0 +1,128 @@
+// Replace versions in the Pages projection only. Each prior version must
+// still be present exactly once. Immutable admission sources remain readable.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {digest} from '../qa/certification/incremental-index.mjs';
+import {readNativeAdmissionSegment} from '../qa/certification/native-admission-segment-current.mjs';
+import {decideNativeDossier} from '../qa/certification/native-dossier-gate-current.mjs';
+import {prepareContractualPlan} from '../src/certification/contractualExam.js';
+import {validateTeacherBundle} from '../src/revision-docente.js';
+import {revalidateVersions} from './adm92-c09.mjs';
+import {technicalReceipt,proportionsIndex} from './adm92-pages.mjs';
+import {previewDistribution} from './adm92-private-review.mjs';
+
+const pins={estudio:'8b291abbf04a98f61e4e3189d0302e528d3a41ed9552db3144ab03151294b151',simulacro:'920d429199b3d15252d1bc6b59f4a778fb00b2ae42ec0f411d155d6ce4f20747'};
+const visible=({prompt,options,correct,explanation,optionExplanations})=>({prompt,options,correct,explanation,optionExplanations});
+const unique=rows=>{
+ const m=new Map(rows.map(r=>[r.id,r]));
+ assert.equal(m.size,rows.length);
+ return m;
+};
+export function versions(){
+ const all=[];
+ for(const role of Object.keys(pins)){
+   const segment=readNativeAdmissionSegment('PRESENTACION-92-REV1',role);
+   assert.equal(digest(segment),pins[role],role);
+   assert.equal(segment.source.technical,technicalReceipt);
+   for(const r of segment.records)all.push({...r,source:segment.source});
+ }
+ assert.equal(all.length,41);
+ return unique(all);
+}
+export function admitVersion(base,q,r){
+ const {id}=q;
+ assert.equal(id,r.id);
+ assert.equal(digest(base),r.prior_hash,id);
+ assert.equal(digest(q),r.reviewed_content_hash,id);
+ assert.equal(r.decision,'ACTIVATION_APPROVED_PENDING_PUBLICATION');
+ assert.equal(r.semantic_status,'REVIEW');
+ assert.equal(r.oracle_status,'VERIFIED');
+ assert.equal(r.source.technical,technicalReceipt);
+ assert.equal(r.observation.decision,'SUBMIT_NATIVE_ADJUDICATION');
+ const {prompt,options,correct,explanation,optionExplanations}=q;
+ assert.equal(digest([id,q.level,q.role,q.objective,[prompt,options,correct,explanation,optionExplanations]]),r.observation.hash);
+ assert.deepEqual([base.id,base.level,base.subtopic,base.bankRole,base.objective],[id,q.level,q.subtopic,q.role,q.objective]);
+ assert.equal(optionExplanations[correct],explanation);
+ assert.equal(new Set(options).size,4);
+ assert(options.every((v,i)=>v.trim()&&optionExplanations[i].trim()));
+ const next={...base,...visible(q),wrongExplanation:explanation,bankVersion:base.bankVersion+1};
+ assert.equal(digest(next),r.content_hash);
+ const reasons={A:r.demand,B:r.oracle,C:r.feedback,D:r.clarity,E:r.feedback+' '+r.oracle,
+    F:r.depth,G:r.diversityReason,H:r.interaction};
+ const evidence={id,reviewed:r.reviewed_content_hash,prior:r.prior_hash,content:r.content_hash,
+   dossier:r.observation.dossier,view:r.observation.view,source:r.source,printed_page:r.source_page,
+   item:r.example,lesson:r.lesson,transfer:r.transfer,comparison:r.diversity};
+ const criteria=Object.fromEntries(Array.from('ABCDEFGH',k=>[k,{status:'ASSESSED_SUFFICIENT',
+    score:r.observation.scores[k],reason:reasons[k],evidence:[evidence],...(k==='B'?{oracle_status:r.oracle_status}:{})}]));
+ const row={id,criteria,semantic_status:'REVIEW'};
+ const verdict=decideNativeDossier(row);
+ assert.equal(verdict.decision,'SUBMIT_NATIVE_ADJUDICATION');
+ assert.equal(verdict.new_pass,0);
+ for(const k of 'ABCDEFGH')assert(decideNativeDossier(row,{staleCriteria:[k]}).pending.includes(k));
+ return {next,admission:{id,bank_role:q.role,content_hash:r.content_hash,reviewed_content_hash:r.reviewed_content_hash,
+    prior_hash:r.prior_hash,criteria_revision:r.criteria_revision,semantic_status:'PASS_SEMANTIC',
+    oracle_status:r.oracle_status,criteria,teacher_status:r.teacher_status,empirical_status:r.empirical_status}};
+}
+export function selected(bundle){
+ const rows=JSON.parse(execFileSync('python3',['-B','scripts/adm92-selected.py'],{
+   input:JSON.stringify(bundle),maxBuffer:2**21,encoding:'utf8'}));
+ return unique(rows);
+}
+export async function projectVersions({operations,cell,study,bank,admissions,contract,bundle,excluded}){
+ const approved=versions(),current=selected(bundle);
+ assert.deepEqual(new Set(approved.keys()),new Set(current.keys()));
+ const previous=[...operations,...study,...bank,...cell],live=unique(previous);
+ assert.equal(live.size,516);
+ const cohort=previewDistribution(previous,current,contract);
+ const teacher=unique(bundle.rows),priorAdmissions=unique(admissions);
+ const changed=new Map(),summary={};
+ for(const [id,q] of current){
+   const r=approved.get(id),base=live.get(id);
+   assert([r.subtopic,q.subtopic].every(s=>['Operaciones','Célula'].includes(s)));
+   assert.equal(cohort.get(id).role,r.bank_role);
+   const version=admitVersion(base,q,r);
+   if(q.role==='simulacro')assert.equal(priorAdmissions.get(id).content_hash,digest(base));
+   else assert(!priorAdmissions.has(id));
+   changed.set(id,version);
+   const key=q.subtopic+'/'+q.role;
+   summary[key]=(summary[key]??0)+1;
+   const {adm92_review_variant,...t}=teacher.get(id);
+   teacher.set(id,{...t,...visible(q),hash:digest(version.next),review_status:'REVIEW_DOCENTE'});
+ }
+ assert.deepEqual(summary,{'Operaciones/estudio':15,'Operaciones/simulacro':4,'Célula/estudio':13,'Célula/simulacro':9});
+ const project=rows=>rows.map(q=>changed.get(q.id)?.next??q);
+ const next=project(previous);
+ assert.equal(next.filter((q,i)=>q===previous[i]).length,475);
+ assert.equal(proportionsIndex(previous),proportionsIndex(next));
+ for(const q of next)assert.equal(digest(visible(teacher.get(q.id))),digest(visible(q)),q.id);
+ const nextBundle=validateTeacherBundle({...bundle,rows:[...teacher.values()]});
+ const exclusive=project(bank),records=admissions.map(r=>changed.get(r.id)?.admission??r);
+ await assert.rejects(()=>prepareContractualPlan(exclusive,contract,records,{excluded:[...excluded,...study,...project(operations),...project(cell)]}),/Déficit/);
+ const indices=revalidateVersions(previous,next,changed);
+ return {operations:project(operations),cell:project(cell),exclusive,records,bundle:nextBundle,
+   summary,indices,changed,studyAdmissions:[...changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio')};
+}
+export async function publishVersions(root,input){
+ const out=await projectVersions(input);
+ const file=name=>resolve(root,name);
+ const write=(name,values)=>writeFileSync(file('data/'+name+'.js'),Object.entries(values)
+   .map(([k,v])=>'export const '+k+'='+JSON.stringify(v)+';\n').join(''));
+ write('operationsStudyPublished',{OPERATIONS_STUDY_PUBLISHED:out.operations});
+ write('cellStudyPublished',{CELL_STUDY_PUBLISHED:out.cell});
+ write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:out.exclusive,EXCLUSIVE_ADMISSIONS:out.records});
+ writeFileSync(file('revision-docente-publica.json'),JSON.stringify(out.bundle)+'\n');
+ const marker=JSON.parse(readFileSync(file('adm92.json')));
+ assert.equal(marker.checkout,out.bundle.checkout);
+ for(const [name,key,expected] of [['operationsStudyPublished','OPERATIONS_STUDY_PUBLISHED',out.operations],
+  ['cellStudyPublished','CELL_STUDY_PUBLISHED',out.cell],['contractualPublished','EXCLUSIVE_BANK',out.exclusive],
+  ['contractualPublished','EXCLUSIVE_ADMISSIONS',out.records]]){
+   const built=await import(pathToFileURL(file('data/'+name+'.js')).href+'?adm92-final');
+   assert.equal(digest(built[key]),digest(expected));
+ }
+ const changes={replacements:out.summary,indices:out.indices,admissions:digest([...out.changed.values()].map(x=>x.admission)),net_new_ids:0};
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes}));
+ console.log('ADM92_REPLACEMENTS',JSON.stringify(changes));
+}
