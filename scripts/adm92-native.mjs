@@ -416,7 +416,7 @@ assert.match(browser.browserVersion,/^\d+\./);
 const environment={engine:'Chromium',version:browser.browserVersion,viewport:[390,844],
  magnification:{viewport:[780,844],cssZoom:2,states:'prompt, alternatives, feedback'},
  probe:sha(readFileSync('scripts/probe-adm92.js')),driver:sha(readFileSync('scripts/audit_adm92.py')),
- mandate_sha256:'a4286398414a02f3d2c597ef5b267a8e76e2abc87a47c8934046510418202331'};
+ mandate_sha256:'93cfcfcad3b25272cfab6ce40ae16ba047871fc2b589f821ef3c3552a632e3a1'};
 const physicalQueue=new Map();
 assert.equal(browser.candidateStyle,'b445c3aab7d1f3dfe4f81c055fc63da2951a32f898b9467087416b007a273bfb');
 const surfaceVersion=digest([preview.dependency_hashes.ui,browser.candidateStyle,...['dist/src/main.js','dist/src/style.css','dist/index.html'].map(p=>sha(readFileSync(p)))]);
@@ -431,12 +431,45 @@ function pendingAccess(role,id,hash,view){
  bindings.add(binding);
  return {component,key,binding,environment,navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'};
 }
+const sizes={views:516,variants:36,study:5,exam:6,reasoning:6,tray:1,section:1,aligned:22};
+function validateTechnical(t){
+ assert.deepEqual(t.defects,[]);
+ assert.deepEqual(t.inputs,['Enter','Space','tap','Tab','Shift+Tab']);
+ assert.equal(t.zoom,2);
+ assert.deepEqual(t.sources,Object.fromEntries(['scripts/probe-adm92.js','scripts/audit_adm92.py',
+   'qa/certification/adm92-preview.patch','dist/src/main.js','dist/src/style.css','dist/index.html']
+   .map(path=>[path,sha(readFileSync(path))])));
+ assert.deepEqual(Object.keys(t.coverage).sort(),Object.keys(sizes).sort());
+ for(const [name,n] of Object.entries(sizes)){
+   const group=t.coverage[name];
+   assert.equal(group.paths,4*n);
+   assert.equal(Object.keys(group.views).length,n);
+   assert.deepEqual(group.views,browser[name]);
+ }
+}
+const technical=browser.technical;
+validateTechnical(technical);
+assert.throws(()=>validateTechnical({...technical,defects:['focus']}));
+assert.throws(()=>validateTechnical({...technical,sources:{}}));
+assert.throws(()=>validateTechnical({...technical,coverage:{...technical.coverage,views:{paths:0}}}));
+const receiptHash=digest(technical);
+function assessInteraction(h,context){
+ const e=h.evidence[0];
+ assert.equal(technical.coverage[e.series??'views'].views[e.id],e.view);
+ e.technical={receiptHash,surfaceVersion,paths:4,physical:'COMPLEMENTARY_NOT_OBSERVED'};
+ // The browser cannot supply the individual curricular context.
+ if(context?.status!=='ASSESSED_SUFFICIENT'||!context.reason?.trim()||!context.evidence?.length)return;
+ h.status='ASSESSED_SUFFICIENT';
+ h.score=3;
+ h.reason='Selección entre cuatro opciones, lectura accesible, foco, teclado, toque emulado, ampliación y recuperación en Chromium. '+context.reason;
+ e.context=digest(context);
+}
 function inspectCandidate(q,source,view){
  assert.match(view,/^[a-f0-9]{64}$/);
  const criteria=structuredClone(source??{});
  // A prior H is never evidence for the presentation under test.
  criteria.H={status:'PARTIAL',evidence:[{id:q.id,content_hash:digest(q),view,
-   dependencies:preview.dependency_hashes.ui,revision:'d0243b23062501f4843d465c1993882016d3919c',
+   dependencies:preview.dependency_hashes.ui,revision:'e6a8b504050cfc3818e4a6a7b150a5ebf0d73f8d',
    role:q.bankRole??'estudio',interaction:'SINGLE_CHOICE',production:'NO_APLICA',
    physical:pendingAccess(q.bankRole??'estudio',q.id,digest(q),view)}]};
  if(q.subtopic==='Proporciones'){
@@ -452,12 +485,13 @@ function inspectCandidate(q,source,view){
  }
  assert.equal(q.options.length,4);
  assert(['estudio','simulacro'].includes(q.bankRole??'estudio'));
+ assessInteraction(criteria.H,criteria.D);
  const row={id:q.id,criteria,semantic_status:'REVIEW'};
  const result=decideNativeDossier(row);
  assert.equal(result.new_pass,0);
  assert.equal(result.semantic_status,'REVIEW');
- assert.equal(result.decision,'COMPLETE_CRITERIA');
- assert(result.pending.includes('H'));
+ assert.equal(result.decision,result.pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION');
+ assert(decideNativeDossier(row,{staleCriteria:['H']}).pending.includes('H'));
  for(const k of 'ABCDEFG')if(!result.pending.includes(k)){
    const stripped={...criteria,[k]:{...criteria[k],evidence:[]}};
    assert(decideNativeDossier({...row,criteria:stripped}).pending.includes(k));
@@ -497,8 +531,9 @@ for(const topic of ['Proporciones','Operaciones','Célula']){
      if(topic==='Célula'&&role==='estudio')source=decisions.has(q.id)?undefined:prior.get(q.id)?.criteria;
      if(recoveredCell.has(q.id))source=recoveredCell.get(q.id);
      const key=inspectCandidate(q,source,browser.views[q.id]);
-     if(topic!=='Célula'||recoveredCell.size)assert.equal(key,'H');
-     counts[key]=(counts[key]??0)+1;
+     if(topic!=='Célula'||recoveredCell.size)assert.equal(key,'');
+     const state=key||'SUBMIT_NATIVE_ADJUDICATION';
+     counts[state]=(counts[state]??0)+1;
    }
    console.log('ADM92_CONTENT_PENDING',topic,role,JSON.stringify(counts),'new_pass=0');
  }
@@ -517,7 +552,7 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
 assert.equal(unique(formEvidence).size,174);
 assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
 console.log('ADM92_H_CHOICE_ONLY',bank.length,'production=NO_APLICA physical=PENDING new_pass=0');
-console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=PARTIAL new_pass=0');
+console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=TECHNICAL new_pass=0');
 
 // Private versions never replace rows in the active selector. Each science
 // observation is scoped to the exact stimulus and unordered set of choices.
@@ -765,7 +800,7 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
   const criteria={
     B:o.hold?{status:'PARTIAL',reason:o.reason,evidence:[support]}:
       {status:'ASSESSED_SUFFICIENT',score:3,oracle_status:'VERIFIED',reason:o.reason,evidence:[support]},
-    H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Validación física pendiente.',evidence:[support]}
+    H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Antecedente sin adjudicación actual.',evidence:[support]}
   };
   const selected=current.get(id)===q;
   if(selected&&screen){
@@ -841,12 +876,13 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
       evidence:[{...criteria.G.evidence[0],scope,kind,extra,peers,source:digest(base),
         sameStimulus:stimulusKey(base)===stimulusKey(q),reuseId:true,new_pass:0}]};
   }
+  if(selected)assessInteraction(criteria.H,criteria.D);
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
-  assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
+  assert.equal(verdict.decision,o.repair?'REPAIR':selected&&diversity?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
-  assert(verdict.pending.includes('H'));
+  assert.equal(verdict.pending.includes('H'),!selected);
   for(const k of 'ABCDEFG')if(criteria[k]?.score===3){
     assert(!verdict.pending.includes(k));
     const stripped=structuredClone(row);
@@ -889,8 +925,8 @@ assert.equal(latest.length,41);
 assert(latest.every(x=>!x.pending.some(k=>'BCDE'.includes(k))));
 assert.equal(latest.filter(x=>!x.pending.includes('A')).length,41);
 assert.equal(latest.filter(x=>!x.pending.includes('F')).length,41);
-for(const r of latest)assert.deepEqual(r.pending,diversity?['H']:['G','H']);
-console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=41 BCDE=41 F=41 H=PARTIAL new_pass=0',
+for(const r of latest)assert.deepEqual(r.pending,diversity?[]:['G']);
+console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=41 BCDE=41 F=41 H=TECHNICAL new_pass=0',
  diversity?'G=41_LOCAL_REVIEW_ONLY':screen?'G=PARTIAL':'G=NOT_RUN');
 for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B')||r.pending.includes('D')&&!r.pending.includes('E'))){
  const successors=privateDecisions.filter(r=>r.id===old.id&&r.selected&&r.hash!==old.hash);
@@ -902,3 +938,5 @@ for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.inc
 assert.equal([...physicalQueue.values()].reduce((s,x)=>s+x.bindings.size,0),593);
 for(const [key,{component,bindings}] of physicalQueue)
  console.log('ADM92_H_COMPONENT',component,key,bindings.size,digest([...bindings].sort()),'physical=PENDING new_pass=0');
+
+console.log('ADM92_H_TECHNICAL',receiptHash,'physical=COMPLEMENTARY_PENDING new_pass=0');

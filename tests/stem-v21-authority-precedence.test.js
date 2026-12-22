@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 // the local operating contracts retain their original Git provenance.
 // This witness validates the entry document. Technical migration requires its own evidence.
 const PIN='ba4666a5089d04dafd6d1309e2ecab790452e775';
-const ADM92='d0243b23062501f4843d465c1993882016d3919c';
+const ADM92='e6a8b504050cfc3818e4a6a7b150a5ebf0d73f8d';
 const OLD_PIN='372cce2ff1d16cc8c06756ad954c654c74bf1dcf';
 const ACTIVE_PIN='4b81f5c9c0b20b1fa1f68a5def30b14c11750cfe';
 const LOCAL_PAA_READER='https://github.com/c2melendez/academia-paa-phuma/blob/68a90fe98960736c01f0f2c5b2c02536ee538f5f/PROMPT_EJECUTOR_REPOSITORIO.md';
