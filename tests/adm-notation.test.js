@@ -27,3 +27,12 @@ test("keeps scales distinct from times and preserves factor order",()=>{
     assert.ok(parts.some(p=>p.math));
   }
 });
+
+test('ADM preserves the radical scope and the accessible fraction',()=>{
+  const raw='√(9/289)';
+  const parts=notation(raw);
+  assert.deepEqual(parts.map(p=>p.raw),[raw]);
+  assert.match(parts[0].math,/<msqrt>[\s\S]*<mfrac>[\s\S]*<\/mfrac>[\s\S]*<\/msqrt>/);
+  assert.deepEqual(notation(raw,()=>{throw Error('offline')}),[{raw}]);
+  assert.deepEqual(notation('√9/289'),[{raw:'√9/289'}]);
+});
