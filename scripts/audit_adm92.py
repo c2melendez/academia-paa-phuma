@@ -114,44 +114,50 @@ def assistive_sample(page, teacher, alternatives):
         'adm-study-op-c09-basico-op-04-1', 'adm-r169-proporciones-basico-2-0'))
     sample.extend(alternatives)
     page.bring_to_front()
-    pos = log.stat().st_size
-    page.evaluate("""() => {
-        const b=document.createElement('button');
-        b.id='audio-check';
-        b.textContent='Prueba sonora 305';
-        document.body.append(b); b.focus();
-    }""")
-    page.wait_for_timeout(1200)
-    with log.open('rb') as f:
-        f.seek(pos)
-        lines=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
-        print('ORCA_CONTROL',len(lines),[s[-115:] for s in lines[-5:]])
-    page.evaluate("document.getElementById('audio-check').remove()")
+    from datetime import datetime
+    def clock():
+        return datetime.now().strftime('%H:%M:%S.%f')
+    windows=[]
+    def control():
+        page.evaluate("""() => {
+            const b=document.createElement('button');
+            b.id='audio-check';
+            b.textContent='Prueba sonora 305';
+            document.body.append(b); b.focus();
+        }""")
+        page.wait_for_timeout(850)
+        page.evaluate("document.getElementById('audio-check').remove()")
+    start=clock()
+    control()
+    windows.append(('control', 'Prueba sonora 305',start,clock()))
     page.evaluate('rs=>{window.readerStream=window.auditCandidate(true,rs)}',sample)
-    matched = 0
     for row in sample:
         frame = page.evaluate('()=>window.readerStream.next()')
         assert frame['value']==row['id']
         button = page.locator('.question-panel .option').first
         page.locator('.question-panel .option').nth(1).focus()
-        page.wait_for_timeout(370)
-        pos = log.stat().st_size
+        page.wait_for_timeout(620)
+        start=clock()
         page.keyboard.press('Shift+Tab')
         assert button.evaluate('el=>el===document.activeElement')
-        deadline = time.monotonic()+3
-        found = False
-        while time.monotonic()<deadline:
-            page.wait_for_timeout(200)
-            with log.open('rb') as f:
-                f.seek(pos)
-                events=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
-            if any(clean(row['options'][0]) in clean(s.split('SPEECH OUTPUT')[-1]) for s in events):
-                found=True
-                break
-        print('ADM92_ORCA',row['id'],'events',len(events),'matched',found,flush=True)
+        page.wait_for_timeout(900)
+        windows.append((row['id'],row['options'][0],start,clock()))
+    # Debug output can be buffered. Attribute by Orca's event time on this host.
+    for _ in range(4):
+        control()
+    speech = []
+    for line in log.read_text(errors='replace').splitlines():
+        match=re.search(r"(\d\d:\d\d:\d\d\.\d+) - SPEECH OUTPUT: '(.*?)' \{", line)
+        if match:
+            speech.append(match.groups())
+    matched=0
+    for key,expected,start,end in windows:
+        events=[msg for ts,msg in speech if (start<=ts<=end if start<=end else ts>=start or ts<=end)]
+        found=any(clean(expected) in clean(msg) for msg in events)
+        print('ADM92_ORCA',key,'events',len(events),'matched',found,'lengths',[len(m) for m in events][:8])
         matched+=found
-    print('ADM92_ORCA_OBSERVED',matched,len(sample),flush=True)
-    assert matched==len(sample)
+    print('ADM92_ORCA_OBSERVED',matched,len(windows))
+    assert matched==len(windows)
 
 
 def audit(browser, base, reader=False):
