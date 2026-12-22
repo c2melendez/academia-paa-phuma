@@ -6,6 +6,9 @@
 // Node --import loader as export. It adds a separate candidate observation.
 // --exam-only with --review-games accepts the private fourth positional input
 // after PR-07 Study admission. Preserve the mixed historical contract by default.
+// With --adm-current, pass - as the last positional argument for private JSONL.
+// One {item} per position, plus optional {decision,play_checkout,paa_checkout,plan_sha256}
+// records in any order. Never route private input to CI logs or the Pages directory.
 // Explicit --play-sha and --paa-sha apply to the export and the Pages marker;
 // defaults preserve the historical audit references.
 import assert from 'node:assert/strict';
@@ -22,6 +25,7 @@ const {values,positionals:[input,out,dist='dist',reservedCandidatePath]}=parseAr
  options:{
   export:{type:'boolean'},
   compare:{type:'boolean'},
+  'adm-slice':{type:'boolean'}, // diagnostic subset via stdin only, G and reverse coverage remain pending
   'adm-current':{type:'boolean'}, // current ADM 2.2 review, independent of historical recovery
   'recover-originals':{type:'string'}, // private evidence directory, never copied into dist
   'exam-only':{type:'boolean'},
@@ -46,6 +50,8 @@ const examOnly=values['exam-only'];
 assert.ok(!examOnly||(reviewGames&&reservedCandidatePath),'--exam-only requires --review-games and private input');
 const recoveryDir=values['recover-originals'];
 const currentAdm=values['adm-current'];
+const slice=values['adm-slice']===true;
+if(slice)assert.ok(currentAdm&&reservedCandidatePath==='-','--adm-slice requires --adm-current and stdin');
 if(currentAdm)assert.ok(examOnly&&values['price-repairs']&&recoveryDir===undefined,'--adm-current requires --exam-only --review-games --price-repairs and no recovery');
 if(recoveryDir!==undefined)assert.ok(examOnly&&recoveryDir.trim(),'--recover-originals requires --exam-only and private directory');
 const gameFields=q=>[q.prompt,...(q.mode==='clasificar'?q.assertions.map(a=>q.prompt+' | '+a.text):q.mode==='construir'?q.steps.map(s=>q.prompt+' | '+s.label):[])];
@@ -250,8 +256,13 @@ if(values.export){
  // Optional private candidate input. Only fingerprints and IDs go into the report.
  let candidateCheck,recovery;
  if(reservedCandidatePath){
-  const inputBytes=readFileSync(reservedCandidatePath);
-  const payload=JSON.parse(inputBytes);
+  const fromStream=reservedCandidatePath==='-';
+  assert.ok(!fromStream||currentAdm,'stdin requires --adm-current');
+  const inputBytes=readFileSync(fromStream?0:reservedCandidatePath);
+  const payload=fromStream
+   ?(await import('../qa/certification/native-dossier-gate-current.mjs')).assembleProportionsReview(
+     inputBytes,repaso,quota,expectedPlay,exp.dependencies['qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json'],simRelease,{slice})
+   :JSON.parse(inputBytes);
   const {simulacro}=payload;
   const estudio=examOnly?[]:payload.estudio;
   if(examOnly){
@@ -275,7 +286,7 @@ if(values.export){
     assert.deepEqual(simulacro.map(q=>[q.id,q.level]),records.map(q=>[q.id,q.level]),'reserved lineage');
    }
   }
-  assert.equal(simulacro.length,quota.total);
+  if(!slice)assert.equal(simulacro.length,quota.total);
   assert.equal(estudio.length,examOnly?0:CONTRACT.levels.length);
   for(const [items,role] of [[simulacro,'simulacro'],[estudio,'estudio']]){
    for(const q of items){
@@ -283,7 +294,7 @@ if(values.export){
     assert.ok(typeof q.prompt==='string'&&q.prompt.trim()&&typeof q.id==='string'&&q.id.trim());
     if(role==='estudio')assert.equal(q.objective,'PR-07');
    }
-   for(const level of CONTRACT.levels)
+   if(!slice)for(const level of CONTRACT.levels)
     assert.equal(items.filter(q=>q.level===level).length,role==='simulacro'?quota.per_level:examOnly?0:1);
   }
   const candidates=[
@@ -318,7 +329,7 @@ if(values.export){
    assert.equal(checkout(dir),expectedPlay,'Play changed during validation');
    execFileSync('git',['-C',dir,'diff','--quiet','HEAD','--']);
    currentReview=assessCurrentProportions(payload,repaso,quota,expectedPlay,result.sha256,
-    [...liveComparison.rows.flatMap(r=>r.signals),...internalSignals]);
+    [...liveComparison.rows.flatMap(r=>r.signals),...internalSignals],{slice});
   }
   candidateCheck={
    authority:'IDENTITY_SCREEN_CANDIDATES_ONLY',

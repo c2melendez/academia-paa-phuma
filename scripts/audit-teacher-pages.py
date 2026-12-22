@@ -4,6 +4,22 @@ import os
 import re
 from playwright.sync_api import sync_playwright, expect
 
+def verify_formula_text(locator, expected, exact=False):
+    # A piercing text locator concatenates the accessible source and decorative MathML.
+    # Check each representation separately on the same rendered node.
+    actual = locator.text_content()
+    assert actual == expected if exact else expected in actual, (expected, actual)
+    assert locator.is_visible()
+    for span in locator.locator('[data-adm92]').all():
+        assert span.evaluate("""el => {
+            const tree = el.shadowRoot;
+            const visual = tree?.querySelector('[aria-hidden=true][inert]');
+            const math = visual?.querySelector('math');
+            return !!tree?.querySelector('slot') && !!math && !math.querySelector('merror') &&
+                math.getBoundingClientRect().width > 0 && math.getBoundingClientRect().height > 0;
+        }"""), span.text_content()
+
+
 def audit_cell_study(page, base):
     with open('qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json', encoding='utf-8') as source:
         receipt = json.load(source)
@@ -38,7 +54,7 @@ def audit_cell_study(page, base):
         start.click()
         seen = set()
         for _ in ids:
-            item = study[page.locator('.question-panel h2').inner_text()]
+            item = study[page.locator('.question-panel h2').text_content()]
             assert item['id'] in ids and item['id'] not in seen
             seen.add(item['id'])
             expect(page.locator('#study-feedback')).to_have_count(0)
@@ -90,7 +106,7 @@ def audit_pr07_successors(browser, base):
                 expect(page.get_by_text('1 pregunta inédita de Proporciones disponible.', exact=False)).to_be_visible()
                 expect(start).to_be_enabled()
                 start.click()
-                expect(page.locator('.question-panel h2')).to_have_text(q['prompt'])
+                verify_formula_text(page.locator('.question-panel h2'), q['prompt'], exact=True)
                 expect(page.locator('#study-feedback')).to_have_count(0)
                 options = page.locator('.question-panel button[data-action=answer]')
                 expect(options).to_have_count(4)
@@ -98,10 +114,10 @@ def audit_pr07_successors(browser, base):
                 feedback = page.locator('#study-feedback')
                 expect(feedback).to_be_focused()
                 expect(feedback).to_contain_text('¡Correcto!' if i == q['correct'] else 'Revisa tu respuesta')
-                expect(feedback).to_contain_text(q['explanation'])
+                verify_formula_text(feedback, q['explanation'])
                 if i != q['correct']:
                     assert row['details'][i], q['id']
-                    expect(feedback).to_contain_text(row['details'][i])
+                    verify_formula_text(feedback, row['details'][i])
                 assert all(options.nth(k).is_disabled() for k in range(4))
                 page.locator('button[data-action=next-study]').click()
                 expect(page.locator('.question-panel h2')).to_have_count(0)
@@ -133,7 +149,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('792 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('816 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
@@ -141,15 +157,15 @@ with sync_playwright() as p:
     all_ids = set()
     for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
         page.locator('#scope').select_option(scope)
-        if scope in ('Proporciones', 'Fracciones', 'Porcentajes'):
-            expect(page.locator('#role option[value=simulacro]')).to_be_disabled()
+        if scope in ('Fracciones', 'Porcentajes'):
+            expect(page.locator('#role option[value=simulacro]')).to_have_js_property("disabled", True)
             expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope in ('Proporciones', 'Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
+        for role in (['estudio'] if scope in ('Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
                 page.locator('#start').click()
-                count = 50 if role == 'estudio' else 8 if scope == 'Operaciones' else 6
+                count = 50 if role == 'estudio' else 8 if scope in ('Operaciones', 'Proporciones') else 6
                 selector = page.locator('#item-id')
                 expect(selector.locator('option')).to_have_count(count)
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
@@ -158,14 +174,14 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes'):
+                if scope in ('Fracciones', 'Porcentajes') or (scope == 'Proporciones' and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
                       const select=document.getElementById('item-id'), retry=document.getElementById('retry');
                       let paths=0;
                       for(const id of ids){
-                        const q=rows.get(id); if(!q?.candidate_only) throw Error('candidate state '+id);
+                        const q=rows.get(id); if(!q || (q.role==='estudio' ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
                         select.value=id; select.dispatchEvent(new Event('change'));
                         for(let i=0;i<4;i++){
                           retry.click();
@@ -179,7 +195,7 @@ with sync_playwright() as p:
                       }
                       return {ids:ids.length,paths};
                     }""", ids)
-                    assert result == {'ids': 50, 'paths': 200}
+                    assert result == {'ids': count, 'paths': count*4}
                     print('ADM_ARITHMETIC_REVIEW_H ' + json.dumps({'scope':scope,'level':level,**result,'semantic_pass':0}, ensure_ascii=False))
                 selector.select_option(ids[-1])
                 expect(page.locator('#identity')).to_contain_text(f'{count} de {count} · {ids[-1]}')
@@ -193,7 +209,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 792
+    assert len(all_ids) == 816
     # Validate the exact dedicated Study pool on the actual Pages artifact.
     projection = page.evaluate("""async () => {
       const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
@@ -234,6 +250,38 @@ with sync_playwright() as p:
         page.locator('#next').click()
     expect(page.locator('#prompt')).to_have_text('Sesión finalizada')
     expect(page.locator('#answers section')).to_have_count(6)
+    # Exercise the actual final assets. Append the readout only in this
+    # isolated context. No candidate rows or replacement styles are supplied.
+    from pathlib import Path
+    import hashlib
+    built = Path('dist/src/main.js').read_bytes()
+    receipt = json.loads(Path('dist/adm92.json').read_text())
+    assert receipt['checkout'] == os.environ['RELEASE_SHA']
+    assert receipt['main'] == hashlib.sha256(built).hexdigest()
+    assert receipt['style'] == hashlib.sha256(Path('dist/src/style.css').read_bytes()).hexdigest()
+    expected = {}
+    for role in ['estudio', 'simulacro']:
+        segment = Path('qa/certification/evidence/ADM-PRESENTACION-92-REV1-' + role + '-native-admissions.json')
+        for row in json.loads(segment.read_text())['records']:
+            assert row['id'] not in expected
+            expected[row['id']] = row['observation']['view']
+    assert len(expected) == 41
+    measured = browser.new_page(viewport={'width': 780, 'height': 844})
+    measured.on('pageerror', lambda error: errors.append(str(error)))
+    def attach_probe(route):
+        response = route.fetch()
+        assert response.body() == built
+        route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
+    measured.route('**/src/main.js*', attach_probe)
+    measured.goto(base)
+    observed = measured.evaluate("""async () => {
+      document.documentElement.style.zoom = '2';
+      return (await window.auditCandidate(true,null,true).next()).value;
+    }""")
+    assert observed['paths'] == 2064 and len(observed['snapshots']) == 516
+    assert all(observed['snapshots'][key] == value for key, value in expected.items())
+    print('ADM92_FINAL_PAGES 516 IDs, 2064 paths, 41 exact replacements, 200%')
+    measured.close()
     pr07_paths = audit_pr07_successors(browser, base)
     assert pr07_paths == 12
     cell_study_paths = audit_cell_study(page, base)
@@ -246,4 +294,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 792 unique IDs, 21 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: 816 unique IDs, 24 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')

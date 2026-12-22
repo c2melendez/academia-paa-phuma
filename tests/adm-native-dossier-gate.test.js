@@ -175,7 +175,7 @@ test('Proporciones ties the reviewed original and its projection to separate has
  assert.throws(()=>recoverProportionsExam([],[],()=>Buffer.from('{}')),/private evidence drift/);
 });
 
-import {assessCurrentProportions} from '../qa/certification/native-dossier-gate-current.mjs';
+import {assessCurrentProportions,assembleProportionsReview} from '../qa/certification/native-dossier-gate-current.mjs';
 test('ADM 2.2 Proporciones reviews current items independently of archived files and never activates them',()=>{
  const play='b'.repeat(40),plan='c'.repeat(64),repaso=[];
  for(let i=1;i<=7;i++)for(const kind of ['GUIDED','TRANSFER'])
@@ -196,6 +196,65 @@ test('ADM 2.2 Proporciones reviews current items independently of archived files
    oracle:{source:'VISIBLE_STIMULUS',stimulus_sha256:reservedDigest(q.prompt),method:'fixture',result:'2'}});
  }
  const run=(d,signals=[])=>assessCurrentProportions(d,repaso,{total:24,per_level:8},play,plan,signals);
+ const paa='a'.repeat(40),items=data.simulacro.map(item=>({item}));
+ const proofs=data.decisions.map(decision=>({decision,play_checkout:play,paa_checkout:paa,plan_sha256:plan}));
+ const assemble=parts=>assembleProportionsReview(Buffer.from(parts.map(r=>JSON.stringify(r)).join('\n')),repaso,{total:24,per_level:8},play,plan,paa);
+ const subset=parts=>{
+  const quota={total:24,per_level:8},opts={slice:true};
+  const payload=assembleProportionsReview(Buffer.from(parts.map(r=>JSON.stringify(r)).join('\n')),repaso,quota,play,plan,paa,opts);
+  return assessCurrentProportions(payload,repaso,quota,play,plan,[],opts);
+ };
+ const one=subset([proofs[0],items[0]]);
+ assert.equal(one.missing,23);
+ assert.equal(one.reverse_coverage,'PENDING');
+ assert.equal(one.exclusive,'PENDING');
+ assert.equal(one.activation,false);
+ assert.equal(one.full_exam_enabled,false);
+ assert.equal(one.new_pass,0);
+ assert.equal(one.rows[0].decision,'COMPLETE_CRITERIA');
+ assert.deepEqual(one.rows[0].pending,['G']);
+ assert.equal(subset(items.slice(0,12)).rows.length,12);
+ assert.equal(subset(items.slice(0,23)).missing,1);
+ assert.ok(!JSON.stringify(one).includes('test fixture-'));
+ for(const bad of [[],items,[items[0],items[0]],[items[0],proofs[1]],
+  [{item:{...items[0].item,level:'other'}}],
+  [...items.slice(0,8),{item:{...items[8].item,level:'basico'}}]])assert.throws(()=>subset(bad));
+ assert.throws(()=>assemble([items[0]]));
+ const bare=run(assemble(items));
+ assert.ok(bare.rows.every(r=>r.decision==='COMPLETE_CRITERIA'&&r.pending.join('')==='ABCDEFGH'));
+ const split=run(assemble([...proofs.slice(1).reverse(),...items]));
+ assert.deepEqual(split.rows[0],bare.rows[0]);
+ assert.deepEqual(split.rows.slice(1),run(data).rows.slice(1));
+ assert.deepEqual(run(assemble([...items,...proofs.reverse()])),run(data));
+ const signed=assemble([...items,...proofs]),d=signed.decisions[0];
+ const {candidateOnly,reviewStatus,semantic_status,...live}=signed.simulacro[0];
+ d.adjudication={id:d.id,bank_role:'simulacro',reviewer:'fixture',play_checkout:play,paa_checkout:paa,
+  plan_sha256:plan,dossier_sha256:d.dossier_sha256,reviewed_content_hash:d.reviewed_content_hash,
+  proposed_live_content_hash:reservedDigest(live),teacher_status:'PENDING',empirical_status:'NOT_RUN',
+  decision:'ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION'};
+ const signedReview=run(signed);
+ assert.deepEqual(signedReview.rows.filter(r=>r.adjudication).map(r=>r.id),[d.id]);
+ assert.equal(signedReview.new_pass,0);
+ assert.equal(signedReview.activation,false);
+ assert.equal(run(signed,[{left:d.id,right:'peer'}]).rows[0].adjudication,undefined);
+ assert.ok(!JSON.stringify(signedReview).includes('test fixture-'));
+ for(const field of Object.keys(d.adjudication)){
+  const stale=structuredClone(signed);
+  delete stale.decisions[0].adjudication[field];
+  assert.throws(()=>run(stale),field);
+ }
+ const first={...proofs.find(x=>x.decision.id===d.id),decision:d};
+ assert.equal(subset([items[0],first]).rows[0].adjudication,undefined);
+ d.pf='PENDING';
+ assert.equal(run(signed).rows[0].adjudication,undefined);
+ const receipt=proofs[0];
+ for(const invalid of [items.slice(1),[...items,receipt,receipt],[...items,{...receipt,paa_checkout:play}],
+  [...items,{...receipt,plan_sha256:'wrong'}],[...items,{...receipt,play_checkout:paa}],
+  [...items,{...receipt,decision:{...receipt.decision,id:'alias'}}],[...items,{...receipt,decision:{...receipt.decision,criteria:{}}}],
+  [...items,{...receipt,decision:{...receipt.decision,reviewed_content_hash:plan}}],[...items,{activation:true}],
+  [...items.slice(1),items[1]],[...items.slice(1),{...items[0],decision:receipt.decision}]])
+  assert.throws(()=>assemble(invalid));
+ assert.throws(()=>assembleProportionsReview('PRIVATE_MARKER',repaso,{},play,plan,paa),/^Error: Invalid private record$/);
  const ok=run(data);
  assert.equal(ok.rows.length,24);
  assert.ok(ok.rows.every(r=>r.decision==='SUBMIT_NATIVE_ADJUDICATION'&&r.semantic_status==='REVIEW'&&r.new_pass===0));

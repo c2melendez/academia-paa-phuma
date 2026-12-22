@@ -1,0 +1,48 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,3 +1,4 @@
++import {present} from './format.mjs';
+ import {distinctOptionFeedback} from './feedback.js';
+ import {GAME_BANK} from '../data/gameBank.js';
+ import {gradeGame,nextGame} from './games.js';
+@@ -26,7 +27,15 @@
+  examReview=false;reportTarget=null;render();
+ }
+ function navigation(){return `<header class="top"><div class="brand"><div class="logo">🎓</div><div><strong>Academia <span>PAA + PHUMA</span></strong><small>Tu camino hacia la UNAH</small></div></div><nav class="nav"><button data-action="home" class="${page==='home'?'active':''}">Inicio</button><button data-action="study" class="${page==='study'?'active':''}">Modo estudio</button><button data-action="exam" class="${page==='exam'?'active':''}">Simulacro</button><button data-action="games" class="${page==='games'?'active':''}">Juegos</button><button data-action="progress" class="${page==='progress'?'active':''}">Mi progreso</button></nav><button class="theme" data-action="theme" aria-label="Cambiar tema">${state.theme==='dark'?'☀️':'🌙'}</button></header>`}
+-function shell(content){document.documentElement.dataset.theme=state.theme;APP.innerHTML=`${navigation()}<main class="wrap">${content}</main><footer>Práctica independiente basada en áreas temáticas PAA y PHUMA · Sin afiliación con UNAH ni College Board · Los ejercicios son originales y no oficiales.</footer>`}
++function shell(content){
++ const previous=document.activeElement;
++ const navAction=previous?.matches('.nav [data-action]')?previous.dataset.action:null;
++ const choice=previous?.matches('[data-action="exam-answer"]')?previous.dataset.choice:null;
++ document.documentElement.dataset.theme=state.theme;APP.innerHTML=`${navigation()}<main class="wrap">${content}</main><footer>Práctica independiente basada en áreas temáticas PAA y PHUMA · Sin afiliación con UNAH ni College Board · Los ejercicios son originales y no oficiales.</footer>`;
++ for(const panel of APP.querySelectorAll?.('.question-panel, .feedback:not(.question-panel .feedback)') ?? []) present(panel);
++ if(navAction&&navAction===page)APP.querySelector('.nav .active')?.focus();
++ if(choice!=null)APP.querySelector('.question-panel [data-action="exam-answer"][aria-pressed="true"][data-choice="'+choice+'"]')?.focus({preventScroll:true});
++}
+ function home(){const counts=coverage()[0].areas;return `<section class="hero"><div class="hero-text"><span class="eyebrow">PREPARACIÓN UNIVERSITARIA · HONDURAS</span><h1>Tu próxima meta empieza <em>hoy.</em></h1><p>Aprende con explicaciones claras, practica por tema y pon a prueba tus conocimientos con simulacros de admisión.</p><div class="hero-actions"><button class="primary" data-action="study">📚 Comenzar a estudiar</button><button class="outline" data-action="exam">📝 Hacer un simulacro</button></div><div class="hero-facts"><span>✓ Sin Inglés</span><span>✓ 3 niveles</span><span>✓ Progreso guardado</span></div></div><div class="hero-graphic"><div class="graphic-mark">🎓</div><div class="graphic-text">Prepárate para tu futuro</div><div class="graphic-grid"><span>∑</span><span>A+</span><span>🧬</span><span>🌎</span></div></div></section>
+  <section class="metrics"><div><strong>${BANK.length}</strong><span>preguntas del banco inicial</span></div><div><strong>${state.studyAnswered}</strong><span>respondidas en estudio</span></div><div><strong>${state.exams.length}</strong><span>simulacros completados</span></div><div><strong>120</strong><span>preguntas por simulacro</span></div></section>
+  <div class="section-head"><div><span class="eyebrow">ELIGE CÓMO PREPARARTE</span><h2>Dos modos, un mismo objetivo</h2></div></div><section class="mode-grid"><article class="mode-card"><div class="mode-icon mint">📖</div><h3>Modo estudio</h3><p>Elige materia, tema, subtema y dificultad. Recibe una explicación fundamentada después de cada respuesta.</p><ul><li>Aprendizaje a tu propio ritmo</li><li>Retroalimentación inmediata</li><li>Preguntas no vistas primero</li></ul><button data-action="study" class="primary">Explorar temas →</button></article><article class="mode-card"><div class="mode-icon blue">📝</div><h3>Modo examen</h3><p>Vive un simulacro con la estructura PHUMA de 120 preguntas, cronómetro y revisión posterior. Recibe porcentaje exacto de aciertos y un indicador de práctica sobre 1,600 puntos.</p><ul><li>2 horas y 50 minutos</li><li>Distribución oficial por áreas</li><li>Resultados y análisis de errores</li></ul><button data-action="exam" class="primary">Iniciar simulacro →</button></article></section>
+--- a/src/style.css
++++ b/src/style.css
+@@ -65,3 +65,21 @@ html[data-theme=dark] .question-figure{background:#eef5fb;border-color:#65758a;c
+ .status-text.slow{color:#9b641b}
+ @media(max-width:720px){.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:480px){.analytics-filters{grid-template-columns:1fr}}
++
++/* Keep the system focus color in forced-colors mode and the light ring on dark panels. */
++@media (forced-colors: none) {
++  html:not([data-theme="dark"]) #app .question-panel button.option:focus-visible {
++    outline-color: #00646e;
++  }
++}
++@media (max-width: 480px) {
++  #app .question-panel div.option {
++    display: block;
++    overflow-wrap: anywhere;
++  }
++  #app .question-panel div.option > .letter {
++    display: inline-flex;
++    margin-inline-end: .6rem;
++    vertical-align: middle;
++  }
++}

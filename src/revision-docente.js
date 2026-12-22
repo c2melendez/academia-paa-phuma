@@ -1,3 +1,4 @@
+import {present} from './format.mjs';
 // Temporary public teacher review authorized by the owner. Observations stay local; no admission or certification.
 const levels=['basico','intermedio','avanzado'];
 // Explicit scope/role quotas. No automatic publication of unreviewed banks.
@@ -6,11 +7,13 @@ const expandedQuotas=Object.freeze({...baseQuotas,Proporciones:{estudio:50}});
 export const EXPANDED_TEACHER_PROFILE='ADM_REVIEW_PROPORTIONS_STUDY_1';
 export const ARITHMETIC_TEACHER_PROFILE='ADM_REVIEW_ARITHMETIC_BATCH_1';
 const arithmeticQuotas=Object.freeze({...expandedQuotas,Fracciones:{estudio:50},Porcentajes:{estudio:50}});
-export function teacherQuotas(b){return b?.profile===ARITHMETIC_TEACHER_PROFILE?arithmeticQuotas:b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
+export const PROPORTIONS_PROFILE='ADM_REVIEW_PROPORTIONS_EXAM_1';
+const proportionsQuotas=Object.freeze({...arithmeticQuotas,Proporciones:{estudio:50,simulacro:8}});
+export function teacherQuotas(b){return b?.profile===PROPORTIONS_PROFILE?proportionsQuotas: b?.profile===ARITHMETIC_TEACHER_PROFILE?arithmeticQuotas:b?.profile===EXPANDED_TEACHER_PROFILE?expandedQuotas:baseQuotas;}
 const countFor=quotas=>Object.values(quotas).reduce((total,roles)=>total+Object.values(roles).reduce((sum,n)=>sum+n*levels.length,0),0);
 
 export function validateTeacherBundle(b){
- if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&![EXPANDED_TEACHER_PROFILE,ARITHMETIC_TEACHER_PROFILE].includes(b.profile))||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
+ if(b?.schema!=='ADM_TEACHER_REVIEW_1'||b.authority!=='LOCAL_REVIEW_ONLY_NO_ADMISSION'||(b.profile!==undefined&&![EXPANDED_TEACHER_PROFILE,ARITHMETIC_TEACHER_PROFILE,PROPORTIONS_PROFILE].includes(b.profile))||!Array.isArray(b.rows))throw Error('Archivo de revisión inválido.');
  const quotas=teacherQuotas(b);
  if(b.rows.length!==countFor(quotas))throw Error('Cobertura incompleta: se requieren '+countFor(quotas)+' reactivos.');
  const ids=new Set(),buckets=new Map();
@@ -53,14 +56,14 @@ if(typeof document!=='undefined'){
  loadPublicReview();
  function render(){
   card.hidden=false;const q=rows[index];idText.textContent=(index+1)+' de '+rows.length+' · '+q.id+' · '+q.objective;
-  prompt.textContent=q.prompt; if(q.candidate_only)idText.textContent+=' · Candidato de práctica en revisión (no admitido)';clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
+  prompt.textContent=q.prompt;present(prompt); if(q.adm92_review_variant)idText.textContent+=' · Variante docente en revisión, distinta de la versión admitida'; if(q.candidate_only)idText.textContent+=' · Candidato de práctica en revisión (no admitido)';clear(answers);clear(feedback);note.value='';save.disabled=role.value==='simulacro'&&!individual();save.textContent='Guardar observación del reactivo';next.disabled=true;
   individualNav.hidden=!individual();if(individual()){itemId.value=q.id;previous.disabled=index===0;}
   for(const [i,o] of q.options.entries()){
    const button=document.createElement('button');button.type='button';button.className='outline';button.textContent=String.fromCharCode(65+i)+'. '+o;
    button.addEventListener('click',()=>{if(choice!==null||finished)return;choice=i;if(!individual())attempts[index]=i;for(const child of answers.children)child.disabled=true;button.setAttribute('aria-pressed','true');next.disabled=individual()&&index===rows.length-1;
-    if(role.value==='estudio'||individual()){feedback.textContent=(i===q.correct?'Correcto. ':'Incorrecto. ')+(q.optionExplanations?.[i]??q.explanation);}
+    if(role.value==='estudio'||individual()){feedback.textContent=(i===q.correct?'Correcto. ':'Incorrecto. ')+(q.optionExplanations?.[i]??q.explanation);present(feedback);}
     else feedback.textContent='Respuesta registrada. La solución se muestra al finalizar.';
-   });answers.append(button);
+   });present(button);answers.append(button);
   }
   next.textContent=individual()?'Siguiente reactivo':index===rows.length-1?'Finalizar sesión':'Siguiente';
  }
@@ -78,7 +81,7 @@ if(typeof document!=='undefined'){
   finished=true;clear(answers);prompt.textContent='Sesión finalizada';idText.textContent=rows.length+' reactivos · '+attempts.filter((v,i)=>v===rows[i].correct).length+' aciertos';feedback.textContent='';next.disabled=true;save.disabled=true;
   for(const [i,q] of rows.entries()){
    const section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p'),ex=document.createElement('p'),n=document.createElement('textarea'),button=document.createElement('button');
-   h.textContent=q.id;p.textContent=q.prompt;ex.textContent='Respuesta: '+q.options[q.correct]+'. '+q.explanation;n.setAttribute('aria-label','Observación '+q.id);button.textContent='Guardar observación';button.type='button';button.addEventListener('click',()=>record(q,n.value,button));section.append(h,p,ex,n,button);answers.append(section);
+   h.textContent=q.id;p.textContent=q.prompt;ex.textContent='Respuesta: '+q.options[q.correct]+'. '+q.explanation;n.setAttribute('aria-label','Observación '+q.id);button.textContent='Guardar observación';button.type='button';button.addEventListener('click',()=>record(q,n.value,button));present(p);present(ex);section.append(h,p,ex,n,button);answers.append(section);
   }
  });
  function record(q,value,button){const comment=value.trim();if(!comment)return;observations.push({id:q.id,hash:q.hash,comment});download.disabled=false;button.textContent='Observación guardada localmente';}

@@ -91,12 +91,36 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
   assert.equal(row.criteria.B.oracle_status,'VERIFIED');
   assert.equal(row.browser_paths_observed,8);
   assert.equal(row.semantic_status,'REVIEW');
-  if(!row.pending.includes('H'))assert.match(row.criteria.H.reason,row.id.includes('intermedio-4-')?/p. 56, pregunta 36/:/pregunta 39/);
+  if(!row.pending.includes('H'))assert.match(row.criteria.H.reason,/intermedio-4-|basico-0-/.test(row.id)?/p. 56, pregunta 36/:/pregunta 39/);
   for(const k of row.pending)pending[k]=(pending[k]??0)+1;
  }
  assert.equal(dossiers.records.filter(r=>r.prior_hash!==r.content_hash).length,134);
- assert.deepEqual(pending,{C:10,G:10,H:50});
- assert.equal(queue.adm_operational.admission_candidates,100);
+ assert.deepEqual(pending,{C:22,G:10,H:10});
+ assert.equal(queue.adm_operational.admission_candidates,128);
+ const flagged=dossiers.records.filter(r=>r.range_clue);
+ assert.deepEqual(flagged.map(r=>r.id.replace('adm-r208-fracciones-','')).sort(),[
+  'avanzado-2-0','avanzado-2-5','avanzado-3-4','avanzado-3-8','avanzado-3-9',
+  'basico-0-5','basico-2-0','basico-2-1','basico-2-2','basico-2-3','basico-2-5','basico-2-8'
+ ]);
+ for(const r of flagged){
+  assert.deepEqual(r.pending,['C']);
+  assert.equal(r.criteria.C.score,2);
+  assert.equal(r.criteria.H.score,3);
+  assert.notEqual(r.decision,'SUBMIT_NATIVE_ADJUDICATION');
+ }
+ for(const family of ['parte-entero','simplificacion','fraccion-restante','recuperacion-total']){
+  const group=bank.filter(q=>q.familyId==='r208-'+family);
+  assert.equal(group.length,10);
+  for(const q of group){
+   const row=dossiers.records.find(x=>x.id===q.id);
+   const pc={objective:row.review_nodes.split('/')[0]};
+   assert.equal(reviewShortForm(q,pc).rangeClue,!!row.range_clue);
+   assert.throws(()=>reviewShortForm(q,{objective:'FR-02'}));
+   assert.throws(()=>reviewShortForm({...q,correct:(q.correct+1)%4},pc));
+   assert.throws(()=>reviewShortForm({...q,level:'intermedio'},pc));
+   assert.throws(()=>reviewShortForm({...q,familyId:'r208-comparacion'},pc));
+  }
+ }
  const equivalent=bank.filter(q=>q.familyId==='r208-equivalencia');
  assert.equal(equivalent.length,10);
  for(const q of equivalent){

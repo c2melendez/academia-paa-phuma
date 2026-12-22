@@ -62,3 +62,9 @@ writeFileSync('reports/adm-cell-c09-pages.json',JSON.stringify(report,null,2)+'\
 console.log('ADM_CELL_C09_PUBLICATION_PROJECTION '+JSON.stringify({
  study:study.length,exam:reserved.length,publication_pending:report.publication_pending,new_pass:report.new_pass,
 }));
+
+// The last Pages projection must consume the complete Cell bank.
+if(process.env.RELEASE_SHA){
+ const {publishExam}=await import('./publish-proportions-exam.mjs');
+ await publishExam(root);
+}
