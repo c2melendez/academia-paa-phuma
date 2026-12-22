@@ -375,6 +375,29 @@ function inspectCandidate(q,source,view){
  }
  return result.pending.join('');
 }
+import {adjudicateCellC09} from '../qa/certification/cell-c09-adjudication.mjs';
+const recoveredCell=new Map();
+if(process.env.ADM92_CELL_REPORT){
+ let dossiers;
+ const replay=adjudicateCellC09(readFileSync(process.env.ADM92_CELL_REPORT),rows=>{dossiers=unique(rows)});
+ assert.equal(digest(replay),digest(receipt));
+ const cohort=prepareCellC09Pages();
+ const originalCell=unique([...cohort.study,...cohort.exam]);
+ const live=unique(bank);
+ for(const [id,d] of dossiers){
+  const decision=decisions.get(id);
+  assert.equal(d.content_hash,decision.reviewed_content_hash);
+  assert.equal(digest(d.criteria),decision.dossier_sha256);
+  const {candidateOnly,reviewStatus,semantic_status,...projection}=originalCell.get(id);
+  assert.equal(digest(projection),digest(live.get(id)));
+  assert.equal(published.get(id).reviewed_content_hash,d.content_hash);
+  assert.equal(published.get(id).content_hash,digest(projection));
+  assert.equal(decideNativeDossier(d).decision,'SUBMIT_NATIVE_ADJUDICATION');
+  recoveredCell.set(id,d.criteria);
+ }
+ assert.equal(recoveredCell.size,152);
+}
+console.log('ADM92_CELL_REPLAY',recoveredCell.size,'new_pass=0');
 const bySource=new Map(groups.flatMap(([,m])=>[...m]));
 for(const topic of ['Proporciones','Operaciones','Célula']){
  for(const role of ['estudio','simulacro']){
@@ -383,8 +406,9 @@ for(const topic of ['Proporciones','Operaciones','Célula']){
      let source=bySource.get(q.id)?.criteria;
      if(topic==='Proporciones')source=role==='estudio'?reviewedStudy.get(q.id):examCriteria(q);
      if(topic==='Célula'&&role==='estudio')source=decisions.has(q.id)?undefined:prior.get(q.id)?.criteria;
+     if(recoveredCell.has(q.id))source=recoveredCell.get(q.id);
      const key=inspectCandidate(q,source,browser.views[q.id]);
-     if(topic==='Proporciones')assert.equal(key,'H');
+     if(topic!=='Célula'||recoveredCell.size)assert.equal(key,'H');
      counts[key]=(counts[key]??0)+1;
    }
    console.log('ADM92_CONTENT_PENDING',topic,role,JSON.stringify(counts),'new_pass=0');
