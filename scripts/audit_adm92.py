@@ -92,11 +92,11 @@ def balanced_cell_exam(rows):
             'A puede recuperar su turgencia y B el flujo selectivo de ese ion',
             'Ambas deben reconstruir la pared antes de recuperar su función',
             'B debe recuperar la firmeza perdida para restablecer el flujo',
-            'A recupera el transporte de todos los iones y B forma cloroplastos'],
+            'A recupera la entrada selectiva del ion y B restablece la turgencia'],
         '006': [
-            'La hoja pierde su núcleo y la raíz conserva su organización',
+            'La hoja reduce la respiración y conserva la fijación de carbono',
             'La hoja fija menos carbono y ambos tejidos pueden mantener la respiración',
-            'La pared de la raíz le permite iniciar la fotosíntesis en oscuridad',
+            'La raíz aumenta la fijación de carbono para compensar a la hoja',
             'La producción de ATP se detiene en los dos tejidos al faltar luz'],
     }
     assert pool.keys() == choices.keys()
@@ -110,6 +110,13 @@ def balanced_cell_exam(rows):
         q['options'] = choices[key]
         q.pop('hash')
         q['review_status'] = 'PRIVATE_REVIEW'
+    for suffix, index, reason in [
+        ('005', 3, 'Se intercambian los efectos. En A se corrigió el contenido de agua y en B el transporte específico de un ion.'),
+        ('006', 0, 'La falta de luz reduce la fijación fotosintética. La respiración de la hoja puede continuar con sustratos y oxígeno.'),
+        ('006', 2, 'La raíz no mostró incorporación de carbono bajo luz. El ensayo no aporta evidencia de compensación en la oscuridad.')]:
+        q = pool[suffix]
+        assert index != q['correct']
+        q['optionExplanations'][str(index)] = reason + ' ' + q['explanation']
     assert sum(map(longest, pool.values())) == 2
     # A working transport system with a wrong destination is a sorting error.
     q = pool['003']
