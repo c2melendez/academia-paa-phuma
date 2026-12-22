@@ -62,7 +62,7 @@ def reviewed_alternatives(variants):
     return selected
 
 
-def inspect_options(page, count, check_input=frozenset()):
+def inspect_options(page, count, check_input=None):
     cdp = page.context.new_cdp_session(page)
     visited = set()
     options = page.locator('.question-panel .option')
@@ -78,25 +78,39 @@ def inspect_options(page, count, check_input=frozenset()):
         labels = [''.join(n.get('name',{}).get('value','').split()) for n in nodes
                   if not n['ignored'] and n['role']['value']=='button']
         assert len(expected)==4 and all(labels.count(t)==1 for t in expected)
-        if frame['value'] in check_input:
-            # Intercept before persistence. This measures button activation, not scoring.
-            options.first.evaluate("""el => {
-                window.inputEvents = [];
-                el.closest('.question-panel').addEventListener('click', e => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    window.inputEvents.push(e.target.closest('.option') === el);
-                }, true);
-            }""")
-            options.first.focus()
+        prompt = ''.join(page.locator('.question-panel h2').text_content().split())
+        headings = [''.join(n.get('name', {}).get('value', '').split()) for n in nodes
+                    if not n['ignored'] and n['role']['value'] == 'heading']
+        assert prompt and headings.count(prompt) == 1, (frame['value'], 'heading')
+        # Capture before persistence. Each option must receive its own three events.
+        options.first.evaluate("""el => {
+            window.inputEvents = [];
+            const panel = el.closest('.question-panel');
+            const buttons = [...panel.querySelectorAll('.option')];
+            panel.addEventListener('click', e => {
+                e.stopPropagation();
+                e.preventDefault();
+                window.inputEvents.push(buttons.indexOf(e.target.closest('.option')));
+            }, true);
+        }""")
+        options.first.focus()
+        for i in range(4):
+            if i:
+                page.keyboard.press('Tab')
+            button = options.nth(i)
+            assert button.evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
             page.keyboard.press('Enter')
             page.keyboard.press('Space')
-            options.first.tap()
-            assert page.evaluate('window.inputEvents') == [True, True, True]
-        options.first.focus()
-        for i in range(1,4):
-            page.keyboard.press('Tab')
-            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
+            button.tap()
+            assert button.evaluate('e=>e===document.activeElement'), 'Lost focus'
+        assert page.evaluate('window.inputEvents') == [i for i in range(4) for _ in range(3)]
+        for i in (2, 1, 0):
+            page.keyboard.press('Shift+Tab')
+            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Reverse Tab stop'
+    cdp.detach()
+    assert check_input is None or check_input <= visited
+    print('ADM92_H_AX_INPUT', count, 'headings', count*12, 'activations',
+          count*3, 'reverse Tab', 'Chromium emulation only')
     assert len(visited)==count and visited==set(result['snapshots'])
     return result
 
