@@ -357,12 +357,72 @@ function examCriteria(q){
      ...(k==='B'?{oracle_status:r.oracle_status}:{})}];
  }));
 }
+
+// PHUMA 2026, páginas impresas. Comparación cualitativa de la demanda
+// y del modo de respuesta. No se equipara dificultad ni acceso físico.
+const formPages={21:53,23:53,26:54,33:55,36:56,38:56};
+const studyForms=[
+ [/^En un taller/,[23,26],'precio por unidad y cantidad'],
+ [/^En un mapa/,[26],'distancia a partir de una escala directa'],
+ [/^La razón/,[26],'conservación de una razón entre dos cantidades'],
+ [/^Una llenadora/,[26,33],'tasa unitaria por división'],
+ [/^Un lote/,[26],'peso modificado en el mismo factor que la cantidad'],
+ [/^Con ritmo/,[33,26],'tiempo inverso a la capacidad conjunta'],
+ [/^Un horno/,[26],'producción en un intervalo distinto'],
+ [/^La oferta/,[21,26],'diferencia entre dos precios normalizados'],
+ [/^Un fondo/,[26],'cuota de un total repartido por razón'],
+ [/^Un plano/,[26],'escala con conversión de unidades'],
+ [/^Una bomba/,[33,26],'tiempo para producir el saldo tras una etapa'],
+ [/^Una cuadrilla/,[33,26],'duración restante con cambio de capacidad'],
+ [/^En \d+ horas?,? \d+ máquinas/,[26,33],'producción por máquina y tiempo'],
+ [/^Un depósito/,[26],'restablecimiento de la razón tras cambiar una parte'],
+ [/^Se juntan/,[26,23],'acumulación de aportes en dos mezclas'],
+ [/^Cada carpeta/,[23],'importe sobre las unidades facturadas'],
+ [/^Tres cuadernos/,[26,36],'precio proporcional con rebaja'],
+ [/^Un paquete de/,[23,26,36],'precio unitario, cortesía y descuento']
+];
+const formEvidence=[];
+function inspectForm(q,criteria,view){
+ assert.equal(q.subtopic,'Proporciones');
+ assert.equal(q.prompt.match(/¿/g)?.length,1);
+ assert.equal(q.options.length,4);
+ assert(q.options.every(v=>String(v).trim()&&Number.isFinite(Number(v))));
+ assert.equal(new Set(q.options.map(Number)).size,4);
+ assert.equal(criteria.B.oracle_status,'VERIFIED');
+ assert.match(view,/^[a-f0-9]{64}$/);
+ let items,demand;
+ if(q.bankRole==='simulacro'){
+  const r=recordsR3.get(q.id);
+  const anchors=r.form.anchors??[r.form];
+  for(const a of anchors)assert.equal(formPages[a.item],a.page);
+  items=anchors.map(a=>a.item);
+  demand=r.rationale;
+ }else{
+  const matches=studyForms.filter(([pattern])=>pattern.test(q.prompt));
+  assert.equal(matches.length,1,q.id);
+  [,items,demand]=matches[0];
+ }
+ assert(demand?.trim());
+ return {source_ref:'https://admisiones.unah.edu.hn/assets/Uploads/GUIA-PRE-U-UNAH-2026.pdf',
+  anchors:items.map(item=>({item,page:formPages[item]})),demand,
+  id:q.id,content_hash:digest(q),view,level:q.level,role:q.bankRole??'estudio',
+  scope:'Respuesta numérica contextual entre cuatro alternativas. Las anclas combinadas describen operaciones parciales.',
+  status:'FORM_ONLY'};
+}
+
 function inspectCandidate(q,source,view){
  assert.match(view,/^[a-f0-9]{64}$/);
  const criteria=structuredClone(source??{});
  // A prior H is never evidence for the presentation under test.
  criteria.H={status:'PARTIAL',evidence:[{id:q.id,content_hash:digest(q),view,
    dependencies:preview.dependency_hashes.ui,physical:'PENDING'}]};
+ if(q.subtopic==='Proporciones'){
+  const form=inspectForm(q,criteria,view);
+  criteria.H.evidence.push(form);
+  formEvidence.push(form);
+  assert.throws(()=>inspectForm({...q,options:q.options.slice(1)},criteria,view));
+  assert.throws(()=>inspectForm(q,{...criteria,B:{oracle_status:'REVIEW'}},view));
+ }
  const row={id:q.id,criteria,semantic_status:'REVIEW'};
  const result=decideNativeDossier(row);
  assert.equal(result.new_pass,0);
@@ -424,3 +484,7 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
    if(name!=='variants')assert.notEqual(browser.variants[id],view);
  }
 }
+
+assert.equal(unique(formEvidence).size,174);
+assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
+console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=PARTIAL new_pass=0');
