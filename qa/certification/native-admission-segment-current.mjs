@@ -101,7 +101,9 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // R3 extends the teacher and exclusive outputs after Study. Accept only
  // the reviewed pair together. The original Study cohort is checked below.
  const r3Audit='scripts/audit-teacher-pages.py',r3Pages='scripts/publish-cell-c09-pages.mjs';
- const r3=gitBlob(read(r3Audit))==='fb207de4c4b5450fd0aae2081ad733e94b666b6e'&&
+ // §9.2 separates original DOM text from decorative MathML in the Pages test.
+ // Accept only the two inspected audits for historical Study reconciliation.
+ const r3=['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930'].includes(gitBlob(read(r3Audit)))&&
   gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
  for(const [path,expected] of Object.entries(nativeStudyPins)){
   if(r3&&(path===r3Audit||path===r3Pages))continue;

@@ -4,6 +4,22 @@ import os
 import re
 from playwright.sync_api import sync_playwright, expect
 
+def verify_formula_text(locator, expected, exact=False):
+    # A piercing text locator concatenates the accessible source and decorative MathML.
+    # Check each representation separately on the same rendered node.
+    actual = locator.text_content()
+    assert actual == expected if exact else expected in actual, (expected, actual)
+    assert locator.is_visible()
+    for span in locator.locator('[data-adm92]').all():
+        assert span.evaluate("""el => {
+            const tree = el.shadowRoot;
+            const visual = tree?.querySelector('[aria-hidden=true][inert]');
+            const math = visual?.querySelector('math');
+            return !!tree?.querySelector('slot') && !!math && !math.querySelector('merror') &&
+                math.getBoundingClientRect().width > 0 && math.getBoundingClientRect().height > 0;
+        }"""), span.text_content()
+
+
 def audit_cell_study(page, base):
     with open('qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json', encoding='utf-8') as source:
         receipt = json.load(source)
@@ -38,7 +54,7 @@ def audit_cell_study(page, base):
         start.click()
         seen = set()
         for _ in ids:
-            item = study[page.locator('.question-panel h2').inner_text()]
+            item = study[page.locator('.question-panel h2').text_content()]
             assert item['id'] in ids and item['id'] not in seen
             seen.add(item['id'])
             expect(page.locator('#study-feedback')).to_have_count(0)
@@ -90,7 +106,7 @@ def audit_pr07_successors(browser, base):
                 expect(page.get_by_text('1 pregunta inédita de Proporciones disponible.', exact=False)).to_be_visible()
                 expect(start).to_be_enabled()
                 start.click()
-                expect(page.locator('.question-panel h2')).to_have_text(q['prompt'])
+                verify_formula_text(page.locator('.question-panel h2'), q['prompt'], exact=True)
                 expect(page.locator('#study-feedback')).to_have_count(0)
                 options = page.locator('.question-panel button[data-action=answer]')
                 expect(options).to_have_count(4)
@@ -98,10 +114,10 @@ def audit_pr07_successors(browser, base):
                 feedback = page.locator('#study-feedback')
                 expect(feedback).to_be_focused()
                 expect(feedback).to_contain_text('¡Correcto!' if i == q['correct'] else 'Revisa tu respuesta')
-                expect(feedback).to_contain_text(q['explanation'])
+                verify_formula_text(feedback, q['explanation'])
                 if i != q['correct']:
                     assert row['details'][i], q['id']
-                    expect(feedback).to_contain_text(row['details'][i])
+                    verify_formula_text(feedback, row['details'][i])
                 assert all(options.nth(k).is_disabled() for k in range(4))
                 page.locator('button[data-action=next-study]').click()
                 expect(page.locator('.question-panel h2')).to_have_count(0)

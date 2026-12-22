@@ -453,6 +453,10 @@ assert.throws(()=>validateTechnical({...technical,defects:['focus']}));
 assert.throws(()=>validateTechnical({...technical,sources:{}}));
 assert.throws(()=>validateTechnical({...technical,coverage:{...technical.coverage,views:{paths:0}}}));
 const receiptHash=digest(technical);
+import {technicalReceipt,proportionsIndex,reviewedSurface} from './adm92-pages.mjs';
+assert.equal(receiptHash,technicalReceipt,'Review changed browser evidence before release');
+reviewedSurface(readFileSync('dist/src/main.js','utf8'));
+const retained=[];
 // R5 task hashes and the OP-03 LearningBridge rule/example from the exact
 // Play checkout below, as projected by adm-uni-successors-bilateral.mjs.
 const opBytes=readFileSync('qa/certification/adm92-op-support.json');
@@ -542,6 +546,15 @@ function inspectCandidate(q,source,view){
  const result=decideNativeDossier(row);
  assert.equal(result.new_pass,0);
  assert.equal(result.semantic_status,'REVIEW');
+ if(q.subtopic==='Proporciones'){
+   const admission=evidence.find(e=>e.id===q.id);
+   assert.equal(admission.hash,digest(q));
+   assert.equal(result.decision,'SUBMIT_NATIVE_ADJUDICATION');
+   assert.equal(criteria.B.oracle_status,'VERIFIED');
+   assert.equal(criteria.H.evidence[0].technical.receiptHash,technicalReceipt);
+   assert([...('ABCDEFGH')].every(k=>[3,4].includes(criteria[k].score)));
+   retained.push(q);
+ }
  assert.equal(result.decision,result.pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION');
  assert(decideNativeDossier(row,{staleCriteria:['H']}).pending.includes('H'));
  for(const k of 'ABCDEFG')if(!result.pending.includes(k)){
@@ -602,6 +615,7 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
 }
 
 assert.equal(unique(formEvidence).size,174);
+console.log('ADM92_RETAIN_NATIVE Proporciones',retained.length,proportionsIndex(retained),'new_pass=0');
 assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
 console.log('ADM92_H_CHOICE_ONLY',bank.length,'production=NO_APLICA physical=PENDING new_pass=0');
 console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=TECHNICAL new_pass=0');
@@ -974,6 +988,13 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
     const stripped=structuredClone(row);
     stripped.criteria[k].evidence=[];
     assert(decideNativeDossier(stripped).pending.includes(k));
+  }
+  if(selected){
+    assert.equal(verdict.decision,'SUBMIT_NATIVE_ADJUDICATION');
+    const scores=Object.fromEntries(Array.from('ABCDEFGH',k=>[k,criteria[k].score]));
+    console.log('ADM92_VERSION_EVIDENCE',JSON.stringify({id,hash,view,series,scores,
+      dossier:digest(criteria),oracle:criteria.B.oracle_status,base:digest(base),reviewed:digest(q),
+      technical:receiptHash,decision:verdict.decision}));
   }
   privateDecisions.push({id,hash,view,series,selected,dossier:digest(criteria),decision:verdict.decision,pending:verdict.pending});
  }
