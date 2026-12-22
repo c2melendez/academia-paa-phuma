@@ -1,7 +1,7 @@
 // Only generated TeX reaches Temml. Neither bank text nor student input is executable.
 import temml from './vendor/temml.mjs';
 
-const atoms = /(?<![\p{L}\p{N}_/^])(?:\d{1,8}:\d{1,8}|operarios × horas|\d{1,6}\(x \+ \d{1,6}\) − \d{1,6} = \d{1,6}x \+ \d{1,6}|\d{0,6}x = \d{1,8}|CO[₂2]|H[₂2]O|O₂|cm[²³]|mm[²³]|m[²³]|\d{1,8}\/\d{1,8}|√\d{1,8}|\d{1,8}(?:\^\d{1,2}|[²³])|\d{1,8}(?:[.,]\d{1,6})?(?:[ ]*[×÷+−][ ]*\d{1,8}(?:[.,]\d{1,6})?){1,5})(?![\p{L}\p{N}_/^²³]|[.,]\d)/gu;
+const atoms = /(?<![\p{L}\p{N}_/^])(?:\d{1,8}:\d{1,8}|operarios × horas|\d{1,6}\(x \+ \d{1,6}\) − \d{1,6} = \d{1,6}x \+ \d{1,6}|\d{0,6}x = \d{1,8}|CO[₂2]|H[₂2]O|O₂|cm[²³]|mm[²³]|m[²³]|\d{1,8}\/\d{1,8}|√\(\d{1,8}\/\d{1,8}\)|√\d{1,8}|\d{1,8}(?:\^\d{1,2}|[²³])|\d{1,8}(?:[.,]\d{1,6})?(?:[ ]*[×÷+−][ ]*\d{1,8}(?:[.,]\d{1,6})?){1,5})(?![\p{L}\p{N}_/^²³]|[.,]\d)/gu;
 
 function toTex(raw) {
   if (raw.includes(':')) return raw.replace(':','\\mathbin{:}');
@@ -9,6 +9,9 @@ function toTex(raw) {
   if (raw === 'CO₂' || raw === 'CO2') return '\\mathrm{CO}_{2}';
   if (raw === 'H₂O' || raw === 'H2O') return '\\mathrm{H}_{2}\\mathrm{O}';
   if (raw === 'O₂') return '\\mathrm{O}_{2}';
+  // Only the explicit parentheses establish that the fraction is inside the root.
+  const radical = raw.match(/^√\((\d+)\/(\d+)\)$/);
+  if (radical) return '\\sqrt{(\\frac{'+radical[1]+'}{'+radical[2]+'})}';
   if (raw.startsWith('√')) return '\\sqrt{'+raw.slice(1)+'}';
   if (raw.includes('/')) {
     const [n,d] = raw.split('/');
