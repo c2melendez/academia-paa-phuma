@@ -110,20 +110,38 @@ def assistive_sample(page, teacher, alternatives):
                    and not r.get('adm92_review_variant') and not r.get('candidate_only')
                    and len(clean(r['options'][0]))>=2)
               for t in ['Proporciones','Operaciones','Célula'] for role in ['estudio','simulacro']]
+    sample.extend(next(r for r in teacher['rows'] if r['id']==key) for key in (
+        'adm-study-op-c09-basico-op-04-1', 'adm-r169-proporciones-basico-2-0'))
     sample.extend(alternatives)
     page.bring_to_front()
+    pos = log.stat().st_size
+    page.evaluate("""() => {
+        const b=document.createElement('button');
+        b.id='audio-check';
+        b.textContent='Prueba sonora 305';
+        document.body.append(b); b.focus();
+    }""")
+    page.wait_for_timeout(1200)
+    with log.open('rb') as f:
+        f.seek(pos)
+        lines=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
+        print('ORCA_CONTROL',len(lines),[s[-90:] for s in lines if '305' in s][:1])
+    page.evaluate("document.getElementById('audio-check').remove()")
     page.evaluate('rs=>{window.readerStream=window.auditCandidate(true,rs)}',sample)
     matched = 0
     for row in sample:
         frame = page.evaluate('()=>window.readerStream.next()')
         assert frame['value']==row['id']
         button = page.locator('.question-panel .option').first
+        page.locator('.question-panel .option').nth(1).focus()
+        page.wait_for_timeout(370)
         pos = log.stat().st_size
-        button.focus()
+        page.keyboard.press('Shift+Tab')
+        assert button.evaluate('el=>el===document.activeElement')
         deadline = time.monotonic()+3
         found = False
         while time.monotonic()<deadline:
-            page.wait_for_timeout(170)
+            page.wait_for_timeout(200)
             with log.open('rb') as f:
                 f.seek(pos)
                 events=[s for s in f.read().decode(errors='replace').splitlines() if 'SPEECH OUTPUT' in s]
@@ -136,7 +154,7 @@ def assistive_sample(page, teacher, alternatives):
     assert matched==len(sample)
 
 
-def audit(browser, base):
+def audit(browser, base, reader=False):
     original = Path('src/main.js')
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / original
@@ -158,6 +176,16 @@ def audit(browser, base):
     errors = []
     page.on('pageerror',lambda error: errors.append(str(error)))
     probe = Path('scripts/probe-adm92.js').read_text()
+    if reader:
+        teacher = json.loads(Path('dist/revision-docente-publica.json').read_text())
+        variants = [r for r in teacher['rows'] if r.get('adm92_review_variant') is True]
+        page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\\n'+probe))
+        page.goto(base)
+        page.wait_for_timeout(1500)
+        assistive_sample(page, teacher, reviewed_alternatives(variants))
+        assert not errors, errors
+        page.close()
+        return
     reference = browser.new_page(viewport={'width':390,'height':844},has_touch=True)
     reference.on('pageerror',lambda error: errors.append(str(error)))
     reference.route('**/src/main.js*',lambda route:route.fulfill(content_type='text/javascript',body=app+'\n'+probe))
@@ -211,7 +239,6 @@ def audit(browser, base):
     print('ADM92_PRIVATE_GH', len(alternatives), 'repairs', repairs['paths'], 'paths',
           hashlib.sha256(json.dumps(repairs['snapshots'],sort_keys=True).encode()).hexdigest(),
           'new_pass=0')
-    assistive_sample(page,teacher,alternatives)
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -228,8 +255,10 @@ def audit(browser, base):
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=False,args=['--force-renderer-accessibility'])
+        import sys
+        reader = sys.argv[1:] == ['--orca']
+        browser = pw.chromium.launch(headless=not reader,args=['--force-renderer-accessibility'] if reader else [])
         try:
-            audit(browser, 'http://127.0.0.1:8766/')
+            audit(browser, 'http://127.0.0.1:8766/', reader)
         finally:
             browser.close()
