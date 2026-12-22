@@ -271,7 +271,15 @@ with sync_playwright() as p:
     def attach_probe(route):
         response = route.fetch()
         assert response.body() == built
-        route.fulfill(response=response, body=built + b'\n' + Path('scripts/probe-adm92.js').read_bytes())
+        # Decode only the display style produced by AMS fractions in Pages.
+        probe = Path('scripts/probe-adm92.js').read_bytes()
+        assert probe.count(b"case 'math':") == 1
+        display = b'''case 'mstyle':
+       if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
+          node.firstElementChild.localName==='mfrac')return children[0];
+       throw Error(id+' unexpected AMS style');
+     '''
+        route.fulfill(response=response, body=built + b'\n' + probe.replace(b"case 'math':", display + b"case 'math':"))
     measured.route('**/src/main.js*', attach_probe)
     measured.goto(base)
     # AMS extension. Preserve every existing R3 assertion below.

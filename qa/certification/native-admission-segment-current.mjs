@@ -112,10 +112,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // §9.2 separates original DOM text from decorative MathML in the Pages test.
  // Accept only the inspected audits for historical Study reconciliation.
  // The AMS browser assertion is additive. Require both the exact enhanced
- // audit and the historical R3 audit after removing only the insertion.
+ // audit and the historical R3 audit after reverting just the two additions.
  const audit=read(r3Audit);
- const originalAudit=gitBlob(audit)==='8571b7c235cdc2839acdb0fe53bacfdf05bf62e0'
-  ? Buffer.from(audit.toString().replace(/    # AMS extension\.[\s\S]*?(?=    observed = measured\.evaluate)/,''))
+ const originalAudit=gitBlob(audit)==='8116e227eb1b226af1543a8d2cef122a9da7aee4'
+  ? Buffer.from(audit.toString()
+    .replace(/        # Decode only the display[\s\S]*?(?=        route\.fulfill\(response=response, body=built)/,'')
+    .replace(`probe.replace(b"case 'math':", display + b"case 'math':")`,"Path('scripts/probe-adm92.js').read_bytes()")
+    .replace(/    # AMS extension\.[\s\S]*?(?=    observed = measured\.evaluate)/,''))
   : audit;
  const r3=['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930','d1059108679164f8021b4bc0e3da43aa35832a88'].includes(gitBlob(originalAudit))&&
   gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
