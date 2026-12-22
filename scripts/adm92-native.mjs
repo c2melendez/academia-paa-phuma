@@ -415,7 +415,9 @@ function inspectCandidate(q,source,view){
  const criteria=structuredClone(source??{});
  // A prior H is never evidence for the presentation under test.
  criteria.H={status:'PARTIAL',evidence:[{id:q.id,content_hash:digest(q),view,
-   dependencies:preview.dependency_hashes.ui,physical:'PENDING'}]};
+   dependencies:preview.dependency_hashes.ui,revision:'d0243b23062501f4843d465c1993882016d3919c',
+   role:q.bankRole??'estudio',interaction:'SINGLE_CHOICE',production:'NO_APLICA',
+   physical:{navigation:'PENDING',touch:'PENDING',screen_reader:'PENDING'}}]};
  if(q.subtopic==='Proporciones'){
   const form=inspectForm(q,criteria,view);
   criteria.H.evidence.push(form);
@@ -423,6 +425,8 @@ function inspectCandidate(q,source,view){
   assert.throws(()=>inspectForm({...q,options:q.options.slice(1)},criteria,view));
   assert.throws(()=>inspectForm(q,{...criteria,B:{oracle_status:'REVIEW'}},view));
  }
+ assert.equal(q.options.length,4);
+ assert(['estudio','simulacro'].includes(q.bankRole??'estudio'));
  const row={id:q.id,criteria,semantic_status:'REVIEW'};
  const result=decideNativeDossier(row);
  assert.equal(result.new_pass,0);
@@ -487,4 +491,5 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
 
 assert.equal(unique(formEvidence).size,174);
 assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
+console.log('ADM92_H_CHOICE_ONLY',bank.length,'production=NO_APLICA physical=PENDING new_pass=0');
 console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=PARTIAL new_pass=0');
