@@ -103,7 +103,13 @@ function examDossier(q, row){
   teacher_status:'PENDING',empirical_status:'NOT_RUN'};
 }
 
-export function adjudicateCellC09(reportBytes){
+export function adjudicateCellC09(reportBytes, collect){
+ const dossiers=[];
+ function capture(q,dossier){
+  const decision=nativeRow(q,dossier);
+  if(collect)dossiers.push(dossier);
+  return decision;
+ }
  assert.equal(createHash('sha256').update(reportBytes).digest('hex'),source.report_sha256,'informe ajeno a la revisión');
  const report=JSON.parse(reportBytes);
  assert.equal(report.checkout,source.checkout);
@@ -126,14 +132,15 @@ export function adjudicateCellC09(reportBytes){
   assert.equal(position.decision,'SUBMIT_NATIVE_ADJUDICATION');
   const dossier=measured.findLast(d=>d.id===q.id&&d.content_hash===position.content_hash&&d.criteria&&d.decision==='SUBMIT_NATIVE_ADJUDICATION');
   assert.ok(dossier,'falta expediente completo '+q.id);
-  return [nativeRow(q,dossier)];
+  return [capture(q,dossier)];
  });
  for(const q of exam){
   const observed=reserved.get(q.id);
   assert.equal(observed.content_hash,digest(q));
-  decisions.push(nativeRow(q,examDossier(q,observed)));
+  decisions.push(capture(q,examDossier(q,observed)));
  }
  assert.equal(decisions.length,152);
+ if(collect)collect(dossiers);
  return {schema:1,scope:'NATURALES-01',authority:'NATIVE_CELL_ADJUDICATION_PENDING_PAGES',source,
   published,decisions,full_exam_enabled:false,publication_pending:true,new_pass:0};
 }
