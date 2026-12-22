@@ -8,7 +8,7 @@ import {prepareCellC09Pages,readCellC09PagesE1,reconcileCellC09PagesE1} from '..
 import {BANK as legacyBank} from '../dist/data/questionBank.js';
 import {APPROVED_PROPORTIONS as original,PROPORTIONS_STUDY as study} from '../dist/data/approvedProportions.js';
 import {CELL_STUDY_PUBLISHED as cell} from '../dist/data/cellStudyPublished.js';
-import {EXCLUSIVE_ADMISSIONS as admissions,EXCLUSIVE_BANK as exclusiveBank} from '../dist/data/contractualPublished.js';
+import {CONTRACT,EXCLUSIVE_ADMISSIONS as admissions,EXCLUSIVE_BANK as exclusiveBank} from '../dist/data/contractualPublished.js';
 import {OPERATIONS_STUDY_PUBLISHED as operations} from '../dist/data/operationsStudyPublished.js';
 import {digest} from '../qa/certification/incremental-index.mjs';
 const op=prepareStudyC09Publication();
@@ -160,7 +160,7 @@ const index=bank.map(({id,area,topic,subtopic,level},i)=>({id,area,topic,subtopi
  content_hash:digest(bank[i]),check_hash:fingerprint(bank[i])}));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const candidate=execFileSync('git',['apply','--numstat','qa/certification/adm92-preview.patch'],{encoding:'utf8'});
-assert.deepEqual(candidate.trim().split('\n').map(line=>line.split('\t')[2]),['src/main.js']);
+assert.deepEqual(candidate.trim().split('\n').map(line=>line.split('\t')[2]),['src/main.js','src/style.css']);
 const main=readFileSync('src/main.js');
 const patch=readFileSync('qa/certification/adm92-preview.patch');
 const dependencies=Object.fromEntries(['src/format.mjs','src/notation.mjs','src/vendor/temml.mjs'].map(p=>[p,sha(readFileSync(p))]));
@@ -418,7 +418,8 @@ const environment={engine:'Chromium',version:browser.browserVersion,viewport:[39
  probe:sha(readFileSync('scripts/probe-adm92.js')),driver:sha(readFileSync('scripts/audit_adm92.py')),
  mandate_sha256:'a4286398414a02f3d2c597ef5b267a8e76e2abc87a47c8934046510418202331'};
 const physicalQueue=new Map();
-const surfaceVersion=digest([preview.dependency_hashes.ui,...['dist/src/main.js','dist/src/style.css','dist/index.html'].map(p=>sha(readFileSync(p)))]);
+assert.equal(browser.candidateStyle,'b445c3aab7d1f3dfe4f81c055fc63da2951a32f898b9467087416b007a273bfb');
+const surfaceVersion=digest([preview.dependency_hashes.ui,browser.candidateStyle,...['dist/src/main.js','dist/src/style.css','dist/index.html'].map(p=>sha(readFileSync(p)))]);
 function pendingAccess(role,id,hash,view){
  const component=role==='estudio'?'studySession':'examInProgress+examReviewScreen';
  assert(['estudio','simulacro'].includes(role));
@@ -714,7 +715,7 @@ function operationDemand(q){
 const teacherRows=JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows;
 const teacherById=unique(teacherRows.filter(t=>t.adm92_review_variant));
 const liveById=unique(bank);
-import {cellDemand,privateSignals,solveTransformation} from './adm92-private-review.mjs';
+import {cellDemand,privateSignals,solveTransformation,previewDistribution,reviewDiversity} from './adm92-private-review.mjs';
 const {aligned,...earlier}=browser.privateRows;
 const successors=unique(Object.values(earlier).flat());
 assert.equal(successors.size,19);
@@ -729,6 +730,10 @@ const ledgerBank=new Map([...legacyBank,...bank].map(q=>[q.id,q]));
 const {ADM92_PLAY_GAMES:gamesFile,ADM92_PLAY_ROOT:playRoot}=process.env;
 assert.equal(Boolean(gamesFile),Boolean(playRoot));
 const screen=gamesFile?privateSignals([...current.values()],[...ledgerBank.values()],c09,playRoot,gamesFile):null;
+const distribution=previewDistribution(bank,current,CONTRACT);
+const otherFile=process.env.ADM92_PLAY_OTHER;
+assert(!otherFile||screen,'Full inventory requires C09 games and the reviewed Play checkout');
+const diversity=otherFile?reviewDiversity(current,screen,distribution,teacherRows,otherFile):null;
 const privateDecisions=[],observedScience=new Set();
 const visiblePayload=q=>[q.prompt,q.options,q.correct,q.explanation,q.optionExplanations];
 for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],['tray',1],['section',1],['aligned',22]]){
@@ -824,13 +829,25 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',6],
       reason:'El estímulo delimita la observación y la inferencia solicitada. '+o.reason,
       evidence:[{...support,stimulus:o.signature}]};
   }
+  if(selected&&diversity){
+    const {kind,scope,extra,peers,rationale}=diversity.get(id);
+    assert.equal(scope.role,q.role);
+    assert.equal(scope.level,q.level);
+    assert.equal(scope.family,base.familyId);
+    assert.equal(criteria.B.oracle_status,'VERIFIED');
+    assert.equal(criteria.A.status,'ASSESSED_SUFFICIENT');
+    criteria.G={status:'ASSESSED_SUFFICIENT',score:3,
+      reason:kind+' · '+rationale+' '+criteria.A.reason+' '+o.reason,
+      evidence:[{...criteria.G.evidence[0],scope,kind,extra,peers,source:digest(base),
+        sameStimulus:stimulusKey(base)===stimulusKey(q),reuseId:true,new_pass:0}]};
+  }
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
   assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert(verdict.pending.includes('H'));
-  for(const k of 'ABCDEF')if(criteria[k]?.score===3){
+  for(const k of 'ABCDEFG')if(criteria[k]?.score===3){
     assert(!verdict.pending.includes(k));
     const stripped=structuredClone(row);
     stripped.criteria[k].evidence=[];
@@ -872,7 +889,9 @@ assert.equal(latest.length,41);
 assert(latest.every(x=>!x.pending.some(k=>'BCDE'.includes(k))));
 assert.equal(latest.filter(x=>!x.pending.includes('A')).length,41);
 assert.equal(latest.filter(x=>!x.pending.includes('F')).length,41);
-console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=41 BCDE=41 F=41 H=PARTIAL new_pass=0',screen?'G=PARTIAL':'G=NOT_RUN');
+for(const r of latest)assert.deepEqual(r.pending,diversity?['H']:['G','H']);
+console.log('ADM92_CURRENT_PRIVATE',latest.length,'A=41 BCDE=41 F=41 H=PARTIAL new_pass=0',
+ diversity?'G=41_LOCAL_REVIEW_ONLY':screen?'G=PARTIAL':'G=NOT_RUN');
 for(const old of privateDecisions.filter(r=>r.decision==='REPAIR'||r.pending.includes('B')||r.pending.includes('D')&&!r.pending.includes('E'))){
  const successors=privateDecisions.filter(r=>r.id===old.id&&r.selected&&r.hash!==old.hash);
  assert.equal(successors.length,1);

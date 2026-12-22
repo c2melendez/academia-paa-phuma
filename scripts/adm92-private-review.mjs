@@ -177,3 +177,155 @@ export function solveTransformation(q){
  assert.deepEqual(valid,[q.options[q.correct]]);
  return reason;
 }
+
+import {candidateBank} from './phuma-pair-preventive-screen.mjs';
+import {stimulusKey} from '../src/certification/identity.js';
+import {resolveScopedIdentitySignals} from '../qa/certification/native-dossier-gate.mjs';
+
+// Generate the optional ADM92_PLAY_OTHER file in Play at 195d32f:
+// node --import ./scripts/ts-resolve.mjs --input-type=module -e "
+// import {pool} from './scripts/inventory-items.mjs';
+// import {coverageRows} from './src/lib/coverage.ts';
+// const rows=coverageRows().filter(x=>!['Proporciones','Operaciones','Célula'].includes(x.subtopic));
+// process.stdout.write(JSON.stringify(rows.flatMap(x=>pool(x,false,x.area==='naturales'?'CE01':'R222'))))" > /tmp/other.json
+// Include every other Play inventory cell once, using the same providers as
+// scripts/inventory-items.mjs. The 1,350 games in the paired C09 projection
+// are already screened by privateSignals. No external checkout runs in CI.
+function extraFields(q){
+ const texts=[q.prompt,q.passage,q.question,q.q,q.flawed,q.gap,
+    q.tokens?.map(t=>t.t).join(' '),q.tiles?.map(t=>t.w).join(' '),
+    ...[q.claims,q.assertions,q.steps].flatMap(list=>(list??[]).map(t=>typeof t==='string'?t:t.text??t.label))];
+ return [...new Set(texts.filter(t=>typeof t==='string'&&t.trim()))];
+}
+function extraScreen(current,teacher,otherFile){
+ const inventory=JSON.parse(readFileSync(otherFile));
+ assert.equal(inventory.length,39150);
+ assert.equal(new Set(inventory.map(q=>q.id)).size,inventory.length);
+ const snapshot=digest(inventory);
+ assert.equal(snapshot,'8a298e3f022dcf964def5b42eaaa27bc577317ea6d46873f93cc4531adce5ffe');
+ const candidates=candidateBank();
+ const targets=current.map(q=>({id:q.id,fields:[fingerprintVisible(q.prompt)]}));
+ const local=digest([...candidates,...teacher]);
+ assert.equal(local,'f1c130eb204b237df5aebdb089e7afb1aa28133943ebaa514e72a031bb1cc6df');
+ const hits=[];
+ const counts=new Map(current.map(q=>[q.id,0]));
+ const cache=new Map();
+ for(const q of [...inventory,...candidates,...teacher]){
+   const fields=extraFields(q);
+   assert(fields.length,q.id);
+   const peer={id:q.id,fields:fields.map(str=>{
+     if(!cache.has(str))cache.set(str,fingerprintVisible(str));
+     return cache.get(str);
+   })};
+   for(const x of targets){
+     if(x.id===q.id)continue;
+     counts.set(x.id,counts.get(x.id)+1);
+     const hit=compareFields(x,peer);
+     if(hit)hits.push(hit);
+   }
+ }
+ assert.deepEqual(hits,[],'New visible signal needs individual review');
+ assert([...counts.values()].every(n=>n===40055));
+ return {snapshot,local,compared:40055};
+}
+
+import {assembleFreshStudy,measureFiveSessions} from '../src/certification/freshExam.js';
+import {allocateExclusiveSubtopic} from '../src/certification/exclusiveSubtopic.js';
+
+function assertIndependent(rows){
+ assert.equal(new Set(rows.map(q=>q.id)).size,rows.length,'ID alias');
+ assert.equal(new Set(rows.map(stimulusKey)).size,rows.length,'Repeated stimulus');
+}
+
+// Replace a version in memory only. Keep the actual selector's scope fields
+// but never copy publication decisions or count a revision as another ID.
+export function previewDistribution(bank,current,contract){
+ const before=digest(bank);
+ const projected=bank.map(({id,area,topic,subtopic,level,familyId,bankRole,prompt,passage,visual,options})=>{
+   const q=current.get(id);
+   if(q)assert.deepEqual([q.role,q.subtopic,q.level],[bankRole??'estudio',subtopic,level]);
+   return {id,area,topic,subtopic,level,familyId,bankRole,passage,visual,
+     prompt:q?.prompt??prompt,options:q?.options??options,candidateOnly:true};
+ });
+ assertIndependent(projected);
+ const [sample]=projected;
+ assert.throws(()=>assertIndependent([sample,{...sample,options:[...sample.options].reverse()}]),/ID alias/);
+ assert.throws(()=>assertIndependent([sample,{...sample,id:'alias',options:[...sample.options].reverse()}]),/Repeated stimulus/);
+ const distribution=new Map();
+ for(const subtopic of ['Proporciones','Operaciones','Célula'])for(const level of contract.levels){
+   const cohort=projected.filter(q=>q.subtopic===subtopic&&q.level===level);
+   const study=cohort.filter(q=>q.bankRole!=='simulacro');
+   const exam=cohort.filter(q=>q.bankRole==='simulacro').sort((a,b)=>a.id.localeCompare(b.id,'es'));
+   const area=contract.areas.find(a=>a.id===study[0].area);
+   const scope={...area.subtopics.find(t=>t.subtopic===subtopic),area:area.id,level};
+   assert.equal(study.length,50);
+   assert.equal(exam.length,scope.per_level);
+   assert.throws(()=>allocateExclusiveSubtopic(exam,scope),/Déficit/);
+   const preview=allocateExclusiveSubtopic(exam,scope,{candidatePreview:true});
+   assert.equal(preview.contractual,false);
+   assert.deepEqual(preview.forms.map(f=>f.length),scope.reference_forms);
+   const remember=(id,form,round,role)=>{
+     const item=cohort.find(q=>q.id===id);
+     assert.equal(item.bankRole??'estudio',role);
+     if(!distribution.has(id))distribution.set(id,{family:item.familyId,role,level,subtopic,positions:[]});
+     const entry=distribution.get(id);
+     assert.equal(entry.positions.length,round);
+     entry.positions.push(form+1);
+   };
+   preview.forms.forEach((form,i)=>form.forEach(q=>remember(q.id,i,0,'simulacro')));
+   for(let round=0;round<10;round++){
+     let seed=round+1;
+     const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+     const result=measureFiveSessions(study,(pool,h)=>assembleFreshStudy(pool,scope,h,random));
+     assert(result.complete&&result.distinct===50);
+     for(const [i,ids] of result.forms.entries()){
+       assert.equal(ids.length,10);
+       ids.forEach(id=>remember(id,i,round,'estudio'));
+     }
+   }
+ }
+ assert.equal(distribution.size,516);
+ assert.equal(digest(bank),before);
+ for(const [id,q] of current){
+   const d=distribution.get(id);
+   assert(d.family&&d.positions.length===(q.role==='estudio'?10:1));
+ }
+ console.log('ADM92_PRIVATE_DISTRIBUTION',distribution.size,'study=450 sessions=450 exam=66 preview only',digest([...distribution].sort()),'new_pass=0');
+ return distribution;
+}
+
+export function reviewDiversity(current,screen,distribution,teacher,otherFile){
+ const rows=[...current.values()].sort((a,b)=>a.id<b.id?-1:1);
+ assert.equal(digest(rows),'09953bdc84e3449cf7fce16abc46302eac2746a8f8d81393390e3c88dbccba6d');
+ const extra=extraScreen(rows,teacher,otherFile);
+ const decisions=new Map();
+ for(const q of rows){
+   const x=screen.get(q.id),scope=distribution.get(q.id);
+   assert.equal(x.item,digest(q));
+   const peerHashes=new Map(),near=new Map();
+   for(const [peer,hash,left,right] of x.signals){
+     const y=screen.get(peer);
+     assert.equal(hash,y.item);
+     assert.equal(scope.family,distribution.get(peer).family);
+     assert(y.signals.some(([id,h])=>id===q.id&&h===x.item));
+     assert.notDeepEqual(left,right);
+     peerHashes.set(peer,hash);
+     near.set(peer,{decision:'DISTINCT_PEDAGOGICAL_STIMULUS',peer_id:peer,item_hash:x.item,peer_hash:hash,
+       evidence_ref:digest([x.snapshot,scope,left,right]),
+       reason:'Cambian los operandos de la transformación que se debe reconocer. '+left.join(', ')+' frente a '+right.join(', ')+'.'});
+   }
+   const signals={exact:[],compound:[],near:[...near.keys()]};
+   const resolve=(s,itemHash=x.item)=>resolveScopedIdentitySignals(s,near,{itemHash,peerHashes});
+   assert(!resolve(signals).hold);
+   assert(resolve({...signals,exact:['alias']}).hold);
+   if(near.size)assert(resolve(signals,digest(q.id)).hold);
+   const kind=near.size?'CONSOLIDACION_PARAMETRICA':'VARIANTE_PEDAGOGICA_CONTROLADA';
+   const rationale=near.size?
+     'La comparación numérica sola no basta. Varían los datos y la posición de las alternativas dentro de la familia.':
+     q.role==='simulacro'?'La tarea se reserva a una forma del nivel, sin usarla como ejemplo ni pregunta de Estudio.':
+     'La variante ocupa el mismo lugar curricular que su antecedente. Se verifica la rotación sin contar ambas versiones.';
+   decisions.set(q.id,{kind,scope,extra,peers:[...near.values()],rationale});
+ }
+ console.log('ADM92_PRIVATE_G',decisions.size,'extra comparisons',extra.compared*rows.length,digest([...decisions]),'new_pass=0');
+ return decisions;
+}

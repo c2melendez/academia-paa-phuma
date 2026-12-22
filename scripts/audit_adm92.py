@@ -351,6 +351,40 @@ def aligned_versions(rows):
     return out
 
 
+def check_focus_ring(button, key):
+    # Run after keyboard navigation, never infer keyboard focus from a tap.
+    ratios = button.evaluate("""e=>{
+        if (e !== document.activeElement || !e.matches(':focus-visible')) return [];
+        const root = document.documentElement;
+        const saved = root.getAttribute('data-theme');
+        function luminance(color) {
+            const m = /^rgb\\((\\d+), (\\d+), (\\d+)\\)$/.exec(color);
+            if (!m) throw Error('Expected opaque sRGB: '+color);
+            const [r,g,b] = m.slice(1).map(n=>n/255).map(v=>
+                v<=0.04045 ? v/12.92 : ((v+0.055)/1.055)**2.4);
+            return 0.2126*r + 0.7152*g + 0.0722*b;
+        }
+        try {
+            return ['light','dark'].map(theme=>{
+                root.dataset.theme=theme;
+                const s=getComputedStyle(e);
+                if (s.outlineStyle==='none' || parseFloat(s.outlineWidth)<2 ||
+                    parseFloat(s.outlineOffset)<1) return 0;
+                let node=e.parentElement;
+                while(node && getComputedStyle(node).backgroundColor==='rgba(0, 0, 0, 0)')
+                    node=node.parentElement;
+                if(!node || getComputedStyle(node).backgroundImage!=='none') return 0;
+                const fg=luminance(s.outlineColor), bg=luminance(getComputedStyle(node).backgroundColor);
+                return (Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05);
+            });
+        } finally {
+            if(saved===null) root.removeAttribute('data-theme');
+            else root.dataset.theme=saved;
+        }
+    }""")
+    assert len(ratios) == 2 and min(ratios) >= 3, (key, 'focus contrast', ratios)
+
+
 def inspect_options(page, count, check_input=None):
     cdp = page.context.new_cdp_session(page)
     visited = set()
@@ -389,6 +423,8 @@ def inspect_options(page, count, check_input=None):
                 page.keyboard.press('Tab')
             button = options.nth(i)
             assert button.evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
+            if i == 3:
+                check_focus_ring(button, frame['value'])
             page.keyboard.press('Enter')
             page.keyboard.press('Space')
             button.tap()
@@ -396,7 +432,7 @@ def inspect_options(page, count, check_input=None):
         assert page.evaluate('window.inputEvents') == [i for i in range(4) for _ in range(3)]
         for i in (2, 1, 0):
             page.keyboard.press('Shift+Tab')
-            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Reverse Tab stop'
+            check_focus_ring(options.nth(i), frame['value'])
         # Release the interceptor and drive the delegated production handler.
         page.evaluate('window.observeOnly.abort()')
         sim = options.first.get_attribute('data-action') == 'exam-answer'
@@ -419,18 +455,65 @@ def inspect_options(page, count, check_input=None):
     print('ADM92_RECOVERY', recovery, 'new_pass=0')
     cdp.detach()
     assert check_input is None or check_input <= visited
+    print('ADM92_H_FOCUS_RING', 8*count, 'checks, light and dark, Chromium')
     print('ADM92_H_AX_INPUT', count, 'headings', count*12, 'activations',
           count*3, 'reverse Tab', 'Chromium emulation only')
     assert len(visited)==count and visited==set(result['snapshots'])
     return result
 
 
-def contrast_proportions(browser, base, overlay, probe, expected):
-    """Check system focus indicators at narrow width, separately from touch."""
-    page = browser.new_page(viewport={'width': 320, 'height': 600}, forced_colors='active')
+def serve_candidate(page, base, overlay, probe, style):
+    # Keep the historical stylesheet on disk and on the reference page.
+    loaded = []
+    def stylesheet(route):
+        loaded.append(route.request.url)
+        route.fulfill(content_type='text/css', body=style)
+    page.route('**/src/style.css*', stylesheet)
     page.route('**/src/main.js*', lambda route: route.fulfill(
         content_type='text/javascript', body=overlay+'\n'+probe))
     page.goto(base)
+    assert len(loaded) == 1
+
+
+def narrow_exam_reviews(browser, base, overlay, style, private):
+    """Exercise all four deferred labels, including the longest wrong answer."""
+    narrow = browser.new_page(viewport={'width': 320, 'height': 690})
+    probe = """window.checkReviewWidth = rows => {
+        const live = EXCLUSIVE_BANK.filter(q=>['Proporciones','Operaciones','Célula'].includes(q.subtopic));
+        let paths = 0;
+        for (const q of [...live, ...rows.map(r=>{
+            const base = live.find(q=>q.id===r.id);
+            if (!base || base.subtopic!==r.subtopic) throw Error('Unknown exam version');
+            return {...base,...r};
+        })]) {
+            reviewIndex=0;
+            for (let i=0;i<4;i++) {
+                exam={questions:[q],answers:{[q.id]:i}};
+                shell(examReviewScreen());
+                const panel=APP.querySelector('.question-panel');
+                const cells=[...panel.querySelectorAll('.options .option')];
+                if(cells.length!==4 || !cells[i].textContent.includes(i===q.correct?'Correcta':'Tu respuesta'))
+                    throw Error('Missing review label '+q.id);
+                if(panel.scrollWidth>panel.clientWidth+1 || cells.some(el=>
+                    el.scrollWidth>el.clientWidth+1 || el.getBoundingClientRect().right>innerWidth+1))
+                    throw Error('Review overflow '+q.id+' option '+i);
+                paths++;
+            }
+        }
+        return [live.length,rows.length,paths];
+    };"""
+    serve_candidate(narrow, base, overlay, probe, style)
+    cases = [r for r in private if r['role'] == 'simulacro']
+    result = narrow.evaluate('rows => window.checkReviewWidth(rows)', cases)
+    assert result == [66, 13, 316], result
+    narrow.close()
+    print('ADM92_H_NARROW_REVIEW', result, '320px, preview only')
+
+
+def contrast_proportions(browser, base, overlay, probe, expected, style):
+    """Check system focus indicators at narrow width, separately from touch."""
+    page = browser.new_page(viewport={'width': 320, 'height': 600}, forced_colors='active')
+    serve_candidate(page, base, overlay, probe, style)
     page.evaluate('window.probeStream=window.auditCandidate(true,null,false,true);true')
     seen = set()
     buttons = page.locator('.question-panel .option')
@@ -479,9 +562,14 @@ def audit(browser, base):
         target = Path(folder) / original
         target.parent.mkdir()
         shutil.copyfile(original, target)
+        css = Path('src/style.css')
+        assert css.read_bytes() == Path('dist/src/style.css').read_bytes()
+        shutil.copyfile(css, Path(folder) / css)
         patch = Path('qa/certification/adm92-preview.patch').resolve()
         subprocess.run(['git','apply',str(patch)],cwd=folder,check=True)
         candidate = target.read_text()
+        style = (Path(folder) / css).read_bytes()
+        assert style.startswith(css.read_bytes()) and len(style) > css.stat().st_size
     # The probe must never silently omit a second change to the application.
     def shell(text):
         return text[text.index('function shell(content)'):text.index('function home()')]
@@ -526,12 +614,13 @@ def audit(browser, base):
     before_aligned = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', aligned)
     reference.close()
+    projected = {**latest, **{q['id']: q for q in aligned}}
+    narrow_exam_reviews(browser, base, overlay, style, projected.values())
     # CSS magnification at a 390 CSS-pixel equivalent width, before and after
     # each choice. Keep this separate from the 390px input/focus run.
     enlarged = browser.new_page(viewport={'width':780,'height':844})
     enlarged.on('pageerror',lambda error: errors.append(str(error)))
-    enlarged.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
-    enlarged.goto(base)
+    serve_candidate(enlarged, base, overlay, probe, style)
     enlarged.evaluate("document.documentElement.style.zoom='2'")
     for cohort, expected in [(None,baseline),(variants,before_variants),(alternatives,before_repairs),
                              (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray),(section,before_section),(aligned,before_aligned)]:
@@ -539,13 +628,12 @@ def audit(browser, base):
         assert zoomed == expected
         print('ADM92_H_ZOOM',len(zoomed['snapshots']),zoomed['paths'],'CSS 200%')
     enlarged.close()
-    page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
-    page.goto(base)
+    serve_candidate(page, base, overlay, probe, style)
     check_mode_focus(page)
     page.evaluate('window.probeStream=window.auditCandidate();true')
     proportions = {r['id'] for r in teacher['rows'] if r['subtopic'] == 'Proporciones'}
     assert len(proportions) == 174
-    contrast_proportions(browser, base, overlay, probe, proportions)
+    contrast_proportions(browser, base, overlay, probe, proportions, style)
     result = inspect_options(page, 516, proportions)
     assert proportions <= result['snapshots'].keys()
     print('ADM92_PR_INPUT', len(proportions), 'Enter Space tap', 'Chromium emulation')
@@ -612,7 +700,7 @@ def audit(browser, base):
     assert len(snapshots) == 516
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
-                   input=json.dumps({'views': snapshots, 'aligned': checked['snapshots'], 'variants': after_variants['snapshots'],
+                   input=json.dumps({'candidateStyle': hashlib.sha256(style).hexdigest(), 'views': snapshots, 'aligned': checked['snapshots'], 'variants': after_variants['snapshots'],
                                      'study': repairs['snapshots'], 'exam': cell['snapshots'],
                                      'reasoning': compared['snapshots'],
                                      'section': sections['snapshots'], 'tray': adjusted['snapshots'], 'browserVersion': browser.version,
