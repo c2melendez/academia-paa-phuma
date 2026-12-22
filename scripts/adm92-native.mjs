@@ -58,6 +58,7 @@ for(const [bank,rows] of groups)for(const q of bank){
 }
 // Historical evidence only. The 147 surviving R183 rows predate the array
 // representation for A, D, F and G. Never modify the receipt or its scores.
+const reviewedStudy=new Map();
 function reviewProportionsStudy(){
  const source='qa/certification/evidence/ADM-R183-proportions-AGH-observed.json';
  const bytes=readFileSync(source);
@@ -99,6 +100,7 @@ function reviewProportionsStudy(){
   assert(valid(q.correct),q.id);
   for(const i of visible.keys())if(i!==q.correct)assert(!valid(i),q.id);
 
+  reviewedStudy.set(q.id,review.criteria);
   const gate=decideNativeDossier(review);
   assert.equal(gate.decision,'SUBMIT_NATIVE_ADJUDICATION',q.id);
   assert.equal(gate.new_pass,0);
@@ -173,7 +175,8 @@ for(const r of plan.records){
  assert.equal(r.content_changed,false);
  assert.deepEqual(r.stale_criteria,['H']);
 }
-const observed=JSON.parse(readFileSync(0,'utf8'));
+const browser=JSON.parse(readFileSync(0,'utf8'));
+const observed=Object.keys(browser.views).sort();
 assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
 console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.stale_ids.length,new_pass:0});
 // Teacher variants were already pinned by reconcile(). Recheck their visible
@@ -305,3 +308,95 @@ function checkDistribution(items,rows){
   changed:changed.length,pairs,distribution:digest(traces),new_pass:0});
 }
 checkDistribution(bank,JSON.parse(readFileSync('dist/revision-docente-publica.json')).rows);
+
+// Reconstruct a content-only review from the pinned R3 decision and the
+// published projection. This is not the private original dossier or a new PASS.
+import {receipt as r3,project,reconcilePublishedExam} from '../qa/certification/proportions-release.mjs';
+const quotaFile='qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json';
+const examRows=exclusiveBank.filter(q=>q.subtopic==='Proporciones');
+const projected=project(JSON.parse(readFileSync(quotaFile)),
+ [...study,...operations,...cell,...exclusiveBank.filter(q=>q.subtopic!=='Proporciones')],study);
+const publishedExam=unique(reconcilePublishedExam(examRows).admissions);
+const reconstructed=unique(projected),recordsR3=unique(r3.records);
+const c09=JSON.parse(readFileSync('qa/certification/adm92-c09.json')).topics;
+assert.equal(r3.screen.external_signals.length+r3.screen.internal_signals.length,0);
+assert.equal(r3.screen.internal_pairs,276);
+function examCriteria(q){
+ const r=recordsR3.get(q.id),publication=publishedExam.get(q.id);
+ assert.equal(digest(q),r.proposed_live_content_hash);
+ assert.equal(digest(reconstructed.get(q.id)),digest(q));
+ assert.equal(publication.publication.adjudication_dossier_sha256,r.dossier_sha256);
+ assert.deepEqual([r.level,r.objective,r.family],[q.level,q.objective,q.familyId]);
+ const map=c09.Proporciones.objectives[q.objective];
+ assert(map.lessons.includes(r.lesson)&&map.transfer_positions.some(i=>'PR-T'+i===r.transfer));
+ const anchors=r.form.anchors??[r.form];
+ assert(anchors.every(a=>Number.isInteger(a.page)&&Number.isInteger(a.item)));
+ const causes=q.options.map((_,i)=>q.optionExplanations[i]);
+ assert.equal(new Set(causes).size,4);
+ assert(causes.every(v=>v.trim())&&causes[q.correct]===q.explanation);
+ assert.equal(new Set(q.options.map(Number)).size,4);
+ assert(q.options.every(x=>Number.isFinite(Number(x))));
+ assert.equal(q.anchorPrintedPage,6);
+ const reasons={
+  A:[q.objective,r.lesson,r.transfer,r.rationale].join(' / '),
+  B:reconstructed.get(q.id).explanation,
+  C:causes.filter((_,i)=>i!==q.correct).join(' / '),
+  D:q.prompt+' '+r.rationale,
+  E:causes.join(' / '),
+  F:[q.level,r.form.scope,r.rationale].join(' / '),
+  G:[q.familyId,q.level,r.lesson,r.transfer,r.rationale].join(' / ')
+ };
+ return Object.fromEntries([... 'ABCDEFG'].map(k=>{
+   const score=r.scores[k];
+   assert.equal(score,publication.criteria[k].score);
+   assert([3,4].includes(score)&&reasons[k].trim());
+   const support={source_ref:'ADM-MATEMATICAS-01-PROPORCIONES-simulacro-R3.json',
+    id:q.id,criterion:k,content_hash:digest(q),prior_dossier:r.dossier_sha256,
+    form:anchors,screen:r3.screen.input_sha256,reviewed_content_hash:r.reviewed_content_hash};
+   return [k,{status:'ASSESSED_SUFFICIENT',score,reason:reasons[k],evidence:[support],
+     ...(k==='B'?{oracle_status:r.oracle_status}:{})}];
+ }));
+}
+function inspectCandidate(q,source,view){
+ assert.match(view,/^[a-f0-9]{64}$/);
+ const criteria=structuredClone(source??{});
+ // A prior H is never evidence for the presentation under test.
+ criteria.H={status:'PARTIAL',evidence:[{id:q.id,content_hash:digest(q),view,
+   dependencies:preview.dependency_hashes.ui,physical:'PENDING'}]};
+ const row={id:q.id,criteria,semantic_status:'REVIEW'};
+ const result=decideNativeDossier(row);
+ assert.equal(result.new_pass,0);
+ assert.equal(result.semantic_status,'REVIEW');
+ assert.equal(result.decision,'COMPLETE_CRITERIA');
+ assert(result.pending.includes('H'));
+ for(const k of 'ABCDEFG')if(!result.pending.includes(k)){
+   const stripped={...criteria,[k]:{...criteria[k],evidence:[]}};
+   assert(decideNativeDossier({...row,criteria:stripped}).pending.includes(k));
+ }
+ return result.pending.join('');
+}
+const bySource=new Map(groups.flatMap(([,m])=>[...m]));
+for(const topic of ['Proporciones','Operaciones','Célula']){
+ for(const role of ['estudio','simulacro']){
+   const counts={};
+   for(const q of bank.filter(x=>x.subtopic===topic&&(x.bankRole??'estudio')===role)){
+     let source=bySource.get(q.id)?.criteria;
+     if(topic==='Proporciones')source=role==='estudio'?reviewedStudy.get(q.id):examCriteria(q);
+     if(topic==='Célula'&&role==='estudio')source=decisions.has(q.id)?undefined:prior.get(q.id)?.criteria;
+     const key=inspectCandidate(q,source,browser.views[q.id]);
+     if(topic==='Proporciones')assert.equal(key,'H');
+     counts[key]=(counts[key]??0)+1;
+   }
+   console.log('ADM92_CONTENT_PENDING',topic,role,JSON.stringify(counts),'new_pass=0');
+ }
+}
+// Alternate wordings are distinct dossiers even if the local ID is unchanged.
+for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
+ const series=Object.entries(browser[name]);
+ assert.equal(series.length,n);
+ for(const [id,view] of series){
+   assert.match(view,/^[a-f0-9]{64}$/);
+   assert(browser.views[id]&&browser.views[id]!==view);
+   if(name!=='variants')assert.notEqual(browser.variants[id],view);
+ }
+}

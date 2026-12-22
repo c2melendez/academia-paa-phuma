@@ -114,6 +114,46 @@ def balanced_cell_exam(rows):
     return list(pool.values())
 
 
+def cell_reasoning(variants):
+    """Replace ambiguous evidence in the private projection only."""
+    import copy
+    by_id = {r['id']: r for r in variants}
+    out = []
+    def revise(suffix, prompt, causes):
+        q = copy.deepcopy(by_id['adm-estudio-celula-intermedio-' + suffix])
+        assert q['role'] == 'estudio' and len(causes) == len(set(causes)) == 4
+        q.pop('hash')
+        q.update(review_status='PRIVATE_REVIEW', prompt=prompt,
+                 explanation=causes[q['correct']],
+                 optionExplanations={str(i): cause for i,cause in enumerate(causes)})
+        out.append(q)
+    revise('023',
+        'Una proteína llega al Golgi. Allí se incorpora a una vesícula dirigida a otro destino. La vesícula se desplaza y entrega su contenido donde indica su etiqueta. ¿Qué etapa falló primero?',
+        ['La vesícula entrega la carga según su etiqueta. El error ocurrió al asignarle una ruta en el Golgi.',
+         'La proteína se incorporó a la ruta equivocada en el Golgi. El transporte posterior siguió la ruta asignada.',
+         'Ya hay una proteína formada que llegó al Golgi. El problema está en la ruta asignada después de la síntesis.',
+         'Al llegar la proteína al Golgi ya pasó por el compartimento inicial. El desvío ocurre al separarla para el envío.'])
+    revise('031',
+        'En una célula de raíz se identifica un organelo de doble membrana con crestas internas. Al interrumpir el suministro de oxígeno disminuye su producción de ATP. ¿Qué función del organelo se investiga?',
+        ['La coexistencia de procesos en una planta no identifica el que ocurre en las crestas del organelo observado.',
+         'Las crestas identifican la mitocondria. La caída del aporte de ATP al retirar el oxígeno concuerda con la respiración aerobia.',
+         'La medición de ATP por sí sola sería insuficiente. Las crestas y la dependencia del oxígeno permiten identificar la función.',
+         'La fotosíntesis capta luz en cloroplastos. Aquí se observa la relación entre oxígeno y ATP en un organelo con crestas.'])
+    revise('032',
+        'En los cloroplastos de una hoja se sigue el carbono del CO₂. Bajo luz, el carbono marcado aparece en azúcares y se libera oxígeno. ¿Qué proceso explica el conjunto de observaciones?',
+        ['Se conoce el compartimento y se observan tanto la incorporación de carbono como la liberación de oxígeno bajo luz.',
+         'Los dos procesos pueden coexistir, pero se pregunta cuál explica la formación de azúcares y la liberación de oxígeno.',
+         'La respiración aerobia consume oxígeno al obtener energía de nutrientes. Aquí se libera oxígeno y se incorpora carbono.',
+         'En el cloroplasto la fotosíntesis incorpora carbono del CO₂ a compuestos orgánicos y libera oxígeno al utilizar la luz.'])
+    revise('042',
+        'Se observan células de una hoja y de músculo animal. En ambas se identifican organelos con crestas internas donde ocurre respiración aerobia. ¿Qué conclusión se apoya directamente en la comparación?',
+        ['No se compararon distintos tejidos vegetales para determinar dónde hay cloroplastos.',
+         'Las crestas y la respiración aerobia identifican mitocondrias en ambas muestras, una vegetal y otra animal.',
+         'La comparación examinó organelos respiratorios. No se midieron propiedades de la pared ni de la membrana celular.',
+         'El núcleo no fue el objeto de la comparación. La evidencia común procede de los organelos respiratorios.'])
+    return out
+
+
 def inspect_options(page, count, check_input=None):
     cdp = page.context.new_cdp_session(page)
     visited = set()
@@ -212,6 +252,9 @@ def audit(browser, base):
     revised = balanced_cell_exam(teacher['rows'])
     before_cell = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', revised)
+    reasoning = cell_reasoning(variants)
+    before_reasoning = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', reasoning)
     reference.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
@@ -260,6 +303,12 @@ def audit(browser, base):
     print('ADM92_CELL_PRIVATE', '6 replacements', '24 paths', 'unique longest 6 -> 2',
           hashlib.sha256(json.dumps(cell['snapshots'],sort_keys=True).encode()).hexdigest(),
           'new_pass=0')
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', reasoning)
+    compared = inspect_options(page, 4, {r['id'] for r in reasoning})
+    assert compared == before_reasoning and compared['paths'] == 16
+    assert all(h != after_variants['snapshots'][k] and h != result['snapshots'][k]
+               for k,h in compared['snapshots'].items())
+    print('ADM92_CELL_REASONING', len(reasoning), 'private versions', compared['paths'], 'paths')
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
     observed = json.dumps(result.pop('ids'),ensure_ascii=False,separators=(',',':')).encode()
@@ -269,7 +318,8 @@ def audit(browser, base):
     assert len(snapshots) == 516
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
-                   input=json.dumps(sorted(snapshots)).encode())
+                   input=json.dumps({'views': snapshots, 'variants': after_variants['snapshots'],
+                                     'study': repairs['snapshots'], 'exam': cell['snapshots']}).encode())
     print('ADM92_PAA_BROWSER',result)
     page.close()
 
