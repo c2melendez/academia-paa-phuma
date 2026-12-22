@@ -538,8 +538,8 @@ const reviewedScience=new Map([
  ["e69df89d35cd4e5c2466f23df051c8a87d407a3173b3c29345e8d9430aa0e8ec",["^Falta determinar","El marcador negativo no resuelve si hay envoltura. ADN y ribosomas no deciden la clasificación.",92]],
  ["8963adb45ecaecb851850bb76d4031a75c0f035f4af836a1bdfbbf4358b51f4a",["^Se altera la clasificación","A conserva su entrega y 90 menos 15 coincide con las 75 moléculas de B desviadas.",93]],
  ["3602271c27da5ece1f18e31075495523baad873ee5c75eba13bd8782d0728712",["^El total baja de 80 a 45 por el descenso del ATP mitocondrial","60 + 20 y 25 + 20 difieren en 35. Las otras vías mantienen su aporte.",93]],
- ["55f4d90bd195a9cb4b950ab50684fa01daf49b2bfd8c825672064c61ad7669a6",["^A puede recuperar su turgencia","El agua restituye presión y el transportador recupera el flujo específico del ion.",93]],
- ["a439ee43c1222a2dc3a4cd0a7a52e891b261483c07302b190b738a412a4e1476",["^La hoja fija menos carbono","Sin luz disminuye la fijación y la respiración aerobia sigue siendo posible.",93]],
+ ["d380ff5d4439cf1116fdeea3412cb9969f984499c209be1d434d7fb2c9a993f1",["^A puede recuperar su turgencia","El agua restituye presión y el transportador recupera el flujo específico del ion.",93]],
+ ["e5f5fe09d97e051d292cd6fff99758674db03bfdd8ba12864113d703b3534e08",["^La hoja fija menos carbono","Sin luz disminuye la fijación y la respiración aerobia sigue siendo posible.",93]],
  ["09ceda4d8e5b2acae15347b1fd9dd8919bb9a4e3bc356daf9f21fc187a243394",["^Clasificación posterior","La vesícula entrega según la etiqueta. El primer desvío ocurre al clasificar la carga.",93]],
  ["e4a8ae50fb111c236068c103c71f7b53198db58ecee30eaac8aab09f11c66aa2",["^Respiración aerobia$","Las crestas y el descenso del ATP al retirar oxígeno identifican la respiración aerobia.",93]],
  ["95722990ae839a3d38d7b16523f37bc346d51695ca462a9a579972a3e95c9315",["^Fotosíntesis$","El carbono marcado llega al azúcar con luz y se libera oxígeno en el cloroplasto.",93]],
@@ -555,6 +555,42 @@ function scienceDecision(prompt,options){
  const matches=options.flatMap((v,i)=>new RegExp(interpretation,'u').test(v)?[i]:[]);
  assert.equal(matches.length,1);
  return {index:matches[0],reason,item,page:item<91?72:73,signature,hold};
+}
+// Individual distractor and feedback review of the twelve science repairs.
+const reviewedFeedback=new Map([
+ ["6dfc673185dfb576d5c9a64882fd6dbee378c40a235bb53b4d5ae6fa8aba0ef0",["fc6760020317d9b054833bea07a9428e1172034014cf3b5bcc1be32bbc2488bf","Medir tamaño o genoma inicial no controla viabilidad. Cambiar dos condiciones introduce confusión."]],
+ ["e69df89d35cd4e5c2466f23df051c8a87d407a3173b3c29345e8d9430aa0e8ec",["887c3d7145f02214b8e2a5e2bc5f5fcdfae6f50f582b7eedfb405e00d9064cb5","Ni ADN, ni ribosomas, ni un marcador negativo permiten por separado asignar la organización propuesta."]],
+ ["8963adb45ecaecb851850bb76d4031a75c0f035f4af836a1bdfbbf4358b51f4a",["0486b0907c46f4372389b4c6b311e9ffa5ac4ad4febaa1803d89667c59fee418","El control de A y la trayectoria de B descartan una falla general de síntesis, transporte o entrada."]],
+ ["3602271c27da5ece1f18e31075495523baad873ee5c75eba13bd8782d0728712",["130ffe1e54d2597bfe74b5ae7a9ce27b628896ba63ba1ad5f457a56938466a9a","Los distractores confunden caída parcial con pérdida total, otra vía de ATP o fijación de carbono."]],
+ ["d380ff5d4439cf1116fdeea3412cb9969f984499c209be1d434d7fb2c9a993f1",["934c0057214e5a967d9b83b26b809fb097a0a8c240c6534ca75a82218a70c9f0","Las alternativas confunden pared, estado inicial e inversión de las intervenciones A y B."]],
+ ["e5f5fe09d97e051d292cd6fff99758674db03bfdd8ba12864113d703b3534e08",["ab48142d64ae6c73f8b9a22e2f5870bbf1a1ade898286bda4fa0d1fbba780535","Se contrasta la continuidad respiratoria con inversión de procesos, compensación sin evidencia y cese total."]],
+ ["09ceda4d8e5b2acae15347b1fd9dd8919bb9a4e3bc356daf9f21fc187a243394",["1aad627b05a9b8f23642b5dc33f6bb75ac456b44f2b67b9f0783653d6418ce1f","Se separan las etapas de síntesis, entrada, clasificación y entrega según el recorrido marcado."]],
+ ["e4a8ae50fb111c236068c103c71f7b53198db58ecee30eaac8aab09f11c66aa2",["5ce110f8f71fa90d5df269806c114ab1a7211e5a730b2542196806b09a43415a","Las vías alternativas no explican conjuntamente crestas, dependencia del oxígeno y aporte de ATP."]],
+ ["95722990ae839a3d38d7b16523f37bc346d51695ca462a9a579972a3e95c9315",["a3c43e6669e74f283347ffb6faba7403c88a2eecadf1a52a1ffdb6b2808bdb22","Las tres vías catabólicas propuestas no explican carbono marcado en azúcares y liberación de oxígeno."]],
+ ["9f630496f853285b2a6a4eee9452cc9ca4800f5bc988c11c250b2f5332518124",["d945ef0f64c05c355853694b451abbcd915bf99f65690869f228f4ae5230e734","Las otras generalizaciones exceden los tejidos y las estructuras comparadas."]],
+ ["a9ddbc3ff887e0870b590c8232feca59ec490571b235faa2e32d282d45d9c0af",["16d79d9a99d9d3cf98232e08bfaedd6cc91577067bc02b7e3f3bbbc4d7a4a8dd","Las alternativas afirman más de lo que permite el control de B o descartan el dato válido de A."]],
+ ["1121352f647c23e1ca2cd294096cfc93715d21ee018d69385f513d57b874df1a",["b2a4d0dcc5a3cb8b01ca9b742583577ab8775046b591a7cbd2ebb2b857f2c3fc","Transporte y presión permanecen estables. La envoltura nuclear no justifica la reducción de resistencia."]]
+]);
+function reviewFeedback(q,o){
+ const causes=q.options.map((_,i)=>q.optionExplanations[i]);
+ assert.equal(new Set(causes).size,4);
+ if(q.subtopic==='Célula'){
+  const [pin,reason]=reviewedFeedback.get(o.signature);
+  assert.equal(digest([q.prompt,q.options,q.explanation,q.optionExplanations]),pin);
+  return reason;
+ }
+ const oracle=reconstructOperationsContextualForm(q.prompt);
+ const extra=Number(q.prompt.match(/\d+/)[0]);
+ assert.equal(q.explanation,oracle.solution);
+ for(const [value,why] of oracle.wrong){
+   const changed=value.includes('/');
+   const option=changed?String(Number(oracle.answer)+extra):value;
+   const position=q.options.indexOf(option);
+   assert(position>=0&&position!==q.correct);
+   const error=changed?'Contaste todas las cajas de la primera bodega. Hay que separar las adicionales.':why;
+   assert.equal(causes[position],error+' '+oracle.solution);
+ }
+ return 'Se contrastan tres errores enteros: contar las cajas extra, omitir la división y confundir piezas con cajas.';
 }
 function privateOracle(q,series){
  if(q.subtopic==='Célula'){
@@ -623,12 +659,28 @@ for(const [series,n] of [['variants',36],['study',5],['exam',6],['reasoning',4]]
     H:{status:'PARTIAL',reason:'Interacción y devolución verificadas por versión. Validación física pendiente.',evidence:[support]}
   };
   if(o.repair)criteria.C={status:'ASSESSED_INSUFFICIENT',score:2,reason:o.repair,evidence:[support]};
+  if(series!=='variants'){
+    const reason=reviewFeedback(q,o);
+    const wrong=structuredClone(q);
+    const i=(q.correct+1)%4,j=(q.correct+2)%4;
+    [wrong.optionExplanations[i],wrong.optionExplanations[j]]=[wrong.optionExplanations[j],wrong.optionExplanations[i]];
+    assert.throws(()=>reviewFeedback(wrong,o));
+    const review={...support,reviewed:digest(visiblePayload(q)),feedback:digest(q.optionExplanations)};
+    criteria.C={status:'ASSESSED_SUFFICIENT',score:3,reason,evidence:[review]};
+    criteria.E={status:'ASSESSED_SUFFICIENT',score:3,reason:reason+' '+o.reason,evidence:[review]};
+  }
   const row={id,content_hash:hash,criteria,semantic_status:'REVIEW'};
   const verdict=decideNativeDossier(row);
   assert.equal(verdict.new_pass,0);
   assert.equal(verdict.decision,o.repair?'REPAIR':'COMPLETE_CRITERIA');
   assert.equal(verdict.pending.includes('B'),Boolean(o.hold));
   assert(verdict.pending.includes('H'));
+  if(series!=='variants')for(const k of 'CE'){
+    assert(!verdict.pending.includes(k));
+    const stripped=structuredClone(row);
+    stripped.criteria[k].evidence=[];
+    assert(decideNativeDossier(stripped).pending.includes(k));
+  }
   privateDecisions.push({id,hash,view,series,decision:verdict.decision,pending:verdict.pending});
  }
 }
@@ -637,6 +689,7 @@ assert.equal(privateDecisions.length,51);
 console.log('ADM92_PRIVATE_NATIVE',{versions:privateDecisions.length,byId:new Set(privateDecisions.map(r=>r.id)).size,
  B_verified:privateDecisions.filter(x=>!x.pending.includes('B')).length,
  B_review:privateDecisions.filter(x=>x.pending.includes('B')).length,
+ CE_reviewed:privateDecisions.filter(x=>!x.pending.includes('C')&&!x.pending.includes('E')).length,
  repair:privateDecisions.filter(x=>x.decision==='REPAIR').length,
  fingerprint:digest(privateDecisions),new_pass:0});
 
