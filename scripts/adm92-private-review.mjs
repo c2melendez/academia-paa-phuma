@@ -32,7 +32,7 @@ const reviews=new Map([
  ['simulacro-avanzado-006',['CE-04','CE-A4','Distinguir una función compartida de otra dependiente de luz y tejido.']]
 ]);
 
-export function cellDemand(q,spec){
+export function cellDemand(q,spec,aligned=false){
  const prefix='adm-'+q.role+'-celula-'+q.level+'-';
  assert(q.id.startsWith(prefix));
  const [objective,lesson,reason,hold]=reviews.get(q.role+'-'+q.level+'-'+q.id.slice(prefix.length));
@@ -44,6 +44,16 @@ export function cellDemand(q,spec){
  // Plant support and turgor also occur in the comparison chapter.
  if(linked[0][0]!==objective)assert(objective==='CE-03'&&['CE-A4','CE-R2-APP-6'].includes(lesson));
  assert.equal(spec.plan_sha256,'19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97');
+ if(aligned){
+   const reason=new Map([
+     ['adm-estudio-celula-intermedio-022','Contrastar dos momentos y un control para localizar el tramo retrasado.'],
+     ['adm-simulacro-celula-avanzado-005','Identificar la célula vegetal y predecir qué cambia al retirar solo la pared.'],
+     ['adm-simulacro-celula-avanzado-006','Comparar músculo y hoja y aislar el efecto de bloquear la fotosíntesis.']
+   ]).get(q.id);
+   assert(reason);
+   return {objective,source:'PHUMA-UNAH-2026',physicalPage:8,lesson,lessonObjective:linked[0][0],
+     transfer:route.transfer_positions,plan:spec.plan_sha256,reason};
+ }
  const alignment=objective==='CE-04'&&q.role==='simulacro'?
   'Se comparan tejidos o células vegetales. Falta distinguir las células animales de las vegetales.':null;
  return {objective,source:"PHUMA-UNAH-2026",physicalPage:8,lesson,lessonObjective:linked[0][0],transfer:route.transfer_positions,
@@ -102,4 +112,68 @@ export function privateSignals(current,bank,topics,root,file){
  console.log('ADM92_PRIVATE_SCREEN',evidence.size,[...evidence.values()].reduce((a,x)=>a+x.compared,0),
    'comparisons',pairs.size,'controlled pairs',digest([...evidence].sort()),'new_pass=0');
  return evidence;
+}
+
+// Read only the restricted arithmetic notation in the reviewed options.
+// Check the equality at the independently solved value. Also reject an
+// identity in the unknown, which would not determine a unique quantity.
+export function solveTransformation(q){
+ const [a,b,c,d,e]=q.prompt.match(/\d+/g).map(Number);
+ let value,reason;
+ if(q.prompt.startsWith('En un pedido')){
+   value=(a-c)*b;
+   reason='Factorizar el precio común deja solo los artículos pendientes.';
+ }else if(q.prompt.startsWith('Hay ')){
+   value=c/a-b;
+   reason='Repartir el total y descontar el contenido previo verifica el factor de ambos sumandos.';
+ }else if(q.prompt.startsWith('Dos bodegas')){
+   const solutions=Array.from({length:e+1},(_,i)=>i).filter(n=>(n+a)*b-c===d*n+e);
+   assert.equal(solutions.length,1);
+   [value]=solutions;
+   reason='Distribuir el contenido de las cajas adicionales y cancelar las aportaciones comunes conserva la igualdad.';
+ }else if(q.prompt.startsWith('Para una actividad')){
+   value=(c-a)/b;
+   reason='La inscripción desaparece al restar el mismo cargo de ambos miembros.';
+ }else if(q.prompt.includes('bolsas')){
+   value=a*(b-c)/d;
+   reason='El número de bolsas afecta tanto a la cantidad original como al retiro.';
+ }else if(q.prompt.includes('bandejas')){
+   value=d*e-a*(b-c);
+   reason='Distribuir la resta del inventario invierte el signo del retiro.';
+ }else{
+   assert(q.prompt.startsWith('Un centro recibe'));
+   value=a*(b-c)/e+d;
+   reason='Distribuir por equipos y por cajas conserva la igualdad de cuadernos entregados y disponibles.';
+ }
+ assert(Number.isInteger(value)&&value>0);
+ function side(text,n){
+   const flat=text.replace(/\((\d+) ([+−]) (\d+)\)/g,(_,x,op,y)=>String(op==='+'?+x + +y:x-y));
+   const tokens=flat.split(' ');
+   let answer=0,sign=1;
+   while(tokens.length){
+     const factor=()=>{
+       const t=tokens.shift();
+       if(/^[xng]$/.test(t))return n;
+       assert(/^\d+$/.test(t));
+       return Number(t);
+     };
+     let product=factor();
+     if(tokens[0]==='×'){tokens.shift();product*=factor();}
+     answer+=sign*product;
+     if(!tokens.length)break;
+     const op=tokens.shift();
+     assert(['+','−'].includes(op)&&tokens.length);
+     sign=op==='+'?1:-1;
+   }
+   return answer;
+ }
+ const valid=q.options.filter(option=>{
+   const parts=option.split(' = ');
+   if(parts.length===1)return side(option,0)===value;
+   assert.equal(parts.length,2);
+   const matches=n=>side(parts[0],n)===side(parts[1],n);
+   return matches(value)&&!matches(value+1);
+ });
+ assert.deepEqual(valid,[q.options[q.correct]]);
+ return reason;
 }
