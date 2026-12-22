@@ -75,10 +75,11 @@ window.auditCandidate=async function*(candidate=true,variants=null){
    const sim=q.bankRole==='simulacro';
    function inspect(done,selected){
      const panel=APP.querySelector('.question-panel');
+     choiceOnly(panel,q.id);
      frames.push(panel.textContent);
      test(panel.querySelector('h2').textContent===q.prompt,'prompt');
      const options=[...panel.querySelectorAll('.option')];
-     test(options.length===4 && options.every((el,i)=>el.firstElementChild?.textContent==='ABCD'[i] &&
+     test(options.length===4 && options.every((el,i)=>el.localName==='button' && el.firstElementChild?.textContent==='ABCD'[i] &&
        (sim?el.textContent.slice(1).replace(/ (✓ Correcta|✕ Tu respuesta)$/u,''):el.children[1].textContent)===q.options[i]),'options');
      if(!done){
        test(options.every((el,i)=>el.dataset.choice===String(i)&&!el.disabled&&
@@ -183,3 +184,19 @@ window.auditCandidate=async function*(candidate=true,variants=null){
  });
  return {snapshots,ids:[...hits].sort(),paths,math:hits.size,cases:cases.size,new_pass:0};
 };
+
+// Scope the exemption to a rendered choice surface. A new editable control
+// requires a new review even when an old ID or bank role was reused.
+function choiceOnly(root,id){
+ const editor='textarea, input:not([type=hidden]):not([type=button]):not([type=radio]):not([type=checkbox]):not([type=submit]), [contenteditable]:not([contenteditable=false]), [role=textbox], [role=combobox], math-field';
+ if(root.querySelector(editor))throw Error(id+' production requires separate H review');
+}
+{
+ const fixture=document.createElement('section');
+ for(const html of ['<input>','<textarea></textarea>','<math-field></math-field>','<span contenteditable></span>']){
+  fixture.innerHTML=html;
+  let rejected=false;
+  try{choiceOnly(fixture,'control')}catch{rejected=true}
+  if(!rejected)throw Error('editor accepted as selection');
+ }
+}
