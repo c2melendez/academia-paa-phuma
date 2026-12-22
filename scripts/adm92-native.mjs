@@ -834,7 +834,7 @@ const screen=gamesFile?privateSignals([...current.values()],[...ledgerBank.value
 const distribution=previewDistribution(bank,current,CONTRACT);
 const otherFile=process.env.ADM92_PLAY_OTHER;
 assert(!otherFile||screen,'Full inventory requires C09 games and the reviewed Play checkout');
-const diversity=otherFile?reviewDiversity(current,screen,distribution,teacherRows,otherFile):null;
+import {verifyFractionDelta} from './adm92-fractions-witness.mjs';
 // Reuse the private comparison only on this exact inventory. Never attach
 // the decision for a predecessor to a successor sharing the same local ID.
 const gBytes=readFileSync('qa/certification/adm92-private-g.json');
@@ -842,7 +842,15 @@ assert.equal(sha(gBytes),'06034b0d31574f9281e2a638f89a5fc22b850ab64aa5b77c12f2db
 const gReceipt=JSON.parse(gBytes);
 for(const [file,hash] of Object.entries(gReceipt.sources))assert.equal(sha(readFileSync(file)),hash,file);
 assert.equal(digest([...ledgerBank.values()]),gReceipt.bank);
-assert.equal(digest(teacherRows),gReceipt.teacher);
+const priorTeacher=verifyFractionDelta(teacherRows,current,gReceipt);
+const frIndex=teacherRows.findIndex(q=>q.objective==="r208-equivalencia");
+assert(frIndex>=0);
+for(const delta of [{prompt:"changed"},{options:[]},{optionExplanations:{}}]){
+ const altered=teacherRows.with(frIndex,{...teacherRows[frIndex],...delta});
+ assert.throws(()=>verifyFractionDelta(altered,current,gReceipt),/unexpected teacher inventory/);
+}
+assert.throws(()=>verifyFractionDelta(teacherRows,current,{...gReceipt,teacher:"0".repeat(64)}),/historical inventory drift/);
+const diversity=otherFile?reviewDiversity(current,screen,distribution,priorTeacher,otherFile):null;
 assert.equal(digest([...distribution].sort()),gReceipt.distribution);
 const gRows=unique(gReceipt.results);
 assert.equal(gRows.size,current.size);
