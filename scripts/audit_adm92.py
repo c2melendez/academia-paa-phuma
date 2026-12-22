@@ -557,6 +557,8 @@ def check_mode_focus(page):
 
 
 def audit(browser, base):
+    if not __debug__:
+        raise RuntimeError('ADM requires enabled checks')
     original = Path('src/main.js')
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / original
@@ -622,6 +624,7 @@ def audit(browser, base):
     enlarged.on('pageerror',lambda error: errors.append(str(error)))
     serve_candidate(enlarged, base, overlay, probe, style)
     enlarged.evaluate("document.documentElement.style.zoom='2'")
+    enlarged_zoom = enlarged.evaluate('Number(document.documentElement.style.zoom)')
     for cohort, expected in [(None,baseline),(variants,before_variants),(alternatives,before_repairs),
                              (revised,before_cell),(reasoning,before_reasoning),(tray,before_tray),(section,before_section),(aligned,before_aligned)]:
         zoomed = enlarged.evaluate('async rows => (await window.auditCandidate(true,rows,true).next()).value',cohort)
@@ -698,9 +701,21 @@ def audit(browser, base):
     snapshots = result.pop('snapshots')
     assert baseline == {'snapshots':snapshots, 'paths':2064}
     assert len(snapshots) == 516
+    groups = dict(views=baseline, variants=after_variants, study=repairs, exam=cell,
+                  reasoning=compared, tray=adjusted, section=sections, aligned=checked)
+    # Every group reached this point after AX, input, focus, recovery and zoom checks.
+    technical = {
+        'defects': errors,
+        'inputs': ['Enter', 'Space', 'tap', 'Tab', 'Shift+Tab'],
+        'zoom': enlarged_zoom,
+        'coverage': {name: {'paths': group['paths'],
+                            'views': group['snapshots']} for name, group in groups.items()},
+        'sources': {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (
+            'scripts/probe-adm92.js', 'scripts/audit_adm92.py', 'qa/certification/adm92-preview.patch',
+            'dist/src/main.js', 'dist/src/style.css', 'dist/index.html')}}
     # Compare locally via stdin. No item-level report is written or uploaded.
     subprocess.run(['node','scripts/adm92-native.mjs'], check=True,
-                   input=json.dumps({'candidateStyle': hashlib.sha256(style).hexdigest(), 'views': snapshots, 'aligned': checked['snapshots'], 'variants': after_variants['snapshots'],
+                   input=json.dumps({'technical': technical, 'candidateStyle': hashlib.sha256(style).hexdigest(), 'views': snapshots, 'aligned': checked['snapshots'], 'variants': after_variants['snapshots'],
                                      'study': repairs['snapshots'], 'exam': cell['snapshots'],
                                      'reasoning': compared['snapshots'],
                                      'section': sections['snapshots'], 'tray': adjusted['snapshots'], 'browserVersion': browser.version,
