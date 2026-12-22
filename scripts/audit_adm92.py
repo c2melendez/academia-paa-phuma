@@ -62,7 +62,59 @@ def reviewed_alternatives(variants):
     return selected
 
 
-def inspect_options(page, count, check_input=frozenset()):
+def balanced_cell_exam(rows):
+    """Private wording only. Preserve the intent and feedback of each option."""
+    import copy
+    pool = {q['id'][-3:]: copy.deepcopy(q) for q in rows
+            if q['id'].startswith('adm-simulacro-celula-avanzado-')}
+    choices = {
+        '001': [
+            'Medir el tamaño de las partículas obtenidas al final de cada ensayo',
+            'Comparar viabilidad e integridad celular antes y durante la medición',
+            'Cuantificar el material genético de las partículas inoculadas al inicio',
+            'Variar los nutrientes y la temperatura del cultivo tratado'],
+        '002': [
+            'El ADN permite clasificar la muestra como eucariota',
+            'Los ribosomas permiten atribuir a la muestra un origen viral',
+            'La tinción negativa confirma una organización procariota',
+            'Falta determinar si una envoltura nuclear rodea el genoma'],
+        '003': [
+            'Se altera la clasificación de la proteína B hacia su destino normal',
+            'Se interrumpe la síntesis de las dos proteínas estudiadas',
+            'Se detiene el desplazamiento de las vesículas de transporte',
+            'Se impide el ingreso de ambas proteínas al retículo'],
+        '004': [
+            'El ATP total se reduce a cero al disminuir el aporte mitocondrial',
+            'La fijación de carbono cesa al caer el aporte mitocondrial',
+            'El total baja de 80 a 45 por el descenso del ATP mitocondrial',
+            'El total baja de 80 a 45 por el descenso del ATP de otras vías'],
+        '005': [
+            'A puede recuperar su turgencia y B el flujo selectivo de ese ion',
+            'Ambas deben reconstruir la pared antes de recuperar su función',
+            'B debe recuperar la firmeza perdida para restablecer el flujo',
+            'A recupera el transporte de todos los iones y B forma cloroplastos'],
+        '006': [
+            'La hoja pierde su núcleo y la raíz conserva su organización',
+            'La hoja fija menos carbono y ambos tejidos pueden mantener la respiración',
+            'La pared de la raíz le permite iniciar la fotosíntesis en oscuridad',
+            'La producción de ATP se detiene en los dos tejidos al faltar luz'],
+    }
+    assert pool.keys() == choices.keys()
+    def longest(q):
+        sizes = list(map(len, q['options']))
+        return sizes[q['correct']] == max(sizes) and sizes.count(max(sizes)) == 1
+    assert all(longest(q) for q in pool.values())
+    for key, q in pool.items():
+        assert q['role'] == 'simulacro' and q['level'] == 'avanzado'
+        assert len(set(choices[key])) == 4
+        q['options'] = choices[key]
+        q.pop('hash')
+        q['review_status'] = 'PRIVATE_REVIEW'
+    assert sum(map(longest, pool.values())) == 2
+    return list(pool.values())
+
+
+def inspect_options(page, count, check_input=None):
     cdp = page.context.new_cdp_session(page)
     visited = set()
     options = page.locator('.question-panel .option')
@@ -78,25 +130,39 @@ def inspect_options(page, count, check_input=frozenset()):
         labels = [''.join(n.get('name',{}).get('value','').split()) for n in nodes
                   if not n['ignored'] and n['role']['value']=='button']
         assert len(expected)==4 and all(labels.count(t)==1 for t in expected)
-        if frame['value'] in check_input:
-            # Intercept before persistence. This measures button activation, not scoring.
-            options.first.evaluate("""el => {
-                window.inputEvents = [];
-                el.closest('.question-panel').addEventListener('click', e => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    window.inputEvents.push(e.target.closest('.option') === el);
-                }, true);
-            }""")
-            options.first.focus()
+        prompt = ''.join(page.locator('.question-panel h2').text_content().split())
+        headings = [''.join(n.get('name', {}).get('value', '').split()) for n in nodes
+                    if not n['ignored'] and n['role']['value'] == 'heading']
+        assert prompt and headings.count(prompt) == 1, (frame['value'], 'heading')
+        # Capture before persistence. Each option must receive its own three events.
+        options.first.evaluate("""el => {
+            window.inputEvents = [];
+            const panel = el.closest('.question-panel');
+            const buttons = [...panel.querySelectorAll('.option')];
+            panel.addEventListener('click', e => {
+                e.stopPropagation();
+                e.preventDefault();
+                window.inputEvents.push(buttons.indexOf(e.target.closest('.option')));
+            }, true);
+        }""")
+        options.first.focus()
+        for i in range(4):
+            if i:
+                page.keyboard.press('Tab')
+            button = options.nth(i)
+            assert button.evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
             page.keyboard.press('Enter')
             page.keyboard.press('Space')
-            options.first.tap()
-            assert page.evaluate('window.inputEvents') == [True, True, True]
-        options.first.focus()
-        for i in range(1,4):
-            page.keyboard.press('Tab')
-            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Unexpected Tab stop'
+            button.tap()
+            assert button.evaluate('e=>e===document.activeElement'), 'Lost focus'
+        assert page.evaluate('window.inputEvents') == [i for i in range(4) for _ in range(3)]
+        for i in (2, 1, 0):
+            page.keyboard.press('Shift+Tab')
+            assert options.nth(i).evaluate('e=>e===document.activeElement'), 'Reverse Tab stop'
+    cdp.detach()
+    assert check_input is None or check_input <= visited
+    print('ADM92_H_AX_INPUT', count, 'headings', count*12, 'activations',
+          count*3, 'reverse Tab', 'Chromium emulation only')
     assert len(visited)==count and visited==set(result['snapshots'])
     return result
 
@@ -137,6 +203,9 @@ def audit(browser, base):
     alternatives = reviewed_alternatives(variants)
     before_repairs = reference.evaluate(
         'async rows => (await window.auditCandidate(false,rows).next()).value', alternatives)
+    revised = balanced_cell_exam(teacher['rows'])
+    before_cell = reference.evaluate(
+        'async rows => (await window.auditCandidate(false,rows).next()).value', revised)
     reference.close()
     page.route('**/src/main.js*', lambda route:route.fulfill(content_type='text/javascript',body=overlay+'\n'+probe))
     page.goto(base)
@@ -175,6 +244,15 @@ def audit(browser, base):
     assert all(h != after_variants['snapshots'][k] for k,h in repairs['snapshots'].items())
     print('ADM92_PRIVATE_GH', len(alternatives), 'repairs', repairs['paths'], 'paths',
           hashlib.sha256(json.dumps(repairs['snapshots'],sort_keys=True).encode()).hexdigest(),
+          'new_pass=0')
+    page.evaluate('rows=>{window.probeStream=window.auditCandidate(true,rows)}', revised)
+    cell = inspect_options(page, 6, {r['id'] for r in revised})
+    assert cell == before_cell and cell['paths'] == 24
+    for key, value in cell['snapshots'].items():
+        assert value != result['snapshots'][key]
+        assert value != after_variants['snapshots'].get(key)
+    print('ADM92_CELL_PRIVATE', '6 replacements', '24 paths', 'unique longest 6 -> 2',
+          hashlib.sha256(json.dumps(cell['snapshots'],sort_keys=True).encode()).hexdigest(),
           'new_pass=0')
     assert not errors, errors
     print('ADM92_VARIANT_BROWSER',36,'questions',144,'paths',108,'Tab transitions')
