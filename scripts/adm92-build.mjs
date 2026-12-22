@@ -34,7 +34,7 @@ export function amsSurface(source) {
   const surface=source.slice(end);
   const scroll='overflow-x:auto;padding-block:0.1em';
   assert.equal(surface.split(scroll).length,2);
-  const inline=surface.replace(scroll,'overflow:visible;padding-block:0.1em')
+  const inline=surface.replace(scroll,'overflow:visible;padding-block:0.3em')
     .replace('Scrollable MathML','Decorative MathML');
   assert(!inline.includes('overflow-x:auto'));
   return source.slice(0,start)+body+'\n'+inline;
