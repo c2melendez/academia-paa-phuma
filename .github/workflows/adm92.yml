@@ -1,16 +1,11 @@
 name: ADM 9.2 - interfaces C09
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/adm92.yml'
-      - 'scripts/*adm92*'
-      - 'scripts/publish-proportions-exam.mjs'
-      - 'qa/certification/adm92*'
-      - 'src/**'
+  push:
+    branches: [adm/run-20261221-1850-gh]
 permissions:
   contents: read
 env:
-  RELEASE_SHA: ${{ github.event.pull_request.head.sha }}
+  RELEASE_SHA: ${{ github.sha }}
 jobs:
   candidate:
     runs-on: ubuntu-latest
@@ -54,7 +49,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 53da0b93a9a386caf93138aea2e46eded20e44d2
+          ref: 413e15a9d04bea7a56412016a41c81f112edc86e
           path: play-adm92
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -73,4 +68,17 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+          sudo apt-get install -y orca speech-dispatcher-espeak-ng dbus-x11 at-spi2-core xvfb xauth pulseaudio
+          xvfb-run -a dbus-run-session -- bash -eu <<'SH'
+          export GTK_MODULES=gail:atk-bridge
+          export NO_AT_BRIDGE=0
+          pulseaudio --start
+          gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          orca --version
+          orca --replace --debug-file=/tmp/adm92-orca.log >/tmp/orca.out 2>&1 &
+          reader=$!
+          trap 'kill "$reader" || true; rm -f /tmp/adm92-orca.log /tmp/orca.out' EXIT
+          sleep 5
+          kill -0 "$reader"
           python3 scripts/audit_adm92.py
+          SH
