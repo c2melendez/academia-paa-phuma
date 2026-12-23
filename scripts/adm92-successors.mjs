@@ -139,6 +139,9 @@ export async function publishVersions(root,input){
  assert.equal(hash(shell),marker.main);
  const projection=fractionStudySources(readFileSync(bank,'utf8'),shell);
  assert.equal(hash(projection.ui),'b19dde6b8a9b2cfbd50ae83c4b3900b817d15fc4dfca0b3e80dbf5eb6531f6c0');
+ const original="from './certification/exclusiveController.js'";
+ assert.equal(projection.ui.split(original).length,2,'exclusive controller import drift');
+ projection.ui=projection.ui.replace(original,"from './certification/exclusiveDraft.js'");
  write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
  writeFileSync(bank,projection.bank);
  writeFileSync(ui,projection.ui);
