@@ -204,7 +204,17 @@ export function checkReservedProjection(q,record){
 }
 
 export function recoverProportionsExam(simulacro,repaso,readPrivate){
- const a=readNativeAdmissionSegment(studyScope,'simulacro');
+ return recoverReservedExam(simulacro,repaso,readPrivate,studyScope,'Proporciones',7);
+}
+
+// Only fingerprints are committed. Private bytes are supplied by the caller.
+// A complete recovery is not a Pages receipt and cannot activate the exam.
+export function recoverFractionsExam(simulacro,repaso,readPrivate){
+ return recoverReservedExam(simulacro,repaso,readPrivate,'MATEMATICAS-01-FRACCIONES','Fracciones',6);
+}
+
+function recoverReservedExam(simulacro,repaso,readPrivate,scope,topic,objectiveCount){
+ const a=readNativeAdmissionSegment(scope,'simulacro');
  assert.ok(a.publication_pending===true&&a.publication===null&&a.activation===false&&a.full_exam_enabled===false&&a.new_pass===0,'reserved segment status');
  const readProof=pin=>{
   const bytes=readPrivate(pin.filename);
@@ -217,12 +227,30 @@ export function recoverProportionsExam(simulacro,repaso,readPrivate){
  const decisions=new Map(adjudication.decisions.map(d=>[d.id,d]));
  const projections=new Map(projection.records.map(d=>[d.id,d]));
  const quota=JSON.parse(defaultRead('qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json')).areas
-  .find(x=>x.id==='matematicas').subtopics.find(x=>x.topic==='Aritmética'&&x.subtopic==='Proporciones');
+  .find(x=>x.id==='matematicas').subtopics.find(x=>x.topic==='Aritmética'&&x.subtopic===topic);
  assert.equal(a.records.length,quota.total);
  assert.equal(simulacro.length,quota.total);
+ if(topic==='Fracciones'){
+  assert.equal(a.criteria_revision,'7.11');
+  for(const key of ['plan_sha256','play_checkout','paa_checkout']){
+   assert.ok(a.source[key]&&adjudication[key]===a.source[key],'private binding');
+  }
+  assert.equal(adjudication.decisions.length,quota.total);
+  assert.equal(projection.records.length,quota.total);
+  assert.equal(projection.activation,false);
+  assert.equal(projection.full_exam_enabled,false);
+ }
  const rows=simulacro.map((q,i)=>{
   const r=a.records[i],d=decisions.get(q.id),p=projections.get(q.id);
-  checkReservedProjection(q,r);
+  const live=checkReservedProjection(q,r);
+  if(topic==='Fracciones'){
+   assert.ok(q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic===topic,'wrong scope');
+   assert.deepEqual(p.item,live,'private item drift');
+   assert.ok(d.pc==='VERIFIED'&&d.pf==='VERIFIED'&&d.browser_status==='VERIFIED','missing PC/PF/H');
+   assert.ok(d.oracle.source==='VISIBLE_STIMULUS'&&d.oracle.stimulus_sha256===digest(q.prompt)&&
+    d.oracle.result===q.options[q.correct]&&d.family===q.familyId,'wrong oracle or family');
+   assert.equal(d.dossier_sha256,r.dossier_sha256,'rubric binding');
+  }
   assert.ok(d&&p&&d.reviewed_content_hash===r.reviewed_content_hash&&p.reviewed_content_hash===r.reviewed_content_hash&&
    p.proposed_live_content_hash===r.proposed_live_content_hash&&p.level===q.level&&p.role===q.bankRole,'projection lineage');
   assert.ok(d.level===q.level&&d.bank_role===q.bankRole&&d.objective===q.objective&&
@@ -240,7 +268,7 @@ export function recoverProportionsExam(simulacro,repaso,readPrivate){
    dossier_sha256:d.dossier_sha256,semantic_status:'REVIEW'};
  });
  const objectives=new Set(repaso.filter(t=>t.kind==='GUIDED').flatMap(t=>t.objective_ids));
- assert.equal(objectives.size,7,'Repaso scope');
+ assert.equal(objectives.size,objectiveCount,'Repaso scope');
  for(const level of ['basico','intermedio','avanzado']){
   const items=rows.filter(r=>r.level===level);
   assert.equal(items.length,quota.per_level);
