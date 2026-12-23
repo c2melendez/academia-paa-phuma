@@ -22,6 +22,11 @@ jobs:
           persist-credentials: false
       - name: Run focused STEM-03 identity positive and negative tests
         run: node --test tests/r53-bilateral-screen.test.js
+      - name: Build PAA question and game identity indexes
+        run: |
+          node --test tests/adm-preventive-originality.test.js
+          node scripts/phuma-pair-stem03-index.mjs > paa-stimulus-index.json
+          node -e 'const x=require("./paa-stimulus-index.json");const valid=i=>i.records.length>0&&i.records.every(r=>typeof r.visual_present==="boolean"&&["stimulus_sha256","prompt_sha256","visual_sha256","structural_sha256"].every(k=>/^[a-f0-9]{64}$/.test(r[k]))&&!Object.hasOwn(r,"prompt")&&!Object.hasOwn(r,"options")&&!Object.hasOwn(r,"correct"));if(x.schema!==1||x.checkout!==process.env.GITHUB_SHA||x.identity_revision!=="d85040f0457a6411b3e1e9e44b42ed78d11ad4b6"||!valid(x.question_bank)||!valid(x.game_bank)||x.new_pass!==0)process.exit(1);console.log(JSON.stringify({checkout:x.checkout,questions:x.question_bank.records.length,games:x.game_bank.records.length,identity_revision:x.identity_revision,new_pass:0}))'
       - uses: oven-sh/setup-bun@v2
       - name: Reproduce Play index at pinned commit
         working-directory: play-reference
@@ -37,6 +42,7 @@ jobs:
         with:
           name: stem03-bilateral-identity
           path: |
+            paa-stimulus-index.json
             play-visible.json
             r54-result.json
           if-no-files-found: error
