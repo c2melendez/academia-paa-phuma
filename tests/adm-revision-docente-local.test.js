@@ -93,6 +93,9 @@ test('PR-07 E1: exact published Study role restores three native admissions with
  assert.equal(r.pending_ids.length,3);assert.equal(r.admissions.length,0);
  assert.equal(r.retired_from_study_only.length,3);assert.equal(historical.semantic_pass,150);
  assert.equal(r.publication,null);assert.ok(r.historical_publication);
+ assert.ok(r.impacted_dependencies.some(x=>x.path==='scripts/publish-cell-c09-pages.mjs'));
+ assert.deepEqual(r.untracked_dependencies.map(x=>x.path).sort(),
+  ['scripts/adm92-successors.mjs','scripts/publish-proportions-exam.mjs']);
  assert.equal(r.exclusive_union_verified,false);assert.equal(r.full_exam_enabled,false);assert.equal(r.new_pass,0);
  assert.throws(()=>reconcileProportionsStudyPages(inputs),/Study E1 impacted dependency/);
  const proof=JSON.parse(readFileSync(new URL('../'+proportionsStudyE1Path,import.meta.url),'utf8'));
