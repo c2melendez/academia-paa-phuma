@@ -8,7 +8,7 @@ import {capacityR57Candidates} from '../data/capacityR57Candidates.js';
 import {geneticsIndependentCandidates} from '../data/geneticsIndependentCandidates.js';
 import {localPreventive,bilateralOperations,historicalTransfers} from '../qa/certification/preventive-originality.mjs';
 export const candidateBank=()=>[...operationsR3Candidates,...capacityR55Candidates,...capacityR56Candidates,...capacityR57Candidates,...geneticsIndependentCandidates];
-export const EXPECTED_PLAY='e8e87529e9caea1ab09b069899151702fb90df8b';
+export const EXPECTED_PLAY='d7752290712349c88c48d266cc5e3bc9d251f003';
 export function runPreventive(play){
  const candidates=candidateBank();
  const local=localPreventive(BANK,candidates);
