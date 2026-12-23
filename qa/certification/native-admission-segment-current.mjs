@@ -155,6 +155,10 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
      actual==='9b87ba89d8c91113b2215153c9ddfccd8ca29687'&&allowRevalidationPending){
    workflowChanged=true;impactedDependencies.push({path,expected,actual});continue;
   }
+  if(path==='scripts/audit-teacher-pages.py'&&expected==='d15219a4112c547582018925d286af5d59f75afc'&&
+     actual==='74fd45cc64b328113526ed294d20c7a039b94929'&&allowRevalidationPending){
+   workflowChanged=true;impactedDependencies.push({path,expected,actual});continue;
+  }
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
      actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;

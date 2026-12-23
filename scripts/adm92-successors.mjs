@@ -207,3 +207,20 @@ export async function publishVersions(root,input){
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...markerChanges}));
  return {...out,studyAdmissions:[...out.changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio'),study_successors_status:studyState.status};
 }
+
+
+export function percentageExamFingerprints(segment){
+ assert.equal(segment.scope,'MATEMATICAS-01-PORCENTAJES');
+ assert.equal(segment.activation,false);
+ assert.equal(segment.full_exam_enabled,false);
+ assert.equal(segment.new_pass,0);
+ const hashes=segment.records.map(r=>{
+  assert.equal(r.bank_role,'simulacro');
+  assert.equal(r.semantic_status,'REVIEW');
+  assert.match(r.reviewed_content_hash,/^[a-f0-9]{64}$/);
+  return r.reviewed_content_hash;
+ });
+ assert.equal(hashes.length,24);
+ assert.equal(new Set(hashes).size,24);
+ return hashes.sort();
+}
