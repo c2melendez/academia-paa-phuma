@@ -387,5 +387,5 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(pages.includes('id: publication_scope'));
  assert.ok(pages.includes('needs.build.outputs.publish'));
  assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
- assert.ok(nativeAdmission.includes("actual==='91fdd204b6cf225208c64ca5ac658490a6644fca'"));
+ assert.ok(nativeAdmission.includes("actual==='dd758c2c3c0537623cacdfb35301ea584dfe1704'"));
 });
