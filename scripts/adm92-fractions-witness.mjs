@@ -1,5 +1,5 @@
 // The historical diversity screen compares stimuli, not response options.
-// Reconstruct its exact input only for the ten reviewed equivalence rows.
+// Verify the 28 short forms before reconstructing the prior 100-row projection.
 // Never replace the actual teacher bundle or reuse the old response review.
 import assert from 'node:assert/strict';
 import {fractionsR208Candidates} from '../data/fractionsR208Candidates.js';
@@ -7,13 +7,44 @@ import {digest} from '../qa/certification/incremental-index.mjs';
 import {compareFields} from './adm-operations-c09-current.mjs';
 import {fingerprintVisible} from './adm-r140-bilateral-g.mjs';
 
-export function verifyFractionDelta(rows,current,receipt){
+import {studyProjection} from '../qa/certification/fractions-r208-dossiers.mjs';
+import {readNativeAdmissionSegment} from '../qa/certification/native-admission-segment-current.mjs';
+
+export function verifyFractionDelta(input,current,receipt){
+ const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio');
+ const short=segment.records.slice(100);
+ assert.equal(digest(short),'d0de8b1fda9ecb03c505e4c1182ffb1307d1a5eac2aa0d73a3ddec4c9a66ffad');
+ const pending=new Map(short.map(r=>[r.id,r.reviewed_content_hash]));
+ const reviewed=new Map(studyProjection().map(q=>[q.id,q]));
+ const originals=new Map(fractionsR208Candidates.map(q=>[q.id,q]));
+ const rows=input.map(row=>{
+  if(!pending.has(row.id))return row;
+  const q=reviewed.get(row.id),prior=originals.get(row.id);
+  assert.equal(digest(q),pending.get(row.id));
+  assert.deepEqual([row.hash,row.options,row.optionExplanations],
+   [digest(q),q.options,q.optionExplanations],'unexpected teacher inventory');
+  assert.equal(q.options[q.correct],prior.options[prior.correct]);
+  pending.delete(row.id);
+  return {...row,hash:digest(prior),options:prior.options,optionExplanations:prior.optionExplanations??{}};
+ });
+ assert.equal(pending.size,0,'unexpected teacher inventory');
  assert.equal(digest(rows),'a127bb5b73013d2a3eb241a9c34fc4be2b8290baf9385ee8ecc332bb8a8af219','unexpected teacher inventory');
  const base=new Map(fractionsR208Candidates.filter(q=>q.familyId==='r208-equivalencia').map(q=>[q.id,q]));
  assert.equal(base.size,10);
  const targets=[...current.values()].map(q=>({id:q.id,fields:[fingerprintVisible(q.prompt)]}));
  assert.equal(targets.length,41);
  let compared=0;
+ for(const record of short){
+  const peer={id:record.id,fields:[fingerprintVisible(reviewed.get(record.id).prompt)]};
+  for(const target of targets){
+   assert.equal(compareFields(target,peer),null,peer.id);
+   assert.equal(compareFields(peer,target),null,target.id);
+   compared++;
+  }
+ }
+ assert.equal(compared,1148);
+ console.log('ADM92_FR_SHORT',compared,'pairs, both directions, new_pass=0');
+ compared=0;
  const historical=rows.map(row=>{
   const prior=base.get(row.id);
   if(!prior)return row;
