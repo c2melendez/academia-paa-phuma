@@ -62,3 +62,34 @@ export function fractionStudySources(bank,ui){
   ui=once(ui,'No hay más preguntas inéditas de Proporciones disponibles en este nivel.','No hay más preguntas inéditas de "+study.subtopic+" disponibles en este nivel.');
   return {bank,ui};
 }
+
+// Reconcile only the published Study selector. The immutable proposal and
+// teacher rows remain REVIEW, and the shared exam inventory is never extended.
+export function reconcileFractionStudy(segment, reviewed, teacher, other, proof) {
+  assert.equal(digest(proof),'f84338dc82db2b48409cfa31fdb531c3b07b5d63d3f1133833930f9b8947eb23','R208 Pages receipt drift');
+  const {ci,pages,checkout,source}=proof;
+  assert.equal(checkout,ci.checkout);
+  assert.equal(checkout,pages.marker);
+  assert.equal(ci.conclusion,'success');
+  assert.equal(pages.conclusion,'success');
+  assert.equal(source.reviewed_segment,digest(segment));
+  const live=admitFractionStudy(segment,reviewed,teacher,other);
+  assert.equal(digest(live),proof.projection);
+  const decisions=new Map(segment.records.map(r=>[r.id,r]));
+  const evidence=new Map(proof.records.map(r=>[r.id,r]));
+  const slots=new Set();
+  const admissions=live.map(q=>{
+    const d=decisions.get(q.id),r=evidence.get(q.id);
+    assert.ok(d && r && evidence.delete(q.id));
+    assert.deepEqual([r.content_hash,r.reviewed_content_hash,r.criteria_scores,r.dossier_sha256,r.oracle_status,r.level,r.family],
+      [digest(q),d.reviewed_content_hash,d.criteria_scores,d.dossier_sha256,'VERIFIED',q.level,q.familyId]);
+    assert.equal(r.semantic_status,'PASS_SEMANTIC');
+    assert.ok(Number.isInteger(r.session)&&r.session>=1&&r.session<=5&&Number.isInteger(r.round)&&r.round>=1&&r.round<=10);
+    slots.add([q.level,r.session,r.round].join('/'));
+    return {...r,bank_role:'estudio',criteria_revision:'7.11',
+      publication:{checkout,ci_run:ci.run,pages_run:pages.run,pages_deploy_job:pages.deploy_job,artifact:pages.artifact}};
+  });
+  assert.equal(evidence.size,0);
+  assert.equal(slots.size,150);
+  return {checkout,admissions,semantic_pass:admissions.length,full_exam_enabled:false};
+}
