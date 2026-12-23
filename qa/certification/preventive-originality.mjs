@@ -80,10 +80,10 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
   need(text(q.id)&&!ids.has(q.id)&&text(q.prompt)&&text(q.area)&&text(q.topic)&&text(q.subtopic)&&text(q.level),'invalid stimulus index identity');ids.add(q.id);
   const options=optionsSignature(q);
   return {id:q.id,state:q.candidateOnly||q.reviewStatus==='CANDIDATE'?'CANDIDATE':'ACTIVE',scope:scopeOf(q),level:q.level,
-   family:text(q.familyId)?q.familyId:null,mode:text(q.mode)?q.mode:null,version,checkout,
+   family:text(q.familyId)?q.familyId:text(q.family)?q.family:null,mode:text(q.mode)?q.mode:null,version,checkout,
    stimulus_sha256:hash(stimulusKey(q)),prompt_sha256:hash(canonicalPrompt(full(q))),
    visual_present:q.visual!==undefined&&q.visual!==null,visual_sha256:hash(JSON.stringify(q.visual??null)),
-   structural_sha256:hash(String(structuralSignal(q)??'')),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
+   structural_sha256:hash(String(structuralSignal({...q,familyId:text(q.familyId)?q.familyId:text(q.family)?q.family:null})??'')),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
  });
  const groups=new Map();
  for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
