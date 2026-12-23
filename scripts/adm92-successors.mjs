@@ -141,7 +141,7 @@ export async function publishVersions(root,input){
    assert.equal(digest(built[key]),digest(expected));
  }
  const changes={replacements:out.summary,indices:out.indices,admissions:digest([...out.changed.values()].map(x=>x.admission)),net_new_ids:0};
- writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes}));
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0}));
  console.log('ADM92_REPLACEMENTS',JSON.stringify(changes));
  let markerChanges={priorMain:marker.main,main:marker.main,study_successors_status:studyState.status,
   revalidation_pending:studyState.revalidation_pending??0};
@@ -192,5 +192,5 @@ export async function publishVersions(root,input){
   console.log('ADM92_STUDY_SUCCESSORS_HELD',JSON.stringify({status:studyState.status,revalidation_pending:studyState.revalidation_pending,new_pass:0}));
  }
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...markerChanges}));
- return {...out,study_successors_status:studyState.status};
+ return {...out,studyAdmissions:[...out.changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio'),study_successors_status:studyState.status};
 }
