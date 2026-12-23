@@ -86,7 +86,7 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
  const duplicate_groups=[...groups].filter(([,rows])=>rows.length>1).map(([stimulus_sha256,rows])=>({stimulus_sha256,ids:rows.map(r=>r.id).sort(),
   relation:rows.every(r=>r.option_set_sha256===rows[0].option_set_sha256&&r.correct_text_sha256===rows[0].correct_text_sha256)
    ?(new Set(rows.map(r=>r.id)).size===rows.length?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'):'BLOCK_MATERIAL_DUPLICATE'}));
- return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,records,duplicate_groups,
+ return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',records,duplicate_groups,
   distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
 }
 export function classifyIdentityPair(a,b){
