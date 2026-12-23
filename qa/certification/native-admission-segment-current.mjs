@@ -201,7 +201,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
    revalidation_pending:['H'],revalidation_reason:'pages-docente.yml changed; require a new exact CI/Pages receipt and browser verification'}));
   return {schema:1,authority:'REVALIDATION_PENDING',repository:p.repository,scope:studyScope,checkout:p.checkout,
    inventory:150,historical_semantic_pass:150,semantic_pass:147,retained:147,successor_semantic_pass:0,
-   revalidation_pending:3,pending_ids:[...pendingIds].sort(),pending_records,
+   revalidation_pending:3,pending_ids:[...pendingIds].sort(),pending_records:pendingRecords,
    retired_from_study_only:retired,records:rows.filter(r=>!pendingIds.has(r.id)),admissions:[],
    publication:null,historical_publication:p.pages,
    impacted_dependencies:[{path:'.github/workflows/pages-docente.yml',expected:nativeStudyPins['.github/workflows/pages-docente.yml'],actual:workflowActual}],
