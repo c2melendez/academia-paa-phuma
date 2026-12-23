@@ -231,7 +231,7 @@ export async function publishVersions(root,input){
  for(const name of ['Porcentajes','Fracciones']){
   const hashes=publicFingerprints(name);
   const out=file(name.toLowerCase()+'-simulacro-huellas.json');
-  writeFileSync(out,JSON.stringify(hashes)+'\\n');
+  writeFileSync(out,JSON.stringify(hashes)+'\n');
   assert.deepEqual(JSON.parse(readFileSync(out)),hashes);
  }
  return {...out,studyAdmissions:[...out.changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio'),study_successors_status:studyState.status};
