@@ -85,20 +85,25 @@ test('PR-07 E1: exact published Study role restores three native admissions with
  const original=prepareProportions().records.map(r=>r.live),study=projectProportionsStudy(original);
  const historical=reconcileProportionsPublication(original);
  const inputs={original,study,historical,legacyBank:original,exclusiveBank:[]};
- const r=reconcileProportionsStudyPages(inputs);
- assert.equal(r.authority,'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED');assert.equal(r.semantic_pass,150);
- assert.equal(r.retained,147);assert.equal(r.successor_semantic_pass,3);assert.equal(r.admissions.length,3);
+ const r=reconcileProportionsStudyPages(inputs,{allowRevalidationPending:true});
+ assert.equal(r.authority,'REVALIDATION_PENDING');assert.equal(r.semantic_pass,147);
+ assert.equal(r.historical_semantic_pass,150);assert.equal(r.retained,147);
+ assert.equal(r.successor_semantic_pass,0);assert.equal(r.revalidation_pending,3);
+ assert.equal(r.records.length,147);assert.equal(r.pending_records.length,3);
+ assert.equal(r.pending_ids.length,3);assert.equal(r.admissions.length,0);
  assert.equal(r.retired_from_study_only.length,3);assert.equal(historical.semantic_pass,150);
+ assert.equal(r.publication,null);assert.ok(r.historical_publication);
  assert.equal(r.exclusive_union_verified,false);assert.equal(r.full_exam_enabled,false);assert.equal(r.new_pass,0);
+ assert.throws(()=>reconcileProportionsStudyPages(inputs),/Study E1 impacted dependency/);
  const proof=JSON.parse(readFileSync(new URL('../'+proportionsStudyE1Path,import.meta.url),'utf8'));
- const changed=mutate=>{const p=structuredClone(proof);mutate(p);assert.throws(()=>reconcileProportionsStudyPages(inputs,{proof:p}));};
+ const changed=mutate=>{const p=structuredClone(proof);mutate(p);assert.throws(()=>reconcileProportionsStudyPages(inputs,{proof:p,allowRevalidationPending:true}));};
  const read=path=>readFileSync(new URL('../'+path,import.meta.url));
  assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='.github/workflows/pages-docente.yml'?
   Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
- assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='qa/certification/fractions-r208-teacher.mjs'?Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
+ assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path==='qa/certification/fractions-r208-teacher.mjs'?Buffer.concat([read(path),Buffer.from(' altered')]):read(path),allowRevalidationPending:true}),/Study E1 impacted dependency/);
  for(const dependency of ['qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-native-admissions.json','scripts/publish-revision-docente-publica.mjs']){
   assert.throws(()=>reconcileProportionsStudyPages(inputs,{read:path=>path===dependency?
-   Buffer.concat([read(path),Buffer.from(' altered')]):read(path)}),/Study E1 impacted dependency/);
+   Buffer.concat([read(path),Buffer.from(' altered')]):read(path),allowRevalidationPending:true}),/Study E1 impacted dependency/);
  }
  changed(p=>p.pages.marker='0'.repeat(40));changed(p=>p.pages.artifact+=1);
  changed(p=>p.records[0].criteria.B.oracle_status='REVIEW');
@@ -106,8 +111,8 @@ test('PR-07 E1: exact published Study role restores three native admissions with
  changed(p=>p.records[0].browser.paths=3);
  changed(p=>p.records[0].previous_selector_id=p.records[1].previous_selector_id);
  changed(p=>p.records[0].content_hash='0'.repeat(64));
- const successor=study.find(q=>q.id===r.admissions[0].id);
- assert.throws(()=>reconcileProportionsStudyPages({...inputs,exclusiveBank:[successor]}));
- assert.throws(()=>reconcileProportionsStudyPages({...inputs,legacyBank:[...original,successor]}));
- assert.throws(()=>reconcileProportionsStudyPages({...inputs,study:study.map(q=>q.id===successor.id?{...q,prompt:q.prompt+' alterado'}:q)}));
+ const successor=study.find(q=>q.id===r.pending_records[0].id);
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,exclusiveBank:[successor]},{allowRevalidationPending:true}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,legacyBank:[...original,successor]},{allowRevalidationPending:true}));
+ assert.throws(()=>reconcileProportionsStudyPages({...inputs,study:study.map(q=>q.id===successor.id?{...q,prompt:q.prompt+' alterado'}:q)},{allowRevalidationPending:true}));
 });
