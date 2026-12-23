@@ -31,19 +31,3 @@ const out='dist/revision-docente-publica.json';
 writeFileSync(out,JSON.stringify(bundle)+'\n',{flag:'wx'});
 assert.deepEqual(JSON.parse(readFileSync(out,'utf8')),JSON.parse(JSON.stringify(bundle)));
 console.log('ADM_TEACHER_PUBLIC_TEMPORARY '+JSON.stringify({checkout,rows:bundle.rows.length,new_pass:0,native_admission:false}));
-
-// Fracciones practice uses the very same reviewed decisions, never the exam pool.
-const {readNativeAdmissionSegment}=await import('../qa/certification/native-admission-segment-current.mjs');
-const {reviewedStudy}=await import('../qa/certification/fractions-r208-teacher.mjs');
-const {admitFractionStudy,fractionStudySources}=await import('../qa/certification/fractions-r208-practice.mjs');
-const {EXCLUSIVE_BANK}=await import('../dist/data/contractualPublished.js');
-const {OPERATIONS_STUDY_PUBLISHED}=await import('../dist/data/operationsStudyPublished.js');
-const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio');
-const live=admitFractionStudy(segment,reviewedStudy(segment),
- bundle.rows.filter(q=>q.subtopic==='Fracciones'&&q.role==='estudio'),
- [...BANK,...study,...OPERATIONS_STUDY_PUBLISHED,...EXCLUSIVE_BANK]);
-const projection=fractionStudySources(sources.bank,sources.ui);
-writeFileSync('dist/data/fractionsStudyPublished.js','export const FRACTIONS_STUDY='+JSON.stringify(live)+';\n',{flag:'wx'});
-writeFileSync(bank,projection.bank);
-writeFileSync(ui,projection.ui);
-console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');

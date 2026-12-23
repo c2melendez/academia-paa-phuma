@@ -54,7 +54,7 @@ export function fractionStudySources(bank,ui){
   bank=once(bank,scope,adapt(selector)+'\n '+scope);
   bank=once(bank,availability,adapt(bank.slice(start,end))+availability);
   bank='import {FRACTIONS_STUDY} from "./fractionsStudyPublished.js";\n'+bank;
-  ui=once(ui,'nextStudy,validateBank,proportionsStudyAvailability','nextStudy,validateBank,proportionsStudyAvailability,fractionStudyAvailability');
+  ui=once(ui,'proportionsStudyAvailability}', 'proportionsStudyAvailability,fractionStudyAvailability}');
   ui=once(ui,'const proportionsAvailable=proportionsStudyAvailability(study,state.studySeen);',
     'const proportionsAvailable=proportionsStudyAvailability(study,state.studySeen)??fractionStudyAvailability(study,state.studySeen);');
   ui=once(ui,'1 pregunta inédita de Proporciones disponible.','1 pregunta inédita de "+study.subtopic+" disponible.');
