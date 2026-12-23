@@ -17,3 +17,9 @@ test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
   assert.ok(Object.values(q.optionExplanations).every(x=>x.endsWith(q.explanation)));
  }
 });
+
+import {publishVersions} from '../scripts/adm92-successors.mjs';
+test('ADM 9.2 successor publication fails closed without a current exact Proporciones Study E1 receipt',async()=>{
+ await assert.rejects(()=>publishVersions('.',{}),/Proporciones Study E1/);
+ await assert.rejects(()=>publishVersions('.',{bundle:{checkout:'cb75b935221cc9545108a3e6c4999fcef74c6228'},proportionsStudyE1:{authority:'REVALIDATION_PENDING'}}),/Proporciones Study E1/);
+});
