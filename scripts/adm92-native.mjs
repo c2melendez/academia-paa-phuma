@@ -572,12 +572,25 @@ function inspectCandidate(q,source,view){
  assert.equal(result.semantic_status,'REVIEW');
  if(q.subtopic==='Proporciones'){
    const admission=evidence.find(e=>e.id===q.id);
-   assert.equal(admission.hash,digest(q));
+   if(!admission){
+     const pending=pendingStudy.get(q.id);
+     assert.equal(pr.authority,'REVALIDATION_PENDING');
+     assert.equal(pr.pending_records.length,3);
+     assert.equal(pr.new_pass,0);
+     assert.ok(pending, `Missing admission outside the three pending Proporciones IDs: ${q.id}`);
+     assert.equal(pending.content_hash,digest(q));
+     assert.equal(pending.semantic_status,'REVIEW');
+     assert.equal(pending.teacher_status,'PENDING');
+     assert.equal(pending.empirical_status,'NOT_RUN');
+     assert.deepEqual(pending.revalidation_pending,['H']);
+   }else{
+     assert.equal(admission.hash,digest(q));
+     retained.push(q);
+   }
    assert.equal(result.decision,'SUBMIT_NATIVE_ADJUDICATION');
    assert.equal(criteria.B.oracle_status,'VERIFIED');
    assert.equal(criteria.H.evidence[0].technical.receiptHash,technicalReceipt);
    assert([...('ABCDEFGH')].every(k=>[3,4].includes(criteria[k].score)));
-   retained.push(q);
  }
  assert.equal(result.decision,result.pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION');
  assert(decideNativeDossier(row,{staleCriteria:['H']}).pending.includes('H'));
