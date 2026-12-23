@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
+import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/check-provenance.mjs';
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
@@ -195,6 +196,26 @@ test('STEM-05 PAA: missing 7.11 source receipts and incomplete dependency policy
  assert.deepEqual(incompleteImpact.records[0].stale_criteria,[...'ABCDEFGH']);
  assert.equal(incompleteImpact.dependency_policy_complete,false);
 });
+test('STEM-05 PAA: dependency snapshot fingerprints the existing native graph without claiming selective completeness',()=>{
+ const snapshot=criterionDependencySnapshot();
+ assert.equal(snapshot.graph_complete,false);
+ assert.equal(snapshot.policy_mode,'BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC');
+ for(const path of ['qa/certification/criterion-impact.mjs','qa/certification/adjudication-current.mjs',
+  'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
+  'data/questionBank.js','tests/operationsR1-oracle.mjs'])
+  assert.ok(snapshot.paths.includes(path),path);
+ assert.ok(Object.values(snapshot.hashes).every(value=>/^[a-f0-9]{64}$/.test(value)));
+ const policy=criterionDependencyPolicy(snapshot);
+ assert.deepEqual(Object.keys(policy.criterion_dependencies),[...'ABCDEFGH']);
+ assert.equal(policy.dependency_policy_complete,false);
+});
+test('STEM-05 PAA: criterion dependency fingerprint participates in continuity CAS',async()=>{
+ const {assertContinuitySnapshot}=await import('../qa/certification/current-continuity-cursor.mjs');
+ const expected={checkout:'a'.repeat(40),dependencies:'b'.repeat(64),ledger:'c'.repeat(64),criterion_dependencies:'d'.repeat(64)};
+ assert.doesNotThrow(()=>assertContinuitySnapshot(expected,{...expected}));
+ assert.throws(()=>assertContinuitySnapshot(expected,{...expected,criterion_dependencies:'e'.repeat(64)}),/criterion_dependencies/);
+});
+
 test('STEM-05 PAA: new and removed IDs are reported without dropping the cohort',()=>{
  const base=indexFor([q]);
  const q2={...q,id:'op-2',prompt:'3 + 4'};
