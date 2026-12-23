@@ -54,7 +54,7 @@ test('STEM-05 PAA: per-criterion evidence revalidates only affected criterion an
  const changedStimulus=indexFor([{...q,prompt:'2 + 4'}]);
  assert.deepEqual(criterionImpact(changedStimulus.entries,base.entries,opts).records[0].stale_criteria,[...'ABCDEFGH']);
  const unrelatedFeedback=indexFor([{...q,explanation:'Otro feedback.'}]);
- assert.equal(criterionImpact(unrelatedFeedback.entries,base.entries,opts).records[0].stale_criteria.length,0);
+ assert.deepEqual(criterionImpact(unrelatedFeedback.entries,base.entries,opts).records[0].stale_criteria,['E']);
  assert.throws(()=>indexFor([q],{criterion_dependencies:{...policy.criterion_dependencies,H:['missing']},dependency_hashes:policy.dependency_hashes}),/Missing criterion dependency/);
  const forged=structuredClone(base.entries);delete forged[0].criterion_evidence.B.hash;
  assert.throws(()=>criterionImpact(forged,base.entries,opts),/per-criterion/);
