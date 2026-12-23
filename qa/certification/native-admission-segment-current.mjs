@@ -134,6 +134,15 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
      actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
   // R208 updates only the candidate rows of the teacher bundle, after both
   // selector files are written. Preserve the historical observation only.
+  // Only the inspected R208 practice extension can recover the historic
+  // Proporciones input. Its separate selector still needs its own Pages proof.
+  if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='79da636ccc4778459481851bc323b16394dc4a90'&&
+     gitBlob(read('qa/certification/fractions-r208-practice.mjs'))==='3ec1cedeacbc772fc8bea6d367ebc50d110baa25'&&reviewedFractionOverlay(read)){
+   const prior=read(path).toString().split('\n// Fracciones practice uses')[0];
+   assert.equal(gitBlob(Buffer.from(prior)),'a1bb53f360999074767fb8899ea4a5fdc3871f37');
+   assert.equal(gitBlob(Buffer.from(prior.replace("bundle.rows=(await import('../qa/certification/fractions-r208-teacher.mjs')).projectReviewedFractions(bundle).rows;\n",''))),expected);
+   continue;
+  }
   if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='a1bb53f360999074767fb8899ea4a5fdc3871f37'&&
      reviewedFractionOverlay(read)&&
      gitBlob(Buffer.from(read(path).toString().replace("bundle.rows=(await import('../qa/certification/fractions-r208-teacher.mjs')).projectReviewedFractions(bundle).rows;\n",'')))===expected)continue;
