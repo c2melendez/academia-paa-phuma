@@ -78,6 +78,21 @@ test('PAA exports separate per-checkout question and game identity indexes witho
  assert.equal(serialized.includes('"correct":0'),false);
  assert.equal(result.new_pass,0);
 });
+test('versioned index separates material duplicate pairs from G candidates by ID',()=>{
+ const a=q('pair-a','Calcula 3 + 5',{familyId:'sum',options:['8','9'],correct:0});
+ const b={...a,id:'pair-b'};
+ const permuted={...a,id:'pair-c',options:['9','8'],correct:1};
+ const g=q('pair-g','Calcula 7 + 9',{familyId:'sum',options:['16','17'],correct:0});
+ const index=stimulusIdentityIndex({checkout:'c'.repeat(40),version:'pair-review-v1',items:[a,b,permuted,g]});
+ assert.equal(index.duplicate_pair_decisions.length,3);
+ assert.equal(index.duplicate_pair_decisions.filter(x=>x.decision==='BLOCK_EXACT_DUPLICATE').length,1);
+ assert.equal(index.duplicate_pair_decisions.filter(x=>x.decision==='BLOCK_OPTION_PERMUTATION').length,2);
+ assert.equal(index.g_candidates.length,3);
+ assert.ok(index.g_candidates.every(x=>x.decision==='ALLOW_PARAMETRIC_CONSOLIDATION_G'&&x.semantic_status==='REVIEW'));
+ const serialized=JSON.stringify(index);
+ for(const value of [a.prompt,g.prompt,'8','9','16','17'])assert.equal(serialized.includes(value),false);
+ assert.equal(index.new_pass,0);
+});
 test('identity classifier separates material duplicates from valid G consolidation',()=>{
  const a=q('a','Calcula 3 + 5',{familyId:'sum',options:['8','9'],correct:0});
  const exact={...a,id:'b'};
