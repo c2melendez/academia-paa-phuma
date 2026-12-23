@@ -338,9 +338,10 @@ with sync_playwright() as p:
       document.documentElement.style.zoom = '2';
       return (await window.auditCandidate(true,null,true).next()).value;
     }""")
-    assert observed['paths'] == 2160 and len(observed['snapshots']) == 540
+    cohort = 450 + sum(r.get('simulacro',0)*3 for r in quotas.values())
+    assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
     assert all(observed['snapshots'][key] == value for key, value in expected.items())
-    print('ADM92_FINAL_PAGES 540 IDs, 2160 paths, 41 exact replacements, 200%')
+    print(f'ADM92_FINAL_PAGES {cohort} IDs, {4*cohort} paths, 41 exact replacements, 200%')
     measured.close()
     pr07_paths = audit_pr07_successors(browser, base)
     assert pr07_paths == 12
