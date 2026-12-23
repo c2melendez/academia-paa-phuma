@@ -115,9 +115,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install locked dependencies
-        run: npm install
-
       - name: Verify baseline identity and restore the comparison input
         shell: bash
         run: |
