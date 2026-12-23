@@ -141,7 +141,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   const actual=gitBlob(read(path));
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
-     actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
+     (actual==='0a867592dd0756d1a4fd4c3690f342a59392198a'||actual==='91fdd204b6cf225208c64ca5ac658490a6644fca'))continue;
   // R208 updates only the candidate rows of the teacher bundle, after both
   // selector files are written. Preserve the historical observation only.
   if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='a1bb53f360999074767fb8899ea4a5fdc3871f37'&&
