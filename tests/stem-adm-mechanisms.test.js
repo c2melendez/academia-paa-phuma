@@ -390,3 +390,39 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
  assert.ok(nativeAdmission.includes("actual==='dd758c2c3c0537623cacdfb35301ea584dfe1704'"));
 });
+
+test('STEM-05 7.11: reviewed dossiers bind assessed criteria only and reject altered sources',async()=>{
+ const {BANK}=await import('../data/questionBank.js');
+ const {checkDependencies}=await import('../qa/certification/check-provenance.mjs');
+ const {reviewNumericReceiptSources,projectDossiers}=await import('../qa/certification/adjudication-current.mjs');
+ const {reviewedDossierSources}=await import('../qa/certification/criterion-impact.mjs');
+ const {receipts}=JSON.parse(readFileSync('qa/certification/verified-checks.json'));
+ const dependencies=checkDependencies();
+ const index=reviewNumericReceiptSources(buildIndex(BANK,auditIdentities(BANK),receipts,dependencies),receipts);
+ const dossiers=projectDossiers(index,BANK,receipts,dependencies);
+ const rows=reviewedDossierSources(index.entries,dossiers);
+ const pairs=new Set(rows.map(r=>r.id+'|'+r.criterion));
+ assert.equal(pairs.size,327);
+ assert.equal(new Set(rows.map(r=>r.id)).size,48);
+ for(const r of dossiers.records)for(const [k,c] of Object.entries(r.criteria)){
+  assert.equal(pairs.has(r.id+'|'+k),['ASSESSED_SUFFICIENT','ASSESSED_INSUFFICIENT'].includes(c.status));
+ }
+ const id='matematicas-v2-basico-0';
+ const e=index.entries.find(x=>x.id===id),q=BANK.find(x=>x.id===id);
+ const options={dependencies,...criterionDependencyPolicy(criterionDependencySnapshot()),source_receipts:rows};
+ const inspect=readSource=>attachCriterionEvidence([e],[q],{...options,readSource})[0].criterion_evidence;
+ const valid=inspect(readFileSync);
+ assert.equal(valid.B.source_status,'BOUND_7.11');
+ assert.equal(valid.B.source_files.length,3);
+ const edited=inspect(path=>path==='tests/operationsR1-oracle.mjs'?Buffer.from('changed'):readFileSync(path));
+ assert.equal(edited.B.source_status,'STALE_7.11');
+ assert.deepEqual(edited.H,valid.H);
+ const altered=structuredClone(dossiers);
+ altered.records.find(r=>r.id===id).criteria.B.score=0;
+ const rejected=reviewedDossierSources(index.entries,altered);
+ assert.ok(!rejected.some(r=>r.id===id));
+ assert.deepEqual(rejected,rows.filter(r=>r.id!==id));
+ const swapped=reviewedDossierSources([{...e,check_hash:'0'.repeat(64)}],dossiers);
+ assert.deepEqual(swapped,[]);
+ assert.throws(()=>reviewedDossierSources(index.entries,{...dossiers,criteria_revision:'7.10'}));
+});

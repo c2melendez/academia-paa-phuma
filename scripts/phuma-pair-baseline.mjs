@@ -9,7 +9,7 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
+import {reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
@@ -74,7 +74,8 @@ const continuity=reviewNumericReceiptSources(buildIndex(BANK,audit,ledger.receip
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
 const criterionPolicy=criterionDependencyPolicy(criterionDependency);
-const criterionOptions={dependencies:snapshot.dependencies,...criterionPolicy,source_receipts:ledger.receipts};
+const criterionOptions={dependencies:snapshot.dependencies,...criterionPolicy,source_receipts:[...ledger.receipts,
+ ...reviewedDossierSources(continuity.entries,continuity.adjudication)]};
 const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,criterionOptions);
 continuity.criterion_dependency_snapshot=criterionDependency;
 continuity.criterion_evidence_index=criterionEntries;
