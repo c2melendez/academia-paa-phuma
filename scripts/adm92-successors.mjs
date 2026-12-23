@@ -167,7 +167,7 @@ export async function publishVersions(root,input){
  write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
  writeFileSync(file('revision-docente-publica.json'),JSON.stringify(pc.bundle)+'\n');
- let markerChanges={priorMain:marker.main,main:marker.main,
+ let markerChanges={...changes,priorMain:marker.main,main:marker.main,
   fractionsStudyCandidates:digest(live),percentagesStudyCandidates:digest(pc.live),
   study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0};
  if(studyState.allow){
