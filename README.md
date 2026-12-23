@@ -132,13 +132,14 @@ La práctica de examen compartida queda identificada explícitamente como provis
 
 ### Cierres curriculares integrados
 
-**Operaciones, Célula y Proporciones tienen cierre curricular C09.** La [continuidad nativa de Play](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/rdg/continuity-v242.json) conserva sus selecciones, decisiones por identidad y recibos bilaterales. Los recuentos siguientes resumen esos expedientes; no conceden nuevas admisiones ni sustituyen su comprobación.
+**Operaciones, Célula, Proporciones y Fracciones tienen cierre curricular C09.** La [continuidad nativa de Play](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/rdg/continuity-v242.json) conserva sus selecciones, decisiones por identidad y recibos bilaterales. Los recuentos siguientes resumen esos expedientes; no conceden nuevas admisiones ni sustituyen su comprobación.
 
 | Subtema | Alcance | Juegos Play | Estudio PAA | Simulacro exclusivo PAA | C09 |
 | --- | --- | ---: | ---: | ---: | --- |
 | Operaciones | MAT-ARIT-01 | 450 | 150 | 24 | PASS |
 | Célula | NATURALES-01 | 450 | 150 | 18 | PASS |
 | Proporciones | MATEMATICAS-01 | 450 | 150 | 24 | PASS |
+| [Fracciones](qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-c09-pages-e1.json) | MATEMATICAS-01 | 450 | 150 | 24 | PASS |
 
 - **Operaciones:** mantener la selección histórica de 450 Juegos y la revisión bilateral de Repaso R5. Estudio conserva 105 identidades y 45 sucesores, para un total activo de 150; Simulacro conserva 24 admisiones. Consultar los recibos nativos de [Estudio](qa/certification/evidence/ADM-MAT-ARIT-01-estudio-native-admissions.json) y [Simulacro](qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json), junto con `c09_integral_receipt` de Play. Las referencias anteriores a los 24 exclusivos como un banco meramente candidato quedan superadas por estos recibos.
 - **Célula:** los [PR #269](https://github.com/c2melendez/academia-paa-phuma/pull/269) y [#270](https://github.com/c2melendez/academia-paa-phuma/pull/270) integraron las **146 nuevas adjudicaciones de Estudio y seis de Simulacro**. Sumadas a las cuatro y doce previas, respectivamente, completan 150 y 18. Recuperar la [adjudicación por ID y huella](qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json), su [recibo E1 de Pages](qa/certification/evidence/ADM-NATURALES-01-c09-pages-e1.json) y el [lector C09](qa/certification/cell-c09-adjudication.mjs). El estado histórico `PENDING_PAGES` del primer recibo se resuelve mediante el E1 posterior; no se reescribe ni se interpreta aisladamente como trabajo pendiente.
@@ -159,10 +160,18 @@ La revisión docente permanece `PENDING` y la evidencia empírica `NOT_RUN` en l
 
 1. **Idea principal:** la continuidad de Play la sitúa en P1 y `RDG_READY`; recuperar el banco trabajado, adjudicarlo y fijar su selección P2. No contar esa elegibilidad como cierre.
 2. **Proporciones.** Conservar los 624 identificadores del [recibo C09](qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-c09-pages-e1.json). Revisar las observaciones docentes por ID y huella. Tras cada publicación pertinente, verificar las 66 identidades y admisiones exclusivas en el artefacto final de Pages, incluidas las 24 de Proporciones. Mantener bloqueado el examen completo.
-3. **Fracciones y Porcentajes:** recuperar la integración de [Play #426](https://github.com/c2melendez/desafio-gramatical/pull/426). Sus 100 candidatos en `REVIEW` conservan esa condición hasta completar sus criterios y admisiones; CI verde por sí sola no concede PASS.
+3. **Fracciones.** Consultar el recibo público C09 de los seis objetivos. Conservar 450 Juegos, 150 Estudio y 24 Simulacro. Porcentajes se evalúa por separado.
 4. **Lectura crítica y Genética:** continuar cuando su alcance sea elegible y esté libre de otro escritor. Recuperar [PAA #253](https://github.com/c2melendez/academia-paa-phuma/pull/253), su observación de compatibilidad [#254](https://github.com/c2melendez/academia-paa-phuma/pull/254) y [#43](https://github.com/c2melendez/academia-paa-phuma/pull/43), respectivamente, junto con sus contrapartes Play. Resolver los pendientes de integración y evidencia existentes antes de duplicar lotes o auditorías.
 
 La siguiente selección depende de la continuidad nativa, los PR activos y la vigencia de cada recibo.
 
 ## Corte de decisiones 2026-12-14
-[Registro local del corte](docs/CORTE_STEM_2026-12-14.md) · [ADM v2.2](https://github.com/c2melendez/Academia_Play/blob/77c1f541ad09b2dcf390ad5d0d007c21038d85ad/sistema-maestro/stem/v2.2/PROMPT_ADM.md) y [STEM v2.2](https://github.com/c2melendez/Academia_Play/blob/671d1b7951f4e0ee26be3653940dba575722913c/sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md). Publicación exclusivamente en GitHub Pages. Las versiones consolidadas son definitivas y vigentes desde el 16-dic-2026; la migración de lectores, esquemas y pines se verifica por impacto y los cierres vigentes se conservan por impacto, no por SHA.
+[Registro local del corte](docs/CORTE_STEM_2026-12-14.md) · [ADM v2.2](https://github.com/c2melendez/Academia_Play/blob/d1cd4bd1500211ed2c333061e5628bd54d902dfb/sistema-maestro/stem/v2.2/PROMPT_ADM.md) y [STEM v2.2](https://github.com/c2melendez/Academia_Play/blob/671d1b7951f4e0ee26be3653940dba575722913c/sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md). Publicación exclusivamente en GitHub Pages. Las versiones consolidadas son definitivas y vigentes desde el 16-dic-2026; la migración de lectores, esquemas y pines se verifica por impacto y los cierres vigentes se conservan por impacto, no por SHA.
+
+### Certificación pedagógica abierta · 23 de diciembre de 2026
+
+En todos los subtemas de ADM, incluidos los cerrados, prevalece esta regla sobre las instrucciones de recuperación y las colas anteriores. Ningún ZIP, archivo privado, nombre de archivo, firma interna, trámite de entrega o reconstrucción de un expediente histórico es requisito para certificar. Los archivos privados son opcionales. Nunca solicitar su entrega si la evidencia es reproducible. No publicar datos personales, notas internas ni credenciales.
+
+Usar primero los reactivos públicos y las decisiones nativas de la versión actual. Recalcular automáticamente identidad, correspondencia con el objetivo, respuesta desde el estímulo, distractores y explicación, cobertura por nivel, práctica y transferencia. Reutilizar la evidencia vigente por componente y versión. Si falta evidencia, ejecutar la comprobación directa y registrar el resultado por ID. Una huella aislada no demuestra aprendizaje. Corregir únicamente la discrepancia concreta y continuar con los demás IDs sin reabrir cierres válidos.
+
+Distinguir el dictamen pedagógico, la conciliación curricular C09, la publicación y la observación docente, física o empírica. Los trámites de publicación no impiden emitir el dictamen pedagógico. Acreditar cada estado solo con evidencia propia. Conservar A–H, B verificado, accesibilidad, exclusividad de bancos, cobertura bilateral y el examen global deshabilitado. No duplicar plazas ni inferir observaciones humanas de pruebas automáticas.

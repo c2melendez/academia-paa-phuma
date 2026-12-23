@@ -67,7 +67,7 @@ export function verifyPublication(name,pagesRoot,checkout){
  return sha(bytes);
 }
 
-function practice(name,b,playRoot,pagesRoot){
+export function practice(name,b,playRoot,pagesRoot){
  const pin=pins[name],base='MATEMATICAS-01-'+name;
  const rdg=p=>readFileSync(join(playRoot,'qa/certification/rdg',p));
  const front=JSON.parse(rdg('continuity-v242.json')).fronts.find(f=>f.scope.subtopic===name);
@@ -114,7 +114,7 @@ function practice(name,b,playRoot,pagesRoot){
 // checkout must come from independently verified CI + Pages jobs, never inferred from the folder.
 export function admitPrivateC09(name,bytes,{playRoot,pagesRoot,checkout}){
  const a=segment(name);
- assert.ok(Buffer.isBuffer(bytes),'Private evidence required');
+ assert.ok(Buffer.isBuffer(bytes),'Optional archive replay expects a Buffer');
  const b=checked(bytes,pins[name].bundle);
  assert.deepEqual([b.mode,b.topic,b.criteria_revision,b.source.plan,b.rows.length],
   ['PRIVATE_ONLY',a.scope,a.criteria_revision,a.source.plan_sha256,24]);

@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {publicExam} from './public-c09.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readNativeAdmissionSegment,checkReservedProjection} from './native-admission-segment-current.mjs';
@@ -43,4 +45,23 @@ export async function projectFractions(contract,existing,admissions,previous,exc
  });
  const bundle=validateTeacherBundle({...previous,profile:FRACTIONS_PROFILE,rows:[...previous.rows,...rows]});
  return {bank,bundle};
+}
+
+// E1 consumes the public E0 projection. The historical segment remains immutable.
+export function fractionAdmissions(items,teacher){
+ const bytes=readFileSync(new URL('./evidence/ADM-MATEMATICAS-01-FRACCIONES-c09-pages-e1.json',import.meta.url));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),'e9601a2d73063d8a11ee3f9776b865bdba5104985a2030b4fe1645f7b2e9d2ba');
+ const e=JSON.parse(bytes);
+ const s=readNativeAdmissionSegment(e.scope,'simulacro');
+ const contract=JSON.parse(readFileSync(new URL('./contracts/ADM-SIM-EXAM-001_v1.0.json',import.meta.url)));
+ const rows=publicExam(s,items,teacher,contract,e.coverage.map(x=>x.objective));
+ assert.deepEqual(rows,e.rows);
+ return rows.map(({id,content_hash,dossier_sha256})=>{
+  const record=s.records.find(x=>x.id===id);
+  return {id,content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:record.oracle_status,
+   criteria:Object.fromEntries(Array.from('ABCDEFGH',(key,i)=>[key,{score:Number(record.criteria_scores[i])}])),
+   teacher_status:e.teacher_status,empirical_status:e.empirical_status,
+   publication:{checkout:e.checkout,ci_run:e.ci.run,pages_run:e.pages.run,pages_deploy_job:e.pages.deploy_job,
+    artifact:e.pages.artifact,adjudication_dossier_sha256:dossier_sha256}};
+ });
 }
