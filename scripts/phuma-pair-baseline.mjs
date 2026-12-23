@@ -1,5 +1,6 @@
 import {observePlayCellProvider} from '../qa/certification/cell-current-parity.mjs';
 import {BANK} from '../data/questionBank.js';
+import {GAME_BANK} from '../data/gameBank.js';
 import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
@@ -47,19 +48,17 @@ mkdirSync('reports',{recursive:true});writeFileSync('reports/phuma-pair-baseline
 console.log('PHUMA_PAIR_BASELINE '+JSON.stringify({checkout:report.checkout,records:audit.records,distinctStimuli:audit.distinctStimuli,duplicateIdGroups:audit.duplicateIds.length,stimulusCollisionGroups:audit.stimulusCollisions.length,structuralReviewGroups:audit.structuralReview.length,capacity,semanticPass:0}));
 if(audit.duplicateIds.length)process.exitCode=1;
 
-const sha=s=>createHash('sha256').update(s).digest('hex');
-const records=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones').map(q=>({
- id:q.id,level:q.level,mode:'simulacro',prompt_sha256:sha(canonicalPrompt(q.prompt)),
- stimulus_sha256:sha(stimulusKey(q)),family:q.familyId??null
-}));
-if(!records.length||new Set(records.map(q=>q.id)).size!==records.length)throw Error('Invalid MAT-ARIT-01 index');
+const operationsItems=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones').map(q=>({...q,mode:'simulacro'}));
+const operationsIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-simulacro-operations-v3',items:operationsItems});
+if(!operationsItems.length||new Set(operationsItems.map(q=>q.id)).size!==operationsItems.length)throw Error('Invalid MAT-ARIT-01 index');
 writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
  schema:1,repository:'c2melendez/academia-paa-phuma',scope:'MAT-ARIT-01',
- checkout:report.checkout,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',
- status:'SCREEN_ONLY',records,limitations:'Legacy exam bank only; exact prompt/stimulus screening, no semantic PASS.'
-},null,2)+'\n');
-console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,checkout:report.checkout}));
-
+ checkout:report.checkout,identity_revision:operationsIndex.identity_revision,
+ version:operationsIndex.version,status:'SCREEN_ONLY',records:operationsIndex.records,
+ duplicate_groups:operationsIndex.duplicate_groups,distinct_stimuli:operationsIndex.distinct_stimuli,new_pass:0,
+ limitations:'Per-ID fingerprints only, including separate visual and structural hashes; no prompt, option, key or semantic PASS.'
+},null,2)+'\\n');
+console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:operationsIndex.records.length,checkout:report.checkout,identity_revision:operationsIndex.identity_revision}));
 const ledgerUrl=new URL('../qa/certification/verified-checks.json',import.meta.url);
 const ledgerBytes=readFileSync(ledgerUrl);
 const ledger=JSON.parse(ledgerBytes.toString('utf8'));
@@ -79,7 +78,15 @@ continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,p
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
+const gameStimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-game-bank-v1',items:GAME_BANK.map(q=>({...q,mode:q.game}))});
+writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify({
+ schema:1,authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
+ checkout:report.checkout,identity_revision:stimulusIndex.identity_revision,
+ question_bank:stimulusIndex,game_bank:gameStimulusIndex,new_pass:0,
+ limitations:'Per-version and per-checkout IDs/fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'
+},null,2)+'\\n');
 continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
+continuity.game_stimulus_index_summary={authority:gameStimulusIndex.authority,records:gameStimulusIndex.records.length,distinct_stimuli:gameStimulusIndex.distinct_stimuli,duplicate_groups:gameStimulusIndex.duplicate_groups.length,new_pass:0};
 // Resume the shared attempt from M0 17096566059. Local observations may
 // extend a common history but cannot drop a claim or invent a new attempt.
 const matrix=JSON.parse(readFileSync(new URL('../qa/certification/stem-adm-matrix-2026-12-16.json',import.meta.url)));
