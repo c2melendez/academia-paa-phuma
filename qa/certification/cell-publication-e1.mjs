@@ -13,11 +13,13 @@ const expectedCheckout='a0342aab415e28ee38fcc7325e757be4fea2fa44';
 const paths=['scripts/publish-cell-exclusive-pending.mjs','qa/certification/evidence/ADM-NATURALES-01-simulacro-native-admissions.json','qa/certification/evidence/ADM-cell-current-pair-equivalence.json','qa/certification/exclusive-cell-admission.mjs','scripts/build-current.mjs','scripts/publish-reviewed-exclusive.mjs','scripts/publish-study-c09.mjs','package.json','render.yaml','src/certification/contractualExam.js','.github/workflows/deploy.yml'];
 // #308 changes browser scheduling and adds PR witnesses only. The M0
 // producer and Cell projection are unchanged. Never issue a new receipt.
+// STEM-05 adds a separately pinned baseline-comparison sequence after the Cell
+// projection; the Cell producer and publication commands remain byte-identical.
 const originalCI='a88e26c0668275d9a0fbb120ab878931a62dfc9f';
 export function assertCellWorkflow(bytes,expected=originalCI){
  assert.equal(expected,originalCI,'unexpected Cell E1 workflow baseline');
  const actual=blob(bytes);
- assert.ok(actual===originalCI||actual==='eea4e829a5dfe1bef5384bb4b088beb450c6e6f8',
+ assert.ok(actual===originalCI||actual==='eea4e829a5dfe1bef5384bb4b088beb450c6e6f8'||actual==='8edfa7340ec1ee5308884ba32ba18c9a51f0ce88',
   'Stale Cell E1 material dependency .github/workflows/deploy.yml');
 }
 export function reconcileCellE1(cell,{proof=JSON.parse(read(evidencePath)),reader=read}={}){
