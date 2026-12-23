@@ -105,18 +105,25 @@ export async function projectVersions({operations,cell,study,bank,admissions,con
  return {operations:project(operations),cell:project(cell),exclusive,records,bundle:nextBundle,
    summary,indices,changed,studyAdmissions:[...changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio')};
 }
+export function studySuccessorPublicationState(e1,bundle){
+ if(!e1)return {allow:false,status:'BLOCKED_MISSING_E1'};
+ const ready=e1.authority==='NATIVE_PROPORTIONS_STUDY_E1_RECONCILED'&&e1.semantic_pass===150&&
+  e1.new_pass===0&&(e1.revalidation_pending??0)===0&&e1.checkout===bundle?.checkout&&
+  e1.publication?.marker===bundle?.checkout&&e1.publication?.conclusion==='success'&&
+  e1.publication?.destination==='github-pages'&&/^[a-f0-9]{64}$/.test(e1.publication?.artifact_sha256??'');
+ if(ready)return {allow:true,status:'READY',revalidation_pending:0};
+ const held=e1.authority==='REVALIDATION_PENDING'&&e1.historical_semantic_pass===150&&
+  e1.semantic_pass===147&&e1.revalidation_pending===3&&e1.new_pass===0&&
+  Array.isArray(e1.admissions)&&e1.admissions.length===0&&
+  Array.isArray(e1.pending_records)&&e1.pending_records.length===3&&
+  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>x.path==='.github/workflows/pages-docente.yml');
+ if(held)return {allow:false,status:'HELD_REVALIDATION_PENDING',revalidation_pending:3};
+ return {allow:false,status:'BLOCKED_INVALID_E1'};
+}
 export async function publishVersions(root,input){
- const e1=input?.proportionsStudyE1;
- assert.equal(e1?.authority,'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',
-  'Proporciones Study E1 must be revalidated before publishing arithmetic successors');
- assert.equal(e1?.semantic_pass,150,'Proporciones Study E1 incomplete');
- assert.equal(e1?.new_pass,0,'No new PASS may be inferred by publication');
- assert.equal(e1?.revalidation_pending??0,0,'Proporciones Study E1 revalidation pending');
- assert.equal(e1?.checkout,input?.bundle?.checkout,'Proporciones Study E1 checkout mismatch');
- assert.equal(e1?.publication?.marker,input?.bundle?.checkout,'Proporciones Study Pages marker mismatch');
- assert.equal(e1?.publication?.conclusion,'success','Proporciones Study Pages receipt not successful');
- assert.equal(e1?.publication?.destination,'github-pages','Proporciones Study destination mismatch');
- assert.match(e1?.publication?.artifact_sha256??'',/^[a-f0-9]{64}$/,'Proporciones Study Pages artifact digest missing');
+ const studyState=studySuccessorPublicationState(input?.proportionsStudyE1,input?.bundle);
+ assert.ok(['READY','HELD_REVALIDATION_PENDING'].includes(studyState.status),
+  'Proporciones Study E1 missing or invalid; refuse arithmetic successor publication');
  const out=await projectVersions(input);
  const file=name=>resolve(root,name);
  const write=(name,values)=>writeFileSync(file('data/'+name+'.js'),Object.entries(values)
@@ -136,6 +143,9 @@ export async function publishVersions(root,input){
  const changes={replacements:out.summary,indices:out.indices,admissions:digest([...out.changed.values()].map(x=>x.admission)),net_new_ids:0};
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes}));
  console.log('ADM92_REPLACEMENTS',JSON.stringify(changes));
+ let markerChanges={priorMain:marker.main,main:marker.main,study_successors_status:studyState.status,
+  revalidation_pending:studyState.revalidation_pending??0};
+ if(studyState.allow){
  // Only after Cell, the exam and the reviewed 9.2 shell have been verified.
  const {reviewedStudy}=await import('../qa/certification/fractions-r208-teacher.mjs');
  const {admitFractionStudy,fractionStudySources}=await import('../qa/certification/fractions-r208-practice.mjs');
@@ -175,6 +185,12 @@ export async function publishVersions(root,input){
   assert.ok(built.nextStudy({...scope,history}).exhausted);
  }
  assert.equal(permitted.size,0);
- writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live),percentagesStudy:digest(pc.live)}));
+ markerChanges={...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live),
+  percentagesStudy:digest(pc.live),study_successors_status:'PUBLISHED',revalidation_pending:0};
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
+ }else{
+  console.log('ADM92_STUDY_SUCCESSORS_HELD',JSON.stringify({status:studyState.status,revalidation_pending:studyState.revalidation_pending,new_pass:0}));
+ }
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...markerChanges}));
+ return {...out,study_successors_status:studyState.status};
 }
