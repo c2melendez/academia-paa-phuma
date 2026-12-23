@@ -9,11 +9,11 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {attachCriterionEvidence,planAgainstReviewedIndex} from '../qa/certification/criterion-impact.mjs';
+import {attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
-import {checkDependencies,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/check-provenance.mjs';
+import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
 import {simBatches} from '../qa/certification/production-batches.mjs';
 import {currentContinuityCursor,assertContinuitySnapshot} from '../qa/certification/current-continuity-cursor.mjs';
