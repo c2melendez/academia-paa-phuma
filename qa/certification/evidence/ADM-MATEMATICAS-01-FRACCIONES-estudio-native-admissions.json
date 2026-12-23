@@ -150,6 +150,684 @@
       "play_pages": 51216275525,
       "records_sha256": "d0de8b1fda9ecb03c505e4c1182ffb1307d1a5eac2aa0d73a3ddec4c9a66ffad",
       "review": "Cuatro familias de forma corta. Conservar la base, reducir la fracción, seguir el saldo o recuperar el total. Solo revisión docente tras comprobar expediente, oráculo, distractores, ocho rutas y vínculo a Repaso. Se excluyen doce pistas de magnitud y diez comparaciones pendientes. Sin alta en práctica ni examen."
+    },
+    "final_study": {
+      "prior_segment": "54547b6064d3bd13f7049a527284b226bf6c048ff4ee71c4459998ee872fe517",
+      "prior_records": 128,
+      "checkout": "15f94e537da68fc3538f5b829cbb0f8d156ab029",
+      "screen": "1893e3b3d7d50890dc8f0f4ec72dad221c185550f660f28e8a7caac7ebb59671",
+      "bank": "985d9d79173f283e5c74636a586b665ec7e6620ebf05edd69ad80e7931f7c6f3",
+      "review": "Estudio exclusivamente docente. Se reemplazan doce distractores con pista de magnitud y diez comparaciones. Las rutas privadas solo acreditan la observación previa. La proyección se vuelve a verificar en la interfaz docente. Sin activación de práctica ni examen.",
+      "successors": [
+        {
+          "id": "adm-r208-fracciones-basico-0-5",
+          "prior": "8b56cf3fcf7e86bfe62ad8fd91c8000654072cd4de35291fef5cc1c9e891f980",
+          "patch": {
+            "options": [
+              "2/3",
+              "1/2",
+              "1/30",
+              "1/3"
+            ],
+            "optionExplanations": {
+              "0": "Contaste las no azules. Divide la parte azul entre el total. Resultado: 1/3.",
+              "1": "Comparaste con las no azules. Divide la parte azul entre el total. Resultado: 1/3.",
+              "2": "Contaste una sola ficha azul como parte. Divide la parte azul entre el total. Resultado: 1/3.",
+              "3": "Divide la parte azul entre el total. Resultado: 1/3."
+            }
+          },
+          "reasons": {
+            "A": "Expresar la parte como fracción del total. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Una caja contiene 30 fichas y 10 son azules. ¿Qué fracción del total es azul? → 1/3",
+            "C": "Contaste las no azules. / Comparaste con las no azules. / Contaste una sola ficha azul como parte.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Una caja contiene 30 fichas y 10 son azules. ¿Qué fracción del total es azul? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide la parte azul entre el total. Resultado: 1/3. Contaste las no azules. / Comparaste con las no azules. / Contaste una sola ficha azul como parte.",
+            "F": "basico — aplicación directa: identificar parte y total, formar fraccion simplificable. Condiciones: conteo de casos, total explicito",
+            "G": "r208-parte-entero · Una caja contiene 30 fichas y 10 son azules. ¿Qué fracción del total es azul? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36. La parte y la base están dadas en fichas. Se pide expresar 10 de 30 como razón, en vez de calcular una cantidad con una tasa. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "eac20902aa1319ab0777ecb89d37ecd3d77f8988e6c2f819df706c9139db6b4d"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-0",
+          "prior": "d5f920c7115fea603b668f47d7a37bf82545514ab9a7b6375ed6e0f178be3a6c",
+          "patch": {
+            "options": [
+              "10/13",
+              "66/13",
+              "11/13",
+              "22/13"
+            ],
+            "optionExplanations": {
+              "0": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 11/13.",
+              "1": "Solo dividiste el denominador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 11/13.",
+              "2": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 11/13.",
+              "3": "Duplicaste el numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 11/13."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 66/78 a su mínima expresión. → 11/13",
+            "C": "Restaste uno al numerador. / Solo dividiste el denominador. / Duplicaste el numerador.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 66/78 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 11/13. Restaste uno al numerador. / Solo dividiste el denominador. / Duplicaste el numerador.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 66/78 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 66/78 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "f7aeac740d513fa0cc6f6fc9932d971223a2ac4d6d79097a76f7ba4c5326fbac"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-1",
+          "prior": "b05d83f99e418536d30cc20d00cf22c7627d62e2ad81346dcfbaa7d72551de72",
+          "patch": {
+            "options": [
+              "13/90",
+              "13/15",
+              "4/5",
+              "78/15"
+            ],
+            "optionExplanations": {
+              "0": "Solo dividiste el numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 13/15.",
+              "1": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 13/15.",
+              "2": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 13/15.",
+              "3": "Solo dividiste el denominador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 13/15."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 78/90 a su mínima expresión. → 13/15",
+            "C": "Solo dividiste el numerador. / Restaste uno al numerador. / Solo dividiste el denominador.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 78/90 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 13/15. Solo dividiste el numerador. / Restaste uno al numerador. / Solo dividiste el denominador.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 78/90 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 78/90 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "f34fec4e7920f81c136b3bdcc18a7573f1fb96373ddeb92f1c1005918c3967e2"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-2",
+          "prior": "a2dec9b498a274438f214b9878875efcb20890c53f2bd3a0c89bdbf99c55f4ee",
+          "patch": {
+            "options": [
+              "15/17",
+              "15/34",
+              "14/17",
+              "21/17"
+            ],
+            "optionExplanations": {
+              "0": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 15/17.",
+              "1": "Multiplicaste el denominador por dos. Divide ambos términos entre su máximo común divisor, seis. Resultado: 15/17.",
+              "2": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 15/17.",
+              "3": "Sumaste seis al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 15/17."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 90/102 a su mínima expresión. → 15/17",
+            "C": "Multiplicaste el denominador por dos. / Restaste uno al numerador. / Sumaste seis al numerador.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 90/102 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 15/17. Multiplicaste el denominador por dos. / Restaste uno al numerador. / Sumaste seis al numerador.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 90/102 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 90/102 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "08cc3ecda7dd871fdcc11c45bf12e5f15275692f2b7b93c5207ecdecbb686010"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-3",
+          "prior": "16501cd48a86466588572281338f1d546f47119ed0059fc08b9ae2fa251abb46",
+          "patch": {
+            "options": [
+              "17/114",
+              "16/19",
+              "19/17",
+              "17/19"
+            ],
+            "optionExplanations": {
+              "0": "Solo dividiste el numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 17/19.",
+              "1": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 17/19.",
+              "2": "Invertiste la fracción. Divide ambos términos entre su máximo común divisor, seis. Resultado: 17/19.",
+              "3": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 17/19."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 102/114 a su mínima expresión. → 17/19",
+            "C": "Solo dividiste el numerador. / Restaste uno al numerador. / Invertiste la fracción.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 102/114 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 17/19. Solo dividiste el numerador. / Restaste uno al numerador. / Invertiste la fracción.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 102/114 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 102/114 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "560fbf45963713ea645c0dc1835b542b2b32681fa3fafe532db4c98658aee678"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-5",
+          "prior": "f321e546ac3fe45ef4528ae26527d41375de40402a0e8254a3aa1bca87dd48f5",
+          "patch": {
+            "options": [
+              "20/23",
+              "21/23",
+              "126/23",
+              "42/23"
+            ],
+            "optionExplanations": {
+              "0": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 21/23.",
+              "1": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 21/23.",
+              "2": "Solo dividiste el denominador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 21/23.",
+              "3": "Duplicaste el numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 21/23."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 126/138 a su mínima expresión. → 21/23",
+            "C": "Restaste uno al numerador. / Solo dividiste el denominador. / Duplicaste el numerador.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 126/138 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 21/23. Restaste uno al numerador. / Solo dividiste el denominador. / Duplicaste el numerador.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 126/138 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 126/138 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "38fcce46928e5fbecded44008e605e989fb13f293da7b383d889a15c939a3d3a"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-2-8",
+          "prior": "f7b95484d23808d7d42315ae719b88ad9c9d9cc8b7bdaa0f477b93ef71d7b84b",
+          "patch": {
+            "options": [
+              "27/174",
+              "27/58",
+              "27/29",
+              "26/29"
+            ],
+            "optionExplanations": {
+              "0": "Solo dividiste el numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 27/29.",
+              "1": "Multiplicaste el denominador por dos. Divide ambos términos entre su máximo común divisor, seis. Resultado: 27/29.",
+              "2": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 27/29.",
+              "3": "Restaste uno al numerador. Divide ambos términos entre su máximo común divisor, seis. Resultado: 27/29."
+            }
+          },
+          "reasons": {
+            "A": "Reducir una fracción a su mínima expresión. FR-01/FR-A1/FR-T1 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Reduce 162/174 a su mínima expresión. → 27/29",
+            "C": "Solo dividiste el numerador. / Multiplicaste el denominador por dos. / Restaste uno al numerador.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Reduce 162/174 a su mínima expresión. — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Divide ambos términos entre su máximo común divisor, seis. Resultado: 27/29. Solo dividiste el numerador. / Multiplicaste el denominador por dos. / Restaste uno al numerador.",
+            "F": "basico — aplicación directa: hallar mcd, dividir numerador y denominador. Condiciones: fraccion dada",
+            "G": "r208-simplificacion · Reduce 162/174 a su mínima expresión. Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "Guía PRE-U 2026 p. 57, pregunta 39. Se conserva la expresión fraccionaria autónoma y la selección numérica. Solo se exige reducir 162/174 por el divisor común 6, sin combinar operaciones. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "59023832d94e2190cb926253506e619443f0f93e00dc11db9a2060da7ca28eb7"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-0",
+          "prior": "2af67456cee464d154f0238916c319c5d941165ba6eca76435fe5dde6ddebb95",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 4/11 y 7/11. ¿Qué afirmación es correcta?",
+            "options": [
+              "7/11 es mayor que 4/11",
+              "4/11 es mayor que 7/11",
+              "4/11 y 7/11 son iguales",
+              "No se puede saber sin conocer el tamaño del entero"
+            ],
+            "explanation": "Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11.",
+            "wrongExplanation": "Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11.",
+            "optionExplanations": {
+              "0": "Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11.",
+              "1": "Se invirtió el orden de los numeradores. Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11.",
+              "2": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11.",
+              "3": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 4/11 y 7/11. ¿Qué afirmación es correcta? → 7/11 es mayor que 4/11",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 4 y 7 determinan una única relación.",
+            "D": "Mismo entero y denominador 11. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/11 del mismo entero. Como 7 supera a 4, la fracción con más partes es mayor. Resultado: 7/11 es mayor que 4/11. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 4 y 7 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 4/11 y 7/11. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "004c7547d640e9adc0d136e6bb533c0d2b7b8d33ce87198e755a02dccee1bc59"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-1",
+          "prior": "5f736fbb07ef8328f7fe75da070c1d483a75fb988b6bb9662a2aa680e8534e1b",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 9/13 y 5/13. ¿Qué afirmación es correcta?",
+            "options": [
+              "5/13 es mayor que 9/13",
+              "9/13 y 5/13 son iguales",
+              "No se puede saber sin conocer el tamaño del entero",
+              "9/13 es mayor que 5/13"
+            ],
+            "explanation": "Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13.",
+            "wrongExplanation": "Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13.",
+            "optionExplanations": {
+              "0": "Se invirtió el orden de los numeradores. Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13.",
+              "1": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13.",
+              "2": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13.",
+              "3": "Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 9/13 y 5/13. ¿Qué afirmación es correcta? → 9/13 es mayor que 5/13",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 9 y 5 determinan una única relación.",
+            "D": "Mismo entero y denominador 13. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/13 del mismo entero. Como 9 supera a 5, la fracción con más partes es mayor. Resultado: 9/13 es mayor que 5/13. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 9 y 5 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 9/13 y 5/13. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "00fc1bc63b2c4c4f3d221e4baa005f10a474a39fafd1e9bc37c480ea16b34dd9"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-2",
+          "prior": "fdd77efe1bb79e3730cbb30939945977c9928c75a4dd6570a705f52d9c6044dd",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 3/17 y 8/17. ¿Qué afirmación es correcta?",
+            "options": [
+              "3/17 y 8/17 son iguales",
+              "No se puede saber sin conocer el tamaño del entero",
+              "8/17 es mayor que 3/17",
+              "3/17 es mayor que 8/17"
+            ],
+            "explanation": "Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17.",
+            "wrongExplanation": "Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17.",
+            "optionExplanations": {
+              "0": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17.",
+              "1": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17.",
+              "2": "Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17.",
+              "3": "Se invirtió el orden de los numeradores. Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 3/17 y 8/17. ¿Qué afirmación es correcta? → 8/17 es mayor que 3/17",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 3 y 8 determinan una única relación.",
+            "D": "Mismo entero y denominador 17. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/17 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/17 es mayor que 3/17. El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo. / Se invirtió el orden de los numeradores.",
+            "F": "Básico. Basta ordenar 3 y 8 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 3/17 y 8/17. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "1af50d476423d2a05d1ba7be5c1ed578cb7b3b47310e3abd7c00c19e4f0fad88"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-3",
+          "prior": "0b5c76a9036417ef0be2e0c8a18695f4afddf6aff5ed7fdd22153057835cc3c4",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 7/10 y 6/10. ¿Qué afirmación es correcta?",
+            "options": [
+              "No se puede saber sin conocer el tamaño del entero",
+              "7/10 es mayor que 6/10",
+              "6/10 es mayor que 7/10",
+              "7/10 y 6/10 son iguales"
+            ],
+            "explanation": "Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10.",
+            "wrongExplanation": "Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10.",
+            "optionExplanations": {
+              "0": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10.",
+              "1": "Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10.",
+              "2": "Se invirtió el orden de los numeradores. Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10.",
+              "3": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 7/10 y 6/10. ¿Qué afirmación es correcta? → 7/10 es mayor que 6/10",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 7 y 6 determinan una única relación.",
+            "D": "Mismo entero y denominador 10. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/10 del mismo entero. Como 7 supera a 6, la fracción con más partes es mayor. Resultado: 7/10 es mayor que 6/10. La comparación es relativa al mismo entero y no exige medirlo. / Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes.",
+            "F": "Básico. Basta ordenar 7 y 6 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 7/10 y 6/10. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "a5504204d0b4350292ce0d8cffbdbbaf650ec5b11cf08a9cc0a415f31a585b03"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-4",
+          "prior": "9b6c2b12532079f7823326c385d9f563edbb724be437bcdeb92d08d21aa5b978",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 11/16 y 9/16. ¿Qué afirmación es correcta?",
+            "options": [
+              "11/16 es mayor que 9/16",
+              "9/16 es mayor que 11/16",
+              "11/16 y 9/16 son iguales",
+              "No se puede saber sin conocer el tamaño del entero"
+            ],
+            "explanation": "Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16.",
+            "wrongExplanation": "Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16.",
+            "optionExplanations": {
+              "0": "Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16.",
+              "1": "Se invirtió el orden de los numeradores. Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16.",
+              "2": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16.",
+              "3": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 11/16 y 9/16. ¿Qué afirmación es correcta? → 11/16 es mayor que 9/16",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 11 y 9 determinan una única relación.",
+            "D": "Mismo entero y denominador 16. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/16 del mismo entero. Como 11 supera a 9, la fracción con más partes es mayor. Resultado: 11/16 es mayor que 9/16. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 11 y 9 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 11/16 y 9/16. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "8988bf0d86c0ab1333aee7ae87b2c8102105117b22d5a896a7115bf8dce2e67a"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-5",
+          "prior": "238459611b7266fa47d42c677aa67c269ed30a6aa847fe87bae8ccd2b3d174e9",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 5/19 y 12/19. ¿Qué afirmación es correcta?",
+            "options": [
+              "5/19 es mayor que 12/19",
+              "5/19 y 12/19 son iguales",
+              "No se puede saber sin conocer el tamaño del entero",
+              "12/19 es mayor que 5/19"
+            ],
+            "explanation": "Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19.",
+            "wrongExplanation": "Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19.",
+            "optionExplanations": {
+              "0": "Se invirtió el orden de los numeradores. Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19.",
+              "1": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19.",
+              "2": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19.",
+              "3": "Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 5/19 y 12/19. ¿Qué afirmación es correcta? → 12/19 es mayor que 5/19",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 5 y 12 determinan una única relación.",
+            "D": "Mismo entero y denominador 19. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/19 del mismo entero. Como 12 supera a 5, la fracción con más partes es mayor. Resultado: 12/19 es mayor que 5/19. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 5 y 12 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 5/19 y 12/19. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "76282c57114828eee2b7f0ea1b9679150bedd1cd7e07953e78a4a33c449b809d"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-6",
+          "prior": "d36802541b9af4427fe4c24870d4280b9679bbf540c2dc0595370d364358230f",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 8/14 y 3/14. ¿Qué afirmación es correcta?",
+            "options": [
+              "8/14 y 3/14 son iguales",
+              "No se puede saber sin conocer el tamaño del entero",
+              "8/14 es mayor que 3/14",
+              "3/14 es mayor que 8/14"
+            ],
+            "explanation": "Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14.",
+            "wrongExplanation": "Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14.",
+            "optionExplanations": {
+              "0": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14.",
+              "1": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14.",
+              "2": "Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14.",
+              "3": "Se invirtió el orden de los numeradores. Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 8/14 y 3/14. ¿Qué afirmación es correcta? → 8/14 es mayor que 3/14",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 8 y 3 determinan una única relación.",
+            "D": "Mismo entero y denominador 14. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/14 del mismo entero. Como 8 supera a 3, la fracción con más partes es mayor. Resultado: 8/14 es mayor que 3/14. El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo. / Se invirtió el orden de los numeradores.",
+            "F": "Básico. Basta ordenar 8 y 3 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 8/14 y 3/14. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "7a9df1af41a18ceceae7fe0181a09bb36ff78449ace4493cbb4d8d420909ff74"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-7",
+          "prior": "44b1402e37d672299fdb182f1db44234090b11c39d7469f251260503262a1ad8",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 7/15 y 11/15. ¿Qué afirmación es correcta?",
+            "options": [
+              "No se puede saber sin conocer el tamaño del entero",
+              "11/15 es mayor que 7/15",
+              "7/15 es mayor que 11/15",
+              "7/15 y 11/15 son iguales"
+            ],
+            "explanation": "Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15.",
+            "wrongExplanation": "Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15.",
+            "optionExplanations": {
+              "0": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15.",
+              "1": "Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15.",
+              "2": "Se invirtió el orden de los numeradores. Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15.",
+              "3": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 7/15 y 11/15. ¿Qué afirmación es correcta? → 11/15 es mayor que 7/15",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 7 y 11 determinan una única relación.",
+            "D": "Mismo entero y denominador 15. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/15 del mismo entero. Como 11 supera a 7, la fracción con más partes es mayor. Resultado: 11/15 es mayor que 7/15. La comparación es relativa al mismo entero y no exige medirlo. / Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes.",
+            "F": "Básico. Basta ordenar 7 y 11 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 7/15 y 11/15. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "ee19081eb9deb881f85eed3328bedc02512b868a18769703f94a3a009c2c6a21"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-8",
+          "prior": "d2bc47b1bcccfdc688a8624b8ca94641af5fcd0f37526416b199e050f63099ec",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 13/20 y 6/20. ¿Qué afirmación es correcta?",
+            "options": [
+              "13/20 es mayor que 6/20",
+              "6/20 es mayor que 13/20",
+              "13/20 y 6/20 son iguales",
+              "No se puede saber sin conocer el tamaño del entero"
+            ],
+            "explanation": "Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20.",
+            "wrongExplanation": "Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20.",
+            "optionExplanations": {
+              "0": "Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20.",
+              "1": "Se invirtió el orden de los numeradores. Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20.",
+              "2": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20.",
+              "3": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 13/20 y 6/20. ¿Qué afirmación es correcta? → 13/20 es mayor que 6/20",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 13 y 6 determinan una única relación.",
+            "D": "Mismo entero y denominador 20. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/20 del mismo entero. Como 13 supera a 6, la fracción con más partes es mayor. Resultado: 13/20 es mayor que 6/20. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 13 y 6 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 13/20 y 6/20. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "21548db840a95e0c5fa0dc258d6d37c14eda4ca1d019d75133cae587c2e0a72c"
+        },
+        {
+          "id": "adm-r208-fracciones-basico-4-9",
+          "prior": "2e85de743198809eddad4f740a4f57a14eaa87a3dd72f8f2f1b4b5c9a6fdabb5",
+          "patch": {
+            "prompt": "Dos fracciones del mismo entero: 9/21 y 10/21. ¿Qué afirmación es correcta?",
+            "options": [
+              "9/21 es mayor que 10/21",
+              "9/21 y 10/21 son iguales",
+              "No se puede saber sin conocer el tamaño del entero",
+              "10/21 es mayor que 9/21"
+            ],
+            "explanation": "Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21.",
+            "wrongExplanation": "Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21.",
+            "optionExplanations": {
+              "0": "Se invirtió el orden de los numeradores. Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21.",
+              "1": "El denominador común iguala el tamaño de cada parte, no la cantidad de partes. Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21.",
+              "2": "La comparación es relativa al mismo entero y no exige medirlo. Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21.",
+              "3": "Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21."
+            }
+          },
+          "reasons": {
+            "A": "FR-02/FR-A2/FR-T2 · Guía PRE-U UNAH 2026 p. 6. Orden de fracciones con la misma unidad de referencia.",
+            "B": "VISIBLE_RELATION_KEY_ONLY · Dos fracciones del mismo entero: 9/21 y 10/21. ¿Qué afirmación es correcta? → 10/21 es mayor que 9/21",
+            "C": "Se distinguen orden inverso, igualdad falsa e indeterminación. Los numeradores 9 y 10 determinan una única relación.",
+            "D": "Mismo entero y denominador 21. Se pide identificar la afirmación cierta.",
+            "E": "Cada parte mide 1/21 del mismo entero. Como 10 supera a 9, la fracción con más partes es mayor. Resultado: 10/21 es mayor que 9/21. Se invirtió el orden de los numeradores. / El denominador común iguala el tamaño de cada parte, no la cantidad de partes. / La comparación es relativa al mismo entero y no exige medirlo.",
+            "F": "Básico. Basta ordenar 9 y 10 sin convertir unidades.",
+            "G": "r208-comparacion · Dos fracciones del mismo entero: 9/21 y 10/21. ¿Qué afirmación es correcta? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en basico. Señales revisadas para este ID: 0.",
+            "H": "La notación de fracciones de la pregunta 39, p. 57, se usa aquí para una comparación directa y no para una operación compuesta. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "5df50369fb1c3919351e93eb1123dea39637229e859441efbab09d6746f42b7e"
+        },
+        {
+          "id": "adm-r208-fracciones-avanzado-2-0",
+          "prior": "fc46609422375bae086692e217a637bb6a161e517f5e5ba0d5c7db8765fb2861",
+          "patch": {
+            "options": [
+              "30",
+              "40",
+              "45",
+              "25"
+            ],
+            "optionExplanations": {
+              "0": "Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 30.",
+              "1": "Omitiste el segundo consumo. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 30.",
+              "2": "Restaste solo un cuarto al total. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 30.",
+              "3": "Restaste ambas fracciones del total inicial. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 30."
+            }
+          },
+          "reasons": {
+            "A": "Aplicar fracciones sucesivas del resto. FR-05/FR-A5/FR-T5 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Hay 60 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? → 30",
+            "C": "Omitiste el segundo consumo. / Restaste solo un cuarto al total. / Restaste ambas fracciones del total inicial.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Hay 60 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 30. Omitiste el segundo consumo. / Restaste solo un cuarto al total. / Restaste ambas fracciones del total inicial.",
+            "F": "avanzado — composición de operaciones o cambios de base: calcular primera parte, calcular segunda del saldo, restar. Condiciones: dos consumos secuenciales, saldo restante",
+            "G": "r208-fraccion-restante · Hay 60 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en avanzado. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. De 60 litros quedan dos tercios y luego tres cuartos del saldo. El resultado debe ser menor que el primer saldo. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "90cefb40d8e4921c3a9bd6f608a300df2044eaf2f2798c51524179d9611f69b3"
+        },
+        {
+          "id": "adm-r208-fracciones-avanzado-2-5",
+          "prior": "3bc281e77223d6f6558657da9ac6bb04288124d32a318756bceea7faab1aa3a3",
+          "patch": {
+            "options": [
+              "80",
+              "90",
+              "50",
+              "60"
+            ],
+            "optionExplanations": {
+              "0": "Omitiste el segundo consumo. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 60.",
+              "1": "Restaste solo un cuarto al total. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 60.",
+              "2": "Restaste ambas fracciones del total inicial. Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 60.",
+              "3": "Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 60."
+            }
+          },
+          "reasons": {
+            "A": "Aplicar fracciones sucesivas del resto. FR-05/FR-A5/FR-T5 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · Hay 120 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? → 60",
+            "C": "Omitiste el segundo consumo. / Restaste solo un cuarto al total. / Restaste ambas fracciones del total inicial.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "Hay 120 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Conserva 2/3 del total y luego 3/4 del saldo: queda la mitad. Resultado: 60. Omitiste el segundo consumo. / Restaste solo un cuarto al total. / Restaste ambas fracciones del total inicial.",
+            "F": "avanzado — composición de operaciones o cambios de base: calcular primera parte, calcular segunda del saldo, restar. Condiciones: dos consumos secuenciales, saldo restante",
+            "G": "r208-fraccion-restante · Hay 120 litros de agua. Se consume 1/3 del total y después 1/4 de lo que queda. ¿Cuántos litros quedan al final? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en avanzado. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. De 120 litros quedan dos tercios y luego tres cuartos del saldo. El resultado debe ser menor que el primer saldo. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "8b39825182ed313a2a2f28d6e5f7e717e64b5149abb62e91dfd4e7d65952417c"
+        },
+        {
+          "id": "adm-r208-fracciones-avanzado-3-4",
+          "prior": "9e0c1ca1330ec4dfbe47d888750f6700dbd063dbb51ea7a4db36a2de9ddaf7ac",
+          "patch": {
+            "options": [
+              "108",
+              "144",
+              "324",
+              "216"
+            ],
+            "optionExplanations": {
+              "0": "Confundiste saldo con total. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 216.",
+              "1": "Solo recuperaste una de las etapas. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 216.",
+              "2": "Supusiste que el saldo era un tercio. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 216.",
+              "3": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 216."
+            }
+          },
+          "reasons": {
+            "A": "Recuperar el total desde el saldo tras dos fracciones sucesivas. FR-05/FR-A5/FR-T5 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 108. ¿Cuántos lempiras había inicialmente? → 216",
+            "C": "Confundiste saldo con total. / Solo recuperaste una de las etapas. / Supusiste que el saldo era un tercio.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 108. ¿Cuántos lempiras había inicialmente? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 216. Confundiste saldo con total. / Solo recuperaste una de las etapas. / Supusiste que el saldo era un tercio.",
+            "F": "avanzado — composición de operaciones o cambios de base: valor restante como fraccion del total, despejar total. Condiciones: dos consumos y saldo final",
+            "G": "r208-recuperacion-total · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 108. ¿Cuántos lempiras había inicialmente? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en avanzado. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. Desde L 108 se deshacen en orden inverso las dos reducciones. El fondo supera cuatro tercios del saldo final. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "1211ef77738328fbc46169312fa2ecd917d3cbdb041727375134db3834883cdd"
+        },
+        {
+          "id": "adm-r208-fracciones-avanzado-3-8",
+          "prior": "212b1f2c4396412f46fabdc0d670df1d68ea658630b6d6d66be3958964864284",
+          "patch": {
+            "options": [
+              "208",
+              "65",
+              "468",
+              "312"
+            ],
+            "optionExplanations": {
+              "0": "Solo recuperaste una de las etapas. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 312.",
+              "1": "Restaste ambas fracciones del saldo. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 312.",
+              "2": "Supusiste que el saldo era un tercio. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 312.",
+              "3": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 312."
+            }
+          },
+          "reasons": {
+            "A": "Recuperar el total desde el saldo tras dos fracciones sucesivas. FR-05/FR-A5/FR-T5 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 156. ¿Cuántos lempiras había inicialmente? → 312",
+            "C": "Solo recuperaste una de las etapas. / Restaste ambas fracciones del saldo. / Supusiste que el saldo era un tercio.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 156. ¿Cuántos lempiras había inicialmente? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 312. Solo recuperaste una de las etapas. / Restaste ambas fracciones del saldo. / Supusiste que el saldo era un tercio.",
+            "F": "avanzado — composición de operaciones o cambios de base: valor restante como fraccion del total, despejar total. Condiciones: dos consumos y saldo final",
+            "G": "r208-recuperacion-total · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 156. ¿Cuántos lempiras había inicialmente? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en avanzado. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. Desde L 156 se deshacen en orden inverso las dos reducciones. El fondo supera cuatro tercios del saldo final. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "cf83208c5eec177b2b5aeb6b6056af1df79e28a25089199b4f3a2c4e456dec44"
+        },
+        {
+          "id": "adm-r208-fracciones-avanzado-3-9",
+          "prior": "8325728f3376a878f85ffc7d139970adfd9b5dbd1ad77706f0b7e7784e9be050",
+          "patch": {
+            "options": [
+              "168",
+              "504",
+              "336",
+              "70"
+            ],
+            "optionExplanations": {
+              "0": "Confundiste saldo con total. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 336.",
+              "1": "Supusiste que el saldo era un tercio. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 336.",
+              "2": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 336.",
+              "3": "Restaste ambas fracciones del saldo. Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 336."
+            }
+          },
+          "reasons": {
+            "A": "Recuperar el total desde el saldo tras dos fracciones sucesivas. FR-05/FR-A5/FR-T5 — Guía Pre-U UNAH 2026 p. 6, operaciones con reales. La subdivisión es didáctica.",
+            "B": "VISIBLE_RATIONAL_KEY_ONLY · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 168. ¿Cuántos lempiras había inicialmente? → 336",
+            "C": "Confundiste saldo con total. / Supusiste que el saldo era un tercio. / Restaste ambas fracciones del saldo.. La magnitud y el formato dejan al menos dos opciones.",
+            "D": "De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 168. ¿Cuántos lempiras había inicialmente? — petición expresa, regla única y cuatro opciones distintas.",
+            "E": "Se conserva (3/4)×(2/3)=1/2; duplica el saldo. Resultado: 336. Confundiste saldo con total. / Supusiste que el saldo era un tercio. / Restaste ambas fracciones del saldo.",
+            "F": "avanzado — composición de operaciones o cambios de base: valor restante como fraccion del total, despejar total. Condiciones: dos consumos y saldo final",
+            "G": "r208-recuperacion-total · De un fondo se usa 1/4 del total y después 1/3 del saldo. Quedan L 168. ¿Cuántos lempiras había inicialmente? Dos ejercicios de esta familia en cada sesión de diez. Se verificaron los cinco turnos sin repetición en avanzado. Señales revisadas para este ID: 9.",
+            "H": "Guía PRE-U 2026 p. 56, pregunta 36 y p. 57, pregunta 39. Se combinan dos tasas sobre bases distintas con cuatro respuestas numéricas en la unidad pedida. Desde L 168 se deshacen en orden inverso las dos reducciones. El fondo supera cuatro tercios del saldo final. Chromium verificó la clave, las cuatro rutas de explicación, el foco y el ancho en 320, 390 y 1365 px."
+          },
+          "view": "43c49be0c381c2438e3d7167beca5c24a085dfd53aaf5ed22e1d8c0d3260f3f2"
+        }
+      ]
     }
   },
   "records": [
@@ -1939,6 +2617,314 @@
       "proposed_live_content_hash": "190ea0ca46c01c5494d6a6630fc63868575e2e2b4c598927f46531da7a458602",
       "criteria_scores": "33333333",
       "dossier_sha256": "11a41006ad6e5904475ccffcf985df0ae90c7d226527d732fa242cca55e3414d",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-0-5",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "c37f86ce25eeefd50e35f4be61e9960347be39ca7999291f2007e43cded2a5ab",
+      "proposed_live_content_hash": "d3e77d0277dc8860e2c9f224bc1f9cf45d388504ad4c13497cb15466624c5fd1",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "8ab84bf54dc7d2ab8931409b8e51edbcd8617cccb4e07a29bc0a9ee51d233cce",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-0",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "3eb4704c9e688a3389e569e2d4e3232f689b34fdb78a3aa678e256eb7eca98f0",
+      "proposed_live_content_hash": "f896fd0cf165868598edbc662c7e7dc8b91347e13e2ba521deea8f165b871e11",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "8a416f7cdb91c3799ac805c26a67be7e562a1366a2798c93d30f148571b26eb8",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-1",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "30c36d7e5a6524e4bcbc74c05e5b3cc727a089b0c7cd0e7dd836fbcc1a73299e",
+      "proposed_live_content_hash": "7684b797240811d2836628ce4720133ec17ed51e738c0190f432ca811a696c74",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "2ca8f7bf78e9bd19bad54b88a986e01eb6afc9fc20f93546ad9975bfca8db4d1",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-2",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "2e7e6da6107f59547d7c412ceab604ff63e4e42e083f2a203ab6b49dc242af1c",
+      "proposed_live_content_hash": "eb68b555c5ae59ce6634bd69a990366d562dd4dedb4dc0a4e1b890594e8e9658",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "cf3c8a7e9e6cbecc284d3e88602099a580fe3c6114b011009a3c0cc7761554f3",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-3",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "ea05ec1495fb376a9e03f884a0ee801f71796ebf4e36f09ef1da35a01733cfe6",
+      "proposed_live_content_hash": "00950410d24b8d8743107f6dd45fd6e8691fb7125095e1fdfc9187b6e0550247",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "4a917ee6c907d0d32d88c13f06123a1f8a23cc719b24aa13c4c081f9ba51f7f5",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-5",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "fad2f0141df4ae6469a230f0ad97516f6fd9db790c79e05e6c6aba887ca48765",
+      "proposed_live_content_hash": "6874db217c6b2b6bad2159d754fc75a95502827bedaf0d2f767f99e8a47b9526",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "cff33e860a802d9fbacc1a700b66638a9c8566b9f487818fd5dc303cd6dce5c1",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-2-8",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "d667ba86f4d720c846a34b14cd1e2f0151aa0b670fa0ebbaa12a45f6791ff195",
+      "proposed_live_content_hash": "70b375448182028ed9662d08a7acb0472f65a293417de98bcfacb8ac15f058de",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "cc461034a3361b366c338e4131bf39be54aa6af31232a2991e3a2b967a5a38d3",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-0",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "8719c97714c1e55ed9afd3144951d82aaa3043088942c530539b95118afd7705",
+      "proposed_live_content_hash": "dc12ce43690c9c466dd58950fcbfb0682e549b1c5b83a6f1ac56bbd7dcaf33bb",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "e52e83fe5802a71a7d904d59c4bbca0864164eff76b621cf65ae451b51f1e77b",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-1",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "8f1c980817d0a1fdd697c246e133c07f56b805e0f1bdecaa741affa04ec5d665",
+      "proposed_live_content_hash": "55738887e61141dd02e007cf6be5ba89f0487694cd984b2b3fb6b50d83b4f1f9",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "20c7fdd2ec2ec15c44263c3eff010519081e03ef419f78a054c55cf95d7b6901",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-2",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "644d0f8eba84eaec860b7c9875576f290eb838566d1587897aea404805708166",
+      "proposed_live_content_hash": "0b355dc0c7d9a66a65356167f8ee30c38c71866b562ef92f4ce54cac36159ba9",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "57cafedbd4f05d61ae53b2a5cd123a4016168a5a549aa2af8c9cf44680265a52",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-3",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "f3aeee57d02f433e58d0cce4084de0156e1e0db783f45b3a54cd0fdcdff61d04",
+      "proposed_live_content_hash": "93d0b108240504cac8217b276041dd3a98f0b3c038bba6a8f4e31b725dafb071",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "791d3f3f0430244599c2bdf918825f472fd8a9bcbff02baab9d66877ff2a89b4",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-4",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "b2d5b747777df0be2d87ee7a8d4d63fb4724e63181d24fbcab7616d7e6ceea8a",
+      "proposed_live_content_hash": "95e364ccba3fc8549109e89d04c0e5b1f810bd0ce40c0bf438eaa088cb42c95a",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "3c55ac055d440c4672cf9f4943f25a14d4982c0153f39930ccd24a3bb2826eea",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-5",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "e4ea81bc688a3b4f8b9bcb144525e48f478fdbc55b5371f4bcf8d874c631d6e5",
+      "proposed_live_content_hash": "3de22e1e7ee272a68a4b0c5ce1c19735e2c30f0b3806168762497fd2048a5262",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "8857505e287c44fd9a7f6fa42a1b8876470443c6f2fcf10eb36e092f8cd086dc",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-6",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "0f36b2dc45b323d28cbe781aca79835058a791c82f8fd9e144ec97687e8966e3",
+      "proposed_live_content_hash": "552dd1c205705ae5de9a52725105bf98c91313be17f69bbe890fbf89957a5dc9",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "b05b5c249e6c3e9afa70499822b7820bd3b2ee9937079dd2b96c40f9584770b9",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-7",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "a7a86a00166bc4a4572c63ff044981c5645f1f23e9551525eb64bb2599640b65",
+      "proposed_live_content_hash": "6d3431f30568e7806ace94cd8105895e2868f896b8668ac4379febd32e6e4110",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "a4c43e203b2648e9760fff4b72cbbf7238bcac44e210ea6d5d65630cb6504bfe",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-8",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "5ea08565006b424cfd89aa0998465f7fa34142a43ff90ecfe0c5380718aafa87",
+      "proposed_live_content_hash": "d0bbc8b95e6054dd3a156e23bcbb4789734de6597d5745b09568b00af883f70c",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "a01f687280669aa4ef203534d33f7ad0a5a1b7506dca5525f1fe239de58fad0f",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-basico-4-9",
+      "bank_role": "estudio",
+      "level": "basico",
+      "reviewed_content_hash": "c8f5d511ecbb842d10a3b965cab4e8f02915c559f8871e504b3a96822e7f1c3b",
+      "proposed_live_content_hash": "43d76cb4d4ac15d1e353e8abd722e0a49a0caf30dbeb0a5c867d6531eca193b7",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "ad5c1186388d30f5f458829e7e1cd17f36eafe754aef8573e7f7dde09acef592",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-2-0",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "db2c0d0ff6dbe275e551f52d25d63a206b3cc31f0d6ead0f6b2dbfa520d3a9ab",
+      "proposed_live_content_hash": "4a038f5857efce8943c8dfd569f146eca3b596f3643df6904ea1634a4581220b",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "426973f3aaa32382a265e9dcd0656259cefa255d349ad7260a4955ad958f2074",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-2-5",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "db95f1c77aaec05b5a181257de3d9ce4be75531f003462c3ee99737cd8d78095",
+      "proposed_live_content_hash": "72067539cf225b609c7ff764bcbf2aa7f6f798fe04146636ac113171ee6e33a1",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "dad8f945af42f2aff873f9edaa11b24cc6702dba13339f21cb26f9ebc9251b86",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-3-4",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "f99d8242dbe6c7c493f3ff192018319218eead2c13ec832d3b697b1f167bf99d",
+      "proposed_live_content_hash": "34c826248a460a53a6eb981602276d7878558cc9fb117a5f640fbcd518fd9527",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "5efaa09cefe220ffc4d0e1b96292706b0521750701aa3d06a5788d50c7fe8560",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-3-8",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "f278b3dadb1d52cb3685166be327e09e6558ef74bfe3b8eca6e32c9e3fa32e1b",
+      "proposed_live_content_hash": "dca9af78c1da78433759099c9371f8662466c53a269aeeb334e24626373ad104",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "50cca4fc66d1d7a509f97112996f5e6a282afdc0d909dbc4e030ed0eae57bfe8",
+      "oracle_status": "VERIFIED",
+      "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
+      "semantic_status": "REVIEW",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "adm-r208-fracciones-avanzado-3-9",
+      "bank_role": "estudio",
+      "level": "avanzado",
+      "reviewed_content_hash": "815de41eac98ba88fca2dbee2c18f2369c52ba75ffb119be7979c96258a91b37",
+      "proposed_live_content_hash": "44ab0197b043c80bb8c0d717315d14ed2749f50031e6d1f485823cbb719e6dc6",
+      "criteria_scores": "33333333",
+      "dossier_sha256": "6dab6a3485bdf608b12883d7031e93f85ad7e94364574f705ac06ce14c779c8b",
       "oracle_status": "VERIFIED",
       "decision": "ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION",
       "semantic_status": "REVIEW",
