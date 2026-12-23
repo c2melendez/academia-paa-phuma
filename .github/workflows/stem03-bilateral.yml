@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: e8e87529e9caea1ab09b069899151702fb90df8b
+          ref: d7752290712349c88c48d266cc5e3bc9d251f003
           path: play-reference
           persist-credentials: false
       - name: Positive and negative PAA identity tests
@@ -37,7 +37,7 @@ jobs:
       - name: Compare bilateral Play and PAA identities
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json");if(r.play_checkout!=="e8e87529e9caea1ab09b069899151702fb90df8b"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({play_checkout:r.play_checkout,play_items:r.play_items,play_decisions:r.play_decisions,sim_items:r.sim_items,material_duplicate_pairs:r.material_duplicate_pairs.length,shared_prompt_pairs:r.shared_prompt_pairs.length,shared_visual_pairs:r.shared_visual_pairs.length,g_candidates:r.g_candidates.length,expression_exact:r.expressionExact.length,expression_structural:r.expressionStructural.length,semantic_pass:r.semantic_pass,new_pass:r.new_pass}))'
+          node -e 'const r=require("./r54-result.json");if(r.play_checkout!=="d7752290712349c88c48d266cc5e3bc9d251f003"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({play_checkout:r.play_checkout,play_items:r.play_items,play_decisions:r.play_decisions,sim_items:r.sim_items,material_duplicate_pairs:r.material_duplicate_pairs.length,shared_prompt_pairs:r.shared_prompt_pairs.length,shared_visual_pairs:r.shared_visual_pairs.length,g_candidates:r.g_candidates.length,expression_exact:r.expressionExact.length,expression_structural:r.expressionStructural.length,semantic_pass:r.semantic_pass,new_pass:r.new_pass}))'
       - name: Screen independent candidates without adjudicating
         run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
       - name: Preserve STEM-03 E1 evidence
