@@ -149,7 +149,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('816 reactivos disponibles', timeout=20000)
+    expect(page.locator('#status')).to_contain_text('840 reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
@@ -157,15 +157,15 @@ with sync_playwright() as p:
     all_ids = set()
     for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
         page.locator('#scope').select_option(scope)
-        if scope in ('Fracciones', 'Porcentajes'):
+        if scope == 'Porcentajes':
             expect(page.locator('#role option[value=simulacro]')).to_have_js_property("disabled", True)
             expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope in ('Fracciones', 'Porcentajes') else ['estudio', 'simulacro']):
+        for role in (['estudio'] if scope == 'Porcentajes' else ['estudio', 'simulacro']):
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
                 page.locator('#start').click()
-                count = 50 if role == 'estudio' else 8 if scope in ('Operaciones', 'Proporciones') else 6
+                count = 50 if role == 'estudio' else 8 if scope in ('Operaciones', 'Proporciones', 'Fracciones') else 6
                 selector = page.locator('#item-id')
                 expect(selector.locator('option')).to_have_count(count)
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
@@ -209,7 +209,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 816
+    assert len(all_ids) == 840
     # Validate the exact dedicated Study pool on the actual Pages artifact.
     projection = page.evaluate("""async () => {
       const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
@@ -329,9 +329,9 @@ with sync_playwright() as p:
       document.documentElement.style.zoom = '2';
       return (await window.auditCandidate(true,null,true).next()).value;
     }""")
-    assert observed['paths'] == 2064 and len(observed['snapshots']) == 516
+    assert observed['paths'] == 2160 and len(observed['snapshots']) == 540
     assert all(observed['snapshots'][key] == value for key, value in expected.items())
-    print('ADM92_FINAL_PAGES 516 IDs, 2064 paths, 41 exact replacements, 200%')
+    print('ADM92_FINAL_PAGES 540 IDs, 2160 paths, 41 exact replacements, 200%')
     measured.close()
     pr07_paths = audit_pr07_successors(browser, base)
     assert pr07_paths == 12
@@ -345,4 +345,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 816 unique IDs, 24 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: 840 unique IDs, 27 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
