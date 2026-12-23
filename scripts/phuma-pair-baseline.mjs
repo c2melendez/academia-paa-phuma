@@ -86,6 +86,7 @@ writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify({
  limitations:'Per-version and per-checkout IDs/fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'
 },null,2)+'\n');
 continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
+continuity.game_stimulus_index_summary={authority:gameStimulusIndex.authority,records:gameStimulusIndex.records.length,distinct_stimuli:gameStimulusIndex.distinct_stimuli,duplicate_groups:gameStimulusIndex.duplicate_groups.length,new_pass:0};
 // Resume the shared attempt from M0 17096566059. Local observations may
 // extend a common history but cannot drop a claim or invent a new attempt.
 const matrix=JSON.parse(readFileSync(new URL('../qa/certification/stem-adm-matrix-2026-12-16.json',import.meta.url)));
