@@ -55,7 +55,7 @@ jobs:
           set -euo pipefail
           is_stem_only_path() {
             case "$1" in
-              .github/workflows/pages-docente.yml|.github/workflows/stem-audit.yml|qa/certification/criterion-impact.mjs|qa/certification/incremental-index.mjs|qa/certification/current-continuity-cursor.mjs|qa/certification/verified-checks.json|qa/certification/stem-adm-matrix-2026-12-16.json|scripts/phuma-pair-baseline.mjs|tests/stem-adm-mechanisms.test.js) return 0 ;;
+              .github/workflows/pages-docente.yml|.github/workflows/stem-audit.yml|qa/certification/criterion-impact.mjs|qa/certification/incremental-index.mjs|qa/certification/current-continuity-cursor.mjs|qa/certification/verified-checks.json|qa/certification/stem-adm-matrix-2026-12-16.json|qa/certification/native-admission-segment-current.mjs|scripts/phuma-pair-baseline.mjs|tests/stem-adm-mechanisms.test.js) return 0 ;;
               *) return 1 ;;
             esac
           }
