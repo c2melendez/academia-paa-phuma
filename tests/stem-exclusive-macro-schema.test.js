@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {combineExclusiveObservations,observeExclusiveIdentity} from '../qa/certification/exclusive-macro-observation.mjs';
 import {exclusiveObservation} from '../qa/certification/exclusive-observation.mjs';
 import {prepareCellPublication,observeCellPublication} from '../scripts/publish-cell-exclusive.mjs';
+import {assertCellWorkflow} from '../qa/certification/cell-publication-e1.mjs';
 
 function native(){
  const checkout='1'.repeat(40),p=prepareCellPublication();
@@ -60,4 +61,10 @@ test('STEM DEP-07/08: matching publication copies cannot hide coercible provenan
   assert.throws(()=>combineExclusiveObservations(checkout,b,s),/missing exclusive publication provenance/);
  }
  assert.equal(combineExclusiveObservations(checkout,build,segments).new_pass,0);
+});
+
+test('STEM-05: exact additive workflow revision preserves Cell E1 and unknown changes remain stale',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url));
+ assert.doesNotThrow(()=>assertCellWorkflow(workflow));
+ assert.throws(()=>assertCellWorkflow(Buffer.concat([workflow,Buffer.from('\\n# unreviewed workflow change\\n')])),/Stale Cell E1 material dependency/);
 });
