@@ -190,12 +190,16 @@ export async function publishVersions(root,input){
  const pc=percentageProjection(out.bundle,[...live,...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
  write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
- const {projectFractions}=await import('../qa/certification/fractions-release.mjs');
+ const {projectFractions,fractionAdmissions}=await import('../qa/certification/fractions-release.mjs');
  const published=await projectFractions(input.contract,out.exclusive,out.records,pc.bundle,
   [...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]);
- write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:published.bank,EXCLUSIVE_ADMISSIONS:out.records});
+ const additions=fractionAdmissions(published.bank.filter(q=>q.subtopic==='Fracciones'),published.bundle.rows);
+ const records=[...out.records,...additions];
+ await assert.rejects(()=>prepareContractualPlan(published.bank,input.contract,records,
+  {excluded:[...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]}),/Déficit/);
+ write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:published.bank,EXCLUSIVE_ADMISSIONS:records});
  writeFileSync(file('revision-docente-publica.json'),JSON.stringify(published.bundle)+'\n');
- console.log('ADM_FRACTIONS_E0',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:out.records.length,exam_enabled:false,new_pass:0}));
+ console.log('ADM_FRACTIONS_E1',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:records.length,exam_enabled:false,fractions_admitted:additions.length}));
  let markerChanges={...changes,priorMain:marker.main,main:marker.main,
   fractionsStudyCandidates:digest(live),percentagesStudyCandidates:digest(pc.live),
   study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0,
