@@ -202,7 +202,7 @@ test('STEM-05 PAA: dependency snapshot fingerprints the existing native graph wi
  assert.equal(snapshot.policy_mode,'BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC');
  for(const path of ['qa/certification/criterion-impact.mjs','qa/certification/adjudication-current.mjs',
   'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
-  'data/questionBank.js','tests/operationsR1-oracle.mjs','.github/workflows/stem-audit.yml'])
+  'data/questionBank.js','tests/operationsR1-oracle.mjs','.github/workflows/stem-audit.yml','.github/workflows/pages-docente.yml','qa/certification/native-admission-segment-current.mjs'])
   assert.ok(snapshot.paths.includes(path),path);
  assert.ok(Object.values(snapshot.hashes).every(value=>/^[a-f0-9]{64}$/.test(value)));
  const policy=criterionDependencyPolicy(snapshot);
@@ -376,6 +376,7 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  const audit=readFileSync('.github/workflows/stem-audit.yml','utf8');
  const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
  const pages=readFileSync('.github/workflows/pages-docente.yml','utf8');
+ const nativeAdmission=readFileSync('qa/certification/native-admission-segment-current.mjs','utf8');
  assert.ok(audit.includes('  stem05:'));
  assert.ok(audit.includes('node scripts/phuma-pair-baseline.mjs'));
  assert.ok(audit.includes("if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'"));
@@ -386,4 +387,5 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(pages.includes('id: publication_scope'));
  assert.ok(pages.includes('needs.build.outputs.publish'));
  assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
+ assert.ok(nativeAdmission.includes("actual==='91fdd204b6cf225208c64ca5ac658490a6644fca'"));
 });
