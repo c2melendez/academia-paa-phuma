@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
-import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/check-provenance.mjs';
+import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
@@ -150,12 +150,12 @@ test('STEM-05: a well-formed but fabricated dependency digest cannot preserve a 
  const base=indexFor([q]);
  const changedOpts={...policy,dependency_hashes:{...policy.dependency_hashes,oracle:'e'.repeat(64)}};
  const changedOracle=indexFor([q],changedOpts);
- assert.deepEqual(criterionImpact(changedOracle.entries,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
+ assert.deepEqual(criterionImpact(changedOracle.entries,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].stale_criteria,['B']);
  const forged=structuredClone(changedOracle.entries);
  const old=base.entries[0].criterion_evidence.B.dependencies;
  forged[0].criterion_evidence.B.dependencies=old;
  forged[0].criterion_evidence.B.hash=criterionEvidenceHash(forged[0].criterion_evidence.B);
- assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].stale_criteria,['B']);
  assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
 });
 
