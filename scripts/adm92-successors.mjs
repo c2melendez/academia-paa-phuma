@@ -116,7 +116,7 @@ export function studySuccessorPublicationState(e1,bundle){
   e1.semantic_pass===147&&e1.revalidation_pending===3&&e1.new_pass===0&&
   Array.isArray(e1.admissions)&&e1.admissions.length===0&&
   Array.isArray(e1.pending_records)&&e1.pending_records.length===3&&
-  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>x.path==='.github/workflows/pages-docente.yml');
+  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>['.github/workflows/pages-docente.yml','scripts/audit-teacher-pages.py'].includes(x.path));
  if(held)return {allow:false,status:'HELD_REVALIDATION_PENDING',revalidation_pending:3};
  return {allow:false,status:'BLOCKED_INVALID_E1'};
 }
