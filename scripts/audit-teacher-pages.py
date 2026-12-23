@@ -149,23 +149,32 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append((request.method, request.url)))
     page.goto(base + 'src/revision-docente.html')
-    expect(page.locator('#status')).to_contain_text('840 reactivos disponibles', timeout=20000)
+    quotas = page.evaluate('''async () => {
+      const {teacherQuotas,validateTeacherBundle}=await import('../src/revision-docente.js');
+      const bundle=validateTeacherBundle(await fetch('../revision-docente-publica.json').then(r=>r.json()));
+      const {CONTRACT}=await import('../data/contractualPublished.js');
+      const quotas=teacherQuotas(bundle);
+      for(const [name,roles] of Object.entries(quotas)){
+        const q=CONTRACT.areas.flatMap(a=>a.subtopics).find(s=>s.subtopic===name);
+        if(!q || (roles.simulacro && roles.simulacro!==q.per_level))throw Error('quota '+name);
+      }
+      return quotas;
+    }''')
+    total = sum(sum(roles.values()) for roles in quotas.values()) * 3
+    assert total >= 864 and quotas['Porcentajes']==dict(estudio=50,simulacro=8)
+    expect(page.locator('#status')).to_contain_text(f'{total} reactivos disponibles', timeout=20000)
     expect(page.locator('#start')).to_be_enabled()
     expect(page.locator('input[type=file]')).to_have_count(0)
     expect(page.locator('#review-mode')).to_have_value('individual')
     page.locator('#review-mode').select_option('individual')
     all_ids = set()
-    for scope in ['Operaciones', 'Célula', 'Proporciones', 'Fracciones', 'Porcentajes']:
+    for scope, roles in quotas.items():
         page.locator('#scope').select_option(scope)
-        if scope == 'Porcentajes':
-            expect(page.locator('#role option[value=simulacro]')).to_have_js_property("disabled", True)
-            expect(page.locator('#role')).to_have_value('estudio')
-        for role in (['estudio'] if scope == 'Porcentajes' else ['estudio', 'simulacro']):
+        for role, count in roles.items():
             page.locator('#role').select_option(role)
             for level in ['basico', 'intermedio', 'avanzado']:
                 page.locator('#level').select_option(level)
                 page.locator('#start').click()
-                count = 50 if role == 'estudio' else 8 if scope in ('Operaciones', 'Proporciones', 'Fracciones') else 6
                 selector = page.locator('#item-id')
                 expect(selector.locator('option')).to_have_count(count)
                 ids = selector.locator('option').evaluate_all('(options) => options.map(x => x.value)')
@@ -174,7 +183,7 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes') or (scope == 'Proporciones' and role == 'simulacro'):
+                if scope in ('Fracciones', 'Porcentajes') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
@@ -209,7 +218,7 @@ with sync_playwright() as p:
                 expect(selector).to_have_value(ids[-2])
                 selector.select_option(ids[0])
                 expect(page.locator('#previous')).to_be_disabled()
-    assert len(all_ids) == 840
+    assert len(all_ids) == total
     # Validate the exact dedicated Study pool on the actual Pages artifact.
     projection = page.evaluate("""async () => {
       const {PROPORTIONS_STUDY,APPROVED_PROPORTIONS}=await import('../data/approvedProportions.js');
@@ -345,4 +354,4 @@ with sync_playwright() as p:
     expect(page.locator('#start')).to_be_disabled()
     assert not errors, errors
     browser.close()
-print(f'ADM_TEACHER_BROWSER: 840 unique IDs, 27 strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
+print(f'ADM_TEACHER_BROWSER: {total} unique IDs, {3*sum(len(r) for r in quotas.values())} strata, direct public review, observations, delayed simulator feedback and {cell_study_paths} separate Cell Study paths; no semantic PASS')
