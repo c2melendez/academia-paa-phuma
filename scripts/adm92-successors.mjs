@@ -125,4 +125,23 @@ export async function publishVersions(root,input){
  const changes={replacements:out.summary,indices:out.indices,admissions:digest([...out.changed.values()].map(x=>x.admission)),net_new_ids:0};
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes}));
  console.log('ADM92_REPLACEMENTS',JSON.stringify(changes));
+ // Only after Cell, the exam and the reviewed 9.2 shell have been verified.
+ const {reviewedStudy}=await import('../qa/certification/fractions-r208-teacher.mjs');
+ const {admitFractionStudy,fractionStudySources}=await import('../qa/certification/fractions-r208-practice.mjs');
+ const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio');
+ const live=admitFractionStudy(segment,reviewedStudy(segment),
+   out.bundle.rows.filter(q=>q.subtopic==='Fracciones'&&q.role==='estudio'),
+   [...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
+ const bank=file('data/questionBank.js'),ui=file('src/main.js');
+ const {createHash}=await import('node:crypto');
+ const hash=s=>createHash('sha256').update(s).digest('hex');
+ const shell=readFileSync(ui,'utf8');
+ assert.equal(hash(shell),marker.main);
+ const projection=fractionStudySources(readFileSync(bank,'utf8'),shell);
+ assert.equal(hash(projection.ui),'b19dde6b8a9b2cfbd50ae83c4b3900b817d15fc4dfca0b3e80dbf5eb6531f6c0');
+ write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
+ writeFileSync(bank,projection.bank);
+ writeFileSync(ui,projection.ui);
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live)}));
+ console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
 }

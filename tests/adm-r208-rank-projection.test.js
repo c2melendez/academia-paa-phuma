@@ -227,3 +227,36 @@ test('R208 M2 updates only the 150 reviewed records on the teacher surface, neve
   }));
  }
 });
+
+import {admitFractionStudy, fractionStudySources} from '../qa/certification/fractions-r208-practice.mjs';
+import {projectProportionsStudySources} from '../scripts/export-revision-docente.mjs';
+test('R208 Pages only selects exact Study successors, rejects drift and exhausts each level',async()=>{
+ const segment=readFractionSegment('MATEMATICAS-01-FRACCIONES','estudio');
+ const bank=reviewedStudy(segment);
+ const rows=projectReviewedFractions(prepareArithmeticTeacherBundle()).rows.filter(q=>q.subtopic==='Fracciones');
+ const live=admitFractionStudy(segment,bank,rows,[]);
+ assert.throws(()=>admitFractionStudy(segment,bank,rows,[{...live[0],id:'overlap'}]));
+ assert.throws(()=>admitFractionStudy(segment,bank,rows.slice(1),[]));
+ const bad=structuredClone(rows);bad[100].correct=(bad[100].correct+1)%4;
+ assert.throws(()=>admitFractionStudy(segment,bank,bad,[]),/teacher mismatch/);
+ assert.ok(live.every(q=>!q.candidateOnly&&!q.reviewStatus&&q.bankRole!=='simulacro'));
+ const anchor='export function nextStudy({area,topic,subtopic,level,history=[]}){';
+ const scoped='if(area==="matematicas"&&topic==="Aritmética"&&subtopic==="Proporciones"){';
+ const pool='const pool=APPROVED_PROPORTIONS.filter(q=>q.level===level),used=new Set(history),remaining=pool.filter(q=>!used.has(q.id)),counts=new Map();';
+ const testBank=['import {APPROVED_PROPORTIONS} from "./approvedProportions.js";',anchor,scoped,pool,
+ ' const eligible=remaining;return {question:eligible[0]??null,exhausted:!eligible.length};',' }',' return null;','}'].join('\n');
+ const input=projectProportionsStudySources(testBank,readEvidence(new URL('../src/main.js',import.meta.url),'utf8'));
+ const generated=fractionStudySources(input.bank,input.ui);
+ assert.throws(()=>fractionStudySources(generated.bank,generated.ui));
+ const code=generated.bank.replace(/^import .*$/gm,'');
+ const selector=await import('data:text/javascript;base64,'+Buffer.from('const FRACTIONS_STUDY='+JSON.stringify(live)+';\n'+code).toString('base64'));
+ for(const level of ['basico','intermedio','avanzado']){
+  const scope={area:'matematicas',topic:'Aritmética',subtopic:'Fracciones',level},history=[];
+  for(let i=0;i<50;i++){
+   const pick=selector.nextStudy({...scope,history});
+   assert.equal(pick.question.level,level);assert(!history.includes(pick.question.id));history.push(pick.question.id);
+  }
+  assert.equal(selector.nextStudy({...scope,history}).question,null);
+  assert.equal(selector.fractionStudyAvailability({...scope,area:'espanol'},history),null);
+ }
+});

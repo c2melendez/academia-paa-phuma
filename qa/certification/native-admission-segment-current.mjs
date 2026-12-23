@@ -117,7 +117,11 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // Accept only the inspected audits for historical Study reconciliation.
  // The AMS browser assertion is additive. Require both the exact enhanced
  // audit and the historical R3 audit after reverting just the two additions.
- const audit=read(r3Audit);
+ const updatedAudit=read(r3Audit);
+ // The additional Fracciones probe is independent of the existing R3 assertions.
+ const audit=gitBlob(updatedAudit)==='944826ccb8d56d6fbf10cf15435f05b8f5d0aea7'
+  ? Buffer.from(updatedAudit.toString().replace(/    # R208 selector on final assets[\s\S]*?(?=    # Observations contain)/,''))
+  : updatedAudit;
  const originalAudit=gitBlob(audit)==='4214c5750f68040ce2b75d82967d8eca1f928a6d'
   ? Buffer.from(audit.toString()
     .replace(/        # Decode only the display[\s\S]*?(?=        route\.fulfill\(response=response, body=built)/,'')
