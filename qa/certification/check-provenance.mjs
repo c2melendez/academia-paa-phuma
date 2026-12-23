@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {digest,fingerprint,CHECK} from './incremental-index.mjs';
 
@@ -43,7 +44,7 @@ const CRITERIA=[...'ABCDEFGH'];
 export function criterionDependencySnapshot(){
  const paths=[...criterionDependencyPaths].sort();
  const hashes=Object.fromEntries(paths.map(path=>[
-  path,digest(readFileSync(new URL('../../'+path,import.meta.url)).toString('base64'))
+  path,createHash('sha256').update(readFileSync(new URL('../../'+path,import.meta.url))).digest('hex')
  ]));
  return {
   schema:1,
