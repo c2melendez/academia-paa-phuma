@@ -78,7 +78,8 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
   return {id:q.id,state:q.candidateOnly||q.reviewStatus==='CANDIDATE'?'CANDIDATE':'ACTIVE',scope:scopeOf(q),level:q.level,
    family:text(q.familyId)?q.familyId:null,mode:text(q.mode)?q.mode:null,version,checkout,
    stimulus_sha256:hash(stimulusKey(q)),prompt_sha256:hash(canonicalPrompt(full(q))),
-   visual_sha256:hash(JSON.stringify(q.visual??null)),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
+   visual_present:q.visual!==undefined&&q.visual!==null,visual_sha256:hash(JSON.stringify(q.visual??null)),
+   structural_sha256:hash(String(structuralSignal(q)??'')),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
  });
  const groups=new Map();
  for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
