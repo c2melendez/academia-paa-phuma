@@ -31,7 +31,15 @@ jobs:
       - name: Compare simulator active and candidate scopes
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
+          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
+      - name: Preserve exact bilateral STEM-03 identity evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem03-bilateral-identity
+          path: |
+            play-visible.json
+            r54-result.json
+          if-no-files-found: error
       - name: Screen independent candidates before activation
         run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
       - name: Reconcile current Play SHA and adjudicate R128 G without transferring keys
