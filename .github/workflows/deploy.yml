@@ -6,6 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 jobs:
   validate:
@@ -23,6 +24,38 @@ jobs:
         run: npm run qa:m0
       - name: Append exact Cell partial projection after historical M0 build
         run: node scripts/publish-cell-exclusive.mjs
+      - name: Recover immutable reviewed STEM-05 baseline artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17012826874
+          run-id: 49822018770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .stem05-baseline
+      - name: Verify and restore reviewed STEM-05 baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import {readFileSync, mkdirSync, copyFileSync} from 'node:fs';
+          import {digest} from './qa/certification/incremental-index.mjs';
+          const source = '.stem05-baseline/phuma-certification-continuity.json';
+          const report = JSON.parse(readFileSync(source, 'utf8'));
+          if (report.checkout !== '5771f2b497352605dc75e086fb2f85b9bf0a124c' ||
+              !Array.isArray(report.criterion_evidence_index) ||
+              report.criterion_evidence_index.length !== 989 ||
+              digest(report.criterion_evidence_index) !== '3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641') {
+            throw new Error('Reviewed STEM-05 baseline identity mismatch');
+          }
+          mkdirSync('reports', {recursive: true});
+          copyFileSync(source, 'reports/phuma-certification-continuity.json');
+          console.log('STEM05_BASELINE_RECOVERED ' + JSON.stringify({
+            checkout: report.checkout,
+            index_count: report.criterion_evidence_index.length,
+            index_sha256: digest(report.criterion_evidence_index),
+            artifact_id: 17012826874,
+            artifact_digest: 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b'
+          }));
+          NODE
       - name: Measure PHUMA pair baseline without granting semantic PASS
         run: node scripts/phuma-pair-baseline.mjs
       - name: Upload M0 verification evidence
