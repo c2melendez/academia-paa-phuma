@@ -118,7 +118,11 @@ continuity.native_segment_observation=observeNativeSegmentsIsolated([
  {scope:'MAT-ARIT-01',role:'simulacro'},
  {scope:'NATURALES-01',role:'simulacro'},
  {scope:'MATEMATICAS-01-PROPORCIONES',role:'estudio'},
- {scope:'MATEMATICAS-01-PROPORCIONES',role:'simulacro'}
+ {scope:'MATEMATICAS-01-PROPORCIONES',role:'simulacro'},
+ {scope:'MATEMATICAS-01-FRACCIONES',role:'estudio'},
+ {scope:'MATEMATICAS-01-FRACCIONES',role:'simulacro'},
+ {scope:'MATEMATICAS-01-PORCENTAJES',role:'estudio'},
+ {scope:'MATEMATICAS-01-PORCENTAJES',role:'simulacro'}
 ]);
 console.log('STEM_NATIVE_SEGMENTS '+JSON.stringify(continuity.native_segment_observation));
 continuity.exclusive_exam=projectOperationsExamReview();
