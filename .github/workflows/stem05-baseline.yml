@@ -38,10 +38,38 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Verify exact current M0 artifact metadata
+        id: current-artifact
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STEM05_PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          const runId = process.env.STEM05_PARENT_RUN_ID;
+          const response = await fetch('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + runId + '/artifacts?per_page=100', {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+              'X-GitHub-Api-Version': '2022-11-28'
+            }
+          });
+          if (!response.ok) throw new Error('Current M0 artifact metadata request failed: ' + response.status);
+          const body = await response.json();
+          const artifact = body.artifacts?.find(item => item.name === 'm0-verification' && !item.expired);
+          if (!artifact?.id || !artifact.digest) throw new Error('Exact current m0-verification artifact is missing or expired');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'id=' + artifact.id + '\\n');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'digest=' + artifact.digest + '\\n');
+          console.log('STEM05_CURRENT_M0_ARTIFACT ' + JSON.stringify({
+            id: artifact.id, run_id: Number(runId), name: artifact.name,
+            expired: artifact.expired, digest: artifact.digest
+          }));
+          NODE
+
       - name: Recover current M0 evidence artifact
         uses: actions/download-artifact@v4
         with:
-          name: m0-verification
+          artifact-ids: ${{ steps.current-artifact.outputs.id }}
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .current-m0
@@ -118,6 +146,8 @@ jobs:
           STEM05_PARENT_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           STEM05_PARENT_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           STEM05_PARENT_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          STEM05_CURRENT_ARTIFACT_ID: ${{ steps.current-artifact.outputs.id }}
+          STEM05_CURRENT_ARTIFACT_DIGEST: ${{ steps.current-artifact.outputs.digest }}
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync, writeFileSync} from 'node:fs';
@@ -130,6 +160,8 @@ jobs:
             parent_workflow: 'Validate and build Academia PAA PHUMA',
             parent_run_id: Number(process.env.STEM05_PARENT_RUN_ID),
             parent_workflow_id: Number(process.env.STEM05_PARENT_WORKFLOW_ID),
+            current_m0_artifact_id: Number(process.env.STEM05_CURRENT_ARTIFACT_ID),
+            current_m0_artifact_digest: process.env.STEM05_CURRENT_ARTIFACT_DIGEST,
             parent_head_branch: process.env.STEM05_PARENT_HEAD_BRANCH,
             parent_head_sha: process.env.STEM05_PARENT_HEAD_SHA,
             comparison_workflow: process.env.GITHUB_WORKFLOW,
