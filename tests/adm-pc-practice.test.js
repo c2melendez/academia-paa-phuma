@@ -18,8 +18,20 @@ test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
  }
 });
 
-import {publishVersions} from '../scripts/adm92-successors.mjs';
-test('ADM 9.2 successor publication fails closed without a current exact Proporciones Study E1 receipt',async()=>{
- await assert.rejects(()=>publishVersions('.',{}),/Proporciones Study E1/);
- await assert.rejects(()=>publishVersions('.',{bundle:{checkout:'cb75b935221cc9545108a3e6c4999fcef74c6228'},proportionsStudyE1:{authority:'REVALIDATION_PENDING'}}),/Proporciones Study E1/);
+import {studySuccessorPublicationState} from '../scripts/adm92-successors.mjs';
+test('ADM 9.2 holds arithmetic Study successors until exact Proporciones E1 revalidation',()=>{
+ const bundle={checkout:'a'.repeat(40)};
+ assert.equal(studySuccessorPublicationState(undefined,bundle).status,'BLOCKED_MISSING_E1');
+ const pending={authority:'REVALIDATION_PENDING',historical_semantic_pass:150,semantic_pass:147,
+  revalidation_pending:3,new_pass:0,admissions:[],pending_records:[{},{},{}],
+  impacted_dependencies:[{path:'.github/workflows/pages-docente.yml'}]};
+ const held=studySuccessorPublicationState(pending,bundle);
+ assert.equal(held.allow,false);assert.equal(held.status,'HELD_REVALIDATION_PENDING');
+ const ready={authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',semantic_pass:150,new_pass:0,
+  revalidation_pending:0,checkout:bundle.checkout,
+  publication:{marker:bundle.checkout,conclusion:'success',destination:'github-pages',artifact_sha256:'b'.repeat(64)}};
+ const accepted=studySuccessorPublicationState(ready,bundle);
+ assert.equal(accepted.allow,true);assert.equal(accepted.status,'READY');
+ const invalid=studySuccessorPublicationState({...pending,semantic_pass:146},bundle);
+ assert.equal(invalid.allow,false);assert.equal(invalid.status,'BLOCKED_INVALID_E1');
 });
