@@ -106,6 +106,17 @@ export async function projectVersions({operations,cell,study,bank,admissions,con
    summary,indices,changed,studyAdmissions:[...changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio')};
 }
 export async function publishVersions(root,input){
+ const e1=input?.proportionsStudyE1;
+ assert.equal(e1?.authority,'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',
+  'Proporciones Study E1 must be revalidated before publishing arithmetic successors');
+ assert.equal(e1?.semantic_pass,150,'Proporciones Study E1 incomplete');
+ assert.equal(e1?.new_pass,0,'No new PASS may be inferred by publication');
+ assert.equal(e1?.revalidation_pending??0,0,'Proporciones Study E1 revalidation pending');
+ assert.equal(e1?.checkout,input?.bundle?.checkout,'Proporciones Study E1 checkout mismatch');
+ assert.equal(e1?.publication?.marker,input?.bundle?.checkout,'Proporciones Study Pages marker mismatch');
+ assert.equal(e1?.publication?.conclusion,'success','Proporciones Study Pages receipt not successful');
+ assert.equal(e1?.publication?.destination,'github-pages','Proporciones Study destination mismatch');
+ assert.match(e1?.publication?.artifact_sha256??'',/^[a-f0-9]{64}$/,'Proporciones Study Pages artifact digest missing');
  const out=await projectVersions(input);
  const file=name=>resolve(root,name);
  const write=(name,values)=>writeFileSync(file('data/'+name+'.js'),Object.entries(values)
