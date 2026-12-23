@@ -87,11 +87,36 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
  });
  const groups=new Map();
  for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
+ const itemById=new Map(items.map(q=>[q.id,q]));
  const duplicate_groups=[...groups].filter(([,rows])=>rows.length>1).map(([stimulus_sha256,rows])=>({stimulus_sha256,ids:rows.map(r=>r.id).sort(),
   relation:rows.every(r=>r.option_set_sha256===rows[0].option_set_sha256&&r.correct_text_sha256===rows[0].correct_text_sha256)
-   ?(new Set(rows.map(r=>r.id)).size===rows.length?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'):'BLOCK_MATERIAL_DUPLICATE'}));
- return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',records,duplicate_groups,
-  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
+   ?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'}));
+ const duplicate_pair_decisions=[];
+ for(const [stimulus_sha256,rows] of groups)if(rows.length>1){
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+   const a=itemById.get(rows[i].id),b=itemById.get(rows[j].id),decision=classifyIdentityPair(a,b);
+   duplicate_pair_decisions.push({id_a:a.id,id_b:b.id,stimulus_sha256,...decision});
+  }
+ }
+ const familyGroups=new Map();
+ for(const row of records)if(row.family&&row.structural_sha256){
+  const key=JSON.stringify([row.scope,row.level,row.family,row.structural_sha256]);
+  if(!familyGroups.has(key))familyGroups.set(key,[]);
+  familyGroups.get(key).push(row);
+ }
+ const g_candidates=[];
+ for(const rows of familyGroups.values())if(rows.length>1){
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+   if(rows[i].stimulus_sha256===rows[j].stimulus_sha256)continue;
+   const a=itemById.get(rows[i].id),b=itemById.get(rows[j].id),decision=classifyIdentityPair(a,b);
+   if(decision.decision==='ALLOW_PARAMETRIC_CONSOLIDATION_G')
+    g_candidates.push({id_a:a.id,id_b:b.id,scope:rows[i].scope,level:rows[i].level,family:rows[i].family,
+     structural_sha256:rows[i].structural_sha256,...decision});
+  }
+ }
+ return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',
+  records,duplicate_groups,duplicate_pair_decisions,g_candidates,
+  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no prompts, options, keys exported. Exact material duplicates and G consolidation candidates are ID-paired review signals, never PASS.'};
 }
 // Reusable PAA index producer for the existing M0 baseline and the bilateral R54 consumer.
 export function buildPaaStimulusIndexes({checkout,questionBank,gameBank}={}){
