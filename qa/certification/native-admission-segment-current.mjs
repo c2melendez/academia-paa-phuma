@@ -131,12 +131,17 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  const r3=['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930','d1059108679164f8021b4bc0e3da43aa35832a88'].includes(gitBlob(originalAudit))&&
   gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
  let workflowChanged=false,workflowActual=null;
+ const impactedDependencies=[];
  for(const [path,expected] of Object.entries(nativeStudyPins)){
   if(r3&&(path===r3Audit||path===r3Pages))continue;
   const actual=gitBlob(read(path));
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
      actual!=='0a867592dd0756d1a4fd4c3690f342a59392198a'&&actual!==expected&&allowRevalidationPending){
-   workflowChanged=true;workflowActual=actual;continue;
+   workflowChanged=true;workflowActual=actual;impactedDependencies.push({path,expected,actual});continue;
+  }
+  if(path==='scripts/audit-teacher-pages.py'&&expected==='d15219a4112c547582018925d286af5d59f75afc'&&
+     actual==='576bee7dac015f9053218e22ed24b8f345cffa34'&&allowRevalidationPending){
+   workflowChanged=true;impactedDependencies.push({path,expected,actual});continue;
   }
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
@@ -198,14 +203,14 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  if(workflowChanged){
   const pendingIds=new Set(admissions.map(r=>r.id));
   const pendingRecords=admissions.map(r=>({...r,semantic_status:'REVIEW',publication:null,
-   revalidation_pending:['H'],revalidation_reason:'pages-docente.yml changed; require a new exact CI/Pages receipt and browser verification'}));
+   revalidation_pending:['H'],revalidation_reason:'Pages workflow/teacher audit changed; require a new exact CI/Pages receipt and browser verification'}));
   return {schema:1,authority:'REVALIDATION_PENDING',repository:p.repository,scope:studyScope,checkout:p.checkout,
    inventory:150,historical_semantic_pass:150,semantic_pass:147,retained:147,successor_semantic_pass:0,
    revalidation_pending:3,pending_ids:[...pendingIds].sort(),pending_records:pendingRecords,
    retired_from_study_only:retired,records:rows.filter(r=>!pendingIds.has(r.id)),admissions:[],
    publication:null,historical_publication:p.pages,
-   impacted_dependencies:[{path:'.github/workflows/pages-docente.yml',expected:nativeStudyPins['.github/workflows/pages-docente.yml'],actual:workflowActual}],
-   reason:'The previous Pages receipt remains historical; successor admission is pending revalidation on the changed workflow.',
+   impacted_dependencies:impactedDependencies,
+   reason:'The previous Pages receipt remains historical; successor admission is pending revalidation on the changed publication workflow and teacher audit.',
    exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
  }
  return {schema:1,authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',repository:p.repository,scope:studyScope,checkout:p.checkout,inventory:150,semantic_pass:150,retained:147,successor_semantic_pass:3,retired_from_study_only:retired,records:rows,admissions,publication:p.pages,exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
