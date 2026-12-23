@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 // the local operating contracts retain their original Git provenance.
 // This witness validates the entry document. Technical migration requires its own evidence.
 const PIN='671d1b7951f4e0ee26be3653940dba575722913c';
-const ADM92='671d1b7951f4e0ee26be3653940dba575722913c';
+const ADM92='77c1f541ad09b2dcf390ad5d0d007c21038d85ad';
 const OLD_PIN='372cce2ff1d16cc8c06756ad954c654c74bf1dcf';
 const ACTIVE_PIN='4b81f5c9c0b20b1fa1f68a5def30b14c11750cfe';
 const LOCAL_PAA_READER='https://github.com/c2melendez/academia-paa-phuma/blob/68a90fe98960736c01f0f2c5b2c02536ee538f5f/PROMPT_EJECUTOR_REPOSITORIO.md';
@@ -37,7 +37,9 @@ function authorityState(text){
   const matches=refs.filter(ref=>ref.path===path);
   return matches.length===count&&matches.every(ref=>ref.pin===pin);
  });
- const publication=text.includes('GitHub Pages es el destino actual de despliegue ADM, no Render.')&&
+ const publication=['incluidos los ya cerrados','claves de respuesta y explicaciones',
+  'Mantener el examen global deshabilitado','Conservar fuera de Pages los expedientes internos']
+  .every(clause=>text.includes(clause))&&text.includes('GitHub Pages es el destino actual de despliegue ADM, no Render.')&&
   text.includes('también rige el ejecutor operativo fijado arriba y sus enmiendas')&&
   text.includes('CI nativa SUCCESS, Pages build/deploy SUCCESS y marcador exacto')&&
   text.includes('No disparar despliegues por edición documental aislada.');
@@ -62,6 +64,10 @@ test('STEM ADM v2.2: la decisión vigente conserva pines y exige evidencia de mi
 test('STEM ADM v2.2: rechaza pines, precedencia, migración, publicación y vigencia incompatibles',()=>{
  const current=readFileSync(prompt,'utf8');
  const variants=[
+  current.replace('incluidos los ya cerrados','solo los futuros'),
+  current.replace('claves de respuesta y explicaciones','solo huellas'),
+  current.replace('Mantener el examen global deshabilitado','Activar el examen'),
+  current.replace('Conservar fuera de Pages los expedientes internos','Publicar expedientes'),
   current.replace(PIN,'0000000000000000000000000000000000000000'),
   current.replace(PIN,'main'),
   current.replace(ACTIVE_PIN,PIN),
