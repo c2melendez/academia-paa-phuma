@@ -6,10 +6,23 @@ const number = String.raw`\d{1,9}(?:[.,]\d{1,6})?`;
 const word = 'operarios × horas|recursos × tiempo|tasa × máquinas × horas|total − aporte conocido|Precio por entrada × \\d+ \\+ cargo fijo|\\(Precio \\+ cargo fijo\\) × \\d+|0 ÷ a = 0|a ≠ 0';
 const symbol = String.raw`(?:${number}[xng]?|[xng□]|L +${number}|entrada)`;
 const token = String.raw`(?:${symbol}(?![\p{L}\d_])|[()\[\]√²³%]|[+−×÷≥=/]|-|\^\d{1,2})`;
-const atoms = new RegExp(String.raw`(?<![\p{L}\p{N}_/^\\])(?:NAD⁺|CO[₂2]|H[₂2]O|O₂|(?:cm|mm|m)[²³]|${word}|a\/\(a\+b\)|b\/a|a\+b|a:b|1:n|\d{1,9}:\d{1,9}|${token}(?: *${token}){0,80})(?![\p{L}\p{N}_/^²³]|[.,]\d)`,'gu');
+// Only accept ? as the numerator of the second fraction in an equality.
+// A capacity suffix is distinct from the currency prefix in "L 25".
+const missingNumerator = String.raw`(\d{1,9})/(\d{1,9}) *= *\?/(\d{1,9})`;
+const capacitySum = String.raw`\((\d{1,9})/(\d{1,9}) +L *\+ *(\d{1,9})/(\d{1,9}) +L\)`;
+const equality = new RegExp('^'+missingNumerator+'$');
+const litres = new RegExp('^'+capacitySum+'$');
+const atoms = new RegExp(String.raw`(?<![\p{L}\p{N}_/^\\])(?:${missingNumerator}|${capacitySum}|NAD⁺|CO[₂2]|H[₂2]O|O₂|(?:cm|mm|m)[²³]|${word}|a\/\(a\+b\)|b\/a|a\+b|a:b|1:n|\d{1,9}:\d{1,9}|${token}(?: *${token}){0,80})(?![\p{L}\p{N}_/^²³]|[.,]\d)`,'gu');
 const ratio = /(?:razón(?: entre dos cantidades es| concentrado:agua)?|escala(?: es)?|plano|reparto)\s*$/iu;
 
 function expression(raw) {
+  const eq=equality.exec(raw);
+  if (eq) return '\\dfrac{'+eq[1]+'}{'+eq[2]+'}=\\dfrac{?}{'+eq[3]+'}';
+  const sumL=litres.exec(raw);
+  if (sumL) {
+    const volume=(n,d)=>'\\dfrac{'+n+'}{'+d+'}\\,\\mathrm{L}';
+    return '('+volume(sumL[1],sumL[2])+'+'+volume(sumL[3],sumL[4])+')';
+  }
   if (raw.includes(':')) return raw.replace(':','\\mathbin{:}');
   if (raw === 'a/(a+b)') return '\\dfrac{a}{(a+b)}';
   if (raw === 'b/a') return '\\dfrac{b}{a}';
@@ -83,6 +96,7 @@ function expression(raw) {
 // Break only before outer operators. A sign stays with its operand and
 // all grouped fractions and radicals stay intact. Keep original whitespace.
 function lines(raw) {
+  if (equality.test(raw) || litres.test(raw)) return [raw];
   if (raw.length<=14 || /[a-zá]{2}/i.test(raw)) return [raw];
   let depth=0, start=0;
   const chunks=[];
