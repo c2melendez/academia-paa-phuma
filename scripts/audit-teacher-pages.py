@@ -225,11 +225,30 @@ with sync_playwright() as p:
     }""")
     assert projection['ids'] == 150 and len(projection['successors']) == 3 and projection['isolated'] and projection['history']
     assert all(item in all_ids for item in projection['successors'])
-    # R208 selector on final assets
+    # Arithmetic Study successors are teacher-review candidates until Proporciones E1 is current.
     selected = page.evaluate("""async () => {
-      const {FRACTIONS_STUDY: rows}=await import('../data/fractionsStudyPublished.js');
-      const {BANK,nextStudy,fractionStudyAvailability}=await import('../data/questionBank.js');
+      const marker=await fetch('../adm92.json',{cache:'no-store'}).then(r=>r.json());
+      const {FRACTIONS_STUDY: fractions}=await import('../data/fractionsStudyPublished.js');
+      const {PERCENTAGES_STUDY: percentages}=await import('../data/percentagesStudyPublished.js');
+      const {BANK}=await import('../data/questionBank.js');
       const {EXCLUSIVE_BANK}=await import('../data/contractualPublished.js');
+      const bundle=await fetch('../revision-docente-publica.json',{cache:'no-store'}).then(r=>r.json());
+      const active=new Set([...BANK,...EXCLUSIVE_BANK].map(q=>q.id));
+      const candidateIds=[...fractions,...percentages].map(q=>q.id);
+      const bundleIds=new Set(bundle.rows.map(q=>q.id));
+      const heldStatuses=['HELD_REVALIDATION_PENDING','HELD_CANDIDATE_REVIEW','BLOCKED_CANDIDATE_EVIDENCE'];
+      if(heldStatuses.includes(marker.study_successors_status)){
+        if(marker.study_successors_status==='HELD_REVALIDATION_PENDING'&&marker.revalidation_pending!==3) throw Error('Proporciones E1 hold drift');
+        if(marker.study_successors_status!=='HELD_REVALIDATION_PENDING'&&
+          (marker.revalidation_pending!==0||marker.candidate_review_pending!==300||marker.candidate_new_pass!==0)) throw Error('candidate approval hold drift');
+        if(fractions.length!==150||percentages.length!==150) throw Error('held candidate cohort');
+        if(candidateIds.some(id=>active.has(id))) throw Error('held successor exposed in student bank');
+        if(candidateIds.some(id=>!bundleIds.has(id))) throw Error('held successor missing from teacher review');
+        return {held:true,status:marker.study_successors_status,revalidation_pending:marker.revalidation_pending,
+          candidate_review_pending:marker.candidate_review_pending,fractions:fractions.length,percentages:percentages.length,candidate_ids:candidateIds};
+      }
+      if(marker.study_successors_status!=='PUBLISHED') throw Error('unknown Study successor state');
+      const {nextStudy,fractionStudyAvailability}=await import('../data/questionBank.js');
       const excluded=new Set([...BANK,...EXCLUSIVE_BANK].map(q=>q.id));
       const result=[];
       for (const level of ['basico','intermedio','avanzado']){
@@ -237,16 +256,24 @@ with sync_playwright() as p:
         for(let i=0;i<50;i++){
           if(fractionStudyAvailability(scope,history).length!==50-i) throw Error('availability');
           const {question:q}=nextStudy({...scope,history});
-          if(!rows.includes(q)||q.level!==level||excluded.has(q.id)||history.includes(q.id)) throw Error('selection');
+          if(!fractions.includes(q)||q.level!==level||excluded.has(q.id)||history.includes(q.id)) throw Error('selection');
           history.push(q.id);
         }
         if(!nextStudy({...scope,history}).exhausted) throw Error('history');
         result.push(...history);
       }
-      return result;
+      return {held:false,selected:result,candidate_ids:candidateIds};
     }""")
-    assert len(selected) == len(set(selected)) == 150 and set(selected) <= all_ids
-    print('R208_PAGES_SELECTOR', len(selected))
+    if selected.get('held'):
+        candidate_ids = selected['candidate_ids']
+        assert selected['fractions'] == selected['percentages'] == 150
+        assert len(candidate_ids) == len(set(candidate_ids)) == 300
+        assert set(candidate_ids) <= all_ids
+        print(f"ADM_STUDY_SUCCESSORS_HELD 150 Fracciones + 150 Porcentajes; status={selected['status']}; Proporciones revalidation pending={selected['revalidation_pending']}; candidate review pending={selected['candidate_review_pending']}")
+    else:
+        chosen = selected['selected']
+        assert len(chosen) == len(set(chosen)) == 150 and set(chosen) <= all_ids
+        print('R208_PAGES_SELECTOR', len(chosen))
     # Observations contain only the current ID, hash, comment and release identity.
     page.locator('#note').fill('Observación de prueba local')
     page.locator('#save').click()
