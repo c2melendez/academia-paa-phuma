@@ -213,6 +213,10 @@ export function recoverFractionsExam(simulacro,repaso,readPrivate){
  return recoverReservedExam(simulacro,repaso,readPrivate,'MATEMATICAS-01-FRACCIONES','Fracciones',6);
 }
 
+export function recoverPercentagesExam(simulacro,repaso,readPrivate){
+ return recoverReservedExam(simulacro,repaso,readPrivate,'MATEMATICAS-01-PORCENTAJES','Porcentajes',8);
+}
+
 function recoverReservedExam(simulacro,repaso,readPrivate,scope,topic,objectiveCount){
  const a=readNativeAdmissionSegment(scope,'simulacro');
  assert.ok(a.publication_pending===true&&a.publication===null&&a.activation===false&&a.full_exam_enabled===false&&a.new_pass===0,'reserved segment status');
@@ -230,7 +234,7 @@ function recoverReservedExam(simulacro,repaso,readPrivate,scope,topic,objectiveC
   .find(x=>x.id==='matematicas').subtopics.find(x=>x.topic==='Aritmética'&&x.subtopic===topic);
  assert.equal(a.records.length,quota.total);
  assert.equal(simulacro.length,quota.total);
- if(topic==='Fracciones'){
+ if(topic==='Fracciones'||topic==='Porcentajes'){
   assert.equal(a.criteria_revision,'7.11');
   for(const key of ['plan_sha256','play_checkout','paa_checkout']){
    assert.ok(a.source[key]&&adjudication[key]===a.source[key],'private binding');
@@ -243,7 +247,7 @@ function recoverReservedExam(simulacro,repaso,readPrivate,scope,topic,objectiveC
  const rows=simulacro.map((q,i)=>{
   const r=a.records[i],d=decisions.get(q.id),p=projections.get(q.id);
   const live=checkReservedProjection(q,r);
-  if(topic==='Fracciones'){
+  if(topic==='Fracciones'||topic==='Porcentajes'){
    assert.ok(q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic===topic,'wrong scope');
    assert.deepEqual(p.item,live,'private item drift');
    assert.ok(d.pc==='VERIFIED'&&d.pf==='VERIFIED'&&d.browser_status==='VERIFIED','missing PC/PF/H');
