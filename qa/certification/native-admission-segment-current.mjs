@@ -83,6 +83,8 @@ export const proportionsStudyE1Path='qa/certification/evidence/ADM-MATEMATICAS-0
 function reviewedFractionOverlay(read){
  const projection=gitBlob(read('qa/certification/fractions-r208-teacher.mjs'));
  if(['c209d6c0349d8e10241a15c9a387f4a7afb02e13','2ca0b3dbf89757aaeccfc061a5d598e202edbfad'].includes(projection))return true;
+ if(projection==='8f271ecbae33a0447828549172d601361c1c555e')
+  return gitBlob(read('qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-native-admissions.json'))==='05c14d978cfc826e673bcfa9ec1ee2008f8a54d9';
  if(projection==='079d0493f35d101b6c2310d1b94a880a4475892d')
   return gitBlob(read('qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-native-admissions.json'))==='6e057aa52a7699edc61e7b027c5b74ee9bf68198';
  return projection==='de1b3e4e8584d280d6bba43ed78c1e9a8dc3ac32'&&
