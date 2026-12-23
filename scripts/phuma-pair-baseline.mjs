@@ -57,7 +57,7 @@ writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
  version:operationsIndex.version,status:'SCREEN_ONLY',records:operationsIndex.records,
  duplicate_groups:operationsIndex.duplicate_groups,distinct_stimuli:operationsIndex.distinct_stimuli,new_pass:0,
  limitations:'Per-ID fingerprints only, including separate visual and structural hashes; no prompt, option, key or semantic PASS.'
-},null,2)+'\\n');
+},null,2)+'\n');
 console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:operationsIndex.records.length,checkout:report.checkout,identity_revision:operationsIndex.identity_revision}));
 const ledgerUrl=new URL('../qa/certification/verified-checks.json',import.meta.url);
 const ledgerBytes=readFileSync(ledgerUrl);
@@ -84,7 +84,7 @@ writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify({
  checkout:report.checkout,identity_revision:stimulusIndex.identity_revision,
  question_bank:stimulusIndex,game_bank:gameStimulusIndex,new_pass:0,
  limitations:'Per-version and per-checkout IDs/fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'
-},null,2)+'\\n');
+},null,2)+'\n');
 continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
 // Resume the shared attempt from M0 17096566059. Local observations may
 // extend a common history but cannot drop a claim or invent a new attempt.
