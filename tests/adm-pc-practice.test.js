@@ -24,7 +24,8 @@ test('ADM 9.2 holds arithmetic Study successors until exact Proporciones E1 reva
  assert.equal(studySuccessorPublicationState(undefined,bundle).status,'BLOCKED_MISSING_E1');
  const pending={authority:'REVALIDATION_PENDING',historical_semantic_pass:150,semantic_pass:147,
   revalidation_pending:3,new_pass:0,admissions:[],pending_records:[{},{},{}],
-  impacted_dependencies:[{path:'.github/workflows/pages-docente.yml'}]};
+  impacted_dependencies:[{path:'.github/workflows/pages-docente.yml'},{path:'scripts/publish-cell-c09-pages.mjs'}],
+  untracked_dependencies:[{path:'scripts/publish-proportions-exam.mjs'},{path:'scripts/adm92-successors.mjs'}]};
  const held=studySuccessorPublicationState(pending,bundle);
  assert.equal(held.allow,false);assert.equal(held.status,'HELD_REVALIDATION_PENDING');
  const ready={authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',semantic_pass:150,new_pass:0,
