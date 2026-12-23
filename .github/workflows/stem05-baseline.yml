@@ -80,7 +80,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync, appendFileSync} from 'node:fs';
-          const report = JSON.parse(readFileSync('$RUNNER_TEMP/stem05-current/phuma-certification-continuity.json', 'utf8'));
+          const report = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/stem05-current/phuma-certification-continuity.json', 'utf8'));
           const sha = report.checkout;
           if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Current M0 artifact has no exact checkout SHA');
           const response = await fetch('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/commits/' + sha, {
@@ -127,7 +127,7 @@ jobs:
           node --input-type=module <<'NODE'
           import {readFileSync, mkdirSync, copyFileSync} from 'node:fs';
           import {digest} from './qa/certification/incremental-index.mjs';
-          const source = '$RUNNER_TEMP/stem05-baseline/m0-verification/phuma-certification-continuity.json';
+          const source = process.env.RUNNER_TEMP + '/stem05-baseline/m0-verification/phuma-certification-continuity.json';
           const report = JSON.parse(readFileSync(source, 'utf8'));
           const index = report.criterion_evidence_index;
           if (report.checkout !== '5771f2b497352605dc75e086fb2f85b9bf0a124c' ||
