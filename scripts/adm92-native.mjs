@@ -14,7 +14,7 @@ import {digest} from '../qa/certification/incremental-index.mjs';
 const op=prepareStudyC09Publication();
 const old=reconcileR128Publication(readActivation(),legacyBank);
 const historical=reconcileProportionsPublication(legacyBank);
-const pr=reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank});
+const pr=reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank},{allowRevalidationPending:true});
 const {receipt}=prepareCellC09Pages();
 const proof=readCellC09PagesE1();
 const ce=reconcileCellC09PagesE1(proof,{receipt,study:cell,exam:exclusiveBank.filter(q=>q.subtopic==='Célula')});
@@ -28,16 +28,24 @@ import {execFileSync} from 'node:child_process';
 
 // Native readers operate on the admitted version. Keep reviewed and live identities separate.
 assert.equal(ce.status,'C09_CLOSED');
-assert.equal(pr.semantic_pass,150);
+if(pr.authority==='REVALIDATION_PENDING'){
+ assert.equal(pr.historical_semantic_pass,150);
+ assert.equal(pr.semantic_pass,147);
+ assert.equal(pr.revalidation_pending,3);
+ assert.equal(pr.pending_records.length,3);
+ assert.equal(pr.new_pass,0);
+}else assert.equal(pr.semantic_pass,150);
 assert.equal(op.active_study_semantic_pass,150);
 const unique=rows=>{
  const map=new Map(rows.map(r=>[r.id,r]));
  assert.equal(map.size,rows.length);
  return map;
 };
+const activeStudy=study.filter(q=>pr.records.some(r=>r.id===q.id));
+const pendingStudy=unique(pr.pending_records??[]);
 const groups=[
  [operations,unique([...old.records,...op.admissions])],
- [study,unique([...historical.records,...pr.admissions])],
+ [activeStudy,unique(pr.records)],
  [exclusiveBank,unique(admissions)]
 ];
 const evidence=[];
@@ -67,12 +75,14 @@ function reviewProportionsStudy(){
  const raw=JSON.parse(bytes);
  assert.equal(raw.AG.conclusion,'success');
  const observed=unique(raw.records);
- const live=groups.find(([bank])=>bank===study)[1];
+ const live=groups.find(([bank])=>bank===activeStudy)[1];
  const successors=unique(pr.admissions);
+ const pending=pendingStudy;
  let recovered=0;
  for(const q of study){
   const row=live.get(q.id);
-  const review=structuredClone(row);
+  const pendingRecord=pending.get(q.id);
+  const review=structuredClone(row??pendingRecord);
   const before=observed.get(q.id);
   if(before){
    assert(!successors.has(q.id));
@@ -88,6 +98,10 @@ function reviewProportionsStudy(){
      run:raw.AG.run,job:raw.AG.job,observation:c.evidence??c.reason}];
    }
    recovered++;
+  }else if(pr.authority==='REVALIDATION_PENDING'){
+   assert.equal(pendingRecord?.content_hash,digest(q),q.id);
+   assert.equal(pendingRecord?.semantic_status,'REVIEW',q.id);
+   assert.deepEqual(pendingRecord?.revalidation_pending,['H'],q.id);
   }else assert.equal(successors.get(q.id)?.content_hash,digest(q),q.id);
 
   // Compute from visible quantities first. Never pass the key to the solver.
@@ -114,8 +128,8 @@ function reviewProportionsStudy(){
   assert.deepEqual(decideNativeDossier(unverified).pending,['B'],q.id);
   assert.deepEqual(decideNativeDossier(review,{staleCriteria:['H']}).pending,['H'],q.id);
  }
- assert.deepEqual([recovered,study.length,successors.size],[147,150,3]);
- console.log('ADM92_STUDY_PROPORTIONS',{recovered,oracles:study.length,preview:'REVIEW',new_pass:0});
+ assert.deepEqual([recovered,study.length,successors.size,pending.size],pr.authority==='REVALIDATION_PENDING'?[147,150,0,3]:[147,150,3,0]);
+ console.log('ADM92_STUDY_PROPORTIONS',{recovered,oracles:study.length,preview:'REVIEW',revalidation_pending:pending.size,new_pass:0});
 }
 
 function solveSuccessor(prompt){
@@ -155,7 +169,7 @@ for(const q of cell){
  evidence.push({id:q.id,hash:digest(q),historical_scores:scores});
 }
 const bank=[...operations,...study,...exclusiveBank,...cell];
-assert.equal(unique(evidence).size,516);
+assert.equal(unique(evidence).size,pr.authority==='REVALIDATION_PENDING'?513:516);
 const index=bank.map(({id,area,topic,subtopic,level},i)=>({id,area,topic,subtopic,level,
  content_hash:digest(bank[i]),check_hash:fingerprint(bank[i])}));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -178,7 +192,7 @@ for(const r of plan.records){
 const browser=JSON.parse(readFileSync(0,'utf8'));
 const observed=Object.keys(browser.views).sort();
 assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
-console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.stale_ids.length,new_pass:0});
+console.log('ADM92_NATIVE_PAA',{historical:evidence.length,inventory:bank.length,H:plan.stale_ids.length,revalidation_pending:pendingStudy.size,new_pass:0});
 // Teacher variants were already pinned by reconcile(). Recheck their visible
 // content, separately from the live evidence above. No key or per-ID report leaves CI.
 import {reconstructOperationsContextualForm} from '../qa/certification/operations-uni-procedure-links.mjs';
