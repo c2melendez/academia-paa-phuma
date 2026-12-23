@@ -171,18 +171,28 @@ test('R208 M2 reconciles rank successors, FV1 and individual causal decisions wi
 import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
 import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
 import {readFileSync as readEvidence} from 'node:fs';
-test('R208 M2 updates only the 100 reviewed hashes on the teacher surface, never the exam',()=>{
+test('R208 M2 updates only the 128 reviewed records on the teacher surface, never the exam',()=>{
  const original=prepareArithmeticTeacherBundle(),before=digest(original);
  const output=projectReviewedFractions(original);
  assert.equal(digest(original),before);
  const bank=new Map(studyProjection().map(q=>[q.id,q]));
  const updates=output.rows.filter((r,i)=>r!==original.rows[i]);
- assert.equal(updates.length,100);
+ assert.equal(updates.length,128);
+ const short=updates.filter(r=>['r208-parte-entero','r208-simplificacion','r208-fraccion-restante','r208-recuperacion-total'].includes(bank.get(r.id).familyId));
+ assert.equal(short.length,28);
+ const prior=new Map(original.rows.map(row=>[row.id,row]));
+ assert.equal(short.filter(r=>r.hash!==prior.get(r.id).hash).length,26);
+ for(const r of short){
+  const old=prior.get(r.id);
+  assert.equal(r.options[r.correct],old.options[old.correct]);
+  assert.equal(r.prompt,old.prompt);
+ }
+ assert.equal(output.rows.filter(r=>r.subtopic==='Fracciones'&&prior.get(r.id)===r).length,22);
  const additional=updates.filter(r=>bank.get(r.id).familyId==='r208-equivalencia');
  assert.equal(additional.length,10);
- assert.equal(updates.filter(r=>!additional.includes(r)).length,90);
+ assert.equal(updates.filter(r=>!additional.includes(r)&&!short.includes(r)).length,90);
  assert.ok(additional.every(r=>r.level==='basico'&&r.candidate_only&&r.review_status==='REVIEW_DOCENTE'));
- assert.deepEqual(['basico','intermedio','avanzado'].map(l=>updates.filter(q=>q.level===l).length),[20,50,30]);
+ assert.deepEqual(['basico','intermedio','avanzado'].map(l=>updates.filter(q=>q.level===l).length),[33,50,45]);
  for(const r of updates){
   const q=bank.get(r.id);
   assert.deepEqual([r.subtopic,r.role,r.level,r.hash,r.candidate_only,r.review_status],
@@ -195,7 +205,7 @@ test('R208 M2 updates only the 100 reviewed hashes on the teacher surface, never
  assert.throws(()=>projectReviewedFractions(bad));
  target.id='unexpected-id';
  assert.throws(()=>projectReviewedFractions(bad),/missing reviewed IDs/);
- for(const change of [a=>a.records.pop(),a=>a.records.at(-1).reviewed_content_hash="0".repeat(64),a=>a.source.equivalence.prior_segment="0".repeat(64),a=>a.records.push(a.records[0]),a=>a.records[0].oracle_status='REVIEW',a=>a.records[0].dossier_sha256='0'.repeat(64)]){
+ for(const change of [a=>a.source.short_forms_28.prior_segment="0".repeat(64),a=>a.records[102].dossier_sha256="0".repeat(64),a=>a.records.pop(),a=>a.records.at(-1).reviewed_content_hash="0".repeat(64),a=>a.source.equivalence.prior_segment="0".repeat(64),a=>a.records.push(a.records[0]),a=>a.records[0].oracle_status='REVIEW',a=>a.records[0].dossier_sha256='0'.repeat(64)]){
   assert.throws(()=>projectReviewedFractions(original,p=>{
    const raw=readEvidence(new URL('../'+p,import.meta.url));
    if(!p.includes('FRACCIONES-estudio'))return raw;
