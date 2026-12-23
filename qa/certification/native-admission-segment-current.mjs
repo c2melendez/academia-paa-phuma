@@ -119,8 +119,8 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // audit and the historical R3 audit after reverting just the two additions.
  // Restore only the reviewed Fracciones quota extension for the R3 comparison.
  const currentAudit=read(r3Audit);
- const updatedAudit=gitBlob(currentAudit)==='c68856ffe48638b6de78379c49ec3431748c715b'
-  ? Buffer.from(currentAudit.toString().replaceAll('840','816').replace('27 strata','24 strata')
+ const updatedAudit=gitBlob(currentAudit)==='cf9100193d9df7ada4f2d1cfe79aea3f640a340a'
+  ? Buffer.from(currentAudit.toString().replaceAll('2160','2064').replaceAll('540','516').replaceAll('840','816').replace('27 strata','24 strata')
     .replaceAll("scope == 'Porcentajes'","scope in ('Fracciones', 'Porcentajes')")
     .replace("('Operaciones', 'Proporciones', 'Fracciones')","('Operaciones', 'Proporciones')"))
   : currentAudit;
