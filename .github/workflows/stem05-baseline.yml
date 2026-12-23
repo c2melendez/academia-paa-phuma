@@ -1,0 +1,98 @@
+name: STEM-05 PAA baseline compare
+
+on:
+  workflow_run:
+    workflows: ["ADM M0"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: stem05-paa-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_branch == 'adm/stem05-source-dependency-evidence-20261223' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact successful ADM M0 revision
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.workflow_run.head_repository.full_name }}
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Recover current M0 evidence artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: m0-verification
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .current-m0
+
+      - name: Recover immutable reviewed STEM-05 baseline artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17012826874
+          run-id: 49822018770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .stem05-baseline
+
+      - name: Verify baseline identity and restore the comparison input
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          cp .current-m0/* reports/
+          node --input-type=module <<'NODE'
+          import {readFileSync, mkdirSync, copyFileSync} from 'node:fs';
+          import {digest} from './qa/certification/incremental-index.mjs';
+          const source = '.stem05-baseline/phuma-certification-continuity.json';
+          const report = JSON.parse(readFileSync(source, 'utf8'));
+          const index = report.criterion_evidence_index;
+          if (report.checkout !== '5771f2b497352605dc75e086fb2f85b9bf0a124c' ||
+              !Array.isArray(index) ||
+              index.length !== 989 ||
+              digest(index) !== '3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641') {
+            throw new Error('Reviewed STEM-05 baseline identity mismatch');
+          }
+          mkdirSync('reports', {recursive: true});
+          copyFileSync(source, 'reports/phuma-certification-continuity.json');
+          console.log('STEM05_BASELINE_RECOVERED ' + JSON.stringify({
+            source_run: 49822018770,
+            source_artifact: 17012826874,
+            source_artifact_digest: 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b',
+            checkout: report.checkout,
+            index_count: index.length,
+            index_sha256: digest(index)
+          }));
+          NODE
+
+      - name: Execute native STEM-05 comparison
+        run: node scripts/phuma-pair-baseline.mjs
+
+      - name: Upload STEM-05 criterion-impact receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem05-criterion-impact
+          path: |
+            reports/phuma-certification-continuity.json
+            reports/phuma-pair-baseline.json
+          if-no-files-found: warn
