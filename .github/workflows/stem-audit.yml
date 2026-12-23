@@ -13,6 +13,7 @@ on:
       - "qa/certification/criterion-impact.mjs"
       - "qa/certification/incremental-index.mjs"
       - "qa/certification/current-continuity-cursor.mjs"
+      - "qa/certification/native-admission-segment-current.mjs"
       - "qa/certification/verified-checks.json"
       - "qa/certification/stem-adm-matrix-2026-12-16.json"
       - "scripts/phuma-pair-baseline.mjs"
