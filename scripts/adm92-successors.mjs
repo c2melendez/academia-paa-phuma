@@ -147,7 +147,11 @@ export async function publishVersions(root,input){
  const pc=percentageProjection(out.bundle,[...live,...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
  Object.assign(projection,fractionStudySources(projection.bank,projection.ui,true));
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
- writeFileSync(file('revision-docente-publica.json'),JSON.stringify(pc.bundle)+'\n');
+ const {projectFractions}=await import('../qa/certification/fractions-release.mjs');
+ const published=await projectFractions(input.contract,out.exclusive,out.records,pc.bundle,
+   [...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]);
+ write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:published.bank,EXCLUSIVE_ADMISSIONS:out.records});
+ writeFileSync(file('revision-docente-publica.json'),JSON.stringify(published.bundle)+'\n');
  writeFileSync(bank,projection.bank);
  writeFileSync(ui,projection.ui);
  const built=await import(pathToFileURL(bank).href+'?pc-final');
@@ -170,6 +174,7 @@ export async function publishVersions(root,input){
  const hashes=percentageExamFingerprints(readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','simulacro'));
  writeFileSync(file('porcentajes-simulacro-huellas.json'),JSON.stringify(hashes)+'\n');
  assert.deepEqual(JSON.parse(readFileSync(file('porcentajes-simulacro-huellas.json'))),hashes);
+ console.log('ADM_FRACTIONS_E0',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:out.records.length,exam_enabled:false,new_pass:0}));
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
 }
 
