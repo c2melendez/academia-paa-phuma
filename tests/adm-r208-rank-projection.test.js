@@ -260,3 +260,21 @@ test('R208 Pages only selects exact Study successors, rejects drift and exhausts
   assert.equal(selector.fractionStudyAvailability({...scope,area:'espanol'},history),null);
  }
 });
+
+import {reconcileFractionStudy} from '../qa/certification/fractions-r208-practice.mjs';
+test('R208 Study reconciles the exact published pair and rejects altered receipts and collisions',()=>{
+ const proof=JSON.parse(readEvidence(new URL('../qa/certification/evidence/ADM-MATEMATICAS-01-FRACCIONES-estudio-publication-e1.json',import.meta.url)));
+ const segment=readFractionSegment('MATEMATICAS-01-FRACCIONES','estudio');
+ const bank=reviewedStudy(segment);
+ const rows=projectReviewedFractions(prepareArithmeticTeacherBundle()).rows.filter(q=>q.subtopic==='Fracciones');
+ const check=(p,other=[])=>reconcileFractionStudy(segment,bank,rows,other,p);
+ const result=check(proof);
+ assert.equal(result.semantic_pass,150);
+ assert.equal(result.full_exam_enabled,false);
+ assert.ok(result.admissions.every(r=>r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'));
+ assert.throws(()=>check(proof,[bank[0]]),/overlap/);
+ for(const change of [p=>p.pages.marker='0'.repeat(40),p=>p.records.pop(),p=>p.records[7].criteria_scores='33333332',
+    p=>p.records[101].content_hash=p.records[100].content_hash,p=>p.ci.run++]) {
+   const copy=structuredClone(proof);change(copy);assert.throws(()=>check(copy),/receipt drift/);
+ }
+});
