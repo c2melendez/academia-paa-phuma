@@ -35,8 +35,6 @@ concurrency:
 
 jobs:
   build:
-    outputs:
-      publish: ${{ steps.publication_scope.outputs.publish }}
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -45,49 +43,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ env.RELEASE_SHA }}
-          fetch-depth: 0
-      - name: Determine whether this checkout requires a Pages publication
-        id: publication_scope
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          is_stem_only_path() {
-            case "$1" in
-              .github/workflows/pages-docente.yml|.github/workflows/stem-audit.yml|qa/certification/criterion-impact.mjs|qa/certification/incremental-index.mjs|qa/certification/current-continuity-cursor.mjs|qa/certification/verified-checks.json|qa/certification/stem-adm-matrix-2026-12-16.json|scripts/phuma-pair-baseline.mjs|tests/stem-adm-mechanisms.test.js) return 0 ;;
-              *) return 1 ;;
-            esac
-          }
-          publish_required() {
-            [[ $# -gt 0 ]] || return 0
-            local path
-            for path in "$@"; do is_stem_only_path "$path" || return 0; done
-            return 1
-          }
-          # Positive and negative controls; unknown/empty scope fails closed.
-          if publish_required .github/workflows/stem-audit.yml qa/certification/criterion-impact.mjs scripts/phuma-pair-baseline.mjs; then
-            echo 'STEM-only change incorrectly requires publication' >&2; exit 1
-          fi
-          if ! publish_required src/catalog.js; then
-            echo 'Product change incorrectly skips publication' >&2; exit 1
-          fi
-          if ! publish_required; then echo 'Unknown empty scope must fail closed' >&2; exit 1; fi
-          if [[ "$GITHUB_EVENT_NAME" == 'pull_request' ]]; then
-            publish=false
-          elif [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]]; then
-            publish=true
-          else
-            previous="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&event=push&status=success&per_page=20" --jq ".workflow_runs[] | select(.head_sha != \"$RELEASE_SHA\") | .head_sha" | head -n 1)"
-            if [[ -z "$previous" ]] || ! git merge-base --is-ancestor "$previous" "$RELEASE_SHA"; then
-              publish=true
-            else
-              mapfile -t changed < <(git diff --name-only "$previous" "$RELEASE_SHA")
-              if publish_required "${changed[@]}"; then publish=true; else publish=false; fi
-            fi
-          fi
-          echo "publish=$publish" >> "$GITHUB_OUTPUT"
-          printf 'PAGES_PUBLICATION_REQUIRED=%s\\n' "$publish"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -146,12 +101,12 @@ jobs:
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
           python3 scripts/audit-teacher-pages.py
       - name: Preparar artefacto Pages
-        if: github.event_name != 'pull_request' && steps.publication_scope.outputs.publish == 'true'
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && needs.build.outputs.publish == 'true'
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
