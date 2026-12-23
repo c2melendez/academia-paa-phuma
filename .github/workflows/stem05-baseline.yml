@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: stem05-paa-\${{ github.event.workflow_run.head_sha }}
+  group: stem05-paa-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: false
 
 jobs:
@@ -25,8 +25,8 @@ jobs:
       - name: Verify exact current M0 artifact metadata
         id: current-artifact
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          STEM05_PARENT_RUN_ID: \${{ github.event.workflow_run.id }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STEM05_PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           node --input-type=module <<'NODE'
           import {appendFileSync} from 'node:fs';
@@ -53,9 +53,9 @@ jobs:
       - name: Recover current M0 evidence artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: \${{ steps.current-artifact.outputs.id }}
-          run-id: \${{ github.event.workflow_run.id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          artifact-ids: ${{ steps.current-artifact.outputs.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .current-m0
 
       - name: Recover immutable reviewed STEM-05 baseline artifact
@@ -63,12 +63,12 @@ jobs:
         with:
           artifact-ids: 17012826874
           run-id: 49822018770
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .stem05-baseline
 
       - name: Verify immutable baseline artifact metadata
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node --input-type=module <<'NODE'
           const expected = 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b';
@@ -94,8 +94,8 @@ jobs:
       - name: Resolve exact checkout used by the current M0 run
         id: executed-checkout
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          STEM05_PARENT_HEAD_SHA: \${{ github.event.workflow_run.head_sha }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STEM05_PARENT_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync, appendFileSync} from 'node:fs';
@@ -124,8 +124,8 @@ jobs:
       - name: Checkout exact executed M0 checkout
         uses: actions/checkout@v4
         with:
-          repository: \${{ github.event.workflow_run.head_repository.full_name }}
-          ref: \${{ steps.executed-checkout.outputs.sha }}
+          repository: ${{ github.event.workflow_run.head_repository.full_name }}
+          ref: ${{ steps.executed-checkout.outputs.sha }}
           persist-credentials: false
 
       - name: Set up Node
@@ -171,12 +171,12 @@ jobs:
 
       - name: Write STEM-05 E1 execution manifest
         env:
-          STEM05_PARENT_RUN_ID: \${{ github.event.workflow_run.id }}
-          STEM05_PARENT_HEAD_SHA: \${{ github.event.workflow_run.head_sha }}
-          STEM05_PARENT_HEAD_BRANCH: \${{ github.event.workflow_run.head_branch }}
-          STEM05_PARENT_WORKFLOW_ID: \${{ github.event.workflow_run.workflow_id }}
-          STEM05_CURRENT_ARTIFACT_ID: \${{ steps.current-artifact.outputs.id }}
-          STEM05_CURRENT_ARTIFACT_DIGEST: \${{ steps.current-artifact.outputs.digest }}
+          STEM05_PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          STEM05_PARENT_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          STEM05_PARENT_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          STEM05_PARENT_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          STEM05_CURRENT_ARTIFACT_ID: ${{ steps.current-artifact.outputs.id }}
+          STEM05_CURRENT_ARTIFACT_DIGEST: ${{ steps.current-artifact.outputs.digest }}
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync, writeFileSync} from 'node:fs';
