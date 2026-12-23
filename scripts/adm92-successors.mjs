@@ -148,10 +148,14 @@ export async function publishVersions(root,input){
  const pc=percentageProjection(out.bundle,[...live,...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
  Object.assign(projection,fractionStudySources(projection.bank,projection.ui,true));
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
- const {projectFractions}=await import('../qa/certification/fractions-release.mjs');
+ const {projectFractions,fractionAdmissions}=await import('../qa/certification/fractions-release.mjs');
  const published=await projectFractions(input.contract,out.exclusive,out.records,pc.bundle,
    [...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]);
- write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:published.bank,EXCLUSIVE_ADMISSIONS:out.records});
+ const additions=fractionAdmissions(published.bank.filter(q=>q.subtopic==='Fracciones'),published.bundle.rows);
+ const records=[...out.records,...additions];
+ await assert.rejects(()=>prepareContractualPlan(published.bank,input.contract,records,
+  {excluded:[...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]}),/Déficit/);
+ write('contractualPublished',{CONTRACT:input.contract,EXCLUSIVE_BANK:published.bank,EXCLUSIVE_ADMISSIONS:records});
  writeFileSync(file('revision-docente-publica.json'),JSON.stringify(published.bundle)+'\n');
  writeFileSync(bank,projection.bank);
  writeFileSync(ui,projection.ui);
@@ -176,7 +180,7 @@ export async function publishVersions(root,input){
   writeFileSync(out,JSON.stringify(hashes)+'\n');
   assert.deepEqual(JSON.parse(readFileSync(out)),hashes);
  }
- console.log('ADM_FRACTIONS_E0',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:out.records.length,exam_enabled:false,new_pass:0}));
+ console.log('ADM_FRACTIONS_E1',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:records.length,exam_enabled:false,fractions_admitted:additions.length}));
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
 }
 
