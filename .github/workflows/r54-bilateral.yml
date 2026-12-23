@@ -17,9 +17,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: e835d0a04f4a4a407a71b558f80180f7844544cf
+          ref: 017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0
           path: play-reference
           persist-credentials: false
+      - name: Run focused STEM-03 identity positive and negative tests
+        run: node --test tests/r53-bilateral-screen.test.js
       - uses: oven-sh/setup-bun@v2
       - name: Reproduce Play index at pinned commit
         working-directory: play-reference
@@ -29,7 +31,7 @@ jobs:
       - name: Compare simulator active and candidate scopes
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="e835d0a04f4a4a407a71b558f80180f7844544cf"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
+          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.semantic_pass!==0)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
       - name: Screen independent candidates before activation
         run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
       - name: Reconcile current Play SHA and adjudicate R128 G without transferring keys
