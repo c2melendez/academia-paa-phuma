@@ -53,7 +53,11 @@ export function bilateralOperations(play,sim,expectedPlayCheckout){
  return {authority:'PREVENTIVE_SCREEN_ONLY_NO_PASS',play_checkout:source.play_checkout,play_items:source.play_items,play_decisions:source.play_decisions,
   records:sim.filter(q=>q.candidateOnly).map(q=>({id:q.id,exact_task_matches:source.exact.filter(x=>x.sim_id===q.id),
     structural_task_matches:source.structural.filter(x=>x.sim_id===q.id),expression_signals:source.signalDetails.filter(x=>x.sim_id===q.id),
-    semantic_status:'REVIEW'})),semantic_pass:0,activation_authorized:false};
+    material_duplicate_pairs:source.material_duplicate_pairs.filter(x=>x.sim_id===q.id),
+    shared_prompt_pairs:source.shared_prompt_pairs.filter(x=>x.sim_id===q.id),
+    shared_visual_pairs:source.shared_visual_pairs.filter(x=>x.sim_id===q.id),
+    g_candidates:source.g_candidates.filter(x=>x.sim_id===q.id),semantic_status:'REVIEW'})),
+  identity_index_complete:source.identity_index_complete,semantic_pass:0,activation_authorized:false};
 }
 // Reuse the historical R71 receipt only with its exact format/identity. These
 // lexical signals are historical, not a current Play-wide comparison.
