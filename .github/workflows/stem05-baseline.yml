@@ -134,7 +134,7 @@ jobs:
             throw new Error('Reviewed STEM-05 baseline identity mismatch');
           }
           mkdirSync('reports', {recursive: true});
-          copyFileSync(source, 'reports/phuma-certification-continuity.json');
+          copyFileSync(source, 'reports/stem05-reviewed-baseline.json');
           console.log('STEM05_BASELINE_RECOVERED ' + JSON.stringify({
             source_run: 49822018770,
             source_artifact: 17012826874,
@@ -211,5 +211,6 @@ jobs:
           path: |
             reports/phuma-certification-continuity.json
             reports/phuma-pair-baseline.json
+            reports/stem05-reviewed-baseline.json
             reports/stem05-execution-manifest.json
           if-no-files-found: warn
