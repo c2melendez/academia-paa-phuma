@@ -12,7 +12,7 @@ import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,planAgainstReviewedIndex} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
-import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
+import {buildPaaStimulusIndexes} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
@@ -77,16 +77,12 @@ const previous=existsSync(previousPath)?JSON.parse(readFileSync(previousPath,'ut
 continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous,{dependencies:snapshot.dependencies});
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
-const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
-const gameStimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-game-bank-v1',items:GAME_BANK.map(q=>({...q,mode:q.game}))});
-writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify({
- schema:1,authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
- checkout:report.checkout,identity_revision:stimulusIndex.identity_revision,
- question_bank:stimulusIndex,game_bank:gameStimulusIndex,new_pass:0,
- limitations:'Per-version and per-checkout IDs/fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'
-},null,2)+'\n');
-continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
-continuity.game_stimulus_index_summary={authority:gameStimulusIndex.authority,records:gameStimulusIndex.records.length,distinct_stimuli:gameStimulusIndex.distinct_stimuli,duplicate_groups:gameStimulusIndex.duplicate_groups.length,new_pass:0};
+const paaStimulusIndexes=buildPaaStimulusIndexes({checkout:report.checkout,questionBank:BANK,gameBank:GAME_BANK});
+writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify(paaStimulusIndexes,null,2)+'\\n');
+continuity.stimulus_index_summary={authority:paaStimulusIndexes.question_bank.authority,records:paaStimulusIndexes.question_bank.records.length,
+ distinct_stimuli:paaStimulusIndexes.question_bank.distinct_stimuli,duplicate_groups:paaStimulusIndexes.question_bank.duplicate_groups.length,new_pass:0};
+continuity.game_stimulus_index_summary={authority:paaStimulusIndexes.game_bank.authority,records:paaStimulusIndexes.game_bank.records.length,
+ distinct_stimuli:paaStimulusIndexes.game_bank.distinct_stimuli,duplicate_groups:paaStimulusIndexes.game_bank.duplicate_groups.length,new_pass:0};
 // Resume the shared attempt from M0 17096566059. Local observations may
 // extend a common history but cannot drop a claim or invent a new attempt.
 const matrix=JSON.parse(readFileSync(new URL('../qa/certification/stem-adm-matrix-2026-12-16.json',import.meta.url)));
