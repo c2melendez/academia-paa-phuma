@@ -97,7 +97,7 @@ const sourceDossiers={"adm-estudio-proporciones-basico-pago-entrega":"15201d6426
 const cohortHash=rows=>digest(rows.map(q=>({id:q.id,content_hash:digest(q)})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
 const gitBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 const exactMap=rows=>{assert.ok(Array.isArray(rows));const m=new Map(rows.map(q=>[q.id,q]));assert.equal(m.size,rows.length,'duplicate Study identity');return m;};
-export function reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank},{proof=JSON.parse(defaultRead(proportionsStudyE1Path)),read=defaultRead}={}){
+export function reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank},{proof=JSON.parse(defaultRead(proportionsStudyE1Path)),read=defaultRead,allowRevalidationPending=false}={}){
  const p=proof,a=readNativeAdmissionSegment(studyScope,'estudio',read);
  assert.deepEqual([p.schema,p.authority,p.repository,p.scope,p.bank_role,p.criteria_revision,p.checkout,p.full_exam_enabled,p.new_pass],[1,'E1_NATIVE_PROPORTIONS_STUDY_GITHUB_PAGES','c2melendez/academia-paa-phuma',studyScope,'estudio','7.11',proofCheckout,false,0],'Study E1 authority');
  assert.deepEqual(p.ci,{"checkout":"59dac1457195db86e67a7f9543b1bd8bd2e8f431","event":"push","conclusion":"success","run":49632765918,"validate_job":152858080091,"browser_job":152858080150,"bilateral_run":49632766591},'Study E1 push provenance');
@@ -130,9 +130,14 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   : audit;
  const r3=['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930','d1059108679164f8021b4bc0e3da43aa35832a88'].includes(gitBlob(originalAudit))&&
   gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
+ let workflowChanged=false,workflowActual=null;
  for(const [path,expected] of Object.entries(nativeStudyPins)){
   if(r3&&(path===r3Audit||path===r3Pages))continue;
   const actual=gitBlob(read(path));
+  if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
+     actual!=='0a867592dd0756d1a4fd4c3690f342a59392198a'&&actual!==expected&&allowRevalidationPending){
+   workflowChanged=true;workflowActual=actual;continue;
+  }
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
      actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
@@ -189,7 +194,21 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   const group=rows.filter(q=>q.level===level);assert.equal(group.length,50);assert.equal(group.filter(q=>q.origin==='HISTORICAL_RETAINED').length,49);
  }
  assert.equal(replaced.size,3);assert.equal(admissions.length,3);
- return {schema:1,authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',repository:p.repository,scope:studyScope,checkout:p.checkout,inventory:150,semantic_pass:150,retained:147,successor_semantic_pass:3,retired_from_study_only:[...replaced].sort(),records:rows,admissions,publication:p.pages,exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
+ const retired=[...replaced].sort();
+ if(workflowChanged){
+  const pendingIds=new Set(admissions.map(r=>r.id));
+  const pendingRecords=admissions.map(r=>({...r,semantic_status:'REVIEW',publication:null,
+   revalidation_pending:['H'],revalidation_reason:'pages-docente.yml changed; require a new exact CI/Pages receipt and browser verification'}));
+  return {schema:1,authority:'REVALIDATION_PENDING',repository:p.repository,scope:studyScope,checkout:p.checkout,
+   inventory:150,historical_semantic_pass:150,semantic_pass:147,retained:147,successor_semantic_pass:0,
+   revalidation_pending:3,pending_ids:[...pendingIds].sort(),pending_records,
+   retired_from_study_only:retired,records:rows.filter(r=>!pendingIds.has(r.id)),admissions:[],
+   publication:null,historical_publication:p.pages,
+   impacted_dependencies:[{path:'.github/workflows/pages-docente.yml',expected:nativeStudyPins['.github/workflows/pages-docente.yml'],actual:workflowActual}],
+   reason:'The previous Pages receipt remains historical; successor admission is pending revalidation on the changed workflow.',
+   exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
+ }
+ return {schema:1,authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',repository:p.repository,scope:studyScope,checkout:p.checkout,inventory:150,semantic_pass:150,retained:147,successor_semantic_pass:3,retired_from_study_only:retired,records:rows,admissions,publication:p.pages,exclusive_union_verified:false,full_exam_enabled:false,new_pass:0};
 }
 
 // A successor can share an ID with an adjudicated original. Only the exact
