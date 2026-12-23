@@ -25,7 +25,7 @@ function identityRecord(q){
  return {id:q.id,state:q.candidateOnly?'CANDIDATE':'ACTIVE',scope:scopeKey(q),level:q.level,level_key:levelKey(q.level),
   family:familyKey(q),prompt_sha256:sha(canonicalPrompt(fullPrompt(q))),visual_present:visualPresent,
   visual_sha256:sha(JSON.stringify(q.visual??null)),stimulus_sha256:sha(stimulusKey(q)),
-  structural_sha256:sha(String(structuralSignal(q)??'')),expression_signals:expressionSignals(q.prompt)};
+  structural_sha256:sha(String(structuralSignal({...q,familyId:familyKey(q)})??'')),expression_signals:expressionSignals(q.prompt)};
 }
 const pairMapAdd=(map,p,s,decision)=>{
  const key=p.id+'|'+s.id;
@@ -49,7 +49,7 @@ export function compare(play,sim){
   if(repaired.length!==51||new Set(repaired.map(r=>r.id)).size!==51||play.records.some(r=>!hex(r.content_sha256)||!Array.isArray(r.expression_signals)||r.expression_signals.some(e=>!hex(e.exact)||!hex(e.structure))))throw Error('invalid active revision evidence');
   const hashes=new Map();for(const r of play.records){if(hashes.has(r.id)&&hashes.get(r.id)!==r.content_sha256)throw Error('inconsistent active hash');hashes.set(r.id,r.content_sha256);}
  }
- const identity_index_complete=play.identity_revision==='d85040b9f7b0b3e0d4e9e1c1a4a7f7d8b0c2a8d1'&&play.records.every(r=>
+ const identity_index_complete=play.identity_revision==='d85040f0457a6411b3e1e9e44b42ed78d11ad4b6'&&play.records.every(r=>
   text(r.scope)&&text(r.level_key)&&(r.family===null||text(r.family))&&typeof r.visual_present==='boolean'&&
   hex(r.visual_sha256)&&hex(r.stimulus_sha256)&&hex(r.structural_sha256)&&hex(r.prompt_sha256));
  if(play.identity_revision&&!identity_index_complete)throw Error('incomplete Play stimulus/visual identity index');
