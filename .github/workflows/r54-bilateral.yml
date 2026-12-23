@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: c2melendez/desafio-gramatical
-          ref: 017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0
+          ref: 772ef12cef052231399c519bc114c05eb6ce4553
           path: play-reference
           persist-credentials: false
       - name: Run focused STEM-03 identity positive and negative tests
@@ -36,7 +36,7 @@ jobs:
       - name: Compare simulator active and candidate scopes
         run: |
           node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
-          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="017244307a0fbc6fd1bc8c9c1cff57eb3c20fbf0"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
+          node -e 'const r=require("./r54-result.json"); if(r.play_checkout!=="772ef12cef052231399c519bc114c05eb6ce4553"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({...r,exact:r.exact.length,structural:r.structural.length,expressionExact:r.expressionExact.length,expressionStructural:r.expressionStructural.length}))'
       - name: Preserve exact bilateral STEM-03 identity evidence
         uses: actions/upload-artifact@v4
         with:
