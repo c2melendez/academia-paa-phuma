@@ -202,7 +202,7 @@ test('STEM-05 PAA: dependency snapshot fingerprints the existing native graph wi
  assert.equal(snapshot.policy_mode,'BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC');
  for(const path of ['qa/certification/criterion-impact.mjs','qa/certification/adjudication-current.mjs',
   'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
-  'data/questionBank.js','tests/operationsR1-oracle.mjs'])
+  'data/questionBank.js','tests/operationsR1-oracle.mjs','.github/workflows/stem-audit.yml'])
   assert.ok(snapshot.paths.includes(path),path);
  assert.ok(Object.values(snapshot.hashes).every(value=>/^[a-f0-9]{64}$/.test(value)));
  const policy=criterionDependencyPolicy(snapshot);
