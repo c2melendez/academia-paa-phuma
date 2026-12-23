@@ -159,7 +159,7 @@ jobs:
               publication_authorized: impact.publication_authorized ?? false
             }
           };
-          writeFileSync('reports/stem05-execution-manifest.json', JSON.stringify(manifest, null, 2) + '\\n');
+          writeFileSync('reports/stem05-execution-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
           console.log('STEM05_E1_EXECUTION ' + JSON.stringify(manifest));
           NODE
 
@@ -171,4 +171,5 @@ jobs:
           path: |
             reports/phuma-certification-continuity.json
             reports/phuma-pair-baseline.json
+            reports/stem05-execution-manifest.json
           if-no-files-found: warn
