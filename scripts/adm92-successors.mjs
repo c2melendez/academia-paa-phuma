@@ -166,7 +166,7 @@ export async function publishVersions(root,input){
  const pc=percentageProjection(out.bundle,[...live,...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
  write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
- writeFileSync(file('revision-docente-publica.json'),JSON.stringify(pc.bundle)+'\\n');
+ writeFileSync(file('revision-docente-publica.json'),JSON.stringify(pc.bundle)+'\n');
  let markerChanges={priorMain:marker.main,main:marker.main,
   fractionsStudyCandidates:digest(live),percentagesStudyCandidates:digest(pc.live),
   study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0};
