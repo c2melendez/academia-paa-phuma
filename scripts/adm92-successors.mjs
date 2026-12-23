@@ -165,5 +165,26 @@ export async function publishVersions(root,input){
  }
  assert.equal(permitted.size,0);
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live),percentagesStudy:digest(pc.live)}));
+ // The public receipt carries only the 24 reserved content fingerprints.
+ // Never serialize private items, their answers or a simulated admission.
+ const hashes=percentageExamFingerprints(readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','simulacro'));
+ writeFileSync(file('porcentajes-simulacro-huellas.json'),JSON.stringify(hashes)+'\n');
+ assert.deepEqual(JSON.parse(readFileSync(file('porcentajes-simulacro-huellas.json'))),hashes);
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
+}
+
+export function percentageExamFingerprints(segment){
+ assert.equal(segment.scope,'MATEMATICAS-01-PORCENTAJES');
+ assert.equal(segment.activation,false);
+ assert.equal(segment.full_exam_enabled,false);
+ assert.equal(segment.new_pass,0);
+ const hashes=segment.records.map(r=>{
+  assert.equal(r.bank_role,'simulacro');
+  assert.equal(r.semantic_status,'REVIEW');
+  assert.match(r.reviewed_content_hash,/^[a-f0-9]{64}$/);
+  return r.reviewed_content_hash;
+ });
+ assert.equal(hashes.length,24);
+ assert.equal(new Set(hashes).size,24);
+ return hashes.sort();
 }
