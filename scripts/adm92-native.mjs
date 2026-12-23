@@ -653,7 +653,7 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
 
 assert.equal(unique(formEvidence).size,174);
 assert.equal(retained.length+pendingStudy.size,150);
-console.log('ADM92_RETAIN_NATIVE Proporciones',retained.length,proportionsIndex(bank),'new_pass=0');
+console.log('ADM92_RETAIN_NATIVE Proporciones',retained.length,proportionsIndex([...study,...exclusiveBank.filter(q=>q.subtopic==='Proporciones')]),'new_pass=0');
 assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
 console.log('ADM92_H_CHOICE_ONLY',bank.length,'production=NO_APLICA physical=PENDING new_pass=0');
 console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=TECHNICAL new_pass=0');
