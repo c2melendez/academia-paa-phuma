@@ -7,6 +7,7 @@ on:
       - 'scripts/publish-proportions-exam.mjs'
       - 'qa/certification/adm92*'
       - 'src/**'
+      - '.github/workflows/pages-docente.yml'
 permissions:
   contents: read
   actions: read
