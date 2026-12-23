@@ -43,9 +43,19 @@ const unique=rows=>{
 };
 const activeStudy=study.filter(q=>pr.records.some(r=>r.id===q.id));
 const pendingStudy=unique(pr.pending_records??[]);
+const activeStudyIds=new Set(activeStudy.map(q=>q.id));
+// The reconciliation result is intentionally a summary index. Restore the
+// full native dossiers from their authoritative sources before checking A-H:
+// retained IDs from the historical publication, successors from native
+// admissions. Never treat a summary row as a dossier or copy a PASS.
+const studyDossiers=unique([
+ ...historical.records.filter(r=>activeStudyIds.has(r.id)),
+ ...(pr.admissions??[]).filter(r=>activeStudyIds.has(r.id))
+]);
+assert.equal(studyDossiers.size,activeStudy.length,'Study dossier inventory mismatch');
 const groups=[
  [operations,unique([...old.records,...op.admissions])],
- [activeStudy,unique(pr.records)],
+ [activeStudy,studyDossiers],
  [exclusiveBank,unique(admissions)]
 ];
 const evidence=[];
