@@ -191,7 +191,7 @@ for(const r of plan.records){
 }
 const browser=JSON.parse(readFileSync(0,'utf8'));
 const observed=Object.keys(browser.views).sort();
-assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
+assert(digest(observed)===digest(bank.map(q=>q.id).sort()),'Native/browser inventory mismatch');
 console.log('ADM92_NATIVE_PAA',{historical:evidence.length,inventory:bank.length,H:plan.stale_ids.length,revalidation_pending:pendingStudy.size,new_pass:0});
 // Teacher variants were already pinned by reconcile(). Recheck their visible
 // content, separately from the live evidence above. No key or per-ID report leaves CI.
