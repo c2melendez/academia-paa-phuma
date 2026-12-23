@@ -25,3 +25,15 @@ test('PC: reserved identities only, no public answers or activation',()=>{
  const reg=['MATEMATICAS-01-FRACCIONES',scope].flatMap(scope=>['estudio',role].map(role=>({scope,role})));
  assert.equal(observeNativeSegments(reg).distinct_ids,348);
 });
+
+import {percentageExamFingerprints} from '../scripts/adm92-successors.mjs';
+test('Pages PC exposes only unique reviewed hashes and rejects drift',()=>{
+ const a=readNativeAdmissionSegment(scope,role);
+ const expected=a.records.map(r=>r.reviewed_content_hash).sort();
+ a.records[0].prompt='private sentinel';
+ a.records[0].correct=2;
+ assert.deepEqual(percentageExamFingerprints(a),expected);
+ for(const mutate of [x=>x.activation=true,x=>x.records.pop(),x=>x.records[0].reviewed_content_hash=x.records[1].reviewed_content_hash,x=>x.records[0].reviewed_content_hash='invalid',x=>x.records[0].bank_role='estudio']){
+  const copy=structuredClone(a);mutate(copy);assert.throws(()=>percentageExamFingerprints(copy));
+ }
+});
