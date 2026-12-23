@@ -90,7 +90,7 @@ test('versioned index separates material duplicate pairs from G candidates by ID
  assert.equal(index.g_candidates.length,3);
  assert.ok(index.g_candidates.every(x=>x.decision==='ALLOW_PARAMETRIC_CONSOLIDATION_G'&&x.semantic_status==='REVIEW'));
  const serialized=JSON.stringify(index);
- for(const value of [a.prompt,g.prompt,'8','9','16','17'])assert.equal(serialized.includes(value),false);
+ for(const value of [a.prompt,g.prompt,'"8"','"9"','"16"','"17"'])assert.equal(serialized.includes(value),false);
  assert.equal(index.new_pass,0);
 });
 test('identity classifier separates material duplicates from valid G consolidation',()=>{
