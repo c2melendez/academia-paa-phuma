@@ -10,6 +10,24 @@ on:
     paths:
       - ".github/scripts/**"
       - ".github/workflows/stem-audit.yml"
+      - "qa/certification/criterion-impact.mjs"
+      - "qa/certification/incremental-index.mjs"
+      - "qa/certification/current-continuity-cursor.mjs"
+      - "qa/certification/verified-checks.json"
+      - "qa/certification/stem-adm-matrix-2026-12-16.json"
+      - "scripts/phuma-pair-baseline.mjs"
+      - "tests/stem-adm-mechanisms.test.js"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stem-audit.yml"
+      - "qa/certification/criterion-impact.mjs"
+      - "qa/certification/incremental-index.mjs"
+      - "qa/certification/current-continuity-cursor.mjs"
+      - "qa/certification/verified-checks.json"
+      - "qa/certification/stem-adm-matrix-2026-12-16.json"
+      - "scripts/phuma-pair-baseline.mjs"
+      - "tests/stem-adm-mechanisms.test.js"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
@@ -64,3 +82,78 @@ jobs:
           AUDIT_UNTIL: ${{ inputs.until }}
           AUDIT_POST: ${{ (github.event_name == 'schedule' || inputs.post) && '1' || '0' }}
         run: python3 .github/scripts/stem_audit.py
+
+  stem05:
+    if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable reviewed STEM-05 criterion baseline
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17012826874
+          run-id: 49822018770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .stem05-baseline
+      - name: Verify and stage the immutable criterion baseline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync, copyFileSync, mkdirSync} from 'node:fs';
+          import {digest} from './qa/certification/incremental-index.mjs';
+          const expectedArchive = 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b';
+          const response = await fetch('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/actions/artifacts/17012826874', {
+            headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, 'X-GitHub-Api-Version': '2022-11-28'}
+          });
+          if (!response.ok) throw new Error('STEM-05 baseline artifact metadata request failed: ' + response.status);
+          const artifact = await response.json();
+          if (artifact.id !== 17012826874 || artifact.expired || artifact.workflow_run?.id !== 49822018770 || artifact.digest !== expectedArchive)
+            throw new Error('STEM-05 baseline artifact identity mismatch');
+          const source = '.stem05-baseline/m0-verification/phuma-certification-continuity.json';
+          const report = JSON.parse(readFileSync(source, 'utf8'));
+          const index = report.criterion_evidence_index;
+          if (report.checkout !== '5771f2b497352605dc75e086fb2f85b9bf0a124c' || !Array.isArray(index) || index.length !== 989 ||
+              digest(index) !== '3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641')
+            throw new Error('STEM-05 reviewed criterion baseline identity mismatch');
+          mkdirSync('reports', {recursive: true});
+          copyFileSync(source, 'reports/stem05-reviewed-baseline.json');
+          console.log('STEM05_REVIEWED_BASELINE ' + JSON.stringify({run_id:49822018770,artifact_id:17012826874,artifact_digest:expectedArchive,checkout:report.checkout,index_count:index.length,index_sha256:digest(index)}));
+          NODE
+      - name: Run the existing PHUMA Pair index and 7.11 planner
+        run: node scripts/phuma-pair-baseline.mjs
+      - name: Write the STEM-05 E1 execution manifest
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync, writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const report = JSON.parse(readFileSync('reports/phuma-certification-continuity.json', 'utf8'));
+          const impact = report.criterion_impact_baseline ?? {};
+          const evidence = report.criterion_evidence_summary ?? {};
+          const manifest = {
+            schema:'STEM05_E1_EXECUTION_V1', repository:process.env.GITHUB_REPOSITORY,
+            workflow:'Auditoría STEM horaria', run_id:Number(process.env.GITHUB_RUN_ID),
+            run_number:Number(process.env.GITHUB_RUN_NUMBER), job:'stem05',
+            checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            command:'node scripts/phuma-pair-baseline.mjs', exit_code:0,
+            baseline:{run_id:49822018770,artifact_id:17012826874,artifact_digest:'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b',checkout:'5771f2b497352605dc75e086fb2f85b9bf0a124c',index_count:989,index_sha256:'3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641'},
+            result:{status:impact.status??'MISSING',inventory:evidence.inventory??null,source_bound_criteria:evidence.source_bound??0,source_missing_criteria:evidence.source_unbound??null,dependency_policy_complete:evidence.dependency_policy_complete??false,new_pass:impact.new_pass??0,reuse_authorized:impact.reuse_authorized??false,publication_authorized:impact.publication_authorized??false}
+          };
+          writeFileSync('reports/stem05-execution-manifest.json',JSON.stringify(manifest,null,2)+'\\n');
+          console.log('STEM05_E1_EXECUTION '+JSON.stringify(manifest));
+          NODE
+      - name: Preserve the native STEM-05 execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem05-criterion-impact
+          path: reports/*.json
+          if-no-files-found: error
+          retention-days: 30
