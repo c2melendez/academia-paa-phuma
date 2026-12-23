@@ -1,0 +1,698 @@
+[
+ {
+  "id": "adm-simulacro-fracciones-basico-mosaico",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-01",
+  "familyId": "mosaico",
+  "prompt": "Un mosaico tiene 36 piezas iguales. Si 15 son verdes, ¿qué fracción irreducible representan las verdes?",
+  "options": [
+   "7/12",
+   "5/7",
+   "5/12",
+   "1/12"
+  ],
+  "correct": 2,
+  "explanation": "Divide 15 y 36 entre 3 para obtener 5/12.",
+  "wrongExplanation": "Divide 15 y 36 entre 3 para obtener 5/12.",
+  "optionExplanations": {
+   "0": "Contaste las piezas de otros colores.",
+   "1": "Usaste las piezas no verdes como denominador.",
+   "2": "Divide 15 y 36 entre 3 para obtener 5/12.",
+   "3": "Dividiste el numerador por 15 y el denominador por 3."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-cintas",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-02",
+  "familyId": "cintas",
+  "prompt": "Dos cintas iguales se cortan a 7/12 y 5/12 de su longitud. ¿Qué fracción de la longitud original mide la más larga?",
+  "options": [
+   "7/12",
+   "5/12",
+   "1/6",
+   "1"
+  ],
+  "correct": 0,
+  "explanation": "Entre partes del mismo tamaño, siete superan a cinco.",
+  "wrongExplanation": "Entre partes del mismo tamaño, siete superan a cinco.",
+  "optionExplanations": {
+   "0": "Entre partes del mismo tamaño, siete superan a cinco.",
+   "1": "Elegiste la más corta.",
+   "2": "Calculaste la diferencia.",
+   "3": "Sumaste las dos longitudes."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-planos",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-03",
+  "familyId": "planos",
+  "prompt": "Un archivo contiene 63 planos. Se digitalizan 4/7 del total. ¿Cuántos se digitalizan?",
+  "options": [
+   "27",
+   "9",
+   "54",
+   "36"
+  ],
+  "correct": 3,
+  "explanation": "Cada séptimo contiene 9 planos. Cuatro séptimos contienen 36.",
+  "wrongExplanation": "Cada séptimo contiene 9 planos. Cuatro séptimos contienen 36.",
+  "optionExplanations": {
+   "0": "Contaste los pendientes.",
+   "1": "Calculaste un solo séptimo.",
+   "2": "Restaste un solo séptimo al total y contaste seis séptimos en vez de cuatro.",
+   "3": "Cada séptimo contiene 9 planos. Cuatro séptimos contienen 36."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-tinta",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-04",
+  "familyId": "tinta",
+  "prompt": "Se reúnen 5/16 L y 7/16 L de tinta. ¿Cuántos litros hay en total?",
+  "options": [
+   "3/8",
+   "3/4",
+   "1/8",
+   "7/8"
+  ],
+  "correct": 1,
+  "explanation": "Son 12 dieciseisavos. Al dividir ambos términos entre 4 se obtiene 3/4.",
+  "wrongExplanation": "Son 12 dieciseisavos. Al dividir ambos términos entre 4 se obtiene 3/4.",
+  "optionExplanations": {
+   "0": "Sumaste también los denominadores.",
+   "1": "Son 12 dieciseisavos. Al dividir ambos términos entre 4 se obtiene 3/4.",
+   "2": "Restaste las medidas.",
+   "3": "Duplicaste la segunda medida y obtuviste 14/16 en vez de sumar los dos aportes."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-rollo",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-05",
+  "familyId": "rollo",
+  "prompt": "Se gasta 3/11 de un rollo de papel. ¿Qué fracción del rollo queda?",
+  "options": [
+   "3/11",
+   "3/8",
+   "10/11",
+   "8/11"
+  ],
+  "correct": 3,
+  "explanation": "De 11 partes se consumen 3 y quedan 8.",
+  "wrongExplanation": "De 11 partes se consumen 3 y quedan 8.",
+  "optionExplanations": {
+   "0": "Elegiste la parte gastada.",
+   "1": "Comparaste lo gastado con lo restante.",
+   "2": "Quitaste solo una de las once partes, aunque se gastaron tres.",
+   "3": "De 11 partes se consumen 3 y quedan 8."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-arcilla",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-06",
+  "familyId": "arcilla",
+  "prompt": "Se usa la mitad de 8/13 kg de arcilla. ¿Cuántos kilogramos se usan?",
+  "options": [
+   "8/13",
+   "3/26",
+   "4/13",
+   "1/2"
+  ],
+  "correct": 2,
+  "explanation": "Tomar la mitad divide el numerador 8 entre 2 y conserva los treceavos.",
+  "wrongExplanation": "Tomar la mitad divide el numerador 8 entre 2 y conserva los treceavos.",
+  "optionExplanations": {
+   "0": "Conservaste toda la masa.",
+   "1": "Restaste medio kilogramo a 8/13 kg en vez de multiplicar la masa por un medio.",
+   "2": "Tomar la mitad divide el numerador 8 entre 2 y conserva los treceavos.",
+   "3": "Diste el factor en vez de la masa."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-ventanas",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-01",
+  "familyId": "ventanas",
+  "prompt": "Una fachada tiene 45 ventanas. Hay 2/5 abiertas. ¿Qué numerador completa la igualdad 2/5 = ?/45?",
+  "options": [
+   "9",
+   "18",
+   "27",
+   "42"
+  ],
+  "correct": 1,
+  "explanation": "El denominador se multiplica por 9 y el numerador también. El resultado es 18.",
+  "wrongExplanation": "El denominador se multiplica por 9 y el numerador también. El resultado es 18.",
+  "optionExplanations": {
+   "0": "Elegiste el factor de escala.",
+   "1": "El denominador se multiplica por 9 y el numerador también. El resultado es 18.",
+   "2": "Contaste las cerradas.",
+   "3": "Sumaste 40 a ambos términos."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-basico-hilo",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-04",
+  "familyId": "hilo",
+  "prompt": "De 13/18 m de hilo se cortan 5/18 m. ¿Cuántos metros quedan?",
+  "options": [
+   "4/9",
+   "1",
+   "2/9",
+   "5/18"
+  ],
+  "correct": 0,
+  "explanation": "Restar 5 de 13 deja 8 dieciochoavos, equivalentes a 4/9.",
+  "wrongExplanation": "Restar 5 de 13 deja 8 dieciochoavos, equivalentes a 4/9.",
+  "optionExplanations": {
+   "0": "Restar 5 de 13 deja 8 dieciochoavos, equivalentes a 4/9.",
+   "1": "Sumaste los tramos.",
+   "2": "Duplicaste el denominador de la diferencia.",
+   "3": "Contaste solo lo cortado."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-asientos",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-01",
+  "familyId": "asientos",
+  "prompt": "En una sala de 72 plazas quedan 18 vacías. ¿Qué fracción irreducible está ocupada?",
+  "options": [
+   "1/4",
+   "3/4",
+   "1/3",
+   "2/3"
+  ],
+  "correct": 1,
+  "explanation": "Hay 54 plazas ocupadas. La razón 54/72 se reduce a 3/4.",
+  "wrongExplanation": "Hay 54 plazas ocupadas. La razón 54/72 se reduce a 3/4.",
+  "optionExplanations": {
+   "0": "Elegiste la parte vacía.",
+   "1": "Hay 54 plazas ocupadas. La razón 54/72 se reduce a 3/4.",
+   "2": "Comparaste vacías con ocupadas.",
+   "3": "Restaste la razón entre vacías y ocupadas de la unidad."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-depositos",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-02",
+  "familyId": "depositos",
+  "prompt": "Dos depósitos iguales contienen 7/9 y 5/6 de su capacidad. ¿Qué fracción de la capacidad separa sus niveles?",
+  "options": [
+   "2/15",
+   "1/9",
+   "1/6",
+   "1/18"
+  ],
+  "correct": 3,
+  "explanation": "En dieciochoavos, 15 menos 14 deja una parte.",
+  "wrongExplanation": "En dieciochoavos, 15 menos 14 deja una parte.",
+  "optionExplanations": {
+   "0": "Restaste los numeradores y sumaste los denominadores.",
+   "1": "Duplicaste la diferencia.",
+   "2": "Elegiste lo que falta al más lleno.",
+   "3": "En dieciochoavos, 15 menos 14 deja una parte."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-libros",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-03",
+  "familyId": "libros",
+  "prompt": "En un estante se prestan 3/5 de 55 libros y en otro 4/9 de 54. ¿Cuántos libros más se prestan en el primero?",
+  "options": [
+   "57",
+   "6",
+   "9",
+   "33"
+  ],
+  "correct": 2,
+  "explanation": "Se prestan 33 y 24 libros. La diferencia es 9.",
+  "wrongExplanation": "Se prestan 33 y 24 libros. La diferencia es 9.",
+  "optionExplanations": {
+   "0": "Sumaste ambos préstamos.",
+   "1": "Diste un noveno de los libros del segundo estante.",
+   "2": "Se prestan 33 y 24 libros. La diferencia es 9.",
+   "3": "Diste el primer préstamo."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-cafe",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-04",
+  "familyId": "cafe",
+  "prompt": "Se mezclan 3/5 kg de café con 1/4 kg de otro grano. ¿Cuántos kilogramos se obtienen?",
+  "options": [
+   "17/20",
+   "7/20",
+   "4/9",
+   "13/20"
+  ],
+  "correct": 0,
+  "explanation": "Expresa las masas como 12/20 y 5/20 y suma los numeradores.",
+  "wrongExplanation": "Expresa las masas como 12/20 y 5/20 y suma los numeradores.",
+  "optionExplanations": {
+   "0": "Expresa las masas como 12/20 y 5/20 y suma los numeradores.",
+   "1": "Restaste los aportes.",
+   "2": "Sumaste ambos términos por separado.",
+   "3": "Convertiste 3/5 a veinteavos pero sumaste el otro numerador sin convertirlo."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-semillas",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-05",
+  "familyId": "semillas",
+  "prompt": "Se planta 1/5 de 90 semillas y luego 1/3 de las que quedan. ¿Cuántas quedan sin plantar?",
+  "options": [
+   "42",
+   "60",
+   "48",
+   "72"
+  ],
+  "correct": 2,
+  "explanation": "Tras plantar 18 quedan 72. De ellas se plantan 24 y quedan 48.",
+  "wrongExplanation": "Tras plantar 18 quedan 72. De ellas se plantan 24 y quedan 48.",
+  "optionExplanations": {
+   "0": "Calculaste las dos partes sobre 90.",
+   "1": "Omitiste la primera siembra.",
+   "2": "Tras plantar 18 quedan 72. De ellas se plantan 24 y quedan 48.",
+   "3": "Omitiste la segunda siembra."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-porciones",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-04",
+  "familyId": "porciones",
+  "prompt": "Se envasan 7/8 L en porciones de 1/16 L. ¿Cuántas porciones completas salen?",
+  "options": [
+   "14",
+   "7",
+   "16",
+   "2"
+  ],
+  "correct": 0,
+  "explanation": "Siete octavos equivalen a 14 dieciseisavos.",
+  "wrongExplanation": "Siete octavos equivalen a 14 dieciseisavos.",
+  "optionExplanations": {
+   "0": "Siete octavos equivalen a 14 dieciseisavos.",
+   "1": "Contaste octavos.",
+   "2": "Usaste un litro completo.",
+   "3": "Solo calculaste cuántas porciones caben en un octavo."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-tela",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-05",
+  "familyId": "tela",
+  "prompt": "Un retazo de 21 m representa 7/12 de una pieza. ¿Cuántos metros medía la pieza?",
+  "options": [
+   "3",
+   "15",
+   "28",
+   "36"
+  ],
+  "correct": 3,
+  "explanation": "Cada doceavo mide 3 m. La pieza mide 12 veces 3 m.",
+  "wrongExplanation": "Cada doceavo mide 3 m. La pieza mide 12 veces 3 m.",
+  "optionExplanations": {
+   "0": "Diste un solo doceavo.",
+   "1": "Diste la parte faltante.",
+   "2": "Sumaste el numerador a la medida.",
+   "3": "Cada doceavo mide 3 m. La pieza mide 12 veces 3 m."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-intermedio-huerto",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-06",
+  "familyId": "huerto",
+  "prompt": "Se reserva 5/6 de un terreno para un huerto y 3/10 del huerto para flores. ¿Qué fracción del terreno se destina a flores?",
+  "options": [
+   "3/10",
+   "1/4",
+   "5/6",
+   "1/2"
+  ],
+  "correct": 1,
+  "explanation": "Multiplica 5/6 por 3/10. Al simplificar 15/60 se obtiene 1/4.",
+  "wrongExplanation": "Multiplica 5/6 por 3/10. Al simplificar 15/60 se obtiene 1/4.",
+  "optionExplanations": {
+   "0": "Tomaste el huerto por el terreno completo.",
+   "1": "Multiplica 5/6 por 3/10. Al simplificar 15/60 se obtiene 1/4.",
+   "2": "Contaste todo el huerto.",
+   "3": "Sumaste numeradores y denominadores por separado."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-entradas",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-01",
+  "familyId": "entradas",
+  "prompt": "De 120 entradas se venden 2/5 por la mañana y 36 por la tarde. ¿Qué fracción irreducible del total queda sin vender?",
+  "options": [
+   "7/10",
+   "3/5",
+   "2/5",
+   "3/10"
+  ],
+  "correct": 3,
+  "explanation": "Se venden 48 y 36. Quedan 36 de 120, equivalentes a 3/10.",
+  "wrongExplanation": "Se venden 48 y 36. Quedan 36 de 120, equivalentes a 3/10.",
+  "optionExplanations": {
+   "0": "Elegiste la parte vendida.",
+   "1": "Omitiste las ventas de la tarde.",
+   "2": "Diste la venta de la mañana.",
+   "3": "Se venden 48 y 36. Quedan 36 de 120, equivalentes a 3/10."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-tramos",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-02",
+  "familyId": "tramos",
+  "prompt": "De una vía se pavimenta 3/8 el lunes y 2/7 el martes, sin solapamientos. ¿En qué fracción del total supera el trabajo del lunes a la parte pendiente?",
+  "options": [
+   "5/56",
+   "1/28",
+   "19/56",
+   "9/28"
+  ],
+  "correct": 1,
+  "explanation": "Se cubren 37/56 y faltan 19/56. El lunes se cubrieron 21/56, dos más que lo pendiente.",
+  "wrongExplanation": "Se cubren 37/56 y faltan 19/56. El lunes se cubrieron 21/56, dos más que lo pendiente.",
+  "optionExplanations": {
+   "0": "Comparaste lunes y martes.",
+   "1": "Se cubren 37/56 y faltan 19/56. El lunes se cubrieron 21/56, dos más que lo pendiente.",
+   "2": "Elegiste solo lo pendiente.",
+   "3": "Comparaste los dos días juntos con lo pendiente."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-equipo",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-03",
+  "familyId": "equipo",
+  "prompt": "El equipo A completa 5/8 de 96 tareas. El B completa 3/4 de 72. ¿Qué fracción de las tareas completadas por A representa la diferencia entre ambos resultados?",
+  "options": [
+   "1/10",
+   "1/9",
+   "9/10",
+   "1/16"
+  ],
+  "correct": 0,
+  "explanation": "A completa 60 y B completa 54. La diferencia de 6 respecto a 60 equivale a 1/10.",
+  "wrongExplanation": "A completa 60 y B completa 54. La diferencia de 6 respecto a 60 equivale a 1/10.",
+  "optionExplanations": {
+   "0": "A completa 60 y B completa 54. La diferencia de 6 respecto a 60 equivale a 1/10.",
+   "1": "Usaste como base el resultado de B.",
+   "2": "Comparaste directamente B con A.",
+   "3": "Usaste las 96 tareas iniciales como base."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-botellas",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-04",
+  "familyId": "botellas",
+  "prompt": "Se juntan 7/12 L y 5/8 L. Tras retirar 1/3 L, ¿cuántas botellas de 1/8 L se llenan exactamente?",
+  "options": [
+   "21",
+   "9",
+   "7",
+   "3"
+  ],
+  "correct": 2,
+  "explanation": "En veinticuatroavos quedan 14 más 15 menos 8, es decir 21. Cada botella requiere 3 de esas partes.",
+  "wrongExplanation": "En veinticuatroavos quedan 14 más 15 menos 8, es decir 21. Cada botella requiere 3 de esas partes.",
+  "optionExplanations": {
+   "0": "Contaste veinticuatroavos.",
+   "1": "Calculaste las botellas completas antes de retirar líquido.",
+   "2": "En veinticuatroavos quedan 14 más 15 menos 8, es decir 21. Cada botella requiere 3 de esas partes.",
+   "3": "Calculaste las partes por botella."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-almacen",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-05",
+  "familyId": "almacen",
+  "prompt": "Se vende 2/7 de una reserva y después 3/5 del saldo. Si quedan 44 cajas, ¿cuántas había al inicio?",
+  "options": [
+   "110",
+   "154",
+   "77",
+   "220"
+  ],
+  "correct": 1,
+  "explanation": "El saldo final es 2/5 de 5/7, es decir 2/7 del inicio. Multiplica 44 por 7/2.",
+  "wrongExplanation": "El saldo final es 2/5 de 5/7, es decir 2/7 del inicio. Multiplica 44 por 7/2.",
+  "optionExplanations": {
+   "0": "Deshiciste solo la segunda venta.",
+   "1": "El saldo final es 2/5 de 5/7, es decir 2/7 del inicio. Multiplica 44 por 7/2.",
+   "2": "Olvidaste que quedan dos séptimos y usaste cuatro.",
+   "3": "Multiplicaste por cinco sin recuperar el saldo intermedio."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-harina",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-06",
+  "familyId": "harina",
+  "prompt": "Una receta usa 3/4 kg de harina por tanda. Se hacen 2 tandas y 2/3 de otra. De un saco de 5 kg, ¿qué fracción queda?",
+  "options": [
+   "2/5",
+   "7/10",
+   "1/2",
+   "3/5"
+  ],
+  "correct": 3,
+  "explanation": "Las 8/3 tandas requieren 2 kg. Quedan 3 de los 5 kg.",
+  "wrongExplanation": "Las 8/3 tandas requieren 2 kg. Quedan 3 de los 5 kg.",
+  "optionExplanations": {
+   "0": "Elegiste la parte usada.",
+   "1": "Contaste solo dos tandas.",
+   "2": "Tomaste la tanda parcial como un kilogramo entero.",
+   "3": "Las 8/3 tandas requieren 2 kg. Quedan 3 de los 5 kg."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-ruta",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-05",
+  "familyId": "ruta",
+  "prompt": "Un ciclista recorre 1/4 de una ruta y luego 2/5 de lo que falta. Si aún le faltan 54 km, ¿cuántos kilómetros recorrió en total hasta ese momento?",
+  "options": [
+   "90",
+   "36",
+   "66",
+   "54"
+  ],
+  "correct": 2,
+  "explanation": "Los 54 km pendientes son 3/5 del primer saldo, así que ese saldo era 90 km. Como 90 km son 3/4 de la ruta, la ruta mide 120 km. Ya recorrió 120 − 54 = 66 km.",
+  "wrongExplanation": "Los 54 km pendientes son 3/5 del primer saldo, así que ese saldo era 90 km. Como 90 km son 3/4 de la ruta, la ruta mide 120 km. Ya recorrió 120 − 54 = 66 km.",
+  "optionExplanations": {
+   "0": "Calculaste lo que faltaba tras el primer tramo.",
+   "1": "Contaste solo el segundo tramo, 2/5 de 90 km.",
+   "2": "Los 54 km pendientes son 3/5 del primer saldo, así que ese saldo era 90 km. Como 90 km son 3/4 de la ruta, la ruta mide 120 km. Ya recorrió 120 − 54 = 66 km.",
+   "3": "Elegiste los kilómetros pendientes en vez de los recorridos."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-fracciones-avanzado-pintura",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Fracciones",
+  "objective": "FR-06",
+  "familyId": "pintura",
+  "prompt": "Se mezclan 2/3 L de pintura con 5/6 L de base. Se utiliza 3/5 de la mezcla. ¿Cuántos frascos de 1/10 L se llenan con el resto?",
+  "options": [
+   "6",
+   "9",
+   "15",
+   "4"
+  ],
+  "correct": 0,
+  "explanation": "Hay 3/2 L de mezcla. Quedan 2/5 de esa cantidad, es decir 6/10 L, suficientes para 6 frascos.",
+  "wrongExplanation": "Hay 3/2 L de mezcla. Quedan 2/5 de esa cantidad, es decir 6/10 L, suficientes para 6 frascos.",
+  "optionExplanations": {
+   "0": "Hay 3/2 L de mezcla. Quedan 2/5 de esa cantidad, es decir 6/10 L, suficientes para 6 frascos.",
+   "1": "Contaste la parte utilizada.",
+   "2": "Ignoraste el consumo.",
+   "3": "Aplicaste la fracción restante a un litro."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. impresa 6. Ejercicio original sobre operaciones con números reales. Nivel didáctico.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ }
+]

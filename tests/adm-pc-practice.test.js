@@ -5,6 +5,7 @@ import {readNativeAdmissionSegment} from '../qa/certification/native-admission-s
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {checkPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
 import {decideNativeDossier} from '../qa/certification/native-dossier-gate-current.mjs';
+import {studySuccessorPublicationState} from '../scripts/adm92-successors.mjs';
 test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
  const a=reviewedPercentages(),s=readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','estudio');
  assert.deepEqual(a.map(x=>x.record),s.records);
@@ -18,7 +19,30 @@ test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
  }
 });
 
-import {studySuccessorPublicationState} from '../scripts/adm92-successors.mjs';
+import {readFileSync} from 'node:fs';
+import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
+import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
+import {percentageProjection} from '../qa/certification/percentages-r207-practice.mjs';
+import {reconcilePercentageStudy} from '../qa/certification/fractions-r208-practice.mjs';
+test('R207 Pages: exact published practice only, no exam or teacher approval',()=>{
+ const receipt=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-MATEMATICAS-01-PORCENTAJES-estudio-publication-e1.json',import.meta.url)));
+ const s=readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','estudio');
+ const bank=reviewedPercentages().map(x=>x.q);
+ const base=projectReviewedFractions(prepareArithmeticTeacherBundle());
+ const other=base.rows.filter(r=>r.subtopic!=='Porcentajes');
+ const {bundle}=percentageProjection(base,other);
+ const rows=bundle.rows.filter(r=>r.subtopic==='Porcentajes');
+ const check=(proof,others=other)=>reconcilePercentageStudy(s,bank,rows,others,proof);
+ const result=check(receipt);
+ assert.equal(result.semantic_pass,150);
+ assert.equal(result.full_exam_enabled,false);
+ assert.ok(result.admissions.every(r=>r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'));
+ assert.throws(()=>check(receipt,[bank[0]]),/overlap/);
+ for(const change of [p=>p.pages.marker='',p=>p.records.pop(),p=>p.records[0].criteria_scores='33333332',p=>p.records[99].content_hash=p.records[98].content_hash,p=>p.ci.run++]){
+  const copy=structuredClone(receipt);change(copy);assert.throws(()=>check(copy),/receipt drift/);
+ }
+});
+
 test('ADM 9.2 holds arithmetic Study successors until exact Proporciones E1 revalidation',()=>{
  const bundle={checkout:'a'.repeat(40)};
  assert.equal(studySuccessorPublicationState(undefined,bundle).status,'BLOCKED_MISSING_E1');
