@@ -110,13 +110,16 @@ export function studySuccessorPublicationState(e1,bundle){
  const ready=e1.authority==='NATIVE_PROPORTIONS_STUDY_E1_RECONCILED'&&e1.semantic_pass===150&&
   e1.new_pass===0&&(e1.revalidation_pending??0)===0&&e1.checkout===bundle?.checkout&&
   e1.publication?.marker===bundle?.checkout&&e1.publication?.conclusion==='success'&&
-  e1.publication?.destination==='github-pages'&&/^[a-f0-9]{64}$/.test(e1.publication?.artifact_sha256??'');
+  e1.publication?.destination==='github-pages'&&/^[a-f0-9]{64}$/.test(e1.publication?.artifact_sha256??'')&&
+  (!Array.isArray(e1.untracked_dependencies)||e1.untracked_dependencies.length===0);
  if(ready)return {allow:true,status:'READY',revalidation_pending:0};
  const held=e1.authority==='REVALIDATION_PENDING'&&e1.historical_semantic_pass===150&&
   e1.semantic_pass===147&&e1.revalidation_pending===3&&e1.new_pass===0&&
   Array.isArray(e1.admissions)&&e1.admissions.length===0&&
   Array.isArray(e1.pending_records)&&e1.pending_records.length===3&&
-  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>['.github/workflows/pages-docente.yml','scripts/audit-teacher-pages.py'].includes(x.path));
+  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>['.github/workflows/pages-docente.yml','scripts/audit-teacher-pages.py','scripts/publish-cell-c09-pages.mjs'].includes(x.path))&&
+  Array.isArray(e1.untracked_dependencies)&&['scripts/publish-proportions-exam.mjs','scripts/adm92-successors.mjs']
+   .every(path=>e1.untracked_dependencies.some(x=>x.path===path));
  if(held)return {allow:false,status:'HELD_REVALIDATION_PENDING',revalidation_pending:3};
  return {allow:false,status:'BLOCKED_INVALID_E1'};
 }
