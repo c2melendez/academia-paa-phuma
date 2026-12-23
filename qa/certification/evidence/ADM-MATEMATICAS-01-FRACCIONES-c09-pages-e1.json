@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_FRACTIONS_C09_GITHUB_PAGES",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "MATEMATICAS-01-FRACCIONES",
+  "criteria_revision": "7.11",
+  "decision": "PASS",
+  "games": 450,
+  "study": 150,
+  "simulacro": 24,
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "full_exam_enabled": false,
+  "play": {
+    "checkout": "123e1dbd93a7897ef7c1f1e11e436708695b8590",
+    "plan_sha256": "24593fec38aadb6559a91f269555de6211f32fb701d32c456461067ba6b79400",
+    "ci_run": 51349081975,
+    "games_publication": {
+      "provider": "github-pages",
+      "workflow": "pages-docente.yml",
+      "branch": "main",
+      "published_sha": "c63db66d446cbcb5854a8b49ea76af9ea68c7837",
+      "review_head": "b74e2ee8b176016642f8474412458c4b066e7d8f",
+      "pr_ci": 51262153090,
+      "production_ci": 51263516437,
+      "production_ci_job": 158351192265,
+      "browser_job": 158351192016,
+      "queue_artifact": 17633977684,
+      "queue_sha256": "041e37481c45e6df74fffc0ca913a2ad03ef695a72d92e28b30669870cb2c6a2",
+      "pages_run": 51265077703,
+      "pages_build": 158356125786,
+      "pages_deploy": 158358394983,
+      "artifact": 17634351661,
+      "artifact_sha256": "7285b7cd3806704f3fae3433f65ed552b5dd94a06794697fbffb116d1eaee8c1",
+      "revision_docente": "c63db66d446cbcb5854a8b49ea76af9ea68c7837",
+      "pr_ci_status": "SUCCESS",
+      "production_ci_status": "SUCCESS",
+      "build_status": "SUCCESS",
+      "deploy_status": "SUCCESS"
+    }
+  },
+  "checkout": "72ecc5753bc3d5f44680b2c46d84a3b057960d0d",
+  "ci": {
+    "checkout": "72ecc5753bc3d5f44680b2c46d84a3b057960d0d",
+    "event": "push",
+    "conclusion": "success",
+    "run": 51379067340,
+    "validate_job": 158743730311,
+    "browser_job": 158743731019,
+    "bilateral_run": 51379067115
+  },
+  "pages": {
+    "marker": "72ecc5753bc3d5f44680b2c46d84a3b057960d0d",
+    "destination": "github-pages",
+    "conclusion": "success",
+    "run": 51381930876,
+    "build_job": 158753687804,
+    "deploy_job": 158755231800,
+    "artifact": 17683787305,
+    "artifact_sha256": "sha256:b0e228c24aa5f6459941c6fc15394c984b96bae9a962e0eb29e0baac31ad3b44",
+    "assets": {
+      "data/contractualPublished.js": "73faa4160d1b4878f694450aebe16c00f1abdaea7c38a457eb6d97e83e52ba8b",
+      "data/fractionsStudyPublished.js": "841fe04c2f420c7a0eb4176a0fad1ca974bbe39fe491dbb4086467a78438b46a",
+      "revision-docente-publica.json": "2577c77c0ad01da2a08a831bdd86ff6a322cd03b7d154e47f0c2f8006e6311b3",
+      "src/main.js": "f17cd0024ec05f96635910518585a43a7fd803c609c6f1fb60287eb281d79535",
+      "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+    }
+  },
+  "coverage": [
+    {
+      "objective": "FR-01",
+      "lesson": "FR-A1",
+      "transfer": "FR-T1",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            27,
+            36
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "1b440c9db54bcd830729f4edc1d73a113b6cf531ed4f090b0017efa24a010e56"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            30,
+            0,
+            0
+          ],
+          "families": [
+            "r208-parte-entero",
+            "r208-equivalencia",
+            "r208-simplificacion"
+          ],
+          "ids_sha256": "bd28f569034d71b354ba0c12027d061c076cb0be00cf4ac83d7369d84cd6d51a"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            2,
+            1,
+            1
+          ],
+          "families": [
+            "mosaico",
+            "ventanas",
+            "asientos",
+            "entradas"
+          ],
+          "ids_sha256": "5c8ead1ff07d5f7d98c97ee0e5f2cb01971dd646478100e17990c20721a930c0"
+        }
+      ]
+    },
+    {
+      "objective": "FR-02",
+      "lesson": "FR-A2",
+      "transfer": "FR-T2",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            27,
+            36
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "96d19fb483e1f88ab11f6d998458615e82430cbc32a3b86d887e97c0b14b8dbf"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            10,
+            0,
+            0
+          ],
+          "families": [
+            "r208-comparacion"
+          ],
+          "ids_sha256": "31d1becd47d09e93b117df792ab54170292c72ed541e2f446bd7e97d07d77416"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "families": [
+            "cintas",
+            "depositos",
+            "tramos"
+          ],
+          "ids_sha256": "fc814eb20f0be0c9e59a30b4d2b00c34f266f7ee81518fa1b4f7a899d62bc4e0"
+        }
+      ]
+    },
+    {
+      "objective": "FR-03",
+      "lesson": "FR-A3",
+      "transfer": "FR-T3",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            24,
+            36
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "189482c6a785bf893faa228f87912ada3d9129142952d3ba24dc336aae1a8c59"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            0,
+            10,
+            0
+          ],
+          "families": [
+            "r208-fraccion-de-cantidad"
+          ],
+          "ids_sha256": "6ef20b9aef742bd39222f8df1973d7fe77db3c34e63450beb0de0ce9e2dd3501"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "families": [
+            "planos",
+            "libros",
+            "equipo"
+          ],
+          "ids_sha256": "55faae7aacf127c63ff12a9e50d432c38f779aeac67fc9e88e8b7b6662e1d37e"
+        }
+      ]
+    },
+    {
+      "objective": "FR-04",
+      "lesson": "FR-A4",
+      "transfer": "FR-T4",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            24,
+            36
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "d21da7374b47015c32013c717cc1d107a691f12d5de6cf77ad920ddf6ac198d7"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            10,
+            30,
+            10
+          ],
+          "families": [
+            "r208-suma-homogenea",
+            "r208-suma-heterogenea",
+            "r208-resta-heterogenea",
+            "r208-cociente",
+            "r208-division-suma"
+          ],
+          "ids_sha256": "f24414d571faa1436980fe2c6bf4c2e7b17cf8717d814dd997a15e2bfd6df999"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            2,
+            2,
+            1
+          ],
+          "families": [
+            "tinta",
+            "hilo",
+            "cafe",
+            "porciones",
+            "botellas"
+          ],
+          "ids_sha256": "b494fb0d3820d89264fe10863a311dffab8258e763ee9a846395a47acc309fd3"
+        }
+      ]
+    },
+    {
+      "objective": "FR-05",
+      "lesson": "FR-A5",
+      "transfer": "FR-T5",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            24,
+            33
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "2853ed66aa27701e8541ee4c5743aa5f876fdabf6592f369f87423f071d7f8ab"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            0,
+            0,
+            20
+          ],
+          "families": [
+            "r208-fraccion-restante",
+            "r208-recuperacion-total"
+          ],
+          "ids_sha256": "8a94b38ce11be6fbdeee0302a6e3f52069553fab4a8a9335d5a48b6795b4d98c"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            1,
+            2,
+            2
+          ],
+          "families": [
+            "rollo",
+            "semillas",
+            "tela",
+            "almacen",
+            "ruta"
+          ],
+          "ids_sha256": "346eb602b7461b37f88ba33a4dba47627c18d7f1ee384c2dd16bef73bb6d63e6"
+        }
+      ]
+    },
+    {
+      "objective": "FR-06",
+      "lesson": "FR-A6",
+      "transfer": "FR-T6",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            15,
+            24,
+            33
+          ],
+          "families": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "ids_sha256": "f360eb09c85b954cc6497980ee0a3f5f7cb74b864384c17c527b62db712f0afe"
+        },
+        {
+          "bank": "Estudio",
+          "counts": [
+            0,
+            10,
+            20
+          ],
+          "families": [
+            "r208-producto",
+            "r208-operacion-compuesta",
+            "r208-diferencia-productos"
+          ],
+          "ids_sha256": "966e2577b15ad79a3d96e9af708f766b2ef07b741e47cc0d5d35a40142d715f3"
+        },
+        {
+          "bank": "Simulacro",
+          "counts": [
+            1,
+            1,
+            2
+          ],
+          "families": [
+            "arcilla",
+            "huerto",
+            "harina",
+            "pintura"
+          ],
+          "ids_sha256": "3017d59350aeff4a8034cc390d133fa8b238252f47b7ab5de0c8af51717918b0"
+        }
+      ]
+    }
+  ],
+  "coverage_index": "c5930e9d4a257801e41a0b68545c7ec75088f0c1fd88747c094db86af70c4636",
+  "links_sha256": "cedf7fd878fc0cde5f4e00e1d21122aa6f98f0926cd74ff18edbc96f0213cd08",
+  "rows": [
+    {
+      "id": "adm-simulacro-fracciones-basico-mosaico",
+      "level": "basico",
+      "objective": "FR-01",
+      "reviewed_content_hash": "c53aaef9d2393e89e41b35e34ce9b6fd5101db8efff3b7a2aaa67fd67b0edd09",
+      "dossier_sha256": "a7d20e56579922b23540e7b1d00bb0cbdd37b17492d86dd4d0d91cd3ff3b4650",
+      "content_hash": "4ff4e18d99c75f163ae45e0cb17992de11b46fc21f079f19e9eeda53760b3221"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-cintas",
+      "level": "basico",
+      "objective": "FR-02",
+      "reviewed_content_hash": "6305d9f1050b8ec3397311b00863dacb1d72172a7870479816400d9043a4df38",
+      "dossier_sha256": "671f725792c3cd87f19c3043778d812673d55299c0a99126a36b957718c22754",
+      "content_hash": "fff4a61108db6d32409b156795805229b52c189628c747c96f234196196261aa"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-planos",
+      "level": "basico",
+      "objective": "FR-03",
+      "reviewed_content_hash": "c158be8428915459fbfb6de208aeba865acc4e42562774ac803582c9f1ee5efc",
+      "dossier_sha256": "eaaaafefdd5125fa5048139d07eb0944ac609579402574fb0d79278b8abc5ef8",
+      "content_hash": "dff598075f64c1b6d90ca06a887e125eae4104dbf4e07d0a3f8c8cb05ab2d37a"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-tinta",
+      "level": "basico",
+      "objective": "FR-04",
+      "reviewed_content_hash": "48c79a5291a1748531c40c8d8f768b0eb71a182665217ede1173e6a79c35ff46",
+      "dossier_sha256": "4e92f0a8aa408ff1ad53864c9d4a0c0fd7a8c6a2373f7a8defcf1ad14b18b011",
+      "content_hash": "1bd499188c688525af95e917b090a65d75c7371697e1bcd7e19b754b27e7533f"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-rollo",
+      "level": "basico",
+      "objective": "FR-05",
+      "reviewed_content_hash": "c5bae55bf17dca602c4cc94a89ea5be3c1a8b1ffc7e77d6781c97a552d1d1372",
+      "dossier_sha256": "1b2d1450fa5db00eb8c430eb02d306b1bd031512176e380273ffe61c125577fd",
+      "content_hash": "857ff12adeb6716055b523600b40be3ec8c0c39ee2c91bc7e63f1c6a007e8724"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-arcilla",
+      "level": "basico",
+      "objective": "FR-06",
+      "reviewed_content_hash": "6e16fff8fa96d333b62ca7dfc0250d1caeea231bf5c7101b176e7eea134c72e4",
+      "dossier_sha256": "bedbaa7da3f67b96994edc51d6e9dfe74fab28a14b1d121fd3b8c4caf213f1d5",
+      "content_hash": "bee8694da582e7745c14782d72c07d10dbcb1a2f3bc482306ea6215445434ac9"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-ventanas",
+      "level": "basico",
+      "objective": "FR-01",
+      "reviewed_content_hash": "609f547cb5888a98ee7104a22a020e71acf69e31dbca4bb79515d1abf9c533c7",
+      "dossier_sha256": "1c261fd324ed36453aabad8029aba09db5af8c1885c10ce70784ac7f02e8e07c",
+      "content_hash": "511bb1910ccff229a29e5ecbb4b564453258293b6a1349ff38fb67552d0a8cac"
+    },
+    {
+      "id": "adm-simulacro-fracciones-basico-hilo",
+      "level": "basico",
+      "objective": "FR-04",
+      "reviewed_content_hash": "e43cecdc99fd118c5c0b54d962f9ab61fb2a4443aa039fbd7fd9651986680242",
+      "dossier_sha256": "dc3fdc60843e31c040cdb221d6b790acc9b368de46834ea5547d4bbd6537d1bc",
+      "content_hash": "4965f762c2adcc5dc00d0aaa4e05e41bacfdb0ecb03ddb748f4ed860dc24a3f5"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-asientos",
+      "level": "intermedio",
+      "objective": "FR-01",
+      "reviewed_content_hash": "2138d35080381696c815f6ff1e1b2192559a883d751b2a768d8f8cfda5892c30",
+      "dossier_sha256": "f3321e80613e03ea3d91f55b729eeef3effc1b83fcaf8b4fd1987c89f11d20d3",
+      "content_hash": "27dfc6cdd461fc43a0366ff8348cb9ce3de6ef3ddff1fc589c6e5ec9238152ea"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-depositos",
+      "level": "intermedio",
+      "objective": "FR-02",
+      "reviewed_content_hash": "7321626215e35dfe3645066f2bdf0b44a1aed69966685d261ae26f6c0b2ebc07",
+      "dossier_sha256": "154c35562ad0a1cfc9007409b6d518a2ee283dc2c2a17c8acea7d1ec78ebefc1",
+      "content_hash": "4e14a8583bd19f6dd75064f958aa36342cfacf0187f3d9b19ccdc744a3ec9cf4"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-libros",
+      "level": "intermedio",
+      "objective": "FR-03",
+      "reviewed_content_hash": "d53faee6219589e280d5cb8fa3796d1f82242ee8c99b79b689f6c15cc73b19f8",
+      "dossier_sha256": "46bb3318ddb36562050099c87eef3b8b5dde595d5c37d8431b7d7d97b440808f",
+      "content_hash": "db4681f2ccf5bf7bb11a9fafac9a061a3de4cff4b759cd0069e5ad7ab701d022"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-cafe",
+      "level": "intermedio",
+      "objective": "FR-04",
+      "reviewed_content_hash": "46b9b3ac92dd02ab2dca7fdb50b9946e0a9e1f264a72aeed772cc25006172002",
+      "dossier_sha256": "4d0adc2f3673d57be61332f5f644aa751972ac6fbb43f6313884c800506a6245",
+      "content_hash": "64386ab4c5fecb635f023e2301b315689f32cb7bb51cd477850653a4c594f9c8"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-semillas",
+      "level": "intermedio",
+      "objective": "FR-05",
+      "reviewed_content_hash": "c0a52fea429004e1645027c5bb39980376edb2589ce9f6252b4523cafb9662fa",
+      "dossier_sha256": "d437dd7f8d9faa3289b93c9491fb9265af21a7e003f57fe7fc6482bf66a1d1e4",
+      "content_hash": "39a6475ebe86fabef13e8b52df474a8e4994ccc490c422e32ef2306bfeafdc2f"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-porciones",
+      "level": "intermedio",
+      "objective": "FR-04",
+      "reviewed_content_hash": "ec8dd599af38c0020ff2a8d3cc920c6ef7e77ba71bde339bd5b377de609ed8ce",
+      "dossier_sha256": "7f83453759a03e127947360761193604d5ec5c7ea92848cae9fe4be41ca45d49",
+      "content_hash": "96abb05fa2824d135ce661d69f0fffb82a3b115f32d8a15344d821f62b6419e8"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-tela",
+      "level": "intermedio",
+      "objective": "FR-05",
+      "reviewed_content_hash": "d2bc07f0487cc9586a4843e4d29eb7f662a6a6bbc3b4cc5800e58e5ae7d20351",
+      "dossier_sha256": "87e6b291d6986ba8d773040938fe1ef9557789d39001aab3962139fbcf47d4b0",
+      "content_hash": "b5bebf92f1f765b7b4716bfd20995ccd1f04e20ac80f2ab7b3d7df78d569f678"
+    },
+    {
+      "id": "adm-simulacro-fracciones-intermedio-huerto",
+      "level": "intermedio",
+      "objective": "FR-06",
+      "reviewed_content_hash": "a62940f08a289f4d3c55b4833bc948f1ce3ffd823ca56d975ef6346dfafc0091",
+      "dossier_sha256": "8debefddee083046c78d4c51c8ec391b100b47620559e8db9dc8b9fdd5233d00",
+      "content_hash": "a0c383161a0dccc727eb22ebd35a4f75bb0ab5156d469c2e3e5744d7d8499325"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-entradas",
+      "level": "avanzado",
+      "objective": "FR-01",
+      "reviewed_content_hash": "017d536d8e1ccb26604d5fbb5865f096f8dc9e6d65513ca081ab03ee12b94bef",
+      "dossier_sha256": "42a4d31f4cdbe4866971f78422c2ec3a93852026fc21085a1f4b0df606973b11",
+      "content_hash": "2b4ff53780a3c391aed6f806635a93c6623243cb74f6f1541267260fbc0c4f16"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-tramos",
+      "level": "avanzado",
+      "objective": "FR-02",
+      "reviewed_content_hash": "a309e03004fe527be6033a2e3f86c9f81401fc92622b36f8fa649abc1b72155d",
+      "dossier_sha256": "cea5b85a40449d3c39c1b134a01d224e8b5946b83592869fd0da4e5b9c047c24",
+      "content_hash": "f2c572ecb0c7831e5dd4322c7c1c067a54f28f5a2a475cf877f117659464442b"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-equipo",
+      "level": "avanzado",
+      "objective": "FR-03",
+      "reviewed_content_hash": "1b08af4b71bad83eaab32f9358ca61ded4593ea78b489065baecd33336265f64",
+      "dossier_sha256": "d5b16ba1b4857ab6a65528a59ae2f1778025587f4eb39b6e7afb3bd0574fc11a",
+      "content_hash": "a6259aecd62fdf63b66f4adb55b784c38151df165b6b938eed3a4a3b3a8e8ef0"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-botellas",
+      "level": "avanzado",
+      "objective": "FR-04",
+      "reviewed_content_hash": "87dc59fb5d5a38e36fbbec467f5184fe386260c42126554e8340e57ae331d8ae",
+      "dossier_sha256": "353a3751b0245ebe4f28bb2c9cdd1303e90e4563355af414e13b1c199c3cbf90",
+      "content_hash": "f74e16e649f67def50b5471a72b307065b8e303ad3831e5e6a92eda3cb99e94f"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-almacen",
+      "level": "avanzado",
+      "objective": "FR-05",
+      "reviewed_content_hash": "6983a5ef74a425894f1558886119d9d7bfffc09e54a008b54cdedcb30a8d0751",
+      "dossier_sha256": "bf34be58bcd23a35f9f57d97b30366bdc8aacbd61a63c4fea43ae8307e4ecffa",
+      "content_hash": "43718698ba21d626a222caf7384eb8a4da50de3d49b1496703e5741eaca3c567"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-harina",
+      "level": "avanzado",
+      "objective": "FR-06",
+      "reviewed_content_hash": "e5dcdcdebd4aaabe9dd63d7fd0383e1210dbca446a5f46bc3076084ea200d328",
+      "dossier_sha256": "b02f56de272afae3ebdd0ba2adaef120c917d8e10c3ca586d977ed0b4508c04a",
+      "content_hash": "570d0835bce757b7e40204cfa9702c01801be80cc3084db0b7d760b12062d427"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-ruta",
+      "level": "avanzado",
+      "objective": "FR-05",
+      "reviewed_content_hash": "fa679ca155a7009bdd682cc9293e747a31ed26b737612ec71c9bfc420e5e634a",
+      "dossier_sha256": "7aea58150f6217f13e0f8bffb168fbdd7cac39aa8e20b56d5ba1cda93abc07ed",
+      "content_hash": "0d069353b6b03a4f5e673c94852cc0799207efa305b7ce4cf18c7f52c3c975fc"
+    },
+    {
+      "id": "adm-simulacro-fracciones-avanzado-pintura",
+      "level": "avanzado",
+      "objective": "FR-06",
+      "reviewed_content_hash": "886c4db4d51367c61744646d9c5eae7bddbf346a60ab41d3fcd97868891b4659",
+      "dossier_sha256": "7d7a64f16294601052ce7e20a58841896e0dae460341a326be1790e7b1127cd3",
+      "content_hash": "2b77cf5c60dee31b4061269dd4a299a7aba38c97804814490b7d4dbc224ab738"
+    }
+  ]
+}
