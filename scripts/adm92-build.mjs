@@ -21,6 +21,18 @@ export function amsSurface(source) {
     const failed=notation(text,()=>{throw Error('offline')});
     assert.deepEqual(failed,[{raw:text}]);
   }
+  for (const [source,expected] of [
+    ['Completa 3/4 = ?/16?', '\\dfrac{3}{4}=\\dfrac{?}{16}'],
+    ['(2/7 L + 3/8 L)', '(\\dfrac{2}{7}\\,\\mathrm{L}+\\dfrac{3}{8}\\,\\mathrm{L})'],
+  ]) {
+    const parts=notation(source);
+    assert.equal(parts.map(p=>p.raw).join(''),source);
+    assert.deepEqual(parts.filter(p=>p.tex).map(p=>p.tex),[expected]);
+    assert.equal(parts.find(p=>p.tex).math.match(/<mfrac>/g).length,2);
+    assert.deepEqual(notation(source,()=>{throw Error('offline')}),[{raw:source}]);
+  }
+  assert.deepEqual(notation('¿Cuánto?'),[{raw:'¿Cuánto?'}]);
+  assert.equal(notation('L 25 + L 10')[0].tex,'\\mathrm{L}\\,25+\\mathrm{L}\\,10');
   const long='(11 − 5) × x = 115 − 6 − 5 × 11';
   const terms=notation(long);
   assert.equal(terms.map(t=>t.raw).join(''),long);
