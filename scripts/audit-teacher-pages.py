@@ -236,11 +236,16 @@ with sync_playwright() as p:
       const active=new Set([...BANK,...EXCLUSIVE_BANK].map(q=>q.id));
       const candidateIds=[...fractions,...percentages].map(q=>q.id);
       const bundleIds=new Set(bundle.rows.map(q=>q.id));
-      if(marker.study_successors_status==='HELD_REVALIDATION_PENDING'){
-        if(marker.revalidation_pending!==3||fractions.length!==150||percentages.length!==150) throw Error('held candidate cohort');
+      const heldStatuses=['HELD_REVALIDATION_PENDING','HELD_CANDIDATE_REVIEW','BLOCKED_CANDIDATE_EVIDENCE'];
+      if(heldStatuses.includes(marker.study_successors_status)){
+        if(marker.study_successors_status==='HELD_REVALIDATION_PENDING'&&marker.revalidation_pending!==3) throw Error('Proporciones E1 hold drift');
+        if(marker.study_successors_status!=='HELD_REVALIDATION_PENDING'&&
+          (marker.revalidation_pending!==0||marker.candidate_review_pending!==300||marker.candidate_new_pass!==0)) throw Error('candidate approval hold drift');
+        if(fractions.length!==150||percentages.length!==150) throw Error('held candidate cohort');
         if(candidateIds.some(id=>active.has(id))) throw Error('held successor exposed in student bank');
         if(candidateIds.some(id=>!bundleIds.has(id))) throw Error('held successor missing from teacher review');
-        return {held:true,fractions:fractions.length,percentages:percentages.length,candidate_ids:candidateIds};
+        return {held:true,status:marker.study_successors_status,revalidation_pending:marker.revalidation_pending,
+          candidate_review_pending:marker.candidate_review_pending,fractions:fractions.length,percentages:percentages.length,candidate_ids:candidateIds};
       }
       if(marker.study_successors_status!=='PUBLISHED') throw Error('unknown Study successor state');
       const {nextStudy,fractionStudyAvailability}=await import('../data/questionBank.js');
@@ -264,7 +269,7 @@ with sync_playwright() as p:
         assert selected['fractions'] == selected['percentages'] == 150
         assert len(candidate_ids) == len(set(candidate_ids)) == 300
         assert set(candidate_ids) <= all_ids
-        print('ADM_STUDY_SUCCESSORS_HELD 150 Fracciones + 150 Porcentajes; 3 Proporciones successors pending')
+        print(f"ADM_STUDY_SUCCESSORS_HELD 150 Fracciones + 150 Porcentajes; status={selected['status']}; Proporciones revalidation pending={selected['revalidation_pending']}; candidate review pending={selected['candidate_review_pending']}")
     else:
         chosen = selected['selected']
         assert len(chosen) == len(set(chosen)) == 150 and set(chosen) <= all_ids

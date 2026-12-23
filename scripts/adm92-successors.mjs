@@ -105,27 +105,47 @@ export async function projectVersions({operations,cell,study,bank,admissions,con
  return {operations:project(operations),cell:project(cell),exclusive,records,bundle:nextBundle,
    summary,indices,changed,studyAdmissions:[...changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio')};
 }
-export function studySuccessorPublicationState(e1,bundle){
+function approvedStudySegment(segment,scope){
+ const teacherApproved=new Set(['APPROVED','SIGNED','PASS','VERIFIED']);
+ const empiricalApproved=new Set(['APPROVED','PASS','VERIFIED']);
+ if(!segment||segment.scope!==scope||segment.bank_role!=='estudio'||
+    !Array.isArray(segment.records)||segment.records.length!==150)return false;
+ const ids=new Set(segment.records.map(r=>r.id));
+ return ids.size===150&&segment.activation===true&&segment.full_exam_enabled===false&&
+  segment.new_pass===150&&segment.records.every(r=>r.semantic_status==='PASS_SEMANTIC'&&
+   r.oracle_status==='VERIFIED'&&teacherApproved.has(r.teacher_status)&&
+   empiricalApproved.has(r.empirical_status));
+}
+export function studySuccessorPublicationState(e1,bundle,candidateSegments=[]){
  if(!e1)return {allow:false,status:'BLOCKED_MISSING_E1'};
  const ready=e1.authority==='NATIVE_PROPORTIONS_STUDY_E1_RECONCILED'&&e1.semantic_pass===150&&
   e1.new_pass===0&&(e1.revalidation_pending??0)===0&&e1.checkout===bundle?.checkout&&
   e1.publication?.marker===bundle?.checkout&&e1.publication?.conclusion==='success'&&
   e1.publication?.destination==='github-pages'&&/^[a-f0-9]{64}$/.test(e1.publication?.artifact_sha256??'')&&
   (!Array.isArray(e1.untracked_dependencies)||e1.untracked_dependencies.length===0);
- if(ready)return {allow:true,status:'READY',revalidation_pending:0};
- const held=e1.authority==='REVALIDATION_PENDING'&&e1.historical_semantic_pass===150&&
-  e1.semantic_pass===147&&e1.revalidation_pending===3&&e1.new_pass===0&&
-  Array.isArray(e1.admissions)&&e1.admissions.length===0&&
-  Array.isArray(e1.pending_records)&&e1.pending_records.length===3&&
-  Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>['.github/workflows/pages-docente.yml','scripts/audit-teacher-pages.py','scripts/publish-cell-c09-pages.mjs'].includes(x.path))&&
-  Array.isArray(e1.untracked_dependencies)&&['scripts/publish-proportions-exam.mjs','scripts/adm92-successors.mjs']
-   .every(path=>e1.untracked_dependencies.some(x=>x.path===path));
- if(held)return {allow:false,status:'HELD_REVALIDATION_PENDING',revalidation_pending:3};
- return {allow:false,status:'BLOCKED_INVALID_E1'};
+ if(!ready){
+  const held=e1.authority==='REVALIDATION_PENDING'&&e1.historical_semantic_pass===150&&
+   e1.semantic_pass===147&&e1.revalidation_pending===3&&e1.new_pass===0&&
+   Array.isArray(e1.admissions)&&e1.admissions.length===0&&
+   Array.isArray(e1.pending_records)&&e1.pending_records.length===3&&
+   Array.isArray(e1.impacted_dependencies)&&e1.impacted_dependencies.some(x=>['.github/workflows/pages-docente.yml','scripts/audit-teacher-pages.py','scripts/publish-cell-c09-pages.mjs'].includes(x.path))&&
+   Array.isArray(e1.untracked_dependencies)&&['scripts/publish-proportions-exam.mjs','scripts/adm92-successors.mjs']
+    .every(path=>e1.untracked_dependencies.some(x=>x.path===path));
+  if(held)return {allow:false,status:'HELD_REVALIDATION_PENDING',revalidation_pending:3,candidate_review_pending:300,candidate_new_pass:0};
+  return {allow:false,status:'BLOCKED_INVALID_E1'};
+ }
+ const scopes=['MATEMATICAS-01-FRACCIONES','MATEMATICAS-01-PORCENTAJES'];
+ const valid=Array.isArray(candidateSegments)&&candidateSegments.length===2&&
+  scopes.every(scope=>candidateSegments.some(s=>s?.scope===scope));
+ if(!valid)return {allow:false,status:'BLOCKED_CANDIDATE_EVIDENCE',revalidation_pending:0,candidate_review_pending:300,candidate_new_pass:0};
+ const approved=scopes.map(scope=>approvedStudySegment(candidateSegments.find(s=>s.scope===scope),scope));
+ if(!approved.every(Boolean))return {allow:false,status:'HELD_CANDIDATE_REVIEW',revalidation_pending:0,candidate_review_pending:300,candidate_new_pass:0};
+ return {allow:true,status:'READY',revalidation_pending:0,candidate_review_pending:0,candidate_new_pass:300};
 }
 export async function publishVersions(root,input){
- const studyState=studySuccessorPublicationState(input?.proportionsStudyE1,input?.bundle);
- assert.ok(['READY','HELD_REVALIDATION_PENDING'].includes(studyState.status),
+ const candidateSegments=[readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio'),readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','estudio')];
+ const studyState=studySuccessorPublicationState(input?.proportionsStudyE1,input?.bundle,candidateSegments);
+ assert.ok(['READY','HELD_REVALIDATION_PENDING','HELD_CANDIDATE_REVIEW','BLOCKED_CANDIDATE_EVIDENCE'].includes(studyState.status),
   'Proporciones Study E1 missing or invalid; refuse arithmetic successor publication');
  const out=await projectVersions(input);
  const file=name=>resolve(root,name);
@@ -144,13 +164,13 @@ export async function publishVersions(root,input){
    assert.equal(digest(built[key]),digest(expected));
  }
  const changes={replacements:out.summary,indices:out.indices,admissions:digest([...out.changed.values()].map(x=>x.admission)),net_new_ids:0};
- writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0}));
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0,candidate_review_pending:studyState.candidate_review_pending??300,candidate_new_pass:studyState.candidate_new_pass??0}));
  console.log('ADM92_REPLACEMENTS',JSON.stringify(changes));
  // Candidate pools remain available for authorized teacher review in both states.
  // Student selector integration is withheld until the exact Proporciones E1 receipt is current.
  const {reviewedStudy}=await import('../qa/certification/fractions-r208-teacher.mjs');
  const {admitFractionStudy,fractionStudySources}=await import('../qa/certification/fractions-r208-practice.mjs');
- const segment=readNativeAdmissionSegment('MATEMATICAS-01-FRACCIONES','estudio');
+ const segment=candidateSegments[0];
  const live=admitFractionStudy(segment,reviewedStudy(segment),
    out.bundle.rows.filter(q=>q.subtopic==='Fracciones'&&q.role==='estudio'),
    [...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
@@ -177,7 +197,8 @@ export async function publishVersions(root,input){
  console.log('ADM_FRACTIONS_E0',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:out.records.length,exam_enabled:false,new_pass:0}));
  let markerChanges={...changes,priorMain:marker.main,main:marker.main,
   fractionsStudyCandidates:digest(live),percentagesStudyCandidates:digest(pc.live),
-  study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0};
+  study_successors_status:studyState.status,revalidation_pending:studyState.revalidation_pending??0,
+  candidate_review_pending:studyState.candidate_review_pending??300,candidate_new_pass:studyState.candidate_new_pass??0};
  if(studyState.allow){
   writeFileSync(bank,projection.bank);
   writeFileSync(ui,projection.ui);
@@ -202,7 +223,8 @@ export async function publishVersions(root,input){
  }else{
   console.log('ADM92_STUDY_SUCCESSORS_HELD',JSON.stringify({status:studyState.status,
    fractions_candidates:live.length,percentages_candidates:pc.live.length,
-   revalidation_pending:studyState.revalidation_pending,new_pass:0}));
+   revalidation_pending:studyState.revalidation_pending??0,candidate_review_pending:studyState.candidate_review_pending??300,
+   candidate_new_pass:studyState.candidate_new_pass??0,new_pass:0}));
  }
  writeFileSync(file('adm92.json'),JSON.stringify({...marker,...markerChanges}));
  return {...out,studyAdmissions:[...out.changed.values()].map(x=>x.admission).filter(r=>r.bank_role==='estudio'),study_successors_status:studyState.status};
