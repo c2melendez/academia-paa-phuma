@@ -40,7 +40,7 @@ jobs:
           });
           if (!response.ok) throw new Error('Current M0 artifact metadata request failed: ' + response.status);
           const body = await response.json();
-          const artifact = body.artifacts?.find(item => item.name === 'm0-verification' && !item.expired);
+          const artifact = (body.artifacts ?? []).filter(item => item.name === 'm0-verification' && !item.expired).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
           if (!artifact?.id || !artifact.digest) throw new Error('Exact current m0-verification artifact is missing or expired');
           appendFileSync(process.env.GITHUB_OUTPUT, 'id=' + artifact.id + '\n');
           appendFileSync(process.env.GITHUB_OUTPUT, 'digest=' + artifact.digest + '\n');
@@ -132,10 +132,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install locked dependencies
-        run: npm ci
+        run: npm install
 
       - name: Verify baseline identity and restore the comparison input
         shell: bash
