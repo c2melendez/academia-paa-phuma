@@ -225,6 +225,47 @@ export function criterionImpact(currentEntries,previousEntries,options={}){
  };
 }
 
+
+// STEM-05 dependency fingerprint: conservative superset over the existing
+// native producer/consumer graph. A-H selective reuse remains disabled until
+// the exact criterion-specific partition is independently reviewed.
+const CRITERION_DEPENDENCY_PATHS=[
+ 'data/questionBank.js','src/catalog.js','src/certification/identity.js',
+ 'src/certification/freshExam.js','src/feedback.js',
+ 'qa/certification/incremental-index.mjs','qa/certification/criterion-impact.mjs',
+ 'qa/certification/check-provenance.mjs','qa/certification/adjudication-current.mjs',
+ 'qa/certification/adjudication.mjs','qa/certification/native-dossier-gate-current.mjs',
+ 'qa/certification/native-dossier-gate.mjs','qa/certification/disciplinary-adjudication.mjs',
+ 'qa/certification/operations-adjudication.mjs','qa/certification/browser-h-receipts.mjs',
+ 'qa/certification/r128-gh-receipts.mjs','qa/certification/reading-visual-compatibility.mjs',
+ 'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
+ 'qa/certification/verified-checks.json','scripts/phuma-pair-baseline.mjs',
+ 'tests/operationsR1-oracle.mjs','tests/math-engine.test.js',
+ 'tests/stem-adm-mechanisms.test.js','.github/workflows/deploy.yml','package.json'
+];
+export function criterionDependencySnapshot(){
+ const paths=[...CRITERION_DEPENDENCY_PATHS].sort();
+ const hashes=Object.fromEntries(paths.map(path=>[
+  path,createHash('sha256').update(readFileSync(resolve(process.cwd(),path))).digest('hex')
+ ]));
+ return {
+  schema:1,paths,hashes,sha256:digest({paths,hashes}),graph_complete:false,
+  policy_mode:'BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC',
+  limitation:'Known local producer, adjudication, oracle, batch, cursor, ledger and runner dependencies are fingerprinted for A-H. The exact A-H partition is not independently mapped; selective reuse is disabled.'
+ };
+}
+export function criterionDependencyPolicy(snapshot){
+ if(!snapshot||snapshot.schema!==1||!Array.isArray(snapshot.paths)||!snapshot.hashes||
+  snapshot.sha256!==digest({paths:snapshot.paths,hashes:snapshot.hashes}))
+  throw Error('Invalid criterion dependency snapshot');
+ return {
+  criterion_dependencies:Object.fromEntries(CRITERIA.map(k=>[k,[...snapshot.paths]])),
+  dependency_hashes:snapshot.hashes,
+  dependency_policy_complete:snapshot.graph_complete===true,
+  dependency_policy_mode:snapshot.policy_mode
+ };
+}
+
 // Immutable observed baseline from the native M0 artifact. Its old
 // source_sha256 fields are identity hashes, not verified source bytes.
 export function planAgainstReviewedIndex(entries,previous,options={}){
