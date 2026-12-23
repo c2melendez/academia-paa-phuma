@@ -58,8 +58,8 @@ jobs:
           const body = await response.json();
           const artifact = body.artifacts?.find(item => item.name === 'm0-verification' && !item.expired);
           if (!artifact?.id || !artifact.digest) throw new Error('Exact current m0-verification artifact is missing or expired');
-          appendFileSync(process.env.GITHUB_OUTPUT, 'id=' + artifact.id + '\\n');
-          appendFileSync(process.env.GITHUB_OUTPUT, 'digest=' + artifact.digest + '\\n');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'id=' + artifact.id + '\n');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'digest=' + artifact.digest + '\n');
           console.log('STEM05_CURRENT_M0_ARTIFACT ' + JSON.stringify({
             id: artifact.id, run_id: Number(runId), name: artifact.name,
             expired: artifact.expired, digest: artifact.digest
