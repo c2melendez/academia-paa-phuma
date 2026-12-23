@@ -54,6 +54,31 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .stem05-baseline
 
+      - name: Verify immutable baseline artifact metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          const expected = 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b';
+          const response = await fetch('https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY + '/actions/artifacts/17012826874', {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+              'X-GitHub-Api-Version': '2022-11-28'
+            }
+          });
+          if (!response.ok) throw new Error('Baseline artifact metadata request failed: ' + response.status);
+          const artifact = await response.json();
+          if (artifact.id !== 17012826874 || artifact.expired ||
+              artifact.workflow_run?.id !== 49822018770 || artifact.digest !== expected) {
+            throw new Error('Baseline artifact ID, run, expiry or archive digest mismatch');
+          }
+          console.log('STEM05_BASELINE_ARTIFACT_METADATA ' + JSON.stringify({
+            id: artifact.id, run_id: artifact.workflow_run.id,
+            expired: artifact.expired, digest: artifact.digest
+          }));
+          NODE
+
       - name: Verify baseline identity and restore the comparison input
         shell: bash
         run: |
@@ -86,6 +111,57 @@ jobs:
 
       - name: Execute native STEM-05 comparison
         run: node scripts/phuma-pair-baseline.mjs
+
+      - name: Write STEM-05 E1 execution manifest
+        env:
+          STEM05_PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          STEM05_PARENT_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          STEM05_PARENT_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          STEM05_PARENT_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync, writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const report = JSON.parse(readFileSync('reports/phuma-certification-continuity.json', 'utf8'));
+          const impact = report.criterion_impact_baseline ?? {};
+          const manifest = {
+            schema: 'STEM05_E1_EXECUTION_V1',
+            repository: process.env.GITHUB_REPOSITORY,
+            parent_workflow: 'Validate and build Academia PAA PHUMA',
+            parent_run_id: Number(process.env.STEM05_PARENT_RUN_ID),
+            parent_workflow_id: Number(process.env.STEM05_PARENT_WORKFLOW_ID),
+            parent_head_branch: process.env.STEM05_PARENT_HEAD_BRANCH,
+            parent_head_sha: process.env.STEM05_PARENT_HEAD_SHA,
+            comparison_workflow: process.env.GITHUB_WORKFLOW,
+            comparison_run_id: Number(process.env.GITHUB_RUN_ID),
+            comparison_run_number: Number(process.env.GITHUB_RUN_NUMBER),
+            checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim(),
+            command: 'node scripts/phuma-pair-baseline.mjs',
+            baseline: {
+              run_id: 49822018770,
+              artifact_id: 17012826874,
+              artifact_digest: 'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b',
+              checkout: '5771f2b497352605dc75e086fb2f85b9bf0a124c',
+              index_count: 989,
+              index_sha256: '3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641'
+            },
+            result: {
+              status: impact.status ?? 'MISSING',
+              inventory: report.criterion_evidence_index?.length ?? null,
+              stale_ids: Array.isArray(impact.stale_ids) ? impact.stale_ids.length : null,
+              new_ids: Array.isArray(impact.new_ids) ? impact.new_ids.length : null,
+              removed_ids: Array.isArray(impact.removed_ids) ? impact.removed_ids.length : null,
+              source_bound_criteria: impact.source_bound_criteria ?? 0,
+              source_missing_criteria: impact.source_missing_criteria ?? null,
+              dependency_policy_complete: impact.dependency_policy_complete ?? false,
+              new_pass: impact.new_pass ?? 0,
+              reuse_authorized: impact.reuse_authorized ?? false,
+              publication_authorized: impact.publication_authorized ?? false
+            }
+          };
+          writeFileSync('reports/stem05-execution-manifest.json', JSON.stringify(manifest, null, 2) + '\\n');
+          console.log('STEM05_E1_EXECUTION ' + JSON.stringify(manifest));
+          NODE
 
       - name: Upload STEM-05 criterion-impact receipt
         if: always()
