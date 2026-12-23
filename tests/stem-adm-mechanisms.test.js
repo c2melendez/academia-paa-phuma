@@ -375,6 +375,7 @@ test('STEM-09 to STEM-15: native ADM PAA matrix has 15 unique cells and no PASS 
 test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow and does not alter Pages deployment',()=>{
  const audit=readFileSync('.github/workflows/stem-audit.yml','utf8');
  const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
+ const pages=readFileSync('.github/workflows/pages-docente.yml','utf8');
  assert.ok(audit.includes('  stem05:'));
  assert.ok(audit.includes('node scripts/phuma-pair-baseline.mjs'));
  assert.ok(audit.includes("if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'"));
@@ -382,4 +383,7 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(audit.includes('qa/certification/criterion-impact.mjs'));
  assert.ok(audit.includes('scripts/phuma-pair-baseline.mjs'));
  assert.ok(!deploy.includes('STEM-05'));
+ assert.ok(pages.includes('id: publication_scope'));
+ assert.ok(pages.includes('needs.build.outputs.publish'));
+ assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
 });
