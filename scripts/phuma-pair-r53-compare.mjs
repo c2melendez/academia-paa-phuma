@@ -12,7 +12,7 @@ const scopeKey=q=>JSON.stringify([q.area,q.topic,q.subtopic]);
 const familyKey=q=>text(q.familyId)?q.familyId:text(q.family)?q.family:null;
 const fullPrompt=q=>[q.passage,q.prompt].filter(text).join(' ');
 export function expressionSignals(s){
- const expressions=[...new Set((canonicalPrompt(s).match(/[0-9√□()+\-×÷*/^\[\]\s]+/g)??[]).map(x=>x.trim().replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').replace(/\*/g,'×').replace(/\//g,'÷')).filter(x=>/\d.*\d/.test(x)&&/[+\-×÷^]/.test(x)))];
+ const expressions=[...new Set((canonicalPrompt(s).match(/[0-9√□()+\-×÷*\/^\[\]\s]+/g)??[]).map(x=>x.trim().replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').replace(/\*/g,'×').replace(/\//g,'÷')).filter(x=>/\d.*\d/.test(x)&&/[+\-×÷^]/.test(x)))];
  return expressions.map(x=>({exact:sha(x),structure:sha(x.replace(/\d+/g,'#')),kind:/^[-+]?\d+$/.test(x)?'SIGNED_ATOM':/^[-+]?\d+÷\d+$/.test(x)?'FRACTION_OR_SIMPLE_DIVISION':'COMPOUND_EXPRESSION'}));
 }
 export function taskHashes(prompt){
