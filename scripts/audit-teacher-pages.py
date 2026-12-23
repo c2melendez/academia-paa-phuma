@@ -225,6 +225,28 @@ with sync_playwright() as p:
     }""")
     assert projection['ids'] == 150 and len(projection['successors']) == 3 and projection['isolated'] and projection['history']
     assert all(item in all_ids for item in projection['successors'])
+    # R208 selector on final assets
+    selected = page.evaluate("""async () => {
+      const {FRACTIONS_STUDY: rows}=await import('../data/fractionsStudyPublished.js');
+      const {BANK,nextStudy,fractionStudyAvailability}=await import('../data/questionBank.js');
+      const {EXCLUSIVE_BANK}=await import('../data/contractualPublished.js');
+      const excluded=new Set([...BANK,...EXCLUSIVE_BANK].map(q=>q.id));
+      const result=[];
+      for (const level of ['basico','intermedio','avanzado']){
+        const scope={area:'matematicas',topic:'Aritmética',subtopic:'Fracciones',level},history=[];
+        for(let i=0;i<50;i++){
+          if(fractionStudyAvailability(scope,history).length!==50-i) throw Error('availability');
+          const {question:q}=nextStudy({...scope,history});
+          if(!rows.includes(q)||q.level!==level||excluded.has(q.id)||history.includes(q.id)) throw Error('selection');
+          history.push(q.id);
+        }
+        if(!nextStudy({...scope,history}).exhausted) throw Error('history');
+        result.push(...history);
+      }
+      return result;
+    }""")
+    assert len(selected) == len(set(selected)) == 150 and set(selected) <= all_ids
+    print('R208_PAGES_SELECTOR', len(selected))
     # Observations contain only the current ID, hash, comment and release identity.
     page.locator('#note').fill('Observación de prueba local')
     page.locator('#save').click()
