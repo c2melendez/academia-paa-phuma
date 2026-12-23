@@ -156,7 +156,7 @@ test('STEM-05: a well-formed but fabricated dependency digest cannot preserve a 
  forged[0].criterion_evidence.B.dependencies=old;
  forged[0].criterion_evidence.B.hash=criterionEvidenceHash(forged[0].criterion_evidence.B);
  assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].stale_criteria,['B']);
- assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
 });
 
 test('STEM-07: absent and altered Play capabilities never propagate item data',async()=>{
