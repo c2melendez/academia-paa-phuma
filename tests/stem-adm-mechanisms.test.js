@@ -1,8 +1,9 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {auditIdentities} from '../src/certification/identity.js';
-import {buildIndex,digest} from '../qa/certification/incremental-index.mjs';
+import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
@@ -11,10 +12,31 @@ import {productivityReview,macroCoverage} from '../qa/certification/macro-covera
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
 const policy={criterion_dependencies:{A:['source'],B:['oracle'],C:['source'],D:['source'],E:['source'],F:['source'],G:['source'],H:['ui']},dependency_hashes:{source:'a'.repeat(64),oracle:'b'.repeat(64),ui:'c'.repeat(64)}};
-const opts={dependencies:deps,...policy};
-const indexFor=(bank,options=policy)=>{
+const sourceFiles=Object.fromEntries([...'ABCDEFGH'].map(k=>[
+ 'qa/certification/fixtures/stem05-'+k+'.txt',Buffer.from('source bytes '+k)
+]));
+const sourceReceipts=[...'ABCDEFGH'].map(k=>{
+ const source_ref='qa/certification/fixtures/stem05-'+k+'.txt';
+ return {
+  id:q.id,criterion:k,criteria_revision:'7.11',repository:'c2melendez/academia-paa-phuma',
+  evidence_kind:'E1_CRITERION_SOURCE_FINGERPRINT',result:'success',
+  checkout:'1'.repeat(40),run_id:1,job_id:2,check_hash:fingerprint(q),
+  source_ref,source_sha256:createHash('sha256').update(sourceFiles[source_ref]).digest('hex')
+ };
+});
+const readSource=path=>sourceFiles[path];
+const evidenceOptions={...policy,source_receipts:sourceReceipts,readSource,
+ dependency_policy_complete:true,dependency_policy_mode:'EXACT_TEST_FIXTURE'};
+const opts={dependencies:deps,...evidenceOptions};
+const criterionEvidenceHash=row=>digest({
+ content_sha256:row.content_sha256,source_status:row.source_status,source_files:row.source_files,
+ source_sha256:row.source_sha256,source_receipt_sha256:row.source_receipt_sha256,
+ source_identity_sha256:row.source_identity_sha256,source_errors:row.source_errors,
+ dependencies:row.dependencies
+});
+const indexFor=(bank,options={})=>{
  const index=buildIndex(bank,auditIdentities(bank),[],deps);
- index.entries=attachCriterionEvidence(index.entries,bank,{dependencies:deps,...options});
+ index.entries=attachCriterionEvidence(index.entries,bank,{dependencies:deps,...evidenceOptions,...options});
  return index;
 };
 const task=(id,stage,criteria)=>({id,hash:'a'.repeat(64),scope:JSON.stringify(['naturales','Biología','Célula','basico']),stage,criteria});
@@ -42,7 +64,7 @@ test('STEM-05 PAA: planner consumes criterion impact and narrows REVALIDATE to a
  const base=indexFor([q]);
  const changed=indexFor([q],{...policy,dependency_hashes:{...policy.dependency_hashes,ui:'d'.repeat(64)}});
  const impact=criterionImpact(changed.entries,base.entries,opts);
- const criteria=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{kind:'INDIVIDUAL_CRITERION',criteria_revision:'7.11',source_sha256:'a'.repeat(64)}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ const criteria=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{kind:'INDIVIDUAL_CRITERION',criteria_revision:'7.11',source_sha256:base.entries[0].criterion_evidence[k].source_sha256}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
  const dossiers={authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,criteria_revision:'7.11',records:[{id:q.id,content_hash:changed.entries[0].content_hash,semantic_status:'REVIEW',criteria_revision:'7.11',criteria,stale_criteria:[],decision:'SUBMIT_NATIVE_ADJUDICATION',pending:[],insufficient:[]}]};
  const plan=simBatches(changed,dossiers,[q],impact);
  const batch=plan.batches.find(b=>b.items.some(i=>i.id===q.id));
@@ -131,7 +153,7 @@ test('STEM-05: a well-formed but fabricated dependency digest cannot preserve a 
  const forged=structuredClone(changedOracle.entries);
  const old=base.entries[0].criterion_evidence.B.dependencies;
  forged[0].criterion_evidence.B.dependencies=old;
- forged[0].criterion_evidence.B.hash=digest({content_sha256:forged[0].criterion_evidence.B.content_sha256,source_sha256:forged[0].criterion_evidence.B.source_sha256,dependencies:old});
+ forged[0].criterion_evidence.B.hash=criterionEvidenceHash(forged[0].criterion_evidence.B);
  assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
  assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
 });
@@ -153,6 +175,40 @@ test('STEM-05: never treat an unmatched index as its own historical baseline',as
  assert.equal(result.status,'RECOVER_BASELINE');
  assert.equal(result.stale_ids,null);
 });
+test('STEM-05 PAA: source bytes are read and a changed source invalidates only its criterion',()=>{
+ const base=indexFor([q]);
+ const changedFiles={...sourceFiles,'qa/certification/fixtures/stem05-A.txt':Buffer.from('changed source bytes A')};
+ const changedRead=path=>changedFiles[path];
+ const current=indexFor([q],{readSource:changedRead});
+ const impact=criterionImpact(current.entries,base.entries,{dependencies:deps,...evidenceOptions,readSource:changedRead});
+ assert.deepEqual(impact.records[0].stale_criteria,['A']);
+ assert.equal(impact.records[0].source_missing_criteria.includes('A'),true);
+ assert.equal(impact.reuse_authorized,false);
+});
+test('STEM-05 PAA: missing 7.11 source receipts and incomplete dependency policy fail closed',()=>{
+ const base=indexFor([q]);
+ const missing=indexFor([q],{source_receipts:[]});
+ const missingImpact=criterionImpact(missing.entries,base.entries,{dependencies:deps,...evidenceOptions,source_receipts:[]});
+ assert.deepEqual(missingImpact.records[0].stale_criteria,[...'ABCDEFGH']);
+ const incomplete=indexFor([q],{dependency_policy_complete:false});
+ const incompleteImpact=criterionImpact(incomplete.entries,base.entries,{dependencies:deps,...evidenceOptions,dependency_policy_complete:false});
+ assert.deepEqual(incompleteImpact.records[0].stale_criteria,[...'ABCDEFGH']);
+ assert.equal(incompleteImpact.dependency_policy_complete,false);
+});
+test('STEM-05 PAA: new and removed IDs are reported without dropping the cohort',()=>{
+ const base=indexFor([q]);
+ const q2={...q,id:'op-2',prompt:'3 + 4'};
+ const current=indexFor([q,q2]);
+ const impact=criterionImpact(current.entries,base.entries,opts);
+ assert.deepEqual(impact.new_ids,['op-2']);
+ assert.deepEqual(impact.removed_ids,[]);
+ assert.deepEqual(impact.records.find(x=>x.id==='op-2').stale_criteria,[...'ABCDEFGH']);
+ const onlyNew=indexFor([q2],{source_receipts:[]});
+ const changed=criterionImpact(onlyNew.entries,base.entries,{dependencies:deps,...evidenceOptions,source_receipts:[]});
+ assert.deepEqual(changed.new_ids,['op-2']);
+ assert.deepEqual(changed.removed_ids,['op-1']);
+});
+
 
 test('STEM-08: reconcile losses with recorded revocations and exclude missing counts',()=>{
  const loss={net_semantic_pass:-1,revoked:2,integrated:0,published:0};
