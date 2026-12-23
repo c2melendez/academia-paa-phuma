@@ -382,6 +382,7 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(audit.includes("if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'"));
  assert.ok(audit.includes('artifact-ids: 17012826874'));
  assert.ok(audit.includes('qa/certification/criterion-impact.mjs'));
+ assert.ok(audit.includes('qa/certification/native-admission-segment-current.mjs'));
  assert.ok(audit.includes('scripts/phuma-pair-baseline.mjs'));
  assert.ok(!deploy.includes('STEM-05'));
  assert.ok(pages.includes('id: publication_scope'));
