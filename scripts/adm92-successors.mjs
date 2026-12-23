@@ -143,8 +143,27 @@ export async function publishVersions(root,input){
  assert.equal(projection.ui.split(original).length,2,'exclusive controller import drift');
  projection.ui=projection.ui.replace(original,"from './certification/exclusiveDraft.js'");
  write('fractionsStudyPublished',{FRACTIONS_STUDY:live});
+ const {percentageProjection}=await import('../qa/certification/percentages-r207-practice.mjs');
+ const pc=percentageProjection(out.bundle,[...live,...input.excluded,...input.study,...out.operations,...out.cell,...out.exclusive]);
+ Object.assign(projection,fractionStudySources(projection.bank,projection.ui,true));
+ write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
+ writeFileSync(file('revision-docente-publica.json'),JSON.stringify(pc.bundle)+'\n');
  writeFileSync(bank,projection.bank);
  writeFileSync(ui,projection.ui);
- writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live)}));
+ const built=await import(pathToFileURL(bank).href+'?pc-final');
+ const permitted=new Map(pc.live.map(q=>[q.id,digest(q)]));
+ for(const level of ['basico','intermedio','avanzado']){
+  const scope={area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level},history=[];
+  for(let i=0;i<50;i++){
+   assert.equal(built.percentageStudyAvailability(scope,history).length,50-i);
+   const {question:q}=built.nextStudy({...scope,history});
+   assert.equal(q.level,level);
+   assert.equal(permitted.get(q.id),digest(q));
+   permitted.delete(q.id);history.push(q.id);
+  }
+  assert.ok(built.nextStudy({...scope,history}).exhausted);
+ }
+ assert.equal(permitted.size,0);
+ writeFileSync(file('adm92.json'),JSON.stringify({...marker,...changes,priorMain:marker.main,main:hash(projection.ui),fractionsStudy:digest(live),percentagesStudy:digest(pc.live)}));
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
 }
