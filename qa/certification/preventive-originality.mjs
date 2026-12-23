@@ -93,6 +93,15 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
  return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',records,duplicate_groups,
   distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
 }
+// Reusable PAA index producer for the existing M0 baseline and the bilateral R54 consumer.
+export function buildPaaStimulusIndexes({checkout,questionBank,gameBank}={}){
+ const question_bank=stimulusIdentityIndex({checkout,version:'active-bank-v3',items:questionBank});
+ const game_bank=stimulusIdentityIndex({checkout,version:'active-game-bank-v1',
+  items:gameBank.map(q=>({...q,mode:q.game}))});
+ return {schema:1,authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
+  checkout,identity_revision:question_bank.identity_revision,question_bank,game_bank,new_pass:0,
+  limitations:'Per-version and per-checkout IDs and fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'};
+}
 export function classifyIdentityPair(a,b){
  need(a&&b&&text(a.id)&&text(b.id)&&a.id!==b.id,'invalid identity pair');
  if(stimulusKey(a)===stimulusKey(b)){
