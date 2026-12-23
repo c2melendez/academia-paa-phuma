@@ -241,7 +241,7 @@ const CRITERION_DEPENDENCY_PATHS=[
  'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
  'qa/certification/verified-checks.json','scripts/phuma-pair-baseline.mjs',
  'tests/operationsR1-oracle.mjs','tests/math-engine.test.js',
- 'tests/stem-adm-mechanisms.test.js','.github/workflows/deploy.yml','package.json'
+ 'tests/stem-adm-mechanisms.test.js','.github/workflows/deploy.yml','.github/workflows/stem-audit.yml','package.json'
 ];
 export function criterionDependencySnapshot(){
  const paths=[...CRITERION_DEPENDENCY_PATHS].sort();
