@@ -99,6 +99,7 @@ jobs:
           repository: ${{ github.event.workflow_run.head_repository.full_name }}
           ref: ${{ steps.executed-checkout.outputs.sha }}
           persist-credentials: false
+          clean: false
 
       - name: Set up Node
         uses: actions/setup-node@v4
