@@ -87,9 +87,13 @@ continuity.criterion_evidence_summary={
  dependency_policy_mode:criterionDependency.policy_mode,
  new_pass:0
 };
+// Keep the current continuity attempt separate from the immutable historical
+// criterion index. The latter is an input to STEM-05 comparison only.
 const previousPath='reports/phuma-certification-continuity.json';
 const previous=existsSync(previousPath)?JSON.parse(readFileSync(previousPath,'utf8')):null;
-continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous,criterionOptions);
+const criterionBaselinePath='reports/stem05-reviewed-baseline.json';
+const criterionBaseline=existsSync(criterionBaselinePath)?JSON.parse(readFileSync(criterionBaselinePath,'utf8')):null;
+continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
