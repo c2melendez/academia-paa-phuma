@@ -146,7 +146,7 @@ jobs:
             baseline:{run_id:49822018770,artifact_id:17012826874,artifact_digest:'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b',checkout:'5771f2b497352605dc75e086fb2f85b9bf0a124c',index_count:989,index_sha256:'3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641'},
             result:{status:impact.status??'MISSING',inventory:evidence.inventory??null,source_bound_criteria:evidence.source_bound??0,source_missing_criteria:evidence.source_unbound??null,dependency_policy_complete:evidence.dependency_policy_complete??false,new_pass:impact.new_pass??0,reuse_authorized:impact.reuse_authorized??false,publication_authorized:impact.publication_authorized??false}
           };
-          writeFileSync('reports/stem05-execution-manifest.json',JSON.stringify(manifest,null,2)+'\\n');
+          writeFileSync('reports/stem05-execution-manifest.json',JSON.stringify(manifest,null,2)+'\n');
           console.log('STEM05_E1_EXECUTION '+JSON.stringify(manifest));
           NODE
       - name: Preserve the native STEM-05 execution evidence
