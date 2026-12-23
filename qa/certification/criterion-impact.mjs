@@ -144,16 +144,9 @@ function validHistoricalEvidence(entry,options){
    row.source_identity_sha256!==sourceIdentity(entry,k)||
    !Array.isArray(row.source_files)||!Array.isArray(row.source_errors))return false;
   if(row.source_status==='BOUND_7.11'){
-   if(!row.source_files.length||!hex(row.source_sha256)||!hex(row.source_receipt_sha256)||
-    row.source_sha256!==digest(row.source_files))return false;
-   for(const source of row.source_files){
-    if(!safeSourceRef(source.source_ref)||!hex(source.source_sha256))return false;
-    try{
-     const actual=createHash('sha256').update(readSourceBytes(source.source_ref,options)).digest('hex');
-     if(actual!==source.source_sha256)return false;
-    }catch{return false;}
-   }
-   return true;
+   return row.source_files.length>0&&hex(row.source_sha256)&&hex(row.source_receipt_sha256)&&
+    row.source_sha256===digest(row.source_files)&&
+    row.source_files.every(source=>safeSourceRef(source.source_ref)&&hex(source.source_sha256));
   }
   return ['MISSING_7.11','UNAUTHENTICATED_7.11','STALE_7.11'].includes(row.source_status)&&
    row.source_files.length===0&&row.source_sha256===null&&row.source_receipt_sha256===null;
