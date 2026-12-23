@@ -237,7 +237,7 @@ export function planAgainstReviewedIndex(entries,previous,options={}){
   checkout:'5771f2b497352605dc75e086fb2f85b9bf0a124c',
   run:49822018770,
   artifact:17012826874,
-  artifact_digest:'sha256:4e977d25d6f4e3b1c9b1e9c4f4b4b8b5c1d9d0f1a6b8c2e4f6a8d0c2e4f6a8d0',
+  artifact_digest:'sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b',
   index_sha256:'3cfc116fa454b70861e2caa734dfa080aa3756a335ef18e76712de5467843641',
   source_status:'HISTORICAL_SYNTHETIC_IDENTITY_ONLY'
  };
