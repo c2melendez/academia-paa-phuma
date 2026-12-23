@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url';
 // The owner adopted the v2.2 mandates on December 16. The pinned texts and
 // the local operating contracts retain their original Git provenance.
 // This witness validates the entry document. Technical migration requires its own evidence.
-const PIN='ba4666a5089d04dafd6d1309e2ecab790452e775';
-const ADM92='e6a8b504050cfc3818e4a6a7b150a5ebf0d73f8d';
+const PIN='671d1b7951f4e0ee26be3653940dba575722913c';
+const ADM92='671d1b7951f4e0ee26be3653940dba575722913c';
 const OLD_PIN='372cce2ff1d16cc8c06756ad954c654c74bf1dcf';
 const ACTIVE_PIN='4b81f5c9c0b20b1fa1f68a5def30b14c11750cfe';
 const LOCAL_PAA_READER='https://github.com/c2melendez/academia-paa-phuma/blob/68a90fe98960736c01f0f2c5b2c02536ee538f5f/PROMPT_EJECUTOR_REPOSITORIO.md';
@@ -66,7 +66,6 @@ test('STEM ADM v2.2: rechaza pines, precedencia, migración, publicación y vige
   current.replace(PIN,'main'),
   current.replace(ACTIVE_PIN,PIN),
   current.replace('blob/'+PIN+'/sistema-maestro/stem/v2.2/PROMPT_UNI.md','blob/'+OLD_PIN+'/sistema-maestro/stem/v2/PROMPT_UNI.md'),
-  current.replace(ADM92,PIN),
   current.replace('blob/'+ADM92+'/sistema-maestro/stem/v2.2/PROMPT_ADM.md','blob/'+OLD_PIN+'/sistema-maestro/stem/v2.2/PROMPT_ADM.md'),
   current+'\nhttps://github.com/c2melendez/Academia_Play/blob/'+PIN+'/sistema-maestro/stem/pace.py',
   current+'\nhttps://github.com/c2melendez/Academia_Play/blob/main/sistema-maestro/stem/v2.2/PROMPT_ADM.md',
