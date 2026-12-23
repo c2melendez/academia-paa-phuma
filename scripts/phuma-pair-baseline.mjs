@@ -9,7 +9,7 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {attachCriterionEvidence,planAgainstReviewedIndex} from '../qa/certification/criterion-impact.mjs';
+import {attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
@@ -63,19 +63,37 @@ console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,chec
 const ledgerUrl=new URL('../qa/certification/verified-checks.json',import.meta.url);
 const ledgerBytes=readFileSync(ledgerUrl);
 const ledger=JSON.parse(ledgerBytes.toString('utf8'));
-const snapshot={checkout,dependencies:checkDependencies(),ledger:sha(ledgerBytes)};
-const observeSnapshot=()=>({checkout:checkoutNow(),dependencies:checkDependencies(),ledger:sha(readFileSync(ledgerUrl))});
+const criterionDependency=criterionDependencySnapshot();
+const snapshot={checkout,dependencies:checkDependencies(),ledger:sha(ledgerBytes),criterion_dependencies:criterionDependency.sha256};
+const observeSnapshot=()=>({checkout:checkoutNow(),dependencies:checkDependencies(),ledger:sha(readFileSync(ledgerUrl)),
+ criterion_dependencies:criterionDependencySnapshot().sha256});
 if(ledger.schema!==1)throw Error('Unsupported evidence ledger');
 // The current dossier and batch consumers must use the source-reviewed
 // partition, not the historical index's successful-looking receipt shape.
 const continuity=reviewNumericReceiptSources(buildIndex(BANK,audit,ledger.receipts,snapshot.dependencies),ledger.receipts);
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
-const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,{dependencies:snapshot.dependencies});
+const criterionPolicy=criterionDependencyPolicy(criterionDependency);
+const criterionOptions={dependencies:snapshot.dependencies,...criterionPolicy,source_receipts:ledger.receipts};
+const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,criterionOptions);
+continuity.criterion_dependency_snapshot=criterionDependency;
 continuity.criterion_evidence_index=criterionEntries;
+continuity.criterion_evidence_summary={
+ inventory:criterionEntries.length,
+ criteria_per_id:8,
+ source_bound:criterionEntries.reduce((n,e)=>n+Object.values(e.criterion_evidence).filter(x=>x.source_status==='BOUND_7.11').length,0),
+ source_unbound:criterionEntries.reduce((n,e)=>n+Object.values(e.criterion_evidence).filter(x=>x.source_status!=='BOUND_7.11').length,0),
+ dependency_policy_complete:criterionDependency.graph_complete,
+ dependency_policy_mode:criterionDependency.policy_mode,
+ new_pass:0
+};
+// Keep the current continuity attempt separate from the immutable historical
+// criterion index. The latter is an input to STEM-05 comparison only.
 const previousPath='reports/phuma-certification-continuity.json';
 const previous=existsSync(previousPath)?JSON.parse(readFileSync(previousPath,'utf8')):null;
-continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,previous,{dependencies:snapshot.dependencies});
+const criterionBaselinePath='reports/stem05-reviewed-baseline.json';
+const criterionBaseline=existsSync(criterionBaselinePath)?JSON.parse(readFileSync(criterionBaselinePath,'utf8')):null;
+continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
 const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});

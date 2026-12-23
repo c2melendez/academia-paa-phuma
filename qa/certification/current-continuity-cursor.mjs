@@ -143,6 +143,14 @@ export function assertContinuitySnapshot(expected,observed){
    typeof v.dependencies==='string'&&/^[a-f0-9]{64}$/.test(v.dependencies)&&
    typeof v.ledger==='string'&&/^[a-f0-9]{64}$/.test(v.ledger),'invalid native continuity snapshot');
  }
- for(const field of ['checkout','dependencies','ledger'])
+ const criterionSnapshotPresent=Object.hasOwn(expected,'criterion_dependencies')||
+  Object.hasOwn(observed,'criterion_dependencies');
+ if(criterionSnapshotPresent)for(const v of [expected,observed])
+  need(typeof v.criterion_dependencies==='string'&&/^[a-f0-9]{64}$/.test(v.criterion_dependencies),
+   'invalid criterion dependency snapshot');
+ const fields=criterionSnapshotPresent?
+  ['checkout','dependencies','ledger','criterion_dependencies']:
+  ['checkout','dependencies','ledger'];
+ for(const field of fields)
   need(expected[field]===observed[field],'native continuity snapshot changed: '+field);
 }
