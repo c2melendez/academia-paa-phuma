@@ -53,7 +53,7 @@ jobs:
       - name: Recover current M0 evidence artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: ${{ steps.current-artifact.outputs.id }}
+          name: m0-verification
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .current-m0
