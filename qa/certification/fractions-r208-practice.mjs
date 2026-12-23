@@ -77,13 +77,22 @@ export function fractionStudySources(bank,ui,pc=false){
 // teacher rows remain REVIEW, and the shared exam inventory is never extended.
 export function reconcileFractionStudy(segment, reviewed, teacher, other, proof) {
   assert.equal(digest(proof),'f84338dc82db2b48409cfa31fdb531c3b07b5d63d3f1133833930f9b8947eb23','R208 Pages receipt drift');
+  return reconcilePublishedStudy(segment,teacher,proof,admitFractionStudy(segment,reviewed,teacher,other));
+}
+
+export function reconcilePercentageStudy(segment, reviewed, teacher, other, proof) {
+  assert.equal(digest(proof),'8a49fe43da314a0d53754fd9c0cef99cf99bc7fd24426922b5c5953ddf7d0f7b','R207 Pages receipt drift');
+  return reconcilePublishedStudy(segment,teacher,proof,admitStudyRows(segment,reviewed,teacher,other,'Porcentajes'));
+}
+
+function reconcilePublishedStudy(segment,teacher,proof,live) {
   const {ci,pages,checkout,source}=proof;
   assert.equal(checkout,ci.checkout);
   assert.equal(checkout,pages.marker);
   assert.equal(ci.conclusion,'success');
   assert.equal(pages.conclusion,'success');
   assert.equal(source.reviewed_segment,digest(segment));
-  const live=admitFractionStudy(segment,reviewed,teacher,other);
+  assert.equal(teacher.length,live.length);
   assert.equal(digest(live),proof.projection);
   const decisions=new Map(segment.records.map(r=>[r.id,r]));
   const evidence=new Map(proof.records.map(r=>[r.id,r]));

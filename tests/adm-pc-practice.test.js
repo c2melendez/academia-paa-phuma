@@ -17,3 +17,27 @@ test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
   assert.ok(Object.values(q.optionExplanations).every(x=>x.endsWith(q.explanation)));
  }
 });
+
+import {readFileSync} from 'node:fs';
+import {prepareArithmeticTeacherBundle} from '../scripts/export-revision-docente.mjs';
+import {projectReviewedFractions} from '../qa/certification/fractions-r208-teacher.mjs';
+import {percentageProjection} from '../qa/certification/percentages-r207-practice.mjs';
+import {reconcilePercentageStudy} from '../qa/certification/fractions-r208-practice.mjs';
+test('R207 Pages: exact published practice only, no exam or teacher approval',()=>{
+ const receipt=JSON.parse(readFileSync(new URL('../qa/certification/evidence/ADM-MATEMATICAS-01-PORCENTAJES-estudio-publication-e1.json',import.meta.url)));
+ const s=readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','estudio');
+ const bank=reviewedPercentages().map(x=>x.q);
+ const base=projectReviewedFractions(prepareArithmeticTeacherBundle());
+ const other=base.rows.filter(r=>r.subtopic!=='Porcentajes');
+ const {bundle}=percentageProjection(base,other);
+ const rows=bundle.rows.filter(r=>r.subtopic==='Porcentajes');
+ const check=(proof,others=other)=>reconcilePercentageStudy(s,bank,rows,others,proof);
+ const result=check(receipt);
+ assert.equal(result.semantic_pass,150);
+ assert.equal(result.full_exam_enabled,false);
+ assert.ok(result.admissions.every(r=>r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'));
+ assert.throws(()=>check(receipt,[bank[0]]),/overlap/);
+ for(const change of [p=>p.pages.marker='',p=>p.records.pop(),p=>p.records[0].criteria_scores='33333332',p=>p.records[99].content_hash=p.records[98].content_hash,p=>p.ci.run++]){
+  const copy=structuredClone(receipt);change(copy);assert.throws(()=>check(copy),/receipt drift/);
+ }
+});
