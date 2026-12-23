@@ -2,7 +2,7 @@ name: STEM-05 PAA baseline compare
 
 on:
   workflow_run:
-    workflows: ["ADM M0"]
+    workflows: ["Validate and build Academia PAA PHUMA"]
     types: [completed]
 
 permissions:
