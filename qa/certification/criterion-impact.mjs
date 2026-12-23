@@ -194,7 +194,9 @@ export function criterionImpact(currentEntries,previousEntries,options={}){
   need(validCurrentEvidence(entry,options,policy),'Invalid per-criterion current evidence');
   const base=previous.get(entry.id);
   if(base)need(validHistoricalEvidence(base,options),'Invalid per-criterion baseline evidence');
-  const contentChanged=!base||entry.content_hash!==base.content_hash||entry.check_hash!==base.check_hash;
+  const contentChanged=entry.content_hash!==base?.content_hash;
+  const stimulusChanged=!base||entry.check_hash!==base.check_hash;
+  const feedbackChanged=!!base&&contentChanged&&!stimulusChanged;
   const stale=base?CRITERIA.filter(k=>{
    const current=entry.criterion_evidence[k],prior=base.criterion_evidence[k];
    const sourceBound=current.source_status==='BOUND_7.11'&&prior.source_status==='BOUND_7.11'&&
@@ -202,7 +204,7 @@ export function criterionImpact(currentEntries,previousEntries,options={}){
     digest(current.source_files)===digest(prior.source_files);
    const dependencyBound=policy.complete&&current.dependencies===depsFor(policy,k)&&
     prior.dependencies===depsFor(policy,k);
-   return contentChanged||!sourceBound||!dependencyBound;
+   return stimulusChanged||(k==='E'&&feedbackChanged)||!sourceBound||!dependencyBound;
   }):[...CRITERIA];
   const sourceBoundCriteria=CRITERIA.filter(k=>entry.criterion_evidence[k].source_status==='BOUND_7.11');
   return {
