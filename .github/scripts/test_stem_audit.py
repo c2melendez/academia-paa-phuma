@@ -244,5 +244,27 @@ class StemReceiptParserTests(unittest.TestCase):
         self.assertTrue(any("checkout SHA" in x for x in result["errors"]))
         self.assertTrue(any("SHA-256 differs" in x for x in result["errors"]))
 
+
+class Stem06ReceiptScopeTests(unittest.TestCase):
+    def test_stem_06_is_in_audited_receipt_scope(self):
+        self.assertIn("06", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_06_bilateral_run_job_artifact_line_is_parseable(self):
+        line = (
+            "- [verify 159085897850](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51478703304/job/159085897850) · "
+            "[artifact 17725040947](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51478703304/artifacts/17725040947) · SHA-256 "
+            "`72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b`"
+        )
+        record = audit.parse_stem_receipt_line(line, "06")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["repository"], "c2melendez/desafio-gramatical")
+        self.assertEqual(record["run_id"], 51478703304)
+        self.assertEqual(record["job_id"], 159085897850)
+        self.assertEqual(record["artifact_id"], 17725040947)
+        self.assertEqual(record["declared_sha256"],
+                         "72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b")
+
 if __name__ == "__main__":
     unittest.main()
