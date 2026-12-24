@@ -73,6 +73,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: .github/scripts
+      - name: Validar sintaxis Python del auditor y sus pruebas
+        run: python3 -m py_compile .github/scripts/stem_audit.py .github/scripts/test_stem_audit.py
       - name: Probar regresiones de auditoría STEM
         run: python3 -m unittest discover -s .github/scripts -p 'test_stem_audit.py' -v
 
