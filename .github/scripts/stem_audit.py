@@ -195,6 +195,144 @@ def window_verdict(shas, runs, comments, end):
     return UNVERIFIED
 
 
+
+RECEIPT_RUN_RE = re.compile(
+    r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/job/(\d+)"
+)
+RECEIPT_ARTIFACT_RE = re.compile(
+    r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
+)
+RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
+STEM_RECEIPT_IDS = ("01", "03", "04", "05")
+
+
+def parse_stem_receipt_line(line, stem_id):
+    """Parse one ficha line only when run/job and artifact belong together."""
+    run_match = RECEIPT_RUN_RE.search(line)
+    artifact_match = RECEIPT_ARTIFACT_RE.search(line)
+    if not run_match or not artifact_match:
+        return None
+    run_repo = f"{run_match.group(1)}/{run_match.group(2)}"
+    artifact_repo = f"{artifact_match.group(1)}/{artifact_match.group(2)}"
+    run_id, job_id = int(run_match.group(3)), int(run_match.group(4))
+    artifact_run_id, artifact_id = int(artifact_match.group(3)), int(artifact_match.group(4))
+    if run_repo != artifact_repo or run_id != artifact_run_id:
+        return None
+    label = re.search(r"\[([^\]]+)\]\(https://github\.com/", line)
+    digest = RECEIPT_SHA_RE.search(line)
+    return {
+        "stem_id": stem_id,
+        "label": label.group(1) if label else "receipt",
+        "repository": run_repo,
+        "run_id": run_id,
+        "job_id": job_id,
+        "artifact_id": artifact_id,
+        "declared_sha256": digest.group(1).lower() if digest else None,
+    }
+
+
+def assess_stem_receipt(record, run, jobs, artifacts):
+    """Assess receipt identity and GitHub execution metadata, never product PASS."""
+    errors = []
+    if run.get("id") != record["run_id"]:
+        errors.append("run ID mismatch")
+    if run.get("status") != "completed" or run.get("conclusion") != "success":
+        errors.append(f"run not successful ({run.get('status')}/{run.get('conclusion')})")
+    job = next((j for j in jobs if j.get("id") == record["job_id"]), None)
+    if job is None:
+        errors.append("job not found in first attempt")
+    else:
+        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != 1:
+            errors.append("job run/attempt mismatch")
+        if job.get("status") != "completed" or job.get("conclusion") != "success":
+            errors.append(f"job not successful ({job.get('status')}/{job.get('conclusion')})")
+        if not run.get("head_sha") or job.get("head_sha") != run.get("head_sha"):
+            errors.append("job checkout SHA differs from run")
+    artifact = next((a for a in artifacts if a.get("id") == record["artifact_id"]), None)
+    if artifact is None:
+        errors.append("artifact not attached to referenced run")
+    else:
+        if artifact.get("expired"):
+            errors.append("artifact expired")
+        api_digest = artifact.get("digest")
+        if api_digest and record.get("declared_sha256"):
+            normalized = api_digest.removeprefix("sha256:").lower()
+            if normalized != record["declared_sha256"]:
+                errors.append("declared SHA-256 differs from GitHub artifact digest")
+    return {
+        **record,
+        "status": "VERIFIED_METADATA" if not errors else "REVIEW",
+        "errors": errors,
+        "head_sha": run.get("head_sha"),
+        "event": run.get("event"),
+        "run_url": run.get("html_url"),
+        "artifact_name": artifact.get("name") if artifact else None,
+        "api_digest_available": bool(artifact and artifact.get("digest")),
+    }
+
+
+def audit_stem_receipts():
+    """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
+    records = []
+    for stem_id in STEM_RECEIPT_IDS:
+        path = f"qa/stem/STEM-{stem_id}.md"
+        payload = gh(f"repos/{REPO}/contents/{path}")
+        if payload.get("encoding") != "base64" or not payload.get("content"):
+            raise ValueError(f"No se pudo leer la ficha nativa {path}")
+        import base64
+        markdown = base64.b64decode(payload["content"]).decode("utf-8")
+        for line in markdown.splitlines():
+            record = parse_stem_receipt_line(line, stem_id)
+            if record:
+                records.append(record)
+
+    if not records:
+        return ["### Recibos STEM-01/03/04/05", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+
+    cache = {}
+    results = []
+    for record in records:
+        key = (record["repository"], record["run_id"])
+        if key not in cache:
+            repo, run_id = key
+            run = gh(f"repos/{repo}/actions/runs/{run_id}")
+            jobs = collection(
+                f"repos/{repo}/actions/runs/{run_id}/attempts/1/jobs",
+                "jobs", count_key="total_count",
+            )
+            artifacts = collection(
+                f"repos/{repo}/actions/runs/{run_id}/artifacts",
+                "artifacts", count_key="total_count",
+            )
+            cache[key] = (run, jobs, artifacts)
+        run, jobs, artifacts = cache[key]
+        results.append(assess_stem_receipt(record, run, jobs, artifacts))
+
+    verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
+    lines = [
+        "### Recibos STEM-01/03/04/05",
+        f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
+        "",
+        "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
+        "|---|---|---:|---:|---|---|",
+    ]
+    for result in results:
+        sha = (result.get("head_sha") or "UNKNOWN")[:12]
+        status = result["status"]
+        if result["errors"]:
+            status += ": " + "; ".join(result["errors"])
+        if result.get("event") == "pull_request":
+            status += " (PR; no implica merge)"
+        if result.get("declared_sha256") and not result.get("api_digest_available"):
+            status += " (SHA declarado; digest API no expuesto)"
+        lines.append(
+            f"| STEM-{result['stem_id']} | {result['label']} | "
+            f"[{result['run_id']}]({result['run_url']}) / {result['job_id']} | "
+            f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
+        )
+    return lines
+
+
 def main():
     start, end = window()
     s, e = iso(start), iso(end)
@@ -237,6 +375,7 @@ def main():
         r["name"] = (r.get("name") or "").splitlines()[0][:70]
 
     comments = comments_in_window(start, end)
+    receipt_lines = audit_stem_receipts()
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -277,7 +416,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L)
+    body = "\n".join(L + [""] + receipt_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
