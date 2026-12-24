@@ -149,9 +149,11 @@ export async function publishVersions(root,input){
  Object.assign(projection,fractionStudySources(projection.bank,projection.ui,true));
  write('percentagesStudyPublished',{PERCENTAGES_STUDY:pc.live});
  const {projectFractions,fractionAdmissions}=await import('../qa/certification/fractions-release.mjs');
- const published=await projectFractions(input.contract,out.exclusive,out.records,pc.bundle,
+ const prior=await projectFractions(input.contract,out.exclusive,out.records,pc.bundle,
    [...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]);
- const additions=fractionAdmissions(published.bank.filter(q=>q.subtopic==='Fracciones'),published.bundle.rows);
+ const {projectPublic}=await import('../qa/certification/project-public.mjs');
+ const published=projectPublic(input.contract,prior);
+ const additions=[...fractionAdmissions(prior.bank.filter(q=>q.subtopic==='Fracciones'),prior.bundle.rows),...published.admissions];
  const records=[...out.records,...additions];
  await assert.rejects(()=>prepareContractualPlan(published.bank,input.contract,records,
   {excluded:[...input.excluded,...input.study,...out.operations,...out.cell,...live,...pc.live]}),/Déficit/);
@@ -180,7 +182,7 @@ export async function publishVersions(root,input){
   writeFileSync(out,JSON.stringify(hashes)+'\n');
   assert.deepEqual(JSON.parse(readFileSync(out)),hashes);
  }
- console.log('ADM_FRACTIONS_E1',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:records.length,exam_enabled:false,fractions_admitted:additions.length}));
+ console.log('ADM_FRACTIONS_E1',JSON.stringify({inventory:published.bank.length,teacher:published.bundle.rows.length,admissions:records.length,exam_enabled:false,public_admissions:additions.length}));
  console.log('ADM_R208_PRACTICE',live.length,'individual decisions, publication pending, exam unchanged');
 }
 

@@ -1,0 +1,698 @@
+[
+ {
+  "id": "adm-simulacro-porcentajes-basico-semillas",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-01",
+  "familyId": "semillas",
+  "prompt": "De 240 semillas, el 35 % germinó en la primera semana. ¿Cuántas germinaron esa semana?",
+  "options": [
+   "72",
+   "96",
+   "84",
+   "156"
+  ],
+  "correct": 2,
+  "explanation": "240 × 35 ÷ 100 = 84.",
+  "wrongExplanation": "240 × 35 ÷ 100 = 84.",
+  "optionExplanations": {
+   "0": "Aplicaste solo el 30 %.",
+   "1": "Aplicaste el 40 %.",
+   "2": "240 × 35 ÷ 100 = 84.",
+   "3": "Contaste las que no germinaron."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-butacas",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-02",
+  "familyId": "butacas",
+  "prompt": "Las 54 butacas ocupadas son el 60 % del aforo de una sala. ¿Cuántas butacas hay en total?",
+  "options": [
+   "90",
+   "60",
+   "36",
+   "81"
+  ],
+  "correct": 0,
+  "explanation": "El total es 54 ÷ 0,60 = 90.",
+  "wrongExplanation": "El total es 54 ÷ 0,60 = 90.",
+  "optionExplanations": {
+   "0": "El total es 54 ÷ 0,60 = 90.",
+   "1": "Confundiste la tasa con el aforo.",
+   "2": "Contaste solo las libres.",
+   "3": "Sumaste la mitad de las ocupadas."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-huerto",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-03",
+  "familyId": "huerto",
+  "prompt": "Un huerto pasó de 80 a 100 árboles. ¿En qué porcentaje aumentó el número de árboles?",
+  "options": [
+   "20",
+   "25",
+   "125",
+   "80"
+  ],
+  "correct": 1,
+  "explanation": "Los 20 nuevos se comparan con 80. Así, 20 ÷ 80 × 100 = 25 %.",
+  "wrongExplanation": "Los 20 nuevos se comparan con 80. Así, 20 ÷ 80 × 100 = 25 %.",
+  "optionExplanations": {
+   "0": "Dividiste el aumento entre el total final.",
+   "1": "Los 20 nuevos se comparan con 80. Así, 20 ÷ 80 × 100 = 25 %.",
+   "2": "Incluiste el 100 % inicial.",
+   "3": "Calculaste qué porcentaje del total final ya existía."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-lectura",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-04",
+  "familyId": "lectura",
+  "prompt": "La proporción de lectores semanales pasó del 32 % al 48 %. ¿Cuántos puntos porcentuales aumentó?",
+  "options": [
+   "50",
+   "80",
+   "40",
+   "16"
+  ],
+  "correct": 3,
+  "explanation": "La diferencia entre tasas es 48 − 32 = 16 puntos porcentuales.",
+  "wrongExplanation": "La diferencia entre tasas es 48 − 32 = 16 puntos porcentuales.",
+  "optionExplanations": {
+   "0": "Hallaste la variación relativa.",
+   "1": "Sumaste las dos tasas.",
+   "2": "Calculaste su media.",
+   "3": "La diferencia entre tasas es 48 − 32 = 16 puntos porcentuales."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-entrada",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-05",
+  "familyId": "entrada",
+  "prompt": "Una entrada de L 180 tiene un descuento del 15 %. ¿Cuántos lempiras se pagan?",
+  "options": [
+   "165",
+   "153",
+   "207",
+   "162"
+  ],
+  "correct": 1,
+  "explanation": "Se paga el 85 % de 180, que es 153.",
+  "wrongExplanation": "Se paga el 85 % de 180, que es 153.",
+  "optionExplanations": {
+   "0": "Restaste 15 lempiras.",
+   "1": "Se paga el 85 % de 180, que es 153.",
+   "2": "Aplicaste un aumento.",
+   "3": "Usaste solo un descuento del 10 %."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-votos",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-06",
+  "familyId": "votos",
+  "prompt": "En una elección, el 37 % votó por A y el 42 % por B. Cada persona votó una vez. ¿Qué porcentaje no votó por A ni por B?",
+  "options": [
+   "21",
+   "63",
+   "58",
+   "79"
+  ],
+  "correct": 0,
+  "explanation": "Los votos son disjuntos. Queda el 100 − 37 − 42 = 21 %.",
+  "wrongExplanation": "Los votos son disjuntos. Queda el 100 − 37 − 42 = 21 %.",
+  "optionExplanations": {
+   "0": "Los votos son disjuntos. Queda el 100 − 37 − 42 = 21 %.",
+   "1": "Excluiste únicamente a A.",
+   "2": "Excluiste únicamente a B.",
+   "3": "Contaste a quienes eligieron A o B."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-clubes",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-07",
+  "familyId": "clubes",
+  "prompt": "En un club participan 6 de sus 20 socios y en otro participan 18 de sus 30 socios. Nadie pertenece a ambos. ¿Qué porcentaje de los socios participa en total?",
+  "options": [
+   "45",
+   "60",
+   "52",
+   "48"
+  ],
+  "correct": 3,
+  "explanation": "Participan 24 de 50, es decir, el 48 %.",
+  "wrongExplanation": "Participan 24 de 50, es decir, el 48 %.",
+  "optionExplanations": {
+   "0": "Promediaste las tasas sin ponderar.",
+   "1": "Usaste solo el segundo club.",
+   "2": "Contaste a quienes no participan.",
+   "3": "Participan 24 de 50, es decir, el 48 %."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-basico-cajas",
+  "level": "basico",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-08",
+  "familyId": "cajas",
+  "prompt": "Una tienda tenía 50 cajas y ahora tiene 40. ¿En qué porcentaje debe aumentar la cantidad actual para volver a 50?",
+  "options": [
+   "20",
+   "80",
+   "25",
+   "10"
+  ],
+  "correct": 2,
+  "explanation": "Faltan 10 sobre las 40 actuales. El aumento es 10 ÷ 40 × 100 = 25 %.",
+  "wrongExplanation": "Faltan 10 sobre las 40 actuales. El aumento es 10 ÷ 40 × 100 = 25 %.",
+  "optionExplanations": {
+   "0": "Usaste la cantidad anterior como base.",
+   "1": "Comparaste las cajas actuales con las iniciales.",
+   "2": "Faltan 10 sobre las 40 actuales. El aumento es 10 ÷ 40 × 100 = 25 %.",
+   "3": "Diste el número de cajas que faltan."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-ruta",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-01",
+  "familyId": "ruta",
+  "prompt": "Una ruta de 360 km incluye 90 km de montaña. Si se recorre el 40 % del tramo que no es de montaña, ¿cuántos kilómetros se recorren?",
+  "options": [
+   "108",
+   "180",
+   "162",
+   "144"
+  ],
+  "correct": 0,
+  "explanation": "El tramo mide 360 − 90 = 270 km. El 40 % de 270 es 108 km.",
+  "wrongExplanation": "El tramo mide 360 − 90 = 270 km. El 40 % de 270 es 108 km.",
+  "optionExplanations": {
+   "0": "El tramo mide 360 − 90 = 270 km. El 40 % de 270 es 108 km.",
+   "1": "Sumaste la montaña al total antes de aplicar la tasa.",
+   "2": "Calculaste lo que falta en ese tramo.",
+   "3": "Usaste toda la ruta."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-uniforme",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-02",
+  "familyId": "uniforme",
+  "prompt": "Tras una rebaja del 20 % y un cargo fijo de L 36, un uniforme cuesta L 420. ¿Cuál era su precio en lempiras antes de ambos ajustes?",
+  "options": [
+   "525",
+   "489",
+   "384",
+   "480"
+  ],
+  "correct": 3,
+  "explanation": "Primero se retira el cargo. El 80 % del original es 384, así que el precio era 384 ÷ 0,80 = 480.",
+  "wrongExplanation": "Primero se retira el cargo. El 80 % del original es 384, así que el precio era 384 ÷ 0,80 = 480.",
+  "optionExplanations": {
+   "0": "Incluiste el cargo en el monto rebajado.",
+   "1": "Restaste el cargo después de invertir la rebaja.",
+   "2": "Solo retiraste el cargo.",
+   "3": "Primero se retira el cargo. El 80 % del original es 384, así que el precio era 384 ÷ 0,80 = 480."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-colmenas",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-03",
+  "familyId": "colmenas",
+  "prompt": "De 160 colmenas se retiraron 40 y luego se agregaron 72. ¿Qué porcentaje de aumento neto hubo respecto de las 160 iniciales?",
+  "options": [
+   "25",
+   "60",
+   "20",
+   "45"
+  ],
+  "correct": 2,
+  "explanation": "El aumento neto es 72 − 40 = 32. Sobre 160 equivale al 20 %.",
+  "wrongExplanation": "El aumento neto es 72 − 40 = 32. Sobre 160 equivale al 20 %.",
+  "optionExplanations": {
+   "0": "Calculaste la reducción inicial.",
+   "1": "Mediste el segundo aumento sobre las 120 restantes.",
+   "2": "El aumento neto es 72 − 40 = 32. Sobre 160 equivale al 20 %.",
+   "3": "Solo usaste las incorporaciones."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-asistencia",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-04",
+  "familyId": "asistencia",
+  "prompt": "En abril asistieron 42 de 60 invitados y en mayo 45 de 50. ¿Cuántos puntos porcentuales aumentó la asistencia?",
+  "options": [
+   "30",
+   "20",
+   "10",
+   "80"
+  ],
+  "correct": 1,
+  "explanation": "Las tasas son 70 % y 90 %. Su diferencia es de 20 puntos.",
+  "wrongExplanation": "Las tasas son 70 % y 90 %. Su diferencia es de 20 puntos.",
+  "optionExplanations": {
+   "0": "Calculaste la ausencia de abril.",
+   "1": "Las tasas son 70 % y 90 %. Su diferencia es de 20 puntos.",
+   "2": "Calculaste la ausencia de mayo.",
+   "3": "Promediaste las tasas."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-lote",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-05",
+  "familyId": "lote",
+  "prompt": "Un lote cuesta L 800. Su precio aumenta un 25 % y luego baja un 10 % del nuevo precio. ¿Cuántos lempiras cuesta al final?",
+  "options": [
+   "800",
+   "720",
+   "920",
+   "900"
+  ],
+  "correct": 3,
+  "explanation": "Primero cuesta 800 × 1,25 = 1000. Después se paga el 90 % de 1000, o sea 900.",
+  "wrongExplanation": "Primero cuesta 800 × 1,25 = 1000. Después se paga el 90 % de 1000, o sea 900.",
+  "optionExplanations": {
+   "0": "Supusiste que los cambios se cancelaban.",
+   "1": "Omitiste el aumento.",
+   "2": "Aplicaste ambas tasas al valor inicial.",
+   "3": "Primero cuesta 800 × 1,25 = 1000. Después se paga el 90 % de 1000, o sea 900."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-talleres",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-06",
+  "familyId": "talleres",
+  "prompt": "En una feria de 320 visitantes, el 25 % asistió solo al taller de arte y el 30 % solo al de ciencia. Nadie asistió a ambos. ¿Cuántos no asistieron a ninguno?",
+  "options": [
+   "176",
+   "224",
+   "144",
+   "240"
+  ],
+  "correct": 2,
+  "explanation": "Fuera de los dos talleres queda el 45 % de 320, que son 144 visitantes.",
+  "wrongExplanation": "Fuera de los dos talleres queda el 45 % de 320, que son 144 visitantes.",
+  "optionExplanations": {
+   "0": "Contaste asistentes.",
+   "1": "Solo excluiste el taller de ciencia.",
+   "2": "Fuera de los dos talleres queda el 45 % de 320, que son 144 visitantes.",
+   "3": "Solo excluiste el taller de arte."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-paquetes",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-07",
+  "familyId": "paquetes",
+  "prompt": "En un envío de 80 paquetes se dañó el 10 % y en otro de 120 se dañó el 20 %. ¿Qué porcentaje del total se dañó?",
+  "options": [
+   "16",
+   "32",
+   "15",
+   "14"
+  ],
+  "correct": 0,
+  "explanation": "Se dañaron 8 + 24 = 32 de 200 paquetes. Esto equivale al 16 %.",
+  "wrongExplanation": "Se dañaron 8 + 24 = 32 de 200 paquetes. Esto equivale al 16 %.",
+  "optionExplanations": {
+   "0": "Se dañaron 8 + 24 = 32 de 200 paquetes. Esto equivale al 16 %.",
+   "1": "Diste el número de paquetes dañados.",
+   "2": "Promediaste tasas sin considerar los tamaños.",
+   "3": "Intercambiaste los tamaños de los envíos."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-intermedio-granos",
+  "level": "intermedio",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-08",
+  "familyId": "granos",
+  "prompt": "Al secarse, un lote pierde el 20 % de sus 350 kg. ¿Qué porcentaje de la masa seca habría que añadirle para recuperar los 350 kg?",
+  "options": [
+   "20",
+   "25",
+   "70",
+   "80"
+  ],
+  "correct": 1,
+  "explanation": "Se pierden 70 kg y quedan 280 kg. Se requiere 70 ÷ 280 × 100 = 25 %.",
+  "wrongExplanation": "Se pierden 70 kg y quedan 280 kg. Se requiere 70 ÷ 280 × 100 = 25 %.",
+  "optionExplanations": {
+   "0": "Usaste la masa original.",
+   "1": "Se pierden 70 kg y quedan 280 kg. Se requiere 70 ÷ 280 × 100 = 25 %.",
+   "2": "Confundiste kilogramos con porcentaje.",
+   "3": "Hallaste la proporción conservada."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-plazas",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-01",
+  "familyId": "plazas",
+  "prompt": "Un centro ofrece 600 plazas. Se reserva el 15 % para becas y 30 plazas adicionales para intercambio, sin solapamiento. Si se ocupa el 75 % de las plazas restantes, ¿cuántas de esas plazas se ocupan?",
+  "options": [
+   "450",
+   "360",
+   "120",
+   "480"
+  ],
+  "correct": 1,
+  "explanation": "Para la última asignación quedan 600 − 90 − 30 = 480 plazas. Se ocupan 480 × 0,75 = 360.",
+  "wrongExplanation": "Para la última asignación quedan 600 − 90 − 30 = 480 plazas. Se ocupan 480 × 0,75 = 360.",
+  "optionExplanations": {
+   "0": "No descontaste las reservas.",
+   "1": "Para la última asignación quedan 600 − 90 − 30 = 480 plazas. Se ocupan 480 × 0,75 = 360.",
+   "2": "Calculaste las que quedaron vacías en la última asignación.",
+   "3": "Diste todas las plazas restantes."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-instrumento",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-02",
+  "familyId": "instrumento",
+  "prompt": "El precio de un instrumento aumentó el 20 % y después se redujo el 25 % sobre el nuevo precio. Si al final costó L 810, ¿cuál era su precio inicial en lempiras?",
+  "options": [
+   "729",
+   "675",
+   "900",
+   "810"
+  ],
+  "correct": 2,
+  "explanation": "El factor combinado es 1,20 × 0,75 = 0,90. El precio inicial era 810 ÷ 0,90 = 900.",
+  "wrongExplanation": "El factor combinado es 1,20 × 0,75 = 0,90. El precio inicial era 810 ÷ 0,90 = 900.",
+  "optionExplanations": {
+   "0": "Aplicaste de nuevo el factor combinado.",
+   "1": "Solo deshiciste el aumento.",
+   "2": "El factor combinado es 1,20 × 0,75 = 0,90. El precio inicial era 810 ÷ 0,90 = 900.",
+   "3": "Supusiste que los cambios se compensaban."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-cosecha",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-03",
+  "familyId": "cosecha",
+  "prompt": "La cosecha de una finca subió de 400 a 500 quintales y luego bajó un 12 % de esos 500. ¿En qué porcentaje superó la cosecha final a la inicial?",
+  "options": [
+   "25",
+   "12",
+   "13",
+   "10"
+  ],
+  "correct": 3,
+  "explanation": "Quedaron 440 quintales. El exceso de 40 sobre 400 representa el 10 %.",
+  "wrongExplanation": "Quedaron 440 quintales. El exceso de 40 sobre 400 representa el 10 %.",
+  "optionExplanations": {
+   "0": "Ignoraste la caída.",
+   "1": "Diste únicamente la tasa de descenso.",
+   "2": "Restaste tasas que tienen bases distintas.",
+   "3": "Quedaron 440 quintales. El exceso de 40 sobre 400 representa el 10 %."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-residuos",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-04",
+  "familyId": "residuos",
+  "prompt": "Una planta recicló el 40 % de 250 toneladas. Al mes siguiente recibió 50 toneladas más y recicló 65 toneladas más que antes. ¿En cuántos puntos porcentuales aumentó la tasa de reciclaje?",
+  "options": [
+   "15",
+   "26",
+   "55",
+   "65"
+  ],
+  "correct": 0,
+  "explanation": "Pasó de reciclar 100 de 250 a reciclar 165 de 300. La tasa pasó de 40 % a 55 %, una ganancia de 15 puntos.",
+  "wrongExplanation": "Pasó de reciclar 100 de 250 a reciclar 165 de 300. La tasa pasó de 40 % a 55 %, una ganancia de 15 puntos.",
+  "optionExplanations": {
+   "0": "Pasó de reciclar 100 de 250 a reciclar 165 de 300. La tasa pasó de 40 % a 55 %, una ganancia de 15 puntos.",
+   "1": "Dividiste las 65 toneladas adicionales por el total antiguo.",
+   "2": "Diste la tasa final.",
+   "3": "Confundiste el aumento en toneladas con puntos."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-fondo",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-05",
+  "familyId": "fondo",
+  "prompt": "De un fondo de L 2400 se usa el 25 % en libros y el 20 % del saldo en equipo. Se ahorra el 30 % de lo que entonces queda. ¿Cuántos lempiras se ahorran?",
+  "options": [
+   "540",
+   "396",
+   "432",
+   "720"
+  ],
+  "correct": 2,
+  "explanation": "Quedan 1800 después de los libros y 1440 después del equipo. El 30 % de 1440 es 432.",
+  "wrongExplanation": "Quedan 1800 después de los libros y 1440 después del equipo. El 30 % de 1440 es 432.",
+  "optionExplanations": {
+   "0": "Omitiste el gasto en equipo.",
+   "1": "Calculaste ambos gastos sobre el fondo inicial.",
+   "2": "Quedan 1800 después de los libros y 1440 después del equipo. El 30 % de 1440 es 432.",
+   "3": "Calculaste el ahorro sobre el fondo inicial."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-tramos",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-06",
+  "familyId": "tramos",
+  "prompt": "De los 500 tramos de una red, el 24 % requiere pintura y el 18 % requiere señalización. Ningún tramo requiere ambas. Si se inspecciona el 60 % de los que no requieren esas tareas, ¿cuántos se inspeccionan?",
+  "options": [
+   "290",
+   "126",
+   "116",
+   "174"
+  ],
+  "correct": 3,
+  "explanation": "El 58 % de los tramos no requiere ninguna tarea. De esos 290 tramos se inspeccionan 290 × 0,60 = 174.",
+  "wrongExplanation": "El 58 % de los tramos no requiere ninguna tarea. De esos 290 tramos se inspeccionan 290 × 0,60 = 174.",
+  "optionExplanations": {
+   "0": "Omitiste el último porcentaje.",
+   "1": "Inspeccionaste el grupo que sí requiere tareas.",
+   "2": "Calculaste los que siguen sin inspección en ese grupo.",
+   "3": "El 58 % de los tramos no requiere ninguna tarea. De esos 290 tramos se inspeccionan 290 × 0,60 = 174."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-bibliotecas",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-07",
+  "familyId": "bibliotecas",
+  "prompt": "En una biblioteca se prestó el 30 % de 200 libros. En otra hay 300 libros. Si entre ambas se prestó el 48 % de los 500 libros, ¿qué porcentaje se prestó en la segunda biblioteca?",
+  "options": [
+   "36",
+   "60",
+   "80",
+   "66"
+  ],
+  "correct": 1,
+  "explanation": "Se prestaron 240 en total y 60 en la primera. Los 180 de la segunda representan el 60 % de 300.",
+  "wrongExplanation": "Se prestaron 240 en total y 60 en la primera. Los 180 de la segunda representan el 60 % de 300.",
+  "optionExplanations": {
+   "0": "Dividiste los 180 entre el total de ambas.",
+   "1": "Se prestaron 240 en total y 60 en la primera. Los 180 de la segunda representan el 60 % de 300.",
+   "2": "Asignaste los 240 préstamos a la segunda.",
+   "3": "Usaste una media simple de las tasas."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ },
+ {
+  "id": "adm-simulacro-porcentajes-avanzado-reserva",
+  "level": "avanzado",
+  "bankRole": "simulacro",
+  "area": "matematicas",
+  "topic": "Aritmética",
+  "subtopic": "Porcentajes",
+  "objective": "PC-08",
+  "familyId": "reserva",
+  "prompt": "Una reserva de 800 litros disminuyó un 25 % y luego un 20 % del saldo. ¿En qué porcentaje debe aumentar el volumen actual para alcanzar 720 litros?",
+  "options": [
+   "50",
+   "30",
+   "40",
+   "20"
+  ],
+  "correct": 0,
+  "explanation": "Quedan 800 × 0,75 × 0,80 = 480 litros. Faltan 240, que son el 50 % de 480.",
+  "wrongExplanation": "Quedan 800 × 0,75 × 0,80 = 480 litros. Faltan 240, que son el 50 % de 480.",
+  "optionExplanations": {
+   "0": "Quedan 800 × 0,75 × 0,80 = 480 litros. Faltan 240, que son el 50 % de 480.",
+   "1": "Dividiste lo que falta entre los 800 iniciales.",
+   "2": "Calculaste la pérdida respecto al inicio.",
+   "3": "Solo consideraste el aumento de 600 a 720."
+  },
+  "source": "Guía PRE-U UNAH 2026, p. 6. Porcentaje. Ejercicio original.",
+  "anchorPrintedPage": 6,
+  "bankVersion": 1
+ }
+]

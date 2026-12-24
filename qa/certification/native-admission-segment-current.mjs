@@ -134,7 +134,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
     .replace(`probe.replace(b"case 'math':", display + b"case 'math':")`,"Path('scripts/probe-adm92.js').read_bytes()")
     .replace(/    # AMS extension\.[\s\S]*?(?=    observed = measured\.evaluate)/,''))
   : audit;
- const r3=['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930','d1059108679164f8021b4bc0e3da43aa35832a88'].includes(gitBlob(originalAudit))&&
+ const r3=(gitBlob(currentAudit)==='9502c8ffa45b42b1b5d97d250744b83d627277fb'||['fb207de4c4b5450fd0aae2081ad733e94b666b6e','b34b4186e0588caa3558a8e5b23a89b5e28a6930','d1059108679164f8021b4bc0e3da43aa35832a88'].includes(gitBlob(originalAudit)))&&
   gitBlob(read(r3Pages))==='9b87ba89d8c91113b2215153c9ddfccd8ca29687';
  for(const [path,expected] of Object.entries(nativeStudyPins)){
   if(r3&&(path===r3Audit||path===r3Pages))continue;
@@ -213,7 +213,7 @@ export function recoverProportionsExam(simulacro,repaso,readPrivate){
  return recoverReservedExam(simulacro,repaso,readPrivate,studyScope,'Proporciones',7);
 }
 
-// Only fingerprints are committed. Private bytes are supplied by the caller.
+// Optional historical recovery only. The public C09 route uses project-public.mjs.
 // A complete recovery is not a Pages receipt and cannot activate the exam.
 export function recoverFractionsExam(simulacro,repaso,readPrivate){
  return recoverReservedExam(simulacro,repaso,readPrivate,'MATEMATICAS-01-FRACCIONES','Fracciones',6);
