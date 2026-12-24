@@ -184,5 +184,51 @@ class VerdictTests(unittest.TestCase):
             self.assertEqual(self.verdict([run()], set()), audit.OLD_RUNS)
 
 
+
+class StemReceiptParserTests(unittest.TestCase):
+    def test_parses_only_matching_run_job_and_artifact(self):
+        line = (
+            "- [m0-verification](https://github.com/acme/paa/actions/runs/101/job/202) "
+            "· [ZIP](https://github.com/acme/paa/actions/runs/101/artifacts/303) "
+            "· SHA-256 " + chr(96) + "a" * 64 + chr(96)
+        )
+        parsed = audit.parse_stem_receipt_line(line, "01")
+        self.assertEqual(parsed["repository"], "acme/paa")
+        self.assertEqual(parsed["run_id"], 101)
+        self.assertEqual(parsed["job_id"], 202)
+        self.assertEqual(parsed["artifact_id"], 303)
+        self.assertEqual(parsed["declared_sha256"], "a" * 64)
+
+    def test_rejects_receipt_links_from_different_runs_or_repositories(self):
+        lines = [
+            "https://github.com/acme/paa/actions/runs/101/job/202 "
+            "https://github.com/acme/paa/actions/runs/102/artifacts/303",
+            "https://github.com/acme/paa/actions/runs/101/job/202 "
+            "https://github.com/acme/other/actions/runs/101/artifacts/303",
+        ]
+        for line in lines:
+            with self.subTest(line=line):
+                self.assertIsNone(audit.parse_stem_receipt_line(line, "03"))
+
+    def test_receipt_metadata_requires_successful_run_job_and_artifact(self):
+        record = {"stem_id":"03","label":"bilateral","repository":"acme/paa",
+                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
+        run = {"id":101,"status":"completed","conclusion":"success",
+               "head_sha":"b"*40,"event":"pull_request","html_url":"https://example/run"}
+        jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
+                 "conclusion":"success","head_sha":"b"*40}]
+        artifacts = [{"id":303,"name":"stem03","expired":False}]
+        good = audit.assess_stem_receipt(record, run, jobs, artifacts)
+        self.assertEqual(good["status"], "VERIFIED_METADATA")
+        self.assertEqual(good["event"], "pull_request")
+        bad = audit.assess_stem_receipt(
+            record, run | {"conclusion":"failure"},
+            jobs, [{"id":303,"name":"stem03","expired":True}],
+        )
+        self.assertEqual(bad["status"], "REVIEW")
+        self.assertTrue(any("run not successful" in x for x in bad["errors"]))
+        self.assertTrue(any("artifact expired" in x for x in bad["errors"]))
+
+
 if __name__ == "__main__":
     unittest.main()
