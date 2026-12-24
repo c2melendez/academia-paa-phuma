@@ -1,6 +1,6 @@
 # STEM-10 — Selección de regresión por impacto · ADM PAA-PHUMA
 
-**Corte de código:** 2026-12-24 · **Rama:** `main` · **HEAD observado:** `76813c0b19fc4dd62435d8a0b408640efc5ed305`. El snapshot E2 de 30 rutas coincide con el checkout `9b5035ee`; el diff posterior solo modificó esta ficha y el lector local de compatibilidad Cell.  
+**Corte de código:** 2026-12-24 · **Rama:** `main` · **Checkout E2 observado:** `f60865b721618d73792549755c48fcaff1a0519a`. La tabla de 29 rutas refleja los blobs actuales del grafo A–H; los archivos auxiliares del selector STEM-10 se registran aparte y no se incorporan a ese contrato.  
 **Estado heredado de la matriz nativa:** IMPLEMENTADO — VIGENTE para el alcance histórico de selección por criterio probado en la versión anterior. **Estado ampliado actual:** REVALIDACIÓN PENDIENTE; el grafo de dependencias A–H sigue siendo un superset conservador incompleto.  
 **Autoridad:** STEM v2.2 §12 STEM-10 y perfil ADM v2.2. Esta ficha no concede PASS de producto, adjudicación, publicación ni permiso para omitir CI.
 
@@ -15,7 +15,7 @@ El planificador actual `qa/certification/criterion-impact.mjs`:
 - devuelve una proyección consultiva con `new_pass: 0`, `reuse_authorized: false` y `publication_authorized: false`;
 - conserva evidencia histórica sintética como historia, pero no la convierte en huella de bytes verificada.
 
-El `criterionDependencySnapshot()` ahora calcula SHA-256 de **30 rutas nativas** del productor, adjudicación, oráculos, runner, pruebas, workflows y manifiesto. El snapshot declara explícitamente `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. `criterionDependencyPolicy()` asigna ese superset completo a A–H y marca `dependency_policy_complete: false`. Por tanto, el planificador falla de forma conservadora y **no puede reducir el conjunto de regresión por criterio** usando el snapshot real. Los tests con un mapa exacto de fixture demuestran la capacidad lógica de invalidar solo el criterio afectado; no prueban que el grafo real de producción esté particionado.
+El `criterionDependencySnapshot()` ahora calcula SHA-256 de **29 rutas nativas** del productor, adjudicación, oráculos, runner, pruebas, workflows y manifiesto. El snapshot declara explícitamente `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. `criterionDependencyPolicy()` asigna ese superset completo a A–H y marca `dependency_policy_complete: false`. Por tanto, el planificador falla de forma conservadora y **no puede reducir el conjunto de regresión por criterio** usando el snapshot real. Los tests con un mapa exacto de fixture demuestran la capacidad lógica de invalidar solo el criterio afectado; no prueban que el grafo real de producción esté particionado.
 
 `scripts/phuma-pair-baseline.mjs` consume el snapshot y la política reales y pasa esa política al planificador. Por ello, la limitación no es solo documental: está en la ruta de producción.
 
@@ -27,7 +27,7 @@ Se separan tres mecanismos:
 2. **Runner M0 en `scripts/qa-module.mjs`:** conserva syntax, tests, coverage, quality, games, inventory y build. Solo comparte syntax→build cuando la cadena exacta y su fingerprint permanecen idénticos; las demás obligaciones continúan ejecutándose.
 3. **Selector `cell_scope` de `.github/workflows/deploy.yml`:** acota exclusivamente dos controles browser de Célula en PR. La excepción es `required=false) únicamente cuando el diff contiene exactamente `README.md`, solo con cambios de espacio al final de línea, y coinciden BASE_SHA, HEAD, GITHUB_SHA y primer padre. Cualquier archivo funcional, cambio mixto, README sustantivo, base ausente, linaje incorrecto o diff fallido produce `required=true`. El resto de M0 y de la suite browser no se reduce.
 
-Para que la regla sea verificable sin duplicar un selector paralelo, se extrajo al mismo módulo `scripts/qa-module.mjs` como `cellCandidateScope()` / `resolveCellCandidateScope()`; el paso nativo del workflow ahora invoca `node scripts/qa-module.mjs --cell-scope`. Las pruebas existentes en `tests/stem-adm-mechanisms.test.js` cubren README editorial, README sustantivo, cambio funcional, cambio mixto, identidad/linaje desconocido, diff incompleto y resolución Git simulada. El snapshot 7.11 incorpora `scripts/qa-module.mjs` entre sus 30 rutas para que la huella del selector sea parte de la dependencia observada.
+Para que la regla sea verificable sin duplicar un selector paralelo, se extrajo al mismo módulo `scripts/qa-module.mjs` como `cellCandidateScope()` / `resolveCellCandidateScope()`; el paso nativo del workflow ahora invoca `node scripts/qa-module.mjs --cell-scope`. Las pruebas aisladas `tests/stem-10-cell-scope.test.js` cubren README editorial, README sustantivo, cambio funcional, cambio mixto, identidad/linaje desconocido, diff incompleto y resolución Git simulada. Se mantienen fuera de `tests/stem-adm-mechanisms.test.js` para no alterar el instrumento de STEM-05. El helper `scripts/qa-module.mjs` y el test nuevo se registran como fuentes suplementarias de STEM-10, no como dependencias criterio A–H.
 
 `scripts/wait-exact-ci.mjs` + `pages-docente.yml` corresponden al mecanismo STEM-09 de reutilización del inventario M0 entre CI y Pages. No son el selector de regresión por impacto STEM-10 y no se usan para afirmar que se seleccionaron suites según los archivos modificados.
 
@@ -49,7 +49,7 @@ El intento intermedio [51514474192](https://github.com/c2melendez/academia-paa-p
 
 ## Huellas E2 del grafo de dependencias (Git blob SHA en HEAD observado)
 
-El snapshot actual incluye estas 30 rutas; los hashes de esta tabla son Git blob SHA del checkout `9b5035ee`, no hashes SHA-256 del contenido calculados por el snapshot.
+El snapshot actual incluye estas 29 rutas; los hashes de esta tabla son Git blob SHA del checkout `9b5035ee`, no hashes SHA-256 del contenido calculados por el snapshot.
 
 | Ruta | Git blob SHA |
 |---|---|
@@ -59,7 +59,7 @@ El snapshot actual incluye estas 30 rutas; los hashes de esta tabla son Git blob
 | `src/certification/freshExam.js` | `7a5460bcb2693d281a3e0ee84eaaeae44775e5c8` |
 | `src/feedback.js` | `7d395346b32b6fc0f7a9b064dcc57f9ebcafefbf` |
 | `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
-| `qa/certification/criterion-impact.mjs` | `de7beace7a19b63a3bc051e7ce0b4c5356b89e45` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
 | `qa/certification/check-provenance.mjs` | `701367b23b67bdd238b4742f302c1bf6cfe3b0de` |
 | `qa/certification/adjudication-current.mjs` | `f5cbde7b86558ced85cd3c1a6762df785848bc80` |
 | `qa/certification/adjudication.mjs` | `2476a30a494083f7ef7f68390495c797b5d05a93` |
@@ -74,20 +74,21 @@ El snapshot actual incluye estas 30 rutas; los hashes de esta tabla son Git blob
 | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
 | `qa/certification/verified-checks.json` | `3e0bb87b8ec0d3b0fd463cd81c8617bb8b6b1bc6` |
 | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
-| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
 | `tests/operationsR1-oracle.mjs` | `efedea0cca8382ebeaf108aa53ec7f33a01cdd01` |
 | `tests/math-engine.test.js` | `708ddb553d3a93db1f370890b23ab4a3ec191554` |
-| `tests/stem-adm-mechanisms.test.js` | `06d8a4d5fcbdd1d82b48a264b47e51090381361f` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
 | `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
 | `.github/workflows/stem-audit.yml` | `cc8f7e989ef5f590f0a072c31866998637be43dd` |
 | `.github/workflows/pages-docente.yml` | `dd758c2c3c0537623cacdfb35301ea584dfe1704` |
 | `qa/certification/native-admission-segment-current.mjs` | `583c8aacbaa89474fe7a9677abd354f4755e0a34` |
 | `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
 
-Fuera del snapshot de 30 rutas, pero relevantes para la compatibilidad del recibo E1 del selector Cell:
+Fuera del snapshot de 29 rutas, pero relevantes para el selector y la compatibilidad del recibo E1 del selector Cell:
 
 | Archivo | Git blob SHA |
 |---|---|
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
+| `tests/stem-10-cell-scope.test.js` | `3e43763b9796ce6d6a49ce1693036b92e8e1a5cf` |
 | `qa/certification/cell-publication-e1.mjs` | `bb2860ca583107d9c3a4198353dda3a38d97f266` |
 | `qa/certification/cell-study-local-g-review.mjs` | `60bed15b1fbd0df1a28947c092784e07eead97f1` |
 
@@ -99,5 +100,5 @@ Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d
 
 `.github/scripts/stem_audit.py` incluye STEM-10 en el lector de recibos y huellas; `.github/scripts/test_stem_audit.py` prueba el parseo de su recibo y sus fuentes E2. El workflow `.github/workflows/stem-audit.yml` conserva la auditoría nativa. No se creó un ledger, planificador, workflow o gate paralelo.
 
-**Dictamen:** IMPLEMENTADO — VIGENTE solo para el alcance histórico exacto ya probado; **REVALIDACIÓN PENDIENTE** para la selección actual por impacto. El snapshot de 30 rutas es útil para invalidación conservadora, pero no constituye un grafo A–H completo ni habilita omitir suites. El helper de `cell_scope` reduce únicamente dos controles browser específicos bajo una excepción editorial estricta; la suite M0 y las demás pruebas permanecen obligatorias.  
+**Dictamen:** IMPLEMENTADO — VIGENTE solo para el alcance histórico exacto ya probado; **REVALIDACIÓN PENDIENTE** para la selección actual por impacto. El cambio de `.github/workflows/deploy.yml` altera una de las 29 huellas compartidas y debe invalidar conservadoramente el snapshot A–H; no se transfiere el cierre histórico de STEM-05 a la nueva huella. El helper y su prueba se registran aparte, sin modificar el planificador ni el test nativo de STEM-05. El snapshot no constituye un grafo A–H completo ni habilita omitir suites. El helper de `cell_scope` reduce únicamente dos controles browser específicos bajo una excepción editorial estricta; la suite M0 y las demás pruebas permanecen obligatorias.  
 **Siguiente acción:** confirmar un PR posterior a la refactorización donde el workflow ejecute `--cell-scope` en su rama positiva y, en una prueba controlada de README editorial, la rama de excepción; completar y revisar la partición de dependencias A–H antes de cualquier selección más estrecha.
