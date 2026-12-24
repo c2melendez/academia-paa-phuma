@@ -90,6 +90,10 @@ jobs:
             .github/scripts
             qa/stem
             qa/certification/criterion-impact.mjs
+            qa/certification/production-batches.mjs
+            qa/certification/incremental-index.mjs
+            qa/certification/continuity-cas.mjs
+            qa/certification/current-continuity-cursor.mjs
             qa/certification/percentages-r207-oracle.mjs
             qa/certification/fractions-r208-oracle.mjs
             qa/certification/operations-exam-oracle.mjs
@@ -98,6 +102,7 @@ jobs:
             qa/certification/preventive-originality.mjs
             scripts/phuma-pair-baseline.mjs
             tests/stem-adm-mechanisms.test.js
+            tests/adm-current-continuity-cursor.test.js
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
