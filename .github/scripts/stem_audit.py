@@ -204,7 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "09", "10")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "09", "10", "11")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -229,6 +229,12 @@ STEM_AUDIT_SCOPE_NOTES = {
         "workflows. No ejecuta la comparación semántica, no mide tiempos de CI, no detecta por sí "
         "sola duplicados en bancos no exportados y no concede PASS, REUSE ni aceptación de "
         "producto. Verificar metadatos de un recibo histórico no descarta estas discrepancias."
+    ),
+    "11": (
+        "STEM-11: contrasta agrupación, índice de identidad, writer lanes, cursor, "
+        "continuidad M1/M2, CAS, planificador 7.11 y pruebas nativas. La observación "
+        "es estática: no demuestra lote real, adjudicación individual, lease vivo ni "
+        "productividad. No concede PASS, REUSE ni aceptación de producto."
     ),
 }
 
@@ -302,9 +308,9 @@ def assess_stem_receipt(record, run, jobs, artifacts):
         errors.append(f"run not successful ({run.get('status')}/{run.get('conclusion')})")
     job = next((j for j in jobs if j.get("id") == record["job_id"]), None)
     if job is None:
-        errors.append("job not found in first attempt")
+        errors.append("job not found in latest run attempt")
     else:
-        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != 1:
+        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != run.get("run_attempt", 1):
             errors.append("job run/attempt mismatch")
         if job.get("status") != "completed" or job.get("conclusion") != "success":
             errors.append(f"job not successful ({job.get('status')}/{job.get('conclusion')})")
@@ -511,6 +517,57 @@ def format_stem03_observation(obs):
     return lines
 
 
+def assess_stem11_observation(obs):
+    """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
+    required={"batching":"BATCH_PLANNER_MISSING","indexing":"NATIVE_INDEX_MISSING",
+              "continuity":"M1_M2_CONTINUITY_MISSING","cas":"CAS_WRITER_GUARD_MISSING",
+              "planner":"CRITERION_PLANNER_711_MISSING","tests":"STEM11_NATIVE_TESTS_MISSING",
+              "no_pass_guard":"BATCH_PASS_GUARD_MISSING"}
+    findings=[]
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-11 en el checkout"})
+    for key,code in required.items():
+        if not obs.get(key): findings.append({"id":code,"detail":key})
+    if obs.get("dependency_graph_complete") is False:
+        findings.append({"id":"DEPENDENCY_GRAPH_INCOMPLETE","detail":"snapshot conservador incompleto; REUSE selectivo permanece bloqueado"})
+    return {"mechanism":"STEM-11",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def observe_paa_stem11(root):
+    root=Path(root)
+    paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
+           "qa/certification/continuity-cas.mjs","qa/certification/criterion-impact.mjs",
+           "qa/certification/current-continuity-cursor.mjs","tests/stem-adm-mechanisms.test.js",
+           "tests/adm-current-continuity-cursor.test.js"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem11_observation({"checkout_incomplete":True})
+    batch,index,cas,planner,cursor,tests_a,tests_b=[(root/p).read_text() for p in paths]
+    return assess_stem11_observation({
+        "batching":all(x in batch for x in ("buildBatches","simBatches","writer_lanes","batch_limit")),
+        "indexing":all(x in index for x in ("buildIndex","fingerprint","stimulusKey")),
+        "continuity":all(x in batch for x in ("validAttempt","recordMoment","claimWriter","M1","M2")) and
+                     all(x in cursor for x in ("currentContinuityCursor","writer_lanes")),
+        "cas":all(x in cas for x in ("claimCurrentBatch","casClaimWriter","CAS_REJECTED")),
+        "planner":all(x in planner for x in ("criterionImpact","7.11","graph_complete:false")),
+        "tests":all(x in tests_a for x in ("continuity-cas","casClaimWriter","CAS_REJECTED")) and
+                all(x in tests_b for x in ("buildBatches","901","writer_lanes","claimCurrentBatch")),
+        "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
+        "dependency_graph_complete":False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem11_observation(obs):
+    lines=["### Observación local STEM-11",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La presencia de código/pruebas no acredita un lote real, adjudicación integral ni lease vivo."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: el grafo incompleto conserva fallback amplio; E1/E2 se cotejan por separado."]
+    return lines
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
@@ -541,7 +598,7 @@ def audit_stem_receipts():
             repo, run_id = key
             run = gh(f"repos/{repo}/actions/runs/{run_id}")
             jobs = collection(
-                f"repos/{repo}/actions/runs/{run_id}/attempts/1/jobs",
+                f"repos/{repo}/actions/runs/{run_id}/attempts/{run.get('run_attempt', 1)}/jobs",
                 "jobs", count_key="total_count",
             )
             artifacts = collection(
@@ -579,7 +636,7 @@ def audit_stem_receipts():
 
     verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
-        "### Recibos STEM-01/02/03/04/05/06/09/10",
+        "### Recibos STEM-01/02/03/04/05/06/09/10/11",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
@@ -619,6 +676,7 @@ def audit_stem_receipts():
     scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
     if scope_notes:
         lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
+    lines += ["", *format_stem11_observation(observe_paa_stem11(Path(".")))]
     return lines
 
 
