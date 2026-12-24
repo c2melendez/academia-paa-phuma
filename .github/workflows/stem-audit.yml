@@ -95,6 +95,9 @@ jobs:
             qa/certification/operations-exam-oracle.mjs
             qa/certification/genetics-study-oracle.mjs
             tests/stem-scoring-oracle.test.js
+            qa/certification/preventive-originality.mjs
+            scripts/phuma-pair-baseline.mjs
+            tests/stem-adm-mechanisms.test.js
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}

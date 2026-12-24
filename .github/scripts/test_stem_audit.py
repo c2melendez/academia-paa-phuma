@@ -439,5 +439,75 @@ class Stem02AuditTests(unittest.TestCase):
         self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
 
 
+class Stem03AuditTests(unittest.TestCase):
+    RECEIPT = (
+        "- [stem03-bilateral-identity · ejecución 51444068094, trabajo 158968610860]"
+        "(https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/job/158968610860) · "
+        "[ZIP 17709891019](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/artifacts/17709891019) · "
+        "SHA-256 `79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0`"
+    )
+
+    def _assess(self, **changes):
+        record = audit.parse_stem_receipt_line(self.RECEIPT, "03")
+        run = {"id": 51444068094, "status": "completed", "conclusion": "success",
+               "head_sha": SHA, "html_url": "https://example/run", "event": "pull_request"}
+        job = {"id": 158968610860, "run_id": 51444068094, "run_attempt": 1,
+               "status": "completed", "conclusion": "success", "head_sha": SHA}
+        artifact = {"id": 17709891019, "expired": False, "name": "stem03-bilateral-identity",
+                    "digest": "sha256:79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0"}
+        run.update(changes.get("run", {}))
+        job.update(changes.get("job", {}))
+        artifact.update(changes.get("artifact", {}))
+        return audit.assess_stem_receipt(record, run, [job], [artifact])
+
+    def test_stem_03_scope_denies_product_acceptance(self):
+        self.assertIn("03", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["03"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("solapamiento", notes[0])
+        self.assertIn("identidad", notes[0])
+
+    def test_missing_identity_and_overlap_controls_are_detected(self):
+        obs = audit.assess_stem03_observation({
+            "identity_index_present": False, "identity_consumer": False,
+            "identity_test": False, "planner_binds_stem03": False,
+            "overlap_observer": False,
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "IDENTITY_INDEX_MISSING", "IDENTITY_CONSUMER_MISSING",
+            "IDENTITY_TEST_MISSING", "PLANNER_NO_STEM03_BINDING",
+            "NO_CI_OVERLAP_OBSERVER",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_complete_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_stem03_observation({
+            "identity_index_present": True, "identity_consumer": True,
+            "identity_test": True, "planner_binds_stem03": True,
+            "overlap_observer": True,
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_paa_stem03("/tmp/stem03-absent-paa")
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem_03_receipt_detects_digest_and_checkout_mismatch(self):
+        ok = self._assess()
+        self.assertEqual(ok["status"], "VERIFIED_METADATA")
+        self.assertEqual(ok["event"], "pull_request")
+        self.assertEqual(self._assess(artifact={"digest": "sha256:" + "c" * 64})["status"], "REVIEW")
+        self.assertEqual(self._assess(job={"head_sha": OTHER})["status"], "REVIEW")
+        self.assertEqual(self._assess(run={"conclusion": "failure"})["status"], "REVIEW")
+
+
 if __name__ == "__main__":
     unittest.main()
