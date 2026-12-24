@@ -271,6 +271,38 @@ class StemReceiptParserTests(unittest.TestCase):
         self.assertTrue(any("SHA-256 differs" in x for x in result["errors"]))
 
 
+
+class StemSourceFingerprintTests(unittest.TestCase):
+    def test_parses_source_fingerprint_line(self):
+        line = "- SOURCE-FINGERPRINT path=qa/certification/current-continuity-cursor.mjs blob=" + "a"*40
+        parsed = audit.parse_stem_source_fingerprint_line(line, "11")
+        self.assertEqual(parsed["stem_id"], "11")
+        self.assertEqual(parsed["path"], "qa/certification/current-continuity-cursor.mjs")
+        self.assertEqual(parsed["expected_blob"], "a"*40)
+
+    def test_source_blob_must_match_exactly(self):
+        record = {"stem_id":"13","path":"continuity.json","expected_blob":"a"*40}
+        self.assertEqual(audit.assess_stem_source_fingerprint(record, "a"*40)["status"], "VERIFIED_METADATA")
+        self.assertEqual(audit.assess_stem_source_fingerprint(record, "b"*40)["status"], "REVIEW")
+        self.assertEqual(audit.assess_stem_source_fingerprint(record, None)["status"], "REVIEW")
+
+    def test_incomplete_planner_dependency_snapshot_stays_review(self):
+        line = "DEPENDENCY-SNAPSHOT planner_revision=7.11 source_bound=0 source_unbound=8336 dependency_policy_complete=false snapshot_paths=29"
+        parsed = audit.parse_stem_dependency_snapshot_line(line, "11")
+        self.assertEqual(parsed["planner_revision"], "7.11")
+        self.assertEqual(parsed["snapshot_paths"], 29)
+        self.assertEqual(audit.assess_stem_dependency_snapshot(parsed)["status"], "REVIEW")
+
+    def test_complete_planner_dependency_snapshot_is_metadata_verified(self):
+        line = "DEPENDENCY-SNAPSHOT planner_revision=7.11 source_bound=29 source_unbound=0 dependency_policy_complete=true snapshot_paths=29"
+        parsed = audit.parse_stem_dependency_snapshot_line(line, "11")
+        self.assertEqual(audit.assess_stem_dependency_snapshot(parsed)["status"], "VERIFIED_METADATA")
+
+    def test_audit_scope_includes_stem_09_through_15(self):
+        self.assertTrue({"09","10","11","12","13","14","15"}.issubset(set(audit.STEM_RECEIPT_IDS)))
+
+
+
 if __name__ == "__main__":
     unittest.main()
 if __name__ == "__main__":
