@@ -88,6 +88,8 @@ Fuera del snapshot, pero relevantes para separar mecanismos: `scripts/wait-exact
 
 ## Instrumentación y continuidad
 
+Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d9dd4517d59cfc66abc81e33c670790553f`; `.github/scripts/test_stem_audit.py` `8fb37fa9a238e9124ae4120ae50071290b2dbcfe`. El lector incluye STEM-10 sin añadir IDs ausentes ni transferir el cierre histórico a la extensión actual.
+
 `.github/scripts/stem_audit.py` incluye STEM-10 en el lector de recibos y huellas; `.github/scripts/test_stem_audit.py` prueba el parseo de su recibo y sus fuentes E2. El workflow `.github/workflows/stem-audit.yml` conserva la auditoría nativa. No se creó un ledger, planificador, workflow o gate paralelo.
 
 **Dictamen:** IMPLEMENTADO — VIGENTE solo para el alcance histórico exacto ya probado; **REVALIDACIÓN PENDIENTE** para la selección actual por impacto. El snapshot de 30 rutas es útil para invalidación conservadora, pero no constituye un grafo A–H completo ni habilita omitir suites. El helper de `cell_scope` reduce únicamente dos controles browser específicos bajo una excepción editorial estricta; la suite M0 y las demás pruebas permanecen obligatorias.  
