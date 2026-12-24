@@ -205,6 +205,36 @@ RECEIPT_ARTIFACT_RE = re.compile(
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
 STEM_RECEIPT_IDS = ("01", "03", "04", "05", "06")
 
+STEM_SOURCE_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`?([0-9a-f]{40})`?\s*\|", re.IGNORECASE)
+
+
+def parse_stem_source_line(line, stem_id):
+    """Parse one native E2 source row (repository path + Git blob SHA)."""
+    match = STEM_SOURCE_RE.search(line)
+    if not match:
+        return None
+    return {"stem_id": stem_id, "path": match.group(1).strip(),
+            "declared_sha": match.group(2).lower()}
+
+
+def assess_stem_source(record, payload=None, error=None):
+    """Verify a declared E2 blob against the exact E1 checkout."""
+    errors = []
+    if error:
+        errors.append(error)
+    if payload is None:
+        errors.append("source blob unavailable at receipt checkout")
+    else:
+        actual = (payload.get("sha") or "").lower()
+        if not actual:
+            errors.append("GitHub did not return a source blob SHA")
+        elif actual != record["declared_sha"]:
+            errors.append("declared blob SHA differs from checkout blob")
+    return {**record, "actual_sha": payload.get("sha") if payload else None,
+            "status": "VERIFIED_SOURCE" if not errors else "REVIEW",
+            "errors": errors}
+
+
 
 def parse_stem_receipt_line(line, stem_id):
     """Parse one ficha line only when run/job and artifact belong together."""
@@ -274,6 +304,7 @@ def assess_stem_receipt(record, run, jobs, artifacts):
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
+    source_records = []
     for stem_id in STEM_RECEIPT_IDS:
         path = f"qa/stem/STEM-{stem_id}.md"
         payload = gh(f"repos/{REPO}/contents/{path}")
@@ -285,6 +316,9 @@ def audit_stem_receipts():
             record = parse_stem_receipt_line(line, stem_id)
             if record:
                 records.append(record)
+            source = parse_stem_source_line(line, stem_id)
+            if source:
+                source_records.append(source)
 
     if not records:
         return ["### Recibos STEM-01/03/04/05/06", "REVIEW: no se encontraron recibos enlazados en las fichas."]
@@ -309,6 +343,31 @@ def audit_stem_receipts():
         results.append(assess_stem_receipt(record, run, jobs, artifacts))
 
     verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
+
+    # Resolve each E2 source against a same-repository E1 receipt and its exact checkout.
+    source_results = []
+    for source in source_records:
+        matching = next((r for r in records
+                         if r["stem_id"] == source["stem_id"] and r["repository"] == REPO), None)
+        if matching is None:
+            source_results.append(assess_stem_source(
+                source, error="no same-repository E1 receipt for this STEM mechanism"))
+            continue
+        receipt_key = (matching["repository"], matching["run_id"])
+        run = cache[receipt_key][0]
+        checkout = run.get("head_sha")
+        if not checkout:
+            source_results.append(assess_stem_source(
+                source, error="E1 receipt has no checkout SHA"))
+            continue
+        try:
+            payload = gh(f"repos/{REPO}/contents/{source['path']}?ref={checkout}")
+            source_results.append(assess_stem_source(source, payload))
+        except Exception as exc:
+            source_results.append(assess_stem_source(
+                source, error=f"GitHub source lookup failed: {exc}"))
+
+    verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
         "### Recibos STEM-01/03/04/05/06",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
@@ -329,6 +388,23 @@ def audit_stem_receipts():
             f"| STEM-{result['stem_id']} | {result['label']} | "
             f"[{result['run_id']}]({result['run_url']}) / {result['job_id']} | "
             f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
+        )
+    lines += [
+        "",
+        "### Huellas E2 del checkout E1",
+        f"Blobs verificados: **{verified_sources}/{len(source_results)}**. La verificación de fuente no concede PASS ni REUSE.",
+        "",
+        "| Mecanismo | Ruta | SHA declarado | SHA real en checkout | Estado |",
+        "|---|---|---|---|---|",
+    ]
+    for result in source_results:
+        actual = (result.get("actual_sha") or "UNKNOWN")[:12]
+        status = result["status"]
+        if result["errors"]:
+            status += ": " + "; ".join(result["errors"])
+        lines.append(
+            f"| STEM-{result['stem_id']} | `{result['path']}` | "
+            f"`{result['declared_sha'][:12]}` | `{actual}` | {status} |"
         )
     return lines
 
