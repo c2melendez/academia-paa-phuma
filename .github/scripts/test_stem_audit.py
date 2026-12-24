@@ -511,3 +511,36 @@ class Stem03AuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Stem11ObservationTests(unittest.TestCase):
+    def test_stem11_observation_and_scope(self):
+        self.assertIn("11", audit.STEM_RECEIPT_IDS)
+        self.assertIn("no concede PASS", audit.stem_audit_scope_notes(["11"])[0])
+        obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
+             "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
+             "dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem11_detects_missing_batch_and_cursor_cas_tests(self):
+        obs=audit.assess_stem11_observation({"batching":False,"indexing":True,"continuity":True,
+             "cas":False,"planner":True,"tests":False,"no_pass_guard":True})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"BATCH_PLANNER_MISSING","CAS_WRITER_GUARD_MISSING",
+                         "STEM11_NATIVE_TESTS_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem11_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem11("/tmp/stem11-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_receipt_assessor_uses_actual_run_attempt(self):
+        record={"run_id":10,"job_id":20,"artifact_id":30}
+        run={"id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
+        job={"id":20,"run_id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
+        artifact={"id":30,"expired":False,"name":"stem11","digest":None}
+        self.assertEqual(audit.assess_stem_receipt(record,run,[job],[artifact])["status"],"VERIFIED_METADATA")
+        self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
