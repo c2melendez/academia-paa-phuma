@@ -1,7 +1,7 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
 **Vigente · 23 de diciembre de 2026**
-Corte de main `aed9a507b14b70c6accf5913705b32613d97b391` (punta empujada con H-01; CI E1 en éxito).
+Corte de main `014cdc278731c5d5c1dd3db385d8e0072037c31a` (punta empujada con recibos E1; CI en éxito).
 
 Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
@@ -71,12 +71,18 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
   - `R54 bilateral visible screen` · [run 51624404918](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624404918): job `compare` 159567963504.
   - `Revisión docente - GitHub Pages` · [run 51626055590](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51626055590) (`workflow_run`): jobs `build` 159573463021 y `deploy` 159574293108.
   El recibo acredita la ejecución CI del auditor corregido y sus pruebas; no concede PASS, REUSE ni publicación.
+- Recibos de CI en la punta `014cdc278731c5d5c1dd3db385d8e0072037c31a` (solo documentación E1; el auditor y sus pruebas no cambian):
+  - `Validate and build Academia PAA PHUMA` · [run 51629844060](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844060): jobs `validate` 159586183887 y `browser-adm` 159586183291.
+  - `Auditoría STEM horaria` · [run 51629844117](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844117): jobs `test` 159586184109, `audit` 159586275934 y `stem05` 159586183420.
+  - `R54 bilateral visible screen` · [run 51629844074](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844074): job `compare` 159586183575.
+  - `Revisión docente - GitHub Pages` · [run 51631700997](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51631700997) (`workflow_run`): jobs `build` 159592324466 y `deploy` 159593313411.
+  Todos en éxito. No concede PASS, REUSE ni publicación.
 
 ### Hallazgos, recomendaciones y estado (corte local)
 
 - **H-01 · Prueba de regresión STEM-01 con expectativa literal desalineada.** `Stem01AuditScopeTests` exigía la cadena `no concede PASS, REUSE`, pero la nota emitida decía `tampoco concede PASS, REUSE`. La ejecución local falló: 35 pruebas, 1 error. Corregida la redacción del consumidor en `.github/scripts/stem_audit.py` conservando el mismo límite explícito y la frase esperada. Resultado local posterior: **35/35 pruebas OK**. Estado: **CORREGIDA**; recibo E1 en [run 51624404938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624404938) sobre checkout `aed9a507b14b70c6accf5913705b32613d97b391` (jobs `test` y `audit` en éxito). No cambia el dictamen ni concede PASS/REUSE.
 - **H-02 · Grafo de dependencias incompleto.** El snapshot declara `graph_complete=false`; sin partición A–H demostrada no hay REUSE selectivo. Estado: **ABIERTA**.
-- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **CUMPLIDA** — runs 51624405021, 51624404938, 51624404918 y 51626055590 en éxito sobre `aed9a50`.
+- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **CUMPLIDA** — runs 51624405021, 51624404938, 51624404918 y 51626055590 en éxito sobre `aed9a50`; runs 51629844060, 51629844117, 51629844074 y 51631700997 en éxito sobre `014cdc27`.
 - **R-02 — Conservar revalidación amplia y no habilitar REUSE mientras el grafo siga incompleto.** Estado: **PENDIENTE**.
 - **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
