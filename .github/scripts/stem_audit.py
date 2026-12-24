@@ -520,7 +520,7 @@ def main():
         L.append("**Runs**")
         for r in runs:
             tag = "SHA nuevo" if r["_new_sha"] else "SHA previo"
-        L.append(f"- [{r['name']} #{r['id']}]({r['html_url']}) · {r['event']} · `{r['head_sha'][:7]}` ({tag}) · "
+            L.append(f"- [{r['name']} #{r['id']}]({r['html_url']}) · {r['event']} · `{r['head_sha'][:7]}` ({tag}) · "
                  f"último intento {r['run_attempt']} · {r['status']}/{r['conclusion'] or '—'}")
     if any(r["run_attempt"] > 1 for r in runs_new):
         L.append("El veredicto usa el primer intento de los runs sobre SHA nuevos.")
