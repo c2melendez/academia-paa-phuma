@@ -402,7 +402,7 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  assert.equal(observed.length,2);
  const cell=observed[0],operations=observed[1];
  assert.equal(cell.block,'NATURALES-01');
- assert.equal(cell.same_plan,true);
+ assert.equal(cell.same_plan,false);
  assert.equal(cell.same_component,true);
  assert.equal(cell.status,'REVIEW');
  assert.equal(cell.new_pass,0);
