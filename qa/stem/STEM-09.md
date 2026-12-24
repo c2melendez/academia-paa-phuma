@@ -1,7 +1,7 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM PAA-PHUMA
 
 **Corte observado:** 2026-12-23 · **Rama:** `main` · **HEAD observado:** `ffe8fde2c6be225cfad4f57740dff2e773865cbf`  
-**Estado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para cierre STEM-09.  
+**Estado heredado:** IMPLEMENTADO — VIGENTE para el alcance exacto CI→Pages de M0 (inventario de 457 pruebas, checkout `2d8ceae`). **Actualización vigente:** REVALIDACIÓN PENDIENTE para el pin de 460 pruebas y la extensión v2.2. No se revoca el cierre histórico.  
 **Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
 
 ## Alcance y flujo real
@@ -14,7 +14,18 @@ Se contrastaron los instrumentos nativos del repositorio:
 - `qa/certification/current-continuity-cursor.mjs` valida el orden y la partición del plan nativo; es un cursor de trabajo, no un registro de aceptación ni un recibo de ejecución.
 - `.github/workflows/deploy.yml` y `.github/workflows/pages-docente.yml` no se consideran intercambiables. El contrato ADM exige Pages y verificación docente exacta; la mera ejecución de QA o build no demuestra publicación.
 
-## Hallazgos de reutilización
+## Recibos E1 contrastados y consumo observado
+
+| Papel | Run / job / artefacto | Checkout y resultado |
+|---|---|---|
+| Productor histórico CI | [run 50158180451](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451) · [validate 154673620262](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451/job/154673620262) · [m0-verification 17166071695](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451/artifacts/17166071695) · SHA-256 `56689d7a36e843d7b6f190514ee27846a42622bf6a8bc24721ab596071897904` | `2d8ceae29197ba52999ae92da1f137efa1d209d9`, intento 1, CI SUCCESS; inventario 457 pruebas. |
+| Consumidor Pages histórico | [run 50160354705](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705) · [build 154681306257](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705/job/154681306257) · [deploy 154683090513](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705/job/154683090513) | Log real: `STEM-09 M0 validate`, `reuse_tests=true`; la condición evitó `npm test`; build/deploy SUCCESS. Este es el consumo histórico que sustenta el alcance heredado. |
+| Productor con inventario actualizado | [run 50193071637](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637) · [validate 154795073740](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637/job/154795073740) · [m0-verification 17181682567](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637/artifacts/17181682567) · SHA-256 `1a7b03f9f0895f00309500b3987088752d7a97dfd410d0f30101ffe69e6ff5b2` | `f51c31089ed4f4e3a00354611780429f6eda1989`, intento 1, validate y browser-adm SUCCESS; artefacto no expirado; inventario revisado de 460 pruebas. |
+| Consumidor Pages del inventario actualizado | [run 50195205511](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511) · [build 154802309147](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511/job/154802309147) · [deploy 154808453661](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511/job/154808453661) | Pages SUCCESS, pero log muestra `if [[ "" != true ]]` y ejecuta `npm test`. Por tanto el pin actualizado aún no fue consumido en este checkout. |
+
+El PR [#322](https://github.com/c2melendez/academia-paa-phuma/pull/322), fusionado en `985d793d40cbe0e539696e62f6245b20b508d67a`, amplió el pin al inventario TAP de 460 pruebas con digest `beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5`. La actualización quedó integrada, pero no se debe atribuirle consumo efectivo hasta observar un Pages build posterior con `reuse_tests=true` y `npm test` omitido.
+
+
 
 | Etapa / obligación | Evidencia reutilizable | Control que permanece fresco |
 |---|---|---|
@@ -25,7 +36,7 @@ Se contrastaron los instrumentos nativos del repositorio:
 | Adjudicación numérica | Pins históricos exactos y observación de recibos | Vigencia por ID, alcance, criterio y dependencias; no promover PASS |
 | Pages | Ninguna equivalencia automática con QA/build | Build, deploy, marcador servido y revisión docente exacta |
 
-**Resultado:** PAA dispone de una optimización real y acotada de comandos dentro de M0, además de observaciones de runtime/TAP y pins de recibos históricos. Sin embargo, el planificador 7.11 confirma que el grafo de dependencias es un superset conservador incompleto (`graph_complete:false`), de modo que REUSE selectivo permanece deshabilitado. Tampoco se demuestra una cadena de recibo entre CI, adjudicación y Pages con productor/consumidor, primer intento, artefacto/digest y dependencias transitivas completas. La evidencia histórica de recibos numéricos no demuestra el mecanismo transversal v2.2. Por tanto STEM-09 queda **PARCIAL**, no IMPLEMENTADO.
+**Resultado:** el alcance heredado CI→Pages para M0 sí está IMPLEMENTADO y VIGENTE: hay un consumo real de un recibo exacto (457 pruebas) con run/job/attempt, artefacto/digest, runtime/tree y omisión de `npm test`. El pin ampliado a 460 pruebas está integrado, pero su consumo en Pages sigue pendiente: el build posterior reejecutó `npm test`. Por separado, el planificador 7.11 de recibos por criterio confirma que el grafo de dependencias A–H es un superset conservador incompleto (`graph_complete:false`), por lo que REUSE selectivo por criterio permanece deshabilitado. No mezclar esa limitación con el mecanismo M0 histórico ni transferirle PASS semántico. Estado global: **IMPLEMENTADO — VIGENTE (alcance histórico); REVALIDACIÓN PENDIENTE (pin sucesor y extensión v2.2)**.
 
 ## Huellas E2 del consumidor (Git blob SHA en HEAD observado)
 
