@@ -1,6 +1,6 @@
 # STEM-06 — Continuidad y recuperación (ADM · Academia PAA-PHUMA)
 
-<badge>IMPLEMENTADO—VIGENTE</badge>
+**Estado: IMPLEMENTADO—VIGENTE**
 
 **Decisión vigente:** la matriz nativa `qa/certification/stem-adm-matrix-2026-12-16.json`, registro `stem_revalidation_20261223`, clasifica STEM-06 como `IMPLEMENTADO—VIGENTE`. La decisión corresponde al mecanismo de continuidad; no concede PASS académico, aceptación de banco ni cierre unilateral de ADM.
 
