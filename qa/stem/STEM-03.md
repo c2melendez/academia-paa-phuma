@@ -1,7 +1,7 @@
 # STEM-03 · Identidad bilateral · PAA
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `2d82c860a13ca4db1ad12b688895b57245a8c9c6`.
+Corte de main `84f9643e0ad2a2738db741b08ddb1d227c8e2886` (punta empujada con recibos CI; CI en éxito).
 
 El [PR #387 de PAA](https://github.com/c2melendez/academia-paa-phuma/pull/387) sigue en borrador. Se distinguió la rama `72c439284606e72bb7df38dfc836b221bfe5c059` de la fusión de prueba `ca11028a4abaec22bf6e71e91d3b7e98bdda79cb`, ambas con árbol `765e6e8048ace5846875469f746dee8e270f5607`. Play exportó desde `d7752290712349c88c48d266cc5e3bc9d251f003`. Hasta el corte revisado solo cambiaron la ficha y el panel de Play.
 
@@ -37,14 +37,14 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
 - El planificador 7.11 declara `graph_complete=false` y no menciona ni vincula evidencia STEM-03. La matriz declara STEM-03 `IMPLEMENTADO / VIGENTE` con recibos E1 históricos (`49806947168`, job `153453455435`, artefacto `17004943496`, Pages `49809055567`); no son de este HEAD.
 - **Recibo bilateral:** run `51444068094`, intento 1, evento `pull_request`, HEAD `72c439284606e72bb7df38dfc836b221bfe5c059`; job `identity` `158968610860` en éxito; artefacto `17709891019` vigente, digest `sha256:79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0` igual al declarado. Metadatos verificados; es PR borrador, no integración ni PASS.
-- **CI del corte:** sobre `2d82c860`, `Auditoría STEM horaria` run `51635060076` y `R54 bilateral visible screen` run `51635060005` en éxito; `Validate and build Academia PAA PHUMA` run `51635060037` en curso al redactar.
+- **CI del corte:** sobre la punta empujada `84f9643`, `Auditoría STEM horaria` run `51643912855` en éxito (pruebas job `159633075476`, stem05 `159633075687`, auditor `159633178159`); `R54 bilateral visible screen` run `51643912688` en éxito (compare `159633074227`); `Validate and build Academia PAA PHUMA` run `51643912666` en éxito (validate `159633074397`, browser-adm `159633075052`); `Revisión docente - GitHub Pages` run `51645592910` en éxito. Play, punta `3d9dcc49`: `Auditoría STEM horaria` run `51643902436`, `Verificar Academia PHUMA Play` run `51643902322` y Pages `51645029168` en éxito. Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
 ### Hallazgos
 
 - **H-03-01 · Sin observador de solapamiento en PAA.** Solo existe identidad de estímulos; no hay medición de comandos o pasos repetidos en M0, `deploy.yml`, `pages-docente.yml`, `r54-bilateral.yml` u otros workflows. Estado: **ABIERTA**.
 - **H-03-02 · El planificador 7.11 no vincula STEM-03.** `criterion-impact.mjs` no referencia identidad ni solapamiento; la matriz usa recibos históricos sin vínculo de dependencia al HEAD. Estado: **ABIERTA**.
 - **H-03-03 · Recibo bilateral en PR borrador.** El run `51444068094` pertenece al PR #387 abierto y borrador; no es integración en `main` ni cierre. Estado: **ABIERTA** (ya registrado; no es regresión).
-- **H-03-04 · Corte y recibos desactualizados en la ficha.** La ficha citaba corte `1072b474`. Estado: **CORREGIDA** en esta actualización a `2d82c860`.
+- **H-03-04 · Corte y recibos desactualizados en la ficha.** La ficha citaba corte `1072b474`. Estado: **CORREGIDA** en esta actualización a `84f9643`, con recibos CI en éxito de ambas puntas.
 
 ### Limitaciones y actualización de los instrumentos auditores
 
