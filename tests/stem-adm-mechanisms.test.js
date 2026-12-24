@@ -11,6 +11,7 @@ import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certi
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
+import {cellCandidateScope} from '../scripts/qa-module.mjs';
 
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
@@ -422,4 +423,37 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  assert.throws(()=>tracePlayProfiles(stalePlan,readPlay),/stale profile/);
  const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
  assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
+});
+
+
+test('STEM-10 PAA: only exact editorial README-only PR may omit the two Cell-specific browser controls',()=>{
+ const base='a'.repeat(40),head='b'.repeat(40);
+ const common={event:'pull_request',baseSha:base,headSha:head,githubSha:head,firstParentSha:base};
+ const editorial=cellCandidateScope({...common,changedPaths:['README.md'],readmeOnlyDiffWhitespace:true});
+ assert.deepEqual(editorial,{required:false,reason:'README_EDITORIAL_ONLY'});
+ for(const change of [
+  {changedPaths:['README.md'],readmeOnlyDiffWhitespace:false},
+  {changedPaths:['src/catalog.js'],readmeOnlyDiffWhitespace:false},
+  {changedPaths:['README.md','src/catalog.js'],readmeOnlyDiffWhitespace:true},
+  {changedPaths:['README.md','qa/certification/criterion-impact.mjs'],readmeOnlyDiffWhitespace:true},
+  {changedPaths:[],readmeOnlyDiffWhitespace:false}
+ ]){
+  assert.equal(cellCandidateScope({...common,...change}).required,true);
+ }
+});
+
+test('STEM-10 PAA: unknown base, wrong checkout lineage and incomplete diff keep controls required',()=>{
+ const base='a'.repeat(40),head='b'.repeat(40);
+ const common={event:'pull_request',baseSha:base,headSha:head,githubSha:head,firstParentSha:base,
+  changedPaths:['README.md'],readmeOnlyDiffWhitespace:true};
+ for(const change of [
+  {baseSha:''},
+  {githubSha:'c'.repeat(40)},
+  {firstParentSha:'d'.repeat(40)},
+  {diffComplete:false},
+  {changedPaths:null}
+ ]){
+  assert.equal(cellCandidateScope({...common,...change}).required,true);
+ }
+ assert.equal(cellCandidateScope({...common,event:'push'}).required,true);
 });
