@@ -372,8 +372,6 @@ class Stem10ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["stem_id"], "10")
         self.assertEqual(record["path"], "scripts/qa-module.mjs")
 
-if __name__ == "__main__":
-    unittest.main()
 
 class Stem01AuditScopeTests(unittest.TestCase):
     def test_stem_01_scope_is_audited_and_limits_are_explicit(self):
@@ -390,3 +388,5 @@ class Stem01AuditScopeTests(unittest.TestCase):
                          audit.stem_audit_scope_notes(["01"]))
         self.assertEqual(audit.stem_audit_scope_notes(["unknown"]), [])
 
+if __name__ == "__main__":
+    unittest.main()
