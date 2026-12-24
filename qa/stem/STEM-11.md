@@ -36,7 +36,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 ## 3. Recibo E1 contrastado
 
 - Recibo E1: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) / [artefacto m0-verification 17184976850](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/artifacts/17184976850) · intento **1** · SUCCESS · rama `stem/adm-09-15-observations-20261217` · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45` · SHA-256 `2dbabbce3e3415b0482a98d47b8a55679d4a35d154b22b9fae55235b8f6a1c3d`.
-- Comparación E1 vs main: `production-batches.mjs`, `incremental-index.mjs`, `continuity-cas.mjs` y `current-continuity-cursor.mjs` conservan sus blobs; `criterion-impact.mjs` cambió de `d098bb621a7e7ca62e1b08d9e705a5e47993ce79` a `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`; `tests/stem-adm-mechanisms.test.js` cambió de `4ab0ab1e3b6557a7e45865fe8a5cc161b29df0c8` a `6cff49f34f890afb8fa98916d8c69831a15a3abe`; el test del cursor conserva blob `bd1b5204...`.
+- Comparación E1 vs main: `production-batches.mjs`, `incremental-index.mjs` y `continuity-cas.mjs` conservan sus blobs; `criterion-impact.mjs` cambió de `d098bb621a7e7ca62e1b08d9e705a5e47993ce79` a `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`; `current-continuity-cursor.mjs` cambió de `f8be109b307a` a `c9f4cb22e3e090450765f3dbbd3be7a833e882f2`; `tests/stem-adm-mechanisms.test.js` cambió de `4ab0ab1e3b6557a7e45865fe8a5cc161b29df0c8` a `6cff49f34f890afb8fa98916d8c69831a15a3abe`; `tests/adm-current-continuity-cursor.test.js` conserva blob `bd1b5204...`.
 - La matriz anterior registra pruebas de writer/continuidad y un residual de GPG al reclamar CAS en el entorno local. El test de carrera en repositorio fixture no equivale a un lease de producto activo.
 
 ## 4. Hallazgos
@@ -49,7 +49,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | H11-04 | CAS con identidad de lote | Comprueba HEAD, checkout, plan digest, cursor y pertenencia del lote; pruebas de carrera fixture. | OBSERVADO / LEASE REAL NO VERIFICADO |
 | H11-05 | Alcance del índice piloto | `isEligible()` solo incluye Matemáticas/Aritmética/Operaciones, bankVersion 3. No generalizar a todos los subtemas. | LIMITACIÓN EXPLÍCITA |
 | H11-06 | Grafo de dependencias incompleto | 29 rutas, `graph_complete=false`; REUSE selectivo A–H deshabilitado. | SALVAGUARDA ACTIVA |
-| H11-07 | Drift E1/E2 parcial | Planner 7.11 y test de mecanismos cambiaron después del checkout E1; el test de cursor y los módulos batch/CAS/index siguen iguales. | REVALIDACIÓN PENDIENTE PARCIAL |
+| H11-07 | Drift E1/E2 parcial | Planner 7.11, módulo de cursor y test de mecanismos cambiaron después del checkout E1; el test del cursor y los módulos batch/CAS/index siguen iguales. | REVALIDACIÓN PENDIENTE PARCIAL |
 | H11-08 | Ejecución real del consumidor | No hay recibo que demuestre todas las olas de todos los subtemas, leases vivos y adjudicación/publicación completa. | NO VERIFICADO |
 
 ## 5. Limitaciones
@@ -66,7 +66,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 |---|---|
 | Incorporar STEM-11 a `stem_audit.py`, inspeccionar lotes, cursor, índice, CAS y planificador 7.11. | CORREGIDA_CANDIDATA; CI pendiente |
 | Hacer que el auditor consulte el intento real del run, no `attempts/1/jobs`. | CORREGIDA_CANDIDATA; CI pendiente |
-| Renovar E1 del planner y suite de mecanismos en main, manteniendo los módulos que ya coinciden. | PENDIENTE |
+| Renovar E1 del planner, cursor y suite de mecanismos en main, manteniendo los módulos que ya coinciden. | PENDIENTE |
 | No extrapolar el piloto de Operaciones a los 90 subtemas; extender solo mediante consumidor e inventario nativos. | VIGENTE COMO LÍMITE |
 | Mantener fallback amplio mientras `graph_complete=false`; no fabricar partición A–H. | VIGENTE COMO LÍMITE |
 | Capturar una reclamación CAS real de la rama y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
