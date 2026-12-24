@@ -218,10 +218,10 @@ def parse_stem_receipt_line(line, stem_id):
     artifact_run_id, artifact_id = int(artifact_match.group(3)), int(artifact_match.group(4))
     if run_repo != artifact_repo or run_id != artifact_run_id:
         return None
-    label = re.search(r"\\[([^\\]]+)\\]\\(https://github\\.com/", line)
+    label = re.search(r"\[([^\]]+)\]\(https://github\.com/", line)
     digest = RECEIPT_SHA_RE.search(line)
-    attempt_match = re.search(r"\\battempt=(\\d+)\\b", line, re.IGNORECASE)
-    checkout_match = re.search(r"\\bcheckout=([0-9a-f]{40})\\b", line, re.IGNORECASE)
+    attempt_match = re.search(r"\battempt=(\d+)\b", line, re.IGNORECASE)
+    checkout_match = re.search(r"\bcheckout=([0-9a-f]{40})\b", line, re.IGNORECASE)
     return {
         "stem_id": stem_id,
         "label": label.group(1) if label else "receipt",
