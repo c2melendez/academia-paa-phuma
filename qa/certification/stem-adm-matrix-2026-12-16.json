@@ -1197,7 +1197,7 @@
           {
             "id": 17723800718,
             "name": "m0-verification",
-            "digest": "sha256:bf6378986f79f76d1b27bd3b0e9c9a0d3d6b5b2d9b7a8e2b6e8f5f6c0f7f7f"
+            "digest": "sha256:bf63789840b81d93d380e79f73a5420c39e43b87ed27c893228cecfe6e911f68"
           },
           {
             "id": 17722653802,
@@ -1368,43 +1368,87 @@
           "status": "IMPLEMENTADO — VIGENTE",
           "producer": "Play native validate.mjs --uni; PAA consumes, does not reimplement UNI adjudication.",
           "source_checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
-          "validator_sha256": "6c1d73",
+          "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
           "profile_validation": [
             {
-              "id": "MAT-ARIT-01-R6",
-              "profiles": 8,
-              "status": "PASS_STRUCTURAL"
-            },
-            {
-              "id": "MATEMATICAS-01-Proporciones",
-              "profiles": 7,
-              "status": "PASS_STRUCTURAL"
-            },
-            {
               "id": "NATURALES-01-Celula-R4",
+              "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
               "profiles": 4,
-              "status": "PASS_STRUCTURAL"
+              "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+              "status": "PASS_STRUCTURAL",
+              "scope": "independent subtopic design only; block not certified"
+            },
+            {
+              "id": "MAT-ARIT-01-R6",
+              "plan_path": "qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json",
+              "profiles": 8,
+              "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+              "status": "PASS_STRUCTURAL",
+              "scope": "design only; no route or academic certification"
             }
           ],
           "consumer_observation": [
             {
               "id": "NATURALES-01-Celula-R4",
+              "dispatcher_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+              "dispatched_component": "src/components/review/CellReviewR4.tsx",
+              "dispatched_sha256": "dc9beff26bdd173c4d54ca435d38a06ff7382b2b488f18981c49aa8aa2adcd81",
               "same_component": true,
-              "same_plan": false,
+              "bridge_before_prediction": null,
+              "block": "NATURALES-01",
+              "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+              "plan": "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
+              "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+              "profiles": 4,
+              "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+              "source": "PHUMA-UNAH-2026",
+              "pages": [
+                8,
+                28,
+                73
+              ],
+              "contract": "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json",
+              "contract_sha256": "ee15461fb1d0dfc0e0bf3d9ac8c970f9a455874089562bc434272ae27a6abf35",
               "impacted": [
                 "src/components/review/CellReviewR4.tsx",
-                "qa/certification/rdg/plans/NATURALES-01-Celula-R4.json"
+                "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"
               ],
+              "same_plan": false,
+              "component": "src/components/review/CellReviewR4.tsx",
+              "component_sha256": "dc9beff26bdd173c4d54ca435d38a06ff7382b2b488f18981c49aa8aa2adcd81",
               "status": "REVIEW",
+              "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
               "new_pass": 0
             },
             {
               "id": "MAT-ARIT-01-R6",
-              "active_dispatch": "OperationsReviewR5",
+              "dispatcher_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+              "dispatched_component": "src/components/review/OperationsReviewR5.tsx",
+              "dispatched_sha256": "f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455",
               "same_component": false,
-              "same_plan": false,
               "bridge_before_prediction": false,
+              "block": "MAT-ARIT-01",
+              "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+              "plan": "qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json",
+              "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+              "profiles": 8,
+              "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+              "source": "PHUMA-UNAH-2026",
+              "pages": [
+                7,
+                54,
+                56,
+                58,
+                61
+              ],
+              "contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+              "contract_sha256": "e024f049558dd13546fef9a59a05f3ecfa6bf55d9bff19ba712ada877c749ffd",
+              "impacted": [],
+              "same_plan": false,
+              "component": "src/components/review/OperationsReviewR6.tsx",
+              "component_sha256": "b2277d8ce4bbded1e1e3d98d688c2155b2f771198d21cabe1631973c1eee7596",
               "status": "REVIEW",
+              "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
               "new_pass": 0
             }
           ],
@@ -1442,17 +1486,39 @@
         "evidence": "Current SAC observation action REVIEW_CURRENT_PAGES; active_hours=null, wall_hours=1.8622222222222222, net_semantic_pass=0, revoked=0, integrated=18/18, eligible=18, denominator=18, live_verified_now=false; partial build integrated 12/18 in wall_hours=0.4697222222222222 with active_hours=null. Next action PRESERVE_HISTORICAL_PAGES_OBSERVATION; no time-saving or cost claim.",
         "current_evidence": {
           "cell_sac": {
-            "records": 18,
-            "inventory": 36,
-            "operations_certified": 24,
-            "cell_pending": 0,
-            "cell_semantic_pass": 12,
-            "held_ids": 6,
-            "full_exam_enabled": false,
+            "action": "REVIEW_CURRENT_PAGES",
+            "scope": "NATURALES-01/SIM",
+            "published": 18,
+            "eligible_to_published": 1,
+            "authority": "OBSERVATION_ONLY_NO_DISPATCH",
             "new_pass": 0,
+            "partial_build": {
+              "action": "DIAGNOSE",
+              "signals": [
+                "STALLED"
+              ],
+              "windows_observed": 2,
+              "historical_through": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+              "net_semantic_pass": 0,
+              "revoked": 0,
+              "integrated": 12,
+              "denominator": 18,
+              "active_hours": null,
+              "wall_hours": 0.4697222222222222,
+              "next": "RECONCILE_PARTIAL_BUILD_WITH_PAGES",
+              "held": 6
+            },
+            "observed_checkout": "0b15897cd5786ec9cd64f305f7a913089180d5a1",
+            "windows_observed": 2,
+            "integrated": 18,
+            "eligible": 18,
+            "denominator": 18,
+            "net_semantic_pass": 0,
+            "live_verified_now": false,
             "active_hours": null,
-            "wall_hours": 1.8622,
-            "live_verified_now": false
+            "wall_hours": 1.8622222222222222,
+            "published_cohort_action": "COMPLETE_COHORT",
+            "revoked": 0
           },
           "partial_build": {
             "integrated": 12,
@@ -1528,22 +1594,22 @@
           ".github/workflows/deploy.yml": "8259fb13e76d9caff984232fa380d35aa9cbb2ed6963445a227e86d0c1a2d5a0",
           "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
           "qa/certification/incremental-index.mjs": "3baadf09ff3b0851e38827b8f3e6925b98a32794a9aef52f3f462b2ef0cc93d2",
-          "qa/certification/production-batches.mjs": "a07cf12c",
-          "scripts/phuma-pair-baseline.mjs": "84cd818b",
-          "tests/stem-adm-mechanisms.test.js": "2957ed2c"
+          "qa/certification/production-batches.mjs": "a07cf12c7a0b1023f75451230ed3c7604d87b8bddf62d4797c102ded29ea492a",
+          "scripts/phuma-pair-baseline.mjs": "84cd818b5214bd0c68b5ccd39a3c579c9ac425cd71425fabf0b5be706f455550",
+          "tests/stem-adm-mechanisms.test.js": "f4d956867db35990f6fa43e9016affbd4cdb0e1933413617c8d58bbca5a40a77"
         }
       },
       "git_blobs": {
-        ".github/workflows/deploy.yml": "519d1ea8",
-        "scripts/adm-cell-current-route.mjs": "73f104",
-        "qa/certification/cell-current-parity.mjs": "da4ca",
-        "scripts/phuma-pair-baseline.mjs": "e84dd5",
+        ".github/workflows/deploy.yml": "519d1ea8b47a34251c2a73e3f1cba178cb92e515",
+        "scripts/adm-cell-current-route.mjs": "73f10454eec08e5020cb1d24d0f9d028d1cd9adf",
+        "qa/certification/cell-current-parity.mjs": "da4ca1901fd6fc6a0888af5528a334b96e31c7f1",
+        "scripts/phuma-pair-baseline.mjs": "e84dd5e099dc062bb92fce6be19e1b260686e682",
         "tests/stem-adm-mechanisms.test.js": "6cff49f34f890afb8fa98916d8c69831a15a3abe",
         "qa/certification/cell-publication-e1.mjs": "afcd52d603c98b1168cc8cd1359d6c0fafcce354",
-        "qa/certification/cell-study-local-g-review.mjs": "c8425c",
+        "qa/certification/cell-study-local-g-review.mjs": "c8425cbd6bad8cdea2a18111286d83b0b4cdc512",
         "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
-        "qa/certification/incremental-index.mjs": "0b6d06",
-        "qa/certification/production-batches.mjs": "586f4bf",
+        "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+        "qa/certification/production-batches.mjs": "586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549",
         "qa/certification/continuity-cas.mjs": "dc2368b9702d9e386dd4bb5dd3d8875d76990644"
       }
     },
