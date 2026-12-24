@@ -30,7 +30,7 @@ La matriz de observación registra suite focalizada `25/25 PASS` con casos posit
 ## Recibo E1 histórico
 
 - [CI validate · run 49806947168 · job 153453455435](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/job/153453455435)
-- [Artefacto m0-verification · 17004943496](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/artifacts/17004943496)
+- [Artefacto m0-verification · 17004943496](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/artifacts/17004943496) · SHA-256 `2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1`
 - Checkout de la observación STEM-02: `bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1`.
 - Suite focalizada: `25/25 PASS`; 14 escenarios, 112 comprobaciones de los ocho modelos.
 
