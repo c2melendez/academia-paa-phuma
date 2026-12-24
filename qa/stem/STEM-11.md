@@ -35,9 +35,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 ## 3. Recibo E1 contrastado
 
-- Run [50201022808](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808), evento PR, intento **1**, SUCCESS; rama `stem/adm-09-15-observations-20261217`, checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45`.
-- Job `validate` [154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877), SUCCESS; el run conserva artefacto M0.
-- Artefacto [m0-verification](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/artifacts/17184976850), ID `17184976850`, digest SHA-256 `2dbabbce3e3415b0482a98d47b8a55679d4a35d154b22b9fae55235b8f6a1c3d`.
+- Recibo E1: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) / [artefacto m0-verification 17184976850](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/artifacts/17184976850) · intento **1** · SUCCESS · rama `stem/adm-09-15-observations-20261217` · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45` · SHA-256 `2dbabbce3e3415b0482a98d47b8a55679d4a35d154b22b9fae55235b8f6a1c3d`.
 - Comparación E1 vs main: `production-batches.mjs`, `incremental-index.mjs`, `continuity-cas.mjs` y `current-continuity-cursor.mjs` conservan sus blobs; `criterion-impact.mjs` cambió de `d098bb621a7e7ca62e1b08d9e705a5e47993ce79` a `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`; `tests/stem-adm-mechanisms.test.js` cambió de `4ab0ab1e3b6557a7e45865fe8a5cc161b29df0c8` a `6cff49f34f890afb8fa98916d8c69831a15a3abe`; el test del cursor conserva blob `bd1b5204...`.
 - La matriz anterior registra pruebas de writer/continuidad y un residual de GPG al reclamar CAS en el entorno local. El test de carrera en repositorio fixture no equivale a un lease de producto activo.
 
