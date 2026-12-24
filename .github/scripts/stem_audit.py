@@ -203,7 +203,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "03", "04", "05")
+STEM_RECEIPT_IDS = ("01", "03", "04", "05", "09", "10", "11", "12", "13", "14", "15")
 
 
 def parse_stem_receipt_line(line, stem_id):
@@ -218,13 +218,17 @@ def parse_stem_receipt_line(line, stem_id):
     artifact_run_id, artifact_id = int(artifact_match.group(3)), int(artifact_match.group(4))
     if run_repo != artifact_repo or run_id != artifact_run_id:
         return None
-    label = re.search(r"\[([^\]]+)\]\(https://github\.com/", line)
+    label = re.search(r"\\[([^\\]]+)\\]\\(https://github\\.com/", line)
     digest = RECEIPT_SHA_RE.search(line)
+    attempt_match = re.search(r"\\battempt=(\\d+)\\b", line, re.IGNORECASE)
+    checkout_match = re.search(r"\\bcheckout=([0-9a-f]{40})\\b", line, re.IGNORECASE)
     return {
         "stem_id": stem_id,
         "label": label.group(1) if label else "receipt",
         "repository": run_repo,
         "run_id": run_id,
+        "run_attempt": int(attempt_match.group(1)) if attempt_match else 1,
+        "checkout_sha": checkout_match.group(1).lower() if checkout_match else None,
         "job_id": job_id,
         "artifact_id": artifact_id,
         "declared_sha256": digest.group(1).lower() if digest else None,
@@ -232,28 +236,39 @@ def parse_stem_receipt_line(line, stem_id):
 
 
 def assess_stem_receipt(record, run, jobs, artifacts):
-    """Assess receipt identity and GitHub execution metadata, never product PASS."""
+    """Assess exact run attempt, checkout, job and artifact metadata; never product PASS."""
     errors = []
+    expected_attempt = record.get("run_attempt") or 1
     if run.get("id") != record["run_id"]:
         errors.append("run ID mismatch")
+    if run.get("run_attempt") != expected_attempt:
+        errors.append(f"run attempt mismatch (expected {expected_attempt}, got {run.get('run_attempt')})")
     if run.get("status") != "completed" or run.get("conclusion") != "success":
         errors.append(f"run not successful ({run.get('status')}/{run.get('conclusion')})")
+    expected_sha = record.get("checkout_sha") or run.get("head_sha")
+    if not run.get("head_sha") or (record.get("checkout_sha") and run.get("head_sha") != record["checkout_sha"]):
+        errors.append("run checkout SHA mismatch")
     job = next((j for j in jobs if j.get("id") == record["job_id"]), None)
     if job is None:
-        errors.append("job not found in first attempt")
+        errors.append(f"job not found in attempt {expected_attempt}")
     else:
-        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != 1:
+        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != expected_attempt:
             errors.append("job run/attempt mismatch")
         if job.get("status") != "completed" or job.get("conclusion") != "success":
             errors.append(f"job not successful ({job.get('status')}/{job.get('conclusion')})")
-        if not run.get("head_sha") or job.get("head_sha") != run.get("head_sha"):
-            errors.append("job checkout SHA differs from run")
+        if not expected_sha or job.get("head_sha") != expected_sha:
+            errors.append("job checkout SHA differs from declared/run checkout")
     artifact = next((a for a in artifacts if a.get("id") == record["artifact_id"]), None)
     if artifact is None:
         errors.append("artifact not attached to referenced run")
     else:
         if artifact.get("expired"):
             errors.append("artifact expired")
+        workflow_run = artifact.get("workflow_run") or {}
+        if workflow_run.get("id") and workflow_run.get("id") != record["run_id"]:
+            errors.append("artifact workflow run ID mismatch")
+        if workflow_run.get("head_sha") and expected_sha and workflow_run.get("head_sha") != expected_sha:
+            errors.append("artifact checkout SHA differs from run")
         api_digest = artifact.get("digest")
         if api_digest and record.get("declared_sha256"):
             normalized = api_digest.removeprefix("sha256:").lower()
@@ -266,13 +281,14 @@ def assess_stem_receipt(record, run, jobs, artifacts):
         "head_sha": run.get("head_sha"),
         "event": run.get("event"),
         "run_url": run.get("html_url"),
+        "job_name": job.get("name") if job else None,
         "artifact_name": artifact.get("name") if artifact else None,
         "api_digest_available": bool(artifact and artifact.get("digest")),
     }
 
 
 def audit_stem_receipts():
-    """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
+    """Read existing STEM fichas and verify their exact run-attempt/job/artifact metadata."""
     records = []
     for stem_id in STEM_RECEIPT_IDS:
         path = f"qa/stem/STEM-{stem_id}.md"
@@ -287,17 +303,17 @@ def audit_stem_receipts():
                 records.append(record)
 
     if not records:
-        return ["### Recibos STEM-01/03/04/05", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/03/04/05/09-15", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
     for record in records:
-        key = (record["repository"], record["run_id"])
+        key = (record["repository"], record["run_id"], record["run_attempt"])
         if key not in cache:
-            repo, run_id = key
-            run = gh(f"repos/{repo}/actions/runs/{run_id}")
+            repo, run_id, attempt = key
+            run = gh(f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}")
             jobs = collection(
-                f"repos/{repo}/actions/runs/{run_id}/attempts/1/jobs",
+                f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs",
                 "jobs", count_key="total_count",
             )
             artifacts = collection(
@@ -310,10 +326,10 @@ def audit_stem_receipts():
 
     verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
     lines = [
-        "### Recibos STEM-01/03/04/05",
+        "### Recibos STEM-01/03/04/05/09-15",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
-        "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
+        "| Mecanismo | Recibo | Run / intento / job | Artefacto | SHA checkout | Estado |",
         "|---|---|---:|---:|---|---|",
     ]
     for result in results:
@@ -327,12 +343,10 @@ def audit_stem_receipts():
             status += " (SHA declarado; digest API no expuesto)"
         lines.append(
             f"| STEM-{result['stem_id']} | {result['label']} | "
-            f"[{result['run_id']}]({result['run_url']}) / {result['job_id']} | "
+            f"[{result['run_id']}]({result['run_url']}) / {result['run_attempt']} / {result['job_id']} | "
             f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
         )
     return lines
-
-
 def main():
     start, end = window()
     s, e = iso(start), iso(end)
