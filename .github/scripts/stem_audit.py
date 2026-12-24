@@ -203,7 +203,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "03", "04", "05", "06")
+STEM_RECEIPT_IDS = ("01", "03", "04", "05", "06", "08")
 
 
 def parse_stem_receipt_line(line, stem_id):
@@ -287,7 +287,7 @@ def audit_stem_receipts():
                 records.append(record)
 
     if not records:
-        return ["### Recibos STEM-01/03/04/05/06", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/03/04/05/06/08", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -310,7 +310,7 @@ def audit_stem_receipts():
 
     verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
     lines = [
-        "### Recibos STEM-01/03/04/05/06",
+        "### Recibos STEM-01/03/04/05/06/08",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",

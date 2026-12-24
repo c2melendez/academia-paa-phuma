@@ -266,5 +266,34 @@ class Stem06ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["declared_sha256"],
                          "72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b")
 
+
+class Stem08ReceiptScopeTests(unittest.TestCase):
+    def test_stem_08_is_in_audited_receipt_scope(self):
+        self.assertIn("08", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_08_productivity_artifact_line_is_parseable(self):
+        line = (
+            "- [verificar 159115338016](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51487541602/job/159115338016) · "
+            "[phuma-rdg-incremental-work-queue 17728268099](https://github.com/c2melendez/"
+            "desafio-gramatical/actions/runs/51487541602/artifacts/17728268099) · SHA-256 "
+            "`ade4eea46fa4114486ec17db15f7cdeaa2237a63e93a633628f7ea97e692e5ba`"
+        )
+        record = audit.parse_stem_receipt_line(line, "08")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "08")
+        self.assertEqual(record["run_id"], 51487541602)
+        self.assertEqual(record["job_id"], 159115338016)
+        self.assertEqual(record["artifact_id"], 17728268099)
+
+    def test_stem_08_cross_run_artifact_is_rejected(self):
+        line = (
+            "[validate 159115526625](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51487711829/job/159115526625) "
+            "[github-pages 17728871076](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51489345121/artifacts/17728871076)"
+        )
+        self.assertIsNone(audit.parse_stem_receipt_line(line, "08"))
+
 if __name__ == "__main__":
     unittest.main()
