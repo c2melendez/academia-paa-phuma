@@ -230,6 +230,15 @@ STEM_AUDIT_SCOPE_NOTES = {
         "sola duplicados en bancos no exportados y no concede PASS, REUSE ni aceptación de "
         "producto. Verificar metadatos de un recibo histórico no descarta estas discrepancias."
     ),
+    "04": (
+        "STEM-04: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el runner M0 de siete etapas, la consolidación de build con la huella de syntax, "
+        "la invocación única en CI, el artefacto m0-verification, la prueba nativa y el "
+        "vínculo STEM-04 en el planificador 7.11. No ejecuta M0, no mide tiempos reales ni "
+        "atribuye ahorro, no observa solapamiento de comandos o workflows y no concede PASS, "
+        "REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico no "
+        "descarta estas discrepancias."
+    ),
     "11": (
         "STEM-11: contrasta agrupación, índice de identidad, writer lanes, cursor, "
         "continuidad M1/M2, CAS, planificador 7.11 y pruebas nativas. La observación "
@@ -517,6 +526,108 @@ def format_stem03_observation(obs):
     return lines
 
 
+def assess_paa_stem04_observation(obs):
+    """Diagnostic STEM-04 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-04; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("runner", "M0_RUNNER_MISSING", "scripts/qa-module.mjs no contiene el runner nativo de siete etapas"),
+            ("seven_stages", "SEVEN_STAGE_COVERAGE_MISSING", "el runner no declara exactamente las siete etapas syntax, tests, coverage, quality, games, inventory y build"),
+            ("single_syntax_guard", "SINGLE_SYNTAX_REUSE_NOT_GUARDED", "el runner no limita la consolidación de build a la huella de syntax con fallback"),
+            ("ci_invocation", "NATIVE_RUNNER_NOT_IN_CI", "deploy.yml no invoca npm run qa:m0 una vez ni adjunta m0-verification"),
+            ("package_entry", "QA_M0_ENTRY_MISSING", "package.json no define qa:m0 como node scripts/qa-module.mjs M0"),
+            ("native_tests", "STEM04_NATIVE_TESTS_MISSING", "tests/qa-module.test.js no cubre etapa ausente, fallo, siete etapas y fallback de huella"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem04") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM04_BINDING",
+                "detail": "criterion-impact 7.11 no vincula evidencia STEM-04",
+            })
+        if obs.get("dependency_graph_complete") is False:
+            findings.append({
+                "id": "DEPENDENCY_GRAPH_INCOMPLETE",
+                "detail": "el planificador declara graph_complete=false; no autoriza REUSE selectivo",
+            })
+    required = ("runner", "seven_stages", "single_syntax_guard", "ci_invocation",
+                "package_entry", "native_tests")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-04",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem04(root):
+    """Read the native PAA M0 runner, workflow, package entry, tests and planner. No network."""
+    root = Path(root)
+    needed = [
+        "scripts/qa-module.mjs",
+        ".github/workflows/deploy.yml",
+        "package.json",
+        "tests/qa-module.test.js",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem04_observation({"checkout_incomplete": True})
+    runner = (root / "scripts/qa-module.mjs").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    package = json.loads((root / "package.json").read_text(encoding="utf-8"))
+    tests = (root / "tests/qa-module.test.js").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    block = re.search(r"const stages=\[(.*?)\];", runner, re.S)
+    stages = re.findall(r"(?m)^\s*\['([a-z]+)',", block.group(1)) if block else []
+    expected = ["syntax", "tests", "coverage", "quality", "games", "inventory", "build"]
+    return assess_paa_stem04_observation({
+        "runner": all(token in runner for token in (
+            "const stages=[", "export function evaluate", "export function run(")) and bool(stages),
+        "seven_stages": stages == expected,
+        "single_syntax_guard": all(token in runner for token in (
+            "export function syntaxFingerprint", "export function sharedBuildCommands",
+            "sharedSyntaxFrom:'syntax'", "syntaxExecutions:1")),
+        "ci_invocation": (deploy.count("npm run qa:m0") == 1 and "m0-verification" in deploy),
+        "package_entry": (package.get("scripts") or {}).get("qa:m0") == "node scripts/qa-module.mjs M0",
+        "native_tests": all(token in tests for token in (
+            "etapa obligatoria ausente bloquea cierre",
+            "solo etapas presentes y PASS permiten cierre",
+            "STEM-04 preserves all seven obligations",
+            "changed or unavailable fingerprint restores full original build")),
+        "planner_binds_stem04": bool(re.search(r"STEM-04|M0_REPORT|m0-evidence|m0-auditoria|m0-verification|ejecuci[oó]n nativa", planner)),
+        "dependency_graph_complete": False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem04_observation(obs):
+    lines = [
+        "### Observación local STEM-04",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-04 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def assess_stem11_observation(obs):
     """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
     required={"batching":"BATCH_PLANNER_MISSING","indexing":"NATIVE_INDEX_MISSING",
@@ -725,6 +836,7 @@ def main():
     receipt_lines = audit_stem_receipts()
     stem02_lines = format_stem02_observation(observe_paa_stem02(Path(".")))
     stem03_lines = format_stem03_observation(observe_paa_stem03(Path(".")))
+    stem04_lines = format_stem04_observation(observe_paa_stem04(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -765,7 +877,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

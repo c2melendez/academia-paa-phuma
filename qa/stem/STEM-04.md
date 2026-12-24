@@ -1,7 +1,7 @@
 # STEM-04 · Ejecución proporcional · PAA
 
-**Vigente · 23 de diciembre de 2026**
-Corte de main `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `9caa44e9b32d1809afb6120b8d0d4aea7c5c086e` (CI del corte en éxito; cambios de esta auditoría pendientes de empujar).
 
 En `qa-m0.json` coinciden el checkout y las siete etapas aprobadas de sintaxis, pruebas, cobertura, calidad, juegos, inventario y compilación. Pasaron también las pruebas locales de sintaxis y del módulo QA. Conservar la comprobación de entradas del recibo compartido antes de compilar. Este flujo general registra `RECOVER_BASELINE` para STEM-05. La comparación completa pertenece al trabajo específico que se documenta en [STEM-05](STEM-05.md).
 
@@ -10,3 +10,64 @@ En `qa-m0.json` coinciden el checkout y las siete etapas aprobadas de sintaxis, 
 - [m0-verification · ejecución 51437380009, trabajo 158945610229](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380009/job/158945610229) · [ZIP 17705278732](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380009/artifacts/17705278732) · SHA-256 `0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+## Auditoría independiente STEM-04 · corte 2026-12-24 · PAA
+
+**Alcance:** ejecución nativa proporcional dentro de M0 en PAA-PHUMA. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de reactivos, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Runner M0 nativo.** `scripts/qa-module.mjs` (blob de main `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563`) ejecuta siete etapas en orden: `syntax`, `tests`, `coverage`, `quality`, `games`, `inventory`, `build`, y escribe `reports/qa-m0.json` con `gitSha`, `results`, `ok`, `missing` y `failed`. `evaluate()` exige que toda etapa requerida esté presente y en PASS; una etapa ausente o con fallo bloquea el cierre y el proceso sale con código 1.
+- **Consolidación de sintaxis controlada.** La etapa `syntax` ejecuta `npm run check:syntax` una vez. La etapa `build` reutiliza esa ejecución solo cuando `sharedBuildCommands()` reconoce la cadena exacta de `package.json` y `syntaxFingerprint()` confirma bytes, configuración y entorno; entonces registra `sharedSyntaxFrom: 'syntax'` y `syntaxExecutions: 1`. Cualquier cambio o huella no disponible restaura la compilación original completa.
+- **Workflow y entrada npm.** `package.json` define `qa:m0` como `node scripts/qa-module.mjs M0`. `.github/workflows/deploy.yml` (blob de main `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79`) invoca `npm run qa:m0` una sola vez en el job `validate` y adjunta el artefacto `m0-verification` con `reports/*.json`.
+- **Pruebas nativas.** `tests/qa-module.test.js` (blob `8380d387e68836a37b53cb705794395e21ba95a5`) cubre etapa obligatoria ausente, fallo deliberado, cierre solo con etapas presentes en PASS, invocación única del runner en CI con siete controles, bloqueo por fallo de sintaxis, preservación de siete obligaciones con una sola invocación de sintaxis, fallback ante huella cambiada o no disponible y fallo cerrado del build compartido.
+- **Sin observador de solapamiento CI/M0.** PAA no tiene un instrumento equivalente a `scripts/audit_stem_m0_overlap.py` de Play.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+| `tests/qa-module.test.js` | `8380d387e68836a37b53cb705794395e21ba95a5` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+
+- Al comparar con el checkout E1 `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe` de la ficha: `package.json`, `tests/qa-module.test.js` y `qa/certification/criterion-impact.mjs` conservan el blob; `scripts/qa-module.mjs` cambió de `0f0a1c255b0230b823329784e1bf024e2a84211f` a `e2a2fc4e...` y `.github/workflows/deploy.yml` cambió de `eea4e829a5dfe1bef5384bb4b088beb450c6e6f8` a `f1661c3b...`. La evidencia histórica se conserva, pero no verifica esos dos sucesores.
+- El planificador 7.11 `qa/certification/criterion-impact.mjs` declara `graph_complete=false` y referencia un baseline histórico de artefacto M0 (`planAgainstReviewedIndex`, checkout `5771f2b497352605dc75e086fb2f85b9bf0a124c`, run `49822018770`, artefacto `17012826874`, digest `sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b`) marcado `HISTORICAL_SYNTHETIC_IDENTITY_ONLY`. No autentica los bytes actuales ni vincula el recibo STEM-04 del HEAD.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`) declara STEM-04 `IMPLEMENTADO / VIGENTE` con el E1 histórico `49806947168`, no con este HEAD.
+
+### Recibos contrastados
+
+- **Recibo E1 de la ficha.** Run `51437380009`, job `validate` `158945610229` en éxito, checkout `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`, evento `push`, intento 1; artefacto `m0-verification` `17705278732` no expirado con digest `sha256:0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`, igual al declarado.
+- **CI del corte.** Sobre la punta `9caa44e9`: `Auditoría STEM horaria` run `51656684373` en éxito (pruebas job `159675890842`, stem05 `159675891147`, auditor `159676198148`), `R54 bilateral visible screen` run `51656684327` en éxito (compare `159675678634`) y `Validate and build Academia PAA PHUMA` run `51656684461` en éxito (browser-adm `159675679354`, validate `159675679768`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 de esta entrada aún no tiene ejecución CI propia.
+
+### Hallazgos
+
+- **H-04-01 · Ejecución nativa proporcional observada.** Runner de siete etapas con `evaluate()` que bloquea etapa ausente o fallida, consolidación de `build` ligada a la huella de `syntax` con fallback, entrada `qa:m0` y artefacto `m0-verification` en CI. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-04-02 · El planificador 7.11 no vincula STEM-04.** Solo conserva un baseline histórico declarado identidad sintética; no verifica bytes ni recibos actuales. Estado: **ABIERTA**.
+- **H-04-03 · Grafo de dependencias incompleto.** `graph_complete=false` mantiene bloqueado el REUSE selectivo; ya registrado en STEM-02. Estado: **SALVAGUARDA ACTIVA**.
+- **H-04-04 · Drift E1/E2 parcial.** `scripts/qa-module.mjs` y `.github/workflows/deploy.yml` cambiaron después del checkout E1; la ficha y el recibo no verifican los blobs actuales. Estado: **REVALIDACIÓN PENDIENTE PARCIAL**.
+- **H-04-05 · Sin observador de solapamiento CI/M0.** Heredado de H-03-01 PAA; no hay medición de comandos o pasos repetidos en M0 ni entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `9caa44e9`, con CI del corte en éxito y recibo E1 contrastado.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `stem_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el runner de siete etapas, la consolidación de sintaxis, la invocación única en CI, la entrada `qa:m0`, la prueba nativa ni el vínculo STEM-04 en el planificador 7.11. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `stem_audit.py` emite una **Observación local STEM-04** cuando el checkout incluye `scripts/qa-module.mjs`, `.github/workflows/deploy.yml`, `package.json`, `tests/qa-module.test.js` y `qa/certification/criterion-impact.mjs`. Detecta checkout incompleto, runner ausente, cobertura distinta de las siete etapas, consolidación de sintaxis sin guardia de huella, invocación de CI ausente o duplicada, entrada `qa:m0` ausente, pruebas nativas ausentes, planificador sin vínculo STEM-04 y grafo de dependencias incompleto. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
+
+**Pruebas locales:** `test_stem_audit.py` **53/53 OK**. Las pruebas nuevas cubren alcance sin aceptación, detección de controles ausentes, observación completa sin hallazgos y checkout incompleto sin resultado limpio. La observación local real devuelve: implementación observada `True`; hallazgos `PLANNER_NO_STEM04_BINDING` y `DEPENDENCY_GRAPH_INCOMPLETE`; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+
+### Recomendaciones y estado
+
+- **R-04-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA localmente** (53/53); CI del cambio pendiente al no estar empujado.
+- **R-04-03 — Renovar un E1 del HEAD actual para `scripts/qa-module.mjs` y `.github/workflows/deploy.yml`, conservando `package.json`, test y planificador que ya coinciden.** Estado: **PENDIENTE**.
+- **R-04-04 — Vincular los recibos STEM-04 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-04-05 — Mantener fallback amplio mientras `graph_complete=false`; no habilitar REUSE selectivo.** Estado: **VIGENTE como límite de alcance**.
+- **R-04-06 — Incorporar un observador nativo de solapamiento CI/M0 reutilizando el instrumento de Play o el de Academia_Play, sin crear ledger paralelo.** Estado: **PENDIENTE** (heredada de R-03-03).
+- **R-04-07 — Mantener las siete etapas y la única ejecución de sintaxis; no atribuir ahorro temporal.** Estado: **VIGENTE como límite de alcance**.
+- **R-04-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** ejecución nativa proporcional observada en PAA-PHUMA con siete etapas y consolidación de sintaxis controlada por huella; el vínculo 7.11, el grafo completo y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
