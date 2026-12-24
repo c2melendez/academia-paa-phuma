@@ -5,7 +5,7 @@
 **Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
 **Aceptación de producto:** NO CONCEDIDA. No hay PASS nuevo, REUSE, C09 ni publicación.
 
-**Corte:** `main` `b320f54521bc1e0c67c4bebd35c05eeab47c8369` (2026-12-24).  
+**Corte:** `main` `4f7266b552b48189f7615c49865bad64d182c395` (2026-12-24). CI de la punta empujada en éxito: `Auditoría STEM horaria` run `51646946206` (test job `159643129697`, stem05 job `159643129249`, audit job `159643228277`, 45/45 pruebas), `Validate and build Academia PAA PHUMA` run `51646946211`, `R54 bilateral visible screen` run `51646946199` y `Revisión docente - GitHub Pages` run `51648953389`.  
 **Índice nativo:** `qa/certification/incremental-index.mjs` (blob git `0b6d06c15cc2df1c020044acb96ade23e994782f`).  
 **Planificador:** `qa/certification/criterion-impact.mjs` y `qa/certification/production-batches.mjs`. El cursor `qa/certification/current-continuity-cursor.mjs` exige autoridad `WORK_BATCHES_ONLY_NO_PASS_NO_REUSE`, `new_pass=0` y `batch_limit` ≤ 450. No se creó otro índice ni otro planificador.
 
@@ -47,7 +47,7 @@ Oráculos presentes y no cubiertos por el recibo E1 histórico: `genetics-study-
 - **H-01 · DEPENDENCY_GRAPH_INCOMPLETE.** `criterionDependencySnapshot()` declara `graph_complete: false`. Estado: **ABIERTA** como salvaguarda. No autoriza REUSE selectivo. No es un defecto a sortear.
 - **H-02 · E1 histórico distinto del HEAD.** Los bytes citados coinciden, la suite no se reejecutó. Estado: **REVALIDACIÓN PENDIENTE**, no regresión demostrada.
 - **H-03 · Oráculos adicionales sin E1 en esta ficha.** Concepto de genética, distractores de célula y cobertura de estudio. Estado: **NO_VERIFICADO** en ejecución. No se niega su independencia por el comentario; tampoco se acredita.
-- **H-04 · El auditor no veía H-01 ni un autooráculo.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/stem_audit.py`. Pruebas locales `40/40` OK. Positivo: grafo incompleto y motor usado como propia referencia. Negativo: `reference()` + `posteriorScore()` comparados con `evaluarAprobacion` no se marcan como autooráculo; un comentario que nombra al generador no cuenta como importación. E1 de CI pendiente del workflow `stem-audit`. No concede PASS.
+- **H-04 · El auditor no veía H-01 ni un autooráculo.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/stem_audit.py`. Pruebas locales `45/45` OK. Positivo: grafo incompleto y motor usado como propia referencia. Negativo: `reference()` + `posteriorScore()` comparados con `evaluarAprobacion` no se marcan como autooráculo; un comentario que nombra al generador no cuenta como importación. E1 de CI en la punta `4f7266b`: run `51646946206`, job `audit` `159643228277` en éxito; el log emite la Observación local STEM-02 con `DEPENDENCY_GRAPH_INCOMPLETE`. No concede PASS.
 - **H-05 · La puntuación didáctica no es calibración UNAH.** El propio test lo dice (`QA_ONLY_DIDACTIC_EAP`, `certification_transfer: false`). Estado: **VIGENTE como límite**.
 
 ## Recomendaciones
@@ -57,7 +57,7 @@ Oráculos presentes y no cubiertos por el recibo E1 histórico: `genetics-study-
 | R-01 | No habilitar REUSE selectivo mientras `graph_complete` sea false. | VIGENTE como límite |
 | R-02 | Reejecutar la suite focalizada y el planificador en el checkout que se quiera promover, y enlazar el artefacto. | PENDIENTE |
 | R-03 | No extender la vigencia histórica a los tres oráculos sin recibo E1. | PENDIENTE |
-| R-04 | Conservar la detección en `stem_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI pendiente |
+| R-04 | Conservar la detección en `stem_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI en la punta `4f7266b` (run `51646946206`) |
 | R-05 | No conceder PASS, REUSE ni publicación por esta ficha. | VIGENTE como límite |
 
 ## Filas legibles por el auditor de recibos
