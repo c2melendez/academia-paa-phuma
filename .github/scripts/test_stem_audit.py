@@ -374,3 +374,19 @@ class Stem10ReceiptScopeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Stem01AuditScopeTests(unittest.TestCase):
+    def test_stem_01_scope_is_audited_and_limits_are_explicit(self):
+        self.assertIn("01", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["01"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("grafo transitivo", notes[0])
+        self.assertIn("autoridad del consumidor", notes[0])
+        self.assertIn("cambios pertinentes/ajenos", notes[0])
+        self.assertIn("no concede PASS, REUSE", notes[0])
+
+    def test_scope_notes_are_deduplicated_and_unknown_ids_omitted(self):
+        self.assertEqual(audit.stem_audit_scope_notes(["01", "01", "unknown"]),
+                         audit.stem_audit_scope_notes(["01"]))
+        self.assertEqual(audit.stem_audit_scope_notes(["unknown"]), [])
+
