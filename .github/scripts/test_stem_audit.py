@@ -299,3 +299,21 @@ class StemSourceHashTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Stem02ReceiptScopeTests(unittest.TestCase):
+    def test_stem_02_is_in_audited_receipt_scope(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_02_receipt_line_is_parseable(self):
+        line = (
+            "- [verify 159000000002](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000002/job/159000000002) · "
+            "[artifact 17730000002](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000002/artifacts/17730000002) · SHA-256 "
+            "`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        )
+        record = audit.parse_stem_receipt_line(line, "02")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "02")
+        self.assertEqual(record["run_id"], 51500000002)
