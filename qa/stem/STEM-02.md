@@ -1,48 +1,78 @@
 # STEM-02 · Oráculos independientes · ADM PAA-PHUMA
 
-**Estado:** IMPLEMENTACIÓN HISTÓRICA ACREDITADA; vigencia de dependencias/planificador actual en REVALIDACIÓN PENDIENTE.  
-**Corte de lectura:** rama `main`, árbol `8406fcdd9cff2e2403379e79608b4fd0fbd69f4e`.  
-**Alcance:** familias numéricas R207/R208/Operaciones/Genética y ocho modelos de puntuación del Simulacro. No acredita todas las familias no numéricas ni PASS pedagógico.
+**Estado de esta auditoría:** diagnóstico de trazabilidad, no cierre.  
+**Implementación observada:** sí, en porcentajes R207, fracciones R208, operaciones de simulacro, genética de estudio y en la referencia independiente de los ocho modelos de puntuación.  
+**Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
+**Aceptación de producto:** NO CONCEDIDA. No hay PASS nuevo, REUSE, C09 ni publicación.
 
-## Índice y huellas primero
+**Corte:** `main` `b320f54521bc1e0c67c4bebd35c05eeab47c8369` (2026-12-24).  
+**Índice nativo:** `qa/certification/incremental-index.mjs` (blob git `0b6d06c15cc2df1c020044acb96ade23e994782f`).  
+**Planificador:** `qa/certification/criterion-impact.mjs` y `qa/certification/production-batches.mjs`. El cursor `qa/certification/current-continuity-cursor.mjs` exige autoridad `WORK_BATCHES_ONLY_NO_PASS_NO_REUSE`, `new_pass=0` y `batch_limit` ≤ 450. No se creó otro índice ni otro planificador.
 
-Se inspeccionaron el índice nativo `qa/certification/incremental-index.mjs`, el impacto de criterios `qa/certification/criterion-impact.mjs` y el planificador `qa/certification/production-batches.mjs`. No se creó un segundo índice ni un planificador paralelo.
+## Tres dimensiones
 
-| Instrumento/dependencia | Ruta | Git blob |
+| Dimensión | Resultado en este corte | Qué no demuestra |
 |---|---|---|
-| Oráculo de porcentajes R207 | `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` |
-| Oráculo de fracciones R208 | `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` |
-| Oráculo de operaciones Simulacro | `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` |
-| Oráculo de Genética | `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` |
-| Oráculo independiente de puntuación | `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` |
-| Motor de puntuación consumidor | `src/scoring/models.js` | `9811f140ffb12217aa187d461b75f8118e412409` |
-| Huella transitiva y política de criterios | `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
-| Planificador nativo | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| Implementación real | Los oráculos numéricos citados reconstruyen desde el texto visible y no importan el generador. `tests/stem-scoring-oracle.test.js` define `reference()` y `posteriorScore()` y solo después compara con `evaluarAprobacion`. No es un autooráculo. | No se reejecutó la suite en este HEAD. No cubre todas las familias no numéricas. |
+| Trazabilidad | Los ocho blobs citados en la ficha anterior coinciden con este HEAD. `criterionDependencySnapshot()` sigue en `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. | El grafo no está partido por criterio. El recibo histórico no es vigencia de este checkout. |
+| Conformidad operativa | STEM-02 exige referencia independiente, dominio, negativos y consumidor real por ID. La referencia de puntuación está separada del motor y marcada `certification_transfer: false`. El planificador impide REUSE selectivo. | Metadatos `VERIFIED_*` del auditor anterior no detectaban `graph_complete=false` ni un autooráculo. |
 
-**Hallazgo de dependencias:** `criterionDependencySnapshot()` construye una huella conservadora de dependencias compartidas para A–H, declara `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. Por tanto, no acredita un grafo transitivo exacto por criterio; la propia política deshabilita reutilización selectiva. Es una salvaguarda fail-closed, no un defecto que deba sortearse.
+## Huellas contrastadas en este HEAD
 
-## Oráculos y consumidores
+| Instrumento | Ruta | Blob git |
+|---|---|---|
+| Porcentajes R207 | `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` |
+| Fracciones R208 | `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` |
+| Operaciones de simulacro | `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` |
+| Genética de estudio | `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` |
+| Referencia de puntuación | `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` |
+| Motor consumidor | `src/scoring/models.js` | `9811f140ffb12217aa187d461b75f8118e412409` |
+| Planificador / huella de dependencias | `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| Lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
 
-Los oráculos numéricos reconstruyen claves a partir del texto visible, sin importar el generador ni tomar la clave almacenada como referencia. Operan con dominios explícitos, rechazan estímulos no soportados, claves erróneas y opciones equivalentes. El oráculo de Simulacro calcula independientemente ocho modelos; la prueba focalizada histórica cubrió 14 escenarios y 112 verificaciones modelo.
+Oráculos presentes y no cubiertos por el recibo E1 histórico: `genetics-study-concept-oracle.mjs` `8fb20e07349de5fddc536e7db998323ec36de175`, `cell-v111-distractor-oracle.mjs` `a8a653962014e5e218468d01fc237fd342ac6852`, `operations-study-coverage-oracle.mjs` `f712f90925aff7de19a91c70b49113f44c13e531`. Sus comentarios dicen que no importan el generador. Esta ventana no los ejecutó. Quedan fuera de la vigencia.
 
-La matriz de observación registra suite focalizada `25/25 PASS` con casos positivos y negativos. Se conserva como E1 histórica, no como ejecución del HEAD actual.
-
-## Recibo E1 histórico
+## Recibo E1 histórico (no es este HEAD)
 
 - [CI validate · run 49806947168 · job 153453455435](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/job/153453455435)
 - [Artefacto m0-verification · 17004943496](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/artifacts/17004943496) · SHA-256 `2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1`
-- Checkout de la observación STEM-02: `bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1`.
-- Suite focalizada: `25/25 PASS`; 14 escenarios, 112 comprobaciones de los ocho modelos.
+- Checkout de aquella observación: `bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1`. Suite focalizada histórica `25/25`; 14 escenarios y 112 comprobaciones de los ocho modelos. No se repitió aquí.
 
-## Dictamen
+## Qué hacía el auditor
 
-- **Implementación:** demostrada para las familias enumeradas.
-- **Independencia:** demostrada por reconstrucción desde estímulo y oráculo de puntuación separado.
-- **Huellas transitivas:** presentes como conjunto conservador; política incompleta por criterio.
-- **Planificador 7.11:** conserva la ruta nativa, pero no puede promover REUSE selectivo sin mapa completo y recibos compatibles.
-- **Vigencia:** REVALIDACIÓN PENDIENTE para el checkout actual, hasta volver a ligar los recibos a la revisión E1 exacta y comprobar el consumo de los oráculos por ID.
-- **No acreditado:** familias no numéricas completas, nuevos PASS semánticos, C09, revisión docente/empírica ni publicación adicional.
+`stem_audit.py` comprobaba run/job/artefacto y el blob git contra el checkout de ese run. No tenía nota STEM-02. No leía `graph_complete` ni distinguía una referencia independiente de un autooráculo. La misma ceguera estaba en `implementation_audit.py` de Play. Esta ventana añade la observación local, con prueba positiva y negativa, sin ledger paralelo.
 
-## Próxima acción concreta
+## Hallazgos
 
-Completar el mapa de dependencias A–H en el mecanismo existente, sin clonar el índice; luego ejecutar la suite focalizada y la ruta nativa del planificador en un checkout actual, conservando negativos y enlazando el artefacto real. No habilitar REUSE selectivo antes de esa verificación.
+- **H-01 · DEPENDENCY_GRAPH_INCOMPLETE.** `criterionDependencySnapshot()` declara `graph_complete: false`. Estado: **ABIERTA** como salvaguarda. No autoriza REUSE selectivo. No es un defecto a sortear.
+- **H-02 · E1 histórico distinto del HEAD.** Los bytes citados coinciden, la suite no se reejecutó. Estado: **REVALIDACIÓN PENDIENTE**, no regresión demostrada.
+- **H-03 · Oráculos adicionales sin E1 en esta ficha.** Concepto de genética, distractores de célula y cobertura de estudio. Estado: **NO_VERIFICADO** en ejecución. No se niega su independencia por el comentario; tampoco se acredita.
+- **H-04 · El auditor no veía H-01 ni un autooráculo.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/stem_audit.py`. Pruebas locales `40/40` OK. Positivo: grafo incompleto y motor usado como propia referencia. Negativo: `reference()` + `posteriorScore()` comparados con `evaluarAprobacion` no se marcan como autooráculo; un comentario que nombra al generador no cuenta como importación. E1 de CI pendiente del workflow `stem-audit`. No concede PASS.
+- **H-05 · La puntuación didáctica no es calibración UNAH.** El propio test lo dice (`QA_ONLY_DIDACTIC_EAP`, `certification_transfer: false`). Estado: **VIGENTE como límite**.
+
+## Recomendaciones
+
+| ID | Acción | Estado |
+|---|---|---|
+| R-01 | No habilitar REUSE selectivo mientras `graph_complete` sea false. | VIGENTE como límite |
+| R-02 | Reejecutar la suite focalizada y el planificador en el checkout que se quiera promover, y enlazar el artefacto. | PENDIENTE |
+| R-03 | No extender la vigencia histórica a los tres oráculos sin recibo E1. | PENDIENTE |
+| R-04 | Conservar la detección en `stem_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI pendiente |
+| R-05 | No conceder PASS, REUSE ni publicación por esta ficha. | VIGENTE como límite |
+
+## Filas legibles por el auditor de recibos
+
+El lector existente solo une run y artefacto en la misma línea, y solo lee la huella E2 si la ruta está en la primera celda. Sin ese formato, STEM-02 podía quedar fuera de la tabla aunque el job terminara en éxito.
+
+- [validate 153453455435](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/job/153453455435) · [artifact 17004943496](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/artifacts/17004943496) · SHA-256 `2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1`
+
+| `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` |
+| `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` |
+| `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` |
+| `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` |
+
+## Próxima acción
+
+No producir reactivos ni completar el grafo por atajo. Si hace falta REUSE selectivo, partir las dependencias en el planificador existente y demostrarlo. Mientras tanto, recuperar la suite histórica solo como evidencia del checkout en que corrió.

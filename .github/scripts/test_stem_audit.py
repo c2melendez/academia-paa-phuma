@@ -388,5 +388,56 @@ class Stem01AuditScopeTests(unittest.TestCase):
                          audit.stem_audit_scope_notes(["01"]))
         self.assertEqual(audit.stem_audit_scope_notes(["unknown"]), [])
 
+
+class Stem02AuditTests(unittest.TestCase):
+    def test_stem_02_scope_denies_product_acceptance(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["02"])
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("graph_complete=false", notes[0])
+
+    def test_incomplete_graph_and_self_oracle_are_detected(self):
+        obs = audit.assess_stem02_observation({
+            "graph_complete": False,
+            "oracle_roles": [
+                {"name": "fractions-r208-oracle.mjs", "role": "INDEPENDENT_FROM_STIMULUS"},
+                {"name": "scoring.test.js", "role": "SELF_ORACLE"},
+            ],
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE", ids)
+        self.assertIn("SELF_ORACLE", ids)
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertTrue(obs["implementation_observed"])
+
+    def test_independent_reference_is_not_a_self_oracle(self):
+        text = "import {evaluarAprobacion} from '../src/scoring/models.js';\nfunction posteriorScore(){}\nfunction reference(){}\n"
+        self.assertEqual(audit.classify_scoring_oracle(text), "INDEPENDENT_REFERENCE")
+        self.assertEqual(audit.classify_scoring_oracle("import {evaluarAprobacion} from '../src/scoring/models.js';\n"), "SELF_ORACLE")
+        obs = audit.assess_stem02_observation({
+            "graph_complete": True,
+            "oracle_roles": [{"name": "stem-scoring-oracle.test.js", "role": "INDEPENDENT_REFERENCE"}],
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_generator_import_is_not_confused_with_a_comment(self):
+        self.assertEqual(
+            audit.classify_oracle_text("exam.mjs", "// No generator inputs or stored key.\nIndependent oracle\n"),
+            "INDEPENDENT_FROM_STIMULUS",
+        )
+        self.assertEqual(
+            audit.classify_oracle_text("bad.mjs", "import {makeItem} from './exam-generator.mjs';\n"),
+            "IMPORTS_GENERATOR",
+        )
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_paa_stem02("/tmp/stem02-absent-paa")
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
 if __name__ == "__main__":
     unittest.main()

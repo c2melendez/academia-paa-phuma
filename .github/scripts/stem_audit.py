@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -213,6 +214,14 @@ STEM_AUDIT_SCOPE_NOTES = {
         "cambios pertinentes/ajenos; no concede PASS, REUSE ni aceptación de producto. "
         "Consultar la ficha STEM-01 y el registro transversal para el dictamen independiente."
     ),
+    "02": (
+        "STEM-02: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el snapshot de dependencias del planificador, el rol de cada oráculo (reconstrucción "
+        "desde el estímulo, referencia independiente o el propio motor) y la importación del "
+        "generador. No ejecuta la suite, no completa el grafo A–H y no concede PASS, REUSE ni "
+        "aceptación de producto. Verificar metadatos de un recibo histórico no descarta "
+        "graph_complete=false ni un autooráculo."
+    ),
 }
 
 def stem_audit_scope_notes(stem_ids):
@@ -314,6 +323,106 @@ def assess_stem_receipt(record, run, jobs, artifacts):
         "artifact_name": artifact.get("name") if artifact else None,
         "api_digest_available": bool(artifact and artifact.get("digest")),
     }
+
+
+def classify_oracle_text(name, text):
+    """Classify an oracle source. A comment that names the generator is not an import."""
+    if re.search(r"""(?m)^import\s+.+\bgenerat|\bfrom\s+['\"][^'\"]*generat""", text):
+        return "IMPORTS_GENERATOR"
+    if "no certifican veracidad semántica" in text:
+        return "STRUCTURAL_STORED_KEY"
+    if re.search(r"Independent oracle|No generator inputs|Does not import the generator|no generator imports|without importing the generator", text, re.I):
+        return "INDEPENDENT_FROM_STIMULUS"
+    return "UNCLASSIFIED"
+
+
+def classify_scoring_oracle(text):
+    """A reference function compared with the engine is not a self-oracle."""
+    imports_engine = "evaluarAprobacion" in text and "scoring/models" in text
+    independent = "function reference(" in text and "function posteriorScore(" in text
+    if imports_engine and independent:
+        return "INDEPENDENT_REFERENCE"
+    if imports_engine:
+        return "SELF_ORACLE"
+    return "UNCLASSIFIED"
+
+
+def assess_stem02_observation(obs):
+    """Diagnostic STEM-02 contrast. Never grants product acceptance."""
+    findings = []
+    if obs.get("graph_complete") is False:
+        findings.append({
+            "id": "DEPENDENCY_GRAPH_INCOMPLETE",
+            "detail": "el planificador declara graph_complete=false; no autoriza REUSE selectivo",
+        })
+    for role in obs.get("oracle_roles") or []:
+        kind = role.get("role")
+        if kind == "IMPORTS_GENERATOR":
+            findings.append({"id": "ORACLE_IMPORTS_GENERATOR", "detail": f"{role.get('name')} importa un generador"})
+        elif kind == "STRUCTURAL_STORED_KEY":
+            findings.append({"id": "STORED_KEY_NOT_INDEPENDENT", "detail": f"{role.get('name')} no reconstruye la respuesta"})
+        elif kind == "SELF_ORACLE":
+            findings.append({"id": "SELF_ORACLE", "detail": f"{role.get('name')} usa el motor como su propia referencia"})
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-02; la ausencia de hallazgo no los descarta",
+        })
+    independent = any(r.get("role") in {"INDEPENDENT_FROM_STIMULUS", "INDEPENDENT_REFERENCE"} for r in (obs.get("oracle_roles") or []))
+    return {
+        "mechanism": "STEM-02",
+        "implementation_observed": True if independent else False if obs.get("oracle_roles") else None,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem02(root):
+    """Read the native PAA planner and oracle sources. No network."""
+    root = Path(root)
+    planner_path = root / "qa/certification/criterion-impact.mjs"
+    oracle_paths = [
+        "qa/certification/percentages-r207-oracle.mjs",
+        "qa/certification/fractions-r208-oracle.mjs",
+        "qa/certification/operations-exam-oracle.mjs",
+        "qa/certification/genetics-study-oracle.mjs",
+        "tests/stem-scoring-oracle.test.js",
+    ]
+    if not planner_path.is_file() or any(not (root / rel).is_file() for rel in oracle_paths):
+        return assess_stem02_observation({"checkout_incomplete": True, "oracle_roles": []})
+    planner = planner_path.read_text()
+    graph_complete = None
+    match = re.search(r"graph_complete\s*:\s*(true|false)", planner)
+    if match:
+        graph_complete = match.group(1) == "true"
+    roles = []
+    for rel in oracle_paths:
+        text = (root / rel).read_text()
+        role = classify_scoring_oracle(text) if rel.endswith("stem-scoring-oracle.test.js") else classify_oracle_text(rel, text)
+        roles.append({"name": rel, "role": role})
+    return assess_stem02_observation({"graph_complete": graph_complete, "oracle_roles": roles})
+
+
+def format_stem02_observation(obs):
+    lines = [
+        "### Observación local STEM-02",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-02 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
 
 
 def audit_stem_receipts():
@@ -470,6 +579,7 @@ def main():
 
     comments = comments_in_window(start, end)
     receipt_lines = audit_stem_receipts()
+    stem02_lines = format_stem02_observation(observe_paa_stem02(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -510,7 +620,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -89,6 +89,12 @@ jobs:
           sparse-checkout: |
             .github/scripts
             qa/stem
+            qa/certification/criterion-impact.mjs
+            qa/certification/percentages-r207-oracle.mjs
+            qa/certification/fractions-r208-oracle.mjs
+            qa/certification/operations-exam-oracle.mjs
+            qa/certification/genetics-study-oracle.mjs
+            tests/stem-scoring-oracle.test.js
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
