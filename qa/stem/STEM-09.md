@@ -42,6 +42,8 @@ El PR [#322](https://github.com/c2melendez/academia-paa-phuma/pull/322), fusiona
 
 | Archivo | Git blob SHA |
 |---|---|
+| `scripts/wait-exact-ci.mjs` | `9742d4cef7c0c7babb1fc69b4dfa2d066de5d804` |
+| `tests/wait-exact-ci.test.js` | `f09bf214e1fb4769e7b709d80c747492297d17c8` |
 | `scripts/qa-module.mjs` | `0f0a1c255b0230b823329784e1bf024e2a84211f` |
 | `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
 | `qa/certification/adjudication-current.mjs` | `f5cbde7b86558ced85cd3c1a6762df785848bc80` |
