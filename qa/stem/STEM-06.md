@@ -1,57 +1,59 @@
-# STEM-06 — Continuidad y recuperación (ADM · Academia PAA-PHUMA)
+# STEM-06 · Continuidad y recuperación · PAA
 
-**Estado: IMPLEMENTADO—VIGENTE**
+**Parcial · 24 de diciembre de 2026**
+Corte de main `611eece` (observación STEM-06 añadida en este corte; CI del corte en éxito).
 
-**Decisión vigente:** la matriz nativa `qa/certification/stem-adm-matrix-2026-12-16.json`, registro `stem_revalidation_20261223`, clasifica STEM-06 como `IMPLEMENTADO—VIGENTE`. La decisión corresponde al mecanismo de continuidad; no concede PASS académico, aceptación de banco ni cierre unilateral de ADM.
+## Auditoría independiente STEM-06 · corte 2026-12-24 · PAA
 
-## Contrato verificado
+**Alcance:** continuidad y recuperación por intento compartido, publicación CAS, reclamación del escritor, momentos M1/M2, cursor de continuidad y planificador 7.11. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
 
-- `qa/certification/continuity-cas.mjs` lee el intento compartido, aplica CAS sobre la punta exacta de la rama y expone la reclamación explícita `claimCurrentBatch`.
-- `qa/certification/production-batches.mjs` conserva la identidad del intento, los momentos M1/M2 y la exclusividad del escritor por alcance, IDs y archivos.
-- `qa/certification/current-continuity-cursor.mjs` deriva el cursor de la primera ola nativa, valida inventario/identidad y separa recuperación de aceptación. El límite 80 es el tamaño inicial de ola, **no** un límite de detención.
-- `scripts/phuma-pair-baseline.mjs` recupera el intento previo, registra la observación del checkout actual sin reiniciar la identidad, valida la instantánea de continuidad y produce `reports/phuma-certification-continuity.json`.
-- `claimCurrentBatch` enlaza el recibo con el intento compartido, el hash del plan, el checkout declarado, el cursor vigente y un único lote. Rechaza checkout ajeno, IDs fuera del cursor, selección entre lotes, deriva del cursor y una segunda reclamación incompatible.
-- `assertContinuitySnapshot` contrasta checkout, dependencias y ledger antes de aceptar la instantánea.
+### Alcance real implementado
 
-## Evidencia E1 — ejecución real
+- **Lectura y publicación CAS.** `qa/certification/continuity-cas.mjs` (blob `dc2368b9702d9e386dd4bb5dd3d8875d76990644`) implementa `readSharedAttempt`, `publishCas`, `casClaimWriter` y `claimCurrentBatch`. La publicación es no forzada y compara `expectHead`.
+- **Intento y momentos.** `qa/certification/production-batches.mjs` (blob `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`) conserva `validAttempt`, `createContinuityAttempt`, `observeContinuity`, `recordMoment` y `claimWriter`.
+- **Cursor de continuidad.** `qa/certification/current-continuity-cursor.mjs` (blob `c9f4cb22e3e090450765f3dbbd3be7a833e882f2`) deriva y valida el cursor inicial; el límite 80 es tamaño de ola, no detención.
+- **Pruebas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) y `tests/adm-current-continuity-cursor.test.js` (blob `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4`) cubren continuidad, CAS y cursor.
+- **CI.** `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) incluye `continuity-cas.mjs` y `current-continuity-cursor.mjs`.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` conserva `reuse_authorized:false` y `new_pass:0`.
 
-- **PAA:** [CI run 51478720288, intento 1](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51478720288), job [validate 159085734975](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51478720288/job/159085734975), resultado SUCCESS. Suite: **522 pruebas, 517 aprobadas, 0 fallidas, 5 omitidas**. Artefacto [m0-verification 17724515941](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51478720288/artifacts/17724515941), SHA-256 `1950acc1a8b81da4aae9dc3a85bb60a8af5f9075a3a5df619de3f3c1455075ef`. Checkout: `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`.
-- **Play, verificación bilateral:** [CI run 51478703304, intento 1](https://github.com/c2melendez/desafio-gramatical/actions/runs/51478703304), job [verify 159085897850](https://github.com/c2melendez/desafio-gramatical/actions/runs/51478703304/job/159085897850), resultado SUCCESS. Suite: **172 pruebas, 172 aprobadas, 0 fallidas, 0 omitidas**. Artefacto [phuma-pair-operations-index 17725040947](https://github.com/c2melendez/desafio-gramatical/actions/runs/51478703304/artifacts/17725040947), SHA-256 `72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b`. Checkout: `1a6416b63b77b7d98051a39a529c6f2fa296784d`.
+### Trazabilidad, huellas y dependencias
 
-La suite PAA verifica la continuidad del intento y los momentos M1/M2, el rechazo de reclamaciones concurrentes, CAS entre procesos independientes y la unión del informe nativo a un solo lote y una sola punta de rama. Las pruebas de cursor comprueban checkout ajeno, IDs fuera del cursor, cruces de lote, deriva del cursor y conflicto de escritor.
-
-## Huellas E2 — fuentes y dependencias
-
-| Fuente | Blob SHA |
+| Archivo (E2 de main) | Blob SHA |
 |---|---|
 | `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |
-| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
 | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
 | `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
 | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
-| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4` |
 | `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
-| `qa/certification/stem-adm-matrix-2026-12-16.json` | `a7e99255ddb3ef838b5c525e92985c7e439ff399` |
-| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` |
+| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
 
-## Estado compartido y límites
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` declara STEM-06 `IMPLEMENTADO—VIGENTE` con recibos históricos, no de este HEAD.
+- No se ha reclamado ni abierto un escritor en el remoto de producción.
 
-El registro compartido conserva el mismo intento (`attempt=1`, rama `main`) y dos observaciones de historial; no registra momentos M1/M2 ni escritores activos. La matriz establece que no se solicitó un lease de producto. Las pruebas de concurrencia usan repositorios remotos aislados: **no se ha reclamado ni abierto un escritor en el remoto de producción**.
+### Recibos contrastados
 
-La evidencia acredita continuidad, recuperación y CAS del mecanismo. No acredita adjudicación académica, equivalencia de bancos, publicación ni PASS del producto.
+- **CI del corte.** Sobre la punta `611eece`: `Auditoría STEM horaria` run `51668167987` en éxito (test job `159713666692`, stem05 `159713666962`, auditor `159713737693`), `R54 bilateral visible screen` run `51668168130` en éxito (compare `159713666846`) y `Validate and build Academia PAA PHUMA` run `51668168084` en éxito (validate `159708471888`, browser-adm `159708472398`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
-**Siguiente acción:** mantener la reclamación explícita ligada al intento persistente, un lote congelado, el checkout declarado y la punta esperada; no crear un intento nuevo por espera o reintento.
+### Hallazgos
 
+- **H-06-01 · Continuidad, CAS y cursor observados.** La lectura compartida, la publicación no forzada, la reclamación del escritor, el intento con M1/M2 y el cursor están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-06-02 · No se ejecutó CAS real en producción.** Las pruebas usan repositorios aislados; no hay lease ni escritor abierto en el remoto real. Estado: **LÍMITE VIGENTE**.
+- **H-06-03 · El planificador 7.11 no vincula recibos STEM-06.** Solo se usa como planificador; no referencia recibos ni bytes STEM-06. Estado: **ABIERTA**.
+- **H-06-04 · Recibo E1 histórico no es del HEAD.** El E1 de STEM-06 es histórico; no hay recibo E1 del HEAD actual. Estado: **REVALIDACIÓN PENDIENTE**.
 
-## Recibo de auditoría automatizada de huellas E2 — 24 de diciembre de 2026
+### Observación local STEM-06
 
-Este recibo acredita la ejecución del **instrumento de auditoría**, no una nueva ejecución del mecanismo de continuidad ni una adjudicación académica.
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-06 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
 
-- Auditor actualizado: [`.github/scripts/stem_audit.py`](https://github.com/c2melendez/academia-paa-phuma/blob/d91a7aeca7865605b24ee4fc2a364fbc33854f80/.github/scripts/stem_audit.py), commit `d91a7aeca7865605b24ee4fc2a364fbc33854f80`, blob `08ff10facf81162d0c3706a72b6361ff12417bb9`.
-- Suite ampliada: [`.github/scripts/test_stem_audit.py`](https://github.com/c2melendez/academia-paa-phuma/blob/1e4873dc6489799b5fa507a6df732da8c08cbf88/.github/scripts/test_stem_audit.py), commit `1e4873dc6489799b5fa507a6df732da8c08cbf88`, blob `1b71bd19a9e1e5e9e46f9449950180d9c3e459e3`.
-- Workflow: [`.github/workflows/stem-audit.yml`](https://github.com/c2melendez/academia-paa-phuma/blob/f62c62337251944ec952379bc420358544e8c0ea/.github/workflows/stem-audit.yml), commit `f62c62337251944ec952379bc420358544e8c0ea`, blob `cc8f7e989ef5f590f0a072c31866998637be43dd`.
-- Ejecución de auditoría: [run 51508001505](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505), intento 1, checkout `f62c62337251944ec952379bc420358544e8c0ea`; job [audit 159182652075](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505/job/159182652075), SUCCESS.
-- Validación de instrumento: job [test 159182561809](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505/job/159182561809), SUCCESS; incluye `py_compile` y la suite `test_stem_audit.py`.
-- Resultado registrado por el auditor: **8/8 recibos E1 con metadatos verificados y 9/9 huellas E2 coincidentes** con los blobs del checkout E1 de STEM-06 (`61dd71f61a8fa4d7edc7fa9d491531bbac35c604`).
+### Recomendaciones y estado
 
-La verificación confirma integridad de las fuentes declaradas respecto del checkout histórico; no concede PASS, REUSE, aceptación académica, lease de escritor en producción ni cierre bilateral.
+- **R-06-01 — Mantener la reclamación explícita ligada al intento persistente.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-02 — No abrir ni reclamar un escritor en el remoto de producción sin autorización.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-03 — Vincular recibos y bytes STEM-06 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-06-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-06-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** continuidad y recuperación observadas en PAA con CAS, intento y cursor; la ejecución real en producción y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.

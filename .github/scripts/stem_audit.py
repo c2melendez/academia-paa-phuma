@@ -248,6 +248,14 @@ STEM_AUDIT_SCOPE_NOTES = {
         "aceptación de producto. Verificar metadatos de un recibo histórico no descarta "
         "estas discrepancias."
     ),
+    "06": (
+        "STEM-06: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "la lectura compartida, la publicación CAS, la reclamación del escritor, el intento "
+        "con momentos M1/M2, el cursor de continuidad y la invocación en CI. No ejecuta "
+        "CAS real, no abre lease de producción, no mide concurrencia real y no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
+    ),
     "11": (
         "STEM-11: contrasta agrupación, índice de identidad, writer lanes, cursor, "
         "continuidad M1/M2, CAS, planificador 7.11 y pruebas nativas. La observación "
@@ -746,6 +754,94 @@ def format_stem05_observation(obs):
     return lines
 
 
+def assess_paa_stem06_observation(obs):
+    """Diagnostic STEM-06 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-06; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("continuity_cas", "CONTINUITY_CAS_MISSING", "continuity-cas.mjs no implementa lectura compartida, publicación CAS ni reclamación"),
+            ("production_batches", "PRODUCTION_BATCHES_MISSING", "production-batches.mjs no conserva el intento, los momentos M1/M2 ni claimWriter"),
+            ("continuity_cursor", "CONTINUITY_CURSOR_MISSING", "current-continuity-cursor.mjs no deriva ni valida el cursor"),
+            ("native_tests", "STEM06_NATIVE_TESTS_MISSING", "tests no cubren continuidad, CAS ni cursor"),
+            ("ci_invocation", "STEM06_RUNNER_NOT_IN_CI", "deploy.yml o stem-audit.yml no incluyen continuidad ni cursor"),
+            ("no_pass_guard", "STEM06_PASS_GUARD_MISSING", "el mecanismo no conserva CONTINUITY_ATTEMPT_ONLY_NO_PASS ni CAS_REJECTED"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+    required = ("continuity_cas", "production_batches", "continuity_cursor", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-06",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem06(root):
+    """Read the native PAA continuity, CAS, cursor and CI. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/continuity-cas.mjs",
+        "qa/certification/production-batches.mjs",
+        "qa/certification/current-continuity-cursor.mjs",
+        "qa/certification/incremental-index.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        "tests/adm-current-continuity-cursor.test.js",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/stem-audit.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem06_observation({"checkout_incomplete": True})
+    cas = (root / "qa/certification/continuity-cas.mjs").read_text(encoding="utf-8")
+    batches = (root / "qa/certification/production-batches.mjs").read_text(encoding="utf-8")
+    cursor = (root / "qa/certification/current-continuity-cursor.mjs").read_text(encoding="utf-8")
+    tests_a = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    tests_b = (root / "tests/adm-current-continuity-cursor.test.js").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    return assess_paa_stem06_observation({
+        "continuity_cas": all(token in cas for token in (
+            "readSharedAttempt", "publishCas", "casClaimWriter", "claimCurrentBatch", "CAS_REJECTED")),
+        "production_batches": all(token in batches for token in (
+            "validAttempt", "createContinuityAttempt", "observeContinuity", "recordMoment", "claimWriter")),
+        "continuity_cursor": all(token in cursor for token in (
+            "currentContinuityCursor", "assertContinuitySnapshot")),
+        "native_tests": ("STEM-06" in tests_a or "CAS_REJECTED" in tests_b),
+        "ci_invocation": (stem_audit.count("continuity-cas.mjs") >= 1 and stem_audit.count("current-continuity-cursor.mjs") >= 1),
+        "no_pass_guard": ("CONTINUITY_ATTEMPT_ONLY_NO_PASS" in batches and "CAS_REJECTED" in cas),
+    })
+
+
+def format_stem06_observation(obs):
+    lines = [
+        "### Observación local STEM-06",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-06 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def observe_paa_stem11(root):
     root=Path(root)
     paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
@@ -937,6 +1033,7 @@ def main():
     stem03_lines = format_stem03_observation(observe_paa_stem03(Path(".")))
     stem04_lines = format_stem04_observation(observe_paa_stem04(Path(".")))
     stem05_lines = format_stem05_observation(observe_paa_stem05(Path(".")))
+    stem06_lines = format_stem06_observation(observe_paa_stem06(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -977,7 +1074,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
