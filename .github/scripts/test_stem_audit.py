@@ -515,7 +515,7 @@ if __name__ == "__main__":
 class Stem11ObservationTests(unittest.TestCase):
     def test_stem11_observation_and_scope(self):
         self.assertIn("11", audit.STEM_RECEIPT_IDS)
-        self.assertIn("no concede PASS", audit.stem_audit_scope_notes(["11"])[0])
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["11"])[0])
         obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
              "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
              "dependency_graph_complete":False})
