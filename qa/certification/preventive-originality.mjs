@@ -53,7 +53,11 @@ export function bilateralOperations(play,sim,expectedPlayCheckout){
  return {authority:'PREVENTIVE_SCREEN_ONLY_NO_PASS',play_checkout:source.play_checkout,play_items:source.play_items,play_decisions:source.play_decisions,
   records:sim.filter(q=>q.candidateOnly).map(q=>({id:q.id,exact_task_matches:source.exact.filter(x=>x.sim_id===q.id),
     structural_task_matches:source.structural.filter(x=>x.sim_id===q.id),expression_signals:source.signalDetails.filter(x=>x.sim_id===q.id),
-    semantic_status:'REVIEW'})),semantic_pass:0,activation_authorized:false};
+    material_duplicate_pairs:source.material_duplicate_pairs.filter(x=>x.sim_id===q.id),
+    shared_prompt_pairs:source.shared_prompt_pairs.filter(x=>x.sim_id===q.id),
+    shared_visual_pairs:source.shared_visual_pairs.filter(x=>x.sim_id===q.id),
+    g_candidates:source.g_candidates.filter(x=>x.sim_id===q.id),semantic_status:'REVIEW'})),
+  identity_index_complete:source.identity_index_complete,semantic_pass:0,activation_authorized:false};
 }
 // Reuse the historical R71 receipt only with its exact format/identity. These
 // lexical signals are historical, not a current Play-wide comparison.
@@ -76,17 +80,52 @@ export function stimulusIdentityIndex({repository='c2melendez/academia-paa-phuma
   need(text(q.id)&&!ids.has(q.id)&&text(q.prompt)&&text(q.area)&&text(q.topic)&&text(q.subtopic)&&text(q.level),'invalid stimulus index identity');ids.add(q.id);
   const options=optionsSignature(q);
   return {id:q.id,state:q.candidateOnly||q.reviewStatus==='CANDIDATE'?'CANDIDATE':'ACTIVE',scope:scopeOf(q),level:q.level,
-   family:text(q.familyId)?q.familyId:null,mode:text(q.mode)?q.mode:null,version,checkout,
+   family:text(q.familyId)?q.familyId:text(q.family)?q.family:null,mode:text(q.mode)?q.mode:null,version,checkout,
    stimulus_sha256:hash(stimulusKey(q)),prompt_sha256:hash(canonicalPrompt(full(q))),
-   visual_sha256:hash(JSON.stringify(q.visual??null)),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
+   visual_present:q.visual!==undefined&&q.visual!==null,visual_sha256:hash(JSON.stringify(q.visual??null)),
+   structural_sha256:hash(String(structuralSignal({...q,familyId:text(q.familyId)?q.familyId:text(q.family)?q.family:null})??'')),option_set_sha256:options.set,correct_text_sha256:options.correct==null?null:hash(options.correct)};
  });
  const groups=new Map();
  for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
+ const itemById=new Map(items.map(q=>[q.id,q]));
  const duplicate_groups=[...groups].filter(([,rows])=>rows.length>1).map(([stimulus_sha256,rows])=>({stimulus_sha256,ids:rows.map(r=>r.id).sort(),
   relation:rows.every(r=>r.option_set_sha256===rows[0].option_set_sha256&&r.correct_text_sha256===rows[0].correct_text_sha256)
-   ?(new Set(rows.map(r=>r.id)).size===rows.length?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'):'BLOCK_MATERIAL_DUPLICATE'}));
- return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,records,duplicate_groups,
-  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
+   ?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'}));
+ const duplicate_pair_decisions=[];
+ for(const [stimulus_sha256,rows] of groups)if(rows.length>1){
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+   const a=itemById.get(rows[i].id),b=itemById.get(rows[j].id),decision=classifyIdentityPair(a,b);
+   duplicate_pair_decisions.push({id_a:a.id,id_b:b.id,stimulus_sha256,...decision});
+  }
+ }
+ const familyGroups=new Map();
+ for(const row of records)if(row.family&&row.structural_sha256){
+  const key=JSON.stringify([row.scope,row.level,row.family,row.structural_sha256]);
+  if(!familyGroups.has(key))familyGroups.set(key,[]);
+  familyGroups.get(key).push(row);
+ }
+ const g_candidates=[];
+ for(const rows of familyGroups.values())if(rows.length>1){
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+   if(rows[i].stimulus_sha256===rows[j].stimulus_sha256)continue;
+   const a=itemById.get(rows[i].id),b=itemById.get(rows[j].id),decision=classifyIdentityPair(a,b);
+   if(decision.decision==='ALLOW_PARAMETRIC_CONSOLIDATION_G')
+    g_candidates.push({id_a:a.id,id_b:b.id,scope:rows[i].scope,level:rows[i].level,family:rows[i].family,
+     structural_sha256:rows[i].structural_sha256,...decision});
+  }
+ }
+ return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',
+  records,duplicate_groups,duplicate_pair_decisions,g_candidates,
+  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no prompts, options, keys exported. Exact material duplicates and G consolidation candidates are ID-paired review signals, never PASS.'};
+}
+// Reusable PAA index producer for the existing M0 baseline and the bilateral R54 consumer.
+export function buildPaaStimulusIndexes({checkout,questionBank,gameBank}={}){
+ const question_bank=stimulusIdentityIndex({checkout,version:'active-bank-v3',items:questionBank});
+ const game_bank=stimulusIdentityIndex({checkout,version:'active-game-bank-v1',
+  items:gameBank.map(q=>({...q,mode:q.game}))});
+ return {schema:1,authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository:'c2melendez/academia-paa-phuma',
+  checkout,identity_revision:question_bank.identity_revision,question_bank,game_bank,new_pass:0,
+  limitations:'Per-version and per-checkout IDs and fingerprints only. Visual and structural hashes are separate. No prompts, options, keys, personal data, semantic decisions or PASS.'};
 }
 export function classifyIdentityPair(a,b){
  need(a&&b&&text(a.id)&&text(b.id)&&a.id!==b.id,'invalid identity pair');

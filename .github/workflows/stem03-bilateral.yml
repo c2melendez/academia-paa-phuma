@@ -1,0 +1,52 @@
+name: STEM-03 bilateral stimulus identity
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: d7752290712349c88c48d266cc5e3bc9d251f003
+          path: play-reference
+          persist-credentials: false
+      - name: Positive and negative PAA identity tests
+        run: |
+          node --test tests/r53-bilateral-screen.test.js
+          node --test tests/adm-preventive-originality.test.js
+      - name: Build PAA question and game identity indexes
+        run: |
+          node scripts/phuma-pair-stem03-index.mjs > paa-stimulus-index.json
+          node -e 'const x=require("./paa-stimulus-index.json");const valid=i=>i.records.length>0&&Array.isArray(i.duplicate_pair_decisions)&&Array.isArray(i.g_candidates)&&i.records.every(r=>typeof r.visual_present==="boolean"&&["stimulus_sha256","prompt_sha256","visual_sha256","structural_sha256"].every(k=>/^[a-f0-9]{64}$/.test(r[k]))&&!Object.hasOwn(r,"prompt")&&!Object.hasOwn(r,"options")&&!Object.hasOwn(r,"correct"))&&i.duplicate_pair_decisions.every(p=>p.id_a&&p.id_b&&p.decision&&p.semantic_status==="REVIEW")&&i.g_candidates.every(p=>p.id_a&&p.id_b&&p.decision==="ALLOW_PARAMETRIC_CONSOLIDATION_G"&&p.semantic_status==="REVIEW");if(x.schema!==1||x.checkout!==process.env.GITHUB_SHA||x.identity_revision!=="d85040f0457a6411b3e1e9e44b42ed78d11ad4b6"||!valid(x.question_bank)||!valid(x.game_bank)||x.new_pass!==0)process.exit(1);console.log(JSON.stringify({checkout:x.checkout,questions:x.question_bank.records.length,games:x.game_bank.records.length,question_duplicates:x.question_bank.duplicate_groups.length,question_pair_decisions:x.question_bank.duplicate_pair_decisions.length,question_g_candidates:x.question_bank.g_candidates.length,game_g_candidates:x.game_bank.g_candidates.length,identity_revision:x.identity_revision,new_pass:0}))'
+      - uses: oven-sh/setup-bun@v2
+      - name: Reproduce exact current Play identity index
+        working-directory: play-reference
+        run: |
+          bun install --frozen-lockfile
+          node --import ./scripts/ts-resolve.mjs scripts/phuma-pair-r52-visible-index.mjs > ../play-visible.json
+      - name: Compare bilateral Play and PAA identities
+        run: |
+          node scripts/phuma-pair-r53-compare.mjs play-visible.json > r54-result.json
+          node -e 'const r=require("./r54-result.json");if(r.play_checkout!=="d7752290712349c88c48d266cc5e3bc9d251f003"||r.bank_revision!=="ACTIVE_MANIFEST_R64"||r.r64_transfers!==51||r.identity_index_complete!==true||r.semantic_pass!==0||r.new_pass!==0||r.reuse_authorized!==false||r.publication_authorized!==false)process.exit(1);console.log(JSON.stringify({play_checkout:r.play_checkout,play_items:r.play_items,play_decisions:r.play_decisions,sim_items:r.sim_items,material_duplicate_pairs:r.material_duplicate_pairs.length,shared_prompt_pairs:r.shared_prompt_pairs.length,shared_visual_pairs:r.shared_visual_pairs.length,g_candidates:r.g_candidates.length,expression_exact:r.expressionExact.length,expression_structural:r.expressionStructural.length,semantic_pass:r.semantic_pass,new_pass:r.new_pass}))'
+      - name: Screen independent candidates without adjudicating
+        run: node scripts/phuma-pair-preventive-screen.mjs play-visible.json preventive-result.json
+      - name: Preserve STEM-03 E1 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem03-bilateral-identity
+          path: |
+            paa-stimulus-index.json
+            play-visible.json
+            r54-result.json
+            preventive-result.json
+          if-no-files-found: error
