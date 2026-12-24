@@ -186,18 +186,22 @@ class VerdictTests(unittest.TestCase):
 
 
 class StemReceiptParserTests(unittest.TestCase):
-    def test_parses_only_matching_run_job_and_artifact(self):
+    def test_parses_matching_run_job_artifact_attempt_and_checkout(self):
+        checkout = "b" * 40
         line = (
             "- [m0-verification](https://github.com/acme/paa/actions/runs/101/job/202) "
             "· [ZIP](https://github.com/acme/paa/actions/runs/101/artifacts/303) "
-            "· SHA-256 " + chr(96) + "a" * 64 + chr(96)
+            "· SHA-256 " + chr(96) + "a" * 64 + chr(96) +
+            " attempt=2 checkout=" + checkout
         )
-        parsed = audit.parse_stem_receipt_line(line, "01")
+        parsed = audit.parse_stem_receipt_line(line, "09")
         self.assertEqual(parsed["repository"], "acme/paa")
         self.assertEqual(parsed["run_id"], 101)
         self.assertEqual(parsed["job_id"], 202)
         self.assertEqual(parsed["artifact_id"], 303)
         self.assertEqual(parsed["declared_sha256"], "a" * 64)
+        self.assertEqual(parsed["run_attempt"], 2)
+        self.assertEqual(parsed["checkout_sha"], checkout)
 
     def test_rejects_receipt_links_from_different_runs_or_repositories(self):
         lines = [
@@ -212,8 +216,9 @@ class StemReceiptParserTests(unittest.TestCase):
 
     def test_receipt_metadata_requires_successful_run_job_and_artifact(self):
         record = {"stem_id":"03","label":"bilateral","repository":"acme/paa",
-                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
-        run = {"id":101,"status":"completed","conclusion":"success",
+                  "run_id":101,"run_attempt":1,"job_id":202,"artifact_id":303,
+                  "declared_sha256":"a"*64}
+        run = {"id":101,"run_attempt":1,"status":"completed","conclusion":"success",
                "head_sha":"b"*40,"event":"pull_request","html_url":"https://example/run"}
         jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
                  "conclusion":"success","head_sha":"b"*40}]
@@ -229,20 +234,44 @@ class StemReceiptParserTests(unittest.TestCase):
         self.assertTrue(any("run not successful" in x for x in bad["errors"]))
         self.assertTrue(any("artifact expired" in x for x in bad["errors"]))
 
+    def test_explicit_second_attempt_is_accepted_when_run_job_and_artifact_match(self):
+        checkout = "c" * 40
+        record = {"stem_id":"12","label":"M4 browser","repository":"acme/play",
+                  "run_id":501,"run_attempt":2,"checkout_sha":checkout,"job_id":502,
+                  "artifact_id":503,"declared_sha256":"d"*64}
+        run = {"id":501,"run_attempt":2,"status":"completed","conclusion":"success",
+               "head_sha":checkout,"event":"push","html_url":"https://example/run"}
+        jobs = [{"id":502,"run_id":501,"run_attempt":2,"status":"completed",
+                 "conclusion":"success","head_sha":checkout,"name":"M4_real_browser"}]
+        artifacts = [{"id":503,"name":"m4-browser","expired":False,
+                      "digest":"sha256:"+"d"*64,
+                      "workflow_run":{"id":501,"head_sha":checkout}}]
+        result = audit.assess_stem_receipt(record, run, jobs, artifacts)
+        self.assertEqual(result["status"], "VERIFIED_METADATA")
+        self.assertEqual(result["run_attempt"], 2)
+        self.assertEqual(result["head_sha"], checkout)
 
-
-    def test_checkout_and_artifact_digest_mismatches_are_review(self):
-        record = {"stem_id":"05","label":"baseline","repository":"acme/paa",
-                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
-        run = {"id":101,"status":"completed","conclusion":"success",
-               "head_sha":"b"*40,"event":"push","html_url":"https://example/run"}
+    def test_attempt_checkout_and_artifact_digest_mismatches_are_review(self):
+        checkout = "b" * 40
+        record = {"stem_id":"15","label":"measurement","repository":"acme/paa",
+                  "run_id":101,"run_attempt":2,"checkout_sha":checkout,"job_id":202,
+                  "artifact_id":303,"declared_sha256":"a"*64}
+        run = {"id":101,"run_attempt":1,"status":"completed","conclusion":"success",
+               "head_sha":"c"*40,"event":"push","html_url":"https://example/run"}
         jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
                  "conclusion":"success","head_sha":"c"*40}]
-        artifacts = [{"id":303,"name":"stem05","expired":False,"digest":"sha256:"+"d"*64}]
+        artifacts = [{"id":303,"name":"stem15","expired":False,
+                      "digest":"sha256:"+"d"*64,
+                      "workflow_run":{"id":101,"head_sha":"c"*40}}]
         result = audit.assess_stem_receipt(record, run, jobs, artifacts)
         self.assertEqual(result["status"], "REVIEW")
-        self.assertTrue(any("checkout SHA" in x for x in result["errors"]))
+        self.assertTrue(any("run attempt mismatch" in x for x in result["errors"]))
+        self.assertTrue(any("run checkout SHA mismatch" in x for x in result["errors"]))
+        self.assertTrue(any("job run/attempt mismatch" in x for x in result["errors"]))
         self.assertTrue(any("SHA-256 differs" in x for x in result["errors"]))
 
+
+if __name__ == "__main__":
+    unittest.main()
 if __name__ == "__main__":
     unittest.main()
