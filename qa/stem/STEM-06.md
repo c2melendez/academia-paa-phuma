@@ -41,3 +41,17 @@ El registro compartido conserva el mismo intento (`attempt=1`, rama `main`) y do
 La evidencia acredita continuidad, recuperación y CAS del mecanismo. No acredita adjudicación académica, equivalencia de bancos, publicación ni PASS del producto.
 
 **Siguiente acción:** mantener la reclamación explícita ligada al intento persistente, un lote congelado, el checkout declarado y la punta esperada; no crear un intento nuevo por espera o reintento.
+
+
+## Recibo de auditoría automatizada de huellas E2 — 24 de diciembre de 2026
+
+Este recibo acredita la ejecución del **instrumento de auditoría**, no una nueva ejecución del mecanismo de continuidad ni una adjudicación académica.
+
+- Auditor actualizado: [`.github/scripts/stem_audit.py`](https://github.com/c2melendez/academia-paa-phuma/blob/d91a7aeca7865605b24ee4fc2a364fbc33854f80/.github/scripts/stem_audit.py), commit `d91a7aeca7865605b24ee4fc2a364fbc33854f80`, blob `08ff10facf81162d0c3706a72b6361ff12417bb9`.
+- Suite ampliada: [`.github/scripts/test_stem_audit.py`](https://github.com/c2melendez/academia-paa-phuma/blob/1e4873dc6489799b5fa507a6df732da8c08cbf88/.github/scripts/test_stem_audit.py), commit `1e4873dc6489799b5fa507a6df732da8c08cbf88`, blob `1b71bd19a9e1e5e9e46f9449950180d9c3e459e3`.
+- Workflow: [`.github/workflows/stem-audit.yml`](https://github.com/c2melendez/academia-paa-phuma/blob/f62c62337251944ec952379bc420358544e8c0ea/.github/workflows/stem-audit.yml), commit `f62c62337251944ec952379bc420358544e8c0ea`, blob `cc8f7e989ef5f590f0a072c31866998637be43dd`.
+- Ejecución de auditoría: [run 51508001505](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505), intento 1, checkout `f62c62337251944ec952379bc420358544e8c0ea`; job [audit 159182652075](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505/job/159182652075), SUCCESS.
+- Validación de instrumento: job [test 159182561809](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51508001505/job/159182561809), SUCCESS; incluye `py_compile` y la suite `test_stem_audit.py`.
+- Resultado registrado por el auditor: **8/8 recibos E1 con metadatos verificados y 9/9 huellas E2 coincidentes** con los blobs del checkout E1 de STEM-06 (`61dd71f61a8fa4d7edc7fa9d491531bbac35c604`).
+
+La verificación confirma integridad de las fuentes declaradas respecto del checkout histórico; no concede PASS, REUSE, aceptación académica, lease de escritor en producción ni cierre bilateral.
