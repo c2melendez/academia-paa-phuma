@@ -344,8 +344,6 @@ class Stem09ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["path"], "qa/example.mjs")
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Stem10ReceiptScopeTests(unittest.TestCase):
@@ -373,3 +371,6 @@ class Stem10ReceiptScopeTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["stem_id"], "10")
         self.assertEqual(record["path"], "scripts/qa-module.mjs")
+
+if __name__ == "__main__":
+    unittest.main()
