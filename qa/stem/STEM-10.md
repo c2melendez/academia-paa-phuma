@@ -1,6 +1,6 @@
 # STEM-10 — Selección de regresión por impacto · ADM PAA-PHUMA
 
-**Corte de código:** 2026-12-24 · **Rama:** `main` · **HEAD observado:** `9b5035eea873890abfab2da822e250dfd02dc309`  
+**Corte de código:** 2026-12-24 · **Rama:** `main` · **HEAD observado:** `76813c0b19fc4dd62435d8a0b408640efc5ed305`. El snapshot E2 de 30 rutas coincide con el checkout `9b5035ee`; el diff posterior solo modificó esta ficha y el lector local de compatibilidad Cell.  
 **Estado heredado de la matriz nativa:** IMPLEMENTADO — VIGENTE para el alcance histórico de selección por criterio probado en la versión anterior. **Estado ampliado actual:** REVALIDACIÓN PENDIENTE; el grafo de dependencias A–H sigue siendo un superset conservador incompleto.  
 **Autoridad:** STEM v2.2 §12 STEM-10 y perfil ADM v2.2. Esta ficha no concede PASS de producto, adjudicación, publicación ni permiso para omitir CI.
 
@@ -83,6 +83,13 @@ El snapshot actual incluye estas 30 rutas; los hashes de esta tabla son Git blob
 | `.github/workflows/pages-docente.yml` | `dd758c2c3c0537623cacdfb35301ea584dfe1704` |
 | `qa/certification/native-admission-segment-current.mjs` | `583c8aacbaa89474fe7a9677abd354f4755e0a34` |
 | `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+
+Fuera del snapshot de 30 rutas, pero relevantes para la compatibilidad del recibo E1 del selector Cell:
+
+| Archivo | Git blob SHA |
+|---|---|
+| `qa/certification/cell-publication-e1.mjs` | `bb2860ca583107d9c3a4198353dda3a38d97f266` |
+| `qa/certification/cell-study-local-g-review.mjs` | `60bed15b1fbd0df1a28947c092784e07eead97f1` |
 
 Fuera del snapshot, pero relevantes para separar mecanismos: `scripts/wait-exact-ci.mjs` `9742d4cef7c0c7babb1fc69b4dfa2d066de5d804`, `tests/wait-exact-ci.test.js` `f09bf214e1fb4769e7b709d80c747492297d17c8` y `.github/workflows/pages-docente.yml` `dd758c2c3c0537623cacdfb35301ea584dfe1704` sustentan STEM-09, no una selección de regresión por diff.
 
