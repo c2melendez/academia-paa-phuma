@@ -14,7 +14,7 @@ import {digest} from '../qa/certification/incremental-index.mjs';
 const op=prepareStudyC09Publication();
 const old=reconcileR128Publication(readActivation(),legacyBank);
 const historical=reconcileProportionsPublication(legacyBank);
-const pr=reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank});
+const pr=reconcileProportionsStudyPages({original,study,historical,legacyBank,exclusiveBank},{allowRevalidationPending:true});
 const {receipt}=prepareCellC09Pages();
 const proof=readCellC09PagesE1();
 const ce=reconcileCellC09PagesE1(proof,{receipt,study:cell,exam:exclusiveBank.filter(q=>q.subtopic==='Célula')});
@@ -28,16 +28,34 @@ import {execFileSync} from 'node:child_process';
 
 // Native readers operate on the admitted version. Keep reviewed and live identities separate.
 assert.equal(ce.status,'C09_CLOSED');
-assert.equal(pr.semantic_pass,150);
+if(pr.authority==='REVALIDATION_PENDING'){
+ assert.equal(pr.historical_semantic_pass,150);
+ assert.equal(pr.semantic_pass,147);
+ assert.equal(pr.revalidation_pending,3);
+ assert.equal(pr.pending_records.length,3);
+ assert.equal(pr.new_pass,0);
+}else assert.equal(pr.semantic_pass,150);
 assert.equal(op.active_study_semantic_pass,150);
 const unique=rows=>{
  const map=new Map(rows.map(r=>[r.id,r]));
  assert.equal(map.size,rows.length);
  return map;
 };
+const activeStudy=study.filter(q=>pr.records.some(r=>r.id===q.id));
+const pendingStudy=unique(pr.pending_records??[]);
+const activeStudyIds=new Set(activeStudy.map(q=>q.id));
+// The reconciliation result is intentionally a summary index. Restore the
+// full native dossiers from their authoritative sources before checking A-H:
+// retained IDs from the historical publication, successors from native
+// admissions. Never treat a summary row as a dossier or copy a PASS.
+const studyDossiers=unique([
+ ...historical.records.filter(r=>activeStudyIds.has(r.id)),
+ ...(pr.admissions??[]).filter(r=>activeStudyIds.has(r.id))
+]);
+assert.equal(studyDossiers.size,activeStudy.length,'Study dossier inventory mismatch');
 const groups=[
  [operations,unique([...old.records,...op.admissions])],
- [study,unique([...historical.records,...pr.admissions])],
+ [activeStudy,studyDossiers],
  [exclusiveBank,unique(admissions)]
 ];
 const evidence=[];
@@ -67,12 +85,14 @@ function reviewProportionsStudy(){
  const raw=JSON.parse(bytes);
  assert.equal(raw.AG.conclusion,'success');
  const observed=unique(raw.records);
- const live=groups.find(([bank])=>bank===study)[1];
+ const live=groups.find(([bank])=>bank===activeStudy)[1];
  const successors=unique(pr.admissions);
+ const pending=pendingStudy;
  let recovered=0;
  for(const q of study){
   const row=live.get(q.id);
-  const review=structuredClone(row);
+  const pendingRecord=pending.get(q.id);
+  const review=structuredClone(row??pendingRecord);
   const before=observed.get(q.id);
   if(before){
    assert(!successors.has(q.id));
@@ -88,6 +108,10 @@ function reviewProportionsStudy(){
      run:raw.AG.run,job:raw.AG.job,observation:c.evidence??c.reason}];
    }
    recovered++;
+  }else if(pr.authority==='REVALIDATION_PENDING'){
+   assert.equal(pendingRecord?.content_hash,digest(q),q.id);
+   assert.equal(pendingRecord?.semantic_status,'REVIEW',q.id);
+   assert.deepEqual(pendingRecord?.revalidation_pending,['H'],q.id);
   }else assert.equal(successors.get(q.id)?.content_hash,digest(q),q.id);
 
   // Compute from visible quantities first. Never pass the key to the solver.
@@ -114,8 +138,8 @@ function reviewProportionsStudy(){
   assert.deepEqual(decideNativeDossier(unverified).pending,['B'],q.id);
   assert.deepEqual(decideNativeDossier(review,{staleCriteria:['H']}).pending,['H'],q.id);
  }
- assert.deepEqual([recovered,study.length,successors.size],[147,150,3]);
- console.log('ADM92_STUDY_PROPORTIONS',{recovered,oracles:study.length,preview:'REVIEW',new_pass:0});
+ assert.deepEqual([recovered,study.length,successors.size,pending.size],pr.authority==='REVALIDATION_PENDING'?[147,150,0,3]:[147,150,3,0]);
+ console.log('ADM92_STUDY_PROPORTIONS',{recovered,oracles:study.length,preview:'REVIEW',revalidation_pending:pending.size,new_pass:0});
 }
 
 function solveSuccessor(prompt){
@@ -155,7 +179,7 @@ for(const q of cell){
  evidence.push({id:q.id,hash:digest(q),historical_scores:scores});
 }
 const bank=[...operations,...study,...exclusiveBank,...cell];
-assert.equal(unique(evidence).size,516);
+assert.equal(unique(evidence).size,pr.authority==='REVALIDATION_PENDING'?513:516);
 const index=bank.map(({id,area,topic,subtopic,level},i)=>({id,area,topic,subtopic,level,
  content_hash:digest(bank[i]),check_hash:fingerprint(bank[i])}));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -177,8 +201,8 @@ for(const r of plan.records){
 }
 const browser=JSON.parse(readFileSync(0,'utf8'));
 const observed=Object.keys(browser.views).sort();
-assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
-console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.stale_ids.length,new_pass:0});
+assert(digest(observed)===digest(bank.map(q=>q.id).sort()),'Native/browser inventory mismatch');
+console.log('ADM92_NATIVE_PAA',{historical:evidence.length,inventory:bank.length,H:plan.stale_ids.length,revalidation_pending:pendingStudy.size,new_pass:0});
 // Teacher variants were already pinned by reconcile(). Recheck their visible
 // content, separately from the live evidence above. No key or per-ID report leaves CI.
 import {reconstructOperationsContextualForm} from '../qa/certification/operations-uni-procedure-links.mjs';
@@ -548,12 +572,25 @@ function inspectCandidate(q,source,view){
  assert.equal(result.semantic_status,'REVIEW');
  if(q.subtopic==='Proporciones'){
    const admission=evidence.find(e=>e.id===q.id);
-   assert.equal(admission.hash,digest(q));
+   if(!admission){
+     const pending=pendingStudy.get(q.id);
+     assert.equal(pr.authority,'REVALIDATION_PENDING');
+     assert.equal(pr.pending_records.length,3);
+     assert.equal(pr.new_pass,0);
+     assert.ok(pending, `Missing admission outside the three pending Proporciones IDs: ${q.id}`);
+     assert.equal(pending.content_hash,digest(q));
+     assert.equal(pending.semantic_status,'REVIEW');
+     assert.equal(pending.teacher_status,'PENDING');
+     assert.equal(pending.empirical_status,'NOT_RUN');
+     assert.deepEqual(pending.revalidation_pending,['H']);
+   }else{
+     assert.equal(admission.hash,digest(q));
+     retained.push(q);
+   }
    assert.equal(result.decision,'SUBMIT_NATIVE_ADJUDICATION');
    assert.equal(criteria.B.oracle_status,'VERIFIED');
    assert.equal(criteria.H.evidence[0].technical.receiptHash,technicalReceipt);
    assert([...('ABCDEFGH')].every(k=>[3,4].includes(criteria[k].score)));
-   retained.push(q);
  }
  assert.equal(result.decision,result.pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION');
  assert(decideNativeDossier(row,{staleCriteria:['H']}).pending.includes('H'));
@@ -615,7 +652,8 @@ for(const [name,n] of [['variants',36],['study',5],['exam',6]]){
 }
 
 assert.equal(unique(formEvidence).size,174);
-console.log('ADM92_RETAIN_NATIVE Proporciones',retained.length,proportionsIndex(retained),'new_pass=0');
+assert.equal(retained.filter(q=>q.subtopic==='Proporciones'&&(q.bankRole??'estudio')==='estudio').length+pendingStudy.size,150);
+console.log('ADM92_RETAIN_NATIVE Proporciones',retained.length,proportionsIndex([...study,...exclusiveBank.filter(q=>q.subtopic==='Proporciones')]),'new_pass=0');
 assert.equal(formEvidence.filter(x=>x.role==='simulacro').length,24);
 console.log('ADM92_H_CHOICE_ONLY',bank.length,'production=NO_APLICA physical=PENDING new_pass=0');
 console.log('ADM92_PR_FORM',formEvidence.length,digest(formEvidence),'H=TECHNICAL new_pass=0');

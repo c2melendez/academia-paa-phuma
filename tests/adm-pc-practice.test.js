@@ -5,6 +5,7 @@ import {readNativeAdmissionSegment} from '../qa/certification/native-admission-s
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {checkPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
 import {decideNativeDossier} from '../qa/certification/native-dossier-gate-current.mjs';
+import {studySuccessorPublicationState} from '../scripts/adm92-successors.mjs';
 test('R207 exact Study decisions, feedback, stale and ambiguous negatives',()=>{
  const a=reviewedPercentages(),s=readNativeAdmissionSegment('MATEMATICAS-01-PORCENTAJES','estudio');
  assert.deepEqual(a.map(x=>x.record),s.records);
@@ -40,4 +41,33 @@ test('R207 Pages: exact published practice only, no exam or teacher approval',()
  for(const change of [p=>p.pages.marker='',p=>p.records.pop(),p=>p.records[0].criteria_scores='33333332',p=>p.records[99].content_hash=p.records[98].content_hash,p=>p.ci.run++]){
   const copy=structuredClone(receipt);change(copy);assert.throws(()=>check(copy),/receipt drift/);
  }
+});
+
+test('ADM 9.2 holds arithmetic Study successors until exact Proporciones E1 revalidation',()=>{
+ const bundle={checkout:'a'.repeat(40)};
+ assert.equal(studySuccessorPublicationState(undefined,bundle).status,'BLOCKED_MISSING_E1');
+ const pending={authority:'REVALIDATION_PENDING',historical_semantic_pass:150,semantic_pass:147,
+  revalidation_pending:3,new_pass:0,admissions:[],pending_records:[{},{},{}],
+  impacted_dependencies:[{path:'.github/workflows/pages-docente.yml'},{path:'scripts/publish-cell-c09-pages.mjs'}],
+  untracked_dependencies:[{path:'scripts/publish-proportions-exam.mjs'},{path:'scripts/adm92-successors.mjs'}]};
+ const held=studySuccessorPublicationState(pending,bundle);
+ assert.equal(held.allow,false);assert.equal(held.status,'HELD_REVALIDATION_PENDING');
+ const ready={authority:'NATIVE_PROPORTIONS_STUDY_E1_RECONCILED',semantic_pass:150,new_pass:0,
+  revalidation_pending:0,checkout:bundle.checkout,
+  publication:{marker:bundle.checkout,conclusion:'success',destination:'github-pages',artifact_sha256:'b'.repeat(64)}};
+ const segment=(scope,approved)=>({scope,bank_role:'estudio',activation:approved,full_exam_enabled:false,
+  new_pass:approved?150:0,records:Array.from({length:150},(_,i)=>({id:scope+'-'+i,
+   semantic_status:approved?'PASS_SEMANTIC':'REVIEW',oracle_status:'VERIFIED',
+   teacher_status:approved?'APPROVED':'PENDING',empirical_status:approved?'VERIFIED':'NOT_RUN'}))});
+ const missing=studySuccessorPublicationState(ready,bundle);
+ assert.equal(missing.allow,false);assert.equal(missing.status,'BLOCKED_CANDIDATE_EVIDENCE');
+ const candidates=[segment('MATEMATICAS-01-FRACCIONES',false),segment('MATEMATICAS-01-PORCENTAJES',false)];
+ const candidateHeld=studySuccessorPublicationState(ready,bundle,candidates);
+ assert.equal(candidateHeld.allow,false);assert.equal(candidateHeld.status,'HELD_CANDIDATE_REVIEW');
+ assert.equal(candidateHeld.candidate_review_pending,300);assert.equal(candidateHeld.candidate_new_pass,0);
+ const approved=[segment('MATEMATICAS-01-FRACCIONES',true),segment('MATEMATICAS-01-PORCENTAJES',true)];
+ const accepted=studySuccessorPublicationState(ready,bundle,approved);
+ assert.equal(accepted.allow,true);assert.equal(accepted.status,'READY');assert.equal(accepted.candidate_new_pass,300);
+ const invalid=studySuccessorPublicationState({...pending,semantic_pass:146},bundle);
+ assert.equal(invalid.allow,false);assert.equal(invalid.status,'BLOCKED_INVALID_E1');
 });

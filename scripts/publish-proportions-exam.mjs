@@ -4,6 +4,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {project,reconcilePublishedExam} from '../qa/certification/proportions-release.mjs';
+import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
+import {reconcileProportionsStudyPages} from '../qa/certification/native-admission-segment-current.mjs';
 import {digest} from '../qa/certification/incremental-index.mjs';
 import {prepareContractualPlan} from '../src/certification/contractualExam.js';
 import {validateTeacherBundle,PROPORTIONS_PROFILE} from '../src/revision-docente.js';
@@ -12,7 +14,7 @@ export async function publishExam(root){
  const file=resolve(root,'data/contractualPublished.js');
  const load=path=>import(pathToFileURL(resolve(root,path)).href+'?after-cell');
  const {CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS}=await load(file);
- const {PROPORTIONS_STUDY}=await load('data/approvedProportions.js');
+ const {APPROVED_PROPORTIONS,PROPORTIONS_STUDY}=await load('data/approvedProportions.js');
  const {BANK}=await load('data/questionBank.js');
  const review=resolve(root,'revision-docente-publica.json');
  const bundle=validateTeacherBundle(JSON.parse(readFileSync(review)));
@@ -42,9 +44,13 @@ export async function publishExam(root){
  if(process.env.GITHUB_WORKFLOW==='Revisión docente - GitHub Pages'){
   const {publishPresentation}=await import('./adm92-pages.mjs');
   publishPresentation(root,[...PROPORTIONS_STUDY,...bank],bundle.checkout);
+  const historical=reconcileProportionsPublication(BANK);
+  const proportionsStudyE1=reconcileProportionsStudyPages({
+    original:APPROVED_PROPORTIONS,study:PROPORTIONS_STUDY,historical,legacyBank:BANK,exclusiveBank:EXCLUSIVE_BANK,
+  },{allowRevalidationPending:true});
   const {publishVersions}=await import('./adm92-successors.mjs');
   await publishVersions(root,{operations:OPERATIONS_STUDY_PUBLISHED,cell:CELL_STUDY_PUBLISHED,
-    study:PROPORTIONS_STUDY,bank,admissions,contract:CONTRACT,bundle,excluded:BANK});
+    study:PROPORTIONS_STUDY,bank,admissions,contract:CONTRACT,bundle,excluded:BANK,proportionsStudyE1});
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

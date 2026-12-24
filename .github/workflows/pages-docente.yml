@@ -13,6 +13,18 @@ on:
       - 'tests/wait-exact-ci.test.js'
       - 'scripts/publish-cell-study-pages.mjs'
       - 'scripts/publish-cell-c09-pages.mjs'
+      - 'scripts/adm92-pages.mjs'
+      - 'scripts/adm92-build.mjs'
+      - 'scripts/adm92-ams.mjs'
+      - 'scripts/adm92-successors.mjs'
+      - 'scripts/probe-adm92.js'
+      - 'scripts/audit_adm92.py'
+      - 'qa/certification/adm92-preview.patch'
+      - 'src/main.js'
+      - 'src/style.css'
+      - 'src/format.mjs'
+      - 'src/notation.mjs'
+      - 'src/vendor/temml.mjs'
       - 'qa/certification/cell-c09-adjudication.mjs'
       - 'qa/certification/evidence/ADM-NATURALES-01-c09-adjudication.json'
       - 'qa/certification/cell-study-publication-preflight.mjs'
@@ -109,6 +121,10 @@ jobs:
             npm test
           fi
           npm run build
+          # Baseline syntax/M1 gates run first; then apply the pinned §9.2 shell to this exact Pages checkout.
+          node scripts/adm92-pages.mjs
+          node scripts/build-current.mjs
+          node scripts/publish-study-c09.mjs
           node scripts/publish-cell-exclusive.mjs
           node scripts/publish-revision-docente-publica.mjs
       - uses: actions/checkout@v4
