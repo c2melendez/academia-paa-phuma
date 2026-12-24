@@ -1,7 +1,7 @@
 # STEM-05 · Evidencia incremental · PAA
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `7c5ee799376a24a08b9bdbd49af8fece8f3225b7` (CI del corte en éxito; observación STEM-05 empujada en este corte).
+Corte de main `4703ae797b98b764c21e3d92f654ff7fccab2e46` (CI del corte en éxito; observación STEM-05 empujada en este corte).
 
 Ejecuté `node scripts/phuma-pair-baseline.mjs` con `reports/stem05-reviewed-baseline.json`; reprodujo el índice, las dependencias, el impacto y los lotes del trabajo STEM-05. Pasaron las pruebas locales de mecanismos STEM-05. Conservar la comprobación de entradas del recibo compartido antes de compilar. Este flujo general registra `RECOVER_BASELINE` para STEM-05. La comparación completa pertenece al trabajo específico que se documenta en [STEM-05](STEM-05.md).
 
@@ -42,7 +42,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 ### Recibos contrastados
 
 - **Recibo E1 de la ficha.** Run `51437380009`, job `validate` `158945610229` en éxito, checkout `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`, evento `push`, intento 1; artefacto `m0-verification` `17705278732` no expirado con digest `sha256:0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`, igual al declarado. Run `51437380028`, job `stem05` `158945610669` en éxito; artefacto `stem05-criterion-impact` `17705578438` con digest `sha256:01cdd185025d8ffebba6df9a9ade1b12eb4eb40507bc3a86a764f949ece7c8bb`, igual al declarado.
-- **CI del corte.** Sobre la punta `7c5ee79`: `Auditoría STEM horaria` run `51665358247` en éxito (test job `159704359378`, stem05 `159704362632` skipped, auditor `159704443336`), `R54 bilateral visible screen` run `51665055231` en éxito (compare `159703351555`) y `Validate and build Academia PAA PHUMA` run `51665055235` en éxito (validate `159703352118`, browser-adm `159703351869`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
+- **CI del corte.** Sobre la punta `4703ae7`: `Auditoría STEM horaria` run `51668167987` en éxito (test job `159713666692`, stem05 `159713666962`, auditor `159713737693`), `R54 bilateral visible screen` run `51668168130` en éxito (compare `159713666846`) y `Validate and build Academia PAA PHUMA` run `51668168084` en éxito (validate `159708471888`, browser-adm `159708472398`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
 
 ### Hallazgos
 
@@ -51,7 +51,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 - **H-05-03 · Grafo de dependencias incompleto.** `graph_complete=false` mantiene bloqueado el REUSE selectivo; ya registrado en STEM-02. Estado: **SALVAGUARDA ACTIVA**.
 - **H-05-04 · Drift E1/E2 parcial.** `qa/certification/incremental-index.mjs` y `scripts/phuma-pair-baseline.mjs` cambiaron después del checkout E1; la ficha y el recibo no verifican los blobs actuales. Estado: **REVALIDACIÓN PENDIENTE PARCIAL**.
 - **H-05-05 · Sin observador de solapamiento CI/M0.** Heredado de H-03-01 PAA; no hay medición de comandos o pasos repetidos en M0 ni entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
-- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `7c5ee79`, con CI del corte en éxito y recibo E1 contrastado.
+- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `4703ae7`, con CI del corte en éxito y recibo E1 contrastado.
 
 ### Limitaciones y actualización de los instrumentos auditores
 
