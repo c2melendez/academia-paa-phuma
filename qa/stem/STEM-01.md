@@ -26,12 +26,18 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Elemento | Ruta | Git blob SHA observado |
 |---|---|---|
 | Índice incremental | `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
-| Planificador 7.11 y huellas fuente/dependencias | `qa/certification/criterion-impact.mjs` | `de7beace7a19b63a3bc051e7ce0b4c5356b89e45` |
+| Planificador 7.11 y huellas fuente/dependencias | `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
 | Verificador de procedencia | `qa/certification/check-provenance.mjs` | `701367b23b67bdd238b4742f302c1bf6cfe3b0de` |
 | Consumidor y composición de la continuidad | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
 | Planificador de lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
 | Cursor de continuidad | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
 | Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `b6132d9dd4517d59cfc66abc81e33c670790553f` |
+
+### Conciliación de huella del planificador en el corte citado
+
+La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5356b89e45`) no corresponde al archivo del checkout declarado en esta ficha (`1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`). La lectura directa del archivo en ese commit devuelve el blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`; se corrige el pin de fuente sin alterar la evidencia histórica E1 ni inferir regresión funcional. La nueva huella queda como E2 observada; la ejecución E1 que demuestre su consumo sigue siendo una obligación distinta.
+
+**Recomendación registrada:** conservar en el recibo la pareja (checkout, blob) por cada instrumento y comprobarla contra el commit exacto antes de reutilizar la ficha. Si el auditor automático solo valida huellas declaradas, ampliar su salida para distinguir `E2_OBSERVED`, `E1_CHECKOUT_MATCH` y `DRIFT_REVIEW`; no construir otro índice ni conceder aceptación.
 
 ### Resultado
 
