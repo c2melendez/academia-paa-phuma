@@ -64,7 +64,7 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
 `stem_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el índice vivo, el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
 
 - Auditor: [commit `bd180a0f118d144e4e5996797691162983363161`](https://github.com/c2melendez/academia-paa-phuma/commit/bd180a0f118d144e4e5996797691162983363161) · blob `f96f9281e4367f8cbd826d4a12280303180a9c77`.
-- Pruebas: [commit `91a4d5cd87b81f489cf9f4eb5ded70d359caadfe`](https://github.com/c2melendez/academia-paa-phuma/commit/91a4d5cd87b81f489cf9f4eb5ded70d359caadfe) · blob `8fcf5183aabbf7e456a312a7aa29732e6b34e18c`.
+- Pruebas: [commit `d426dadd23a05c9c58c90427c0cf87e920ee6665`](https://github.com/c2melendez/academia-paa-phuma/commit/d426dadd23a05c9c58c90427c0cf87e920ee6665) · blob `c0e0c47dff1563e605e9d55e828b57536ecab58c`.
 - Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
 
 **Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
