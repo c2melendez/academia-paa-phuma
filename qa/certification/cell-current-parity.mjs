@@ -5,7 +5,8 @@ import {digest} from './incremental-index.mjs';
 // Historical C09 receipts remain bound to their original validator.
 const validators=new Map([
  ['5566cdf1a7d753e06b17ffa113208b034b092af0','3d6b77fa3e011145edef1091e6aebe503130861dbfede87c9cfa8b6fad41c3f4'],
- ['39f4a460e458db7f69f01e79c4c3e07f423d3115','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330']
+ ['39f4a460e458db7f69f01e79c4c3e07f423d3115','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330'],
+ ['3d99d26d642ede0f92fe1755ab1b37275b4b088d','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330']
 ]);
 const links={
  'CE-01':['La célula como unidad funcional, continuidad de linaje y niveles de organización','Separar observación puntual de seguimiento y distinguir número de células de tamaño.','CE-T1','CE-T5-R4'],

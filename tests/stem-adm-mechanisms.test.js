@@ -2,6 +2,8 @@ import test from 'node:test';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tracePlayProfiles} from '../qa/certification/cell-current-parity.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
@@ -389,4 +391,25 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
  assert.ok(pages.includes('needs.build.outputs.publish'));
  assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
  assert.ok(nativeAdmission.includes("actual==='dd758c2c3c0537623cacdfb35301ea584dfe1704'"));
+});
+
+
+test('STEM-14 PAA: current Play --uni profiles are consumed without granting PASS', {skip: !process.env.ADM_PLAY_ROOT}, () => {
+ const root=process.env.ADM_PLAY_ROOT;
+ const reportPath=process.env.ADM_PLAY_PROFILE_REPORT||'reports/adm-cell-current-route.json';
+ const route=JSON.parse(readFileSync(reportPath,'utf8'));
+ const observed=tracePlayProfiles(route,path=>readFileSync(join(root,path)));
+ assert.equal(observed.length,2);
+ const cell=observed[0],operations=observed[1];
+ assert.equal(cell.block,'NATURALES-01');
+ assert.equal(cell.same_plan,true);
+ assert.equal(cell.same_component,true);
+ assert.equal(cell.status,'REVIEW');
+ assert.equal(cell.new_pass,0);
+ assert.ok(cell.impacted.includes('src/components/review/CellReviewR4.tsx'));
+ assert.equal(operations.block,'MAT-ARIT-01');
+ assert.equal(operations.same_plan,false);
+ assert.equal(operations.same_component,false);
+ assert.equal(operations.status,'REVIEW');
+ assert.equal(operations.new_pass,0);
 });

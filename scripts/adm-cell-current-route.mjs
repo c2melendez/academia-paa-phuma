@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-assert.equal(checkout,'39f4a460e458db7f69f01e79c4c3e07f423d3115');
+assert.equal(checkout,'3d99d26d642ede0f92fe1755ab1b37275b4b088d');
 const pins={
  'src/lib/rdg/cell-review-r2.ts':'e8c43f469477fcd46dc413fe254d659258607aaa58d101c461bb3739641ada00',
  'src/lib/rdg/cell-review-r3.ts':'e50617eaa09092b7c13a463252be2ca36b688bf120dad7a2dcadf1105f1b5785',
@@ -16,11 +16,18 @@ const pins={
  'src/components/review/CellReviewR4.tsx':'dc9beff26bdd173c4d54ca435d38a06ff7382b2b488f18981c49aa8aa2adcd81',
  'src/components/review/CellApplicationLab.tsx':'fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4',
  'src/components/review/LearningBridge.tsx':'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',
- 'src/components/review/CellFoundationMap.tsx':'8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef'
+ 'src/components/review/CellFoundationMap.tsx':'8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef',
+ 'src/routes/index.tsx':'794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705',
+ 'src/lib/rdg/review-support.ts':'bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007',
+ 'src/components/review/OperationsReviewR5.tsx':'f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455',
+ 'src/components/review/OperationsReviewR6.tsx':'b2277d8ce4bbded1e1e3d98d688c2155b2f771198d21cabe1631973c1eee7596'
 };
 for(const [path,hash] of Object.entries(pins))assert.equal(sha(readFileSync(path)),hash,path);
 const route=readFileSync('src/components/review/CellReviewR4.tsx','utf8');
-assert.match(readFileSync('src/routes/index.tsx','utf8'),/return <CellReviewR4 back=/);
+const dispatcher=readFileSync('src/routes/index.tsx','utf8');
+assert.ok(dispatcher.includes('import {supportsReview} from "@/lib/rdg/review-support";'));
+assert.ok(dispatcher.includes('if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReviewR5 back={back}/>;'));
+assert.ok(dispatcher.includes('if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR4 back={back}/>;'));
 assert.ok(route.includes('visual&&!transfer&&<LearningBridge'));
 assert.ok(route.includes('chapter.applications.map('));
 const selected=['CE01','R230'].flatMap(s=>JSON.parse(readFileSync('qa/certification/rdg/selections/NATURALES-01-'+s+'.json')).items);

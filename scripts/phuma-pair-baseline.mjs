@@ -1,10 +1,11 @@
-import {observePlayCellProvider} from '../qa/certification/cell-current-parity.mjs';
+import {observePlayCellProvider,tracePlayProfiles} from '../qa/certification/cell-current-parity.mjs';
 import {BANK} from '../data/questionBank.js';
 import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
 import {readActivation,reconcileR128Publication} from '../qa/certification/r128-admission.mjs';
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
@@ -119,6 +120,16 @@ continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 const cellStudy=recoverCurrentCellStudyCohort({includeBridge:true});
 continuity.play_cell_provider=await observePlayCellProvider(fetch,cellStudy.records);
 console.log('STEM_CELL_PROVIDER '+JSON.stringify(continuity.play_cell_provider));
+const playRoot=process.env.ADM_PLAY_ROOT;
+const playProfileReport=process.env.ADM_PLAY_PROFILE_REPORT||'reports/adm-cell-current-route.json';
+if(playRoot&&existsSync(playProfileReport)){
+ const routeReceipt=JSON.parse(readFileSync(playProfileReport,'utf8'));
+ const readPlay=path=>readFileSync(join(playRoot,path));
+ continuity.uni_profile_observation={authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',profiles:tracePlayProfiles(routeReceipt,readPlay),new_pass:0};
+}else{
+ continuity.uni_profile_observation={status:'REVIEW',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',reason:'PLAY_UNI_PROFILE_RECEIPT_MISSING',new_pass:0};
+}
+console.log('STEM_UNI_PROFILE_OBSERVATION '+JSON.stringify(continuity.uni_profile_observation));
 continuity.cell_study_recovery={
  authority:cellStudy.authority,
  counts:cellStudy.counts,

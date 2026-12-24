@@ -15,15 +15,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Checkout pinned current Play profile source
+        uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 3d99d26d642ede0f92fe1755ab1b37275b4b088d
+          path: play-current
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install current Play dependencies
+        working-directory: play-current
+        run: bun install --frozen-lockfile
+      - name: Validate Play UNI profiles and route dispatch
+        run: |
+          mkdir -p reports
+          cp scripts/adm-cell-current-route.mjs play-current/scripts/adm-cell-current-route.mjs
+          (cd play-current && node --import ./scripts/ts-resolve.mjs scripts/adm-cell-current-route.mjs > ../reports/adm-cell-current-route.json)
       # The native runner executes syntax, tests, coverage, quality, games,
       # inventory and build once; build includes the M1 quota guard.
       # Its nonzero exit preserves all mandatory gates and its report lists
       # each actual stage and elapsed time. Do not duplicate those commands.
       - name: Exercise fail-closed M0 QA runner
+        env:
+          ADM_PLAY_ROOT: play-current
+          ADM_PLAY_PROFILE_REPORT: reports/adm-cell-current-route.json
         run: npm run qa:m0
       - name: Append exact Cell partial projection after historical M0 build
         run: node scripts/publish-cell-exclusive.mjs
       - name: Measure PHUMA pair baseline without granting semantic PASS
+        env:
+          ADM_PLAY_ROOT: play-current
+          ADM_PLAY_PROFILE_REPORT: reports/adm-cell-current-route.json
         run: node scripts/phuma-pair-baseline.mjs
       - name: Upload M0 verification evidence
         if: always()
