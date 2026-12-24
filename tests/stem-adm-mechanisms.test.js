@@ -398,7 +398,8 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  const root=process.env.ADM_PLAY_ROOT;
  const reportPath=process.env.ADM_PLAY_PROFILE_REPORT||'reports/adm-cell-current-route.json';
  const route=JSON.parse(readFileSync(reportPath,'utf8'));
- const observed=tracePlayProfiles(route,path=>readFileSync(join(root,path)));
+ const readPlay=path=>readFileSync(join(root,path));
+ const observed=tracePlayProfiles(route,readPlay);
  assert.equal(observed.length,2);
  const cell=observed[0],operations=observed[1];
  assert.equal(cell.block,'NATURALES-01');
@@ -412,4 +413,13 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  assert.equal(operations.same_component,false);
  assert.equal(operations.status,'REVIEW');
  assert.equal(operations.new_pass,0);
+ const clone=value=>JSON.parse(JSON.stringify(value));
+ const foreign=clone(route);foreign.checkout='0000000000000000000000000000000000000000';
+ assert.throws(()=>tracePlayProfiles(foreign,readPlay),/foreign Play revision/);
+ const validatorDrift=clone(route);validatorDrift.profiles[0].validator_sha256='0'.repeat(64);
+ assert.throws(()=>tracePlayProfiles(validatorDrift,readPlay),/validator revision drift/);
+ const stalePlan=clone(route);stalePlan.profiles[0].report.sha256='0'.repeat(64);
+ assert.throws(()=>tracePlayProfiles(stalePlan,readPlay),/stale profile/);
+ const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
+ assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
 });
