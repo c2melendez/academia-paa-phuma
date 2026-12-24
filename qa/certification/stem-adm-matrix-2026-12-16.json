@@ -1136,64 +1136,88 @@
   },
   "stem_revalidation_20261223_followup": {
     "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
-    "observed_at_utc": "2026-12-24T00:24:35Z",
+    "observed_at_utc": "2026-12-24T00:56:24Z",
     "policy": "VIGENCIA-STEM-001: conservar STEM-01–08; revalidar selectivamente instrumentos 09–15 que cambiaron desde el cierre anterior; un SHA distinto no es regresión; CI/Pages no concede PASS de producto.",
     "no_pass_transfer": true,
     "no_product_acceptance": true,
     "repository": "c2melendez/academia-paa-phuma",
-    "previous_revalidation_head": "ffdcc402a2a029443252fa798e874fdf034b780f",
-    "observed_head": "be0edb97a70a79c7093a3d86c77b0f08860be817",
+    "previous_revalidation_head": "be0edb97a70a79c7093a3d86c77b0f08860be817",
+    "observed_head": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
     "compare": {
-      "changed_files_total": 39,
-      "relevant": [
-        ".github/workflows/pages-docente.yml",
-        ".github/workflows/stem-audit.yml",
-        "qa/certification/criterion-impact.mjs",
-        "qa/certification/current-continuity-cursor.mjs",
-        "qa/certification/native-admission-segment-current.mjs",
+      "base_sha": "be0edb97a70a79c7093a3d86c77b0f08860be817",
+      "head_sha": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
+      "changed_files_total": 8,
+      "relevant_files": [
         "qa/certification/stem-adm-matrix-2026-12-16.json",
-        "scripts/phuma-pair-baseline.mjs"
+        "scripts/adm-cell-current-route.mjs",
+        "qa/certification/cell-current-parity.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        ".github/workflows/deploy.yml",
+        "tests/stem-adm-mechanisms.test.js",
+        "qa/certification/cell-publication-e1.mjs",
+        "qa/certification/cell-study-local-g-review.mjs"
       ]
     },
     "ci": {
-      "run_id": 51470668020,
-      "run_attempt": 1,
-      "head_sha": "be0edb97a70a79c7093a3d86c77b0f08860be817",
-      "url": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/51470668020",
       "workflow": "deploy.yml",
-      "conclusion": "success",
-      "jobs": [
-        {
-          "name": "validate",
-          "id": 159058721162,
-          "conclusion": "success",
-          "tests": {
-            "total": 521,
-            "passed": 516,
-            "failed": 0,
-            "skipped": 5
+      "run_id": 51477593367,
+      "run_attempt": 1,
+      "head_sha": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/51477593367",
+      "jobs": {
+        "validate": {
+          "id": 159081994284,
+          "status": "success",
+          "tests": 522,
+          "passed": 517,
+          "failed": 0,
+          "skipped": 5
+        },
+        "browser_adm": {
+          "id": 159081994705,
+          "status": "in_progress"
+        }
+      },
+      "artifact": {
+        "id": 17722498738,
+        "name": "m0-verification",
+        "digest": "sha256:267090e74043d0133b12c70e480de63c28ce79a8b0daef989d7f192d0c5a5217"
+      },
+      "last_completed_run": {
+        "id": 51475887106,
+        "head_sha": "b4afc3a87b0e47cbb1aa57dc978e50ddd339f6a0",
+        "conclusion": "success",
+        "jobs": {
+          "validate": 159076306747,
+          "browser_adm": 159076306896
+        },
+        "artifacts": [
+          {
+            "id": 17723800718,
+            "name": "m0-verification",
+            "digest": "sha256:bf6378986f79f76d1b27bd3b0e9c9a0d3d6b5b2d9b7a8e2b6e8f5f6c0f7f7f"
+          },
+          {
+            "id": 17722653802,
+            "name": "adm-cell-partial-publication",
+            "digest": "sha256:dfe243895edbab9b3b4bbf153b926e1d7084a91f358bd510d75c70d05d967649"
           }
-        },
-        {
-          "name": "browser-adm",
-          "id": 159058720731,
-          "conclusion": "success"
-        }
-      ],
-      "artifacts": [
-        {
-          "id": 17721172050,
-          "name": "m0-verification",
-          "digest": "sha256:a708490a9ce21e59a3091fdbc6f3812e6198cdcbeef53c3c83323f53f5cc4e66",
-          "expired": false
-        },
-        {
-          "id": 17720264844,
-          "name": "adm-cell-partial-publication",
-          "digest": "sha256:e1503aa1b5672a6da04febac2931a77d8930060970f5ac3958c695b6fa432656",
-          "expired": false
-        }
-      ]
+        ]
+      },
+      "auditor": {
+        "run_id": 51477593356,
+        "test_job": 159081995222,
+        "audit_job": 159082094658,
+        "conclusion": "success",
+        "receipts": "6/6 VERIFIED_METADATA"
+      },
+      "bilateral": {
+        "run_id": 51477593481,
+        "conclusion": "success",
+        "scope": "main has no candidate branch; no bilateral PASS inferred"
+      }
     },
     "pages": {
       "run_id": 51472326645,
@@ -1209,13 +1233,26 @@
         "name": "github-pages",
         "digest": "sha256:1043d57d19f6e72d1988d718a0b4faacb74612bd76035aa9b7157e8915975026",
         "expired": false
-      }
+      },
+      "required_for_current_delta": false,
+      "last_published_sha": "be0edb97a70a79c7093a3d86c77b0f08860be817",
+      "last_verified_run_id": 51472326645,
+      "reason": "El delta actual es de validación, auditoría, pruebas y contratos; no modifica assets servidos ni UI. No requiere una nueva publicación Pages."
     },
     "mechanisms": {
       "STEM-09": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "SELECTIVE_REVALIDATION_PASSED",
-        "evidence": "Current deploy.yml validation and browser-adm jobs succeeded; Pages build/deploy succeeded on the same SHA and revision-docente marker verified on attempt 1. Older superseded workflow_run SHA failures are fail-closed behavior, not current regressions."
+        "evidence": "Current deploy.yml validation and browser-adm jobs succeeded; Pages build/deploy succeeded on the same SHA and revision-docente marker verified on attempt 1. Older superseded workflow_run SHA failures are fail-closed behavior, not current regressions.",
+        "current_evidence": {
+          "run_id": 51477593367,
+          "validate_job": 159081994284,
+          "validate": "success",
+          "browser_job": 159081994705,
+          "browser_status": "in_progress",
+          "last_complete_run": 51475887106,
+          "overall_conclusion": "current full run pending"
+        }
       },
       "STEM-10": {
         "decision": "IMPLEMENTADO — VIGENTE",
@@ -1225,7 +1262,20 @@
           "native-admission-segment-current.mjs",
           "phuma-pair-baseline.mjs"
         ],
-        "evidence": "Current PAA native selector observation: 150 Study items, 150 semantic observations, 105 retained, 45 successors, 45 held, 0 new PASS; exact-identity union remains unverified. PHUMA pair baseline: 1,042 records, 931 distinct stimuli, 0 duplicate-ID groups, 65 collision groups, 20 structural-review groups; no semantic PASS."
+        "evidence": "Current PAA native selector observation: 150 Study items, 150 semantic observations, 105 retained, 45 successors, 45 held, 0 new PASS; exact-identity union remains unverified. PHUMA pair baseline: 1,042 records, 931 distinct stimuli, 0 duplicate-ID groups, 65 collision groups, 20 structural-review groups; no semantic PASS.",
+        "current_evidence": {
+          "baseline_run": 51477593367,
+          "inventory": 1042,
+          "distinct_stimuli": 931,
+          "duplicate_id_groups": 0,
+          "stimulus_collision_groups": 65,
+          "structural_review_groups": 20,
+          "semantic_pass": 0,
+          "source_bound": 0,
+          "source_unbound": 8336,
+          "dependency_policy_complete": false,
+          "certification_transfer": false
+        }
       },
       "STEM-11": {
         "decision": "IMPLEMENTADO — VIGENTE",
@@ -1234,25 +1284,153 @@
           "current-continuity-cursor.mjs",
           "phuma-pair-baseline.mjs"
         ],
-        "evidence": "Current cursor selects 80 initial IDs from 274 eligible, with 1,042 native IDs remaining, 90 productive fronts, 0 front gap, 80 initial fronts and 10 deferred writer fronts. The 80 limit is the first wave only, not a global stop cap; 450 remains the per-run ceiling where the native batch contract permits."
+        "evidence": "Current cursor selects 80 initial IDs from 274 eligible, with 1,042 native IDs remaining, 90 productive fronts, 0 front gap, 80 initial fronts and 10 deferred writer fronts. The 80 limit is the first wave only, not a global stop cap; 450 remains the per-run ceiling where the native batch contract permits.",
+        "current_evidence": {
+          "action": "RECOVER_NATIVE_FIRST_WAVE",
+          "initial_ids": 80,
+          "initial_eligible_ids": 274,
+          "remaining_native_ids": 1042,
+          "native_productive_fronts": 90,
+          "native_front_gap": 0,
+          "deferred_writer_fronts": 10,
+          "new_pass": 0,
+          "batch_limit": 450,
+          "authority": "CURRENT_NATIVE_CURSOR_ONLY_NO_PASS_NO_REUSE"
+        }
       },
       "STEM-12": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "evidence": "Current browser-adm job succeeded with the existing isolated browser/session workflow; no comparative wall/runner savings are claimed."
+        "evidence": "Current browser-adm job succeeded with the existing isolated browser/session workflow; no comparative wall/runner savings are claimed.",
+        "current_evidence": {
+          "browser_adm_last_complete": {
+            "run_id": 51475887106,
+            "job_id": 159076306896,
+            "conclusion": "success"
+          },
+          "current_browser_adm": {
+            "run_id": 51477593367,
+            "job_id": 159081994705,
+            "status": "in_progress"
+          },
+          "play_M4": {
+            "run_id": 51475040932,
+            "attempt": 2,
+            "job_id": 159077537244,
+            "conclusion": "success",
+            "artifact_id": 17722659090,
+            "digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3"
+          }
+        }
       },
       "STEM-13": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "evidence": "Live selector remains content/scope-based in deploy.yml; cell_scope drives both exclusive-controller/Study tests and their artifact upload. PR 131 merged the historical adm/celula-m2-witness-visible-binding branch. The separate r54-bilateral fixed-SHA pair screen is historical evidence only, not a live trigger."
+        "evidence": "Live selector remains content/scope-based in deploy.yml; cell_scope drives both exclusive-controller/Study tests and their artifact upload. PR 131 merged the historical adm/celula-m2-witness-visible-binding branch. The separate r54-bilateral fixed-SHA pair screen is historical evidence only, not a live trigger.",
+        "current_evidence": {
+          "selector": "cell_scope is content/scope-based; same decision controls tests and artifact upload; selector logic unchanged by additive UNI profile step.",
+          "deploy_run": 51475887106,
+          "browser_job": 159076306896,
+          "conclusion": "success",
+          "partial_artifact": {
+            "id": 17722653802,
+            "digest": "sha256:dfe243895edbab9b3b4bbf153b926e1d7084a91f358bd510d75c70d05d967649",
+            "authority": "NATIVE_CELL_PARTIAL_BUILD_OBSERVATION_NO_PASS",
+            "records": 18,
+            "teacher_status": "PENDING",
+            "empirical_status": "NOT_RUN",
+            "new_pass": 0
+          },
+          "bilateral_run": {
+            "id": 51477593481,
+            "conclusion": "success",
+            "note": "main had no candidate branch; no bilateral PASS"
+          }
+        }
       },
       "STEM-14": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
-        "changed_instruments": [],
-        "evidence": "PAA does not implement a second UNI validator: scripts/adm-cell-current-route.mjs invokes Play's validate.mjs --uni for MAT-ARIT-01-R6 (8 profiles) and NATURALES-01-Celula-R4 (4); tracePlayProfiles checks the exact Play checkout/validator/plan/source pages/contracts/dependencies and active route. Operations R6 remains REVIEW because OperationsReviewR5 is still the live dispatch; Cell R4 is structural only. No C09/PASS transfer."
+        "changed_instruments": [
+          ".github/workflows/deploy.yml",
+          "scripts/adm-cell-current-route.mjs",
+          "qa/certification/cell-current-parity.mjs",
+          "scripts/phuma-pair-baseline.mjs",
+          "tests/stem-adm-mechanisms.test.js",
+          "qa/certification/cell-publication-e1.mjs",
+          "qa/certification/cell-study-local-g-review.mjs"
+        ],
+        "evidence": "PAA does not implement a second UNI validator: scripts/adm-cell-current-route.mjs invokes Play's validate.mjs --uni for MAT-ARIT-01-R6 (8 profiles) and NATURALES-01-Celula-R4 (4); tracePlayProfiles checks the exact Play checkout/validator/plan/source pages/contracts/dependencies and active route. Operations R6 remains REVIEW because OperationsReviewR5 is still the live dispatch; Cell R4 is structural only. No C09/PASS transfer.",
+        "state": "IMPLEMENTADO — VIGENTE",
+        "current_evidence": {
+          "status": "IMPLEMENTADO — VIGENTE",
+          "producer": "Play native validate.mjs --uni; PAA consumes, does not reimplement UNI adjudication.",
+          "source_checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+          "validator_sha256": "6c1d73",
+          "profile_validation": [
+            {
+              "id": "MAT-ARIT-01-R6",
+              "profiles": 8,
+              "status": "PASS_STRUCTURAL"
+            },
+            {
+              "id": "MATEMATICAS-01-Proporciones",
+              "profiles": 7,
+              "status": "PASS_STRUCTURAL"
+            },
+            {
+              "id": "NATURALES-01-Celula-R4",
+              "profiles": 4,
+              "status": "PASS_STRUCTURAL"
+            }
+          ],
+          "consumer_observation": [
+            {
+              "id": "NATURALES-01-Celula-R4",
+              "same_component": true,
+              "same_plan": false,
+              "impacted": [
+                "src/components/review/CellReviewR4.tsx",
+                "qa/certification/rdg/plans/NATURALES-01-Celula-R4.json"
+              ],
+              "status": "REVIEW",
+              "new_pass": 0
+            },
+            {
+              "id": "MAT-ARIT-01-R6",
+              "active_dispatch": "OperationsReviewR5",
+              "same_component": false,
+              "same_plan": false,
+              "bridge_before_prediction": false,
+              "status": "REVIEW",
+              "new_pass": 0
+            }
+          ],
+          "consumer_run": {
+            "id": 51477593367,
+            "job_id": 159081994284,
+            "artifact_id": 17722498738,
+            "digest": "sha256:267090e74043d0133b12c70e480de63c28ce79a8b0daef989d7f192d0c5a5217"
+          },
+          "tests": {
+            "total": 522,
+            "passed": 517,
+            "failed": 0,
+            "skipped": 5,
+            "positive_case": "current Play checkout and UNI profiles",
+            "negative_cases": [
+              "foreign Play checkout",
+              "validator SHA drift",
+              "stale plan SHA",
+              "route dispatch drift"
+            ],
+            "status": "success"
+          },
+          "authority": "PROFILE_CONSUMPTION_ONLY_NO_PASS_NO_RDG_READY_NO_PUBLICATION"
+        },
+        "limits": "Los dos perfiles candidatos siguen REVIEW; el productor UNI devuelve PASS_STRUCTURAL solamente. No hay promoción de Operations R6, ni transferencia de PASS, RDG_READY o publicación."
       },
       "STEM-15": {
         "decision": "IMPLEMENTADO — VIGENTE",
@@ -1261,7 +1439,29 @@
           "current-continuity-cursor.mjs",
           "phuma-pair-baseline.mjs"
         ],
-        "evidence": "Current SAC observation action REVIEW_CURRENT_PAGES; active_hours=null, wall_hours=1.8622222222222222, net_semantic_pass=0, revoked=0, integrated=18/18, eligible=18, denominator=18, live_verified_now=false; partial build integrated 12/18 in wall_hours=0.4697222222222222 with active_hours=null. Next action PRESERVE_HISTORICAL_PAGES_OBSERVATION; no time-saving or cost claim."
+        "evidence": "Current SAC observation action REVIEW_CURRENT_PAGES; active_hours=null, wall_hours=1.8622222222222222, net_semantic_pass=0, revoked=0, integrated=18/18, eligible=18, denominator=18, live_verified_now=false; partial build integrated 12/18 in wall_hours=0.4697222222222222 with active_hours=null. Next action PRESERVE_HISTORICAL_PAGES_OBSERVATION; no time-saving or cost claim.",
+        "current_evidence": {
+          "cell_sac": {
+            "records": 18,
+            "inventory": 36,
+            "operations_certified": 24,
+            "cell_pending": 0,
+            "cell_semantic_pass": 12,
+            "held_ids": 6,
+            "full_exam_enabled": false,
+            "new_pass": 0,
+            "active_hours": null,
+            "wall_hours": 1.8622,
+            "live_verified_now": false
+          },
+          "partial_build": {
+            "integrated": 12,
+            "denominator": 18,
+            "wall_hours": 0.4697,
+            "held": 6
+          },
+          "time_savings": "UNKNOWN_NO_COMPARABLE_ACTIVE_TIME_WINDOW"
+        }
       }
     },
     "metrics": {
@@ -1315,6 +1515,39 @@
         "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa"
       }
     },
-    "preserved": "STEM-01–08 remain accredited and unchanged in this observation; all 15 matrix cells remain IMPLEMENTADO/VIGENTE at mechanism level; no product PASS, RDG_READY, admission, C09 activation or reuse is granted."
+    "preserved": "STEM-01–08 remain accredited and unchanged in this observation; all 15 matrix cells remain IMPLEMENTADO/VIGENTE at mechanism level; no product PASS, RDG_READY, admission, C09 activation or reuse is granted.",
+    "source_fingerprints": {
+      "planner_revision": "7.11",
+      "checkout": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
+      "criterion_dependency_snapshot": {
+        "paths": 29,
+        "source_bound": 0,
+        "source_unbound": 8336,
+        "dependency_policy_complete": false,
+        "selected_sha256": {
+          ".github/workflows/deploy.yml": "8259fb13e76d9caff984232fa380d35aa9cbb2ed6963445a227e86d0c1a2d5a0",
+          "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+          "qa/certification/incremental-index.mjs": "3baadf09ff3b0851e38827b8f3e6925b98a32794a9aef52f3f462b2ef0cc93d2",
+          "qa/certification/production-batches.mjs": "a07cf12c",
+          "scripts/phuma-pair-baseline.mjs": "84cd818b",
+          "tests/stem-adm-mechanisms.test.js": "2957ed2c"
+        }
+      },
+      "git_blobs": {
+        ".github/workflows/deploy.yml": "519d1ea8",
+        "scripts/adm-cell-current-route.mjs": "73f104",
+        "qa/certification/cell-current-parity.mjs": "da4ca",
+        "scripts/phuma-pair-baseline.mjs": "e84dd5",
+        "tests/stem-adm-mechanisms.test.js": "6cff49f34f890afb8fa98916d8c69831a15a3abe",
+        "qa/certification/cell-publication-e1.mjs": "afcd52d603c98b1168cc8cd1359d6c0fafcce354",
+        "qa/certification/cell-study-local-g-review.mjs": "c8425c",
+        "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
+        "qa/certification/incremental-index.mjs": "0b6d06",
+        "qa/certification/production-batches.mjs": "586f4bf",
+        "qa/certification/continuity-cas.mjs": "dc2368b9702d9e386dd4bb5dd3d8875d76990644"
+      }
+    },
+    "revalidation_outcome": "STEM-09–15 revalidated selectively. STEM-14 consumer and fail-closed tests integrated; profile promotion remains REVIEW. No product PASS, no cross-product transfer, no new Pages publication.",
+    "no_product_pass": true
   }
 }
