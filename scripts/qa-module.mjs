@@ -1,5 +1,5 @@
 import { spawnSync,execFileSync } from 'node:child_process';
-import { mkdirSync,writeFileSync,readFileSync,existsSync,lstatSync,realpathSync } from 'node:fs';
+import { mkdirSync,writeFileSync,appendFileSync,readFileSync,existsSync,lstatSync,realpathSync } from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve,dirname} from 'node:path';
 import {trackedJavaScript} from './check-syntax.mjs';
@@ -81,6 +81,35 @@ export function testObservation(runtime,stdout,env=process.env){
   job:env.GITHUB_JOB,command:'npm test',tests,omitted};
 }
 
+// STEM-10: the only browser-control exclusion is an exact editorial README-only PR.
+// Unknown lineage, incomplete diff, substantive README edits and mixed changes fail closed.
+const SHA40=/^[a-f0-9]{40}$/;
+export function cellCandidateScope({event,baseSha,headSha,githubSha,firstParentSha,changedPaths,diffComplete=true,readmeOnlyDiffWhitespace=false}={}){
+ if(event!=='pull_request')return {required:true,reason:'NOT_PULL_REQUEST'};
+ if(!SHA40.test(baseSha??'')||!SHA40.test(headSha??'')||!SHA40.test(githubSha??'')||!SHA40.test(firstParentSha??''))
+  return {required:true,reason:'IDENTITY_UNKNOWN'};
+ if(headSha!==githubSha||firstParentSha!==baseSha)return {required:true,reason:'LINEAGE_MISMATCH'};
+ if(!diffComplete||!Array.isArray(changedPaths))return {required:true,reason:'DIFF_INCOMPLETE'};
+ const editorialOnly=changedPaths.length===1&&changedPaths[0]==='README.md'&&readmeOnlyDiffWhitespace===true;
+ return editorialOnly?{required:false,reason:'README_EDITORIAL_ONLY'}:{required:true,reason:'SUBSTANTIVE_OR_MIXED_CHANGE'};
+}
+export function resolveCellCandidateScope({env=process.env,run=spawnSync}={}){
+ const baseSha=env.BASE_SHA??'';
+ const call=(args)=>run('git',args,{encoding:'utf8'});
+ const head=call(['rev-parse','HEAD']),parent=call(['rev-parse','HEAD^1']);
+ const headSha=head.status===0?head.stdout.trim():'',firstParentSha=parent.status===0?parent.stdout.trim():'';
+ const common={event:env.GITHUB_EVENT_NAME,baseSha,headSha,githubSha:env.GITHUB_SHA,firstParentSha};
+ if(!SHA40.test(baseSha)||!SHA40.test(headSha)||!SHA40.test(firstParentSha)||headSha!==env.GITHUB_SHA||firstParentSha!==baseSha)
+  return cellCandidateScope({...common,diffComplete:false});
+ const diff=call(['diff','--no-renames','--no-ext-diff','--name-only','-z',baseSha,headSha]);
+ if(diff.status!==0)return cellCandidateScope({...common,diffComplete:false});
+ const changedPaths=diff.stdout.split('\\0').filter(Boolean);
+ const onlyReadme=changedPaths.length===1&&changedPaths[0]==='README.md';
+ const otherClean=onlyReadme&&call(['diff','--quiet',baseSha,headSha,'--','.',' :(exclude)README.md'.trim()]).status===0;
+ const readmeWhitespaceOnly=onlyReadme&&call(['diff','--quiet','--ignore-space-at-eol',baseSha,headSha,'--','README.md']).status===0;
+ return cellCandidateScope({...common,changedPaths,diffComplete:true,readmeOnlyDiffWhitespace:otherClean&&readmeWhitespaceOnly});
+}
+
 export function evaluate(results,required=stages.map(s=>s[0])){
  const by=new Map(results.map(x=>[x.stage,x]));
  return {ok:required.every(name=>by.get(name)?.status==='PASS'),missing:required.filter(name=>!by.has(name)),failed:required.filter(name=>by.has(name)&&by.get(name).status!=='PASS')};
@@ -116,8 +145,14 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
  return {module,generatedAt:new Date().toISOString(),gitSha:process.env.GITHUB_SHA||null,results,...gate};
 }
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
- const report=run({module:process.argv[2]||'M0'});
- mkdirSync('reports',{recursive:true});
- writeFileSync('reports/qa-'+report.module.toLowerCase()+'.json',JSON.stringify(report,null,2)+'\n');
- if(!report.ok)process.exitCode=1;
+ if(process.argv[2]==='--cell-scope'){
+  const scope=resolveCellCandidateScope();
+  if(process.env.GITHUB_OUTPUT)appendFileSync(process.env.GITHUB_OUTPUT,'required='+String(scope.required)+'\\n');
+  console.log('STEM10_CELL_SCOPE '+JSON.stringify(scope));
+ }else{
+  const report=run({module:process.argv[2]||'M0'});
+  mkdirSync('reports',{recursive:true});
+  writeFileSync('reports/qa-'+report.module.toLowerCase()+'.json',JSON.stringify(report,null,2)+'\\n');
+  if(!report.ok)process.exitCode=1;
+ }
 }
