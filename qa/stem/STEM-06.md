@@ -1,7 +1,7 @@
 # STEM-06 · Continuidad y recuperación · PAA
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `611eece` (observación STEM-06 añadida en este corte; CI del corte en éxito).
+Corte de main `92d93f3` (observación STEM-06 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-06 · corte 2026-12-24 · PAA
 
@@ -35,7 +35,7 @@ Corte de main `611eece` (observación STEM-06 añadida en este corte; CI del cor
 
 ### Recibos contrastados
 
-- **CI del corte.** Sobre la punta `611eece`: `Auditoría STEM horaria` run `51668167987` en éxito (test job `159713666692`, stem05 `159713666962`, auditor `159713737693`), `R54 bilateral visible screen` run `51668168130` en éxito (compare `159713666846`) y `Validate and build Academia PAA PHUMA` run `51668168084` en éxito (validate `159708471888`, browser-adm `159708472398`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+- **CI del corte.** Sobre la punta `92d93f3`: `Auditoría STEM horaria` run `51679583588` en éxito (test job `159751467521`, stem05 `159751468189`, auditor `159751557069`), `R54 bilateral visible screen` run `51679583466` en éxito (compare `159751466977`) y `Validate and build Academia PAA PHUMA` run `51679583398` en éxito (validate `159751467183`, browser-adm `159751466805`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
 ### Hallazgos
 
