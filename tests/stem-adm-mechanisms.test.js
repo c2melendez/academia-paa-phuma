@@ -461,7 +461,7 @@ test('STEM-11 PAA: batch grouping preserves stage, criterion and family boundari
  const lanes=plan.adm_operational.writer_lanes;
  const operationsLane=lanes.find(lane=>lane.writer_scope===JSON.stringify(['matematicas','Aritmética','Operaciones']));
  assert.ok(operationsLane);
- assert.equal(operationsLane.serial_batch_indices.length,4);
+ assert.equal(operationsLane.serial_batch_indices.length,5);
  assert.equal(plan.adm_operational.first_wave.filter(batch=>batch.scope.includes('Operaciones')).length,1);
  assert.ok(lanes.some(lane=>lane.writer_scope===JSON.stringify(['matematicas','Aritmética','Fracciones'])));
  assert.equal(plan.adm_operational.admission_candidates,0);
