@@ -266,5 +266,36 @@ class Stem06ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["declared_sha256"],
                          "72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b")
 
+
+class StemSourceHashTests(unittest.TestCase):
+    def test_parses_native_source_path_and_blob_sha(self):
+        line = "| `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |"
+        parsed = audit.parse_stem_source_line(line, "06")
+        self.assertEqual(parsed, {
+            "stem_id": "06",
+            "path": "qa/certification/continuity-cas.mjs",
+            "declared_sha": "dc2368b9702d9e386dd4bb5dd3d8875d76990644",
+        })
+
+    def test_matching_checkout_blob_is_verified_and_mismatch_is_review(self):
+        record = {"stem_id": "06", "path": "qa/certification/continuity-cas.mjs",
+                  "declared_sha": SHA}
+        self.assertEqual(
+            audit.assess_stem_source(record, {"sha": SHA})["status"],
+            "VERIFIED_SOURCE",
+        )
+        mismatch = audit.assess_stem_source(record, {"sha": OTHER})
+        self.assertEqual(mismatch["status"], "REVIEW")
+        self.assertIn("declared blob SHA differs", mismatch["errors"][0])
+
+    def test_missing_checkout_blob_or_lookup_error_is_review(self):
+        record = {"stem_id": "06", "path": "missing.mjs", "declared_sha": SHA}
+        self.assertEqual(audit.assess_stem_source(record)["status"], "REVIEW")
+        failed = audit.assess_stem_source(record, error="API unavailable")
+        self.assertEqual(failed["status"], "REVIEW")
+        self.assertIn("API unavailable", failed["errors"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
