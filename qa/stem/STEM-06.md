@@ -26,12 +26,12 @@ La suite PAA verifica la continuidad del intento y los momentos M1/M2, el rechaz
 |---|---|
 | `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |
 | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
-| `qa/certification/production-batches.mjs` | `586f4bf6b44d0bbf5bbf6e69d3f28b5f8e56a2d1` |
-| `qa/certification/incremental-index.mjs` | `0b6d06f24dca8a2a5b4d9c3c1f04c1a6d2b2f9e0` |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
 | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
-| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204f1c9d6d53c77b0d4dba1e8b08f0c5d44` |
+| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4` |
 | `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
-| `qa/certification/stem-adm-matrix-2026-12-16.json` | `a7e992c3f3b8b7f8a0a5d0f3d3b5e4a1b2c6d8e0` |
+| `qa/certification/stem-adm-matrix-2026-12-16.json` | `a7e99255ddb3ef838b5c525e92985c7e439ff399` |
 | `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` |
 
 ## Estado compartido y límites
