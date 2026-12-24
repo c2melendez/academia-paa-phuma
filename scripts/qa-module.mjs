@@ -103,7 +103,7 @@ export function resolveCellCandidateScope({env=process.env,run=spawnSync}={}){
   return cellCandidateScope({...common,diffComplete:false});
  const diff=call(['diff','--no-renames','--no-ext-diff','--name-only','-z',baseSha,headSha]);
  if(diff.status!==0)return cellCandidateScope({...common,diffComplete:false});
- const changedPaths=diff.stdout.split('\\0').filter(Boolean);
+ const changedPaths=diff.stdout.split('\0').filter(Boolean);
  const onlyReadme=changedPaths.length===1&&changedPaths[0]==='README.md';
  const otherClean=onlyReadme&&call(['diff','--quiet',baseSha,headSha,'--','.',' :(exclude)README.md'.trim()]).status===0;
  const readmeWhitespaceOnly=onlyReadme&&call(['diff','--quiet','--ignore-space-at-eol',baseSha,headSha,'--','README.md']).status===0;
@@ -147,12 +147,12 @@ export function run({module='M0',stagesToRun=stages,execute=(cmd,args)=>spawnSyn
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  if(process.argv[2]==='--cell-scope'){
   const scope=resolveCellCandidateScope();
-  if(process.env.GITHUB_OUTPUT)appendFileSync(process.env.GITHUB_OUTPUT,'required='+String(scope.required)+'\\n');
+  if(process.env.GITHUB_OUTPUT)appendFileSync(process.env.GITHUB_OUTPUT,'required='+String(scope.required)+'\n');
   console.log('STEM10_CELL_SCOPE '+JSON.stringify(scope));
  }else{
   const report=run({module:process.argv[2]||'M0'});
   mkdirSync('reports',{recursive:true});
-  writeFileSync('reports/qa-'+report.module.toLowerCase()+'.json',JSON.stringify(report,null,2)+'\\n');
+  writeFileSync('reports/qa-'+report.module.toLowerCase()+'.json',JSON.stringify(report,null,2)+'\n');
   if(!report.ok)process.exitCode=1;
  }
 }
