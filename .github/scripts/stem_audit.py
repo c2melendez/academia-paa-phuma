@@ -703,6 +703,8 @@ def observe_paa_stem05(root):
         "scripts/phuma-pair-baseline.mjs",
         "tests/stem-adm-mechanisms.test.js",
         "qa/certification/criterion-impact.mjs",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/stem-audit.yml",
     ]
     if any(not (root / rel).is_file() for rel in needed):
         return assess_paa_stem05_observation({"checkout_incomplete": True})
