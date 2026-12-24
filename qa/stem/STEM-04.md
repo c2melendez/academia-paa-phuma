@@ -1,7 +1,7 @@
 # STEM-04 · Ejecución proporcional · PAA
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `9caa44e9b32d1809afb6120b8d0d4aea7c5c086e` (CI del corte en éxito; cambios de esta auditoría pendientes de empujar).
+Corte de main `6b94ad9e65e9131fb54c067b558242b34de7b632` (CI del corte en éxito; observación STEM-04 empujada en este corte).
 
 En `qa-m0.json` coinciden el checkout y las siete etapas aprobadas de sintaxis, pruebas, cobertura, calidad, juegos, inventario y compilación. Pasaron también las pruebas locales de sintaxis y del módulo QA. Conservar la comprobación de entradas del recibo compartido antes de compilar. Este flujo general registra `RECOVER_BASELINE` para STEM-05. La comparación completa pertenece al trabajo específico que se documenta en [STEM-05](STEM-05.md).
 
@@ -40,7 +40,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 ### Recibos contrastados
 
 - **Recibo E1 de la ficha.** Run `51437380009`, job `validate` `158945610229` en éxito, checkout `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`, evento `push`, intento 1; artefacto `m0-verification` `17705278732` no expirado con digest `sha256:0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`, igual al declarado.
-- **CI del corte.** Sobre la punta `9caa44e9`: `Auditoría STEM horaria` run `51656684373` en éxito (pruebas job `159675890842`, stem05 `159675891147`, auditor `159676198148`), `R54 bilateral visible screen` run `51656684327` en éxito (compare `159675678634`) y `Validate and build Academia PAA PHUMA` run `51656684461` en éxito (browser-adm `159675679354`, validate `159675679768`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 de esta entrada aún no tiene ejecución CI propia.
+- **CI del corte.** Sobre la punta `6b94ad9`: `Auditoría STEM horaria` run `51662897416` en éxito (stem05 job `159696228548`, test `159696228916`, auditor `159696302379`), `R54 bilateral visible screen` run `51662897189` en éxito (compare `159696228165`) y `Validate and build Academia PAA PHUMA` run `51662897402` en éxito (validate `159696228033`, browser-adm `159696228467`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 ya tiene ejecución CI propia en este corte.
 
 ### Hallazgos
 
@@ -49,7 +49,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 - **H-04-03 · Grafo de dependencias incompleto.** `graph_complete=false` mantiene bloqueado el REUSE selectivo; ya registrado en STEM-02. Estado: **SALVAGUARDA ACTIVA**.
 - **H-04-04 · Drift E1/E2 parcial.** `scripts/qa-module.mjs` y `.github/workflows/deploy.yml` cambiaron después del checkout E1; la ficha y el recibo no verifican los blobs actuales. Estado: **REVALIDACIÓN PENDIENTE PARCIAL**.
 - **H-04-05 · Sin observador de solapamiento CI/M0.** Heredado de H-03-01 PAA; no hay medición de comandos o pasos repetidos en M0 ni entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
-- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `9caa44e9`, con CI del corte en éxito y recibo E1 contrastado.
+- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `6b94ad9`, con CI del corte en éxito y recibo E1 contrastado.
 
 ### Limitaciones y actualización de los instrumentos auditores
 
@@ -62,7 +62,7 @@ Ahora `stem_audit.py` emite una **Observación local STEM-04** cuando el checkou
 ### Recomendaciones y estado
 
 - **R-04-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
-- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA localmente** (53/53); CI del cambio pendiente al no estar empujado.
+- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA** (53/53 en local; CI del corte en éxito).
 - **R-04-03 — Renovar un E1 del HEAD actual para `scripts/qa-module.mjs` y `.github/workflows/deploy.yml`, conservando `package.json`, test y planificador que ya coinciden.** Estado: **PENDIENTE**.
 - **R-04-04 — Vincular los recibos STEM-04 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
 - **R-04-05 — Mantener fallback amplio mientras `graph_complete=false`; no habilitar REUSE selectivo.** Estado: **VIGENTE como límite de alcance**.
