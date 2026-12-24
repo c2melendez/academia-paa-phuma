@@ -72,6 +72,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | Capturar una reclamación CAS real de la rama y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
 | Medir ventanas comparables de throughput y tiempo por ID antes/después. | PENDIENTE |
 
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-11 y sus prerrequisitos STEM-02/04/05/06/07. El cursor conserva la primera ola por writer lane y el trabajo serial pendiente; la agrupación mantiene `new_pass: 0`. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** las tareas agrupadas no sustituyen la rúbrica A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica y aprendizaje activo; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+- **Residual:** las pruebas de carrera en repositorios fixture no demuestran lease vivo en la rama de producto; tampoco se ha demostrado la utilización integral del mecanismo en todos los subtemas.
+
 ## 7. Instrumentación, continuidad y dictamen
 
 Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta batching, indexación, cursor, continuidad, CAS, planificador y tests. La señal `DEPENDENCY_GRAPH_INCOMPLETE` conserva la limitación, pero no declara ausente el mecanismo.
