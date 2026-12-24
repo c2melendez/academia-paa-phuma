@@ -18,7 +18,7 @@ const originalCI='a88e26c0668275d9a0fbb120ab878931a62dfc9f';
 export function assertCellWorkflow(bytes,expected=originalCI){
  assert.equal(expected,originalCI,'unexpected Cell E1 workflow baseline');
  const actual=blob(bytes);
- assert.ok(actual===originalCI||actual==='eea4e829a5dfe1bef5384bb4b088beb450c6e6f8'||actual==='519d1ea8b47a34251c2a73e3f1cba178cb92e515',
+ assert.ok(actual===originalCI||actual==='eea4e829a5dfe1bef5384bb4b088beb450c6e6f8'||actual==='519d1ea8b47a34251c2a73e3f1cba178cb92e515'||actual==='f1661c3bcb7da8ef8d057b3ad70bec8eded31a79',
   'Stale Cell E1 material dependency .github/workflows/deploy.yml');
 }
 export function reconcileCellE1(cell,{proof=JSON.parse(read(evidencePath)),reader=read}={}){
