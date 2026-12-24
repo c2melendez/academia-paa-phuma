@@ -316,6 +316,33 @@ class Stem02ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["stem_id"], "02")
         self.assertEqual(record["run_id"], 51500000002)
 
+ 
+class Stem09ReceiptScopeTests(unittest.TestCase):
+    def test_stem_09_is_in_audited_receipt_scope(self):
+        self.assertIn("09", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_09_receipt_line_is_parseable(self):
+        line = (
+            "- [verify 159000000009](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000009/job/159000000009) · "
+            "[artifact 17730000009](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000009/artifacts/17730000009) · SHA-256 "
+            "`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        )
+        record = audit.parse_stem_receipt_line(line, "09")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "09")
+        self.assertEqual(record["run_id"], 51500000009)
+        self.assertEqual(record["job_id"], 15900000009)
+        self.assertEqual(record["artifact_id"], 17730000009)
+
+    def test_stem_09_source_fingerprint_is_parseable(self):
+        line = "| `qa/example.mjs` | `cccccccccccccccccccccccccccccccccccccccc` |"
+        record = audit.parse_stem_source_line(line, "09")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "09")
+        self.assertEqual(record["path"], "qa/example.mjs")
+
 
 if __name__ == "__main__":
     unittest.main()
