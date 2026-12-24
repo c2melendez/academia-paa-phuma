@@ -462,9 +462,9 @@ test('STEM-10 PAA: unknown base, wrong checkout lineage and incomplete diff keep
 test('STEM-10 PAA: workflow resolver derives the editorial exception from the exact Git diff',()=>{
  const base='a'.repeat(40),head='b'.repeat(40);
  const fakeGit=(changed,otherClean=true,readmeClean=true,lineage=true)=> (command,args)=>{
-  if(args[0]==='rev-parse'&&args[1]==='HEAD')return {status:0,stdout:head+'\\n'};
-  if(args[0]==='rev-parse'&&args[1]==='HEAD^1')return {status:0,stdout:(lineage?base:'c'.repeat(40))+'\\n'};
-  if(args[0]==='diff'&&args.includes('--name-only'))return {status:0,stdout:changed.join('\\0')+'\\0'};
+  if(args[0]==='rev-parse'&&args[1]==='HEAD')return {status:0,stdout:head+'\n'};
+  if(args[0]==='rev-parse'&&args[1]==='HEAD^1')return {status:0,stdout:(lineage?base:'c'.repeat(40))+'\n'};
+  if(args[0]==='diff'&&args.includes('--name-only'))return {status:0,stdout:changed.join('\0')+'\0'};
   if(args[0]==='diff'&&args.includes(':(exclude)README.md'))return {status:otherClean?0:1,stdout:''};
   if(args[0]==='diff'&&args.includes('--ignore-space-at-eol'))return {status:readmeClean?0:1,stdout:''};
   return {status:1,stdout:''};
