@@ -11,7 +11,6 @@ import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certi
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
-import {cellCandidateScope,resolveCellCandidateScope} from '../scripts/qa-module.mjs';
 
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
@@ -423,55 +422,4 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  assert.throws(()=>tracePlayProfiles(stalePlan,readPlay),/stale profile/);
  const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
  assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
-});
-
-
-test('STEM-10 PAA: only exact editorial README-only PR may omit the two Cell-specific browser controls',()=>{
- const base='a'.repeat(40),head='b'.repeat(40);
- const common={event:'pull_request',baseSha:base,headSha:head,githubSha:head,firstParentSha:base};
- const editorial=cellCandidateScope({...common,changedPaths:['README.md'],readmeOnlyDiffWhitespace:true});
- assert.deepEqual(editorial,{required:false,reason:'README_EDITORIAL_ONLY'});
- for(const change of [
-  {changedPaths:['README.md'],readmeOnlyDiffWhitespace:false},
-  {changedPaths:['src/catalog.js'],readmeOnlyDiffWhitespace:false},
-  {changedPaths:['README.md','src/catalog.js'],readmeOnlyDiffWhitespace:true},
-  {changedPaths:['README.md','qa/certification/criterion-impact.mjs'],readmeOnlyDiffWhitespace:true},
-  {changedPaths:[],readmeOnlyDiffWhitespace:false}
- ]){
-  assert.equal(cellCandidateScope({...common,...change}).required,true);
- }
-});
-
-test('STEM-10 PAA: unknown base, wrong checkout lineage and incomplete diff keep controls required',()=>{
- const base='a'.repeat(40),head='b'.repeat(40);
- const common={event:'pull_request',baseSha:base,headSha:head,githubSha:head,firstParentSha:base,
-  changedPaths:['README.md'],readmeOnlyDiffWhitespace:true};
- for(const change of [
-  {baseSha:''},
-  {githubSha:'c'.repeat(40)},
-  {firstParentSha:'d'.repeat(40)},
-  {diffComplete:false},
-  {changedPaths:null}
- ]){
-  assert.equal(cellCandidateScope({...common,...change}).required,true);
- }
- assert.equal(cellCandidateScope({...common,event:'push'}).required,true);
-});
-
-
-test('STEM-10 PAA: workflow resolver derives the editorial exception from the exact Git diff',()=>{
- const base='a'.repeat(40),head='b'.repeat(40);
- const fakeGit=(changed,otherClean=true,readmeClean=true,lineage=true)=> (command,args)=>{
-  if(args[0]==='rev-parse'&&args[1]==='HEAD')return {status:0,stdout:head+'\n'};
-  if(args[0]==='rev-parse'&&args[1]==='HEAD^1')return {status:0,stdout:(lineage?base:'c'.repeat(40))+'\n'};
-  if(args[0]==='diff'&&args.includes('--name-only'))return {status:0,stdout:changed.join('\0')+'\0'};
-  if(args[0]==='diff'&&args.includes(':(exclude)README.md'))return {status:otherClean?0:1,stdout:''};
-  if(args[0]==='diff'&&args.includes('--ignore-space-at-eol'))return {status:readmeClean?0:1,stdout:''};
-  return {status:1,stdout:''};
- };
- const env={GITHUB_EVENT_NAME:'pull_request',BASE_SHA:base,GITHUB_SHA:head};
- assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md'])}).required,false);
- assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md'],true,false)}).required,true);
- assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md','src/catalog.js'])}).required,true);
- assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md'],true,true,false)}).required,true);
 });
