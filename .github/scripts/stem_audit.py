@@ -347,6 +347,109 @@ def audit_stem_receipts():
             f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
         )
     return lines
+
+SOURCE_FINGERPRINT_RE = re.compile(r"SOURCE-FINGERPRINT\s+path=([^\s]+)\s+blob=([0-9a-f]{40})", re.IGNORECASE)
+DEPENDENCY_SNAPSHOT_RE = re.compile(
+    r"DEPENDENCY-SNAPSHOT\s+planner_revision=([0-9.]+)\s+source_bound=(\d+)\s+"
+    r"source_unbound=(\d+)\s+dependency_policy_complete=(true|false)\s+snapshot_paths=(\d+)",
+    re.IGNORECASE,
+)
+
+
+def parse_stem_source_fingerprint_line(line, stem_id):
+    match = SOURCE_FINGERPRINT_RE.search(line)
+    if not match:
+        return None
+    return {"stem_id": stem_id, "path": match.group(1), "expected_blob": match.group(2).lower()}
+
+
+def assess_stem_source_fingerprint(record, actual_blob):
+    actual = (actual_blob or "").lower()
+    return {
+        **record,
+        "actual_blob": actual or None,
+        "status": "VERIFIED_METADATA" if actual == record["expected_blob"] else "REVIEW",
+        "errors": [] if actual == record["expected_blob"] else ["source blob SHA mismatch or unavailable"],
+    }
+
+
+def parse_stem_dependency_snapshot_line(line, stem_id):
+    match = DEPENDENCY_SNAPSHOT_RE.search(line)
+    if not match:
+        return None
+    return {
+        "stem_id": stem_id,
+        "planner_revision": match.group(1),
+        "source_bound": int(match.group(2)),
+        "source_unbound": int(match.group(3)),
+        "dependency_policy_complete": match.group(4).lower() == "true",
+        "snapshot_paths": int(match.group(5)),
+    }
+
+
+def assess_stem_dependency_snapshot(record):
+    complete = record["dependency_policy_complete"] and record["source_unbound"] == 0 and record["source_bound"] > 0
+    return {
+        **record,
+        "status": "VERIFIED_METADATA" if complete else "REVIEW",
+        "errors": [] if complete else ["dependency snapshot incomplete; do not promote current equivalence"],
+    }
+
+
+def audit_stem_source_fingerprints():
+    """Verify source blob fingerprints and fail closed on incomplete planner dependencies."""
+    source_records, dependency_records = [], []
+    for stem_id in STEM_RECEIPT_IDS:
+        path = f"qa/stem/STEM-{stem_id}.md"
+        payload = gh(f"repos/{REPO}/contents/{path}")
+        if payload.get("encoding") != "base64" or not payload.get("content"):
+            raise ValueError(f"No se pudo leer la ficha nativa {path}")
+        import base64
+        markdown = base64.b64decode(payload["content"]).decode("utf-8")
+        for line in markdown.splitlines():
+            source = parse_stem_source_fingerprint_line(line, stem_id)
+            if source:
+                source_records.append(source)
+            dependency = parse_stem_dependency_snapshot_line(line, stem_id)
+            if dependency:
+                dependency_records.append(assess_stem_dependency_snapshot(dependency))
+
+    cache = {}
+    source_results = []
+    for record in source_records:
+        path = record["path"]
+        if path not in cache:
+            try:
+                cache[path] = gh(f"repos/{REPO}/contents/{path}?ref=main").get("sha")
+            except Exception:
+                cache[path] = None
+        source_results.append(assess_stem_source_fingerprint(record, cache[path]))
+
+    verified = sum(r["status"] == "VERIFIED_METADATA" for r in source_results)
+    lines = [
+        "### Huellas de fuente y dependencias del planificador",
+        f"Blobs verificados: **{verified}/{len(source_results)}**. La verificación de huella no concede PASS ni equivalencia de producto.",
+        "",
+        "| STEM | Fuente | Blob esperado | Blob observado | Estado |",
+        "|---|---|---|---|---|",
+    ]
+    for result in source_results:
+        lines.append(
+            f"| STEM-{result['stem_id']} | '{result['path']}' | '{result['expected_blob'][:12]}' | "
+            f"'{(result['actual_blob'] or 'MISSING')[:12]}' | {result['status']} |"
+        )
+    if dependency_records:
+        lines += ["", "| STEM | Planificador | source_bound | source_unbound | Rutas | Estado |",
+                  "|---|---:|---:|---:|---:|---|"]
+        for result in dependency_records:
+            lines.append(
+                f"| STEM-{result['stem_id']} | {result['planner_revision']} | {result['source_bound']} | "
+                f"{result['source_unbound']} | {result['snapshot_paths']} | "
+                f"{result['status']}: {'; '.join(result['errors']) or 'completo'} |"
+            )
+    return lines
+
+
 def main():
     start, end = window()
     s, e = iso(start), iso(end)
@@ -390,6 +493,7 @@ def main():
 
     comments = comments_in_window(start, end)
     receipt_lines = audit_stem_receipts()
+    source_lines = audit_stem_source_fingerprints()
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -430,7 +534,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + source_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
