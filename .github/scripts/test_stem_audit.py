@@ -230,5 +230,19 @@ class StemReceiptParserTests(unittest.TestCase):
         self.assertTrue(any("artifact expired" in x for x in bad["errors"]))
 
 
+
+    def test_checkout_and_artifact_digest_mismatches_are_review(self):
+        record = {"stem_id":"05","label":"baseline","repository":"acme/paa",
+                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
+        run = {"id":101,"status":"completed","conclusion":"success",
+               "head_sha":"b"*40,"event":"push","html_url":"https://example/run"}
+        jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
+                 "conclusion":"success","head_sha":"c"*40}]
+        artifacts = [{"id":303,"name":"stem05","expired":False,"digest":"sha256:"+"d"*64}]
+        result = audit.assess_stem_receipt(record, run, jobs, artifacts)
+        self.assertEqual(result["status"], "REVIEW")
+        self.assertTrue(any("checkout SHA" in x for x in result["errors"]))
+        self.assertTrue(any("SHA-256 differs" in x for x in result["errors"]))
+
 if __name__ == "__main__":
     unittest.main()
