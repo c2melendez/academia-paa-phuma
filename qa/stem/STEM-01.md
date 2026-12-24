@@ -1,9 +1,9 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
 **Vigente · 23 de diciembre de 2026**
-Corte de main `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`.
+Corte de main `d5150e5d91af43b7707f0e65904acdcc1b699282`. Corrección local H-01 en árbol de trabajo, sin commit.
 
-Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/15e3c9f37abf35fe599e4bc3cc02adb9c64edb30/sistema-maestro/stem/v2.2) de ADM y STEM.
+Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
 El ejecutor coincide con el lector revisado. `scripts/phuma-pair-baseline.mjs` consume el índice, el expediente y los lotes. Se comprobaron controles positivos y negativos de precedencia, revisión 7.11 y fuentes.
 
@@ -31,7 +31,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Consumidor y composición de la continuidad | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
 | Planificador de lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
 | Cursor de continuidad | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
-| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `f96f9281e4367f8cbd826d4a12280303180a9c77` |
+| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `879d8ce10896aed947ae8c511aa3638965f4e8a9` (árbol de trabajo) |
 
 ### Conciliación de huella del planificador en el corte citado
 
@@ -63,8 +63,16 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
 
 `stem_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el índice vivo, el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
 
-- Auditor: [commit `bd180a0f118d144e4e5996797691162983363161`](https://github.com/c2melendez/academia-paa-phuma/commit/bd180a0f118d144e4e5996797691162983363161) · blob `f96f9281e4367f8cbd826d4a12280303180a9c77`.
+- Auditor: [commit `bd180a0f118d144e4e5996797691162983363161`](https://github.com/c2melendez/academia-paa-phuma/commit/bd180a0f118d144e4e5996797691162983363161) · blob histórico `f96f9281e4367f8cbd826d4a12280303180a9c77`; blob actual del árbol de trabajo `879d8ce10896aed947ae8c511aa3638965f4e8a9` (sin commit).
 - Pruebas: [commit `d426dadd23a05c9c58c90427c0cf87e920ee6665`](https://github.com/c2melendez/academia-paa-phuma/commit/d426dadd23a05c9c58c90427c0cf87e920ee6665) · blob `c0e0c47dff1563e605e9d55e828b57536ecab58c`.
 - Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
+
+### Hallazgos, recomendaciones y estado (corte local)
+
+- **H-01 · Prueba de regresión STEM-01 con expectativa literal desalineada.** `Stem01AuditScopeTests` exigía la cadena `no concede PASS, REUSE`, pero la nota emitida decía `tampoco concede PASS, REUSE`. La ejecución local falló: 35 pruebas, 1 error. Corregida la redacción del consumidor en `.github/scripts/stem_audit.py` conservando el mismo límite explícito y la frase esperada. Resultado local posterior: **35/35 pruebas OK**. Estado: **CORREGIDA_CANDIDATA** (validación local); ejecución CI pendiente como recibo E1. No cambia el dictamen ni concede PASS/REUSE.
+- **H-02 · Grafo de dependencias incompleto.** El snapshot declara `graph_complete=false`; sin partición A–H demostrada no hay REUSE selectivo. Estado: **ABIERTA**.
+- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **PENDIENTE**.
+- **R-02 — Conservar revalidación amplia y no habilitar REUSE mientras el grafo siga incompleto.** Estado: **PENDIENTE**.
+- **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.

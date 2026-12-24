@@ -210,7 +210,7 @@ STEM_AUDIT_SCOPE_NOTES = {
         "STEM-01: esta auditoría comprueba identidad de run/job/artefacto y compara "
         "las huellas E2 declaradas con el checkout E1 asociado. No reconstruye por sí "
         "sola el grafo transitivo, la autoridad del consumidor ni la causalidad de "
-        "cambios pertinentes/ajenos; tampoco concede PASS, REUSE ni aceptación de producto. "
+        "cambios pertinentes/ajenos; no concede PASS, REUSE ni aceptación de producto. "
         "Consultar la ficha STEM-01 y el registro transversal para el dictamen independiente."
     ),
 }
