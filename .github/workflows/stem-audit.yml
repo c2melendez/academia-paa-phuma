@@ -37,6 +37,7 @@ on:
       - "qa/certification/stem-adm-matrix-2026-12-16.json"
       - "scripts/phuma-pair-baseline.mjs"
       - "tests/stem-adm-mechanisms.test.js"
+      - "tests/adm-current-continuity-cursor.test.js"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
