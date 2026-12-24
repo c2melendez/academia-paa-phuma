@@ -321,7 +321,7 @@ def audit_stem_receipts():
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/07/09", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/02/03/04/05/06/09", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -369,7 +369,7 @@ def audit_stem_receipts():
 
     verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
-        "### Recibos STEM-01/03/04/05/06",
+        "### Recibos STEM-01/02/03/04/05/06/09",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
