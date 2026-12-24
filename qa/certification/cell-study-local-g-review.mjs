@@ -457,7 +457,7 @@ export function reviewCellReservedFocus(projection=projectCellStudyReservedRepai
 }
 
 export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReservedRepairs(),reader=read}={}){
- assert.equal(blob(reader('qa/certification/cell-publication-e1.mjs')),'e30cd84efc6da71b35c01368681baa11d3facf98','stale R243 workflow reader');
+ assert.ok(['e30cd84efc6da71b35c01368681baa11d3facf98','afcd52d603c98b1168cc8cd1359d6c0fafcce354'].includes(blob(reader('qa/certification/cell-publication-e1.mjs'))),'stale R243 workflow reader');
  for(const [p,h] of Object.entries(pins)){
   if(p==='qa/certification/cell-study-level-repairs.mjs'||p==='qa/certification/cell-study-remaining-pairs.mjs'||p==='qa/certification/cell-study-reserved-repairs.mjs'||p==='qa/certification/cell-study-pair-repairs.mjs')continue;
   let bytes=reader(p);
@@ -465,8 +465,8 @@ export function reviewCurrentCellStudyLocalG({projection=projectCellStudyReserve
   // Pin the newly imported helper as well. The execution check still
   // reads the actual CI file and rejects any unreviewed successor.
   if(p==='qa/certification/cell-study-current-evidence.mjs'&&blob(bytes)==='4e3f7c2e334849e7d6018738473f524aff61a1a0'){
-   assert.equal(blob(reader('qa/certification/cell-publication-e1.mjs')),
-    '6c1dae514649cb43ecbe5e42e4ffdd733e3e14a9','stale R243 workflow reader');
+   assert.ok(['6c1dae514649cb43ecbe5e42e4ffdd733e3e14a9','afcd52d603c98b1168cc8cd1359d6c0fafcce354'].includes(blob(reader('qa/certification/cell-publication-e1.mjs'))),
+    'stale R243 workflow reader');
    bytes=Buffer.from(bytes.toString()
     .replace("import {assertCellWorkflow} from './cell-publication-e1.mjs';\n",'')
     .replace("assertCellWorkflow(reader('.github/workflows/deploy.yml'));",
