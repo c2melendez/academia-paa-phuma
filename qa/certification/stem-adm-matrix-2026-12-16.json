@@ -1136,7 +1136,7 @@
   },
   "stem_revalidation_20261223_followup": {
     "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
-    "observed_at_utc": "2026-12-24T00:56:24Z",
+    "observed_at_utc": "2026-12-24T01:04:26Z",
     "policy": "VIGENCIA-STEM-001: conservar STEM-01–08; revalidar selectivamente instrumentos 09–15 que cambiaron desde el cierre anterior; un SHA distinto no es regresión; CI/Pages no concede PASS de producto.",
     "no_pass_transfer": true,
     "no_product_acceptance": true,
@@ -1163,8 +1163,8 @@
       "run_id": 51477593367,
       "run_attempt": 1,
       "head_sha": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "url": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/51477593367",
       "jobs": {
         "validate": {
@@ -1177,7 +1177,11 @@
         },
         "browser_adm": {
           "id": 159081994705,
-          "status": "in_progress"
+          "status": "success",
+          "conclusion": "success",
+          "artifact_id": 17724875417,
+          "artifact_name": "adm-r184-proportions-published-browser-h",
+          "artifact_digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20"
         }
       },
       "artifact": {
@@ -1217,7 +1221,45 @@
         "run_id": 51477593481,
         "conclusion": "success",
         "scope": "main has no candidate branch; no bilateral PASS inferred"
-      }
+      },
+      "browser_artifact": {
+        "id": 17724875417,
+        "name": "adm-r184-proportions-published-browser-h",
+        "digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20",
+        "expired": false,
+        "authority": "PRODUCTION_BUILD_BROWSER_NO_SEMANTIC_PASS",
+        "ids": 150,
+        "paths": 1200,
+        "new_pass": 0
+      },
+      "partial_artifact": {
+        "id": 17724121650,
+        "name": "adm-cell-partial-publication",
+        "digest": "sha256:fbd9da4a8c71405dafac0d182a122574b5a5bca378a1fb864515675f2469da17",
+        "expired": false,
+        "authority": "NATIVE_CELL_PARTIAL_BUILD_OBSERVATION_NO_PASS",
+        "records": 18,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN",
+        "new_pass": 0
+      },
+      "artifacts": [
+        {
+          "id": 17722498738,
+          "name": "m0-verification",
+          "digest": "sha256:267090e74043d0133b12c70e480de63c28ce79a8b0daef989d7f192d0c5a5217"
+        },
+        {
+          "id": 17724875417,
+          "name": "adm-r184-proportions-published-browser-h",
+          "digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20"
+        },
+        {
+          "id": 17724121650,
+          "name": "adm-cell-partial-publication",
+          "digest": "sha256:fbd9da4a8c71405dafac0d182a122574b5a5bca378a1fb864515675f2469da17"
+        }
+      ]
     },
     "pages": {
       "run_id": 51472326645,
@@ -1243,15 +1285,18 @@
       "STEM-09": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "SELECTIVE_REVALIDATION_PASSED",
-        "evidence": "Current deploy.yml validation and browser-adm jobs succeeded; Pages build/deploy succeeded on the same SHA and revision-docente marker verified on attempt 1. Older superseded workflow_run SHA failures are fail-closed behavior, not current regressions.",
+        "evidence": "Current deploy.yml validation and browser-adm jobs both completed successfully on the exact checkout/attempt. Pages was not required for this validation-only delta; the last verified Pages marker is from an older SHA and is not counted as current publication.",
         "current_evidence": {
           "run_id": 51477593367,
           "validate_job": 159081994284,
           "validate": "success",
           "browser_job": 159081994705,
-          "browser_status": "in_progress",
-          "last_complete_run": 51475887106,
-          "overall_conclusion": "current full run pending"
+          "browser_status": "success",
+          "last_complete_run": 51477593367,
+          "overall_conclusion": "success",
+          "pages_required": false,
+          "publication_sha": "be0edb97a70a79c7093a3d86c77b0f08860be817",
+          "pages_marker_status": "NOT_REQUIRED_FOR_CURRENT_DELTA"
         }
       },
       "STEM-10": {
@@ -1305,22 +1350,38 @@
         "evidence": "Current browser-adm job succeeded with the existing isolated browser/session workflow; no comparative wall/runner savings are claimed.",
         "current_evidence": {
           "browser_adm_last_complete": {
-            "run_id": 51475887106,
-            "job_id": 159076306896,
-            "conclusion": "success"
+            "run_id": 51477593367,
+            "job_id": 159081994705,
+            "conclusion": "success",
+            "artifact_id": 17724875417,
+            "artifact_name": "adm-r184-proportions-published-browser-h",
+            "artifact_digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20"
           },
           "current_browser_adm": {
             "run_id": 51477593367,
             "job_id": 159081994705,
-            "status": "in_progress"
+            "status": "success",
+            "conclusion": "success",
+            "artifact_id": 17724875417,
+            "artifact_name": "adm-r184-proportions-published-browser-h",
+            "artifact_digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20",
+            "authority": "PRODUCTION_BUILD_BROWSER_NO_SEMANTIC_PASS",
+            "ids": 150,
+            "paths": 1200,
+            "new_pass": 0
           },
           "play_M4": {
             "run_id": 51475040932,
             "attempt": 2,
             "job_id": 159077537244,
             "conclusion": "success",
-            "artifact_id": 17722659090,
-            "digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3"
+            "artifact_id": 17723585957,
+            "digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3",
+            "artifact_digest": "sha256:46deb7b7f031c677cb9e997b67753c56f15406a7fe2bb039ce13e8338540d504",
+            "artifact_name": "m4-real-browser-privacy-accessibility",
+            "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+            "report_status": "FAIL",
+            "report_issue": "Firefox page.goto NS_BINDING_ABORTED on /blandas; all recorded assertions passed but the full browser report remains FAIL."
           }
         }
       },
@@ -1331,12 +1392,13 @@
         "evidence": "Live selector remains content/scope-based in deploy.yml; cell_scope drives both exclusive-controller/Study tests and their artifact upload. PR 131 merged the historical adm/celula-m2-witness-visible-binding branch. The separate r54-bilateral fixed-SHA pair screen is historical evidence only, not a live trigger.",
         "current_evidence": {
           "selector": "cell_scope is content/scope-based; same decision controls tests and artifact upload; selector logic unchanged by additive UNI profile step.",
-          "deploy_run": 51475887106,
-          "browser_job": 159076306896,
+          "deploy_run": 51477593367,
+          "browser_job": 159081994705,
           "conclusion": "success",
           "partial_artifact": {
-            "id": 17722653802,
-            "digest": "sha256:dfe243895edbab9b3b4bbf153b926e1d7084a91f358bd510d75c70d05d967649",
+            "id": 17724121650,
+            "name": "adm-cell-partial-publication",
+            "digest": "sha256:fbd9da4a8c71405dafac0d182a122574b5a5bca378a1fb864515675f2469da17",
             "authority": "NATIVE_CELL_PARTIAL_BUILD_OBSERVATION_NO_PASS",
             "records": 18,
             "teacher_status": "PENDING",
@@ -1614,6 +1676,52 @@
       }
     },
     "revalidation_outcome": "STEM-09–15 revalidated selectively. STEM-14 consumer and fail-closed tests integrated; profile promotion remains REVIEW. No product PASS, no cross-product transfer, no new Pages publication.",
-    "no_product_pass": true
+    "no_product_pass": true,
+    "auditor": {
+      "scope": "STEM-01/03/04/05 legacy receipt set; not the new STEM-09–15 follow-up"
+    },
+    "receipt_recheck": {
+      "checked_at_utc": "2026-12-24T01:04:26Z",
+      "run_id": 51477593367,
+      "run_attempt": 1,
+      "checkout": "83df30ef4ee04551dc761da4eaad07ee4474bf06",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "jobs": {
+        "validate": {
+          "id": 159081994284,
+          "conclusion": "success",
+          "tests": 522,
+          "passed": 517,
+          "failed": 0,
+          "skipped": 5
+        },
+        "browser_adm": {
+          "id": 159081994705,
+          "conclusion": "success"
+        }
+      },
+      "artifacts": [
+        {
+          "id": 17722498738,
+          "name": "m0-verification",
+          "digest": "sha256:267090e74043d0133b12c70e480de63c28ce79a8b0daef989d7f192d0c5a5217"
+        },
+        {
+          "id": 17724875417,
+          "name": "adm-r184-proportions-published-browser-h",
+          "digest": "sha256:9dd7f3c9f0f4b56c726a93677e726ac8bab181df01b90d6917d59d973e7a8f20"
+        },
+        {
+          "id": 17724121650,
+          "name": "adm-cell-partial-publication",
+          "digest": "sha256:fbd9da4a8c71405dafac0d182a122574b5a5bca378a1fb864515675f2469da17"
+        }
+      ],
+      "product_pass": false,
+      "source_bound": 0,
+      "source_unbound": 8336,
+      "dependency_policy_complete": false
+    }
   }
 }
