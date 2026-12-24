@@ -69,25 +69,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The merge checkout includes both parents. Unknown lineage or an
-          # incomplete diff keeps both isolated controls. Only an editorial
-          # README diff can be excluded, never contracts or executable data.
-          required=true
-          if [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]] &&
-             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]] &&
-             [[ "$(git rev-parse HEAD^1)" == "$BASE_SHA" ]] &&
-             git diff --no-renames --no-ext-diff --name-only -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/cell-scope"; then
-            mapfile -d '' -t paths < "$RUNNER_TEMP/cell-scope"
-            if [[ ${#paths[@]} == 1 && "${paths[0]}" == README.md ]] &&
-               git diff --quiet "$BASE_SHA" HEAD -- . ':(exclude)README.md' &&
-               git diff --quiet --ignore-space-at-eol "$BASE_SHA" HEAD -- README.md; then
-              required=false
-            fi
-          fi
-          echo "required=$required" >> "$GITHUB_OUTPUT"
+        run: node scripts/qa-module.mjs --cell-scope
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
