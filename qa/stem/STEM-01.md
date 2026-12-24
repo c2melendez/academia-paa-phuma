@@ -31,7 +31,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Consumidor y composición de la continuidad | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
 | Planificador de lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
 | Cursor de continuidad | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
-| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `b6132d9dd4517d59cfc66abc81e33c670790553f` |
+| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `f96f9281e4367f8cbd826d4a12280303180a9c77` |
 
 ### Conciliación de huella del planificador en el corte citado
 
@@ -58,5 +58,13 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
 - Dependencia transitiva no registrada o grafo incompleto impide REUSE.
 - Recibo con ID, criterio, revisión, repositorio o checkout ajeno se rechaza.
 - El cursor conserva orden y exclusión de escritor ante cambios de inventario.
+
+### Actualización del auditor a partir de este recibo
+
+`stem_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el índice vivo, el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
+
+- Auditor: [commit `bd180a0f118d144e4e5996797691162983363161`](https://github.com/c2melendez/academia-paa-phuma/commit/bd180a0f118d144e4e5996797691162983363161) · blob `f96f9281e4367f8cbd826d4a12280303180a9c77`.
+- Pruebas: [commit `91a4d5cd87b81f489cf9f4eb5ded70d359caadfe`](https://github.com/c2melendez/academia-paa-phuma/commit/91a4d5cd87b81f489cf9f4eb5ded70d359caadfe) · blob `8fcf5183aabbf7e456a312a7aa29732e6b34e18c`.
+- Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
 
 **Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
