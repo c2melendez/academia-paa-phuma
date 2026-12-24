@@ -239,7 +239,7 @@ const CRITERION_DEPENDENCY_PATHS=[
  'qa/certification/operations-adjudication.mjs','qa/certification/browser-h-receipts.mjs',
  'qa/certification/r128-gh-receipts.mjs','qa/certification/reading-visual-compatibility.mjs',
  'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
- 'qa/certification/verified-checks.json','scripts/phuma-pair-baseline.mjs',
+ 'qa/certification/verified-checks.json','scripts/phuma-pair-baseline.mjs','scripts/qa-module.mjs',
  'tests/operationsR1-oracle.mjs','tests/math-engine.test.js',
  'tests/stem-adm-mechanisms.test.js','.github/workflows/deploy.yml','.github/workflows/stem-audit.yml','.github/workflows/pages-docente.yml','qa/certification/native-admission-segment-current.mjs','package.json'
 ];
