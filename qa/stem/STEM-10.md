@@ -35,6 +35,9 @@ Para que la regla sea verificable sin duplicar un selector paralelo, se extrajo 
 
 **Antecedente de PR con el selector anterior (antes de extraer la función):**
 
+- Recibo E1 histórico del selector de browser: [browser-adm 159177569655](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/job/159177569655) · [adm-cell-repaired-exclusive-browser-h 17736810114](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/artifacts/17736810114) · SHA-256 `4e127276ded134e6a0a9fe8e03ee0a9fe039e45114bded0d972be4016035f800`.
+- Recibo E1 histórico de M0: [validate 159177570159](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/job/159177570159) · [m0-verification 17735918412](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/artifacts/17735918412) · SHA-256 `8c684446933b8e46916671c669423cd87a063f1a2930299a1fee8e712186e36e`.
+
 - [Run PR 51506562105](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105), checkout `2a880e8aaf3b9955d6be66fd2b999fbb2f76a065`, SUCCESS.
 - [Job browser-adm 159177569655](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/job/159177569655) y [artefacto adm-cell-repaired-exclusive-browser-h 17736810114](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/artifacts/17736810114), SHA-256 `4e127276ded134e6a0a9fe8e03ee0a9fe039e45114bded0d972be4016035f800`. El log registró `cell_scope required=true` y ejecutó los controles browser específicos.
 - [Job validate 159177570159](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/job/159177570159) y [artefacto m0-verification 17735918412](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51506562105/artifacts/17735918412), SHA-256 `8c684446933b8e46916671c669423cd87a063f1a2930299a1fee8e712186e36e`. La suite M0 registró 522 tests, 517 pass, 0 fail y 5 skipped.
