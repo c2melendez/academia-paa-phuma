@@ -333,7 +333,7 @@ class Stem09ReceiptScopeTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["stem_id"], "09")
         self.assertEqual(record["run_id"], 51500000009)
-        self.assertEqual(record["job_id"], 15900000009)
+        self.assertEqual(record["job_id"], 159000000009)
         self.assertEqual(record["artifact_id"], 17730000009)
 
     def test_stem_09_source_fingerprint_is_parseable(self):
