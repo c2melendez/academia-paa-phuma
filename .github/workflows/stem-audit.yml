@@ -19,6 +19,15 @@ on:
       - "qa/certification/stem-adm-matrix-2026-12-16.json"
       - "scripts/phuma-pair-baseline.mjs"
       - "tests/stem-adm-mechanisms.test.js"
+      - "qa/certification/continuity-cas.mjs"
+      - "qa/certification/production-batches.mjs"
+      - "qa/certification/cell-family-reconciliation.mjs"
+      - "qa/certification/cell-focus-dossiers.mjs"
+      - "qa/certification/cell-publication-e1.mjs"
+      - "qa/certification/cell-study-current-evidence.mjs"
+      - "qa/certification/cell-current-parity.mjs"
+      - "qa/certification/cell-study-local-g-review.mjs"
+      - "scripts/adm-cell-current-route.mjs"
   push:
     branches: [main]
     paths:
