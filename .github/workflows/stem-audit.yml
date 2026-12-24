@@ -9,7 +9,9 @@ on:
   pull_request:
     paths:
       - ".github/scripts/**"
+      - "qa/stem/**"
       - ".github/workflows/stem-audit.yml"
+      - "qa/stem/**"
       - "qa/certification/criterion-impact.mjs"
       - "qa/certification/incremental-index.mjs"
       - "qa/certification/current-continuity-cursor.mjs"
@@ -75,7 +77,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/stem
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
