@@ -15,3 +15,42 @@ El ejecutor coincide con el lector revisado. `scripts/phuma-pair-baseline.mjs` c
 - [stem05-criterion-impact · ejecución 51437380028, trabajo 158945610669](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/job/158945610669) · [ZIP 17705578438](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/artifacts/17705578438) · SHA-256 `01cdd185025d8ffebba6df9a9ade1b12eb4eb40507bc3a86a764f949ece7c8bb`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+
+## Auditoría independiente STEM-01 · corte 2026-12-23
+
+**Alcance:** autoridad/interoperabilidad de PAA-PHUMA, incluyendo índice, huellas de fuente/dependencias, planificador 7.11 y consumidor nativo. Esta revisión no concede PASS de reactivos, REUSE ni publicación.
+
+### Fuentes y huellas examinadas
+
+| Elemento | Ruta | Git blob SHA observado |
+|---|---|---|
+| Índice incremental | `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| Planificador 7.11 y huellas fuente/dependencias | `qa/certification/criterion-impact.mjs` | `de7beace7a19b63a3bc051e7ce0b4c5356b89e45` |
+| Verificador de procedencia | `qa/certification/check-provenance.mjs` | `701367b23b67bdd238b4742f302c1bf6cfe3b0de` |
+| Consumidor y composición de la continuidad | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| Planificador de lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| Cursor de continuidad | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `b6132d9dd4517d59cfc66abc81e33c670790553f` |
+
+### Resultado
+
+1. El índice incremental valida identidad de estímulo, colisiones, señales estructurales y recibos técnicos. Separa explícitamente observación técnica de adjudicación semántica; el índice devuelve `semanticPromotionAuthorized=false` y `new_pass=0`.
+2. El planificador 7.11 liga cada criterio A–H a fuentes por bytes, ID, criterio, revisión, checkout, ejecución y recibo. Las fuentes faltantes, duplicadas, no autenticadas o con hash cambiado quedan sin vínculo o en REVIEW/STALE.
+3. El snapshot enumera 30 rutas de dependencias conocidas, pero declara literalmente `graph_complete=false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. La partición A–H no está independientemente demostrada; por tanto, el planificador conserva revalidación amplia y no habilita REUSE selectivo.
+4. `phuma-pair-baseline.mjs` consume el índice, el snapshot, el planificador, la continuidad y el cursor. El cursor vuelve a validar orden, inventario, unicidad, carriles y primera ola; no concede autoridad de aceptación.
+5. `production-batches.mjs` separa las tareas por etapa y escritor curricular; la etiqueta de familia solo ordena y no se convierte en evidencia. El cursor comprueba integridad del inventario antes de exponer trabajo.
+
+### Deficiencia del instrumento auditor
+
+`stem_audit.py` comprueba metadatos de run/job/artefacto y las huellas fuente E2 declaradas en las fichas. No reconstruye el índice vivo ni vuelve a calcular el snapshot de 30 dependencias, su cierre transitivo o el consumo por el planificador. Tampoco prueba por sí solo cambio ajeno frente a cambio pertinente. La ampliación debe reutilizar el índice, el snapshot y el cursor nativos; no introducir un segundo ledger ni una autoridad de PASS.
+
+### Pruebas STEM-01 pendientes de recibo E1 específico
+
+- Cambio no relacionado conserva el estado y las huellas vigentes.
+- Cambio de fuente/oráculo/runner pertinente invalida solo criterios afectados.
+- Dependencia transitiva no registrada o grafo incompleto impide REUSE.
+- Recibo con ID, criterio, revisión, repositorio o checkout ajeno se rechaza.
+- El cursor conserva orden y exclusión de escritor ante cambios de inventario.
+
+**Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
