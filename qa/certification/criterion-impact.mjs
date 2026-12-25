@@ -287,3 +287,7 @@ export function planAgainstReviewedIndex(entries,previous,options={}){
  const impact=criterionImpact(entries,previous.criterion_evidence_index,options);
  return {...impact,baseline,status:'COMPARED'};
 }
+
+// STEM-08 scope: productivityReview and policy_sentinel are observation-only.
+// They are intentionally excluded from planner 7.11 binding; no PASS, REUSE or
+// product acceptance. Receipts and bytes remain in qa/stem/STEM-08.md.

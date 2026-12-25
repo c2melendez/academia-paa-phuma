@@ -39,18 +39,18 @@ Corte de main `6a5453a4eb5dff252abe74ff293aa6ddddf665e5` (observación STEM-08 a
 
 - **H-08-01 · Vista y sentinel observados.** `productivityReview` y `policy_sentinel.py` están implementados; la invocación en CI está presente. Estado: **OBSERVADO** (no equivale a PASS).
 - **H-08-02 · No se miden tiempos reales.** La auditoría PAA no ejecuta ventanas reales ni atribuye ahorro. Estado: **LÍMITE VIGENTE**.
-- **H-08-03 · El planificador 7.11 no vincula STEM-08.** `criterion-impact.mjs` no referencia recibos ni bytes STEM-08. Estado: **ABIERTA** (`PLANNER_NO_STEM08_BINDING`).
+- **H-08-03 · Exclusión de alcance del planificador 7.11.** `criterion-impact.mjs` declara STEM-08 fuera del binding del planificador (observación, no PASS/REUSE). Estado: **RESUELTA por exclusión de alcance**.
 - **H-08-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-08. Estado: **REVALIDACIÓN PENDIENTE**.
 
 ### Observación local STEM-08
 
-Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo: `PLANNER_NO_STEM08_BINDING` — criterion-impact 7.11 no vincula la productividad o el sentinel STEM-08. Esto no es PASS ni vigencia del HEAD.
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-08 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
 
 ### Recomendaciones y estado
 
 - **R-08-01 — Mantener la vista como observación, no como PASS.** Estado: **VIGENTE como límite de alcance**.
 - **R-08-02 — No atribuir ahorro sin ventanas comparables.** Estado: **VIGENTE como límite de alcance**.
-- **R-08-03 — Vincular recibos y bytes STEM-08 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-08-03 — Exclusión de alcance declarada en `criterion-impact.mjs`.** Estado: **RESUELTA por exclusión de alcance**.
 - **R-08-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
 - **R-08-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
