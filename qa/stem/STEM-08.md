@@ -1,7 +1,7 @@
 # STEM-08 · Productividad verificable y sentinel de restricciones heredadas · PAA
 
 **Parcial · 25 de diciembre de 2026**
-Corte de main `5d44661` (observación STEM-08 añadida en este corte; CI del corte pendiente de ejecución).
+Corte de main `6a5453a4eb5dff252abe74ff293aa6ddddf665e5` (observación STEM-08 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-08 · corte 2026-12-25 · PAA
 
@@ -31,6 +31,9 @@ Corte de main `5d44661` (observación STEM-08 añadida en este corte; CI del cor
 
 - La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-08 como cierre de producto.
 - No se concede PASS, REUSE ni publicación.
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `6a5453a4eb5dff252abe74ff293aa6ddddf665e5`: `Auditoría STEM horaria` run `51712852998` en éxito (compare `159860868492`, audit `159860929438`), `R54 bilateral visible screen` run `51712852960` en éxito y `Validate and build Academia PAA PHUMA` run `51712853111` en éxito (validate `159860868873`, browser-adm `159860869429`, stem05 `159860869450`, test `159860869858`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
 ### Hallazgos
 
