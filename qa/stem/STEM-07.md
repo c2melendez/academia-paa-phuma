@@ -1,7 +1,7 @@
 # STEM-07 · Consumidor del proveedor de Cell · PAA
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `983578b` (observación STEM-07 añadida en este corte; CI del corte en éxito).
+Corte de main `e8ead66` (observación STEM-07 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-07 · corte 2026-12-24 · PAA
 
@@ -32,7 +32,7 @@ Corte de main `983578b` (observación STEM-07 añadida en este corte; CI del cor
 
 ### Recibos contrastados
 
-- **CI del corte.** Sobre la punta `983578b`: las ejecuciones del corte documental (Auditoría STEM horaria, R54 y Validate) se registran en la ficha STEM-06 para el mismo corte; no conceden PASS ni REUSE.
+- **CI del corte.** Sobre la punta `e8ead66`: `Auditoría STEM horaria` run `51706664953` en éxito (test job `159840597671`, stem05 `159840598018`, auditor `159840671218`), `R54 bilateral visible screen` run `51706664869` en éxito (compare `159840597215`) y `Validate and build Academia PAA PHUMA` run `51706664940` en éxito (validate `159840597900`, browser-adm `159840597660`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 - **Observación local.** `stem_audit.py` ahora emite la Observación local STEM-07 con reglas positivas y negativas. No ejecuta el proveedor Play.
 
 ### Hallazgos
