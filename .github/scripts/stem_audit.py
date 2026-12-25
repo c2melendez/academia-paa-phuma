@@ -1002,7 +1002,6 @@ def observe_paa_stem08(root):
     macro = (root / "qa/certification/macro-coverage.mjs").read_text(encoding="utf-8")
     sentinel = (root / "scripts/policy_sentinel.py").read_text(encoding="utf-8")
     tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
-    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
     stem_audit = ""
     stem_audit_path = root / ".github/workflows/stem-audit.yml"
     if stem_audit_path.is_file():
@@ -1011,12 +1010,8 @@ def observe_paa_stem08(root):
     deploy_path = root / ".github/workflows/deploy.yml"
     if deploy_path.is_file():
         deploy = deploy_path.read_text(encoding="utf-8")
-    try:
-        planner_path = root / "qa/certification/criterion-impact.mjs"
-        planner = planner_path.read_text(encoding="utf-8") if planner_path.is_file() else ""
-        planner_binds = bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I))
-    except (OSError, ValueError, TypeError):
-        planner_binds = False
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    planner_binds = bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I))
     return assess_paa_stem08_observation({
         "productivity_review": ("export function productivityReview" in macro),
         "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
