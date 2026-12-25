@@ -1,0 +1,54 @@
+# STEM-08 · Productividad verificable y sentinel de restricciones heredadas · PAA
+
+**Parcial · 25 de diciembre de 2026**
+Corte de main `5d44661` (observación STEM-08 añadida en este corte; CI del corte pendiente de ejecución).
+
+## Auditoría independiente STEM-08 · corte 2026-12-25 · PAA
+
+**Alcance:** vista de productividad (`productivityReview`), sentinel de restricciones heredadas (`policy_sentinel.py`), invocación en CI y alcance de pruebas nativas. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Productividad.** `qa/certification/macro-coverage.mjs` (blob `e226048d9a2bd30bf28a349025f3ecd0887108b2`) exporta `productivityReview`.
+- **Consumidor.** `scripts/phuma-pair-baseline.mjs` (blob `e84dd5e099dc062bb92fce6be19e1b260686e682`) consume `productivityReview(ledger.productivity_observations)`.
+- **Sentinel.** `scripts/policy_sentinel.py` (blob `337e38d89057225c6be5aa5d5778b805ddb8b02d`) implementa el sentinel STEM-08.
+- **Pruebas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) cubre la productividad STEM-08.
+- **CI.** `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) y `.github/workflows/deploy.yml` (blob `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79`) invocan `phuma-pair-baseline.mjs`.
+- **Alcance.** La vista conserva `PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS`, `new_pass:0` y no cuenta candidatos ni CI verde como PASS.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` (blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`) se usa como planificador; no vincula recibos STEM-08 (hallazgo abierto).
+
+### Trazabilidad, huellas y dependencias
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/macro-coverage.mjs` | `e226048d9a2bd30bf28a349025f3ecd0887108b2` |
+| `scripts/policy_sentinel.py` | `337e38d89057225c6be5aa5d5778b805ddb8b02d` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-08 como cierre de producto.
+- No se concede PASS, REUSE ni publicación.
+
+### Hallazgos
+
+- **H-08-01 · Vista y sentinel observados.** `productivityReview` y `policy_sentinel.py` están implementados; la invocación en CI está presente. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-08-02 · No se miden tiempos reales.** La auditoría PAA no ejecuta ventanas reales ni atribuye ahorro. Estado: **LÍMITE VIGENTE**.
+- **H-08-03 · El planificador 7.11 no vincula STEM-08.** `criterion-impact.mjs` no referencia recibos ni bytes STEM-08. Estado: **ABIERTA** (`PLANNER_NO_STEM08_BINDING`).
+- **H-08-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-08. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-08
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo: `PLANNER_NO_STEM08_BINDING` — criterion-impact 7.11 no vincula la productividad o el sentinel STEM-08. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-08-01 — Mantener la vista como observación, no como PASS.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-02 — No atribuir ahorro sin ventanas comparables.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-03 — Vincular recibos y bytes STEM-08 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-08-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-08-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** vista de productividad y sentinel observados en PAA; la medición real y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.

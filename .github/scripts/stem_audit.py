@@ -204,7 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "09", "10", "11")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -263,6 +263,14 @@ STEM_AUDIT_SCOPE_NOTES = {
         "No ejecuta el proveedor Play, no acredita reutilización cross-repo, no concede "
         "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
         "no descarta estas discrepancias."
+    ),
+    "08": (
+        "STEM-08: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "la vista de productividad, el sentinel de restricciones heredadas, la invocación "
+        "en CI, las pruebas nativas y el vínculo STEM-08 en el planificador 7.11. No mide "
+        "tiempos reales, no atribuye ahorro, no concede PASS, REUSE ni aceptación de "
+        "producto. Verificar metadatos de un recibo histórico no descarta estas "
+        "discrepancias."
     ),
     "11": (
         "STEM-11: contrasta agrupación, índice de identidad, writer lanes, cursor, "
@@ -944,6 +952,102 @@ def format_stem07_observation(obs):
 
 
 
+def assess_paa_stem08_observation(obs):
+    """Diagnostic STEM-08 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-08; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "macro-coverage.mjs no exporta productivityReview"),
+            ("policy_sentinel", "POLICY_SENTINEL_MISSING", "scripts/policy_sentinel.py no contiene el sentinel STEM-08"),
+            ("native_tests", "STEM08_NATIVE_TESTS_MISSING", "tests no cubren la productividad STEM-08"),
+            ("ci_invocation", "STEM08_RUNNER_NOT_IN_CI", "stem-audit.yml o deploy.yml no invocan phuma-pair-baseline.mjs"),
+            ("no_pass_guard", "STEM08_PASS_GUARD_MISSING", "el mecanismo no conserva PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem08") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM08_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la productividad o el sentinel STEM-08",
+            })
+    required = ("productivity_review", "policy_sentinel", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-08",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem08(root):
+    """Read the native PAA productivity review, sentinel, tests, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/macro-coverage.mjs",
+        "scripts/policy_sentinel.py",
+        "tests/stem-adm-mechanisms.test.js",
+        "scripts/phuma-pair-baseline.mjs",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem08_observation({"checkout_incomplete": True})
+    macro = (root / "qa/certification/macro-coverage.mjs").read_text(encoding="utf-8")
+    sentinel = (root / "scripts/policy_sentinel.py").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    stem_audit = ""
+    stem_audit_path = root / ".github/workflows/stem-audit.yml"
+    if stem_audit_path.is_file():
+        stem_audit = stem_audit_path.read_text(encoding="utf-8")
+    deploy = ""
+    deploy_path = root / ".github/workflows/deploy.yml"
+    if deploy_path.is_file():
+        deploy = deploy_path.read_text(encoding="utf-8")
+    try:
+        planner_path = root / "qa/certification/criterion-impact.mjs"
+        planner = planner_path.read_text(encoding="utf-8") if planner_path.is_file() else ""
+        planner_binds = bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I))
+    except (OSError, ValueError, TypeError):
+        planner_binds = False
+    return assess_paa_stem08_observation({
+        "productivity_review": ("export function productivityReview" in macro),
+        "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
+        "native_tests": ("STEM-08" in tests),
+        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
+        "no_pass_guard": ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS" in macro),
+        "planner_binds_stem08": planner_binds,
+    })
+
+
+def format_stem08_observation(obs):
+    lines = [
+        "### Observación local STEM-08",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-08 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def observe_paa_stem11(root):
     root=Path(root)
     paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
@@ -996,7 +1100,7 @@ def audit_stem_receipts():
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/09/10", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -1044,7 +1148,7 @@ def audit_stem_receipts():
 
     verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
-        "### Recibos STEM-01/02/03/04/05/06/09/10/11",
+        "### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
@@ -1137,6 +1241,7 @@ def main():
     stem05_lines = format_stem05_observation(observe_paa_stem05(Path(".")))
     stem06_lines = format_stem06_observation(observe_paa_stem06(Path(".")))
     stem07_lines = format_stem07_observation(observe_paa_stem07(Path(".")))
+    stem08_lines = format_stem08_observation(observe_paa_stem08(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1177,7 +1282,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
