@@ -204,7 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "09", "10", "11")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "09", "10", "11")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -253,6 +253,14 @@ STEM_AUDIT_SCOPE_NOTES = {
         "la lectura compartida, la publicación CAS, la reclamación del escritor, el intento "
         "con momentos M1/M2, el cursor de continuidad y la invocación en CI. No ejecuta "
         "CAS real, no abre lease de producción, no mide concurrencia real y no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
+    ),
+    "07": (
+        "STEM-07: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el consumidor del proveedor de Cell de Play, la observación read-only, la invocación "
+        "en CI, el alcance de enlaces guiados y el vínculo STEM-07 en el planificador 7.11. "
+        "No ejecuta el proveedor Play, no acredita reutilización cross-repo, no concede "
         "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
         "no descarta estas discrepancias."
     ),
@@ -842,6 +850,100 @@ def format_stem06_observation(obs):
     return lines
 
 
+
+def assess_paa_stem07_observation(obs):
+    """Diagnostic STEM-07 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-07; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("cell_current_parity", "CELL_CURRENT_PARITY_MISSING", "cell-current-parity.mjs no exporta observePlayCellProvider"),
+            ("phuma_pair_baseline", "PHUMA_PAIR_BASELINE_MISSING", "phuma-pair-baseline.mjs no consume observePlayCellProvider"),
+            ("native_tests", "STEM07_NATIVE_TESTS_MISSING", "tests no cubren la observación del proveedor Cell de Play"),
+            ("ci_invocation", "STEM07_RUNNER_NOT_IN_CI", "stem-audit.yml o deploy.yml no invocan phuma-pair-baseline.mjs"),
+            ("no_pass_guard", "STEM07_PASS_GUARD_MISSING", "el mecanismo no conserva publication_authorized:false ni CAPABILITY_OBSERVATION_ONLY"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem07") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM07_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07",
+            })
+    required = ("cell_current_parity", "phuma_pair_baseline", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-07",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem07(root):
+    """Read the native PAA consumer of Play's cell provider projection. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/cell-current-parity.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        ".github/workflows/stem-audit.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem07_observation({"checkout_incomplete": True})
+    parity = (root / "qa/certification/cell-current-parity.mjs").read_text(encoding="utf-8")
+    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    deploy = ""
+    deploy_path = root / ".github/workflows/deploy.yml"
+    if deploy_path.is_file():
+        deploy = deploy_path.read_text(encoding="utf-8")
+    try:
+        # criterion-impact planner binding (diagnostic only)
+        planner_path = root / "qa/certification/criterion-impact.mjs"
+        planner = planner_path.read_text(encoding="utf-8") if planner_path.is_file() else ""
+        planner_binds = bool(re.search(r"STEM-07|cell.provider|cell-provider|cellProvider|guided|observePlayCellProvider", planner, re.I))
+    except (OSError, ValueError, TypeError):
+        planner_binds = False
+    return assess_paa_stem07_observation({
+        "cell_current_parity": ("export async function observePlayCellProvider" in parity),
+        "phuma_pair_baseline": ("observePlayCellProvider" in baseline),
+        "native_tests": ("STEM-07" in tests or "observePlayCellProvider" in tests),
+        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
+        "no_pass_guard": ("publication_authorized:false" in parity or "CAPABILITY_OBSERVATION_ONLY" in parity),
+        "planner_binds_stem07": planner_binds,
+    })
+
+
+def format_stem07_observation(obs):
+    lines = [
+        "### Observación local STEM-07",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-07 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+
 def observe_paa_stem11(root):
     root=Path(root)
     paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
@@ -1034,6 +1136,7 @@ def main():
     stem04_lines = format_stem04_observation(observe_paa_stem04(Path(".")))
     stem05_lines = format_stem05_observation(observe_paa_stem05(Path(".")))
     stem06_lines = format_stem06_observation(observe_paa_stem06(Path(".")))
+    stem07_lines = format_stem07_observation(observe_paa_stem07(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1074,7 +1177,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
