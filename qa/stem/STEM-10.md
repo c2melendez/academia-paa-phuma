@@ -100,6 +100,16 @@ Fuera del snapshot, pero relevantes para separar mecanismos: `scripts/wait-exact
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-10 en los archivos presentes (selector Cell, pruebas, invocación en deploy, guarda sin PASS y vínculo del planificador 7.11). Esto no es PASS ni vigencia del HEAD; el grafo A–H sigue incompleto (`graph_complete:false`).
 
+## Recibos E1 del corte STEM-10 (2026-12-26)
+
+- Run Validate and build Academia PAA PHUMA [51904330668](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330668): SUCCESS, intento 1, checkout `843a99295b4cb2fd5972b177f66a1e5a4e0aeb18`. Jobs validate 160474838140 y browser-adm 160474838454, en éxito.
+- Artefacto m0-verification [17895082325](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330668/artifacts/17895082325) · SHA-256 `dfd56d02032cc159ae59b86ca50b513a7e951a28404bdc63b208ddbcd3c44747`, no expirado.
+- Artefacto adm-r88-browser-h [17895720376](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330668/artifacts/17895720376) · SHA-256 `9e31ded797fec08f3fdc7cf3150a531151e83678498c133b61f4bdab01755db7`, no expirado.
+- Run Auditoría STEM horaria [51904330713](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330713): SUCCESS, intento 1. Jobs test 160474838997, stem05 160474839200 y audit 160474901538, en éxito. Artefacto stem05-criterion-impact [17894853206](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330713/artifacts/17894853206) · SHA-256 `646b4dd5ff060c4dab0f6d7ba20bbee9d79988f92499debd14cae84dae3261f6`.
+- Run R54 bilateral visible screen [51904330653](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51904330653): SUCCESS, intento 1. Job compare 160474838031, en éxito.
+
+Estos recibos documentan la ejecución del corte; no conceden PASS ni acreditan selección integral de suites.
+
 ## Instrumentación y continuidad
 
 Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d9dd4517d59cfc66abc81e33c670790553f`; `.github/scripts/test_stem_audit.py` `9420b8e73ebc0fafbd4fa843523750b292b61c2a`. El lector incluye STEM-10 sin añadir IDs ausentes ni transferir el cierre histórico a la extensión actual.
