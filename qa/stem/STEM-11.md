@@ -1,6 +1,6 @@
 # STEM-11 — Lotes y adjudicación individual · ADM PAA-PHUMA
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `64cdb56be8e022581e06eb8b019a6da70ad486ab`  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `d95708ea4a3bf5d5259dbe83fd7450ad12905cf8` (observación previa `64cdb56be8e022581e06eb8b019a6da70ad486ab`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance registrado. **Resultado actual:** implementación estructural observada; vigencia **REVALIDACIÓN PENDIENTE** para el conjunto de evidencia que cambió después del E1 y con `DEPENDENCY_GRAPH_INCOMPLETE` como límite activo.  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni autorización de REUSE selectivo.
 
@@ -55,6 +55,12 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - Estos recibos documentan CI sobre el HEAD vigente; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE PARCIAL: no se acredita el consumo integral de olas, lease vivo ni publicación de producto, y `DEPENDENCY_GRAPH_INCOMPLETE` continúa.
 - La matriz anterior registra pruebas de writer/continuidad y un residual de GPG al reclamar CAS en el entorno local. El test de carrera en repositorio fixture no equivale a un lease de producto activo.
 
+## Recibos E1 del commit de docs (2026-12-26)
+
+- Run Auditoría STEM horaria [51951920652](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51951920652): SUCCESS, intento 1, evento `push`, checkout `d95708ea4a3bf5d5259dbe83fd7450ad12905cf8`. Jobs test 160625513257, stem05 160625513504 y audit 160625598361, en éxito; ejecuta 57 pruebas y publica la observación local STEM-11.
+- Artefacto stem05-criterion-impact [17913731848](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51951920652/artifacts/17913731848) · SHA-256 `99e2b19167fdb0fa7f705f67327feb1cab27ec7d9d2b06e12f84eb211b2c2307`, no expirado.
+- Este recibo documenta CI sobre el commit que publica los recibos en ficha; no concede PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `DEPENDENCY_GRAPH_INCOMPLETE` continúa.
+
 ## 4. Hallazgos
 
 | ID | Hallazgo | Evidencia / límite | Estado |
@@ -106,7 +112,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta batching, indexación, cursor, continuidad, CAS, planificador, tests e invocación en CI (`deploy.yml`/`qa:m0` → `npm test`). Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..10. La señal `DEPENDENCY_GRAPH_INCOMPLETE` conserva la limitación, pero no declara ausente el mecanismo.
 
-**Dictamen STEM-11 PAA:** implementación estructural observada en el alcance de los instrumentos nativos; vigencia E1/E2 **REVALIDACIÓN PENDIENTE PARCIAL**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949314194 y 51949314263). Próxima acción: renovar E1 para el planificador y la suite que cambiaron, sin ampliar el piloto ni habilitar REUSE selectivo.
+**Dictamen STEM-11 PAA:** implementación estructural observada en el alcance de los instrumentos nativos; vigencia E1/E2 **REVALIDACIÓN PENDIENTE PARCIAL**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949314194, 51949314263 y 51951920652 sobre `d95708e`). Próxima acción: renovar E1 para el planificador y la suite que cambiaron, sin ampliar el piloto ni habilitar REUSE selectivo.
 
 ## Observación local STEM-11 (2026-12-26)
 
