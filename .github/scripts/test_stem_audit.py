@@ -665,5 +665,46 @@ class Stem12ObservationTests(unittest.TestCase):
         self.assertIn("BROWSER_PASS_GUARD_MISSING", ids)
 
 
+class Stem13ObservationTests(unittest.TestCase):
+    def test_stem13_observation_and_scope(self):
+        self.assertIn("13", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["13"])[0])
+        obs=audit.assess_stem13_observation({"scope_selector":True,
+             "same_decision_tests_and_receipts":True,"lineage_identity":True,
+             "trusted_publication":True,"artifact_consumer_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "branch_name_gate":False,"dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem13_detects_missing_controls(self):
+        obs=audit.assess_stem13_observation({"scope_selector":False,
+             "same_decision_tests_and_receipts":False,"lineage_identity":False,
+             "trusted_publication":False,"artifact_consumer_binding":False,
+             "native_tests":False,"ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"SCOPE_SELECTOR_MISSING","CELL_SCOPE_DECISION_DRIFT",
+                         "LINEAGE_BINDING_MISSING","TRUSTED_PUBLICATION_GUARD_MISSING",
+                         "ARTIFACT_CONSUMER_BINDING_MISSING","STEM13_NATIVE_TESTS_MISSING",
+                         "STEM13_RUNNER_NOT_IN_CI","STEM13_PASS_GUARD_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem13_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem13("/tmp/stem13-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem13_detects_branch_name_gate(self):
+        obs=audit.assess_stem13_observation({"scope_selector":True,
+             "same_decision_tests_and_receipts":True,"lineage_identity":True,
+             "trusted_publication":True,"artifact_consumer_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "branch_name_gate":True,"branch_gate_files":["legacy.yml"]})
+        self.assertIn("BRANCH_NAME_GATE",{x["id"] for x in obs["findings"]})
+
+
 if __name__ == "__main__":
     unittest.main()

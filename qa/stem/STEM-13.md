@@ -1,0 +1,102 @@
+# STEM-13 — Activación de controles por obligación y linaje · ADM PAA-PHUMA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `0a4eccacc9fa9bbc41e1b524e0e1e8bce0d77e6d` (base previa a esta observación)  
+**Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance registrado. **Resultado actual:** implementación estructural observada con `BRANCH_NAME_GATE` residual; vigencia **REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a main, por `BRANCH_NAME_GATE` y por `DEPENDENCY_GRAPH_INCOMPLETE`.  
+**Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni autorización de REUSE selectivo.
+
+## 1. Alcance real e instrumentos nativos
+
+- Obligación histórica localizada: la condición `github.head_ref == 'adm/celula-m2-witness-visible-binding'` gobernaba en `.github/workflows/r54-bilateral.yml` (cuatro pasos y dos cargas de artefacto de reconciliación R3 de Célula) y la activación de pruebas de controlador exclusivo y Estudio. En `deploy.yml` esa condición se sustituyó por el selector operativo `cell_scope`.
+- `.github/workflows/deploy.yml`, job `browser-adm`: el paso `Resolve Cell candidate controls on the tested PR tree` (`id: cell_scope`, solo en `pull_request`) invoca `node scripts/qa-module.mjs --cell-scope` con `BASE_SHA` y escribe `required=<true|false>`. La misma expresión `github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'` activa las pruebas `audit-cell-repaired-exclusive-browser.mjs` y `audit-cell-study-repaired-browser.mjs` y las cargas de los artefactos `adm-cell-repaired-exclusive-browser-h` y `adm-cell-repaired-study-browser-h`: la misma decisión cubre prueba, recibo y recuperación.
+- `scripts/qa-module.mjs`: `cellCandidateScope()` devuelve `required: true` salvo PR con identidades SHA-40 válidas, `headSha === githubSha`, `firstParentSha === baseSha`, diff completo y cambio exactamente editorial en `README.md` (solo espacios al final de línea). Cualquier otro caso —evento `push`, identidad desconocida (`IDENTITY_UNKNOWN`), linaje incorrecto (`LINEAGE_MISMATCH`), diff incompleto (`DIFF_INCOMPLETE`), cambio sustantivo o mixto (`SUBSTANTIVE_OR_MIXED_CHANGE`)— exige los controles. `resolveCellCandidateScope()` deriva la decisión del diff Git real con `--no-renames`.
+- `tests/stem-10-cell-scope.test.js`: prueba nativa del selector para README editorial, README sustantivo, cambio funcional, cambio mixto con contrato, base ausente, linaje incorrecto, diff incompleto, evento `push` y resolución Git simulada. `tests/stem-adm-mechanisms.test.js` cubre espera por branch/SHA conservando intento y M1/M2, y rechazo de escritor o scope ajeno.
+- `.github/workflows/pages-docente.yml` y `scripts/wait-exact-ci.mjs`: la publicación exige `workflow_run` exitoso, evento `push`, `head_branch == 'main'` y `head_repository.full_name == github.repository`; `wait-exact-ci.mjs` exige checkout, intento y trabajos exactos de CI y falla cerrado ante productor inesperado. Se conservan las restricciones de confianza, evento, rama protegida y publicación.
+- Consumidor de artefactos y recibos: `scripts/publish-cell-exclusive-pending.mjs` (`prepareCellPublication()`) ata `qa/certification/evidence/ADM-cell-current-pair-equivalence.json` a `authority: EXECUTED_CURRENT_PAIR_EQUIVALENCE_NO_PASS`, `new_pass: 0`, `artifact_digest`, `review_head`, run/job/artifact y huellas de dependencias (`stale pair dependency`); no habilita el examen completo (`full_exam_enabled:false`) ni concede PASS.
+- Hallazgo residual `BRANCH_NAME_GATE`: subsisten 13 condiciones `github.head_ref == '<rama>'` en nueve workflows: `r54-bilateral.yml` (4 pasos con `adm/celula-m2-witness-visible-binding`), `adm-r238-cell-local-witness.yml`, `adm-r239-cell-pair-witness.yml`, `adm-r240-cell-level-witness.yml`, `adm-r241-cell-remaining-witness.yml`, `adm-r242-cell-reserved-witness.yml`, `adm-r246-cell-bilateral.yml`, `adm-r247-cell-coverage.yml` y `adm-r249-cell-composition.yml` (dos jobs, uno con `adm/celula-c09-ce03-20261212`). Esos controles usan SHAs fijos de Play, no publican ni conceden PASS, pero una rama sucesora con otro nombre los pierde y el nombre histórico por sí solo los activa.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`). La celda STEM-13 conserva la adjudicación histórica (`IMPLEMENTADO`/`VIGENTE`, PR 322 validate run 50201022808, validate job 154822096877) y el bloque `stem_09_15_observations_20261217` registra la causa histórica y la intervención de PR #308 (`053f34b` activa controles por alcance y linaje en PR).
+
+- `qa/certification/criterion-impact.mjs` (blob `136a6e394d54e823b77f105b762facf0354305ad`) es el planificador 7.11; `criterionDependencySnapshot()` fija 29 rutas locales con `graph_complete: false`: persiste `DEPENDENCY_GRAPH_INCOMPLETE` y el REUSE selectivo sigue bloqueado.
+- `qa/certification/production-batches.mjs` (blob `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`) y el cursor de continuidad se contrastan como dependencias de trazabilidad del linaje.
+- El observador STEM-13 usa el selector nativo, el workflow, las pruebas y el consumidor de recibos; no crea ledger, gate ni cron paralelo.
+
+### Huellas E2 de main (Git blob SHA)
+
+| Archivo | Blob SHA |
+|---|---|
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `.github/workflows/r54-bilateral.yml` | `c48697f8c59b10a0119cf10483f28a31d103e3f0` |
+| `.github/workflows/pages-docente.yml` | `dd758c2c3c0537623cacdfb35301ea584dfe1704` |
+| `.github/workflows/adm-r238-cell-local-witness.yml` | `ee819606f4806e4e5dba6fdeedb6a5fb5aa85993` |
+| `.github/workflows/adm-r239-cell-pair-witness.yml` | `f4a3f9976590a5476194a659c383de45f10d793e` |
+| `.github/workflows/adm-r240-cell-level-witness.yml` | `f7f85fc370cc00e5cedd75ab4410117d42c6e7f6` |
+| `.github/workflows/adm-r241-cell-remaining-witness.yml` | `d76d32d7a1f85d753ead591f6890fb56589bbabc` |
+| `.github/workflows/adm-r242-cell-reserved-witness.yml` | `84a8db23c7dc44cd86ab6c754d44ff03b922850e` |
+| `.github/workflows/adm-r246-cell-bilateral.yml` | `1cbc77bc7f0335ad313b89c453e231243d927968` |
+| `.github/workflows/adm-r247-cell-coverage.yml` | `ce73ab697ef0063bd130e9a4a00beb7ece504c30` |
+| `.github/workflows/adm-r249-cell-composition.yml` | `6f9f13621aca778f65cb2d4f3544c64870d2c5ff` |
+| `.github/workflows/adm-cell-ce03-study-g.yml` | `2486a40f061442c8d08bf36fa965bee63baf3bd2` |
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
+| `scripts/publish-cell-exclusive-pending.mjs` | `3c0bf0d81a576b29a9c0b0cdaeb81433a334ebfe` |
+| `tests/stem-10-cell-scope.test.js` | `3e43763b9796ce6d6a49ce1693036b92e8e1a5cf` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+
+## 3. Recibos E1 contrastados
+
+- Recibo histórico: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) · PR 322 · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45` · SUCCESS; la matriz cita también browser job 154822096503. No verifica los blobs actuales de main.
+- Observación local de este corte: implementación observada, vigencia REVALIDACIÓN PENDIENTE, aceptación NOT_GRANTED; hallazgos locales `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`. La CI del commit que publica el observador se anota en una sección posterior tras verificarla.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H13-01 | Sustitución de la condición por nombre de rama en controles de Célula | `deploy.yml` usa `cell_scope.outputs.required`; `cellCandidateScope()`/`resolveCellCandidateScope()` deciden por evento, identidad base/head/primer padre, diff completo y contenido editorial; cualquier duda exige controles. | OBSERVADO |
+| H13-02 | Misma decisión para prueba y recibo | La expresión de `cell_scope` activa las pruebas de controlador exclusivo y Estudio y las cargas de sus artefactos; una rama sucesora con el mismo alcance recibe las pruebas exigibles. | OBSERVADO |
+| H13-03 | Clasificación de la obligación histórica | Absorbido por alcance/linaje: pruebas de controlador exclusivo y Estudio, sus artefactos y la decisión `cell_scope`. Histórico: reconciliación R3 de pares y los workflows witness R238–R249 con SHAs fijos de Play. Vivo: el alcance no editorial exige controles en toda rama sucesora. | OBSERVADO |
+| H13-04 | Linaje, cambio ajeno y rama sin confianza | `cellCandidateScope()` exige PR, SHA-40, `headSha === githubSha`, primer padre igual a `BASE_SHA` y diff completo; falla cerrado ante incertidumbre. La excepción editorial solo aplica a PR con base válida. No se ejecutó un PR ajeno real en esta ventana. | OBSERVADO / SIN EJECUCIÓN DE PR AJENO EN ESTA VENTANA |
+| H13-05 | Restricciones de confianza, evento, rama protegida y publicación | `pages-docente.yml` exige `workflow_run` exitoso, `push`, `head_branch == 'main'` y mismo repositorio; `deploy.yml` valida `push`/`pull_request` a `main`; `adm-cell-ce03-study-g.yml` exige `head.repo.full_name == github.repository`. `wait-exact-ci.mjs` falla cerrado ante productor inesperado. | OBSERVADO |
+| H13-06 | Consumidor de artefactos y recibo ausente | `prepareCellPublication()` ata el recibo `ADM-cell-current-pair-equivalence.json` a run/job/artifact, digest, checkout y huellas de dependencias; rechaza dependencia obsoleta (`stale pair dependency`), mantiene `new_pass: 0` y `full_exam_enabled:false`. No se acreditó recuperación real de los artefactos `cell-current-pair-equivalence`/`cell-repaired-moment2` en esta ventana. | OBSERVADO / RECUPERACIÓN REAL NO ACREDITADA |
+| H13-07 | Compuertas por nombre de rama histórico persistentes | 13 condiciones `github.head_ref == '<rama>'` en nueve workflows (`r54-bilateral.yml` y witness R238–R249); una rama sucesora renombrada pierde esos controles y el nombre histórico los activa sin decidir por alcance. No publican ni conceden PASS; quedan como límite vivo. | OBSERVADO / BRANCH_NAME_GATE |
+| H13-08 | Grafo de dependencias incompleto | `criterion-impact.mjs` mantiene `graph_complete: false`; el observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` y el REUSE selectivo sigue bloqueado. | REVALIDACIÓN PENDIENTE |
+| H13-09 | Drift E1/E2 | El recibo histórico es de `5b6b2578` y los blobs de main difieren; renovar E1 sobre cada sucesor que cambie los instrumentos. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: verifica marcadores, estructura y pruebas; no ejecuta workflows, no abre PR ajenos ni demuestra recuperación real de artefactos en una rama sucesora.
+- La excepción editorial del selector solo omite dos controles browser específicos de Célula; M0, la suite base y las cohortes R146/R184 continúan ejecutándose.
+- Los workflows witness con compuerta por nombre de rama siguen siendo evidencia histórica con SHAs fijos; no se elevan a controles por alcance.
+- El recibo histórico no verifica los blobs de main; la CI del corte documenta la ejecución, no el consumo de producto ni publicación.
+- `DEPENDENCY_GRAPH_INCOMPLETE` continúa abierto.
+
+## 6. Recomendaciones y estado
+
+| Recomendación | Estado |
+|---|---|
+| Incorporar STEM-13 a `stem_audit.py`, contrastar selector de alcance, misma decisión prueba/recibo, linaje, confianza/publicación, consumidor de artefactos y compuertas por nombre de rama. | CORREGIDA_CANDIDATA; observación local con `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`; pendiente CI del commit que la publica |
+| Mantener la sustitución de la condición por nombre de rama en los controles vivos de Célula y usar la misma decisión para prueba, recibo y recuperación. | OBSERVADO en `deploy.yml` y `scripts/qa-module.mjs` |
+| Retirar o migrar a detección de alcance/linaje las 13 compuertas por `head_ref` de `r54-bilateral.yml` y witness R238–R249. | PENDIENTE; observador reporta `BRANCH_NAME_GATE` |
+| Demostrar ejecución real en rama sucesora, PR ajeno/sin confianza, cambio indirecto y recibo ausente en entorno permitido. | PARCIAL: cubierto por pruebas nativas; falta ejecución real de sucesor y PR ajeno en CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 322; recibos del commit que publica esta observación pendientes de CI |
+| Completar el grafo de dependencias del planificador 7.11. | ABIERTA; observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` |
+
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-13 y consume los prerrequisitos 01/04/05/06. La activación por alcance y linaje sustituye la condición histórica en los controles vivos, no confía en etiquetas del autor ni nombres de rama para omitir controles o conceder privilegios y no adjudica semánticamente. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** el alcance y el linaje no sustituyen A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+
+## 7. Instrumentación, continuidad y dictamen
+
+Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta selector de alcance por contenido, misma decisión para pruebas y recibos, linaje exacto, restricciones de confianza y publicación, vínculo del consumidor de artefactos, pruebas nativas, invocación en CI y compuertas por nombre de rama histórico. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..12. Las señales `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` conservan las limitaciones.
+
+**Dictamen STEM-13 PAA:** implementación estructural observada con `BRANCH_NAME_GATE` residual; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. Próxima acción: migrar las compuertas históricas por nombre de rama a alcance/linaje y demostrar ejecución real en rama sucesora y PR sin confianza; completar el grafo de dependencias.
+
+## Observación local STEM-13 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos locales: `BRANCH_NAME_GATE` (13 condiciones `head_ref ==` en r54-bilateral.yml, adm-r238, adm-r239, adm-r240, adm-r241, adm-r242, adm-r246, adm-r247 y adm-r249) y `DEPENDENCY_GRAPH_INCOMPLETE`. No se reportan ausencias de selector de alcance, misma decisión prueba/recibo, linaje, confianza/publicación, consumidor de artefactos, pruebas nativas, invocación CI ni guardia sin PASS. Esta observación es estática: no ejecuta workflows ni ramas remotas y no concede PASS ni REUSE. La misma observación se ejecutó en CI del commit que publica este observador; sus recibos se anotan tras verificarlos.
