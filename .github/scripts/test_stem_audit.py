@@ -586,9 +586,6 @@ class Stem10ObservationTests(unittest.TestCase):
         self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class Stem11ObservationTests(unittest.TestCase):
     def test_stem11_observation_and_scope(self):
         self.assertIn("11", audit.STEM_RECEIPT_IDS)
@@ -614,6 +611,13 @@ class Stem11ObservationTests(unittest.TestCase):
         self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
         self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
 
+    def test_stem11_detects_missing_ci_invocation(self):
+        obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
+             "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
+             "ci_invocation":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("STEM11_RUNNER_NOT_IN_CI", ids)
+
     def test_receipt_assessor_uses_actual_run_attempt(self):
         record={"run_id":10,"job_id":20,"artifact_id":30}
         run={"id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
@@ -621,3 +625,7 @@ class Stem11ObservationTests(unittest.TestCase):
         artifact={"id":30,"expired":False,"name":"stem11","digest":None}
         self.assertEqual(audit.assess_stem_receipt(record,run,[job],[artifact])["status"],"VERIFIED_METADATA")
         self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -672,6 +672,8 @@ def assess_stem11_observation(obs):
         findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-11 en el checkout"})
     for key,code in required.items():
         if not obs.get(key): findings.append({"id":code,"detail":key})
+    if obs.get("ci_invocation") is False:
+        findings.append({"id":"STEM11_RUNNER_NOT_IN_CI","detail":"deploy.yml/qa:m0 no ejecutan la suite nativa npm test con los tests STEM-11"})
     if obs.get("dependency_graph_complete") is False:
         findings.append({"id":"DEPENDENCY_GRAPH_INCOMPLETE","detail":"snapshot conservador incompleto; REUSE selectivo permanece bloqueado"})
     return {"mechanism":"STEM-11",
@@ -1206,10 +1208,11 @@ def observe_paa_stem11(root):
     paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
            "qa/certification/continuity-cas.mjs","qa/certification/criterion-impact.mjs",
            "qa/certification/current-continuity-cursor.mjs","tests/stem-adm-mechanisms.test.js",
-           "tests/adm-current-continuity-cursor.test.js"]
+           "tests/adm-current-continuity-cursor.test.js",".github/workflows/deploy.yml",
+           "package.json"]
     if any(not (root/p).is_file() for p in paths):
         return assess_stem11_observation({"checkout_incomplete":True})
-    batch,index,cas,planner,cursor,tests_a,tests_b=[(root/p).read_text() for p in paths]
+    batch,index,cas,planner,cursor,tests_a,tests_b,deploy,pkg=[(root/p).read_text() for p in paths]
     return assess_stem11_observation({
         "batching":all(x in batch for x in ("buildBatches","simBatches","writer_lanes","batch_limit")),
         "indexing":all(x in index for x in ("buildIndex","fingerprint","stimulusKey")),
@@ -1219,6 +1222,7 @@ def observe_paa_stem11(root):
         "planner":all(x in planner for x in ("criterionImpact","7.11","graph_complete:false")),
         "tests":all(x in tests_a for x in ("continuity-cas","casClaimWriter","CAS_REJECTED")) and
                 all(x in tests_b for x in ("buildBatches","901","writer_lanes","claimCurrentBatch")),
+        "ci_invocation":("npm run qa:m0" in deploy and '"test": "node --test tests/*.test.js"' in pkg),
         "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
         "dependency_graph_complete":False if "graph_complete:false" in planner else None,
     })
@@ -1341,7 +1345,6 @@ def audit_stem_receipts():
     scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
     if scope_notes:
         lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
-    lines += ["", *format_stem11_observation(observe_paa_stem11(Path(".")))]
     return lines
 
 
@@ -1397,6 +1400,7 @@ def main():
     stem08_lines = format_stem08_observation(observe_paa_stem08(Path(".")))
     stem09_lines = format_stem09_observation(observe_paa_stem09(Path(".")))
     stem10_lines = format_stem10_observation(observe_paa_stem10(Path(".")))
+    stem11_lines = format_stem11_observation(observe_paa_stem11(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1437,7 +1441,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
