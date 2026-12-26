@@ -103,6 +103,11 @@ jobs:
             scripts/phuma-pair-baseline.mjs
             tests/stem-adm-mechanisms.test.js
             tests/adm-current-continuity-cursor.test.js
+            .github/workflows
+            scripts/qa-module.mjs
+            scripts/publish-cell-exclusive-pending.mjs
+            tests/stem-10-cell-scope.test.js
+            package.json
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
