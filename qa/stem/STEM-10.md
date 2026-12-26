@@ -96,6 +96,10 @@ Fuera del snapshot de 29 rutas, pero relevantes para el selector y la compatibil
 
 Fuera del snapshot, pero relevantes para separar mecanismos: `scripts/wait-exact-ci.mjs` `9742d4cef7c0c7babb1fc69b4dfa2d066de5d804`, `tests/wait-exact-ci.test.js` `f09bf214e1fb4769e7b709d80c747492297d17c8` y `.github/workflows/pages-docente.yml` `dd758c2c3c0537623cacdfb35301ea584dfe1704` sustentan STEM-09, no una selección de regresión por diff.
 
+## Observación local STEM-10
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-10 en los archivos presentes (selector Cell, pruebas, invocación en deploy, guarda sin PASS y vínculo del planificador 7.11). Esto no es PASS ni vigencia del HEAD; el grafo A–H sigue incompleto (`graph_complete:false`).
+
 ## Instrumentación y continuidad
 
 Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d9dd4517d59cfc66abc81e33c670790553f`; `.github/scripts/test_stem_audit.py` `9420b8e73ebc0fafbd4fa843523750b292b61c2a`. El lector incluye STEM-10 sin añadir IDs ausentes ni transferir el cierre histórico a la extensión actual.

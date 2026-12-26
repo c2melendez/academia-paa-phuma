@@ -552,6 +552,40 @@ class Stem04AuditTests(unittest.TestCase):
         self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
 
 
+class Stem10ObservationTests(unittest.TestCase):
+    def test_stem10_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_paa_stem10_observation({
+            "cell_scope": True, "native_tests": True, "ci_invocation": True,
+            "no_pass_guard": True, "planner_binds_stem10": True,
+        })
+        self.assertEqual(obs["mechanism"], "STEM-10")
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem10_detects_missing_controls_and_planner_binding(self):
+        obs = audit.assess_paa_stem10_observation({
+            "cell_scope": False, "native_tests": False, "ci_invocation": False,
+            "no_pass_guard": False, "planner_binds_stem10": False,
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "STEM10_SELECTOR_MISSING", "STEM10_NATIVE_TESTS_MISSING",
+            "STEM10_RUNNER_NOT_IN_CI", "STEM10_PASS_GUARD_MISSING",
+            "PLANNER_NO_STEM10_BINDING",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem10_incomplete_checkout_is_unknown_not_clean(self):
+        obs = audit.observe_paa_stem10("/tmp/stem10-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
 if __name__ == "__main__":
     unittest.main()
 
