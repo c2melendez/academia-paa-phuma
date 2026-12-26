@@ -1,0 +1,99 @@
+# STEM-12 — Paralelismo seguro de pruebas y campañas · ADM PAA-PHUMA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `f89185929ad991ccdfff2032520ae13f1a06b871`  
+**Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance registrado. **Resultado actual:** implementación estructural observada; vigencia **REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a main y con `DEPENDENCY_GRAPH_INCOMPLETE` como límite activo.  
+**Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni autorización de REUSE selectivo.
+
+## 1. Alcance real e instrumentos nativos
+
+- `scripts/run-adm-browser-cohorts.mjs`: agregador nativo de tres cohortes con puertos fijos disjuntos (4173 Matemáticas, 4174 Español, 4175 Naturales). `checkIsolation()` falla antes de borrar reportes o lanzar hijos si hay colisión de `lane`, `file`, `script` o `port`, exige el plan exacto y el puerto 4173 para R88. `expectedCohort()` deriva los 50 IDs reales (18+20+12), calcula el hash SHA-256 de cada fuente y rechaza cardinalidad inesperada o ID duplicado. `validateCohortReport()` ata el reporte al checkout y al run, exige `authority: BROWSER_SUBCHECK_NO_SEMANTIC_PASS`, los 8 checks por ID, `semantic_status: REVIEW`, `H_status: BROWSER_SUBCHECK_EXECUTED`, `new_pass: 0` y 400 recorridos totales.
+- `withOutputLock()` serializa invocaciones en el mismo workspace con lock `.adm-r98.lock` (rechaza la segunda invocación con `EEXIST`, libera en `finally` sin borrar reportes ajenos); `checkPort()` falla con `EADDRINUSE` antes de lanzar el hijo. `execute()` solo elimina su reporte transitorio, no los históricos.
+- El agregador usa dos trabajadores (`Promise.all([worker(), worker()])`), registra `errors` por lane, imprime `ADM_R98_LANE`/`ADM_R98_SUMMARY` y `checkResults()` falla si hay errores, si falta una lane o si la cobertura no es 400; ningún fallo o partición faltante queda oculto.
+- `.github/workflows/deploy.yml`, job `browser-adm`: instala Playwright una vez y ejecuta `node scripts/run-adm-browser-cohorts.mjs`; R146 y R184 se ejecutan en paralelo cuando `nproc >= 4` con fallback serial, cada uno con su proyección y reporte; el resto de recorridos (R116/R121, R88/R92/R94, Célula) tienen artefactos disjuntos. `cell_scope` solo condiciona los controles de Célula, no las cohortes base.
+- `tests/adm-browser-cohort-receipts.test.js`: prueba carreras del lock, puerto ocupado, unicidad de plan, cobertura exacta de 400 recorridos/50 IDs, trabajador fallido, partición faltante, ID ajeno/duplicado, hash obsoleto, check ausente, `PASS_SEMANTIC`, `new_pass:1`, autoridad inválida, checkout/run distintos y `run_id` ausente. Se ejecuta en CI mediante `npm test` (`node --test tests/*.test.js`) dentro de `npm run qa:m0` en el job `validate`.
+- Motor de frentes paralelos en Play (`production-batches.mjs`/`runFronts`) es del consumidor Play, no de PAA; aquí el paralelismo observado es el agregador de cohortes y el job `browser-adm`.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`). La celda STEM-12 conserva la adjudicación histórica (`IMPLEMENTADO`/`VIGENTE`, PR 322 validate run 50201022808, validate job 154822096877, browser job 154822096503, `wall_savings: UNKNOWN`); el bloque compatible `stem_09_15_observations_20261217` registra aislamiento de salidas R146/R184/R98 y cohortes de Célula.
+
+- `qa/certification/criterion-impact.mjs` (blob `136a6e394d54e823b77f105b762facf0354305ad`) es el planificador 7.11; `criterionDependencySnapshot()` fija 29 rutas locales con `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. El superset A–H conserva la salvaguarda: REUSE selectivo deshabilitado (`DEPENDENCY_GRAPH_INCOMPLETE`).
+- `criterionImpact()` es consultivo (`new_pass: 0`, `reuse_authorized: false`, `publication_authorized: false`); no elige suites CI ni autoriza omitir gates.
+- `qa/certification/production-batches.mjs` (blob `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`) y el cursor de continuidad no son instrumentos STEM-12; se contrastan como dependencias de trazabilidad.
+
+### Huellas E2 de main (Git blob SHA)
+
+| Archivo | Blob SHA |
+|---|---|
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `scripts/run-adm-browser-cohorts.mjs` | `ae615ca59ac4482269c0a786802d68a26490f541` |
+| `tests/adm-browser-cohort-receipts.test.js` | `8c72cd92526706bfeeb74d9c3c7629a9e0d63e88` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+
+## 3. Recibos E1 contrastados
+
+- Recibo histórico: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) · intento 1 · SUCCESS · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45`; la matriz cita también browser job 154822096503 (PR 322). Los blobs actuales de `deploy.yml` y del agregador no están verificados por ese recibo histórico.
+- Recibo E1 del corte: [Run 51954162267 / job browser-adm 160632588142](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/job/160632588142) / [artefacto adm-r146-published-browser-h 17913769526](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17913769526) · intento **1** · SUCCESS · checkout `f89185929ad991ccdfff2032520ae13f1a06b871` · SHA-256 `75c71629b09c14f80f47f161c75505b4f314dd9fc87ab4a214032b42ef848c26`.
+- Corte 2026-12-26, HEAD `f89185929ad991ccdfff2032520ae13f1a06b871`: [Run Validate and build Academia PAA PHUMA 51954162267 / job browser-adm 160632588142](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/job/160632588142) · [job validate 160632588403](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/job/160632588403) · intento 1 · SUCCESS · rama `main` · evento `push`.
+- [Artefacto m0-verification 17914412864](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17914412864) · SHA-256 `2abd78080a9350b4ad1999156f39aa767110be569c23bf79d5edf36d0e8bd6ed`, no expirado. [Artefacto adm-r88-browser-h 17914128531](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17914128531) · SHA-256 `02e6c87ecf291fe80d8faa5f5d00dcf349f781213d2f7cdc1aedc110d876b189`. [Artefacto adm-r92-browser-h 17913839159](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17913839159) · SHA-256 `c18c9131929708d47bca56fbe33aee133d361680c55f19b57770f009171fd45e`. [Artefacto adm-r94-browser-h 17914706904](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17914706904) · SHA-256 `518b27b5e1332ebea0f99d0356419efe3f566da3e5a5a804a706e072a906f3d3`. [Artefacto adm-r121-browser-h 17914008627](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17914008627) · SHA-256 `be56a1e874c4d8506289b071b10da81f7336705f996fe7347fd70f03e7ac4e2e`. [Artefacto adm-r146-published-browser-h 17913769526](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17913769526) · SHA-256 `75c71629b09c14f80f47f161c75505b4f314dd9fc87ab4a214032b42ef848c26`. [Artefacto adm-r184-proportions-published-browser-h 17914497271](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17914497271) · SHA-256 `c38a51a0d80098ffb892405da1677582fbd6a71215fe2cc191f1f592387c75b6`. [Artefacto adm-cell-partial-publication 17915140388](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162267/artifacts/17915140388) · SHA-256 `7fc39ccee6271365ce363e9b09e7adc2bc49da457f58051635a144c140d26e77`.
+- [Run Auditoría STEM horaria 51954162326 / job test 160632589175](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162326/job/160632589175) · intento 1 · SUCCESS · jobs stem05 `160632588779` y audit `160632654105`; [artefacto stem05-criterion-impact 17913493975](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162326/artifacts/17913493975) · SHA-256 `fdcf24a7c771f3894314895f1c58cdced24b764a2ab5c47fdf01ca70f60a94d9`.
+- [Run R54 bilateral visible screen 51954162307 / job compare 160632588315](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162307/job/160632588315) · intento 1 · SUCCESS · [artefacto r54-bilateral-screen 17914331828](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51954162307/artifacts/17914331828) · SHA-256 `778d807e01103469b46a836e0e28f3f81778d0290f073366a599ef056abd32d6`.
+- [Run Revisión docente - GitHub Pages 51955328972](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51955328972) · SUCCESS · evento `workflow_run` sobre `f891859`.
+- Estos recibos documentan el corte y la CI del commit de docs; no conceden PASS, REUSE ni adjudicación. El commit que publica esta ficha y la observación STEM-12 se anota en una sección posterior tras su CI.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H12-01 | Aislamiento de cohortes por plan exacto | `checkIsolation()` exige unicidad de lane/file/script/port, el plan esperado y el puerto 4173 para R88; falla antes de borrar reportes o lanzar hijos. | OBSERVADO |
+| H12-02 | Lock de salida y puerto exclusivo | `withOutputLock()` rechaza invocaciones concurrentes con `EEXIST` y libera en `finally`; `checkPort()` detecta puerto ocupado (`EADDRINUSE`) antes de lanzar el hijo. | OBSERVADO |
+| H12-03 | Identidad y recibo ligados al checkout/run | `expectedCohort()` usa 50 IDs reales y hash de contenido; `validateCohortReport()` ata checkout, run, autoridad sin PASS, 8 checks por ID y 400 recorridos; las pruebas rechazan ID ajeno/duplicado, hash obsoleto, check ausente y `PASS_SEMANTIC`. | OBSERVADO |
+| H12-04 | Trabajadores acotados y agregador fail-closed | Dos trabajadores con cola compartida; `checkResults()` rechaza errores, lane faltante, duplicado y cobertura distinta de 400. La prueba cubre trabajador fallido y partición faltante. | OBSERVADO |
+| H12-05 | Paralelismo del job browser-adm | R146 y R184 se ejecutan en paralelo si `nproc >= 4` con fallback serial; los artefactos del run del corte son disjuntos por recorrido (adm-r88/r92/r94/r121/r146/r184 y cell-partial-publication). | OBSERVADO |
+| H12-06 | Invocación en CI de la suite nativa | `npm test` (`node --test tests/*.test.js`) se ejecuta dentro de `npm run qa:m0` en el job `validate`; `deploy.yml` ejecuta `node scripts/run-adm-browser-cohorts.mjs` en `browser-adm`. | OBSERVADO |
+| H12-07 | Recuperación de solo particiones compatibles pendientes | Cada invocación del agregador elimina y reejecuta las tres cohortes; no reutiliza recibos compatibles de una ejecución parcial previa. No oculta particiones, pero repite trabajo. | LIMITACIÓN ABIERTA |
+| H12-08 | El job browser-adm ejecuta siempre las cohortes base | Solo los controles de Célula se condicionan por `cell_scope`; R98/R146/R184 y demás recorridos corren en todo push/PR. Cobertura amplia conservada; coste sin medir. | OBSERVADO / LIMITACIÓN |
+| H12-09 | Grafo de dependencias incompleto | `criterion-impact.mjs` declara `graph_complete: false` y superset conservador; el observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` y REUSE selectivo permanece bloqueado. | SALVAGUARDA ACTIVA |
+| H12-10 | Medición de tiempo de pared, runner acumulado, cola e inestabilidad | No hay ventanas comparables medidas; la matriz histórica registra `wall_savings: UNKNOWN`. La observación no mide coste ni tiempo. | NO VERIFICADO / UNKNOWN |
+| H12-11 | Drift E1/E2 | El recibo histórico es de `5b6b2578`; los blobs actuales de `deploy.yml` y del agregador no se verifican con ese recibo. El recibo del corte es sobre `f891859`; renovar E1 en cada sucesor que cambie instrumentos. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: verifica marcadores, estructura y pruebas, no ejecuta navegadores ni el agregador.
+- No se midieron tiempo de pared, runner acumulado, cola ni inestabilidad.
+- La recuperación selectiva de particiones pendientes no está implementada; cada ejecución repite las tres cohortes.
+- El job browser-adm no selecciona cohortes por impacto; conserva cobertura amplia.
+- El grafo de dependencias 7.11 sigue incompleto (`graph_complete: false`) y bloquea REUSE selectivo.
+- El recibo histórico no verifica los blobs de main; la CI del corte documenta la ejecución, no el consumo de producto ni publicación.
+- No se acredita estabilidad mediante repeticiones comparables.
+
+## 6. Recomendaciones y estado
+
+| Recomendación | Estado |
+|---|---|
+| Incorporar STEM-12 a `stem_audit.py`, contrastar aislamiento, lock, trabajadores, agregador, recibo y pruebas nativas. | CORREGIDA_CANDIDATA; observación local sin ausencias; pendiente CI del commit que la publica |
+| Verificar en el auditor la invocación real (`qa:m0` → `npm test` y `run-adm-browser-cohorts.mjs` en deploy). | CORREGIDA_CANDIDATA; observación local y CI del corte conformes (run 51954162326) |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `f891859` (run 51954162267, browser-adm 160632588142, artefactos r88/r92/r94/r121/r146/r184); el commit de esta ficha queda pendiente de anotación |
+| Mantener fallback serial si `nproc < 4` y salvaguarda de grafo incompleto. | VIGENTE COMO LÍMITE; observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` |
+| Añadir recuperación de solo particiones compatibles pendientes sin reutilizar recibos ajenos. | PENDIENTE |
+| Medir tiempo de pared, runner acumulado, cola e inestabilidad en ventanas comparables. | PENDIENTE |
+| Completar la partición de dependencias 7.11 por criterio si se pretende REUSE selectivo. | ABIERTA; fuera de STEM-12 |
+
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-12 y sus prerrequisitos STEM-02/04/06/07. El agregador conserva resultados individuales, no oculta fallos ni particiones faltantes y no adjudica semánticamente. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** las cohortes de navegador no sustituyen A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+
+## 7. Instrumentación, continuidad y dictamen
+
+Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta aislamiento de cohortes, lock de salida, trabajadores acotados, agregador fail-closed, vínculo de recibo, pruebas nativas, invocación en CI y guarda sin PASS. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..11. La señal `DEPENDENCY_GRAPH_INCOMPLETE` conserva la limitación.
+
+**Dictamen STEM-12 PAA:** implementación estructural observada en el alcance de los instrumentos nativos; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. Próxima acción: medir tiempo de pared, runner, cola e inestabilidad en ventanas comparables y añadir recuperación selectiva de particiones compatibles pendientes, sin habilitar REUSE selectivo.
+
+## Observación local STEM-12 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `DEPENDENCY_GRAPH_INCOMPLETE` (snapshot conservador incompleto; REUSE selectivo permanece bloqueado). No se reportan ausencias de aislamiento de cohortes, lock de salida, trabajadores acotados, agregador fail-closed, vínculo de recibo, pruebas nativas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51954162326, job audit 160632654105, éxito).

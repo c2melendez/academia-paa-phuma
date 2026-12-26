@@ -627,5 +627,43 @@ class Stem11ObservationTests(unittest.TestCase):
         self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
 
 
+class Stem12ObservationTests(unittest.TestCase):
+    def test_stem12_observation_and_scope(self):
+        self.assertIn("12", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["12"])[0])
+        obs=audit.assess_stem12_observation({"cohort_isolation":True,"output_lock":True,
+             "bounded_workers":True,"fail_closed_aggregation":True,"receipt_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem12_detects_missing_controls(self):
+        obs=audit.assess_stem12_observation({"cohort_isolation":False,"output_lock":False,
+             "bounded_workers":True,"fail_closed_aggregation":False,"receipt_binding":False,
+             "native_tests":False,"ci_invocation":True,"no_pass_guard":True})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"COHORT_ISOLATION_MISSING","OUTPUT_LOCK_MISSING",
+                         "FAIL_CLOSED_AGGREGATOR_MISSING","RECEIPT_BINDING_MISSING",
+                         "STEM12_NATIVE_TESTS_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem12_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem12("/tmp/stem12-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem12_detects_missing_ci_invocation_and_pass_guard(self):
+        obs=audit.assess_stem12_observation({"cohort_isolation":True,"output_lock":True,
+             "bounded_workers":True,"fail_closed_aggregation":True,"receipt_binding":True,
+             "native_tests":True,"ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("STEM12_RUNNER_NOT_IN_CI", ids)
+        self.assertIn("BROWSER_PASS_GUARD_MISSING", ids)
+
+
 if __name__ == "__main__":
     unittest.main()
