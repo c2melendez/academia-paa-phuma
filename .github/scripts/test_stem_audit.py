@@ -733,5 +733,38 @@ class Stem14ObservationTests(unittest.TestCase):
         self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
         self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
 
+class Stem15ObservationTests(unittest.TestCase):
+    def test_stem15_observation_and_scope(self):
+        self.assertIn("15", audit.STEM_RECEIPT_IDS)
+        obs=audit.assess_stem15_observation({"pace_measurement":True,"sac_signals":True,
+             "productivity_view":True,"native_tests":True,
+             "ci_invocation":True,"no_pass_guard":True})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertEqual(obs["findings"],[])
+
+    def test_stem15_detects_missing_controls(self):
+        obs=audit.assess_stem15_observation({"pace_measurement":False,"sac_signals":False,
+             "productivity_view":False,"native_tests":False,
+             "ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"PACE_MEASUREMENT_MISSING","SAC_SIGNALS_MISSING",
+                         "PRODUCTIVITY_VIEW_MISSING","STEM15_NATIVE_TESTS_MISSING",
+                         "STEM15_RUNNER_NOT_IN_CI","STEM15_PASS_GUARD_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem15("/tmp/stem15-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem15_no_pass_guard_inspects_real_content(self):
+        obs=audit.assess_stem15_observation({"pace_measurement":True,"sac_signals":True,
+             "productivity_view":True,"native_tests":True,
+             "ci_invocation":True,"no_pass_guard":False})
+        self.assertIn("STEM15_PASS_GUARD_MISSING",{x["id"] for x in obs["findings"]})
+
 if __name__ == "__main__":
     unittest.main()

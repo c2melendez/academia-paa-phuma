@@ -1464,13 +1464,15 @@ def observe_paa_stem15(root):
     tests=tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
     policy=policy_path.read_text(encoding="utf-8") if policy_path.is_file() else ""
     perf=perf_path.read_text(encoding="utf-8") if perf_path.is_file() else ""
+    stem_audit_path=root/".github/workflows/stem-audit.yml"
+    stem_audit=stem_audit_path.read_text(encoding="utf-8") if stem_audit_path.is_file() else ""
     return assess_stem15_observation({
-        "pace_measurement":("performance" in perf.lower() or "pace" in policy.lower() or "pace" in deploy.lower()),
-        "sac_signals":("SAC" in deploy or "sac" in deploy.lower() or "SAC" in tests),
-        "productivity_view":("productivity" in policy.lower() or "productivity" in deploy.lower()),
+        "pace_measurement":("perf_hooks" in perf and "performance.now" in perf),
+        "sac_signals":bool(__import__("re").search(r"SAC", policy) or __import__("re").search(r"SAC", deploy)),
+        "productivity_view":("productivity" in policy.lower() and "view" in policy.lower()),
         "native_tests":("STEM-15" in tests or "stem15" in tests.lower()),
-        "ci_invocation":("stem-audit" in (root/".github/workflows/stem-audit.yml").read_text(encoding="utf-8") if (root/".github/workflows/stem-audit.yml").is_file() else False),
-        "no_pass_guard":True,
+        "ci_invocation":("stem_audit.py" in stem_audit),
+        "no_pass_guard":("never grants PASS" in policy),
     })
 
 def format_stem15_observation(obs):
