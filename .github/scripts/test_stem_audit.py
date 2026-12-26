@@ -706,5 +706,32 @@ class Stem13ObservationTests(unittest.TestCase):
         self.assertIn("BRANCH_NAME_GATE",{x["id"] for x in obs["findings"]})
 
 
+class Stem14ObservationTests(unittest.TestCase):
+    def test_stem14_observation_and_scope(self):
+        self.assertIn("14", audit.STEM_RECEIPT_IDS)
+        obs=audit.assess_stem14_observation({"profile_contract":True,"uni_review":True,
+             "validated_profile_consumption":True,"native_tests":True,
+             "trusted_publication":True,"ci_invocation":True,"branch_name_gate":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertEqual(obs["findings"],[])
+
+    def test_stem14_detects_missing_controls(self):
+        obs=audit.assess_stem14_observation({"profile_contract":False,"uni_review":False,
+             "validated_profile_consumption":False,"native_tests":False,
+             "trusted_publication":False,"ci_invocation":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"PROFILE_CONTRACT_MISSING","UNI_REVIEW_MISSING",
+                         "VALIDATED_PROFILE_CONSUMPTION_MISSING","STEM14_NATIVE_TESTS_MISSING",
+                         "TRUSTED_PUBLICATION_GUARD_MISSING","STEM14_RUNNER_NOT_IN_CI"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem14_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem14("/tmp/stem14-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
 if __name__ == "__main__":
     unittest.main()

@@ -204,7 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -1365,6 +1365,66 @@ def format_stem13_observation(obs):
     lines += ["Límite: no ejecuta workflows ni verifica ramas remotas; el grafo incompleto conserva fallback amplio; E1/E2 se cotejan por separado."]
     return lines
 
+def assess_stem14_observation(obs):
+    required = {
+        "profile_contract": "PROFILE_CONTRACT_MISSING",
+        "uni_review": "UNI_REVIEW_MISSING",
+        "validated_profile_consumption": "VALIDATED_PROFILE_CONSUMPTION_MISSING",
+        "native_tests": "STEM14_NATIVE_TESTS_MISSING",
+        "trusted_publication": "TRUSTED_PUBLICATION_GUARD_MISSING",
+        "ci_invocation": "STEM14_RUNNER_NOT_IN_CI",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-14 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    if obs.get("branch_name_gate"):
+        findings.append({"id":"BRANCH_NAME_GATE","detail":"compuertas por nombre de rama histórico: " + ", ".join(obs.get("branch_gate_files") or ["no listadas"])})
+    return {"mechanism":"STEM-14",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+def observe_paa_stem14(root):
+    root=Path(root)
+    paths=["scripts/qa-module.mjs",
+           "scripts/publish-cell-exclusive-pending.mjs",
+           ".github/workflows/deploy.yml",
+           ".github/workflows/pages-docente.yml",
+           "tests/stem-adm-mechanisms.test.js",
+           ".github/workflows/stem-audit.yml"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem14_observation({"checkout_incomplete":True})
+    qa_module=(root/paths[0]).read_text(encoding="utf-8")
+    publisher=(root/paths[1]).read_text(encoding="utf-8")
+    deploy=(root/paths[2]).read_text(encoding="utf-8")
+    pages=(root/paths[3]).read_text(encoding="utf-8")
+    tests=(root/paths[4]).read_text(encoding="utf-8")
+    audit=(root/paths[5]).read_text(encoding="utf-8")
+    workflows=root/".github/workflows"
+    branch_gate_files=sorted(p.name for p in workflows.glob("*.yml")
+                             if "head_ref ==" in p.read_text(encoding="utf-8"))
+    return assess_stem14_observation({
+        "profile_contract":all(x in qa_module for x in ("cellCandidateScope","resolveCellCandidateScope")),
+        "uni_review":("uni_review" in publisher or "REPASO-UNI" in publisher or "uni_review" in deploy),
+        "validated_profile_consumption":("cell_scope" in deploy and "publish-cell-exclusive-pending.mjs" in deploy),
+        "native_tests":("cellCandidateScope" in tests or "resolveCellCandidateScope" in tests),
+        "trusted_publication":all(x in pages for x in ("workflow_run","conclusion == 'success'","event == 'push'","head_branch == 'main'","head_repository.full_name == github.repository")),
+        "ci_invocation":("stem-audit" in audit or "test_stem_audit" in audit),
+        "branch_name_gate":bool(branch_gate_files),
+        "branch_gate_files":branch_gate_files,
+    })
+
+def format_stem14_observation(obs):
+    lines=["### Observación local STEM-14",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "El perfil validado y su consumo en PAA no conceden promoción pedagógica ni aceptación."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta el validador real ni verifica rutas remotas; E1/E2 se cotejan por separado."]
+    return lines
+
 
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
@@ -1386,7 +1446,7 @@ def audit_stem_receipts():
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13/14", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -1532,6 +1592,7 @@ def main():
     stem11_lines = format_stem11_observation(observe_paa_stem11(Path(".")))
     stem12_lines = format_stem12_observation(observe_paa_stem12(Path(".")))
     stem13_lines = format_stem13_observation(observe_paa_stem13(Path(".")))
+    stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1572,7 +1633,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines + [""] + stem14_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
