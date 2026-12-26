@@ -73,3 +73,15 @@ Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkou
 - **R-05-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** evidencia incremental observada en PAA-PHUMA con índice por ID y hash y consumidor del baseline; el vínculo 7.11, el grafo completo y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-05
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `b9516f3868083a624e95479bf245e1f1aebf7a0b3e1233e0eb2e42318e835530`
+- Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

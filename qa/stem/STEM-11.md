@@ -117,3 +117,16 @@ Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_
 ## Observación local STEM-11 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `DEPENDENCY_GRAPH_INCOMPLETE` (snapshot conservador incompleto; REUSE selectivo permanece bloqueado). No se reportan ausencias de batching, índice, cursor/continuidad M1/M2, CAS, planificador 7.11, pruebas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta lotes, no verifica un lease vivo y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51949314263, job audit 160617496105, éxito).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-11
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `58b98adf6495502dd1638ac559b8a469e50189cd63312407eb202394c44a91c5`
+- Acción del informe · Agrupar preparación y conservar decisión individual por ID
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

@@ -64,3 +64,16 @@ Ahora `stem_audit.py` emite una **Observación local STEM-03** cuando el checkou
 - **R-03-06 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** índice de identidad de estímulos implementado y probado; sin observador de solapamiento y sin vínculo en el planificador 7.11. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-03
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `51c77937647ad6a0035cfba134e8e7f89c7fb125a99ac5eff3f68bfe7a58c747`
+- Acción del informe · Adjudicar señales semánticas y capacidad inédita
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

@@ -134,3 +134,16 @@ Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_
 ## Observación local STEM-12 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `DEPENDENCY_GRAPH_INCOMPLETE` (snapshot conservador incompleto; REUSE selectivo permanece bloqueado). No se reportan ausencias de aislamiento de cohortes, lock de salida, trabajadores acotados, agregador fail-closed, vínculo de recibo, pruebas nativas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51959914965, job audit 160650676232, éxito).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-12
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `2343317fb158d80f16ff94bd39f3d451f5b6d6dec7c863ebbcce23ca8d735a9b`
+- Acción del informe · Aislar cohorts y salidas sin ocultar fallos
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

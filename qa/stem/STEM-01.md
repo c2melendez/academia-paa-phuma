@@ -87,3 +87,16 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
 - **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-01
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `77868ab954179ae1faa46fad52849f74b886c60a42dc579d52bdca4aca230bdf`
+- Acción del informe · Reconciliar referencias locales con revisión coordinadora vigente; Verificar revisión integrada y límites de licencia
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

@@ -118,3 +118,16 @@ Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d
 
 **Dictamen:** IMPLEMENTADO — VIGENTE solo para el alcance histórico exacto ya probado; **REVALIDACIÓN PENDIENTE** para la selección actual por impacto. El cambio de `.github/workflows/deploy.yml` altera una de las 29 huellas compartidas y debe invalidar conservadoramente el snapshot A–H; no se transfiere el cierre histórico de STEM-05 a la nueva huella. El helper y su prueba se registran aparte, sin modificar el planificador ni el test nativo de STEM-05. El snapshot no constituye un grafo A–H completo ni habilita omitir suites. El helper de `cell_scope` reduce únicamente dos controles browser específicos bajo una excepción editorial estricta; la suite M0 y las demás pruebas permanecen obligatorias.  
 **Siguiente acción:** confirmar un PR posterior a la refactorización donde el workflow ejecute `--cell-scope` en su rama positiva y, en una prueba controlada de README editorial, la rama de excepción; completar y revisar la partición de dependencias A–H antes de cualquier selección más estrecha.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-10
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `a91a4e082cf1b032561c11db2ce9951d4e270b344a70ea5e9ebaf0af405e242c`
+- Acción del informe · Seleccionar regresión mínima con fallback amplio ante grafo incompleto
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
