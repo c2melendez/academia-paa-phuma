@@ -1,7 +1,7 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
-**Vigente · 23 de diciembre de 2026**
-Corte de main `014cdc278731c5d5c1dd3db385d8e0072037c31a` (punta empujada con recibos E1; CI en éxito).
+**Vigente · 26 de diciembre de 2026**
+Corte de main `e9442a6eae1447f3a8277ad002da7669b2b0359e` (checkout confirmado; sin push nuevo de esta auditoría) (punta empujada con recibos E1; CI en éxito).
 
 Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
@@ -87,6 +87,54 @@ La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5
 - **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
+
+## Auditoría independiente STEM-01 · corte 2026-12-26
+
+**Alcance:** autoridad, contrato e interoperabilidad del consumidor PAA. Contraste de la copia adjunta del Prompt Maestro con el canónico de Academia_Play/main, verificación de rutas obligatorias, STEM_RECEIPT_IDS, pruebas del auditor y estado de checkout. No concede PASS de reactivos, REUSE ni publicación.
+
+### Contraste de versión del Prompt Maestro (mandato)
+
+| Fuente | Edición declarada | Tamaño |
+|---|---|---|
+| Copia adjunta (mandato) | Edición operativa del 23 de diciembre de 2026 | 63 852 bytes |
+| c2melendez/Academia_Play, main, `sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md` | Edición integrada del 17 de diciembre de 2026 | 58 199 bytes |
+
+Discrepancia de versión registrada: la copia adjunta es posterior a la canónica del repositorio. Impacto: los perfiles normativos y obligaciones se recuperan del commit fijado de Academia_Play/main; la copia adjunta se contrasta como entrada externa y no sustituye el canónico. Estado: REVIEW localizado.
+
+### Verificación de rutas obligatorias (mandato)
+
+| Ruta | Estado en main (academia-paa-phuma) | Blob SHA observado |
+|---|---|---|
+| `.github/scripts/stem_audit.py` | Existe | `a911a336701edfa0770352bf93e9920270d71902` |
+| `qa/certification/current-continuity-cursor.mjs` | Existe | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+
+No fue necesario localizar sucesor: todas las rutas obligatorias existen en main.
+
+### STEM_RECEIPT_IDS y lector de recibos
+
+`stem_audit.py` declara `STEM_RECEIPT_IDS = ("01".."15")`. La función de auditoría lee cada ficha nativa, analiza líneas de recibo y de huella fuente, valida identidad de run/job/artefacto contra GitHub y rechaza recibos incompletos o incompatibles. Distinción observación estática vs recibo autenticado conservada.
+
+### Pruebas
+
+- `.github/scripts/test_stem_audit.py`: 72 pruebas aprobadas, 15 subtests.
+- `.github/scripts/test_implementation_audit.py` (Play): 73 pruebas aprobadas, 15 subtests.
+
+### Checkout y versiones
+
+- academia-paa-phuma: rama `main`, HEAD `e9442a6eae1447f3a8277ad002da7669b2b0359e` (igual a origin/main).
+- desafio-gramatical: rama `main`, HEAD `e08e48581f34167d642c6e7cd1ad142bc24bf5df` (igual a origin/main).
+- Academia_Play: canónico en `origin/main` (`sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md`).
+
+### Hallazgos, recomendaciones y estado (corte 2026-12-26)
+
+- **H-03 · Discrepancia de versión del Prompt Maestro.** La copia adjunta (23-dic-2026, 63 852 bytes) difiere del canónico (17-dic-2026, 58 199 bytes). Estado: REVIEW localizado; impacto documentado.
+- **H-02 · Grafo de dependencias incompleto (vigente).** El snapshot declara `graph_complete=false`. Estado: ABIERTA.
+- **R-04 — Conservar revalidación amplia mientras falte el grafo transitivo.** Estado: PENDIENTE.
+- **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: VIGENTE como límite de alcance.
+
+**Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: REVIEW localizado / revalidación selectiva no autorizada. No se revoca ningún cierre histórico de producto. No se concede PASS ni REUSE por esta auditoría.
+
+Sincronización del consolidado HTML (`qa/stem/Auditoria-STEM-UNI-ADM-SCI.html`) pendiente de ejecución de `stem_sync.py` con las cinco fuentes; se conserva el enlace al recibo hasta verificar la proyección.
 
 <!-- stem-sync:v1 -->
 ## Sincronización documental · AA-01
