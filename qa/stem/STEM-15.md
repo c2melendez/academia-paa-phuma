@@ -1,0 +1,37 @@
+# STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM PAA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación:** `a5fa762f5cfe53e5ea03bcbbdfce3dc7b6097859` (referencia de corte 26-dic)  
+**Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-15. **Resultado de esta auditoría:** implementación estructural parcial observada en PAA; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
+
+## 1. Alcance real e instrumentos nativos
+
+- `.github/scripts/stem_audit.py`: observación local STEM-15 con pruebas positivas y negativas; no autentica recibos E1 ni concede PASS/REUSE.
+- `.github/workflows/deploy.yml`: ejecuta `qa:m0` → `npm test`; no mide SAC ni tiempos de pared.
+- `tests/stem-adm-mechanisms.test.js`: pruebas de mecanismos ADM; sin cobertura STEM-15 específica.
+- No existe `pace.py` en PAA; las señales SAC residen en el coordinador UNI.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El planificador 7.11 y las huellas E2 se contrastan por separado; esta ficha no concede PASS ni REUSE. STEM-15 consume 03/05/06/08. La medición de rendimiento y la aplicación efectiva de SAC no están acreditadas en PAA: no existe `pace.py` ni señales SAC comparables por cohorte en este repositorio.
+
+## 3. Recibos E1 contrastados
+
+- CI del corte 26-dic sobre `a5fa762`: Validate (run `51905862265`) SUCCESS, intento 1; Auditoría STEM horaria (run `51905862282`) SUCCESS, intento 1; R54 (run `51905862227`) SUCCESS; Pages (run `51905862265` workflow_run) SUCCESS. Estos recibos documentan CI del corte; no conceden PASS, REUSE ni adjudicación.
+- No hay recibo E1 específico de STEM-15 en PAA. La vigencia E1 sigue REVALIDACIÓN PENDIENTE.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H15-01 | No existe medición de rendimiento SAC en PAA | No hay `pace.py` ni instrumento equivalente; `deploy.yml` solo ejecuta `npm test`. | REVALIDACIÓN PENDIENTE |
+| H15-02 | El auditor emite Observación local STEM-15 con discrepancias detectadas (PACE_MEASUREMENT_MISSING, SAC_SIGNALS_MISSING, PRODUCTIVITY_VIEW_MISSING) | `stem_audit.py` observa archivos presentes y reporta hallazgos. | OBSERVADO |
+| H15-03 | La aplicación efectiva de SAC requiere el coordinador UNI; PAA solo consume evidencia | `pace.py` reside en `Academia_Play`. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: no mide tiempos reales, no verifica SAC efectivo ni compara ventanas.
+- No se demostró en esta ventana una medición de rendimiento con denominador válido en PAA.
+
+## Observación local STEM-15 (2026-12-26)
+
+Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos: PACE_MEASUREMENT_MISSING, SAC_SIGNALS_MISSING, PRODUCTIVITY_VIEW_MISSING. Esta observación es estática y no concede PASS ni REUSE.
