@@ -76,3 +76,16 @@ El lector existente solo une run y artefacto en la misma línea, y solo lee la h
 ## Próxima acción
 
 No producir reactivos ni completar el grafo por atajo. Si hace falta REUSE selectivo, partir las dependencias en el planificador existente y demostrarlo. Mientras tanto, recuperar la suite histórica solo como evidencia del checkout en que corrió.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-02
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `3f195cf7b25e84fc44212ddb39c1182587949ba67510f0822e440fd7851fae8a`
+- Acción del informe · Verificar recibos por ID, negativos y puntuación separada; comprobar publicación vigente de GitHub Pages y autoridad local; conservar Render solo como evidencia histórica
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

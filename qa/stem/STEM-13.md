@@ -138,3 +138,16 @@ Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_
 ## Observación local STEM-13 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos locales: `BRANCH_NAME_GATE` (13 condiciones `head_ref ==` en r54-bilateral.yml, adm-r238, adm-r239, adm-r240, adm-r241, adm-r242, adm-r246, adm-r247 y adm-r249) y `DEPENDENCY_GRAPH_INCOMPLETE`. No se reportan ausencias de selector de alcance, misma decisión prueba/recibo, linaje, confianza/publicación, consumidor de artefactos, pruebas nativas, invocación CI ni guardia sin PASS. Esta observación es estática: no ejecuta workflows ni ramas remotas y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51975523057, job audit 160699994013, éxito, 65 pruebas).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-13
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `22f5175fec3cb5f5352e89ad9209c3dbb7b720199ae8643f7413a34cea0c58ff`
+- Acción del informe · Conservar controles por alcance y linaje de rama
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

@@ -35,3 +35,16 @@ El planificador 7.11 y las huellas E2 se contrastan por separado; esta ficha no 
 ## Observación local STEM-15 (2026-12-26)
 
 Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos: PACE_MEASUREMENT_MISSING, SAC_SIGNALS_MISSING, PRODUCTIVITY_VIEW_MISSING. Esta observación es estática y no concede PASS ni REUSE.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-15
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `d1a3b6411fbebefdbb6a5745ba8740089f907caffe78c2c41d95696d7eb2084b`
+- Acción del informe · Medir cobertura macro y aplicar SAC
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
