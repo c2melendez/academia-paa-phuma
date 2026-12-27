@@ -310,11 +310,33 @@ STEM_SOURCE_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`?([0-9a-f]{40})`?\s*\|", r
 
 def parse_stem_source_line(line, stem_id):
     """Parse one native E2 source row (repository path + Git blob SHA)."""
-    match = STEM_SOURCE_RE.search(line)
+    match = STEM_SOURCE_RE.search(line.strip())
     if not match:
         return None
-    return {"stem_id": stem_id, "path": match.group(1).strip(),
+    record = {"stem_id": stem_id, "path": match.group(1).strip(),
             "declared_sha": match.group(2).lower()}
+    tail = line.strip()[match.end():].strip()
+    if stem_id in LOCAL_E1_IDS and re.search(r"\bE1\s*=", tail, re.I):
+        binding = re.fullmatch(r"E1=([1-9][0-9]{0,19})\s*\|", tail)
+        record["e1_artifact"] = int(binding[1]) if binding else None
+    return record
+
+
+def source_checkout(source, results):
+    """Legacy local rows require a unique verified checkout. E1=<artifact> pins one receipt."""
+    local = source["stem_id"] in LOCAL_E1_IDS
+    candidates = [r for r in results if r["stem_id"] == source["stem_id"]
+                  and r["repository"] == REPO]
+    if not local:
+        return candidates[0].get("head_sha") if candidates else None
+    if "e1_artifact" in source:
+        candidates = [r for r in candidates if r["artifact_id"] == source["e1_artifact"]]
+    heads = {r.get("head_sha") for r in candidates if r["status"] == "VERIFIED_METADATA"}
+    if len(heads) == 1:
+        head = heads.pop()
+        if re.fullmatch(r"[a-f0-9]{40}", head or ""):
+            return head
+    return None
 
 
 def assess_stem_source(record, payload=None, error=None):
@@ -1558,20 +1580,12 @@ def audit_stem_receipts():
     # Resolve each E2 source against a same-repository E1 receipt and its exact checkout.
     source_results = []
     for source in source_records:
-        matching = next((r for r in results
-                         if (source["stem_id"] not in LOCAL_E1_IDS or r["status"] == "VERIFIED_METADATA")
-                         if r["stem_id"] == source["stem_id"] and r["repository"] == REPO), None)
-        if matching is None:
-            source_results.append(assess_stem_source(
-                source, error="no same-repository E1 receipt for this STEM mechanism"))
-            continue
-        receipt_key = (matching["repository"], matching["run_id"])
-        run = cache[receipt_key][0]
-        checkout = run.get("head_sha")
+        checkout = source_checkout(source, results)
         if not checkout:
             source_results.append(assess_stem_source(
-                source, error="E1 receipt has no checkout SHA"))
+                source, error="missing or ambiguous E1 checkout for this mechanism"))
             continue
+        source = dict(source, checkout=checkout)
         try:
             payload = gh(f"repos/{REPO}/contents/{source['path']}?ref={checkout}")
             source_results.append(assess_stem_source(source, payload))
@@ -1616,6 +1630,8 @@ def audit_stem_receipts():
         status = result["status"]
         if result["errors"]:
             status += ": " + "; ".join(result["errors"])
+        if result.get("checkout"):
+            status += " @" + result["checkout"][:12]
         lines.append(
             f"| STEM-{result['stem_id']} | `{result['path']}` | "
             f"`{result['declared_sha'][:12]}` | `{actual}` | {status} |"

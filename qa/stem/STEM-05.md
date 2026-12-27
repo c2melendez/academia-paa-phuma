@@ -111,3 +111,20 @@ Cabeza 19043744fb1bb52fd3ccd70d10d2a4a433f6c917 · revisión de integración del
 [Trabajo 160903177808](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903177808) · [ZIP 17947224583](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/artifacts/17947224583) · SHA-256 `223959fe5aadc6e55499d8a58fc6f18a9382f0bbb4d63c12e97028e6776d9082`
 
 **Próxima acción** 26-dic-2026 · AA-05 · main 0188a7cd · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 327/8336 vínculos en 48 ID, 24 insuficientes. Quedan 8009 sin fuente. Los 1042 ID conservan lotes y cursor desde espanol-avanzado-24. Completar dependencias antes de reutilizar.
+
+
+### ADM · AA-05 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 5 metadatos verificados, 2 huellas verificadas y 4 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+[stem05-criterion-impact](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909131807) · [ZIP 17948650674](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/artifacts/17948650674) · SHA-256 `77b251b75d5f747808bb7b60d3fa781f12dc6bb2c03b49e89c84cb4d7b7feb7a`
+
+| Fuente observada | Blob Git | Artefacto |
+|---|---|---|
+| `qa/certification/criterion-impact.mjs` | `9ee2c84729bd65172eed3bb0c16e3a0c87822852` | E1=17948650674 |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` | E1=17948650674 |
+| `scripts/phuma-pair-baseline.mjs` | `ef7d0a64d204ad1d6e1c51b966040268f1ec0865` | E1=17948650674 |
+
+python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 80 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
+
+**Próxima acción** 26-dic-2026 · AA-05 · main e437e25d · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.

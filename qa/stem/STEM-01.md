@@ -207,3 +207,19 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
 
 **Próxima acción** 26-dic-2026 · AA-01 · main 6f25dca3 · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
+
+
+### ADM · AA-01 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 4 metadatos verificados, 6 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia REVALIDACIÓN PENDIENTE en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+[stem05-criterion-impact](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909131807) · [ZIP 17948650674](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/artifacts/17948650674) · SHA-256 `77b251b75d5f747808bb7b60d3fa781f12dc6bb2c03b49e89c84cb4d7b7feb7a`
+
+| Fuente observada | Blob Git | Artefacto |
+|---|---|---|
+| `.github/scripts/stem_audit.py` | `8e3bed1558545a4301f97d5c98579f4416c2d52a` | E1=17948650674 |
+| `.github/workflows/stem-audit.yml` | `3441a9aadfd6ab2595cfc674c3e023352f734fba` | E1=17948650674 |
+
+python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 80 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
+
+**Próxima acción** 26-dic-2026 · AA-01 · main e437e25d · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.

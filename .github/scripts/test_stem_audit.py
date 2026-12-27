@@ -881,5 +881,54 @@ class Stem15ObservationTests(unittest.TestCase):
              "ci_invocation":True,"no_pass_guard":False})
         self.assertIn("STEM15_PASS_GUARD_MISSING",{x["id"] for x in obs["findings"]})
 
+class Stem05SourceBindingTests(unittest.TestCase):
+    def report(self, suffix, second_sha=OTHER, invalid=False):
+        import base64
+        def receipt(n):
+            root = f"https://github.com/{audit.REPO}/actions/runs/{n}"
+            return f"[job]({root}/job/{n+10}) [zip]({root}/artifacts/{n+20}) SHA-256 " + "d"*64
+
+        ficha = "\n".join([receipt(1), receipt(2), f"| `plan.mjs` | `{SHA}` |{suffix}"])
+        lookups = []
+
+        def api(path):
+            if "/contents/qa/stem/" in path:
+                return dict(encoding="base64", content=base64.b64encode(ficha.encode()).decode())
+            if "/contents/" in path:
+                lookups.append(path.split("?ref=")[1])
+                return {"sha": SHA}
+            n = int(path.split("/runs/")[1].split("/")[0])
+            sha = SHA if n == 1 else second_sha
+            return dict(id=n, status="completed", conclusion="success", head_sha=sha,
+                        repository=dict(full_name=audit.REPO, id=5), run_attempt=1)
+
+        def collect(path, *args, **kwargs):
+            run = api(path)
+            n = run["id"]
+            if path.endswith("/jobs"):
+                return [dict(run, id=n+10, run_id=n)]
+            return [dict(id=n+20, expired=invalid and n == 2, digest="sha256:"+"d"*64,
+                         workflow_run=dict(id=n, repository_id=5, head_sha=run["head_sha"]))]
+
+        with patch.object(audit, "STEM_RECEIPT_IDS", ("05",)), patch.object(
+                audit, "gh", api), patch.object(audit, "collection", collect):
+            report = "\n".join(audit.audit_stem_receipts())
+        return lookups, report
+
+    def test_explicit_binding_beats_order(self):
+        self.assertEqual(self.report(" E1=22 |")[0], [OTHER])
+
+    def test_unresolved_binding_never_falls_back(self):
+        for suffix, invalid in [("", False), (" E1=23 |", False), (" E1=22 |", True),
+                                (" E1=? |", False), (" E1=21 | E1=22 |", False)]:
+            with self.subTest(suffix=suffix):
+                calls, report = self.report(suffix, invalid=invalid)
+                self.assertEqual(calls, [])
+                self.assertIn("REVIEW", report)
+
+    def test_legacy_shared_checkout(self):
+        self.assertEqual(self.report("", second_sha=SHA)[0], [SHA])
+
+
 if __name__ == "__main__":
     unittest.main()
