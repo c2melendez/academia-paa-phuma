@@ -1,5 +1,38 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
+## ADM · AA-01 · 26 de diciembre de 2026 · segunda verificación
+
+**Dictamen** 26-dic-2026 · AA-01 · main 32166a45 · REVIEW. H-02 y R-02/R-04 pendientes. Vincular las fuentes A–H por ID y reconstruir la partición de dependencias. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029050379/17943646519. Sin PASS ni REUSE.
+
+[main observado](https://github.com/c2melendez/academia-paa-phuma/commit/32166a45bbc81c24dd33d3fc0434350649df96ee) · `32166a45bbc81c24dd33d3fc0434350649df96ee`. El índice histórico declara IMPLEMENTADO/VIGENTE. El [informe del 24](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723/artifacts/17724688023) observó `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`, INTEROPERABILITY_VERIFIED y PARCIAL / REVALIDACIÓN PENDIENTE. Se verificaron 40 + 35 pares únicos. El perfil local coincide con su blob revisado. No se heredan licencias, permisos, evidencia docente ni decisiones del otro consumidor.
+
+- [stem05-criterion-impact](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050379/job/160870795590) · [ZIP 17943646519](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050379/artifacts/17943646519) · SHA-256 `e7154f95de251a0018fd72a5b95b88f39eb66181d928c80dac079919d41253db`
+- [m0-verification](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050418/job/160870795616) · [ZIP 17942809505](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050418/artifacts/17942809505) · SHA-256 `167be9793622740634a88575f7f38770b19d9c7c2b1271fdbf1bd70ecb911b2a`
+
+Los cuatro ZIP de ADM del nuevo corte y los cuatro anteriores se contrastaron por SHA-256 con GitHub. El checkout del productor coincide con el artefacto de cola. La asociación de trabajo se contrastó con los pasos de Actions. No hay firma independiente del contenido. Las pruebas locales usan archivos seleccionados por SHA, sin clon completo.
+
+| Fuente en el checkout observado | Blob Git |
+|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` |
+| `.github/workflows/stem-audit.yml` | `056cd0266656b90e4818b22dc9e13dc1c7bb648e` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+
+### Decisión de 7.11 y continuidad
+
+PAA conserva su banco y examen independientes. phuma-pair-baseline.mjs → criterion-impact.mjs → production-batches.mjs → current-continuity-cursor.mjs. La comparación COMPARED reproduce 29/29 huellas (bbebd437f800fade14d906c64f5c47e49421ea87d9a8d57f04876c7ca2d74c4f). graph_complete=false, 0/8 336 criterios vinculados. Corresponde revisión amplia. currentContinuityCursor reprodujo la salida exacta de CI, RECOVER_NATIVE_FIRST_WAVE con 80 iniciales desde espanol-avanzado-24 y 1 042 pendientes. assertContinuitySnapshot aceptó dos lecturas estables y rechazó deriva de criterio. buildIndex mantuvo el subcontrol numérico al cambiar la explicación, exigió revalidación al cambiar el oráculo y rechazó otro repositorio. Pasaron 16 pruebas de cursor y dos de precedencia. SAC informó MEASURE sin ventanas comparables. No se despacharon lotes ni se alteraron colas. No se evaluó aceptación individual de fundamentos o transferencia, ni publicación. Se mantiene la separación de material reservado.
+
+### Recurrencias y prueba de salida
+
+- H-01 y R-01 conservan la resolución histórica. H-02 persiste. R-02 y R-04 requieren cobertura amplia hasta demostrar el grafo. R-03 sigue vigente.
+- H-03 continúa en revisión. En Academia_Play `8c4c3ef0f56b98d03575b644506885c9c3356fc6` el maestro integrado tiene SHA-256 ea85ef6196e73cd088b246dcf53eb24657610423e0e62f34c01671892d4337e2. El adjunto 2713c1ff525aa932db736a6f1550df44fdd45e3c740551e9c9f995940012d626 añade consumo operativo en §9. §4 y §11.3 coinciden. ADM coincide byte a byte. Prevalece la reserva expresa de claves.
+- H-04 reproducido. En .github/scripts/stem_audit.py la verificación de vínculos, éxito, intento y checkout de trabajo admitía un artefacto de otro SHA, run o repositorio y digest ausente. Una línea cruzada podía descartarse sin aviso. R-05 candidata para 01 en STEM_RECEIPT_IDS (01–15). Exigir origen local, digest y recibo verificado antes de contrastar blobs. Prueba local con python3 .github/scripts/test_stem_audit.py, cuatro fallos antes y 73 pruebas correctas después. El lector comprueba metadatos y blobs, no equivalencia pedagógica ni transitividad. Falta CI, integración y volver a leer el recibo en main.
+- Proyección automática pendiente en desafio-gramatical/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html. Reconciliar nota, huella y ambos enlaces tras la ejecución del escritor único.
+
+## Antecedentes del consumidor
+
 **Vigente · 26 de diciembre de 2026**
 Corte de main `e9442a6eae1447f3a8277ad002da7669b2b0359e` (checkout confirmado; sin push nuevo de esta auditoría) (punta empujada con recibos E1; CI en éxito).
 
@@ -153,6 +186,8 @@ Recibos de ejecución:
 - `tests/stem-10-cell-scope.test.js` + `tests/incremental-certification.test.js`: 12/12 OK, 0,26 s.
 
 Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y ajena y rechazan autoridad incompatible; el grafo sigue incompleto (graph_complete=false, R-04 pendiente). No se concede PASS ni REUSE. No se altera el HTML consolidado.
+
+**Próxima acción** 26-dic-2026 · AA-01 · main 32166a45 · REVIEW. H-02 y R-02/R-04 pendientes. Vincular las fuentes A–H por ID y reconstruir la partición de dependencias. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029050379/17943646519. Sin PASS ni REUSE.
 
 <!-- stem-sync:v1 -->
 ## Sincronización documental · AA-01
