@@ -946,15 +946,22 @@ def observe_paa_stem06(root):
     tests_b = (root / "tests/adm-current-continuity-cursor.test.js").read_text(encoding="utf-8")
     deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
     stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    producer = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    statements = [line.strip() for line in producer.splitlines()]
+    cursor_call = "continuity.next=currentContinuityCursor(continuity.production_batches);"
+    snapshot_call = "assertContinuitySnapshot(snapshot,observeSnapshot());"
+    bound = (cursor_call in statements and snapshot_call in statements
+             and statements.index(cursor_call) < statements.index(snapshot_call)
+             and "continuity.continuity_attempt=observeContinuity(priorAttempt," in producer)
     return assess_paa_stem06_observation({
         "continuity_cas": all(token in cas for token in (
             "readSharedAttempt", "publishCas", "casClaimWriter", "claimCurrentBatch", "CAS_REJECTED")),
         "production_batches": all(token in batches for token in (
             "validAttempt", "createContinuityAttempt", "observeContinuity", "recordMoment", "claimWriter")),
-        "continuity_cursor": all(token in cursor for token in (
+        "continuity_cursor": bound and all(token in cursor for token in (
             "currentContinuityCursor", "assertContinuitySnapshot")),
-        "native_tests": ("STEM-06" in tests_a or "CAS_REJECTED" in tests_b),
-        "ci_invocation": (stem_audit.count("continuity-cas.mjs") >= 1 and stem_audit.count("current-continuity-cursor.mjs") >= 1),
+        "native_tests": ("STEM-06 CAS:" in tests_a and "STEM-06 DC: native continuity snapshot" in tests_b),
+        "ci_invocation": ("node scripts/phuma-pair-baseline.mjs" in deploy and "continuity-cas.mjs" in stem_audit and "current-continuity-cursor.mjs" in stem_audit),
         "no_pass_guard": ("CONTINUITY_ATTEMPT_ONLY_NO_PASS" in batches and "CAS_REJECTED" in cas),
     })
 
