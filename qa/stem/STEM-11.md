@@ -124,9 +124,15 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
-- Huella de la entrada local · `58b98adf6495502dd1638ac559b8a469e50189cd63312407eb202394c44a91c5`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-11 · main 6f25dca3 · REVIEW. Δ 0. Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.
+- Huella de la entrada local · `af12dc13266a82ef225a30a944a54c2a5dea3800e59398941f6a271dedc376b1`
 - Acción del informe · Agrupar preparación y conservar decisión individual por ID
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
 <!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-11 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-11 · main 6f25dca3 · REVIEW. Δ 0. Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.

@@ -141,9 +141,15 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
-- Huella de la entrada local · `2343317fb158d80f16ff94bd39f3d451f5b6d6dec7c863ebbcce23ca8d735a9b`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-12 · main 6f25dca3 · REVIEW. Δ 0. Preserve bounded workers and isolate sessions/output; measure cost only with comparable native windows.
+- Huella de la entrada local · `d3a83784bbb53d52efd0ada19f2b353b8a52dee557d44dcf9e72a3cb2b59d192`
 - Acción del informe · Aislar cohorts y salidas sin ocultar fallos
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
 <!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-12 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-12 · main 6f25dca3 · REVIEW. Δ 0. Preserve bounded workers and isolate sessions/output; measure cost only with comparable native windows.

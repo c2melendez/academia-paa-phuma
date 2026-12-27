@@ -396,6 +396,51 @@ class Stem01AuditScopeTests(unittest.TestCase):
         self.assertEqual(status(dict(record, repository="other/project")), "REVIEW")
         self.assertEqual(status(dict(record, declared_sha256=None)), "REVIEW")
 
+    def test_stem05_planner_requires_real_consumer_links(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as name:
+            root = Path(name)
+            for rel in ("qa/certification/incremental-index.mjs",
+                        "tests/stem-adm-mechanisms.test.js", ".github/workflows/deploy.yml",
+                        ".github/workflows/stem-audit.yml", "scripts/phuma-pair-baseline.mjs",
+                        "qa/certification/criterion-impact.mjs"):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("STEM-05 incremental")
+            path.write_text("if(actual!==row.source_sha256) reject()")
+            baseline = root / "scripts/phuma-pair-baseline.mjs"
+            calls = ("attachCriterionEvidence(continuity.entries,BANK,criterionOptions)\n"
+                     "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)")
+            def findings():
+                return {f["id"] for f in audit.observe_paa_stem05(root)["findings"]}
+            baseline.write_text(calls)
+            self.assertIn("PLANNER_NO_STEM05_BINDING", findings())
+            baseline.write_text("reviewedDossierSources(continuity.entries,continuity.adjudication)\n" + calls)
+            self.assertNotIn("PLANNER_NO_STEM05_BINDING", findings())
+
+    def test_stem05_local_artifact_provenance(self):
+        sha = "a" * 40
+        record = dict(stem_id="05", repository=audit.REPO, run_id=1, job_id=2,
+                      artifact_id=3, declared_sha256="b" * 64)
+        run = dict(id=1, head_sha=sha, status="completed", conclusion="success",
+                   repository={"full_name": audit.REPO, "id": 4})
+        job = dict(run, id=2, run_id=1, run_attempt=1)
+        origin = dict(id=1, head_sha=sha, repository_id=4)
+        artifact = dict(id=3, digest="sha256:" + "b" * 64, expired=False, workflow_run=origin)
+
+        def status(r=record, a=artifact):
+            return audit.assess_stem_receipt(r, run, [job], [a])["status"]
+
+        self.assertEqual(status(), "VERIFIED_METADATA")
+        for change in (dict(head_sha="f"*40), dict(id=9), dict(repository_id=5)):
+            with self.subTest(change=change):
+                self.assertEqual(status(a=dict(artifact, workflow_run=dict(origin, **change))), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, digest=None)), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, workflow_run=None)), "REVIEW")
+        self.assertEqual(status(dict(record, repository="other/project")), "REVIEW")
+        self.assertEqual(status(dict(record, declared_sha256=None)), "REVIEW")
+
     def test_stem_01_scope_is_audited_and_limits_are_explicit(self):
         self.assertIn("01", audit.STEM_RECEIPT_IDS)
         notes = audit.stem_audit_scope_notes(["01"])

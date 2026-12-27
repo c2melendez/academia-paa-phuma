@@ -204,6 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
+LOCAL_E1_IDS = ("01", "05")
 STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
 
 STEM_AUDIT_SCOPE_NOTES = {
@@ -384,19 +385,19 @@ def assess_stem_receipt(record, run, jobs, artifacts):
         if artifact.get("expired"):
             errors.append("artifact expired")
         api_digest = artifact.get("digest")
-        # Local STEM-01 metadata cannot inherit another consumer's authority.
-        if record.get("stem_id") == "01":
+        # Local E1 metadata cannot inherit another consumer's authority.
+        if record.get("stem_id") in LOCAL_E1_IDS:
             repo = run.get("repository") or {}
             origin = artifact.get("workflow_run") or {}
             if record["repository"] != REPO or repo.get("full_name") != REPO:
-                errors.append("STEM-01: incompatible consumer")
+                errors.append(f"STEM-{record['stem_id']}: incompatible consumer")
             if (not repo.get("id") or origin.get("repository_id") != repo["id"]
                     or origin.get("id") != run.get("id")
                     or origin.get("head_sha") != run.get("head_sha")):
-                errors.append("STEM-01: artifact repository/run/checkout mismatch")
-            if not (record.get("declared_sha256")
+                errors.append(f"STEM-{record['stem_id']}: artifact repository/run/checkout mismatch")
+            if not (re.fullmatch(r"[0-9a-f]{64}", record.get("declared_sha256") or "")
                     and re.fullmatch(r"sha256:[0-9a-fA-F]{64}", api_digest or "")):
-                errors.append("STEM-01: missing or invalid artifact digest")
+                errors.append(f"STEM-{record['stem_id']}: missing or invalid artifact digest")
         if api_digest and record.get("declared_sha256"):
             normalized = api_digest.removeprefix("sha256:").lower()
             if normalized != record["declared_sha256"]:
@@ -778,7 +779,11 @@ def observe_paa_stem05(root):
         "pair_baseline_consumer": ("incremental-index" in baseline or "digest" in baseline or "fingerprint" in baseline),
         "native_tests": ("STEM-05 PAA" in tests),
         "ci_invocation": (deploy.count("phuma-pair-baseline.mjs") >= 1 or stem_audit.count("phuma-pair-baseline.mjs") >= 1),
-        "planner_binds_stem05": bool(re.search(r"STEM-05|incremental|per.criterion|per-criterion", planner, re.I)),
+        "planner_binds_stem05": (
+            "reviewedDossierSources(continuity.entries,continuity.adjudication)" in baseline
+            and "attachCriterionEvidence(continuity.entries,BANK,criterionOptions)" in baseline
+            and "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)" in baseline
+            and "actual!==row.source_sha256" in planner),
         "dependency_graph_complete": False if "graph_complete:false" in planner else None,
     })
 
@@ -1501,7 +1506,7 @@ def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
     source_records = []
-    malformed_01 = 0
+    malformed = {}
     for stem_id in STEM_RECEIPT_IDS:
         path = f"qa/stem/STEM-{stem_id}.md"
         payload = gh(f"repos/{REPO}/contents/{path}")
@@ -1513,14 +1518,14 @@ def audit_stem_receipts():
             record = parse_stem_receipt_line(line, stem_id)
             if record:
                 records.append(record)
-            elif stem_id == "01" and RECEIPT_RUN_RE.search(line) and "/artifacts/" in line:
-                malformed_01 += 1
+            elif stem_id in LOCAL_E1_IDS and RECEIPT_RUN_RE.search(line) and "/artifacts/" in line:
+                malformed[stem_id] = malformed.get(stem_id, 0) + 1
             source = parse_stem_source_line(line, stem_id)
             if source:
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13/14", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-" + "/".join(STEM_RECEIPT_IDS), "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -1547,7 +1552,7 @@ def audit_stem_receipts():
     source_results = []
     for source in source_records:
         matching = next((r for r in results
-                         if (source["stem_id"] != "01" or r["status"] == "VERIFIED_METADATA")
+                         if (source["stem_id"] not in LOCAL_E1_IDS or r["status"] == "VERIFIED_METADATA")
                          if r["stem_id"] == source["stem_id"] and r["repository"] == REPO), None)
         if matching is None:
             source_results.append(assess_stem_source(
@@ -1569,14 +1574,14 @@ def audit_stem_receipts():
 
     verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
-        "### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13",
+        "### Recibos STEM-" + "/".join(STEM_RECEIPT_IDS),
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
         "|---|---|---:|---:|---|---|",
     ]
-    if malformed_01:
-        lines.insert(1, f"REVIEW STEM-01 · vínculos incompatibles de trabajo y artefacto ({malformed_01})")
+    for sid, count in sorted(malformed.items()):
+        lines.insert(1, f"REVIEW STEM-{sid} · vínculos incompatibles de trabajo y artefacto ({count})")
     for result in results:
         sha = (result.get("head_sha") or "UNKNOWN")[:12]
         status = result["status"]
