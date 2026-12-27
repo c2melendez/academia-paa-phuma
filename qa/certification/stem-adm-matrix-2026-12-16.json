@@ -3057,5 +3057,67 @@
       ".github/scripts/test_stem_audit.py · Stem01ConsumerTests"
     ],
     "sync": "Conservar el corte global previo hasta proyección verificada del coordinador."
+  },
+  "stem_revalidation_20261227_02_3a0bef85": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "branch": "main",
+    "checkout": "3a0bef856f4905fdd73331468d9846d4af7a81a8",
+    "authority": "STEM y ADM v2.2 @63c218bac868119db3257ce2257c4d874cf3356a",
+    "previous": "stem_revalidation_20261227_3cf5fd09",
+    "e1": {
+      "run": 52121788738,
+      "job": 161168123955,
+      "artifact": 17980727919,
+      "sha256": "d226bd3500011faae869174bbcfaed826435dba57586fe63f43187f0808afd22"
+    },
+    "historical_e1": {
+      "run": 51646946211,
+      "job": 159643129031,
+      "artifact": 17792817261,
+      "sha256": "a7d8eb1d27918d16e70794053757c17102e4a62d1733108b895af25409d47407"
+    },
+    "coordinator": {
+      "run": 52122996020,
+      "artifact": 17981008537
+    },
+    "audit": {
+      "run": 52121788831,
+      "job": 161168185813,
+      "path": ".github/scripts/stem_audit.py"
+    },
+    "source_blobs": {
+      "qa/certification/percentages-r207-oracle.mjs": "6343a45d0e98dcf14d1693885d8d611d6f0c32f0",
+      "qa/certification/fractions-r208-oracle.mjs": "b5a8f65c4e3ebaa705534ca0b629beaaee411918",
+      "qa/certification/operations-exam-oracle.mjs": "30ed5930d39164fadfa670fdeab724139f875b44",
+      "qa/certification/genetics-study-oracle.mjs": "686b07db51134e3dfd481bcfd539760fa48a0cc0",
+      "qa/certification/criterion-impact.mjs": "6b590e74c9172de3bab5125edcbf065b406baf6f",
+      "tests/stem-scoring-oracle.test.js": "05da7df8706216f6aa591f706dc8e75b2bffda8b",
+      "src/scoring/models.js": "9811f140ffb12217aa187d461b75f8118e412409",
+      "qa/certification/production-batches.mjs": "586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79"
+    },
+    "queue": {
+      "selected": 1042,
+      "changed_ids": 0
+    },
+    "pace": {
+      "status": "MEASURE",
+      "windows_observed": 0,
+      "action": "MEASURE_AND_CONTINUE"
+    },
+    "mechanisms": {
+      "STEM-02": {
+        "decision": "AA-02 · 3a0bef85 · E1 17980727919 · Los cuatro oráculos numéricos de Porcentajes, Fracciones, Operaciones y Genética reciben el estímulo sin clave. La referencia de los ocho modelos conserva 112 comparaciones y cinco contraejemplos de umbral. Se agregan 32 comparaciones con permutaciones emparejadas. Conservar 7.11 y no reutilizar evidencia fuera del alcance.",
+        "status": "REVIEW",
+        "residual": "H-01/R-01 conserva revisión amplia con grafo incompleto. H-03/R-03 excluye los otros tres oráculos sin evidencia. H-05/R-05 limita la medición a puntuación didáctica, sin calibración oficial.",
+        "next_action": "Contrastar controles nuevos en los logs integrados, verificar productor y contrato en Contract QA."
+      }
+    },
+    "tests": [
+      "STEM-02 scoring: four visible families and eight models under paired permutations",
+      ".github/scripts/test_stem_audit.py"
+    ],
+    "sync": "Proyección global pendiente del escritor de las cinco fuentes."
   }
 }

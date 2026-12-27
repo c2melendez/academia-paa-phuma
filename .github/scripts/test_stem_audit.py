@@ -375,8 +375,25 @@ class Stem10ReceiptScopeTests(unittest.TestCase):
 
 class Stem01AuditScopeTests(unittest.TestCase):
     def test_stem01_local_artifact_provenance(self):
+        self.check_local_artifact_provenance("01")
+
+    def test_stem02_local_artifact_provenance(self):
+        self.check_local_artifact_provenance("02")
+
+    def test_stem02_historical_and_current_producers_do_not_mix(self):
+        rows = [dict(repository=audit.REPO, stem_id="02", artifact_id=k,
+                     head_sha=h, status="VERIFIED_METADATA") for k, h in ((1, SHA), (2, OTHER))]
+        line = "| `oracle.mjs` | `" + SHA + "` |"
+        for suffix, expected in [("", None), (" E1=2 |", OTHER), (" E1=1 |", SHA),
+                                 (" E1=1 | E1=2 |", None), (" E1=3 |", None)]:
+            source = audit.parse_stem_source_line(line + suffix, "02")
+            self.assertEqual(audit.source_checkout(source, rows), expected)
+        rows[1]["status"] = "REVIEW"
+        self.assertIsNone(audit.source_checkout(audit.parse_stem_source_line(line + " E1=2 |", "02"), rows))
+
+    def check_local_artifact_provenance(self, stem_id):
         sha = "a" * 40
-        record = dict(stem_id="01", repository=audit.REPO, run_id=1, job_id=2,
+        record = dict(stem_id=stem_id, repository=audit.REPO, run_id=1, job_id=2,
                       artifact_id=3, declared_sha256="b" * 64)
         run = dict(id=1, head_sha=sha, status="completed", conclusion="success",
                    repository={"full_name": audit.REPO, "id": 4})

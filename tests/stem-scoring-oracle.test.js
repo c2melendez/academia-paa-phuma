@@ -96,3 +96,30 @@ test('STEM-02 scoring: invalid input and soft skill separation',()=>{
  for(const bad of [a.slice(1),a.concat(1),a.map((v,i)=>i===0?true:v),a.map((v,i)=>i===0?NaN:v),Array(120)])assert.throws(()=>evaluarAprobacion(bad,mixed));
  for(const bad of [mixed.slice(1),mixed.concat('facil'),mixed.map((v,i)=>i===0?'unknown':v),Array(100)])assert.throws(()=>evaluarAprobacion(a,bad));
 });
+
+import {reconstructPercentage} from '../qa/certification/percentages-r207-oracle.mjs';
+import {reconstructFraction} from '../qa/certification/fractions-r208-oracle.mjs';
+import {solveExamOperation} from '../qa/certification/operations-exam-oracle.mjs';
+import {reconstructGeneticsStudy} from '../qa/certification/genetics-study-oracle.mjs';
+
+test('STEM-02 scoring: four visible families and eight models under paired permutations',()=>{
+ for(const [solve,visible,expected] of [
+  [reconstructPercentage,'En un vivero hay 240 plantas. El 35% son aromáticas. ¿Cuántas son aromáticas?',84],
+  [reconstructFraction,'Una caja contiene 42 fichas y 18 son azules. ¿Qué fracción del total es azul?','3/7'],
+  [solveExamOperation,'Calcula 7×(8+3).','77'],
+  [reconstructGeneticsStudy,'En un modelo de segregación, un individuo Aa produce 46 gametos. ¿Cuántos se esperan con el alelo A?','23/1']
+ ]){
+  assert.equal(solve(visible),expected);
+  assert.throws(()=>solve('??'+visible));
+ }
+ for(const h of [68,70,72,83]){
+  const answers=pattern(h,15,'hardest');
+  const expected=reference(answers,mixed);
+  const reversed=[...answers.slice(0,100).reverse(),...answers.slice(100)];
+  const got=evaluarAprobacion(reversed,[...mixed].reverse());
+  for(const id of ids){
+   assert.equal(got.detalle[id].valor,expected[id],id);
+   assert.equal(got.detalle[id].cumple,expected[id]>=threshold(id));
+  }
+ }
+});
