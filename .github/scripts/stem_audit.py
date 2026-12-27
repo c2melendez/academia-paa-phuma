@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -195,6 +196,1429 @@ def window_verdict(shas, runs, comments, end):
     return UNVERIFIED
 
 
+
+RECEIPT_RUN_RE = re.compile(
+    r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/job/(\d+)"
+)
+RECEIPT_ARTIFACT_RE = re.compile(
+    r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
+)
+RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
+LOCAL_E1_IDS = ("01", "05")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
+
+STEM_AUDIT_SCOPE_NOTES = {
+    "01": (
+        "STEM-01: esta auditoría comprueba identidad de run/job/artefacto y compara "
+        "las huellas E2 declaradas con el checkout E1 asociado. No reconstruye por sí "
+        "sola el grafo transitivo, la autoridad del consumidor ni la causalidad de "
+        "cambios pertinentes/ajenos; no concede PASS, REUSE ni aceptación de producto. "
+        "Consultar la ficha STEM-01 y el registro transversal para el dictamen independiente."
+    ),
+    "02": (
+        "STEM-02: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el snapshot de dependencias del planificador, el rol de cada oráculo (reconstrucción "
+        "desde el estímulo, referencia independiente o el propio motor) y la importación del "
+        "generador. No ejecuta la suite, no completa el grafo A–H y no concede PASS, REUSE ni "
+        "aceptación de producto. Verificar metadatos de un recibo histórico no descarta "
+        "graph_complete=false ni un autooráculo."
+    ),
+    "03": (
+        "STEM-03: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el índice de identidad de estímulos, su consumidor en el baseline, la prueba de bloqueo "
+        "de duplicado y permuta y la ausencia de observador de solapamiento de comandos o "
+        "workflows. No ejecuta la comparación semántica, no mide tiempos de CI, no detecta por sí "
+        "sola duplicados en bancos no exportados y no concede PASS, REUSE ni aceptación de "
+        "producto. Verificar metadatos de un recibo histórico no descarta estas discrepancias."
+    ),
+    "04": (
+        "STEM-04: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el runner M0 de siete etapas, la consolidación de build con la huella de syntax, "
+        "la invocación única en CI, el artefacto m0-verification, la prueba nativa y el "
+        "vínculo STEM-04 en el planificador 7.11. No ejecuta M0, no mide tiempos reales ni "
+        "atribuye ahorro, no observa solapamiento de comandos o workflows y no concede PASS, "
+        "REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico no "
+        "descarta estas discrepancias."
+    ),
+    "05": (
+        "STEM-05: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el índice incremental por ID y hash, la vinculación per-criterio a bytes de fuente, "
+        "el consumidor del baseline, la prueba nativa, la invocación en CI y el vínculo "
+        "STEM-05 en el planificador 7.11. No ejecuta el índice, no revalida criterios "
+        "individualmente, no completa el grafo de dependencias y no concede PASS, REUSE ni "
+        "aceptación de producto. Verificar metadatos de un recibo histórico no descarta "
+        "estas discrepancias."
+    ),
+    "06": (
+        "STEM-06: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "la lectura compartida, la publicación CAS, la reclamación del escritor, el intento "
+        "con momentos M1/M2, el cursor de continuidad y la invocación en CI. No ejecuta "
+        "CAS real, no abre lease de producción, no mide concurrencia real y no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
+    ),
+    "07": (
+        "STEM-07: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el consumidor del proveedor de Cell de Play, la observación read-only, la invocación "
+        "en CI, el alcance de enlaces guiados y el vínculo STEM-07 en el planificador 7.11. "
+        "No ejecuta el proveedor Play, no acredita reutilización cross-repo, no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
+    ),
+    "08": (
+        "STEM-08: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "la vista de productividad, el sentinel de restricciones heredadas, la invocación "
+        "en CI, las pruebas nativas y el vínculo STEM-08 en el planificador 7.11. No mide "
+        "tiempos reales, no atribuye ahorro, no concede PASS, REUSE ni aceptación de "
+        "producto. Verificar metadatos de un recibo histórico no descarta estas "
+        "discrepancias."
+    ),
+    "11": (
+        "STEM-11: contrasta agrupación, índice de identidad, writer lanes, cursor, "
+        "continuidad M1/M2, CAS, planificador 7.11 y pruebas nativas. La observación "
+        "es estática: no demuestra lote real, adjudicación individual, lease vivo ni "
+        "productividad. No concede PASS, REUSE ni aceptación de producto."
+    ),
+    "12": (
+        "STEM-12: contrasta aislamiento de cohortes de navegador, bloqueo de salida, "
+        "trabajadores acotados, agregador fail-closed, vínculo de recibo a checkout/run, "
+        "pruebas nativas e invocación en CI. La observación es estática: no ejecuta "
+        "navegadores, no mide tiempo de pared ni coste, no verifica estabilidad. "
+        "No concede PASS, REUSE ni aceptación de producto."
+    ),
+    "13": (
+        "STEM-13: contrasta selector de alcance por contenido y linaje exacto, la misma "
+        "decisión para pruebas y recibos, restricciones de confianza y publicación, "
+        "vínculo del consumidor de artefactos, pruebas nativas y compuertas por nombre "
+        "de rama histórico. La observación es estática: no ejecuta workflows. No concede "
+        "PASS, REUSE ni aceptación de producto."
+    ),
+    "15": (
+        "STEM-15: contrasta la medición de rendimiento y la aplicación efectiva de SAC en PAA. "
+        "La observación es estática: no mide tiempos reales, no atribuye ahorro, no concede "
+        "PASS, REUSE ni aceptación de producto."
+    ),
+}
+
+def stem_audit_scope_notes(stem_ids):
+    """Expose explicit scope limits for mechanisms covered by this receipt auditor."""
+    return [STEM_AUDIT_SCOPE_NOTES[sid] for sid in sorted(set(stem_ids))
+            if sid in STEM_AUDIT_SCOPE_NOTES]
+
+STEM_SOURCE_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`?([0-9a-f]{40})`?\s*\|", re.IGNORECASE)
+
+
+def parse_stem_source_line(line, stem_id):
+    """Parse one native E2 source row (repository path + Git blob SHA)."""
+    match = STEM_SOURCE_RE.search(line)
+    if not match:
+        return None
+    return {"stem_id": stem_id, "path": match.group(1).strip(),
+            "declared_sha": match.group(2).lower()}
+
+
+def assess_stem_source(record, payload=None, error=None):
+    """Verify a declared E2 blob against the exact E1 checkout."""
+    errors = []
+    if error:
+        errors.append(error)
+    if payload is None:
+        errors.append("source blob unavailable at receipt checkout")
+    else:
+        actual = (payload.get("sha") or "").lower()
+        if not actual:
+            errors.append("GitHub did not return a source blob SHA")
+        elif actual != record["declared_sha"]:
+            errors.append("declared blob SHA differs from checkout blob")
+    return {**record, "actual_sha": payload.get("sha") if payload else None,
+            "status": "VERIFIED_SOURCE" if not errors else "REVIEW",
+            "errors": errors}
+
+
+
+def parse_stem_receipt_line(line, stem_id):
+    """Parse one ficha line only when run/job and artifact belong together."""
+    run_match = RECEIPT_RUN_RE.search(line)
+    artifact_match = RECEIPT_ARTIFACT_RE.search(line)
+    if not run_match or not artifact_match:
+        return None
+    run_repo = f"{run_match.group(1)}/{run_match.group(2)}"
+    artifact_repo = f"{artifact_match.group(1)}/{artifact_match.group(2)}"
+    run_id, job_id = int(run_match.group(3)), int(run_match.group(4))
+    artifact_run_id, artifact_id = int(artifact_match.group(3)), int(artifact_match.group(4))
+    if run_repo != artifact_repo or run_id != artifact_run_id:
+        return None
+    label = re.search(r"\[([^\]]+)\]\(https://github\.com/", line)
+    digest = RECEIPT_SHA_RE.search(line)
+    return {
+        "stem_id": stem_id,
+        "label": label.group(1) if label else "receipt",
+        "repository": run_repo,
+        "run_id": run_id,
+        "job_id": job_id,
+        "artifact_id": artifact_id,
+        "declared_sha256": digest.group(1).lower() if digest else None,
+    }
+
+
+def assess_stem_receipt(record, run, jobs, artifacts):
+    """Assess receipt identity and GitHub execution metadata, never product PASS."""
+    errors = []
+    if run.get("id") != record["run_id"]:
+        errors.append("run ID mismatch")
+    if run.get("status") != "completed" or run.get("conclusion") != "success":
+        errors.append(f"run not successful ({run.get('status')}/{run.get('conclusion')})")
+    job = next((j for j in jobs if j.get("id") == record["job_id"]), None)
+    if job is None:
+        errors.append("job not found in latest run attempt")
+    else:
+        if job.get("run_id") != record["run_id"] or job.get("run_attempt") != run.get("run_attempt", 1):
+            errors.append("job run/attempt mismatch")
+        if job.get("status") != "completed" or job.get("conclusion") != "success":
+            errors.append(f"job not successful ({job.get('status')}/{job.get('conclusion')})")
+        if not run.get("head_sha") or job.get("head_sha") != run.get("head_sha"):
+            errors.append("job checkout SHA differs from run")
+    artifact = next((a for a in artifacts if a.get("id") == record["artifact_id"]), None)
+    if artifact is None:
+        errors.append("artifact not attached to referenced run")
+    else:
+        if artifact.get("expired"):
+            errors.append("artifact expired")
+        api_digest = artifact.get("digest")
+        # Local E1 metadata cannot inherit another consumer's authority.
+        if record.get("stem_id") in LOCAL_E1_IDS:
+            repo = run.get("repository") or {}
+            origin = artifact.get("workflow_run") or {}
+            if record["repository"] != REPO or repo.get("full_name") != REPO:
+                errors.append(f"STEM-{record['stem_id']}: incompatible consumer")
+            if (not repo.get("id") or origin.get("repository_id") != repo["id"]
+                    or origin.get("id") != run.get("id")
+                    or origin.get("head_sha") != run.get("head_sha")):
+                errors.append(f"STEM-{record['stem_id']}: artifact repository/run/checkout mismatch")
+            if not (re.fullmatch(r"[0-9a-f]{64}", record.get("declared_sha256") or "")
+                    and re.fullmatch(r"sha256:[0-9a-fA-F]{64}", api_digest or "")):
+                errors.append(f"STEM-{record['stem_id']}: missing or invalid artifact digest")
+        if api_digest and record.get("declared_sha256"):
+            normalized = api_digest.removeprefix("sha256:").lower()
+            if normalized != record["declared_sha256"]:
+                errors.append("declared SHA-256 differs from GitHub artifact digest")
+    return {
+        **record,
+        "status": "VERIFIED_METADATA" if not errors else "REVIEW",
+        "errors": errors,
+        "head_sha": run.get("head_sha"),
+        "event": run.get("event"),
+        "run_url": run.get("html_url"),
+        "artifact_name": artifact.get("name") if artifact else None,
+        "api_digest_available": bool(artifact and artifact.get("digest")),
+    }
+
+
+def classify_oracle_text(name, text):
+    """Classify an oracle source. A comment that names the generator is not an import."""
+    if re.search(r"""(?m)^import\s+.+\bgenerat|\bfrom\s+['\"][^'\"]*generat""", text):
+        return "IMPORTS_GENERATOR"
+    if "no certifican veracidad semántica" in text:
+        return "STRUCTURAL_STORED_KEY"
+    if re.search(r"Independent oracle|No generator inputs|Does not import the generator|no generator imports|without importing the generator", text, re.I):
+        return "INDEPENDENT_FROM_STIMULUS"
+    return "UNCLASSIFIED"
+
+
+def classify_scoring_oracle(text):
+    """A reference function compared with the engine is not a self-oracle."""
+    imports_engine = "evaluarAprobacion" in text and "scoring/models" in text
+    independent = "function reference(" in text and "function posteriorScore(" in text
+    if imports_engine and independent:
+        return "INDEPENDENT_REFERENCE"
+    if imports_engine:
+        return "SELF_ORACLE"
+    return "UNCLASSIFIED"
+
+
+def assess_stem02_observation(obs):
+    """Diagnostic STEM-02 contrast. Never grants product acceptance."""
+    findings = []
+    if obs.get("graph_complete") is False:
+        findings.append({
+            "id": "DEPENDENCY_GRAPH_INCOMPLETE",
+            "detail": "el planificador declara graph_complete=false; no autoriza REUSE selectivo",
+        })
+    for role in obs.get("oracle_roles") or []:
+        kind = role.get("role")
+        if kind == "IMPORTS_GENERATOR":
+            findings.append({"id": "ORACLE_IMPORTS_GENERATOR", "detail": f"{role.get('name')} importa un generador"})
+        elif kind == "STRUCTURAL_STORED_KEY":
+            findings.append({"id": "STORED_KEY_NOT_INDEPENDENT", "detail": f"{role.get('name')} no reconstruye la respuesta"})
+        elif kind == "SELF_ORACLE":
+            findings.append({"id": "SELF_ORACLE", "detail": f"{role.get('name')} usa el motor como su propia referencia"})
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-02; la ausencia de hallazgo no los descarta",
+        })
+    independent = any(r.get("role") in {"INDEPENDENT_FROM_STIMULUS", "INDEPENDENT_REFERENCE"} for r in (obs.get("oracle_roles") or []))
+    return {
+        "mechanism": "STEM-02",
+        "implementation_observed": True if independent else False if obs.get("oracle_roles") else None,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem02(root):
+    """Read the native PAA planner and oracle sources. No network."""
+    root = Path(root)
+    planner_path = root / "qa/certification/criterion-impact.mjs"
+    oracle_paths = [
+        "qa/certification/percentages-r207-oracle.mjs",
+        "qa/certification/fractions-r208-oracle.mjs",
+        "qa/certification/operations-exam-oracle.mjs",
+        "qa/certification/genetics-study-oracle.mjs",
+        "tests/stem-scoring-oracle.test.js",
+    ]
+    if not planner_path.is_file() or any(not (root / rel).is_file() for rel in oracle_paths):
+        return assess_stem02_observation({"checkout_incomplete": True, "oracle_roles": []})
+    planner = planner_path.read_text()
+    graph_complete = None
+    match = re.search(r"graph_complete\s*:\s*(true|false)", planner)
+    if match:
+        graph_complete = match.group(1) == "true"
+    roles = []
+    for rel in oracle_paths:
+        text = (root / rel).read_text()
+        role = classify_scoring_oracle(text) if rel.endswith("stem-scoring-oracle.test.js") else classify_oracle_text(rel, text)
+        roles.append({"name": rel, "role": role})
+    return assess_stem02_observation({"graph_complete": graph_complete, "oracle_roles": roles})
+
+
+def format_stem02_observation(obs):
+    lines = [
+        "### Observación local STEM-02",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-02 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_stem03_observation(obs):
+    """Diagnostic STEM-03 contrast. Never grants product acceptance or reuse."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-03; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("identity_index_present", "IDENTITY_INDEX_MISSING", "preventive-originality.mjs no exporta stimulusIdentityIndex y classifyIdentityPair"),
+            ("identity_consumer", "IDENTITY_CONSUMER_MISSING", "phuma-pair-baseline.mjs no consume stimulusIdentityIndex ni publica stimulus_index_summary"),
+            ("identity_test", "IDENTITY_TEST_MISSING", "tests/stem-adm-mechanisms.test.js no cubre duplicado exacto, permuta y consolidación G"),
+            ("planner_binds_stem03", "PLANNER_NO_STEM03_BINDING", "criterion-impact 7.11 no vincula evidencia STEM-03"),
+            ("overlap_observer", "NO_CI_OVERLAP_OBSERVER", "no existe observador nativo de solapamiento de comandos o workflows"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+    observed = bool(obs.get("identity_index_present") and obs.get("identity_consumer") and obs.get("identity_test"))
+    return {
+        "mechanism": "STEM-03",
+        "implementation_observed": True if observed else (None if obs.get("checkout_incomplete") else False),
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem03(root):
+    """Read the native PAA identity index, consumer, test and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/preventive-originality.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_stem03_observation({"checkout_incomplete": True})
+    preventive = (root / "qa/certification/preventive-originality.mjs").read_text(encoding="utf-8")
+    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    overlap = [p for p in (list((root / "scripts").glob("*overlap*")) + list((root / "qa/certification").glob("*overlap*")))
+               if p.is_file()]
+    return assess_stem03_observation({
+        "identity_index_present": ("export function stimulusIdentityIndex" in preventive
+                                    and "export function classifyIdentityPair" in preventive),
+        "identity_consumer": "stimulusIdentityIndex" in baseline and "stimulus_index_summary" in baseline,
+        "identity_test": all(token in tests for token in (
+            "STEM-03 PAA", "BLOCK_EXACT_DUPLICATE", "BLOCK_OPTION_PERMUTATION", "ALLOW_PARAMETRIC_CONSOLIDATION_G")),
+        "planner_binds_stem03": bool(re.search(r"STEM-03|stimulus.?ident|stimulus_index|identity_screen|overlap", planner, re.I)),
+        "overlap_observer": bool(overlap),
+    })
+
+
+def format_stem03_observation(obs):
+    lines = [
+        "### Observación local STEM-03",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-03 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_paa_stem04_observation(obs):
+    """Diagnostic STEM-04 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-04; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("runner", "M0_RUNNER_MISSING", "scripts/qa-module.mjs no contiene el runner nativo de siete etapas"),
+            ("seven_stages", "SEVEN_STAGE_COVERAGE_MISSING", "el runner no declara exactamente las siete etapas syntax, tests, coverage, quality, games, inventory y build"),
+            ("single_syntax_guard", "SINGLE_SYNTAX_REUSE_NOT_GUARDED", "el runner no limita la consolidación de build a la huella de syntax con fallback"),
+            ("ci_invocation", "NATIVE_RUNNER_NOT_IN_CI", "deploy.yml no invoca npm run qa:m0 una vez ni adjunta m0-verification"),
+            ("package_entry", "QA_M0_ENTRY_MISSING", "package.json no define qa:m0 como node scripts/qa-module.mjs M0"),
+            ("native_tests", "STEM04_NATIVE_TESTS_MISSING", "tests/qa-module.test.js no cubre etapa ausente, fallo, siete etapas y fallback de huella"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem04") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM04_BINDING",
+                "detail": "criterion-impact 7.11 no vincula evidencia STEM-04",
+            })
+        if obs.get("dependency_graph_complete") is False:
+            findings.append({
+                "id": "DEPENDENCY_GRAPH_INCOMPLETE",
+                "detail": "el planificador declara graph_complete=false; no autoriza REUSE selectivo",
+            })
+    required = ("runner", "seven_stages", "single_syntax_guard", "ci_invocation",
+                "package_entry", "native_tests")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-04",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem04(root):
+    """Read the native PAA M0 runner, workflow, package entry, tests and planner. No network."""
+    root = Path(root)
+    needed = [
+        "scripts/qa-module.mjs",
+        ".github/workflows/deploy.yml",
+        "package.json",
+        "tests/qa-module.test.js",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem04_observation({"checkout_incomplete": True})
+    runner = (root / "scripts/qa-module.mjs").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    package = json.loads((root / "package.json").read_text(encoding="utf-8"))
+    tests = (root / "tests/qa-module.test.js").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    block = re.search(r"const stages=\[(.*?)\];", runner, re.S)
+    stages = re.findall(r"(?m)^\s*\['([a-z]+)',", block.group(1)) if block else []
+    expected = ["syntax", "tests", "coverage", "quality", "games", "inventory", "build"]
+    return assess_paa_stem04_observation({
+        "runner": all(token in runner for token in (
+            "const stages=[", "export function evaluate", "export function run(")) and bool(stages),
+        "seven_stages": stages == expected,
+        "single_syntax_guard": all(token in runner for token in (
+            "export function syntaxFingerprint", "export function sharedBuildCommands",
+            "sharedSyntaxFrom:'syntax'", "syntaxExecutions:1")),
+        "ci_invocation": (deploy.count("npm run qa:m0") == 1 and "m0-verification" in deploy),
+        "package_entry": (package.get("scripts") or {}).get("qa:m0") == "node scripts/qa-module.mjs M0",
+        "native_tests": all(token in tests for token in (
+            "etapa obligatoria ausente bloquea cierre",
+            "solo etapas presentes y PASS permiten cierre",
+            "STEM-04 preserves all seven obligations",
+            "changed or unavailable fingerprint restores full original build")),
+        "planner_binds_stem04": bool(re.search(r"STEM-04|M0_REPORT|m0-evidence|m0-auditoria|m0-verification|ejecuci[oó]n nativa", planner)),
+        "dependency_graph_complete": False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem04_observation(obs):
+    lines = [
+        "### Observación local STEM-04",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-04 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_stem11_observation(obs):
+    """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
+    required={"batching":"BATCH_PLANNER_MISSING","indexing":"NATIVE_INDEX_MISSING",
+              "continuity":"M1_M2_CONTINUITY_MISSING","cas":"CAS_WRITER_GUARD_MISSING",
+              "planner":"CRITERION_PLANNER_711_MISSING","tests":"STEM11_NATIVE_TESTS_MISSING",
+              "no_pass_guard":"BATCH_PASS_GUARD_MISSING"}
+    findings=[]
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-11 en el checkout"})
+    for key,code in required.items():
+        if not obs.get(key): findings.append({"id":code,"detail":key})
+    if obs.get("ci_invocation") is False:
+        findings.append({"id":"STEM11_RUNNER_NOT_IN_CI","detail":"deploy.yml/qa:m0 no ejecutan la suite nativa npm test con los tests STEM-11"})
+    if obs.get("dependency_graph_complete") is False:
+        findings.append({"id":"DEPENDENCY_GRAPH_INCOMPLETE","detail":"snapshot conservador incompleto; REUSE selectivo permanece bloqueado"})
+    return {"mechanism":"STEM-11",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def assess_paa_stem05_observation(obs):
+    """Diagnostic STEM-05 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-05; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("incremental_index", "INCREMENTAL_INDEX_MISSING", "incremental-index.mjs no exporta digest, fingerprint ni buildIndex"),
+            ("pair_baseline_consumer", "PAIR_BASELINE_MISSING", "phuma-pair-baseline.mjs no consume el índice incremental ni publica baseline"),
+            ("native_tests", "STEM05_NATIVE_TESTS_MISSING", "tests/stem-adm-mechanisms.test.js no cubre evidencia per-criterio ni hashes falsos"),
+            ("ci_invocation", "STEM05_RUNNER_NOT_IN_CI", "deploy.yml o stem-audit.yml no invocan phuma-pair-baseline.mjs"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem05") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM05_BINDING",
+                "detail": "criterion-impact 7.11 no vincula evidencia incremental STEM-05",
+            })
+        if obs.get("dependency_graph_complete") is False:
+            findings.append({
+                "id": "DEPENDENCY_GRAPH_INCOMPLETE",
+                "detail": "el planificador declara graph_complete=false; no autoriza REUSE selectivo",
+            })
+    required = ("incremental_index", "pair_baseline_consumer", "native_tests", "ci_invocation")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-05",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem05(root):
+    """Read the native PAA incremental index, pair baseline, tests, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/incremental-index.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        "qa/certification/criterion-impact.mjs",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/stem-audit.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem05_observation({"checkout_incomplete": True})
+    index = (root / "qa/certification/incremental-index.mjs").read_text(encoding="utf-8")
+    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    return assess_paa_stem05_observation({
+        "incremental_index": all(token in index for token in (
+            "export const digest", "export function fingerprint", "export function buildIndex")),
+        "pair_baseline_consumer": ("incremental-index" in baseline or "digest" in baseline or "fingerprint" in baseline),
+        "native_tests": ("STEM-05 PAA" in tests),
+        "ci_invocation": (deploy.count("phuma-pair-baseline.mjs") >= 1 or stem_audit.count("phuma-pair-baseline.mjs") >= 1),
+        "planner_binds_stem05": (
+            "reviewedDossierSources(continuity.entries,continuity.adjudication)" in baseline
+            and "attachCriterionEvidence(continuity.entries,BANK,criterionOptions)" in baseline
+            and "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)" in baseline
+            and "actual!==row.source_sha256" in planner),
+        "dependency_graph_complete": False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem05_observation(obs):
+    lines = [
+        "### Observación local STEM-05",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-05 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_paa_stem06_observation(obs):
+    """Diagnostic STEM-06 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-06; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("continuity_cas", "CONTINUITY_CAS_MISSING", "continuity-cas.mjs no implementa lectura compartida, publicación CAS ni reclamación"),
+            ("production_batches", "PRODUCTION_BATCHES_MISSING", "production-batches.mjs no conserva el intento, los momentos M1/M2 ni claimWriter"),
+            ("continuity_cursor", "CONTINUITY_CURSOR_MISSING", "current-continuity-cursor.mjs no deriva ni valida el cursor"),
+            ("native_tests", "STEM06_NATIVE_TESTS_MISSING", "tests no cubren continuidad, CAS ni cursor"),
+            ("ci_invocation", "STEM06_RUNNER_NOT_IN_CI", "deploy.yml o stem-audit.yml no incluyen continuidad ni cursor"),
+            ("no_pass_guard", "STEM06_PASS_GUARD_MISSING", "el mecanismo no conserva CONTINUITY_ATTEMPT_ONLY_NO_PASS ni CAS_REJECTED"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+    required = ("continuity_cas", "production_batches", "continuity_cursor", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-06",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem06(root):
+    """Read the native PAA continuity, CAS, cursor and CI. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/continuity-cas.mjs",
+        "qa/certification/production-batches.mjs",
+        "qa/certification/current-continuity-cursor.mjs",
+        "qa/certification/incremental-index.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        "tests/adm-current-continuity-cursor.test.js",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/stem-audit.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem06_observation({"checkout_incomplete": True})
+    cas = (root / "qa/certification/continuity-cas.mjs").read_text(encoding="utf-8")
+    batches = (root / "qa/certification/production-batches.mjs").read_text(encoding="utf-8")
+    cursor = (root / "qa/certification/current-continuity-cursor.mjs").read_text(encoding="utf-8")
+    tests_a = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    tests_b = (root / "tests/adm-current-continuity-cursor.test.js").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    return assess_paa_stem06_observation({
+        "continuity_cas": all(token in cas for token in (
+            "readSharedAttempt", "publishCas", "casClaimWriter", "claimCurrentBatch", "CAS_REJECTED")),
+        "production_batches": all(token in batches for token in (
+            "validAttempt", "createContinuityAttempt", "observeContinuity", "recordMoment", "claimWriter")),
+        "continuity_cursor": all(token in cursor for token in (
+            "currentContinuityCursor", "assertContinuitySnapshot")),
+        "native_tests": ("STEM-06" in tests_a or "CAS_REJECTED" in tests_b),
+        "ci_invocation": (stem_audit.count("continuity-cas.mjs") >= 1 and stem_audit.count("current-continuity-cursor.mjs") >= 1),
+        "no_pass_guard": ("CONTINUITY_ATTEMPT_ONLY_NO_PASS" in batches and "CAS_REJECTED" in cas),
+    })
+
+
+def format_stem06_observation(obs):
+    lines = [
+        "### Observación local STEM-06",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-06 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+
+def assess_paa_stem07_observation(obs):
+    """Diagnostic STEM-07 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-07; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("cell_current_parity", "CELL_CURRENT_PARITY_MISSING", "cell-current-parity.mjs no exporta observePlayCellProvider"),
+            ("phuma_pair_baseline", "PHUMA_PAIR_BASELINE_MISSING", "phuma-pair-baseline.mjs no consume observePlayCellProvider"),
+            ("native_tests", "STEM07_NATIVE_TESTS_MISSING", "tests no cubren la observación del proveedor Cell de Play"),
+            ("ci_invocation", "STEM07_RUNNER_NOT_IN_CI", "stem-audit.yml o deploy.yml no invocan phuma-pair-baseline.mjs"),
+            ("no_pass_guard", "STEM07_PASS_GUARD_MISSING", "el mecanismo no conserva publication_authorized:false ni CAPABILITY_OBSERVATION_ONLY"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem07") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM07_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07",
+            })
+    required = ("cell_current_parity", "phuma_pair_baseline", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-07",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem07(root):
+    """Read the native PAA consumer of Play's cell provider projection. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/cell-current-parity.mjs",
+        "scripts/phuma-pair-baseline.mjs",
+        "tests/stem-adm-mechanisms.test.js",
+        ".github/workflows/stem-audit.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem07_observation({"checkout_incomplete": True})
+    parity = (root / "qa/certification/cell-current-parity.mjs").read_text(encoding="utf-8")
+    baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
+    deploy = ""
+    deploy_path = root / ".github/workflows/deploy.yml"
+    if deploy_path.is_file():
+        deploy = deploy_path.read_text(encoding="utf-8")
+    try:
+        # criterion-impact planner binding (diagnostic only)
+        planner_path = root / "qa/certification/criterion-impact.mjs"
+        planner = planner_path.read_text(encoding="utf-8") if planner_path.is_file() else ""
+        planner_binds = bool(re.search(r"STEM-07|cell.provider|cell-provider|cellProvider|guided|observePlayCellProvider", planner, re.I))
+    except (OSError, ValueError, TypeError):
+        planner_binds = False
+    return assess_paa_stem07_observation({
+        "cell_current_parity": ("export async function observePlayCellProvider" in parity),
+        "phuma_pair_baseline": ("observePlayCellProvider" in baseline),
+        "native_tests": ("STEM-07" in tests or "observePlayCellProvider" in tests),
+        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
+        "no_pass_guard": ("publication_authorized:false" in parity or "CAPABILITY_OBSERVATION_ONLY" in parity),
+        "planner_binds_stem07": planner_binds,
+    })
+
+
+def format_stem07_observation(obs):
+    lines = [
+        "### Observación local STEM-07",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-07 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+
+def assess_paa_stem08_observation(obs):
+    """Diagnostic STEM-08 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-08; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "macro-coverage.mjs no exporta productivityReview"),
+            ("policy_sentinel", "POLICY_SENTINEL_MISSING", "scripts/policy_sentinel.py no contiene el sentinel STEM-08"),
+            ("native_tests", "STEM08_NATIVE_TESTS_MISSING", "tests no cubren la productividad STEM-08"),
+            ("ci_invocation", "STEM08_RUNNER_NOT_IN_CI", "stem-audit.yml o deploy.yml no invocan phuma-pair-baseline.mjs"),
+            ("no_pass_guard", "STEM08_PASS_GUARD_MISSING", "el mecanismo no conserva PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem08") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM08_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la productividad o el sentinel STEM-08",
+            })
+    required = ("productivity_review", "policy_sentinel", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-08",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem08(root):
+    """Read the native PAA productivity review, sentinel, tests, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/macro-coverage.mjs",
+        "scripts/policy_sentinel.py",
+        "tests/stem-adm-mechanisms.test.js",
+        "scripts/phuma-pair-baseline.mjs",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem08_observation({"checkout_incomplete": True})
+    macro = (root / "qa/certification/macro-coverage.mjs").read_text(encoding="utf-8")
+    sentinel = (root / "scripts/policy_sentinel.py").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
+    stem_audit = ""
+    stem_audit_path = root / ".github/workflows/stem-audit.yml"
+    if stem_audit_path.is_file():
+        stem_audit = stem_audit_path.read_text(encoding="utf-8")
+    deploy = ""
+    deploy_path = root / ".github/workflows/deploy.yml"
+    if deploy_path.is_file():
+        deploy = deploy_path.read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    planner_binds = bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I))
+    return assess_paa_stem08_observation({
+        "productivity_review": ("export function productivityReview" in macro),
+        "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
+        "native_tests": ("STEM-08" in tests),
+        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
+        "no_pass_guard": ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS" in macro),
+        "planner_binds_stem08": planner_binds,
+    })
+
+
+def format_stem08_observation(obs):
+    lines = [
+        "### Observación local STEM-08",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-08 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_paa_stem09_observation(obs):
+    """Diagnostic STEM-09 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-09; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("reuse_runner", "REUSE_RUNNER_MISSING", "scripts/wait-exact-ci.mjs no implementa el consumo exacto STEM-09"),
+            ("native_tests", "STEM09_NATIVE_TESTS_MISSING", "tests/wait-exact-ci.test.js no cubre STEM-09"),
+            ("ci_invocation", "STEM09_RUNNER_NOT_IN_CI", "pages-docente.yml no invoca wait-exact-ci.mjs"),
+            ("no_pass_guard", "STEM09_PASS_GUARD_MISSING", "el mecanismo no conserva reuse_tests ni graph_complete:false"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem09") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM09_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la reutilización STEM-09",
+            })
+    required = ("reuse_runner", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-09",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem09(root):
+    """Read the native PAA reuse runner, tests, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "scripts/wait-exact-ci.mjs",
+        "tests/wait-exact-ci.test.js",
+        ".github/workflows/pages-docente.yml",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem09_observation({"checkout_incomplete": True})
+    wait_exact = (root / "scripts/wait-exact-ci.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/wait-exact-ci.test.js").read_text(encoding="utf-8")
+    pages = (root / ".github/workflows/pages-docente.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    return assess_paa_stem09_observation({
+        "reuse_runner": ("STEM-09" in wait_exact),
+        "native_tests": ("STEM-09" in tests),
+        "ci_invocation": ("wait-exact-ci.mjs" in pages),
+        "no_pass_guard": ("reuse_tests" in pages and "graph_complete:false" in planner),
+        "planner_binds_stem09": bool(re.search(r"STEM-09|reuse|wait.exact|graph_complete", planner, re.I)),
+    })
+
+
+def format_stem09_observation(obs):
+    lines = [
+        "### Observación local STEM-09",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-09 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def assess_paa_stem10_observation(obs):
+    """Diagnostic STEM-10 contrast for PAA. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-10; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("cell_scope", "STEM10_SELECTOR_MISSING", "scripts/qa-module.mjs no expone cellCandidateScope para la excepción editorial"),
+            ("native_tests", "STEM10_NATIVE_TESTS_MISSING", "tests/stem-10-cell-scope.test.js no cubre STEM-10"),
+            ("ci_invocation", "STEM10_RUNNER_NOT_IN_CI", "deploy.yml no invoca qa-module.mjs --cell-scope"),
+            ("no_pass_guard", "STEM10_PASS_GUARD_MISSING", "criterion-impact.mjs no conserva new_pass:0, reuse_authorized:false ni graph_complete:false"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem10") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM10_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la selección de regresión por impacto STEM-10",
+            })
+    required = ("cell_scope", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-10",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_paa_stem10(root):
+    """Read the native PAA selector, tests, workflow and planner. No network."""
+    root = Path(root)
+    needed = [
+        "scripts/qa-module.mjs",
+        "tests/stem-10-cell-scope.test.js",
+        ".github/workflows/deploy.yml",
+        "qa/certification/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_paa_stem10_observation({"checkout_incomplete": True})
+    module = (root / "scripts/qa-module.mjs").read_text(encoding="utf-8")
+    tests = (root / "tests/stem-10-cell-scope.test.js").read_text(encoding="utf-8")
+    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
+    return assess_paa_stem10_observation({
+        "cell_scope": ("cellCandidateScope" in module and "resolveCellCandidateScope" in module),
+        "native_tests": ("STEM-10" in tests),
+        "ci_invocation": ("qa-module.mjs --cell-scope" in deploy),
+        "no_pass_guard": all(tok in planner for tok in ("new_pass:0", "reuse_authorized:false", "graph_complete:false")),
+        "planner_binds_stem10": bool(re.search(r"STEM-10|impact|criterion|cell", planner, re.I)),
+    })
+
+
+def format_stem10_observation(obs):
+    lines = [
+        "### Observación local STEM-10",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-10 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
+def observe_paa_stem11(root):
+    root=Path(root)
+    paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
+           "qa/certification/continuity-cas.mjs","qa/certification/criterion-impact.mjs",
+           "qa/certification/current-continuity-cursor.mjs","tests/stem-adm-mechanisms.test.js",
+           "tests/adm-current-continuity-cursor.test.js",".github/workflows/deploy.yml",
+           "package.json"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem11_observation({"checkout_incomplete":True})
+    batch,index,cas,planner,cursor,tests_a,tests_b,deploy,pkg=[(root/p).read_text() for p in paths]
+    return assess_stem11_observation({
+        "batching":all(x in batch for x in ("buildBatches","simBatches","writer_lanes","batch_limit")),
+        "indexing":all(x in index for x in ("buildIndex","fingerprint","stimulusKey")),
+        "continuity":all(x in batch for x in ("validAttempt","recordMoment","claimWriter","M1","M2")) and
+                     all(x in cursor for x in ("currentContinuityCursor","writer_lanes")),
+        "cas":all(x in cas for x in ("claimCurrentBatch","casClaimWriter","CAS_REJECTED")),
+        "planner":all(x in planner for x in ("criterionImpact","7.11","graph_complete:false")),
+        "tests":all(x in tests_a for x in ("continuity-cas","casClaimWriter","CAS_REJECTED")) and
+                all(x in tests_b for x in ("buildBatches","901","writer_lanes","claimCurrentBatch")),
+        "ci_invocation":("npm run qa:m0" in deploy and '"test": "node --test tests/*.test.js"' in pkg),
+        "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
+        "dependency_graph_complete":False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem11_observation(obs):
+    lines=["### Observación local STEM-11",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La presencia de código/pruebas no acredita un lote real, adjudicación integral ni lease vivo."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: el grafo incompleto conserva fallback amplio; E1/E2 se cotejan por separado."]
+    return lines
+
+
+def assess_stem12_observation(obs):
+    """Static STEM-12 capability contrast; never authenticates E1 or product acceptance."""
+    required={"cohort_isolation":"COHORT_ISOLATION_MISSING",
+              "output_lock":"OUTPUT_LOCK_MISSING",
+              "bounded_workers":"BOUNDED_WORKERS_MISSING",
+              "fail_closed_aggregation":"FAIL_CLOSED_AGGREGATOR_MISSING",
+              "receipt_binding":"RECEIPT_BINDING_MISSING",
+              "native_tests":"STEM12_NATIVE_TESTS_MISSING",
+              "ci_invocation":"STEM12_RUNNER_NOT_IN_CI",
+              "no_pass_guard":"BROWSER_PASS_GUARD_MISSING"}
+    findings=[]
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-12 en el checkout"})
+    for key,code in required.items():
+        if not obs.get(key): findings.append({"id":code,"detail":key})
+    if obs.get("dependency_graph_complete") is False:
+        findings.append({"id":"DEPENDENCY_GRAPH_INCOMPLETE","detail":"snapshot conservador incompleto; REUSE selectivo permanece bloqueado"})
+    return {"mechanism":"STEM-12",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def observe_paa_stem12(root):
+    root=Path(root)
+    paths=["scripts/run-adm-browser-cohorts.mjs","tests/adm-browser-cohort-receipts.test.js",
+           ".github/workflows/deploy.yml","package.json",
+           "qa/certification/criterion-impact.mjs","qa/certification/production-batches.mjs"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem12_observation({"checkout_incomplete":True})
+    cohorts,tests,deploy,pkg,planner,batch=[(root/p).read_text(encoding="utf-8") for p in paths]
+    return assess_stem12_observation({
+        "cohort_isolation":all(x in cohorts for x in ("checkIsolation","expectedCohort","content_hash","assert.equal(plan.find(s=>s.lane==='matematicas').port,4173)")),
+        "output_lock":all(x in cohorts for x in ("withOutputLock","checkPort",".adm-r98.lock")),
+        "bounded_workers":"Promise.all([worker(),worker()])" in cohorts and "errors.push" in cohorts,
+        "fail_closed_aggregation":all(x in cohorts for x in ("checkResults","assert.deepEqual(errors,[])","missing or incomplete lane")) and "worker failed" in tests,
+        "receipt_binding":all(x in cohorts for x in ("validateCohortReport","BROWSER_SUBCHECK_NO_SEMANTIC_PASS","missing checkout")) and "missing run ID" in tests,
+        "native_tests":all(x in tests for x in ("checkIsolation","withOutputLock","checkResults","validateCohortReport","worker failed")),
+        "ci_invocation":("node scripts/run-adm-browser-cohorts.mjs" in deploy and "npm run qa:m0" in deploy and '"test": "node --test tests/*.test.js"' in pkg),
+        "no_pass_guard":all(x in cohorts for x in ("BROWSER_SUBCHECK_NO_SEMANTIC_PASS","semantic_pass:0","new_pass:0")),
+        "dependency_graph_complete":False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem12_observation(obs):
+    lines=["### Observación local STEM-12",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "El aislamiento y el agregador en código/pruebas no acreditan tiempo de pared, estabilidad ni coste real."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta navegadores ni mide coste; el grafo incompleto conserva fallback amplio; E1/E2 se cotejan por separado."]
+    return lines
+
+
+def assess_stem13_observation(obs):
+    """Static STEM-13 scope/lineage control contrast; never authenticates E1 or product acceptance."""
+    required={"scope_selector":"SCOPE_SELECTOR_MISSING",
+              "same_decision_tests_and_receipts":"CELL_SCOPE_DECISION_DRIFT",
+              "lineage_identity":"LINEAGE_BINDING_MISSING",
+              "trusted_publication":"TRUSTED_PUBLICATION_GUARD_MISSING",
+              "artifact_consumer_binding":"ARTIFACT_CONSUMER_BINDING_MISSING",
+              "native_tests":"STEM13_NATIVE_TESTS_MISSING",
+              "ci_invocation":"STEM13_RUNNER_NOT_IN_CI",
+              "no_pass_guard":"STEM13_PASS_GUARD_MISSING"}
+    findings=[]
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-13 en el checkout"})
+    for key,code in required.items():
+        if not obs.get(key): findings.append({"id":code,"detail":key})
+    if obs.get("branch_name_gate"):
+        findings.append({"id":"BRANCH_NAME_GATE","detail":"compuertas por nombre de rama histórico: " + ", ".join(obs.get("branch_gate_files") or ["no listadas"])})
+    if obs.get("dependency_graph_complete") is False:
+        findings.append({"id":"DEPENDENCY_GRAPH_INCOMPLETE","detail":"snapshot conservador incompleto; REUSE selectivo permanece bloqueado"})
+    return {"mechanism":"STEM-13",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def observe_paa_stem13(root):
+    root=Path(root)
+    paths=[".github/workflows/deploy.yml",".github/workflows/r54-bilateral.yml",
+           ".github/workflows/pages-docente.yml","scripts/qa-module.mjs",
+           "tests/stem-10-cell-scope.test.js","tests/stem-adm-mechanisms.test.js",
+           "scripts/publish-cell-exclusive-pending.mjs","package.json",
+           "qa/certification/criterion-impact.mjs"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem13_observation({"checkout_incomplete":True})
+    deploy,r54,pages,module,scope_tests,mechanism_tests,publish,pkg,planner=[(root/p).read_text(encoding="utf-8") for p in paths]
+    workflows=root/".github/workflows"
+    branch_gate_files=sorted(p.name for p in workflows.glob("*.yml")
+                             if "head_ref ==" in p.read_text(encoding="utf-8"))
+    return assess_stem13_observation({
+        "scope_selector":all(x in module for x in ("cellCandidateScope","resolveCellCandidateScope","README_EDITORIAL_ONLY","LINEAGE_MISMATCH","DIFF_INCOMPLETE","SUBSTANTIVE_OR_MIXED_CHANGE","--cell-scope")),
+        "same_decision_tests_and_receipts":deploy.count("steps.cell_scope.outputs.required == 'true'")>=4 and all(x in deploy for x in ("audit-cell-repaired-exclusive-browser.mjs","audit-cell-study-repaired-browser.mjs","adm-cell-repaired-exclusive-browser-h","adm-cell-repaired-study-browser-h")),
+        "lineage_identity":all(x in module for x in ("SHA40","headSha!==githubSha||firstParentSha!==baseSha","--no-renames","GITHUB_EVENT_NAME")) and "unknown base, wrong checkout lineage" in scope_tests,
+        "trusted_publication":all(x in pages for x in ("workflow_run","head_branch == 'main'","head_repository.full_name == github.repository","conclusion == 'success'","wait-exact-ci.mjs")),
+        "artifact_consumer_binding":all(x in publish for x in ("ADM-cell-current-pair-equivalence.json","stale pair dependency","prepareCellPublication","artifact_digest","EXECUTED_CURRENT_PAIR_EQUIVALENCE_NO_PASS")),
+        "native_tests":all(x in scope_tests for x in ("README_EDITORIAL_ONLY","firstParentSha","resolveCellCandidateScope")) and "STEM-06 PAA: branch/SHA wait keeps attempt" in mechanism_tests,
+        "ci_invocation":("node scripts/qa-module.mjs --cell-scope" in deploy and "npm run qa:m0" in deploy and '"test": "node --test tests/*.test.js"' in pkg),
+        "no_pass_guard":all(x in publish for x in ("new_pass:0","EXECUTED_CURRENT_PAIR_EQUIVALENCE_NO_PASS","full_exam_enabled:false")),
+        "branch_name_gate":bool(branch_gate_files),
+        "branch_gate_files":branch_gate_files,
+        "dependency_graph_complete":False if "graph_complete:false" in planner else None,
+    })
+
+
+def format_stem13_observation(obs):
+    lines=["### Observación local STEM-13",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La selección por alcance y el linaje en código/pruebas no conceden evidencia ni autorizan omitir controles."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta workflows ni verifica ramas remotas; el grafo incompleto conserva fallback amplio; E1/E2 se cotejan por separado."]
+    return lines
+
+def assess_stem14_observation(obs):
+    required = {
+        "profile_contract": "PROFILE_CONTRACT_MISSING",
+        "uni_review": "UNI_REVIEW_MISSING",
+        "validated_profile_consumption": "VALIDATED_PROFILE_CONSUMPTION_MISSING",
+        "native_tests": "STEM14_NATIVE_TESTS_MISSING",
+        "trusted_publication": "TRUSTED_PUBLICATION_GUARD_MISSING",
+        "ci_invocation": "STEM14_RUNNER_NOT_IN_CI",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-14 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    if obs.get("branch_name_gate"):
+        findings.append({"id":"BRANCH_NAME_GATE","detail":"compuertas por nombre de rama histórico: " + ", ".join(obs.get("branch_gate_files") or ["no listadas"])})
+    return {"mechanism":"STEM-14",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+def observe_paa_stem14(root):
+    root=Path(root)
+    paths=["scripts/qa-module.mjs",
+           "scripts/publish-cell-exclusive-pending.mjs",
+           ".github/workflows/deploy.yml",
+           ".github/workflows/pages-docente.yml",
+           "tests/stem-adm-mechanisms.test.js",
+           ".github/workflows/stem-audit.yml"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem14_observation({"checkout_incomplete":True})
+    qa_module=(root/paths[0]).read_text(encoding="utf-8")
+    publisher=(root/paths[1]).read_text(encoding="utf-8")
+    deploy=(root/paths[2]).read_text(encoding="utf-8")
+    pages=(root/paths[3]).read_text(encoding="utf-8")
+    tests=(root/paths[4]).read_text(encoding="utf-8")
+    audit=(root/paths[5]).read_text(encoding="utf-8")
+    workflows=root/".github/workflows"
+    branch_gate_files=sorted(p.name for p in workflows.glob("*.yml")
+                             if "head_ref ==" in p.read_text(encoding="utf-8"))
+    return assess_stem14_observation({
+        "profile_contract":all(x in qa_module for x in ("cellCandidateScope","resolveCellCandidateScope")),
+        "uni_review":("uni_review" in publisher or "REPASO-UNI" in publisher or "uni_review" in deploy),
+        "validated_profile_consumption":("cell_scope" in deploy and "publish-cell-exclusive-pending.mjs" in deploy),
+        "native_tests":("cellCandidateScope" in tests or "resolveCellCandidateScope" in tests),
+        "trusted_publication":all(x in pages for x in ("workflow_run","conclusion == 'success'","event == 'push'","head_branch == 'main'","head_repository.full_name == github.repository")),
+        "ci_invocation":("stem-audit" in audit or "test_stem_audit" in audit),
+        "branch_name_gate":bool(branch_gate_files),
+        "branch_gate_files":branch_gate_files,
+    })
+
+def format_stem14_observation(obs):
+    lines=["### Observación local STEM-14",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "El perfil validado y su consumo en PAA no conceden promoción pedagógica ni aceptación."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta el validador real ni verifica rutas remotas; E1/E2 se cotejan por separado."]
+    return lines
+
+def assess_stem15_observation(obs):
+    required = {
+        "pace_measurement": "PACE_MEASUREMENT_MISSING",
+        "sac_signals": "SAC_SIGNALS_MISSING",
+        "productivity_view": "PRODUCTIVITY_VIEW_MISSING",
+        "native_tests": "STEM15_NATIVE_TESTS_MISSING",
+        "ci_invocation": "STEM15_RUNNER_NOT_IN_CI",
+        "no_pass_guard": "STEM15_PASS_GUARD_MISSING",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-15 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    return {"mechanism":"STEM-15",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+def observe_paa_stem15(root):
+    root=__import__("pathlib").Path(root)
+    paths=["scripts/policy_sentinel.py" if (root/"scripts/policy_sentinel.py").is_file() else None]
+    # PAA may not have policy_sentinel; fall back to package.json/scripts
+    perf_path=root/"scripts/audit-m3-performance.mjs"
+    policy_path=root/"scripts/policy_sentinel.py"
+    deploy_path=root/".github/workflows/deploy.yml"
+    tests_path=root/"tests/stem-adm-mechanisms.test.js"
+    if not deploy_path.is_file():
+        return assess_stem15_observation({"checkout_incomplete":True})
+    deploy=deploy_path.read_text(encoding="utf-8")
+    tests=tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
+    policy=policy_path.read_text(encoding="utf-8") if policy_path.is_file() else ""
+    perf=perf_path.read_text(encoding="utf-8") if perf_path.is_file() else ""
+    stem_audit_path=root/".github/workflows/stem-audit.yml"
+    stem_audit=stem_audit_path.read_text(encoding="utf-8") if stem_audit_path.is_file() else ""
+    return assess_stem15_observation({
+        "pace_measurement":("perf_hooks" in perf and "performance.now" in perf),
+        "sac_signals":bool(__import__("re").search(r"SAC", policy) or __import__("re").search(r"SAC", deploy)),
+        "productivity_view":("productivity" in policy.lower() and "view" in policy.lower()),
+        "native_tests":("STEM-15" in tests or "stem15" in tests.lower()),
+        "ci_invocation":("stem_audit.py" in stem_audit),
+        "no_pass_guard":("never grants PASS" in policy),
+    })
+
+def format_stem15_observation(obs):
+    lines=["### Observación local STEM-15",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La medición de rendimiento y SAC no concede PASS, REUSE ni aceptación de producto."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no mide tiempos reales ni verifica SAC efectivo; E1/E2 se cotejan por separado."]
+    return lines
+
+
+def audit_stem_receipts():
+    """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
+    records = []
+    source_records = []
+    malformed = {}
+    for stem_id in STEM_RECEIPT_IDS:
+        path = f"qa/stem/STEM-{stem_id}.md"
+        payload = gh(f"repos/{REPO}/contents/{path}")
+        if payload.get("encoding") != "base64" or not payload.get("content"):
+            raise ValueError(f"No se pudo leer la ficha nativa {path}")
+        import base64
+        markdown = base64.b64decode(payload["content"]).decode("utf-8")
+        for line in markdown.splitlines():
+            record = parse_stem_receipt_line(line, stem_id)
+            if record:
+                records.append(record)
+            elif stem_id in LOCAL_E1_IDS and RECEIPT_RUN_RE.search(line) and "/artifacts/" in line:
+                malformed[stem_id] = malformed.get(stem_id, 0) + 1
+            source = parse_stem_source_line(line, stem_id)
+            if source:
+                source_records.append(source)
+
+    if not records:
+        return ["### Recibos STEM-" + "/".join(STEM_RECEIPT_IDS), "REVIEW: no se encontraron recibos enlazados en las fichas."]
+
+    cache = {}
+    results = []
+    for record in records:
+        key = (record["repository"], record["run_id"])
+        if key not in cache:
+            repo, run_id = key
+            run = gh(f"repos/{repo}/actions/runs/{run_id}")
+            jobs = collection(
+                f"repos/{repo}/actions/runs/{run_id}/attempts/{run.get('run_attempt', 1)}/jobs",
+                "jobs", count_key="total_count",
+            )
+            artifacts = collection(
+                f"repos/{repo}/actions/runs/{run_id}/artifacts",
+                "artifacts", count_key="total_count",
+            )
+            cache[key] = (run, jobs, artifacts)
+        run, jobs, artifacts = cache[key]
+        results.append(assess_stem_receipt(record, run, jobs, artifacts))
+
+    verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
+
+    # Resolve each E2 source against a same-repository E1 receipt and its exact checkout.
+    source_results = []
+    for source in source_records:
+        matching = next((r for r in results
+                         if (source["stem_id"] not in LOCAL_E1_IDS or r["status"] == "VERIFIED_METADATA")
+                         if r["stem_id"] == source["stem_id"] and r["repository"] == REPO), None)
+        if matching is None:
+            source_results.append(assess_stem_source(
+                source, error="no same-repository E1 receipt for this STEM mechanism"))
+            continue
+        receipt_key = (matching["repository"], matching["run_id"])
+        run = cache[receipt_key][0]
+        checkout = run.get("head_sha")
+        if not checkout:
+            source_results.append(assess_stem_source(
+                source, error="E1 receipt has no checkout SHA"))
+            continue
+        try:
+            payload = gh(f"repos/{REPO}/contents/{source['path']}?ref={checkout}")
+            source_results.append(assess_stem_source(source, payload))
+        except Exception as exc:
+            source_results.append(assess_stem_source(
+                source, error=f"GitHub source lookup failed: {exc}"))
+
+    verified_sources = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
+    lines = [
+        "### Recibos STEM-" + "/".join(STEM_RECEIPT_IDS),
+        f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
+        "",
+        "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
+        "|---|---|---:|---:|---|---|",
+    ]
+    for sid, count in sorted(malformed.items()):
+        lines.insert(1, f"REVIEW STEM-{sid} · vínculos incompatibles de trabajo y artefacto ({count})")
+    for result in results:
+        sha = (result.get("head_sha") or "UNKNOWN")[:12]
+        status = result["status"]
+        if result["errors"]:
+            status += ": " + "; ".join(result["errors"])
+        if result.get("event") == "pull_request":
+            status += " (PR; no implica merge)"
+        if result.get("declared_sha256") and not result.get("api_digest_available"):
+            status += " (SHA declarado; digest API no expuesto)"
+        lines.append(
+            f"| STEM-{result['stem_id']} | {result['label']} | "
+            f"[{result['run_id']}]({result['run_url']}) / {result['job_id']} | "
+            f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
+        )
+    lines += [
+        "",
+        "### Huellas E2 del checkout E1",
+        f"Blobs verificados: **{verified_sources}/{len(source_results)}**. La verificación de fuente no concede PASS ni REUSE.",
+        "",
+        "| Mecanismo | Ruta | SHA declarado | SHA real en checkout | Estado |",
+        "|---|---|---|---|---|",
+    ]
+    for result in source_results:
+        actual = (result.get("actual_sha") or "UNKNOWN")[:12]
+        status = result["status"]
+        if result["errors"]:
+            status += ": " + "; ".join(result["errors"])
+        lines.append(
+            f"| STEM-{result['stem_id']} | `{result['path']}` | "
+            f"`{result['declared_sha'][:12]}` | `{actual}` | {status} |"
+        )
+    scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
+    if scope_notes:
+        lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
+    return lines
+
+
 def main():
     start, end = window()
     s, e = iso(start), iso(end)
@@ -237,6 +1661,21 @@ def main():
         r["name"] = (r.get("name") or "").splitlines()[0][:70]
 
     comments = comments_in_window(start, end)
+    receipt_lines = audit_stem_receipts()
+    stem02_lines = format_stem02_observation(observe_paa_stem02(Path(".")))
+    stem03_lines = format_stem03_observation(observe_paa_stem03(Path(".")))
+    stem04_lines = format_stem04_observation(observe_paa_stem04(Path(".")))
+    stem05_lines = format_stem05_observation(observe_paa_stem05(Path(".")))
+    stem06_lines = format_stem06_observation(observe_paa_stem06(Path(".")))
+    stem07_lines = format_stem07_observation(observe_paa_stem07(Path(".")))
+    stem08_lines = format_stem08_observation(observe_paa_stem08(Path(".")))
+    stem09_lines = format_stem09_observation(observe_paa_stem09(Path(".")))
+    stem10_lines = format_stem10_observation(observe_paa_stem10(Path(".")))
+    stem11_lines = format_stem11_observation(observe_paa_stem11(Path(".")))
+    stem12_lines = format_stem12_observation(observe_paa_stem12(Path(".")))
+    stem13_lines = format_stem13_observation(observe_paa_stem13(Path(".")))
+    stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
+    stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -277,7 +1716,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines + [""] + stem14_lines + [""] + stem15_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

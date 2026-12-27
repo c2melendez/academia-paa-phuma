@@ -1,32 +1,9 @@
 # STEM-05 · Evidencia incremental · PAA
 
-**Parcial · 23 de diciembre de 2026**
-Corte de main `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `4703ae797b98b764c21e3d92f654ff7fccab2e46` (CI del corte en éxito; observación STEM-05 empujada en este corte).
 
-## Revisión propuesta después del PR #388
-
-El consumidor 7.11 ahora contrasta los expedientes con el [ZIP 17705578438](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/artifacts/17705578438) de la ejecución 51437380028, trabajo 158945610669. Las huellas por ID incluyen contenido, estímulo, versión y decisiones. Se contrastaron los bytes de siete archivos del checkout `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`. El registro numérico histórico permanece separado.
-
-| Evidencia 7.11 | Criterios |
-|---|---:|
-| Operaciones con expediente y oráculo | 99 |
-| Operaciones con observación H | 18 |
-| Disciplinarios con revisión individual | 210 |
-| Sin evaluación | 7.601 |
-| Solo señal por revisar | 408 |
-
-La ejecución local vinculó **327 de 8.336** criterios de 48 IDs, incluidos 24 con evaluación insuficiente. Los 8.009 restantes requieren evidencia individual. El mapa subió de 29 a 32 dependencias y sigue siendo conservador. Con el índice de 989 IDs se mantuvieron 866 revalidaciones y 176 bloqueos. Cero PASS nuevos. Pasaron 61 pruebas, incluidas alteración de oráculo, sustitución de identidad, revisión incompatible y aislamiento entre expedientes.
-
-## Corte integrado anterior
-
-Ejecuté `node scripts/phuma-pair-baseline.mjs` sin línea base y después con `phuma-certification-continuity.json` del [artefacto 17012826874](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49822018770/artifacts/17012826874) en `reports/stem05-reviewed-baseline.json`. SHA-256 del ZIP `4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b`. El índice histórico de 989 IDs es solo referencia de identidad.
-
-| Flujo | Estado | Distribución de los 1.042 IDs |
-|---|---|---|
-| M0 general | RECOVER_BASELINE | 849 completar, 17 reparar, 176 resolver bloqueos |
-| STEM-05 con base | COMPARED | 866 revalidar, 176 resolver bloqueos |
-
-La segunda ejecución reprodujo íntegramente el índice, las dependencias, el impacto y los lotes del trabajo STEM-05. Hay 53 IDs nuevos, cero retirados y 1.042 afectados. Las 29 huellas de dependencia coinciden con los archivos. La cobertura sigue siendo amplia e incompleta. Ninguno de los 8.336 criterios tiene fuente 7.11 vinculada. Los 60 controles locales de índice, ejecución, autoridad, QA y despacho pasaron. Completar los recibos individuales y el mapa transitivo por criterio antes de habilitar reutilización.
+Ejecuté `node scripts/phuma-pair-baseline.mjs` con `reports/stem05-reviewed-baseline.json`; reprodujo el índice, las dependencias, el impacto y los lotes del trabajo STEM-05. Pasaron las pruebas locales de mecanismos STEM-05. Conservar la comprobación de entradas del recibo compartido antes de compilar. Este flujo general registra `RECOVER_BASELINE` para STEM-05. La comparación completa pertenece al trabajo específico que se documenta en [STEM-05](STEM-05.md).
 
 ## Recibos verificados
 
@@ -34,3 +11,89 @@ La segunda ejecución reprodujo íntegramente el índice, las dependencias, el i
 - [stem05-criterion-impact · ejecución 51437380028, trabajo 158945610669](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/job/158945610669) · [ZIP 17705578438](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/artifacts/17705578438) · SHA-256 `01cdd185025d8ffebba6df9a9ade1b12eb4eb40507bc3a86a764f949ece7c8bb`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+## Auditoría independiente STEM-05 · corte 2026-12-24 · PAA
+
+**Alcance:** evidencia incremental por ID y hash, vinculación per-criterio a bytes de fuente, baseline y planificador 7.11 en PAA-PHUMA. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de reactivos, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Índice incremental nativo.** `qa/certification/incremental-index.mjs` (blob `0b6d06c15cc2df1c020044acb96ade23e994782f`) exporta `digest`, `fingerprint` y `buildIndex`. Reconstruye la identidad de estímulos, agrupa colisiones y señales estructurales, y compara contra el baseline; no concede promoción semántica.
+- **Consumidor del baseline.** `scripts/phuma-pair-baseline.mjs` (blob `e84dd5e099dc062bb92fce6be19e1b260686e682`) consume el índice incremental y publica el baseline revisado `reports/stem05-reviewed-baseline.json`.
+- **Pruebas nativas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) contiene pruebas STEM-05 de evidencia per-criterio, hashes falsos, digest de dependencias, nuevos y retirados IDs, y consumo del workflow STEM.
+- **Workflow y entrada.** `.github/workflows/deploy.yml` (blob `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79`) invoca `node scripts/phuma-pair-baseline.mjs` en el job `validate`. `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) ejecuta el baseline y publica `stem05-criterion-impact`.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` (blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`) declara `graph_complete:false` y referencia un baseline histórico de artefacto M0 marcado `HISTORICAL_SYNTHETIC_IDENTITY_ONLY`. No autentica los bytes actuales ni vincula el recibo STEM-05 del HEAD.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
+
+- Al comparar con el checkout E1 `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe` de la ficha: `qa/certification/criterion-impact.mjs` conserva el blob; `qa/certification/incremental-index.mjs` y `scripts/phuma-pair-baseline.mjs` cambiaron después del checkout E1. La evidencia histórica se conserva, pero no verifica esos sucesores.
+- El planificador 7.11 declara `graph_complete=false`; el REUSE selectivo permanece bloqueado.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`) declara STEM-05 `IMPLEMENTADO / VIGENTE` con el E1 histórico, no con este HEAD.
+
+### Recibos contrastados
+
+- **Recibo E1 de la ficha.** Run `51437380009`, job `validate` `158945610229` en éxito, checkout `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`, evento `push`, intento 1; artefacto `m0-verification` `17705278732` no expirado con digest `sha256:0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`, igual al declarado. Run `51437380028`, job `stem05` `158945610669` en éxito; artefacto `stem05-criterion-impact` `17705578438` con digest `sha256:01cdd185025d8ffebba6df9a9ade1b12eb4eb40507bc3a86a764f949ece7c8bb`, igual al declarado.
+- **CI del corte.** Sobre la punta `4703ae7`: `Auditoría STEM horaria` run `51668167987` en éxito (test job `159713666692`, stem05 `159713666962`, auditor `159713737693`), `R54 bilateral visible screen` run `51668168130` en éxito (compare `159713666846`) y `Validate and build Academia PAA PHUMA` run `51668168084` en éxito (validate `159708471888`, browser-adm `159708472398`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
+
+### Hallazgos
+
+- **H-05-01 · Evidencia incremental observada.** Índice incremental por ID y hash, consumidor del baseline, pruebas nativas y ejecución en CI están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-05-02 · El planificador 7.11 no vincula recibos ni bytes STEM-05.** Solo conserva un baseline histórico declarado identidad sintética; no verifica bytes ni recibos actuales. Estado: **ABIERTA**.
+- **H-05-03 · Grafo de dependencias incompleto.** `graph_complete=false` mantiene bloqueado el REUSE selectivo; ya registrado en STEM-02. Estado: **SALVAGUARDA ACTIVA**.
+- **H-05-04 · Drift E1/E2 parcial.** `qa/certification/incremental-index.mjs` y `scripts/phuma-pair-baseline.mjs` cambiaron después del checkout E1; la ficha y el recibo no verifican los blobs actuales. Estado: **REVALIDACIÓN PENDIENTE PARCIAL**.
+- **H-05-05 · Sin observador de solapamiento CI/M0.** Heredado de H-03-01 PAA; no hay medición de comandos o pasos repetidos en M0 ni entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `1072b474` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `4703ae7`, con CI del corte en éxito y recibo E1 contrastado.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `stem_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el índice incremental, el consumidor del baseline, la prueba nativa, la invocación en CI ni el vínculo STEM-05 en el planificador 7.11. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkout incluye `qa/certification/incremental-index.mjs`, `scripts/phuma-pair-baseline.mjs`, `tests/stem-adm-mechanisms.test.js` y `qa/certification/criterion-impact.mjs`. Detecta índice ausente, consumidor ausente, pruebas ausentes, invocación de CI ausente, planificador sin vínculo STEM-05 y grafo de dependencias incompleto. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
+
+**Pruebas locales:** `test_stem_audit.py` **53/53 OK**. La observación local real devuelve: implementación observada `True`; hallazgo `DEPENDENCY_GRAPH_INCOMPLETE`; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+
+### Recomendaciones y estado
+
+- **R-05-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-05-02 — Incorporar la observación STEM-05 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA** (53/53 en local; CI del corte en éxito).
+- **R-05-03 — Vincular los recibos STEM-05 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-05-04 — Renovar un E1 del HEAD actual para `qa/certification/incremental-index.mjs` y `scripts/phuma-pair-baseline.mjs`, conservando test y planificador que ya coinciden.** Estado: **PENDIENTE**.
+- **R-05-05 — Mantener fallback amplio mientras `graph_complete=false`; no habilitar REUSE selectivo.** Estado: **VIGENTE como límite de alcance**.
+- **R-05-06 — Incorporar un observador nativo de solapamiento CI/M0 reutilizando el instrumento de Play o el de Academia_Play, sin crear ledger paralelo.** Estado: **PENDIENTE** (heredada de R-03-03).
+- **R-05-07 — Mantener la identidad por ID y hash; no atribuir ahorro temporal.** Estado: **VIGENTE como límite de alcance**.
+- **R-05-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** evidencia incremental observada en PAA-PHUMA con índice por ID y hash y consumidor del baseline; el vínculo 7.11, el grafo completo y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-05
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI.
+- Huella de la entrada local · `cca0206ad65f2e2c448088a11e7ef2c1b066d1f5c8db82734170913c1f3d5604`
+- Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-05 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+- [CI 160889601552](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52034813496/job/160889601552) · [ZIP 17945613978](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52034813496/artifacts/17945613978) · SHA-256 `6b2675e28cb1c4d2599dcbb93eb67a0caea74a96c560aaff7d2a310466237ae0`
+
+H-05-04 · El auditor aceptaba como VERIFIED_METADATA artefactos de otro repositorio, run o checkout y digest ausente. Cuatro fallos reproducidos por consumidor. R-05-03 sigue abierta. Se aplica el control local de STEM-01 a STEM-05 y se excluyen recibos REVIEW de la comparación E2. Probar con python -m unittest discover -s .github/scripts y verificar en CI antes de integrar. El recibo de main documenta la entrada, no certifica el parche. phuma-pair-baseline.mjs · COMPARED desde espanol-avanzado-24, 80 visibles de 1042, lote ≤450. Sin baseline inicia en blandas-avanzado-20, no mezclar. Célula Sim REVIEW_CURRENT_PAGES, 18 históricos.
+
+H-05-02 y H-05-03 · La salida original registra cero vínculos. SAC RECOVER_EXISTING #389. Se cotejaron los expedientes de 17705578438 y 17945613978, incluidas evaluaciones insuficientes. Conservar el control amplio y ejecutar tests/stem-adm-mechanisms.test.js.
+
+**Próxima acción** 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI.

@@ -1,0 +1,138 @@
+# STEM-11 — Lotes y adjudicación individual · ADM PAA-PHUMA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `d95708ea4a3bf5d5259dbe83fd7450ad12905cf8` (observación previa `64cdb56be8e022581e06eb8b019a6da70ad486ab`)  
+**Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance registrado. **Resultado actual:** implementación estructural observada; vigencia **REVALIDACIÓN PENDIENTE** para el conjunto de evidencia que cambió después del E1 y con `DEPENDENCY_GRAPH_INCOMPLETE` como límite activo.  
+**Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni autorización de REUSE selectivo.
+
+## 1. Alcance real e instrumentos nativos
+
+- `qa/certification/production-batches.mjs`: `buildBatches()` agrupa por scope/etapa/familia/criterios, limita cada lote a 450, conserva todos los IDs y construye `writer_lanes` con índices de lotes seriales por escritor curricular. `simBatches()` deriva tareas desde el índice, dossiers y señales de impacto; `new_pass: 0` y `WORK_BATCHES_ONLY_NO_PASS_NO_REUSE` separan preparación de adjudicación.
+- `qa/certification/current-continuity-cursor.mjs`: `currentContinuityCursor()` valida la primera ola de cada writer lane, las particiones, prioridad y tareas restantes sin omitir lotes seriales posteriores.
+- `qa/certification/continuity-cas.mjs`: `claimCurrentBatch()` verifica HEAD esperado, checkout, origen y digest del plan de lotes, cursor y pertenencia del lote antes de reclamar; publica mediante CAS. `claimWriter()` conserva la exclusión de ID/archivo/scope.
+- `qa/certification/incremental-index.mjs`: calcula huellas del estímulo y de identidad, exige recibos técnicos con repo, checkout, run/job y resultado; su elegibilidad de piloto está limitada explícitamente a `bankVersion===3`, Matemáticas, Aritmética, Operaciones. No acredita indexación general de todos los subtemas ADM.
+- `tests/adm-current-continuity-cursor.test.js` cubre lotes 901 → 450+450+1, writer lanes, primera ola, prioridad y rechazos de planes manipulados. `tests/stem-adm-mechanisms.test.js` incluye pruebas de continuidad y carrera CAS entre procesos en repositorios fixture.
+
+## 2. Índice, huellas y planificador 7.11
+
+El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`). La celda STEM-11 conserva la adjudicación histórica; no se extiende a todos los IDs ni a un lease vivo.
+
+- `qa/certification/criterion-impact.mjs` (blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`) enlaza recibos 7.11 a bytes reales, comprueba SHA-256, ID, criterio, check hash, checkout, run/job y dependencias.
+- `criterionDependencySnapshot()` fija 29 rutas locales, pero declara `graph_complete: false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. La política asigna el superset A–H y marca incompleta la partición por criterio. Esto es una salvaguarda: REUSE selectivo sigue deshabilitado.
+- `criterionImpact()` es consultivo, produce `new_pass: 0`, `reuse_authorized: false` y `publication_authorized: false`. No elige suites CI ni autoriza omitir gates.
+- El cursor nativo consume `production-batches.mjs`; no es un segundo planificador ni un ledger paralelo.
+
+### Huellas E2 de main (Git blob SHA)
+
+| Archivo | Blob SHA |
+|---|---|
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |
+| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+
+## 3. Recibo E1 contrastado
+
+- Recibo E1: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) / [artefacto m0-verification 17184976850](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/artifacts/17184976850) · intento **1** · SUCCESS · rama `stem/adm-09-15-observations-20261217` · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45` · SHA-256 `2dbabbce3e3415b0482a98d47b8a55679d4a35d154b22b9fae55235b8f6a1c3d`.
+- Comparación E1 `5b6b2578` vs main `a5fa762`: `production-batches.mjs`, `incremental-index.mjs` y `continuity-cas.mjs` conservan sus blobs; `criterion-impact.mjs` cambió de `d098bb621a7e` a `136a6e394d54` (volvió a cambiar tras el corte del 24-dic: `8b0a2cd0` → `136a6e39`); `current-continuity-cursor.mjs` cambió de `f8be109b307a` a `c9f4cb22e3e0`; `tests/stem-adm-mechanisms.test.js` cambió de `4ab0ab1e3b65` a `6cff49f34f89`; `tests/adm-current-continuity-cursor.test.js` conserva blob `bd1b5204...`.
+
+## Recibos E1 del corte STEM-11 (2026-12-26)
+
+- Run Validate and build Academia PAA PHUMA [51905862265](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862265): SUCCESS, intento 1, checkout `a5fa762f5cfe53e5ea03bcbbdfce3dc7b6097859`. Jobs validate 160479684777 y browser-adm 160479685030, en éxito; `validate` ejecuta `npm run qa:m0`, que a su vez ejecuta `npm test` (`node --test tests/*.test.js`).
+- Artefacto m0-verification [17895737136](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862265/artifacts/17895737136) · SHA-256 `8f20e9d598bd708c63dc2012244df2347da5319708c0dc90efc7c9d751dbf857`, no expirado; artefacto adm-r88-browser-h [17895588889](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862265/artifacts/17895588889) · SHA-256 `79df82567b6dc8981e5fb394cda834d3d428814aa964d9892696917dfaedf6fa`.
+- Run Auditoría STEM horaria [51905862282](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862282): SUCCESS, intento 1. Jobs test 160479685225, stem05 160479685501 y audit 160479754578, en éxito; artefacto stem05-criterion-impact [17895327056](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862282/artifacts/17895327056) · SHA-256 `6353263c6d561fa041456c07aad3c1c241849a8f2d87fe31b0b6d994bf4cff3a`.
+- Run R54 bilateral visible screen [51905862227](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51905862227): SUCCESS, intento 1.
+- Estos recibos documentan el corte de main; no conceden PASS, REUSE ni adjudicación. El commit local que actualiza el observador STEM-11 se publicó después; sus recibos están en la sección siguiente.
+
+## Recibos E1 del commit que publica el observador (2026-12-26)
+
+- Run Validate and build Academia PAA PHUMA [51949314194](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314194): SUCCESS, intento 1, checkout `64cdb56be8e022581e06eb8b019a6da70ad486ab`. Jobs validate 160617421690 y browser-adm 160617422127, en éxito; `validate` ejecuta `npm run qa:m0` → `npm test`.
+- Artefacto m0-verification [17912069973](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314194/artifacts/17912069973) · SHA-256 `949e2555cbaf97664319c036f2b6d2aeab3be27147a4dcc4ad0fdf500ce56aca`, no expirado.
+- Run Auditoría STEM horaria [51949314263](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314263): SUCCESS, intento 1. Jobs test 160617421823, stem05 160617422096 y audit 160617496105, en éxito; artefacto stem05-criterion-impact [17913020634](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314263/artifacts/17913020634) · SHA-256 `81f3e1b1f0ad2aeb08227f79015dfec8e0fc3c7c631042fb4818bba3be81a86f`, no expirado.
+- Run R54 bilateral visible screen [51949314157](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314157): SUCCESS, intento 1; job compare 160617421578; artefacto r54-bilateral-screen [17911384970](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51949314157/artifacts/17911384970) · SHA-256 `bce66ffe94032c3dd9cf7691eb1c03b75b14707887c10e032244565d72098f44`, no expirado.
+- Estos recibos documentan CI sobre el HEAD vigente; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE PARCIAL: no se acredita el consumo integral de olas, lease vivo ni publicación de producto, y `DEPENDENCY_GRAPH_INCOMPLETE` continúa.
+- La matriz anterior registra pruebas de writer/continuidad y un residual de GPG al reclamar CAS en el entorno local. El test de carrera en repositorio fixture no equivale a un lease de producto activo.
+
+## Recibos E1 del commit de docs (2026-12-26)
+
+- Run Auditoría STEM horaria [51951920652](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51951920652): SUCCESS, intento 1, evento `push`, checkout `d95708ea4a3bf5d5259dbe83fd7450ad12905cf8`. Jobs test 160625513257, stem05 160625513504 y audit 160625598361, en éxito; ejecuta 57 pruebas y publica la observación local STEM-11.
+- Artefacto stem05-criterion-impact [17913731848](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51951920652/artifacts/17913731848) · SHA-256 `99e2b19167fdb0fa7f705f67327feb1cab27ec7d9d2b06e12f84eb211b2c2307`, no expirado.
+- Este recibo documenta CI sobre el commit que publica los recibos en ficha; no concede PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `DEPENDENCY_GRAPH_INCOMPLETE` continúa.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H11-01 | Agrupación y partición nativas | Lotes deterministas, límite 450, unión sin IDs duplicados y writer lanes. | OBSERVADO |
+| H11-02 | Adjudicación separada | El batch planner conserva `new_pass: 0`; cada dossier mantiene decisión por ID. | OBSERVADO |
+| H11-03 | Cursor y continuidad | Cursor valida first-wave y trabajo serial diferido; M1/M2 y control de escritor se conservan. | OBSERVADO |
+| H11-04 | CAS con identidad de lote | Comprueba HEAD, checkout, plan digest, cursor y pertenencia del lote; pruebas de carrera fixture. | OBSERVADO / LEASE REAL NO VERIFICADO |
+| H11-05 | Alcance del índice piloto | `isEligible()` solo incluye Matemáticas/Aritmética/Operaciones, bankVersion 3. No generalizar a todos los subtemas. | LIMITACIÓN EXPLÍCITA |
+| H11-06 | Grafo de dependencias incompleto | 29 rutas, `graph_complete=false`; REUSE selectivo A–H deshabilitado. | SALVAGUARDA ACTIVA |
+| H11-07 | Drift E1/E2 parcial | Planner 7.11, módulo de cursor y test de mecanismos cambiaron después del checkout E1; el planner volvió a cambiar tras el corte del 24-dic (`8b0a2cd0` → `136a6e39`). El test del cursor y los módulos batch/CAS/index siguen iguales. | REVALIDACIÓN PENDIENTE PARCIAL |
+| H11-08 | Ejecución real del consumidor | No hay recibo que demuestre todas las olas de todos los subtemas, leases vivos y adjudicación/publicación completa. Los recibos del corte acreditan CI sobre main, no el consumo integral. | NO VERIFICADO |
+| H11-09 | Cobertura de CI | El observador ahora verifica que `deploy.yml` ejecuta `npm run qa:m0` y que `package.json` define `npm test` sobre `tests/*.test.js`. La observación local y la de CI (run 51949314263) no reportan ausencia de ese control. | CORREGIDA_CANDIDATA; CI verificado (run 51949314263) |
+| H11-10 | Pruebas STEM-11 no se ejecutaban en invocación directa | El bloque `unittest.main()` estaba antes de la clase `Stem11ObservationTests`, por lo que la ejecución directa omitía 5 pruebas. Se movió al final; la suite pasa de 52 a 57 pruebas. | CORREGIDA_CANDIDATA; CI verificado (run 51949314263) |
+
+## 5. Limitaciones
+
+- El índice incremental identificado es un piloto de Operaciones, no el inventario general de ADM.
+- El planificador de impacto 7.11 no selecciona suites CI; no autoriza reducir el runner M0.
+- `graph_complete=false` impide REUSE selectivo por criterio, aunque el fixture exacto demuestre que el algoritmo puede aislar criterios.
+- El test CAS opera sobre repositorios fixture; no acredita lease de un escritor real en la rama de producto.
+- No se midieron tiempo por ID, espera, coste ni productividad antes/después.
+- Los recibos del corte 2026-12-26 corresponden al commit previo a la actualización local del observador.
+- El observador es estático: verifica marcadores y estructura, no compara blobs E1/E2 por sí solo ni ejecuta lotes o CAS reales.
+
+## 6. Recomendaciones y estado
+
+| Recomendación | Estado |
+|---|---|
+| Incorporar STEM-11 a `stem_audit.py`, inspeccionar lotes, cursor, índice, CAS y planificador 7.11. | CORREGIDA_CANDIDATA; observación local y CI sin ausencias (run 51949314263) |
+| Hacer que el auditor consulte el intento real del run, no `attempts/1/jobs`. | CORREGIDA_CANDIDATA; CI verificado (run 51949314263) |
+| Renovar E1 del planner, cursor y suite de mecanismos en main, manteniendo los módulos que ya coinciden. | PARCIAL: recibos CI 51949314194, 51949314263 y 51949314157 sobre main `64cdb56`; consumo integral de olas sigue PENDIENTE |
+| No extrapolar el piloto de Operaciones a los 90 subtemas; extender solo mediante consumidor e inventario nativos. | VIGENTE COMO LÍMITE |
+| Mantener fallback amplio mientras `graph_complete=false`; no fabricar partición A–H. | VIGENTE COMO LÍMITE; observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` |
+| Capturar una reclamación CAS real de la rama y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
+| Medir ventanas comparables de throughput y tiempo por ID antes/después. | PENDIENTE |
+| Añadir al observador la invocación real en CI (`qa:m0` → `npm test`). | CORREGIDA_CANDIDATA; observación local y CI conformes (run 51949314263) |
+| Renovar E1 sobre el commit que actualiza el observador. | PARCIAL: recibos CI 51949314194 (m0-verification 17912069973) y 51949314263 sobre `64cdb56`; consumo integral de olas sigue PENDIENTE |
+
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-11 y sus prerrequisitos STEM-02/04/05/06/07. El cursor conserva la primera ola por writer lane y el trabajo serial pendiente; la agrupación mantiene `new_pass: 0`. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** las tareas agrupadas no sustituyen la rúbrica A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica y aprendizaje activo; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+- **Residual:** las pruebas de carrera en repositorios fixture no demuestran lease vivo en la rama de producto; tampoco se ha demostrado la utilización integral del mecanismo en todos los subtemas.
+
+## 7. Instrumentación, continuidad y dictamen
+
+Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta batching, indexación, cursor, continuidad, CAS, planificador, tests e invocación en CI (`deploy.yml`/`qa:m0` → `npm test`). Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..10. La señal `DEPENDENCY_GRAPH_INCOMPLETE` conserva la limitación, pero no declara ausente el mecanismo.
+
+**Dictamen STEM-11 PAA:** implementación estructural observada en el alcance de los instrumentos nativos; vigencia E1/E2 **REVALIDACIÓN PENDIENTE PARCIAL**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949314194, 51949314263 y 51951920652 sobre `d95708e`). Próxima acción: renovar E1 para el planificador y la suite que cambiaron, sin ampliar el piloto ni habilitar REUSE selectivo.
+
+## Observación local STEM-11 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `DEPENDENCY_GRAPH_INCOMPLETE` (snapshot conservador incompleto; REUSE selectivo permanece bloqueado). No se reportan ausencias de batching, índice, cursor/continuidad M1/M2, CAS, planificador 7.11, pruebas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta lotes, no verifica un lease vivo y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51949314263, job audit 160617496105, éxito).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-11
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-11 · main 6f25dca3 · REVIEW. Δ 0. Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.
+- Huella de la entrada local · `af12dc13266a82ef225a30a944a54c2a5dea3800e59398941f6a271dedc376b1`
+- Acción del informe · Agrupar preparación y conservar decisión individual por ID
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-11 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-11 · main 6f25dca3 · REVIEW. Δ 0. Preserve individual M1/M2 decisions and exclusive writer scope; revalidate only by batch/continuity contract change.

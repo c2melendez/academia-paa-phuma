@@ -1,9 +1,42 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
-**Vigente · 23 de diciembre de 2026**
-Corte de main `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`.
+## ADM · AA-01 · 26 de diciembre de 2026 · segunda verificación
 
-Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/15e3c9f37abf35fe599e4bc3cc02adb9c64edb30/sistema-maestro/stem/v2.2) de ADM y STEM.
+**Dictamen** 26-dic-2026 · AA-01 · main 32166a45 · REVIEW. H-02 y R-02/R-04 pendientes. Vincular las fuentes A–H por ID y reconstruir la partición de dependencias. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029050379/17943646519. Sin PASS ni REUSE.
+
+[main observado](https://github.com/c2melendez/academia-paa-phuma/commit/32166a45bbc81c24dd33d3fc0434350649df96ee) · `32166a45bbc81c24dd33d3fc0434350649df96ee`. El índice histórico declara IMPLEMENTADO/VIGENTE. El [informe del 24](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723/artifacts/17724688023) observó `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`, INTEROPERABILITY_VERIFIED y PARCIAL / REVALIDACIÓN PENDIENTE. Se verificaron 40 + 35 pares únicos. El perfil local coincide con su blob revisado. No se heredan licencias, permisos, evidencia docente ni decisiones del otro consumidor.
+
+- [stem05-criterion-impact](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050379/job/160870795590) · [ZIP 17943646519](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050379/artifacts/17943646519) · SHA-256 `e7154f95de251a0018fd72a5b95b88f39eb66181d928c80dac079919d41253db`
+- [m0-verification](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050418/job/160870795616) · [ZIP 17942809505](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52029050418/artifacts/17942809505) · SHA-256 `167be9793622740634a88575f7f38770b19d9c7c2b1271fdbf1bd70ecb911b2a`
+
+Los cuatro ZIP de ADM del nuevo corte y los cuatro anteriores se contrastaron por SHA-256 con GitHub. El checkout del productor coincide con el artefacto de cola. La asociación de trabajo se contrastó con los pasos de Actions. No hay firma independiente del contenido. Las pruebas locales usan archivos seleccionados por SHA, sin clon completo.
+
+| Fuente en el checkout observado | Blob Git |
+|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` |
+| `.github/workflows/stem-audit.yml` | `056cd0266656b90e4818b22dc9e13dc1c7bb648e` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+
+### Decisión de 7.11 y continuidad
+
+PAA conserva su banco y examen independientes. phuma-pair-baseline.mjs → criterion-impact.mjs → production-batches.mjs → current-continuity-cursor.mjs. La comparación COMPARED reproduce 29/29 huellas (bbebd437f800fade14d906c64f5c47e49421ea87d9a8d57f04876c7ca2d74c4f). graph_complete=false, 0/8 336 criterios vinculados. Corresponde revisión amplia. currentContinuityCursor reprodujo la salida exacta de CI, RECOVER_NATIVE_FIRST_WAVE con 80 iniciales desde espanol-avanzado-24 y 1 042 pendientes. assertContinuitySnapshot aceptó dos lecturas estables y rechazó deriva de criterio. buildIndex mantuvo el subcontrol numérico al cambiar la explicación, exigió revalidación al cambiar el oráculo y rechazó otro repositorio. Pasaron 16 pruebas de cursor y dos de precedencia. SAC informó MEASURE sin ventanas comparables. No se despacharon lotes ni se alteraron colas. No se evaluó aceptación individual de fundamentos o transferencia, ni publicación. Se mantiene la separación de material reservado.
+
+### Recurrencias y prueba de salida
+
+- H-01 y R-01 conservan la resolución histórica. H-02 persiste. R-02 y R-04 requieren cobertura amplia hasta demostrar el grafo. R-03 sigue vigente.
+- H-03 continúa en revisión. En Academia_Play `8c4c3ef0f56b98d03575b644506885c9c3356fc6` el maestro integrado tiene SHA-256 ea85ef6196e73cd088b246dcf53eb24657610423e0e62f34c01671892d4337e2. El adjunto 2713c1ff525aa932db736a6f1550df44fdd45e3c740551e9c9f995940012d626 añade consumo operativo en §9. §4 y §11.3 coinciden. ADM coincide byte a byte. Prevalece la reserva expresa de claves.
+- H-04 reproducido. En .github/scripts/stem_audit.py la verificación de vínculos, éxito, intento y checkout de trabajo admitía un artefacto de otro SHA, run o repositorio y digest ausente. Una línea cruzada podía descartarse sin aviso. R-05 candidata para 01 en STEM_RECEIPT_IDS (01–15). Exigir origen local, digest y recibo verificado antes de contrastar blobs. Prueba local con python3 .github/scripts/test_stem_audit.py, cuatro fallos antes y 73 pruebas correctas después. El lector comprueba metadatos y blobs, no equivalencia pedagógica ni transitividad. Falta CI, integración y volver a leer el recibo en main.
+- Proyección automática pendiente en desafio-gramatical/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html. Reconciliar nota, huella y ambos enlaces tras la ejecución del escritor único.
+
+## Antecedentes del consumidor
+
+**Vigente · 26 de diciembre de 2026**
+Corte de main `e9442a6eae1447f3a8277ad002da7669b2b0359e` (checkout confirmado; sin push nuevo de esta auditoría) (punta empujada con recibos E1; CI en éxito).
+
+Blob del ejecutor `08d586dc2e4b5a7fb3d708a03ed5c5377db07151`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
 El ejecutor coincide con el lector revisado. `scripts/phuma-pair-baseline.mjs` consume el índice, el expediente y los lotes. Se comprobaron controles positivos y negativos de precedencia, revisión 7.11 y fuentes.
 
@@ -15,3 +48,162 @@ El ejecutor coincide con el lector revisado. `scripts/phuma-pair-baseline.mjs` c
 - [stem05-criterion-impact · ejecución 51437380028, trabajo 158945610669](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/job/158945610669) · [ZIP 17705578438](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380028/artifacts/17705578438) · SHA-256 `01cdd185025d8ffebba6df9a9ade1b12eb4eb40507bc3a86a764f949ece7c8bb`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+
+## Auditoría independiente STEM-01 · corte 2026-12-23
+
+**Alcance:** autoridad/interoperabilidad de PAA-PHUMA, incluyendo índice, huellas de fuente/dependencias, planificador 7.11 y consumidor nativo. Esta revisión no concede PASS de reactivos, REUSE ni publicación.
+
+### Fuentes y huellas examinadas
+
+| Elemento | Ruta | Git blob SHA observado |
+|---|---|---|
+| Índice incremental | `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| Planificador 7.11 y huellas fuente/dependencias | `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| Verificador de procedencia | `qa/certification/check-provenance.mjs` | `701367b23b67bdd238b4742f302c1bf6cfe3b0de` |
+| Consumidor y composición de la continuidad | `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| Planificador de lotes | `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| Cursor de continuidad | `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| Auditor de recibos STEM | `.github/scripts/stem_audit.py` | `879d8ce10896aed947ae8c511aa3638965f4e8a9` (commit `aed9a507b14b70c6accf5913705b32613d97b391`) |
+
+### Conciliación de huella del planificador en el corte citado
+
+La huella que figuraba en el registro anterior (`de7beace7a19b63a3bc051e7ce0b4c5356b89e45`) no corresponde al archivo del checkout declarado en esta ficha (`1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`). La lectura directa del archivo en ese commit devuelve el blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`; se corrige el pin de fuente sin alterar la evidencia histórica E1 ni inferir regresión funcional. La nueva huella queda como E2 observada; la ejecución E1 que demuestre su consumo sigue siendo una obligación distinta.
+
+**Recomendación registrada:** conservar en el recibo la pareja (checkout, blob) por cada instrumento y comprobarla contra el commit exacto antes de reutilizar la ficha. Si el auditor automático solo valida huellas declaradas, ampliar su salida para distinguir `E2_OBSERVED`, `E1_CHECKOUT_MATCH` y `DRIFT_REVIEW`; no construir otro índice ni conceder aceptación.
+
+### Resultado
+
+1. El índice incremental valida identidad de estímulo, colisiones, señales estructurales y recibos técnicos. Separa explícitamente observación técnica de adjudicación semántica; el índice devuelve `semanticPromotionAuthorized=false` y `new_pass=0`.
+2. El planificador 7.11 liga cada criterio A–H a fuentes por bytes, ID, criterio, revisión, checkout, ejecución y recibo. Las fuentes faltantes, duplicadas, no autenticadas o con hash cambiado quedan sin vínculo o en REVIEW/STALE.
+3. El snapshot enumera 30 rutas de dependencias conocidas, pero declara literalmente `graph_complete=false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`. La partición A–H no está independientemente demostrada; por tanto, el planificador conserva revalidación amplia y no habilita REUSE selectivo.
+4. `phuma-pair-baseline.mjs` consume el índice, el snapshot, el planificador, la continuidad y el cursor. El cursor vuelve a validar orden, inventario, unicidad, carriles y primera ola; no concede autoridad de aceptación.
+5. `production-batches.mjs` separa las tareas por etapa y escritor curricular; la etiqueta de familia solo ordena y no se convierte en evidencia. El cursor comprueba integridad del inventario antes de exponer trabajo.
+
+### Deficiencia del instrumento auditor
+
+`stem_audit.py` comprueba metadatos de run/job/artefacto y las huellas fuente E2 declaradas en las fichas. No reconstruye el índice vivo ni vuelve a calcular el snapshot de 30 dependencias, su cierre transitivo o el consumo por el planificador. Tampoco prueba por sí solo cambio ajeno frente a cambio pertinente. La ampliación debe reutilizar el índice, el snapshot y el cursor nativos; no introducir un segundo ledger ni una autoridad de PASS.
+
+### Pruebas STEM-01 pendientes de recibo E1 específico
+
+- Cambio no relacionado conserva el estado y las huellas vigentes.
+- Cambio de fuente/oráculo/runner pertinente invalida solo criterios afectados.
+- Dependencia transitiva no registrada o grafo incompleto impide REUSE.
+- Recibo con ID, criterio, revisión, repositorio o checkout ajeno se rechaza.
+- El cursor conserva orden y exclusión de escritor ante cambios de inventario.
+
+### Actualización del auditor a partir de este recibo
+
+`stem_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el índice vivo, el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
+
+- Auditor: [commit `bd180a0f118d144e4e5996797691162983363161`](https://github.com/c2melendez/academia-paa-phuma/commit/bd180a0f118d144e4e5996797691162983363161) · blob histórico `f96f9281e4367f8cbd826d4a12280303180a9c77`; blob actual `879d8ce10896aed947ae8c511aa3638965f4e8a9` en commit `aed9a507b14b70c6accf5913705b32613d97b391` (introducido en `3fabd878bc3d7105e8c4857a2aded28402cfb5df`).
+- Pruebas: [commit `d426dadd23a05c9c58c90427c0cf87e920ee6665`](https://github.com/c2melendez/academia-paa-phuma/commit/d426dadd23a05c9c58c90427c0cf87e920ee6665) · blob `c0e0c47dff1563e605e9d55e828b57536ecab58c`.
+- Estado de validación de esta ampliación: **E1 verificado**. El push de `3fabd878bc3d7105e8c4857a2aded28402cfb5df` (punta `aed9a507b14b70c6accf5913705b32613d97b391`) ejecutó en éxito:
+  - `Validate and build Academia PAA PHUMA` · [run 51624405021](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624405021): jobs `validate` 159567963989 y `browser-adm` 159567964427.
+  - `Auditoría STEM horaria` · [run 51624404938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624404938): jobs `test` 159567964653, `audit` 159568075270 y `stem05` 159567964234.
+  - `R54 bilateral visible screen` · [run 51624404918](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624404918): job `compare` 159567963504.
+  - `Revisión docente - GitHub Pages` · [run 51626055590](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51626055590) (`workflow_run`): jobs `build` 159573463021 y `deploy` 159574293108.
+  El recibo acredita la ejecución CI del auditor corregido y sus pruebas; no concede PASS, REUSE ni publicación.
+- Recibos de CI en la punta `014cdc278731c5d5c1dd3db385d8e0072037c31a` (solo documentación E1; el auditor y sus pruebas no cambian):
+  - `Validate and build Academia PAA PHUMA` · [run 51629844060](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844060): jobs `validate` 159586183887 y `browser-adm` 159586183291.
+  - `Auditoría STEM horaria` · [run 51629844117](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844117): jobs `test` 159586184109, `audit` 159586275934 y `stem05` 159586183420.
+  - `R54 bilateral visible screen` · [run 51629844074](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51629844074): job `compare` 159586183575.
+  - `Revisión docente - GitHub Pages` · [run 51631700997](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51631700997) (`workflow_run`): jobs `build` 159592324466 y `deploy` 159593313411.
+  Todos en éxito. No concede PASS, REUSE ni publicación.
+
+### Hallazgos, recomendaciones y estado (corte local)
+
+- **H-01 · Prueba de regresión STEM-01 con expectativa literal desalineada.** `Stem01AuditScopeTests` exigía la cadena `no concede PASS, REUSE`, pero la nota emitida decía `tampoco concede PASS, REUSE`. La ejecución local falló: 35 pruebas, 1 error. Corregida la redacción del consumidor en `.github/scripts/stem_audit.py` conservando el mismo límite explícito y la frase esperada. Resultado local posterior: **35/35 pruebas OK**. Estado: **CORREGIDA**; recibo E1 en [run 51624404938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51624404938) sobre checkout `aed9a507b14b70c6accf5913705b32613d97b391` (jobs `test` y `audit` en éxito). No cambia el dictamen ni concede PASS/REUSE.
+- **H-02 · Grafo de dependencias incompleto.** El snapshot declara `graph_complete=false`; sin partición A–H demostrada no hay REUSE selectivo. Estado: **ABIERTA**.
+- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **CUMPLIDA** — runs 51624405021, 51624404938, 51624404918 y 51626055590 en éxito sobre `aed9a50`; runs 51629844060, 51629844117, 51629844074 y 51631700997 en éxito sobre `014cdc27`.
+- **R-02 — Conservar revalidación amplia y no habilitar REUSE mientras el grafo siga incompleto.** Estado: **PENDIENTE**.
+- **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: **REVIEW localizado / revalidación selectiva no autorizada**. No se revoca ningún cierre histórico de producto.
+
+## Auditoría independiente STEM-01 · corte 2026-12-26
+
+**Alcance:** autoridad, contrato e interoperabilidad del consumidor PAA. Contraste de la copia adjunta del Prompt Maestro con el canónico de Academia_Play/main, verificación de rutas obligatorias, STEM_RECEIPT_IDS, pruebas del auditor y estado de checkout. No concede PASS de reactivos, REUSE ni publicación.
+
+### Contraste de versión del Prompt Maestro (mandato)
+
+| Fuente | Edición declarada | Tamaño |
+|---|---|---|
+| Copia adjunta (mandato) | Edición operativa del 23 de diciembre de 2026 | 63 852 bytes |
+| c2melendez/Academia_Play, main, `sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md` | Edición integrada del 17 de diciembre de 2026 | 58 199 bytes |
+
+Discrepancia de versión registrada: la copia adjunta es posterior a la canónica del repositorio. Impacto: los perfiles normativos y obligaciones se recuperan del commit fijado de Academia_Play/main; la copia adjunta se contrasta como entrada externa y no sustituye el canónico. Estado: REVIEW localizado.
+
+### Verificación de rutas obligatorias (mandato)
+
+| Ruta | Estado en main (academia-paa-phuma) | Blob SHA observado |
+|---|---|---|
+| `.github/scripts/stem_audit.py` | Existe | `a911a336701edfa0770352bf93e9920270d71902` |
+| `qa/certification/current-continuity-cursor.mjs` | Existe | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+
+No fue necesario localizar sucesor: todas las rutas obligatorias existen en main.
+
+### STEM_RECEIPT_IDS y lector de recibos
+
+`stem_audit.py` declara `STEM_RECEIPT_IDS = ("01".."15")`. La función de auditoría lee cada ficha nativa, analiza líneas de recibo y de huella fuente, valida identidad de run/job/artefacto contra GitHub y rechaza recibos incompletos o incompatibles. Distinción observación estática vs recibo autenticado conservada.
+
+### Pruebas
+
+- `.github/scripts/test_stem_audit.py`: 72 pruebas aprobadas, 15 subtests.
+- `.github/scripts/test_implementation_audit.py` (Play): 73 pruebas aprobadas, 15 subtests.
+
+### Checkout y versiones
+
+- academia-paa-phuma: rama `main`, HEAD `e9442a6eae1447f3a8277ad002da7669b2b0359e` (igual a origin/main).
+- desafio-gramatical: rama `main`, HEAD `e08e48581f34167d642c6e7cd1ad142bc24bf5df` (igual a origin/main).
+- Academia_Play: canónico en `origin/main` (`sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md`).
+
+### Hallazgos, recomendaciones y estado (corte 2026-12-26)
+
+- **H-03 · Discrepancia de versión del Prompt Maestro.** La copia adjunta (23-dic-2026, 63 852 bytes) difiere del canónico (17-dic-2026, 58 199 bytes). Estado: REVIEW localizado; impacto documentado.
+- **H-02 · Grafo de dependencias incompleto (vigente).** El snapshot declara `graph_complete=false`. Estado: ABIERTA.
+- **R-04 — Conservar revalidación amplia mientras falte el grafo transitivo.** Estado: PENDIENTE.
+- **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: VIGENTE como límite de alcance.
+
+**Dictamen:** mecanismos nativos integrados y conservadores; la política de dependencia declara explícitamente que el grafo no está completo. Estado de auditoría: REVIEW localizado / revalidación selectiva no autorizada. No se revoca ningún cierre histórico de producto. No se concede PASS ni REUSE por esta auditoría.
+
+Sincronización del consolidado HTML (`qa/stem/Auditoria-STEM-UNI-ADM-SCI.html`) pendiente de ejecución de `stem_sync.py` con las cinco fuentes; se conserva el enlace al recibo hasta verificar la proyección.
+
+### Prueba de dependencia STEM-01 · corte 2026-12-26
+
+Ejecución de pruebas nativas que mutan una dependencia pertinente y una entrada ajena, verifican invalidación selectiva y rechazan autoridad incompatible. Observación de ejecución local; no concede PASS ni REUSE.
+
+| Escenario | Mecanismo | Resultado |
+|---|---|---|
+| Cambio de fuente/oráculo/runner pertinente invalida solo criterios afectados; cambio no relacionado conserva estado y huellas | PAA incremental/cursor (STEM-05/06) | OK (41/42; 1 omitida STEM-14 Play) |
+| Rechazo de pines, precedencia, migración, publicación y vigencia incompatibles | stem-v21-authority-precedence | OK |
+| Selectividad de Cell y alcance (STEM-10) | stem-10-cell-scope | 12/12 OK |
+| Auditor de recibos E1/E2 y alcance STEM-01 | stem_audit.py | 72/72 OK |
+
+Recibos de ejecución:
+- `.github/scripts/test_stem_audit.py`: 72 pruebas, 15 subtests, OK, 0,017 s.
+- `tests/stem-adm-mechanisms.test.js` + `tests/stem-v21-authority-precedence.test.js` + `tests/adm-current-continuity-cursor.test.js`: 41 OK, 1 omitida (STEM-14 Play), 0 fallos, 21,25 s.
+- `tests/stem-10-cell-scope.test.js` + `tests/incremental-certification.test.js`: 12/12 OK, 0,26 s.
+
+Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y ajena y rechazan autoridad incompatible; el grafo sigue incompleto (graph_complete=false, R-04 pendiente). No se concede PASS ni REUSE. No se altera el HTML consolidado.
+
+**Próxima acción** 26-dic-2026 · AA-01 · main 32166a45 · REVIEW. H-02 y R-02/R-04 pendientes. Vincular las fuentes A–H por ID y reconstruir la partición de dependencias. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029050379/17943646519. Sin PASS ni REUSE.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-01
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-01 · main 6f25dca3 · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
+- Huella de la entrada local · `d6570661f99dfd882a9d8077b8f4322867ba3a4c18bd09c8efef516838255cc8`
+- Acción del informe · Reconciliar referencias locales con revisión coordinadora vigente; Verificar revisión integrada y límites de licencia
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-01 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-01 · main 6f25dca3 · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.

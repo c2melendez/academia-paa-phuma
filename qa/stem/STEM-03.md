@@ -1,7 +1,7 @@
 # STEM-03 · Identidad bilateral · PAA
 
-**Parcial · 23 de diciembre de 2026**
-Corte de main `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `84f9643e0ad2a2738db741b08ddb1d227c8e2886` (punta empujada con recibos CI; CI en éxito).
 
 El [PR #387 de PAA](https://github.com/c2melendez/academia-paa-phuma/pull/387) sigue en borrador. Se distinguió la rama `72c439284606e72bb7df38dfc836b221bfe5c059` de la fusión de prueba `ca11028a4abaec22bf6e71e91d3b7e98bdda79cb`, ambas con árbol `765e6e8048ace5846875469f746dee8e270f5607`. Play exportó desde `d7752290712349c88c48d266cc5e3bc9d251f003`. Hasta el corte revisado solo cambiaron la ficha y el panel de Play.
 
@@ -12,3 +12,74 @@ Se reprodujeron byte por byte `play-visible.json`, `paa-stimulus-index.json`, `r
 - [stem03-bilateral-identity · ejecución 51444068094, trabajo 158968610860](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/job/158968610860) · [ZIP 17709891019](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/artifacts/17709891019) · SHA-256 `79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+## Auditoría independiente STEM-03 · corte 2026-12-24 · PAA
+
+**Alcance:** solapamiento y redundancia de ejecución, e identidad de estímulos en PAA-PHUMA y su consumidor. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de reactivos, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Identidad de estímulos (implementación real).** `qa/certification/preventive-originality.mjs` (blob `a545424cf813358a5d7578d9c7e3f2af1f58b0eb`) exporta `stimulusIdentityIndex` y `classifyIdentityPair`. El índice por versión y checkout usa huellas SHA-256 de estímulo, prompt canónico y firma normalizada de opciones; exporta solo IDs y huellas, sin estímulos, opciones ni claves. `scripts/phuma-pair-baseline.mjs` (blob `e84dd5e099dc062bb92fce6be19e1b260686e682`) consume `stimulusIdentityIndex` y publica `stimulus_index_summary`. La prueba `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) bloquea duplicado exacto y permuta de opciones, admite consolidación paramétrica G y comprueba que el índice no filtra estímulos, opciones ni claves. Corrida de baseline histórica: 878 estímulos distintos y 65 grupos duplicados.
+- **Solapamiento CI/M0 (ausente).** PAA no tiene observador de comandos o workflows duplicados equivalente a `scripts/audit_stem_m0_overlap.py` de Play ni a `workflow_overlap.py` de Academia_Play.
+- **Consumidor bilateral.** El cotejo bilateral de STEM-03 vive en el PR borrador #387 (`adm/stem03-bilateral-reconciled-20261223`); `main` de PAA no contiene `.github/workflows/stem03-bilateral.yml`.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Elemento | Blob en el corte |
+|---|---|
+| Índice de identidad | `qa/certification/preventive-originality.mjs` `a545424cf813358a5d7578d9c7e3f2af1f58b0eb` |
+| Consumidor | `scripts/phuma-pair-baseline.mjs` `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| Prueba | `tests/stem-adm-mechanisms.test.js` `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| Índice incremental | `qa/certification/incremental-index.mjs` `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| Planificador 7.11 | `qa/certification/criterion-impact.mjs` `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| Lotes / cursor | `qa/certification/production-batches.mjs` `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`; `qa/certification/current-continuity-cursor.mjs` `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| Matriz STEM ADM | `qa/certification/stem-adm-matrix-2026-12-16.json` `a7e99255ddb3ef838b5c525e92985c7e439ff399` |
+
+- El planificador 7.11 declara `graph_complete=false` y no menciona ni vincula evidencia STEM-03. La matriz declara STEM-03 `IMPLEMENTADO / VIGENTE` con recibos E1 históricos (`49806947168`, job `153453455435`, artefacto `17004943496`, Pages `49809055567`); no son de este HEAD.
+- **Recibo bilateral:** run `51444068094`, intento 1, evento `pull_request`, HEAD `72c439284606e72bb7df38dfc836b221bfe5c059`; job `identity` `158968610860` en éxito; artefacto `17709891019` vigente, digest `sha256:79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0` igual al declarado. Metadatos verificados; es PR borrador, no integración ni PASS.
+- **CI del corte:** sobre la punta empujada `84f9643`, `Auditoría STEM horaria` run `51643912855` en éxito (pruebas job `159633075476`, stem05 `159633075687`, auditor `159633178159`); `R54 bilateral visible screen` run `51643912688` en éxito (compare `159633074227`); `Validate and build Academia PAA PHUMA` run `51643912666` en éxito (validate `159633074397`, browser-adm `159633075052`); `Revisión docente - GitHub Pages` run `51645592910` en éxito. Play, punta `3d9dcc49`: `Auditoría STEM horaria` run `51643902436`, `Verificar Academia PHUMA Play` run `51643902322` y Pages `51645029168` en éxito. Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+
+### Hallazgos
+
+- **H-03-01 · Sin observador de solapamiento en PAA.** Solo existe identidad de estímulos; no hay medición de comandos o pasos repetidos en M0, `deploy.yml`, `pages-docente.yml`, `r54-bilateral.yml` u otros workflows. Estado: **ABIERTA**.
+- **H-03-02 · El planificador 7.11 no vincula STEM-03.** `criterion-impact.mjs` no referencia identidad ni solapamiento; la matriz usa recibos históricos sin vínculo de dependencia al HEAD. Estado: **ABIERTA**.
+- **H-03-03 · Recibo bilateral en PR borrador.** El run `51444068094` pertenece al PR #387 abierto y borrador; no es integración en `main` ni cierre. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-03-04 · Corte y recibos desactualizados en la ficha.** La ficha citaba corte `1072b474`. Estado: **CORREGIDA** en esta actualización a `84f9643`, con recibos CI en éxito de ambas puntas.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `stem_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el índice de identidad, su consumidor, su prueba ni el vínculo STEM-03 en el planificador. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `stem_audit.py` emite una **Observación local STEM-03** cuando el checkout incluye `qa/certification/preventive-originality.mjs`, `scripts/phuma-pair-baseline.mjs`, `tests/stem-adm-mechanisms.test.js` y `qa/certification/criterion-impact.mjs`. Detecta checkout incompleto, índice ausente, consumidor ausente, prueba ausente, ausencia de vínculo STEM-03 en el planificador y ausencia de observador de solapamiento. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE. Las pruebas confirman que un digest alterado, un checkout ajeno o un run fallido pasan de `VERIFIED_METADATA` a `REVIEW`.
+
+**Pruebas locales:** `STEM-03 PAA` **1/1 OK**; `test_stem_audit.py` **45/45 OK**. La observación local real devuelve `PLANNER_NO_STEM03_BINDING` y `NO_CI_OVERLAP_OBSERVER`.
+
+### Recomendaciones y estado
+
+- **R-03-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-03-02 — Mantener revalidación amplia y no habilitar REUSE mientras no exista medición efectiva de solapamiento.** Estado: **PENDIENTE**.
+- **R-03-03 — Incorporar un observador nativo de solapamiento CI/M0 reutilizando el instrumento de Play o el de Academia_Play, sin omitir gates ni crear ledger paralelo.** Estado: **PENDIENTE**.
+- **R-03-04 — Vincular los recibos STEM-03 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-03-05 — Integrar o descartar el PR #387 con decisión registrada; no contarlo como integración mientras siga en borrador.** Estado: **PENDIENTE**.
+- **R-03-06 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** índice de identidad de estímulos implementado y probado; sin observador de solapamiento y sin vínculo en el planificador 7.11. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-03
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-03 · main 6f25dca3 · REVIEW. Δ 0. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.
+- Huella de la entrada local · `21c981e46a2a6c4f10ac06c393d19740fc2d00414090b092f75d71ad2038fe45`
+- Acción del informe · Adjudicar señales semánticas y capacidad inédita
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-03 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-03 · main 6f25dca3 · REVIEW. Δ 0. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.

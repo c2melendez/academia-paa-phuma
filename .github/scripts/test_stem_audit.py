@@ -184,5 +184,654 @@ class VerdictTests(unittest.TestCase):
             self.assertEqual(self.verdict([run()], set()), audit.OLD_RUNS)
 
 
+
+class StemReceiptParserTests(unittest.TestCase):
+    def test_parses_only_matching_run_job_and_artifact(self):
+        line = (
+            "- [m0-verification](https://github.com/acme/paa/actions/runs/101/job/202) "
+            "· [ZIP](https://github.com/acme/paa/actions/runs/101/artifacts/303) "
+            "· SHA-256 " + chr(96) + "a" * 64 + chr(96)
+        )
+        parsed = audit.parse_stem_receipt_line(line, "01")
+        self.assertEqual(parsed["repository"], "acme/paa")
+        self.assertEqual(parsed["run_id"], 101)
+        self.assertEqual(parsed["job_id"], 202)
+        self.assertEqual(parsed["artifact_id"], 303)
+        self.assertEqual(parsed["declared_sha256"], "a" * 64)
+
+    def test_rejects_receipt_links_from_different_runs_or_repositories(self):
+        lines = [
+            "https://github.com/acme/paa/actions/runs/101/job/202 "
+            "https://github.com/acme/paa/actions/runs/102/artifacts/303",
+            "https://github.com/acme/paa/actions/runs/101/job/202 "
+            "https://github.com/acme/other/actions/runs/101/artifacts/303",
+        ]
+        for line in lines:
+            with self.subTest(line=line):
+                self.assertIsNone(audit.parse_stem_receipt_line(line, "03"))
+
+    def test_receipt_metadata_requires_successful_run_job_and_artifact(self):
+        record = {"stem_id":"03","label":"bilateral","repository":"acme/paa",
+                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
+        run = {"id":101,"status":"completed","conclusion":"success",
+               "head_sha":"b"*40,"event":"pull_request","html_url":"https://example/run"}
+        jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
+                 "conclusion":"success","head_sha":"b"*40}]
+        artifacts = [{"id":303,"name":"stem03","expired":False}]
+        good = audit.assess_stem_receipt(record, run, jobs, artifacts)
+        self.assertEqual(good["status"], "VERIFIED_METADATA")
+        self.assertEqual(good["event"], "pull_request")
+        bad = audit.assess_stem_receipt(
+            record, run | {"conclusion":"failure"},
+            jobs, [{"id":303,"name":"stem03","expired":True}],
+        )
+        self.assertEqual(bad["status"], "REVIEW")
+        self.assertTrue(any("run not successful" in x for x in bad["errors"]))
+        self.assertTrue(any("artifact expired" in x for x in bad["errors"]))
+
+
+
+    def test_checkout_and_artifact_digest_mismatches_are_review(self):
+        record = {"stem_id":"05","label":"baseline","repository":"acme/paa",
+                  "run_id":101,"job_id":202,"artifact_id":303,"declared_sha256":"a"*64}
+        run = {"id":101,"status":"completed","conclusion":"success",
+               "head_sha":"b"*40,"event":"push","html_url":"https://example/run"}
+        jobs = [{"id":202,"run_id":101,"run_attempt":1,"status":"completed",
+                 "conclusion":"success","head_sha":"c"*40}]
+        artifacts = [{"id":303,"name":"stem05","expired":False,"digest":"sha256:"+"d"*64}]
+        result = audit.assess_stem_receipt(record, run, jobs, artifacts)
+        self.assertEqual(result["status"], "REVIEW")
+        self.assertTrue(any("checkout SHA" in x for x in result["errors"]))
+        self.assertTrue(any("SHA-256 differs" in x for x in result["errors"]))
+
+
+class Stem06ReceiptScopeTests(unittest.TestCase):
+    def test_stem_06_is_in_audited_receipt_scope(self):
+        self.assertIn("06", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_06_bilateral_run_job_artifact_line_is_parseable(self):
+        line = (
+            "- [verify 159085897850](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51478703304/job/159085897850) · "
+            "[artifact 17725040947](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51478703304/artifacts/17725040947) · SHA-256 "
+            "`72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b`"
+        )
+        record = audit.parse_stem_receipt_line(line, "06")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["repository"], "c2melendez/desafio-gramatical")
+        self.assertEqual(record["run_id"], 51478703304)
+        self.assertEqual(record["job_id"], 159085897850)
+        self.assertEqual(record["artifact_id"], 17725040947)
+        self.assertEqual(record["declared_sha256"],
+                         "72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b")
+
+
+class StemSourceHashTests(unittest.TestCase):
+    def test_parses_native_source_path_and_blob_sha(self):
+        line = "| `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |"
+        parsed = audit.parse_stem_source_line(line, "06")
+        self.assertEqual(parsed, {
+            "stem_id": "06",
+            "path": "qa/certification/continuity-cas.mjs",
+            "declared_sha": "dc2368b9702d9e386dd4bb5dd3d8875d76990644",
+        })
+
+    def test_matching_checkout_blob_is_verified_and_mismatch_is_review(self):
+        record = {"stem_id": "06", "path": "qa/certification/continuity-cas.mjs",
+                  "declared_sha": SHA}
+        self.assertEqual(
+            audit.assess_stem_source(record, {"sha": SHA})["status"],
+            "VERIFIED_SOURCE",
+        )
+        mismatch = audit.assess_stem_source(record, {"sha": OTHER})
+        self.assertEqual(mismatch["status"], "REVIEW")
+        self.assertIn("declared blob SHA differs", mismatch["errors"][0])
+
+    def test_missing_checkout_blob_or_lookup_error_is_review(self):
+        record = {"stem_id": "06", "path": "missing.mjs", "declared_sha": SHA}
+        self.assertEqual(audit.assess_stem_source(record)["status"], "REVIEW")
+        failed = audit.assess_stem_source(record, error="API unavailable")
+        self.assertEqual(failed["status"], "REVIEW")
+        self.assertIn("API unavailable", failed["errors"])
+
+
+
+
+
+class Stem02ReceiptScopeTests(unittest.TestCase):
+    def test_stem_02_is_in_audited_receipt_scope(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_02_receipt_line_is_parseable(self):
+        line = (
+            "- [verify 159000000002](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000002/job/159000000002) · "
+            "[artifact 17730000002](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000002/artifacts/17730000002) · SHA-256 "
+            "`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        )
+        record = audit.parse_stem_receipt_line(line, "02")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "02")
+        self.assertEqual(record["run_id"], 51500000002)
+
+ 
+class Stem09ReceiptScopeTests(unittest.TestCase):
+    def test_stem_09_is_in_audited_receipt_scope(self):
+        self.assertIn("09", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_09_receipt_line_is_parseable(self):
+        line = (
+            "- [verify 159000000009](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000009/job/159000000009) · "
+            "[artifact 17730000009](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000009/artifacts/17730000009) · SHA-256 "
+            "`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        )
+        record = audit.parse_stem_receipt_line(line, "09")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "09")
+        self.assertEqual(record["run_id"], 51500000009)
+        self.assertEqual(record["job_id"], 159000000009)
+        self.assertEqual(record["artifact_id"], 17730000009)
+
+    def test_stem_09_source_fingerprint_is_parseable(self):
+        line = "| `qa/example.mjs` | `cccccccccccccccccccccccccccccccccccccccc` |"
+        record = audit.parse_stem_source_line(line, "09")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "09")
+        self.assertEqual(record["path"], "qa/example.mjs")
+
+
+
+
+class Stem10ReceiptScopeTests(unittest.TestCase):
+    def test_stem_10_is_in_audited_receipt_scope(self):
+        self.assertIn("10", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_10_receipt_line_is_parseable(self):
+        line = (
+            "- [validate 159000000010](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000010/job/159000000010) · "
+            "[artifact 17730000010](https://github.com/c2melendez/academia-paa-phuma/"
+            "actions/runs/51500000010/artifacts/17730000010) · SHA-256 "
+            "`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        )
+        record = audit.parse_stem_receipt_line(line, "10")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "10")
+        self.assertEqual(record["run_id"], 51500000010)
+        self.assertEqual(record["job_id"], 159000000010)
+        self.assertEqual(record["artifact_id"], 17730000010)
+
+    def test_stem_10_source_fingerprint_is_parseable(self):
+        line = "| `scripts/qa-module.mjs` | `cccccccccccccccccccccccccccccccccccccccc` |"
+        record = audit.parse_stem_source_line(line, "10")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "10")
+        self.assertEqual(record["path"], "scripts/qa-module.mjs")
+
+
+class Stem01AuditScopeTests(unittest.TestCase):
+    def test_stem01_local_artifact_provenance(self):
+        sha = "a" * 40
+        record = dict(stem_id="01", repository=audit.REPO, run_id=1, job_id=2,
+                      artifact_id=3, declared_sha256="b" * 64)
+        run = dict(id=1, head_sha=sha, status="completed", conclusion="success",
+                   repository={"full_name": audit.REPO, "id": 4})
+        job = dict(run, id=2, run_id=1, run_attempt=1)
+        origin = dict(id=1, head_sha=sha, repository_id=4)
+        artifact = dict(id=3, digest="sha256:" + "b" * 64, expired=False, workflow_run=origin)
+
+        def status(r=record, a=artifact):
+            return audit.assess_stem_receipt(r, run, [job], [a])["status"]
+
+        self.assertEqual(status(), "VERIFIED_METADATA")
+        for change in (dict(head_sha="f"*40), dict(id=9), dict(repository_id=5)):
+            with self.subTest(change=change):
+                self.assertEqual(status(a=dict(artifact, workflow_run=dict(origin, **change))), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, digest=None)), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, workflow_run=None)), "REVIEW")
+        self.assertEqual(status(dict(record, repository="other/project")), "REVIEW")
+        self.assertEqual(status(dict(record, declared_sha256=None)), "REVIEW")
+
+    def test_stem05_planner_requires_real_consumer_links(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as name:
+            root = Path(name)
+            for rel in ("qa/certification/incremental-index.mjs",
+                        "tests/stem-adm-mechanisms.test.js", ".github/workflows/deploy.yml",
+                        ".github/workflows/stem-audit.yml", "scripts/phuma-pair-baseline.mjs",
+                        "qa/certification/criterion-impact.mjs"):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("STEM-05 incremental")
+            path.write_text("if(actual!==row.source_sha256) reject()")
+            baseline = root / "scripts/phuma-pair-baseline.mjs"
+            calls = ("attachCriterionEvidence(continuity.entries,BANK,criterionOptions)\n"
+                     "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)")
+            def findings():
+                return {f["id"] for f in audit.observe_paa_stem05(root)["findings"]}
+            baseline.write_text(calls)
+            self.assertIn("PLANNER_NO_STEM05_BINDING", findings())
+            baseline.write_text("reviewedDossierSources(continuity.entries,continuity.adjudication)\n" + calls)
+            self.assertNotIn("PLANNER_NO_STEM05_BINDING", findings())
+
+    def test_stem05_local_artifact_provenance(self):
+        sha = "a" * 40
+        record = dict(stem_id="05", repository=audit.REPO, run_id=1, job_id=2,
+                      artifact_id=3, declared_sha256="b" * 64)
+        run = dict(id=1, head_sha=sha, status="completed", conclusion="success",
+                   repository={"full_name": audit.REPO, "id": 4})
+        job = dict(run, id=2, run_id=1, run_attempt=1)
+        origin = dict(id=1, head_sha=sha, repository_id=4)
+        artifact = dict(id=3, digest="sha256:" + "b" * 64, expired=False, workflow_run=origin)
+
+        def status(r=record, a=artifact):
+            return audit.assess_stem_receipt(r, run, [job], [a])["status"]
+
+        self.assertEqual(status(), "VERIFIED_METADATA")
+        for change in (dict(head_sha="f"*40), dict(id=9), dict(repository_id=5)):
+            with self.subTest(change=change):
+                self.assertEqual(status(a=dict(artifact, workflow_run=dict(origin, **change))), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, digest=None)), "REVIEW")
+        self.assertEqual(status(a=dict(artifact, workflow_run=None)), "REVIEW")
+        self.assertEqual(status(dict(record, repository="other/project")), "REVIEW")
+        self.assertEqual(status(dict(record, declared_sha256=None)), "REVIEW")
+
+    def test_stem_01_scope_is_audited_and_limits_are_explicit(self):
+        self.assertIn("01", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["01"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("grafo transitivo", notes[0])
+        self.assertIn("autoridad del consumidor", notes[0])
+        self.assertIn("cambios pertinentes/ajenos", notes[0])
+        self.assertIn("no concede PASS, REUSE", notes[0])
+
+    def test_scope_notes_are_deduplicated_and_unknown_ids_omitted(self):
+        self.assertEqual(audit.stem_audit_scope_notes(["01", "01", "unknown"]),
+                         audit.stem_audit_scope_notes(["01"]))
+        self.assertEqual(audit.stem_audit_scope_notes(["unknown"]), [])
+
+
+class Stem02AuditTests(unittest.TestCase):
+    def test_stem_02_scope_denies_product_acceptance(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["02"])
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("graph_complete=false", notes[0])
+
+    def test_incomplete_graph_and_self_oracle_are_detected(self):
+        obs = audit.assess_stem02_observation({
+            "graph_complete": False,
+            "oracle_roles": [
+                {"name": "fractions-r208-oracle.mjs", "role": "INDEPENDENT_FROM_STIMULUS"},
+                {"name": "scoring.test.js", "role": "SELF_ORACLE"},
+            ],
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE", ids)
+        self.assertIn("SELF_ORACLE", ids)
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertTrue(obs["implementation_observed"])
+
+    def test_independent_reference_is_not_a_self_oracle(self):
+        text = "import {evaluarAprobacion} from '../src/scoring/models.js';\nfunction posteriorScore(){}\nfunction reference(){}\n"
+        self.assertEqual(audit.classify_scoring_oracle(text), "INDEPENDENT_REFERENCE")
+        self.assertEqual(audit.classify_scoring_oracle("import {evaluarAprobacion} from '../src/scoring/models.js';\n"), "SELF_ORACLE")
+        obs = audit.assess_stem02_observation({
+            "graph_complete": True,
+            "oracle_roles": [{"name": "stem-scoring-oracle.test.js", "role": "INDEPENDENT_REFERENCE"}],
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_generator_import_is_not_confused_with_a_comment(self):
+        self.assertEqual(
+            audit.classify_oracle_text("exam.mjs", "// No generator inputs or stored key.\nIndependent oracle\n"),
+            "INDEPENDENT_FROM_STIMULUS",
+        )
+        self.assertEqual(
+            audit.classify_oracle_text("bad.mjs", "import {makeItem} from './exam-generator.mjs';\n"),
+            "IMPORTS_GENERATOR",
+        )
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_paa_stem02("/tmp/stem02-absent-paa")
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
+class Stem03AuditTests(unittest.TestCase):
+    RECEIPT = (
+        "- [stem03-bilateral-identity · ejecución 51444068094, trabajo 158968610860]"
+        "(https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/job/158968610860) · "
+        "[ZIP 17709891019](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/artifacts/17709891019) · "
+        "SHA-256 `79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0`"
+    )
+
+    def _assess(self, **changes):
+        record = audit.parse_stem_receipt_line(self.RECEIPT, "03")
+        run = {"id": 51444068094, "status": "completed", "conclusion": "success",
+               "head_sha": SHA, "html_url": "https://example/run", "event": "pull_request"}
+        job = {"id": 158968610860, "run_id": 51444068094, "run_attempt": 1,
+               "status": "completed", "conclusion": "success", "head_sha": SHA}
+        artifact = {"id": 17709891019, "expired": False, "name": "stem03-bilateral-identity",
+                    "digest": "sha256:79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0"}
+        run.update(changes.get("run", {}))
+        job.update(changes.get("job", {}))
+        artifact.update(changes.get("artifact", {}))
+        return audit.assess_stem_receipt(record, run, [job], [artifact])
+
+    def test_stem_03_scope_denies_product_acceptance(self):
+        self.assertIn("03", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["03"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("solapamiento", notes[0])
+        self.assertIn("identidad", notes[0])
+
+    def test_missing_identity_and_overlap_controls_are_detected(self):
+        obs = audit.assess_stem03_observation({
+            "identity_index_present": False, "identity_consumer": False,
+            "identity_test": False, "planner_binds_stem03": False,
+            "overlap_observer": False,
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "IDENTITY_INDEX_MISSING", "IDENTITY_CONSUMER_MISSING",
+            "IDENTITY_TEST_MISSING", "PLANNER_NO_STEM03_BINDING",
+            "NO_CI_OVERLAP_OBSERVER",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_complete_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_stem03_observation({
+            "identity_index_present": True, "identity_consumer": True,
+            "identity_test": True, "planner_binds_stem03": True,
+            "overlap_observer": True,
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_paa_stem03("/tmp/stem03-absent-paa")
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem_03_receipt_detects_digest_and_checkout_mismatch(self):
+        ok = self._assess()
+        self.assertEqual(ok["status"], "VERIFIED_METADATA")
+        self.assertEqual(ok["event"], "pull_request")
+        self.assertEqual(self._assess(artifact={"digest": "sha256:" + "c" * 64})["status"], "REVIEW")
+        self.assertEqual(self._assess(job={"head_sha": OTHER})["status"], "REVIEW")
+        self.assertEqual(self._assess(run={"conclusion": "failure"})["status"], "REVIEW")
+
+
+class Stem04AuditTests(unittest.TestCase):
+    def test_stem_04_scope_denies_product_acceptance(self):
+        self.assertIn("04", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["04"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("planificador 7.11", notes[0])
+
+    def test_missing_m0_controls_are_detected(self):
+        obs = audit.assess_paa_stem04_observation({
+            "runner": False, "seven_stages": False, "single_syntax_guard": False,
+            "ci_invocation": False, "package_entry": False, "native_tests": False,
+            "planner_binds_stem04": False, "dependency_graph_complete": False,
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "M0_RUNNER_MISSING", "SEVEN_STAGE_COVERAGE_MISSING",
+            "SINGLE_SYNTAX_REUSE_NOT_GUARDED", "NATIVE_RUNNER_NOT_IN_CI",
+            "QA_M0_ENTRY_MISSING", "STEM04_NATIVE_TESTS_MISSING",
+            "PLANNER_NO_STEM04_BINDING", "DEPENDENCY_GRAPH_INCOMPLETE",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_complete_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_paa_stem04_observation({
+            "runner": True, "seven_stages": True, "single_syntax_guard": True,
+            "ci_invocation": True, "package_entry": True, "native_tests": True,
+            "planner_binds_stem04": True, "dependency_graph_complete": True,
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_paa_stem04("/tmp/stem04-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
+class Stem10ObservationTests(unittest.TestCase):
+    def test_stem10_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_paa_stem10_observation({
+            "cell_scope": True, "native_tests": True, "ci_invocation": True,
+            "no_pass_guard": True, "planner_binds_stem10": True,
+        })
+        self.assertEqual(obs["mechanism"], "STEM-10")
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem10_detects_missing_controls_and_planner_binding(self):
+        obs = audit.assess_paa_stem10_observation({
+            "cell_scope": False, "native_tests": False, "ci_invocation": False,
+            "no_pass_guard": False, "planner_binds_stem10": False,
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "STEM10_SELECTOR_MISSING", "STEM10_NATIVE_TESTS_MISSING",
+            "STEM10_RUNNER_NOT_IN_CI", "STEM10_PASS_GUARD_MISSING",
+            "PLANNER_NO_STEM10_BINDING",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_stem10_incomplete_checkout_is_unknown_not_clean(self):
+        obs = audit.observe_paa_stem10("/tmp/stem10-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
+class Stem11ObservationTests(unittest.TestCase):
+    def test_stem11_observation_and_scope(self):
+        self.assertIn("11", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["11"])[0])
+        obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
+             "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
+             "dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem11_detects_missing_batch_and_cursor_cas_tests(self):
+        obs=audit.assess_stem11_observation({"batching":False,"indexing":True,"continuity":True,
+             "cas":False,"planner":True,"tests":False,"no_pass_guard":True})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"BATCH_PLANNER_MISSING","CAS_WRITER_GUARD_MISSING",
+                         "STEM11_NATIVE_TESTS_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem11_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem11("/tmp/stem11-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem11_detects_missing_ci_invocation(self):
+        obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
+             "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
+             "ci_invocation":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("STEM11_RUNNER_NOT_IN_CI", ids)
+
+    def test_receipt_assessor_uses_actual_run_attempt(self):
+        record={"run_id":10,"job_id":20,"artifact_id":30}
+        run={"id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
+        job={"id":20,"run_id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
+        artifact={"id":30,"expired":False,"name":"stem11","digest":None}
+        self.assertEqual(audit.assess_stem_receipt(record,run,[job],[artifact])["status"],"VERIFIED_METADATA")
+        self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
+
+
+class Stem12ObservationTests(unittest.TestCase):
+    def test_stem12_observation_and_scope(self):
+        self.assertIn("12", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["12"])[0])
+        obs=audit.assess_stem12_observation({"cohort_isolation":True,"output_lock":True,
+             "bounded_workers":True,"fail_closed_aggregation":True,"receipt_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem12_detects_missing_controls(self):
+        obs=audit.assess_stem12_observation({"cohort_isolation":False,"output_lock":False,
+             "bounded_workers":True,"fail_closed_aggregation":False,"receipt_binding":False,
+             "native_tests":False,"ci_invocation":True,"no_pass_guard":True})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"COHORT_ISOLATION_MISSING","OUTPUT_LOCK_MISSING",
+                         "FAIL_CLOSED_AGGREGATOR_MISSING","RECEIPT_BINDING_MISSING",
+                         "STEM12_NATIVE_TESTS_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem12_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem12("/tmp/stem12-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem12_detects_missing_ci_invocation_and_pass_guard(self):
+        obs=audit.assess_stem12_observation({"cohort_isolation":True,"output_lock":True,
+             "bounded_workers":True,"fail_closed_aggregation":True,"receipt_binding":True,
+             "native_tests":True,"ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("STEM12_RUNNER_NOT_IN_CI", ids)
+        self.assertIn("BROWSER_PASS_GUARD_MISSING", ids)
+
+
+class Stem13ObservationTests(unittest.TestCase):
+    def test_stem13_observation_and_scope(self):
+        self.assertIn("13", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["13"])[0])
+        obs=audit.assess_stem13_observation({"scope_selector":True,
+             "same_decision_tests_and_receipts":True,"lineage_identity":True,
+             "trusted_publication":True,"artifact_consumer_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "branch_name_gate":False,"dependency_graph_complete":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertIn("DEPENDENCY_GRAPH_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem13_detects_missing_controls(self):
+        obs=audit.assess_stem13_observation({"scope_selector":False,
+             "same_decision_tests_and_receipts":False,"lineage_identity":False,
+             "trusted_publication":False,"artifact_consumer_binding":False,
+             "native_tests":False,"ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"SCOPE_SELECTOR_MISSING","CELL_SCOPE_DECISION_DRIFT",
+                         "LINEAGE_BINDING_MISSING","TRUSTED_PUBLICATION_GUARD_MISSING",
+                         "ARTIFACT_CONSUMER_BINDING_MISSING","STEM13_NATIVE_TESTS_MISSING",
+                         "STEM13_RUNNER_NOT_IN_CI","STEM13_PASS_GUARD_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem13_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem13("/tmp/stem13-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem13_detects_branch_name_gate(self):
+        obs=audit.assess_stem13_observation({"scope_selector":True,
+             "same_decision_tests_and_receipts":True,"lineage_identity":True,
+             "trusted_publication":True,"artifact_consumer_binding":True,
+             "native_tests":True,"ci_invocation":True,"no_pass_guard":True,
+             "branch_name_gate":True,"branch_gate_files":["legacy.yml"]})
+        self.assertIn("BRANCH_NAME_GATE",{x["id"] for x in obs["findings"]})
+
+
+class Stem14ObservationTests(unittest.TestCase):
+    def test_stem14_observation_and_scope(self):
+        self.assertIn("14", audit.STEM_RECEIPT_IDS)
+        obs=audit.assess_stem14_observation({"profile_contract":True,"uni_review":True,
+             "validated_profile_consumption":True,"native_tests":True,
+             "trusted_publication":True,"ci_invocation":True,"branch_name_gate":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertEqual(obs["findings"],[])
+
+    def test_stem14_detects_missing_controls(self):
+        obs=audit.assess_stem14_observation({"profile_contract":False,"uni_review":False,
+             "validated_profile_consumption":False,"native_tests":False,
+             "trusted_publication":False,"ci_invocation":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"PROFILE_CONTRACT_MISSING","UNI_REVIEW_MISSING",
+                         "VALIDATED_PROFILE_CONSUMPTION_MISSING","STEM14_NATIVE_TESTS_MISSING",
+                         "TRUSTED_PUBLICATION_GUARD_MISSING","STEM14_RUNNER_NOT_IN_CI"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem14_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem14("/tmp/stem14-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+class Stem15ObservationTests(unittest.TestCase):
+    def test_stem15_observation_and_scope(self):
+        self.assertIn("15", audit.STEM_RECEIPT_IDS)
+        obs=audit.assess_stem15_observation({"pace_measurement":True,"sac_signals":True,
+             "productivity_view":True,"native_tests":True,
+             "ci_invocation":True,"no_pass_guard":True})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertEqual(obs["findings"],[])
+
+    def test_stem15_detects_missing_controls(self):
+        obs=audit.assess_stem15_observation({"pace_measurement":False,"sac_signals":False,
+             "productivity_view":False,"native_tests":False,
+             "ci_invocation":False,"no_pass_guard":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"PACE_MEASUREMENT_MISSING","SAC_SIGNALS_MISSING",
+                         "PRODUCTIVITY_VIEW_MISSING","STEM15_NATIVE_TESTS_MISSING",
+                         "STEM15_RUNNER_NOT_IN_CI","STEM15_PASS_GUARD_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
+        obs=audit.observe_paa_stem15("/tmp/stem15-absent-paa")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
+
+    def test_stem15_no_pass_guard_inspects_real_content(self):
+        obs=audit.assess_stem15_observation({"pace_measurement":True,"sac_signals":True,
+             "productivity_view":True,"native_tests":True,
+             "ci_invocation":True,"no_pass_guard":False})
+        self.assertIn("STEM15_PASS_GUARD_MISSING",{x["id"] for x in obs["findings"]})
+
 if __name__ == "__main__":
     unittest.main()

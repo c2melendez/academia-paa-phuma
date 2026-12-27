@@ -1,0 +1,75 @@
+# STEM-07 · Consumidor del proveedor de Cell · PAA
+
+**Parcial · 24 de diciembre de 2026**
+Corte de main `e8ead66` (observación STEM-07 añadida en este corte; CI del corte en éxito).
+
+## Auditoría independiente STEM-07 · corte 2026-12-24 · PAA
+
+**Alcance:** consumidor read-only del proveedor de Cell de Play (`observePlayCellProvider`), invocación en CI y alcance de enlaces guiados. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Consumidor.** `qa/certification/cell-current-parity.mjs` (blob `da4ca1901fd6fc6a0888af5528a334b96e31c7f1`) exporta `observePlayCellProvider`; valida digest y estructura sin importar código ejecutable de Play.
+- **Invocación.** `scripts/phuma-pair-baseline.mjs` (blob `e84dd5e099dc062bb92fce6be19e1b260686e682`) consume `observePlayCellProvider(fetch, cellStudy.records)`.
+- **Pruebas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) cubre la ausencia y alteración del proveedor de Play.
+- **CI.** `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) y `.github/workflows/deploy.yml` (blob `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79`) invocan `phuma-pair-baseline.mjs`.
+- **Alcance.** La observación conserva `CAPABILITY_OBSERVATION_ONLY`, `publication_authorized:false` y `new_pass:0`; solo cruzan agregados revisados, nunca cargas de modelo.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` (blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`) se usa como planificador; no vincula recibos STEM-07 (hallazgo abierto).
+
+### Trazabilidad, huellas y dependencias
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/cell-current-parity.mjs` | `da4ca1901fd6fc6a0888af5528a334b96e31c7f1` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-07 como cierre de producto.
+- No se concede PASS, REUSE ni publicación.
+
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `e8ead66`: `Auditoría STEM horaria` run `51706664953` en éxito (test job `159840597671`, stem05 `159840598018`, auditor `159840671218`), `R54 bilateral visible screen` run `51706664869` en éxito (compare `159840597215`) y `Validate and build Academia PAA PHUMA` run `51706664940` en éxito (validate `159840597900`, browser-adm `159840597660`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+- **Observación local.** `stem_audit.py` ahora emite la Observación local STEM-07 con reglas positivas y negativas. No ejecuta el proveedor Play.
+
+### Hallazgos
+
+- **H-07-01 · Consumidor observado.** `observePlayCellProvider` y su invocación en `phuma-pair-baseline.mjs` están implementados; la prueba de ausencia y alteración está presente. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-07-02 · No se ejecuta el proveedor Play.** La auditoría PAA no ejecuta la proyección Play ni valida su digest real en este checkout. Estado: **LÍMITE VIGENTE**.
+- **H-07-03 · El planificador 7.11 no vincula STEM-07.** `criterion-impact.mjs` no referencia recibos ni bytes STEM-07. Estado: **ABIERTA** (`PLANNER_NO_STEM07_BINDING`).
+- **H-07-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-07. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-07
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo: `PLANNER_NO_STEM07_BINDING` — criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-07-01 — Mantener la observación read-only sin importar código ejecutable de Play.** Estado: **VIGENTE como límite de alcance**.
+- **R-07-02 — No acreditar reutilización cross-repo desde PAA.** Estado: **VIGENTE como límite de alcance**.
+- **R-07-03 — Vincular recibos y bytes STEM-07 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-07-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-07-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** consumidor observado en PAA con validación read-only; la ejecución del proveedor Play y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-07
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-07 · main 6f25dca3 · REVIEW. Δ 0. Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.
+- Huella de la entrada local · `339d7bf122653dd21ed757e863a61613b7be3e0869e2a9877c9207b84cdc3efa`
+- Acción del informe · Verificar revisión común, adjudicar colisiones y conservar independencia
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-07 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-07 · main 6f25dca3 · REVIEW. Δ 0. Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.
