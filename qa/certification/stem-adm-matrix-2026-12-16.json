@@ -158,13 +158,13 @@
     },
     {
       "mechanism": "STEM-04",
-      "instrument": "scripts/qa-module.mjs, .github/workflows/deploy.yml (seven-stage M0 runner)",
-      "consumer": "npm run qa:m0 in CI deploy workflow",
-      "evidence": "Historical receipt 16787591734 (7 stages, one syntax invocation/359 files) is preserved in docs/CORTE_STEM_2026-12-14.md. Current E1: CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496 digest sha256:2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1; qa-m0.json gitSha bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1, ok=true, missing=[], failed=[], seven stages PASS, build sharedSyntaxFrom=syntax and syntaxExecutions=1; job log ADM_SYNTAX checked=369 failed=0. Current PAA producer files match SIM_CURRENT_FILES in Academia_Play runner_evidence.py. Pages run 49809055567 marker matches checkout. Coordinator 16784303847 recorded PARCIAL at 8f566157. Native later evidence is independent.",
+      "instrument": "scripts/qa-module.mjs + syntaxFingerprint",
+      "consumer": "scripts/phuma-pair-baseline.mjs + qa/certification/criterion-impact.mjs (observeNativeM0)",
+      "evidence": "Siete etapas completas. Una ejecución de sintaxis con la misma huella y la secuencia completa de compilación. Si cambia la huella se exige la ejecución completa.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
-      "gap": "No loss of the seven stages; current syntax execution is one over 369 files. Coordinator audit was not rerun in this window; baseline artifact availability was not rechecked.",
-      "next_action": "Preserve all seven stages, one syntax execution. Coordinator PR #326 audit 17100895789 revalidated SIM M0 at b324605.",
+      "gap": "Sin ahorro causal medido. Revalidar ante cambios del contrato, productor o pruebas. Grafo de criterios incompleto. Se mantiene el control amplio.",
+      "next_action": "Comprobar en contract QA la huella del informe M0 en la cola de main, el ZIP nativo y los controles de mutación. Si difieren, revisar el alcance completo.",
       "receipts": {
         "historical_m0_receipt": 16787591734,
         "current_ci_run": 49806947168,
@@ -174,7 +174,19 @@
         "recovered_run": 49969171776,
         "recovered_job": 154022894373,
         "recovered_artifact": 17078665914,
-        "recovered_sha": "66c6872e8da533be647f3084f0a603618bf62d69"
+        "recovered_sha": "66c6872e8da533be647f3084f0a603618bf62d69",
+        "observed_m0": {
+          "run": 52141788293,
+          "job": 161232211380,
+          "artifact": 17988512565,
+          "sha256": "2c1fc06b337877dec6e30ae5c818013b72296ab6961feecb84fd5dc131f31b3d"
+        },
+        "reference_m0": {
+          "run": 52141788293,
+          "job": 161232211380,
+          "artifact": 17988512565,
+          "sha256": "2c1fc06b337877dec6e30ae5c818013b72296ab6961feecb84fd5dc131f31b3d"
+        }
       }
     },
     {
@@ -3174,6 +3186,67 @@
     "decision": "7.11 KEEP_DISTINCT_OBLIGATIONS. Sin ahorro atribuido.",
     "tests": [
       ".github/scripts/test_stem_audit.py",
+      "tests/stem-adm-mechanisms.test.js"
+    ],
+    "sync": "Pendiente de proyección automática"
+  },
+  "stem_revalidation_20261227_04_05838b9d": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "05838b9d5b7bb25e93d55b3072a4c6a400351327",
+    "authority": "STEM/ADM v2.2 · Academia_Play 8a9a8934 · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "previous": {
+      "mechanism": "STEM-04",
+      "instrument": "scripts/qa-module.mjs, .github/workflows/deploy.yml (seven-stage M0 runner)",
+      "consumer": "npm run qa:m0 in CI deploy workflow",
+      "evidence": "Historical receipt 16787591734 (7 stages, one syntax invocation/359 files) is preserved in docs/CORTE_STEM_2026-12-14.md. Current E1: CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496 digest sha256:2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1; qa-m0.json gitSha bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1, ok=true, missing=[], failed=[], seven stages PASS, build sharedSyntaxFrom=syntax and syntaxExecutions=1; job log ADM_SYNTAX checked=369 failed=0. Current PAA producer files match SIM_CURRENT_FILES in Academia_Play runner_evidence.py. Pages run 49809055567 marker matches checkout. Coordinator 16784303847 recorded PARCIAL at 8f566157. Native later evidence is independent.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No loss of the seven stages; current syntax execution is one over 369 files. Coordinator audit was not rerun in this window; baseline artifact availability was not rechecked.",
+      "next_action": "Preserve all seven stages, one syntax execution. Coordinator PR #326 audit 17100895789 revalidated SIM M0 at b324605.",
+      "receipts": {
+        "historical_m0_receipt": 16787591734,
+        "current_ci_run": 49806947168,
+        "current_ci_job": 153453455435,
+        "artifact": 17004943496,
+        "current_pages_run": 49809055567,
+        "recovered_run": 49969171776,
+        "recovered_job": 154022894373,
+        "recovered_artifact": 17078665914,
+        "recovered_sha": "66c6872e8da533be647f3084f0a603618bf62d69"
+      }
+    },
+    "source_blobs": {
+      ".github/scripts/stem_audit.py": "a4cfbc2420d8d247f3ca0ba19cbb3d81d05b043a",
+      ".github/scripts/test_stem_audit.py": "87d8ebf8361787daa059b47da3308d1690b329a6",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+      "qa/certification/criterion-impact.mjs": "c5b0999af657dcb14af68108b278d9099a0ee7e1",
+      "scripts/check-syntax.mjs": "f2ccb5aef69c8923b2d4f545b0e7dd26e9dbf512",
+      "scripts/phuma-pair-baseline.mjs": "f59f0589a2977d214f737dc302ed9d33061e40f3",
+      "scripts/qa-module.mjs": "e2a2fc4e0274c7c4f8e40a37516f67e9deee1563",
+      "tests/check-syntax.test.js": "05cbb2477d647eb8fb45cc6fdf9d8b1b40a37e43",
+      "tests/qa-module.test.js": "8380d387e68836a37b53cb705794395e21ba95a5",
+      "tests/stem-adm-mechanisms.test.js": "c293197941a5d5fa483113fcd5f897d1b237b77b"
+    },
+    "queue": {
+      "records": 1042,
+      "delta": 0
+    },
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "mechanisms": {
+      "AA-04": "Ejecución M0 observada. Vínculo 7.11 candidato hasta verificar el productor integrado."
+    },
+    "decision": "7.11 · revisar el alcance completo si falta evidencia. No omitir controles.",
+    "tests": [
+      ".github/scripts/test_stem_audit.py",
+      "tests/check-syntax.test.js",
+      "tests/qa-module.test.js",
       "tests/stem-adm-mechanisms.test.js"
     ],
     "sync": "Pendiente de proyección automática"

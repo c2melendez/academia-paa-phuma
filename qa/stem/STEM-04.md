@@ -25,13 +25,13 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
 ### Trazabilidad, huellas, dependencias y planificador 7.11
 
-| Archivo (E2 de main) | Blob SHA |
-|---|---|
-| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
-| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
-| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
-| `tests/qa-module.test.js` | `8380d387e68836a37b53cb705794395e21ba95a5` |
-| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| Archivo (E2 de main) | Blob SHA | Recibo |
+|---|---|---|
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` | E1=17799418860 |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` | E1=17799418860 |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` | E1=17799418860 |
+| `tests/qa-module.test.js` | `8380d387e68836a37b53cb705794395e21ba95a5` | E1=17799418860 |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` | E1=17799418860 |
 
 - Al comparar con el checkout E1 `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe` de la ficha: `package.json`, `tests/qa-module.test.js` y `qa/certification/criterion-impact.mjs` conservan el blob; `scripts/qa-module.mjs` cambió de `0f0a1c255b0230b823329784e1bf024e2a84211f` a `e2a2fc4e...` y `.github/workflows/deploy.yml` cambió de `eea4e829a5dfe1bef5384bb4b088beb450c6e6f8` a `f1661c3b...`. La evidencia histórica se conserva, pero no verifica esos dos sucesores.
 - El planificador 7.11 `qa/certification/criterion-impact.mjs` declara `graph_complete=false` y referencia un baseline histórico de artefacto M0 (`planAgainstReviewedIndex`, checkout `5771f2b497352605dc75e086fb2f85b9bf0a124c`, run `49822018770`, artefacto `17012826874`, digest `sha256:4e977ad6fec9129ef968ad45f89a62fdeea7c1979520be9969f53d2edb24d44b`) marcado `HISTORICAL_SYNTHETIC_IDENTITY_ONLY`. No autentica los bytes actuales ni vincula el recibo STEM-04 del HEAD.
@@ -107,3 +107,27 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 3 huellas verificadas, 2 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-04 · 38b12cdc · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.
+
+### AA-04 · 27-dic-2026 · ejecución nativa ADM
+
+Main `05838b9d5b7bb25e93d55b3072a4c6a400351327` · STEM y ADM v2.2 · Academia_Play 8a9a8934 · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_04_05838b9d.
+
+H-04-01/04/06 · R-04-01/03. Siete etapas completas. Una ejecución de sintaxis con la misma huella y la secuencia completa de compilación. Si cambia la huella se exige la ejecución completa. Recibo de 6b94ad9e para las cinco huellas del 24 de diciembre. [M0 · 159696228033](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51662897402/job/159696228033) · [ZIP 17799418860](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51662897402/artifacts/17799418860) · SHA-256 `c2650ebaaf155013631ed6bf1f58a9ee0fb921e4b348b2420a8bc0d8f6210bde`
+
+[M0 · 161232211380](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52141788293/job/161232211380) · [ZIP 17988512565](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52141788293/artifacts/17988512565) · SHA-256 `2c1fc06b337877dec6e30ae5c818013b72296ab6961feecb84fd5dc131f31b3d`
+
+| Fuente previa al cambio | Blob SHA | Recibo |
+|---|---|---|
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` | E1=17988512565 |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` | E1=17988512565 |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` | E1=17988512565 |
+| `tests/qa-module.test.js` | `8380d387e68836a37b53cb705794395e21ba95a5` | E1=17988512565 |
+| `qa/certification/criterion-impact.mjs` | `94ffac5ba3054c566cd19cfb208e8617b373da0f` | E1=17988512565 |
+| `scripts/check-syntax.mjs` | `f2ccb5aef69c8923b2d4f545b0e7dd26e9dbf512` | E1=17988512565 |
+| `tests/check-syntax.test.js` | `05cbb2477d647eb8fb45cc6fdf9d8b1b40a37e43` | E1=17988512565 |
+
+H-04-02 · R-04-02/04 · El auditor aceptaba una mención de M0 sin consumo. Ahora contrasta el productor, su artefacto y la referencia explícita de cada huella. La cola registra el informe de su propio checkout. Sin informe válido, la decisión es REVIEW_FULL_NATIVE_SCOPE. Las pruebas de `tests/stem-adm-mechanisms.test.js` y `.github/scripts/test_stem_audit.py` cambian el SHA, el productor, las etapas o su origen. Corrección candidata hasta comprobar la ejecución integrada.
+
+H-04-03 · R-04-05 · Sin ahorro causal medido. Revalidar ante cambios del contrato, productor o pruebas. Grafo de criterios incompleto. Se mantiene el control amplio. H-04-05 · R-04-06 · conservar la medición por pareja de [STEM-03](STEM-03.md) y sus dos obligaciones. Sin traslado entre consumidores. SAC sin ventanas comparables para medir ahorro. Δ 0 ID. Sin PASS, REUSE ni publicación de producto.
+
+**Próxima acción** AA-04 · Comprobar en contract QA la huella del informe M0 en la cola de main, el ZIP nativo y los controles de mutación. Si difieren, revisar el alcance completo. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para el cierre transversal posterior a esta revisión.

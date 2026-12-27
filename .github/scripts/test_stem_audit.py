@@ -1011,5 +1011,42 @@ class Stem03WorkflowTests(unittest.TestCase):
             row[field] = old
 
 
+
+class Native04Tests(unittest.TestCase):
+    def test_stem04_requires_producer_and_planner(self):
+        planner = "export function observeNativeM0(checkout,read){read('reports/qa-m0.json');return 'REVIEW_FULL_NATIVE_SCOPE'}"
+        call = "continuity.stem04=observeNativeM0(checkout)"
+        self.assertTrue(audit.stem04_binding(planner, call))
+        self.assertFalse(audit.stem04_binding("// STEM-04", call))
+        self.assertFalse(audit.stem04_binding(planner, ""))
+
+    def test_stem04_receipts_never_pick_the_first_checkout(self):
+        rows = [dict(stem_id="04", repository=audit.REPO, status="VERIFIED_METADATA",
+                     artifact_id=n, head_sha=str(n)*40) for n in (1, 2)]
+        line = "| `runner` | `" + "a"*40 + "` |"
+        for suffix, expected in [("", None), (" E1=2 |", "2"*40), (" E1=3 |", None)]:
+            src = audit.parse_stem_source_line(line + suffix, "04")
+            self.assertEqual(audit.source_checkout(src, rows), expected)
+
+
+    def test_native04_wrong_producer(self):
+        row = dict(stem_id="04", repository=audit.REPO, run_id=1, job_id=2,
+                   artifact_id=3, declared_sha256="a"*64)
+        run = dict(id=1, repository=dict(id=5, full_name=audit.REPO), head_sha=SHA,
+                   head_branch="main", event="push", status="completed", conclusion="success")
+        job = dict(id=2, name="validate", run_id=1, run_attempt=1, head_sha=SHA,
+                   status="completed", conclusion="success")
+        artifact = dict(id=3, name="m0-verification", digest="sha256:"+"a"*64,
+                        workflow_run=dict(repository_id=5, id=1, head_sha=SHA))
+        check = lambda: audit.assess_stem_receipt(row, run, [job], [artifact])["status"]
+        self.assertEqual(check(), "VERIFIED_METADATA")
+        for obj, key, value in [(artifact, "name", "other"), (job, "name", "other"),
+                                (run, "event", "pull_request"), (artifact, "digest", "sha256:"+"b"*64)]:
+            old = obj[key]
+            obj[key] = value
+            self.assertEqual(check(), "REVIEW")
+            obj[key] = old
+
+
 if __name__ == "__main__":
     unittest.main()
