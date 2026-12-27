@@ -930,5 +930,42 @@ class Stem05SourceBindingTests(unittest.TestCase):
         self.assertEqual(self.report("", second_sha=SHA)[0], [SHA])
 
 
+
+
+class Stem01ConsumerTests(unittest.TestCase):
+    def setUp(self):
+        self.receipt = dict(audit.STEM01_RECEIPT, stem_id="01", status="VERIFIED_METADATA",
+                            event="push", head_branch="main")
+        self.tree = dict.fromkeys(audit.STEM01_PATHS, SHA)
+        self.sources = [audit.assess_stem_source(
+            dict(path=p, stem_id="01", checkout=self.receipt["head_sha"],
+                 e1_artifact=self.receipt["artifact_id"], declared_sha=SHA), {"sha": SHA})
+            for p in self.tree]
+
+    def check(self, **changes):
+        return audit.stem01_delta(audit.STEM01_REPO, [dict(self.receipt, **changes)], self.sources, self.tree)
+
+    def test_scoped_delta(self):
+        self.tree["unrelated.md"] = OTHER
+        self.assertEqual(self.check(), [])
+        for path in audit.STEM01_PATHS:
+            self.tree[path] = OTHER
+            self.assertEqual(self.check(), [path])
+            self.tree[path] = SHA
+
+    def test_reject_wrong_origin(self):
+        for key, value in dict(repository="foreign/test", head_sha=OTHER, event="pull_request",
+                               job_id=0, head_branch="other", declared_sha256="b"*64).items():
+            self.assertTrue(self.check(**{key: value}))
+
+    def test_source_scope(self):
+        self.sources.append(self.sources[0])
+        self.assertTrue(self.check())
+        self.sources.pop()
+        self.sources[0]["checkout"] = OTHER
+        self.assertTrue(self.check())
+        self.sources.pop()
+        self.assertTrue(self.check())
+
 if __name__ == "__main__":
     unittest.main()
