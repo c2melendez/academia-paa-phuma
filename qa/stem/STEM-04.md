@@ -78,8 +78,8 @@ Ahora `stem_audit.py` emite una **Observación local STEM-04** cuando el checkou
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-04 · main 6f25dca3 · REVIEW. Δ 0. Conservar ejecución M0 y cobertura. Pendiente medición de solapamiento entre workflows.
-- Huella de la entrada local · `3d58e727c1b75a8393b6f8cc996f330273ef6bf68ed5df1f4602615955739a85`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.
+- Huella de la entrada local · `61683c38e20fdaa31b58683458a7ee0e7aaf47245f0b0728c718ec568a7e8088`
 - Acción del informe · Recuperar ejecución nativa existente, no relanzar: 51478720288
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -101,3 +101,9 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 ### AA-04 · 26-dic-2026 · cd28e98e
 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 1 metadatos y 3 huellas verificadas, 2 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-04 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 3 huellas verificadas, 2 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-04 · 38b12cdc · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.

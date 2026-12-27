@@ -63,8 +63,8 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-06 · main 6f25dca3 · REVIEW. Δ 0. Read continuity_attempt and require a frozen batch, matching checkout and expected head for each explicit claim.
-- Huella de la entrada local · `fa4cbd1a5edb8f6f2a2cff9d6e5bc1c388e914b2c3cc902b22f066e96fd3d503`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `efe5d487c7208759498f28ae84c3a67d3b94edfc0cd1b5d3b7e0657ee974f777`
 - Acción del informe · Reconciliar estado de banco, forma y publicación
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -86,3 +86,9 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 ### AA-06 · 26-dic-2026 · cd28e98e
 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 0 metadatos y 0 huellas verificadas, 9 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-06 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 9 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-06 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.

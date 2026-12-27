@@ -79,8 +79,8 @@ Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkou
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 0188a7cd · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 327/8336 vínculos en 48 ID, 24 insuficientes. Quedan 8009 sin fuente. Los 1042 ID conservan lotes y cursor desde espanol-avanzado-24. Completar dependencias antes de reutilizar.
-- Huella de la entrada local · `8071c881edf320b2f170afd49be6ce42db88610e6c2a8f21bdb4979eed41649c`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-03-02 y R-03-04 · 64 rutas en 7.11, control amplio. H-05-04 integrado. 327 criterios evaluados con fuente, 7601 ausentes y 408 señales. R-05-03 pendiente hasta completar las dependencias y fuentes admisibles.
+- Huella de la entrada local · `ddb17a46d27f8f00467213b6579923f22a907d0abffd70bb5efbb23fb48e239f`
 - Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -132,3 +132,9 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 ### AA-05 · 26-dic-2026 · cd28e98e
 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 6 metadatos y 3 huellas verificadas, 6 filas REVIEW. H-05-04 · lector E2 integrado. R-05-03 pendiente por fuentes incompletas. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-05 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 6 metadatos y 3 huellas verificadas, 6 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938). Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-05 · 38b12cdc · H-03-02 y R-03-04 · 64 rutas en 7.11, control amplio. H-05-04 integrado. 327 criterios evaluados con fuente, 7601 ausentes y 408 señales. R-05-03 pendiente hasta completar las dependencias y fuentes admisibles.

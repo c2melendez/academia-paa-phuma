@@ -125,8 +125,8 @@ Huellas E2 de los lectores actualizados: `.github/scripts/stem_audit.py` `b6132d
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-10 · main 0188a7cd · REVIEW. H-10-PAA-17736810114 · corregida la transcripción repetida de la huella del ZIP. Confirmar metadatos en el auditor sin trasladar el resultado del PR.
-- Huella de la entrada local · `01f3d5ecf4277603863b89050515ea5c39b6d893e598c16ad5501d310dedccaf`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `7ef41560d85d6a0fd24cad90f08d4067a9c03433bc2974748f812d0781b92913`
 - Acción del informe · Seleccionar regresión mínima con fallback amplio ante grafo incompleto
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -160,3 +160,9 @@ El valor anterior 4e127276ded134e6a0a9fe8e03ee0a9fe039e45114bded0d972be4016035f8
 ### AA-10 · 26-dic-2026 · cd28e98e
 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 4 metadatos y 27 huellas verificadas, 6 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-10 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 4 metadatos y 27 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-10 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
