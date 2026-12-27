@@ -43,7 +43,7 @@ Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PEND
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
 - [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
-- Huella de la entrada local · `356a0098d3343f6cc1159addcffe06b607ea977b32acdee4f39f194994771d5d`
+- Huella de la entrada local · `b089919545e4c4571d8f6b58e09a086ed474e9bca2b0b49e594d48e53418e0f3`
 - Acción del informe · Medir cobertura macro y aplicar SAC
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -78,6 +78,8 @@ La vista de productividad, sus pruebas y la señal local se contrastan por separ
 
 ### AA-15 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-15](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933458467) · [ZIP 17950884938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938) · SHA-256 `31b7b0608c63fa0b125e6fec89a0e6cf8115475af741058a31566c69f67971a9`
 
 **Próxima acción** AA-15 · 38b12cdc · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.

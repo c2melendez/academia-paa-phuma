@@ -2724,7 +2724,13 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-03"
+        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-03",
+        "producer": {
+          "run": 52048431053,
+          "job": 160933457512,
+          "artifact": 17950269697,
+          "sha256": "70520d0196e2a63018580372db0eee3ceaffdb61af131d53447a805f4d16a9e9"
+        }
       },
       "STEM-04": {
         "cell": "AA-04",
@@ -2762,7 +2768,13 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-05"
+        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-05",
+        "producer": {
+          "run": 52048431084,
+          "job": 160933458467,
+          "artifact": 17950884938,
+          "sha256": "31b7b0608c63fa0b125e6fec89a0e6cf8115475af741058a31566c69f67971a9"
+        }
       },
       "STEM-06": {
         "cell": "AA-06",
@@ -2952,7 +2964,13 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-15"
+        "prior_action": "stem_revalidation_20261226_cd28e98e.mechanisms.STEM-15",
+        "producer": {
+          "run": 52048431084,
+          "job": 160933458467,
+          "artifact": 17950884938,
+          "sha256": "31b7b0608c63fa0b125e6fec89a0e6cf8115475af741058a31566c69f67971a9"
+        }
       }
     },
     "bilateral": {
@@ -2965,6 +2983,19 @@
     },
     "overlap": "H-03-01 / R-03-03 · workflow_overlap.py con node scripts/phuma-pair-baseline.mjs. 52047014254/52047014248 5/2 s → 52048431020/52048431084 4/3 s. CONTEXT_DIFF_REVIEW, perfil de Play frente a base revisada. No omitir etapas. INTEGRACIÓN LOCAL PENDIENTE.",
     "dependency_snapshot": "17fe0f062c1e24b9887fa834755e8140498aff80a7cfbf746f7c0ce998b169f9",
-    "tests": "17 controles locales. R54 52048430999. Navegador PR 52047517543 job 160930548871. G y duplicados requieren revisión."
+    "tests": "17 controles locales. R54 52048430999. Navegador PR 52047517543 job 160930548871. G y duplicados requieren revisión.",
+    "source_blobs": {
+      "qa/certification/criterion-impact.mjs": "6b590e74c9172de3bab5125edcbf065b406baf6f",
+      "scripts/phuma-pair-baseline.mjs": "9a2b9bbb8bf03bc9b5cae29a47b8db5b5b4e3265",
+      "qa/certification/preventive-originality.mjs": "7b584c2c871be116553079d04ba2fdc1ee9c7abb"
+    },
+    "provenance_review": {
+      "date": "2026-12-26",
+      "finding": "H-05-04",
+      "detected_by": 160939708535,
+      "checkout": "f8e0d6d118d3f942116818b6cbe0dcd336f3b1c8",
+      "observation": "La línea combinaba auditor y ZIP del productor. REVIEW por digest ausente en 05 y atribución errónea en 15.",
+      "action": "Verificar por trabajo emisor, SHA-256 del ZIP y E2 por artefacto. Mantener histórico, sin promoción."
+    }
   }
 }
