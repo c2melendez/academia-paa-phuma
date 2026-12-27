@@ -90,3 +90,16 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-08 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-08 · 27 de diciembre de 2026 · Productividad y SAC
+
+ADM · STEM y ADM v2.2 · Academia_Play 824397ee · c2melendez/academia-paa-phuma · main `cd93dcdad55881a0d645aea301367ce60a2bc689`.
+- [Trabajo 161318717061](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52168786187/job/161318717061) · [ZIP 17999681329](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52168786187/artifacts/17999681329) · SHA-256 `9729bb42728dc4046a4cebeaa11019ee401a89ee19236351a72794ab60a4eac4`
+
+**H-08-01/02 · R-08-01/02.** Simulacro de Célula. Dos ventanas históricas. La compilación parcial 12/18 y los seis ID retenidos conservan su diagnóstico. Pages histórico 18/18. REVIEW_CURRENT_PAGES no acredita la publicación actual. El auditor anterior comprobaba la definición sin verificar el consumo de la señal. Corrección candidata en `.github/scripts/stem_audit.py` y pruebas de desconexión, orden y duplicación en `.github/scripts/test_stem_audit.py`. El sentinel sigue siendo consultivo.
+
+**H-08-03 · R-08-03.** El planificador 7.11 excluye explícitamente la observación de productividad de la reutilización académica. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_08. Revalidar al cambiar productor, criterios, dependencias, consumidor o ventanas.
+
+**H-08-04 · R-08-04/05.** Contrastar el ZIP sucesor, los controles y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID. Cero ventanas globales comparables, MEASURE_AND_CONTINUE. No convertir tiempos ausentes en cero ni atribuir ahorro, PASS, REUSE o publicación. Proyección automática pendiente.
+
+[Antecedente de recibos, huellas y diagnóstico del PR recuperado](https://github.com/c2melendez/academia-paa-phuma/blob/2a880e8aaf3b9955d6be66fd2b999fbb2f76a065/qa/stem/STEM-08.md). Conservar como corte histórico.

@@ -640,7 +640,8 @@
           "published_sha256": "e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db",
           "prior_admissions": 12,
           "admitted_successors": 6
-        }
+        },
+        "productivity_20261227": "stem_revalidation_20261227_08"
       }
     },
     {
@@ -3456,5 +3457,51 @@
     "dispatch_authorized": false,
     "residual": "No inferir equivalencia de UI, licencias externas, C09, admisión o publicación.",
     "next_action": "Cotejar ambos ZIP y controles de main. Revalidar los enlaces afectados ante cambios materiales. Proyección de fichas pendiente."
+  },
+  "stem_revalidation_20261227_08": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS",
+    "mandate": "ADM/STEM v2.2 · Academia_Play 824397ee",
+    "reference": {
+      "checkout": "cd93dcdad55881a0d645aea301367ce60a2bc689",
+      "run": 52168786187,
+      "job": 161318717061,
+      "attempt": 1,
+      "artifact": 17999681329,
+      "sha256": "9729bb42728dc4046a4cebeaa11019ee401a89ee19236351a72794ab60a4eac4"
+    },
+    "source_blobs": {
+      ".github/scripts/stem_audit.py": "5cd6ee7bb1ee4fbac0180fef421086bcc4d2c6b5",
+      ".github/scripts/test_stem_audit.py": "47e2c0de0d308ffcd12726e8da2dfcd747de014e",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "qa/certification/cell-c09-adjudication.mjs": "cfe39a8fc43cdf854f3cb74f6d52f9f903c0f3d7",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "qa/certification/macro-coverage.mjs": "e226048d9a2bd30bf28a349025f3ecd0887108b2",
+      "scripts/phuma-pair-baseline.mjs": "acabd38041d6ddffe0d5222af0ba74b0774eaeeb",
+      "scripts/policy_sentinel.py": "337e38d89057225c6be5aa5d5778b805ddb8b02d",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5"
+    },
+    "productivity_sha256": "a69b9a64cdc691ed9feb266eeb8892c8dda00e4e9f439e99510b75fc964a0d59",
+    "sac_sha256": "86af76453b6fc5321daeb1508dd03f2d427e3095408108cc4c67fffb34e3ac0e",
+    "scope": "NATURALES-01/SIM",
+    "planner": {
+      "revision": "7.11",
+      "sha256": "9081c1b0d0b7b5456007bf7fd81cf58b89e972206d95ac310c46d486b2951789",
+      "decision": "EXCLUDED_FROM_ACADEMIC_REUSE"
+    },
+    "writer": "STEM-08 · qa/stem/STEM-08.md + matrix · Git PR",
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "delta_ids": 0,
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "residual": "No extrapolar las cohortes históricas ni atribuir ahorro. Tiempo activo y rendimiento global desconocidos.",
+    "next_action": "Contrastar ZIP y controles en main. Mantener separadas observación histórica y publicación vigente. Sincronizar desde el coordinador."
   }
 }

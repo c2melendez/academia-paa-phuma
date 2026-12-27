@@ -1099,6 +1099,37 @@ def format_stem07_observation(obs):
 
 
 
+STEM08_CALLS = (
+    'continuity.productivity=productivityReview(ledger.productivity_observations);',
+    'continuity.productivity.cell_sim=cellPaceAction(cell,receipts?.cell_sim_pace,receipts?.cell_pages,readCellC09PagesE1(),receipts?.cell_pages_windows);',
+    'continuity.next.sac=continuity.productivity.cell_sim;',
+)
+
+
+def stem08_binding(producer):
+    """A definition or comment alone is not a native SAC consumer."""
+    lines = [line.strip() for line in producer.splitlines()]
+    if any(lines.count(call) != 1 for call in STEM08_CALLS):
+        return False
+    positions = [lines.index(call) for call in STEM08_CALLS]
+    return positions == sorted(positions)
+
+
+def stem08_sentinel(root):
+    # Sparse audit jobs may omit this tracked file. Never mask a local deletion.
+    name = "scripts/policy_sentinel.py"
+    try:
+        if (root / name).is_file():
+            return (root / name).read_text(encoding="utf-8")
+        if (root / ".git").exists():
+            state = subprocess.check_output(["git", "ls-files", "-t", "--", name], cwd=root, text=True)
+            if state.strip() == "S " + name:
+                return subprocess.check_output(["git", "show", "HEAD:" + name], cwd=root, text=True)
+    except (OSError, subprocess.CalledProcessError, UnicodeError):
+        return None
+    return None
+
+
 def assess_paa_stem08_observation(obs):
     """Diagnostic STEM-08 contrast for PAA. Never grants PASS, REUSE or acceptance."""
     findings = []
@@ -1109,7 +1140,7 @@ def assess_paa_stem08_observation(obs):
         })
     else:
         checks = (
-            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "macro-coverage.mjs no exporta productivityReview"),
+            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "macro-coverage.mjs no conserva el flujo de productividad hacia SAC"),
             ("policy_sentinel", "POLICY_SENTINEL_MISSING", "scripts/policy_sentinel.py no contiene el sentinel STEM-08"),
             ("native_tests", "STEM08_NATIVE_TESTS_MISSING", "tests no cubren la productividad STEM-08"),
             ("ci_invocation", "STEM08_RUNNER_NOT_IN_CI", "stem-audit.yml o deploy.yml no invocan phuma-pair-baseline.mjs"),
@@ -1121,7 +1152,7 @@ def assess_paa_stem08_observation(obs):
         if obs.get("planner_binds_stem08") is False:
             findings.append({
                 "id": "PLANNER_NO_STEM08_BINDING",
-                "detail": "criterion-impact 7.11 no vincula la productividad o el sentinel STEM-08",
+                "detail": "criterion-impact 7.11 no declara la exclusión de productividad y sentinel",
             })
     required = ("productivity_review", "policy_sentinel", "native_tests", "ci_invocation", "no_pass_guard")
     observed = all(obs.get(k) is True for k in required)
@@ -1139,31 +1170,27 @@ def observe_paa_stem08(root):
     root = Path(root)
     needed = [
         "qa/certification/macro-coverage.mjs",
-        "scripts/policy_sentinel.py",
         "tests/stem-adm-mechanisms.test.js",
         "scripts/phuma-pair-baseline.mjs",
         "qa/certification/criterion-impact.mjs",
     ]
-    if any(not (root / rel).is_file() for rel in needed):
+    sentinel = stem08_sentinel(root)
+    if sentinel is None or any(not (root / rel).is_file() for rel in needed):
         return assess_paa_stem08_observation({"checkout_incomplete": True})
+    producer = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
     macro = (root / "qa/certification/macro-coverage.mjs").read_text(encoding="utf-8")
-    sentinel = (root / "scripts/policy_sentinel.py").read_text(encoding="utf-8")
     tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
-    stem_audit = ""
-    stem_audit_path = root / ".github/workflows/stem-audit.yml"
-    if stem_audit_path.is_file():
-        stem_audit = stem_audit_path.read_text(encoding="utf-8")
     deploy = ""
     deploy_path = root / ".github/workflows/deploy.yml"
     if deploy_path.is_file():
         deploy = deploy_path.read_text(encoding="utf-8")
     planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
-    planner_binds = bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I))
+    planner_binds = ("STEM-08 scope: productivityReview and policy_sentinel are observation-only." in planner and "intentionally excluded from planner 7.11 binding" in planner)
     return assess_paa_stem08_observation({
-        "productivity_review": ("export function productivityReview" in macro),
+        "productivity_review": ("export function productivityReview" in macro and stem08_binding(producer)),
         "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
-        "native_tests": ("STEM-08" in tests),
-        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
+        "native_tests": ("STEM-08: unknown windows, revocation" in tests and "STEM-08: reconcile losses" in tests),
+        "ci_invocation": ("node scripts/phuma-pair-baseline.mjs" in deploy),
         "no_pass_guard": ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS" in macro),
         "planner_binds_stem08": planner_binds,
     })
