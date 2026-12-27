@@ -83,8 +83,8 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
-- Huella de la entrada local · `5bd8a03fdcaf308bf7541ce98c5eead475500f1084b7b6ac2c2017d1d6abb374`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-09 · main 0188a7cd · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.
+- Huella de la entrada local · `d3c140a9df22f5ec07b7d4ba7ca34e0578f62ecb89f2a281cf3036f6f7be1fc4`
 - Acción del informe · Consumir recibo equivalente una vez y separar pruebas, build y publicación
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -99,3 +99,11 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
 
 **Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+### Contraste tras integración · AA-09 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+
+
+**Próxima acción** 26-dic-2026 · AA-09 · main 0188a7cd · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.

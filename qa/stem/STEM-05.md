@@ -79,8 +79,8 @@ Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkou
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI. COMPARED · 0 → 327 vínculos. 8009 sin 
-- Huella de la entrada local · `8263b4f499edb8508348919e62a1def21133fe31875a9e2c0b7c45ee0a3223ef`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 0188a7cd · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 327/8336 vínculos en 48 ID, 24 insuficientes. Quedan 8009 sin fuente. Los 1042 ID conservan lotes y cursor desde espanol-avanzado-24. Completar dependencias antes de reutilizar.
+- Huella de la entrada local · `8071c881edf320b2f170afd49be6ce42db88610e6c2a8f21bdb4979eed41649c`
 - Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -103,3 +103,11 @@ H-05-02 y H-05-03 · La salida original registra cero vínculos. SAC RECOVER_EXI
 Cabeza 19043744fb1bb52fd3ccd70d10d2a4a433f6c917 · revisión de integración del PR 1cdcdd176ddf9b20998b88039d57896ba053f9fd. COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar. Sin transferencia al siguiente SHA.
 
 **Próxima acción** COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar.
+
+### Contraste tras integración · AA-05 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+[Trabajo 160903177808](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903177808) · [ZIP 17947224583](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/artifacts/17947224583) · SHA-256 `223959fe5aadc6e55499d8a58fc6f18a9382f0bbb4d63c12e97028e6776d9082`
+
+**Próxima acción** 26-dic-2026 · AA-05 · main 0188a7cd · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 327/8336 vínculos en 48 ID, 24 insuficientes. Quedan 8009 sin fuente. Los 1042 ID conservan lotes y cursor desde espanol-avanzado-24. Completar dependencias antes de reutilizar.

@@ -52,8 +52,8 @@ Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PEND
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-14 · main 6f25dca3 · REVIEW. Δ 0. Revalidate only if profile, plan, producer, consumer, PC/PF or C09 contract changes.
-- Huella de la entrada local · `eff4ae9019ebf239e6ad5b2f4debd4aef0f4d26ee49b5953032b99e7b051aa4d`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-14 · main 0188a7cd · REVIEW. H14-01 · Se rastrea tracePlayProfiles en el consumidor real. Ambos planes difieren del contrato y siguen REVIEW. H14-02 y H14-03 abiertos. Verificar el validador y las rutas en el proveedor.
+- Huella de la entrada local · `5876494d79842c54065a8e403f49f397f79c4cb42e5686afbbdd843bc90f108e`
 - Acción del informe · Verificar perfil, fuente y dependencias sustantivas
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -64,3 +64,11 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
 
 **Próxima acción** 26-dic-2026 · AA-14 · main 6f25dca3 · REVIEW. Δ 0. Revalidate only if profile, plan, producer, consumer, PC/PF or C09 contract changes.
+
+### Contraste tras integración · AA-14 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+El auditor buscaba cell_scope en lugar de la traza UNI. El informe phuma-certification-continuity del [M0 17946494343](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031827/artifacts/17946494343) cita Play 3d99d26d642ede0f92fe1755ab1b37275b4b088d. Célula conserva componente y Operaciones lo cambia. Observar la ruta no acredita equivalencia.
+
+**Próxima acción** 26-dic-2026 · AA-14 · main 0188a7cd · REVIEW. H14-01 · Se rastrea tracePlayProfiles en el consumidor real. Ambos planes difieren del contrato y siguen REVIEW. H14-02 y H14-03 abiertos. Verificar el validador y las rutas en el proveedor.

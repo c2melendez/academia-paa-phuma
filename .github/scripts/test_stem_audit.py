@@ -794,6 +794,32 @@ class Stem14ObservationTests(unittest.TestCase):
                          "TRUSTED_PUBLICATION_GUARD_MISSING","STEM14_RUNNER_NOT_IN_CI"}.issubset(ids))
         self.assertFalse(obs["implementation_observed"])
 
+    def test_stem14_distinguishes_tracing_from_acceptance(self):
+        from pathlib import Path
+        files = {
+            "cell-current-parity.mjs": "tracePlayProfiles(route,read) NATURALES-01 MAT-ARIT-01 "
+                "contract_sha256 plan_sha256 dispatcher_sha256 validator revision drift "
+                "r.uni[0].status,'PASS_STRUCTURAL' r.uni[0].profiles,count status:'REVIEW'",
+            "phuma-pair-baseline.mjs": "continuity.uni_profile_observation "
+                "tracePlayProfiles(routeReceipt,readPlay) PLAY_UNI_PROFILE_RECEIPT_MISSING "
+                "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+            "deploy.yml": "adm-cell-current-route.mjs ADM_PLAY_PROFILE_REPORT npm run qa:m0 "
+                "node scripts/phuma-pair-baseline.mjs",
+            "pages-docente.yml": "workflow_run conclusion == 'success' event == 'push' "
+                "head_branch == 'main' head_repository.full_name == github.repository",
+            "stem-adm-mechanisms.test.js": "tracePlayProfiles(route,readPlay) validator revision drift "
+                "stale profile route dispatch drift foreign Play revision",
+            "stem-audit.yml": "test_stem_audit",
+        }
+        with patch.object(Path, "is_file", return_value=True), patch.object(
+                Path, "read_text", lambda p, **kw: files.get(p.name, "")):
+            obs = audit.observe_paa_stem14("/fixture")
+            self.assertTrue(obs["implementation_observed"])
+            self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+            files["phuma-pair-baseline.mjs"] = "cell_scope"
+            self.assertIn("VALIDATED_PROFILE_CONSUMPTION_MISSING", {
+                f["id"] for f in audit.observe_paa_stem14("/fixture")["findings"]})
+
     def test_stem14_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_paa_stem14("/tmp/stem14-absent-paa")
         self.assertIsNone(obs["implementation_observed"])
@@ -820,6 +846,28 @@ class Stem15ObservationTests(unittest.TestCase):
                          "PRODUCTIVITY_VIEW_MISSING","STEM15_NATIVE_TESTS_MISSING",
                          "STEM15_RUNNER_NOT_IN_CI","STEM15_PASS_GUARD_MISSING"}.issubset(ids))
         self.assertFalse(obs["implementation_observed"])
+
+    def test_stem15_checks_native_consumer_and_denies_unwired_metrics(self):
+        from pathlib import Path
+        inputs = {
+            "qa/certification/macro-coverage.mjs": "net_pass_per_active_hour prior_positive_median MEASURE_AND_CONTINUE "
+                "intervention_required:status==='INTERVENTION_REQUIRED' net_semantic_pass "
+                "eligible_to_admitted integrated: published: eligible_to_published "
+                "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS candidates_included_in_pass:false "
+                "ci_green_included_in_pass:false new_pass:0",
+            "tests/stem-adm-mechanisms.test.js": "productivityReview( INTERVENTION_REQUIRED Invalid productivity",
+            ".github/workflows/deploy.yml": "node scripts/phuma-pair-baseline.mjs",
+        }
+        with patch.object(Path, "is_file", return_value=True), patch.object(
+                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")):
+            missing = audit.observe_paa_stem15(".")
+            self.assertFalse(missing["implementation_observed"])
+            inputs["scripts/phuma-pair-baseline.mjs"] = inputs.get("scripts/phuma-pair-baseline.mjs", "") + (
+                " productivityReview(input.productivity_observations) cellPaceAction(")
+            observed = audit.observe_paa_stem15(".")
+            self.assertTrue(observed["implementation_observed"])
+            self.assertEqual(observed["evidence_validity"], "REVALIDACION_PENDIENTE")
+            self.assertEqual(observed["product_acceptance"], "NOT_GRANTED")
 
     def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_paa_stem15("/tmp/stem15-absent-paa")

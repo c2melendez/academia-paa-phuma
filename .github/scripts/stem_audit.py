@@ -1412,30 +1412,32 @@ def assess_stem14_observation(obs):
 
 def observe_paa_stem14(root):
     root=Path(root)
-    paths=["scripts/qa-module.mjs",
-           "scripts/publish-cell-exclusive-pending.mjs",
-           ".github/workflows/deploy.yml",
-           ".github/workflows/pages-docente.yml",
-           "tests/stem-adm-mechanisms.test.js",
-           ".github/workflows/stem-audit.yml"]
-    if any(not (root/p).is_file() for p in paths):
-        return assess_stem14_observation({"checkout_incomplete":True})
-    qa_module=(root/paths[0]).read_text(encoding="utf-8")
-    publisher=(root/paths[1]).read_text(encoding="utf-8")
-    deploy=(root/paths[2]).read_text(encoding="utf-8")
-    pages=(root/paths[3]).read_text(encoding="utf-8")
-    tests=(root/paths[4]).read_text(encoding="utf-8")
-    audit=(root/paths[5]).read_text(encoding="utf-8")
+    paths = [root / p for p in (
+        "qa/certification/cell-current-parity.mjs", "scripts/phuma-pair-baseline.mjs",
+        ".github/workflows/deploy.yml", ".github/workflows/pages-docente.yml",
+        "tests/stem-adm-mechanisms.test.js", ".github/workflows/stem-audit.yml")]
+    if not all(p.is_file() for p in paths):
+        return assess_stem14_observation({"checkout_incomplete": True})
+    trace, baseline, deploy, pages, tests, audit = (p.read_text(encoding="utf-8") for p in paths)
     workflows=root/".github/workflows"
     branch_gate_files=sorted(p.name for p in workflows.glob("*.yml")
                              if "head_ref ==" in p.read_text(encoding="utf-8"))
     return assess_stem14_observation({
-        "profile_contract":all(x in qa_module for x in ("cellCandidateScope","resolveCellCandidateScope")),
-        "uni_review":("uni_review" in publisher or "REPASO-UNI" in publisher or "uni_review" in deploy),
-        "validated_profile_consumption":("cell_scope" in deploy and "publish-cell-exclusive-pending.mjs" in deploy),
-        "native_tests":("cellCandidateScope" in tests or "resolveCellCandidateScope" in tests),
+        "profile_contract": all(k in trace for k in (
+            "tracePlayProfiles(route,read)", "NATURALES-01", "MAT-ARIT-01",
+            "contract_sha256", "plan_sha256", "dispatcher_sha256", "validator revision drift")),
+        "uni_review": all(k in trace for k in (
+            "r.uni[0].status,'PASS_STRUCTURAL'", "r.uni[0].profiles,count", "status:'REVIEW'")),
+        "validated_profile_consumption": all(k in baseline for k in (
+            "continuity.uni_profile_observation", "tracePlayProfiles(routeReceipt,readPlay)",
+            "PLAY_UNI_PROFILE_RECEIPT_MISSING", "OBSERVATION_ONLY_NO_PASS_NO_REUSE")),
+        "native_tests": all(k in tests for k in (
+            "tracePlayProfiles(route,readPlay)", "validator revision drift", "stale profile",
+            "route dispatch drift", "foreign Play revision")),
         "trusted_publication":all(x in pages for x in ("workflow_run","conclusion == 'success'","event == 'push'","head_branch == 'main'","head_repository.full_name == github.repository")),
-        "ci_invocation":("stem-audit" in audit or "test_stem_audit" in audit),
+        "ci_invocation": "test_stem_audit" in audit and all(k in deploy for k in (
+            "adm-cell-current-route.mjs", "ADM_PLAY_PROFILE_REPORT", "npm run qa:m0",
+            "node scripts/phuma-pair-baseline.mjs")),
         "branch_name_gate":bool(branch_gate_files),
         "branch_gate_files":branch_gate_files,
     })
@@ -1469,29 +1471,34 @@ def assess_stem15_observation(obs):
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
 def observe_paa_stem15(root):
-    root=__import__("pathlib").Path(root)
-    paths=["scripts/policy_sentinel.py" if (root/"scripts/policy_sentinel.py").is_file() else None]
-    # PAA may not have policy_sentinel; fall back to package.json/scripts
-    perf_path=root/"scripts/audit-m3-performance.mjs"
-    policy_path=root/"scripts/policy_sentinel.py"
-    deploy_path=root/".github/workflows/deploy.yml"
-    tests_path=root/"tests/stem-adm-mechanisms.test.js"
-    if not deploy_path.is_file():
-        return assess_stem15_observation({"checkout_incomplete":True})
-    deploy=deploy_path.read_text(encoding="utf-8")
-    tests=tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
-    policy=policy_path.read_text(encoding="utf-8") if policy_path.is_file() else ""
-    perf=perf_path.read_text(encoding="utf-8") if perf_path.is_file() else ""
-    stem_audit_path=root/".github/workflows/stem-audit.yml"
-    stem_audit=stem_audit_path.read_text(encoding="utf-8") if stem_audit_path.is_file() else ""
-    return assess_stem15_observation({
-        "pace_measurement":("perf_hooks" in perf and "performance.now" in perf),
-        "sac_signals":bool(__import__("re").search(r"SAC", policy) or __import__("re").search(r"SAC", deploy)),
-        "productivity_view":("productivity" in policy.lower() and "view" in policy.lower()),
-        "native_tests":("STEM-15" in tests or "stem15" in tests.lower()),
-        "ci_invocation":("stem_audit.py" in stem_audit),
-        "no_pass_guard":("never grants PASS" in policy),
+    """Observe the native producer and caller. A rate field is not a measured window."""
+    root = Path(root)
+    inputs = (root / "qa/certification/macro-coverage.mjs", root / "scripts/phuma-pair-baseline.mjs",
+              root / "tests/stem-adm-mechanisms.test.js", root / ".github/workflows/deploy.yml")
+    if not all(p.is_file() for p in inputs):
+        return assess_stem15_observation({"checkout_incomplete": True})
+    producer, caller, tests, workflow = (p.read_text(encoding="utf-8") for p in inputs)
+    linked = "productivityReview(" in caller and ".productivity_observations)" in caller
+    obs = assess_stem15_observation({
+        "pace_measurement": linked and all(k in producer for k in
+            ("net_pass_per_active_hour", "prior_positive_median", "MEASURE_AND_CONTINUE")),
+        "sac_signals": linked and "cellPaceAction(" in caller and
+            "intervention_required:status==='INTERVENTION_REQUIRED'" in producer,
+        "productivity_view": linked and all(k in producer for k in
+            ("net_semantic_pass", "eligible_to_admitted", "integrated:", "published:", "eligible_to_published")),
+        "native_tests": all(k in tests for k in
+            ("productivityReview(", "INTERVENTION_REQUIRED", "Invalid productivity")),
+        "ci_invocation": "node scripts/phuma-pair-baseline.mjs" in workflow,
+        "no_pass_guard": all(k in producer for k in
+            ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS", "candidates_included_in_pass:false",
+             "ci_green_included_in_pass:false", "new_pass:0")),
     })
+    # The static inputs establish capability only. Neither a browser timer
+    # nor the presence of a producer authenticates a comparable SAC window.
+    obs["findings"].append({"id": "SAC_WINDOW_REVIEW",
+                            "detail": "contrastar ventanas, cohorte, criterio y SHA con el recibo nativo y pace.py"})
+    return obs
+
 
 def format_stem15_observation(obs):
     lines=["### Observación local STEM-15",
