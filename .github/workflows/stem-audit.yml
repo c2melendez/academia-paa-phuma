@@ -90,6 +90,8 @@ jobs:
             .github/scripts
             qa/stem
             qa/certification/criterion-impact.mjs
+            qa/certification/cell-current-parity.mjs
+            qa/certification/macro-coverage.mjs
             qa/certification/production-batches.mjs
             qa/certification/incremental-index.mjs
             qa/certification/continuity-cas.mjs

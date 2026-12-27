@@ -1916,5 +1916,82 @@
       "result": "COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar.",
       "artifact": 17946509357
     }
+  },
+  "stem_revalidation_20261226_0188a7cd": {
+    "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+    "branch": "main",
+    "authority": "ADM/STEM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "audit": {
+      "run": 52039031872,
+      "job": 160903246148,
+      "observed": "43/45 metadatos, 75/121 huellas"
+    },
+    "e1": {
+      "run": 52039031872,
+      "job": 160903177808,
+      "artifact": 17947224583,
+      "sha256": "223959fe5aadc6e55499d8a58fc6f18a9382f0bbb4d63c12e97028e6776d9082"
+    },
+    "candidate_sha256": {
+      ".github/scripts/stem_audit.py": "3737d00af7cf18b52084fbcd564cf5c53c9deafcfe6fa30e10bf0ec08002d499",
+      "qa/certification/macro-coverage.mjs": "fbbf9d37e967019eae5e8792646c204ddb5baa1ff5f38996be47d7f389b8996a",
+      "scripts/phuma-pair-baseline.mjs": "1bb2d0fcf8cfa30807962a2dc11cf8ffc4f287ed0c53768a308db685a37d09c0",
+      "qa/certification/cell-current-parity.mjs": "678d70cab86c9a17b850f724bbfbceb9b2d0caaf3904eae1151c0937cd44605f",
+      ".github/workflows/stem-audit.yml": "16f89d998b47d7f1cfa12bfd4655a50db1115c74e2a7506982b0058f83d412a3"
+    },
+    "pace": "MEASURE_AND_CONTINUE · sin ventanas macro compatibles. El intervalo técnico de 1862 s del coordinador (17725256248) no es tiempo pedagógico activo.",
+    "sync": "Conservar las 45 celdas ajenas. Reconciliar dos huellas UNI con el coordinador y renovar informe sobre los SHA de integración.",
+    "mechanisms": {
+      "STEM-05": {
+        "cell": "AA-05",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "decision": "26-dic-2026 · AA-05 · main 0188a7cd · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 327/8336 vínculos en 48 ID, 24 insuficientes. Quedan 8009 sin fuente. Los 1042 ID conservan lotes y cursor desde espanol-avanzado-24. Completar dependencias antes de reutilizar.",
+        "branch": "main",
+        "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-09": {
+        "cell": "AA-09",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "decision": "26-dic-2026 · AA-09 · main 0188a7cd · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.",
+        "branch": "main",
+        "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-15": {
+        "cell": "AA-15",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "decision": "26-dic-2026 · AA-15 · main 0188a7cd · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.",
+        "branch": "main",
+        "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-10": {
+        "cell": "AA-10",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "decision": "26-dic-2026 · AA-10 · main 0188a7cd · REVIEW. H-10-PAA-17736810114 · corregida la transcripción repetida de la huella del ZIP. Confirmar metadatos en el auditor sin trasladar el resultado del PR.",
+        "branch": "main",
+        "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-14": {
+        "cell": "AA-14",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "decision": "26-dic-2026 · AA-14 · main 0188a7cd · REVIEW. H14-01 · Se rastrea tracePlayProfiles en el consumidor real. Ambos planes difieren del contrato y siguen REVIEW. H14-02 y H14-03 abiertos. Verificar el validador y las rutas en el proveedor.",
+        "branch": "main",
+        "checkout": "0188a7cda20e74daf71edfaf7c0b1a216718aa52",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      }
+    }
   }
 }

@@ -42,8 +42,8 @@ Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PEND
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-15 · main 6f25dca3 · REVIEW. Δ 0. phuma-pair-baseline.mjs · COMPARED desde espanol-avanzado-24, 80 visibles de 1042, lote ≤450. Sin baseline inicia en blandas-avanzado-20, no mezclar. Célula Sim REVIEW_CURRENT_PAGES, 18 históricos. MEASURE_AND_CONTINUE. Faltan ventanas comunes por banco, horas 
-- Huella de la entrada local · `b7871ae9cb883386afdb9672e339a1fe156dae0c0d3d391e0d6155d7f2c6b5c4`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-15 · main 0188a7cd · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.
+- Huella de la entrada local · `59bbf24a9a43aea0738ab1203da07801010e8a7a9e87fa3ca6c9469084cd52d0`
 - Acción del informe · Medir cobertura macro y aplicar SAC
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -54,3 +54,11 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
 
 **Próxima acción** 26-dic-2026 · AA-15 · main 6f25dca3 · REVIEW. Δ 0. phuma-pair-baseline.mjs · COMPARED desde espanol-avanzado-24, 80 visibles de 1042, lote ≤450. Sin baseline inicia en blandas-avanzado-20, no mezclar. Célula Sim REVIEW_CURRENT_PAGES, 18 históricos. MEASURE_AND_CONTINUE. Faltan ventanas comunes por banco, horas activas, cola y retrabajo comparables.
+
+### Contraste tras integración · AA-15 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+La vista de productividad, sus pruebas y la señal local se contrastan por separado de las mediciones reales. Sin estimación de ahorro ni PASS/h. Repetir python -m unittest discover -s .github/scripts y revisar SAC_WINDOW_REVIEW contra proyecto, criterio, cohorte, revisión e intervalo.
+
+**Próxima acción** 26-dic-2026 · AA-15 · main 0188a7cd · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.
