@@ -479,3 +479,31 @@ test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
   assert.deepEqual(changed.changed,[path]);
  }
 });
+
+import {observeNativeM0} from '../qa/certification/criterion-impact.mjs';
+test('STEM-04: bind native M0 and reject stale, partial or substituted obligations',()=>{
+ const checkout='a'.repeat(40);
+ const shape=[
+  ["syntax", null, null],
+  ["tests", null, null],
+  ["coverage", null, null],
+  ["quality", null, null],
+  ["games", null, null],
+  ["inventory", null, null],
+  ["build", "syntax", [["npm", ["run", "check:m1"]], ["node", ["scripts/build-current.mjs"]], ["node", ["scripts/publish-study-c09.mjs"]]]]
+ ];
+ const receipt={module:'M0',gitSha:checkout,ok:true,failed:[],missing:[],
+  results:shape.map(([stage,sharedSyntaxFrom,buildCommands])=>({stage,status:'PASS',exitCode:0,error:null,durationMs:1,
+   ...(sharedSyntaxFrom?{sharedSyntaxFrom,buildCommands,syntaxExecutions:1}:{})}))};
+ const run=r=>observeNativeM0(checkout,()=>JSON.stringify(r));
+ assert.equal(run(receipt).decision,'OBSERVED_NATIVE_M0');
+ assert.equal(run(receipt).reuse_authorized,false);
+ assert.equal(observeNativeM0(checkout,()=>{throw Error('unavailable')}).decision,'REVIEW_FULL_NATIVE_SCOPE');
+ for(const mutate of [r=>r.gitSha='b'.repeat(40),r=>r.results.pop(),r=>r.results[1]=r.results[0],
+  r=>r.results[0].status='FAIL',r=>r.results[0].exitCode=1,r=>r.results.at(-1).syntaxExecutions=2,r=>r.results.at(-1).buildCommands.pop()]){
+  const bad=structuredClone(receipt);
+  mutate(bad);
+  assert.equal(run(bad).decision,'REVIEW_FULL_NATIVE_SCOPE');
+  assert.equal(run(bad).dispatch_authorized,false);
+ }
+});

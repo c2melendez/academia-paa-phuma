@@ -204,7 +204,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-LOCAL_E1_IDS = ("01", "02", "05")
+LOCAL_E1_IDS = ("01", "02", "04", "05")
 STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
 
 STEM_AUDIT_SCOPE_NOTES = {
@@ -408,6 +408,10 @@ def assess_stem_receipt(record, run, jobs, artifacts):
             errors.append("artifact expired")
         api_digest = artifact.get("digest")
         # Local E1 metadata cannot inherit another consumer's authority.
+        if record.get("stem_id") == "04" and (
+                artifact.get("name") != "m0-verification" or run.get("event") != "push"
+                or run.get("head_branch") != "main" or (job or {}).get("name") != "validate"):
+            errors.append("STEM-04: incorrect M0 producer")
         if record.get("stem_id") in LOCAL_E1_IDS:
             repo = run.get("repository") or {}
             origin = artifact.get("workflow_run") or {}
@@ -698,10 +702,18 @@ def assess_paa_stem04_observation(obs):
     }
 
 
+def stem04_binding(planner, producer):
+    return ("export function observeNativeM0(checkout," in planner
+            and "read('reports/qa-m0.json')" in planner
+            and "REVIEW_FULL_NATIVE_SCOPE" in planner
+            and "continuity.stem04=observeNativeM0(checkout)" in producer)
+
+
 def observe_paa_stem04(root):
     """Read the native PAA M0 runner, workflow, package entry, tests and planner. No network."""
     root = Path(root)
     needed = [
+        "scripts/phuma-pair-baseline.mjs",
         "scripts/qa-module.mjs",
         ".github/workflows/deploy.yml",
         "package.json",
@@ -732,7 +744,7 @@ def observe_paa_stem04(root):
             "solo etapas presentes y PASS permiten cierre",
             "STEM-04 preserves all seven obligations",
             "changed or unavailable fingerprint restores full original build")),
-        "planner_binds_stem04": bool(re.search(r"STEM-04|M0_REPORT|m0-evidence|m0-auditoria|m0-verification|ejecuci[oó]n nativa", planner)),
+        "planner_binds_stem04": stem04_binding(planner, (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")),
         "dependency_graph_complete": False if "graph_complete:false" in planner else None,
     })
 
