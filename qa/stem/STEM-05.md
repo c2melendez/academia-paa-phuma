@@ -128,3 +128,7 @@ Cabeza 19043744fb1bb52fd3ccd70d10d2a4a433f6c917 · revisión de integración del
 python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 80 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
 
 **Próxima acción** 26-dic-2026 · AA-05 · main e437e25d · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.
+
+### AA-05 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 6 metadatos y 3 huellas verificadas, 6 filas REVIEW. H-05-04 · lector E2 integrado. R-05-03 pendiente por fuentes incompletas. Δ 0 cierres. Sin PASS ni REUSE.

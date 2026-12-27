@@ -80,3 +80,7 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 0 metadatos verificados, 0 huellas verificadas y 7 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
 
 **Próxima acción** 26-dic-2026 · AA-08 · main e437e25d · REVIEW. Δ 0 cierres. M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.
+
+### AA-08 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
