@@ -136,6 +136,24 @@ No fue necesario localizar sucesor: todas las rutas obligatorias existen en main
 
 Sincronización del consolidado HTML (`qa/stem/Auditoria-STEM-UNI-ADM-SCI.html`) pendiente de ejecución de `stem_sync.py` con las cinco fuentes; se conserva el enlace al recibo hasta verificar la proyección.
 
+### Prueba de dependencia STEM-01 · corte 2026-12-26
+
+Ejecución de pruebas nativas que mutan una dependencia pertinente y una entrada ajena, verifican invalidación selectiva y rechazan autoridad incompatible. Observación de ejecución local; no concede PASS ni REUSE.
+
+| Escenario | Mecanismo | Resultado |
+|---|---|---|
+| Cambio de fuente/oráculo/runner pertinente invalida solo criterios afectados; cambio no relacionado conserva estado y huellas | PAA incremental/cursor (STEM-05/06) | OK (41/42; 1 omitida STEM-14 Play) |
+| Rechazo de pines, precedencia, migración, publicación y vigencia incompatibles | stem-v21-authority-precedence | OK |
+| Selectividad de Cell y alcance (STEM-10) | stem-10-cell-scope | 12/12 OK |
+| Auditor de recibos E1/E2 y alcance STEM-01 | stem_audit.py | 72/72 OK |
+
+Recibos de ejecución:
+- `.github/scripts/test_stem_audit.py`: 72 pruebas, 15 subtests, OK, 0,017 s.
+- `tests/stem-adm-mechanisms.test.js` + `tests/stem-v21-authority-precedence.test.js` + `tests/adm-current-continuity-cursor.test.js`: 41 OK, 1 omitida (STEM-14 Play), 0 fallos, 21,25 s.
+- `tests/stem-10-cell-scope.test.js` + `tests/incremental-certification.test.js`: 12/12 OK, 0,26 s.
+
+Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y ajena y rechazan autoridad incompatible; el grafo sigue incompleto (graph_complete=false, R-04 pendiente). No se concede PASS ni REUSE. No se altera el HTML consolidado.
+
 <!-- stem-sync:v1 -->
 ## Sincronización documental · AA-01
 
