@@ -1993,5 +1993,319 @@
         "acceptance": "NOT_GRANTED"
       }
     }
+  },
+  "stem_revalidation_20261226_e437e25d": {
+    "date": "2026-12-26",
+    "project": "ADM",
+    "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "previous": "stem_revalidation_20261226_0188a7cd",
+    "audit": {
+      "run": 52040899095,
+      "job": 160909184667,
+      "observed": "46/46 · E2 75/121",
+      "path": ".github/scripts/stem_audit.py"
+    },
+    "e1": {
+      "run": 52040899095,
+      "job": 160909131807,
+      "artifact": 17948650674,
+      "sha256": "77b251b75d5f747808bb7b60d3fa781f12dc6bb2c03b49e89c84cb4d7b7feb7a"
+    },
+    "source_blobs": {
+      ".github/scripts/stem_audit.py": "8e3bed1558545a4301f97d5c98579f4416c2d52a",
+      ".github/workflows/stem-audit.yml": "3441a9aadfd6ab2595cfc674c3e023352f734fba",
+      "qa/certification/criterion-impact.mjs": "9ee2c84729bd65172eed3bb0c16e3a0c87822852",
+      "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
+      "scripts/phuma-pair-baseline.mjs": "ef7d0a64d204ad1d6e1c51b966040268f1ec0865"
+    },
+    "queue": "1042 ID y 346 lotes iguales a 17947224583, COMPARED desde espanol-avanzado-24. 327/8336 vínculos, 8009 ausentes. M0 17948138608 usa RECOVER_BASELINE, 364 lotes desde blandas-avanzado-20. No mezclar cursores. Cambió stem-audit.yml. Snapshot coincidente entre productores actuales, divergencia anterior rechazada.",
+    "pace": "M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+    "coordinator": {
+      "run": 51479359723,
+      "artifact": 17724688023,
+      "observation": 17724513275,
+      "policy": 17723444290,
+      "checkout": "61dd71f61a8fa4d7edc7fa9d491531bbac35c604",
+      "branch": "main",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "reconciliation": "MATCHED",
+      "current": false
+    },
+    "tests": "python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 80 pruebas correctas después",
+    "sync": "Proyección pendiente en desafio-gramatical/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html. Recuperar metadatos originales completos del run y los cinco árboles. Ejecutar stem_sync.py y comprobar diferencia vacía.",
+    "mechanisms": {
+      "STEM-01": {
+        "cell": "AA-01",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-01 · main e437e25d · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 6,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-02": {
+        "cell": "AA-02",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-02 · main e437e25d · REVIEW. Δ 0 cierres. Keep per-family key-free oracles; extend only when a new family is added.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 3,
+          "reviews": 3
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-03": {
+        "cell": "AA-03",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-03 · main e437e25d · REVIEW. Δ 0 cierres. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-04": {
+        "cell": "AA-04",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-04 · main e437e25d · REVIEW. Δ 0 cierres. Conservar ejecución M0 y cobertura. Pendiente medición de solapamiento entre workflows.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 3,
+          "reviews": 2
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-05": {
+        "cell": "AA-05",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-05 · main e437e25d · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 2,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-06": {
+        "cell": "AA-06",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-06 · main e437e25d · REVIEW. Δ 0 cierres. 1042 ID y 346 lotes iguales a 17947224583, COMPARED desde espanol-avanzado-24. 327/8336 vínculos, 8009 ausentes. M0 17948138608 usa RECOVER_BASELINE, 364 lotes desde blandas-avanzado-20. No mezclar cursores. Cambió stem-audit.yml. Snapshot coincidente entre productores actuales, divergencia anterior rechazada.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 9
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-07": {
+        "cell": "AA-07",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-07 · main e437e25d · REVIEW. Δ 0 cierres. Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 6
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-08": {
+        "cell": "AA-08",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-08 · main e437e25d · REVIEW. Δ 0 cierres. M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-09": {
+        "cell": "AA-09",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-09 · main e437e25d · REVIEW. Δ 0 cierres. CI correcta. Sin nuevo deploy acreditado. Conservar comprobación de alcance mixto y marcador exacto.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 2,
+          "verified": 5,
+          "reviews": 6
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-10": {
+        "cell": "AA-10",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-10 · main e437e25d · REVIEW. Δ 0 cierres. H-10-PAA-17736810114 · corregida la transcripción repetida de la huella del ZIP. Confirmar metadatos en el auditor sin trasladar el resultado del PR.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 27,
+          "reviews": 6
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-11": {
+        "cell": "AA-11",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-11 · main e437e25d · REVIEW. Δ 0 cierres. 1042 ID y 346 lotes iguales a 17947224583, COMPARED desde espanol-avanzado-24. 327/8336 vínculos, 8009 ausentes. M0 17948138608 usa RECOVER_BASELINE, 364 lotes desde blandas-avanzado-20. No mezclar cursores. Cambió stem-audit.yml. Snapshot coincidente entre productores actuales, divergencia anterior rechazada. Mantener particiones y escritor.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 4,
+          "reviews": 3
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-12": {
+        "cell": "AA-12",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-12 · main e437e25d · REVIEW. Δ 0 cierres. Preserve bounded workers and isolate sessions/output; measure cost only with comparable native windows.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 15,
+          "verified": 6,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-13": {
+        "cell": "AA-13",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-13 · main e437e25d · REVIEW. Δ 0 cierres. Revalidate only on successor contract, branch/SHA or writer-scope change.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 8,
+          "verified": 19,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-14": {
+        "cell": "AA-14",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-14 · main e437e25d · REVIEW. Δ 0 cierres. H14-02 y H14-03 abiertos. Verificar el validador y las rutas en el proveedor.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-15": {
+        "cell": "AA-15",
+        "consumer": "c2melendez/academia-paa-phuma",
+        "checkout": "e437e25d1f9c4424c6c5aa0083e8adf855d61a74",
+        "branch": "main",
+        "decision": "26-dic-2026 · AA-15 · main e437e25d · REVIEW. Δ 0 cierres. M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      }
+    }
   }
 }
