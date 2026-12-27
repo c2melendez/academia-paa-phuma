@@ -139,9 +139,9 @@
       "consumer": "scripts/phuma-pair-baseline.mjs (stimulus_index_summary)",
       "evidence": "tests/stem-adm-mechanisms.test.js: exact duplicate and option permutation blocked; parametric consolidation G allowed; exported index omits raw options/keys/prompts. Real baseline exit 0 produced 878 distinct stimuli and 65 duplicate groups. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "VIGENTE",
-      "gap": "No functional residual. Structural similarity remains a signal only and does not adjudicate.",
-      "next_action": "Reference E1; do not reimplement without a new material change.",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
+      "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
@@ -176,9 +176,9 @@
       "consumer": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
       "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched. Local focused suite 50/50 PASS; baseline real exit 0 with 989 criterion records and 364 batches. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout. 2026-12-17 revalidation: reproduced a well-formed but obsolete dependency digest preserving A-H after the oracle changed; criterionImpact now recomputes the dependency preimage from the declared policy and invalidates only the affected criterion. tests/stem-adm-mechanisms.test.js 11/11 PASS (positive: UI change invalidates only H; negative: fabricated digest invalidates B and preserves A,C-H); tests/adm-adjudication.test.js + tests/incremental-certification.test.js 19/19 PASS; real baseline exit 0, EXACT_INDEX_MATCH, 989 criterion records, 364 batches, stale_ids []. PR #296 head 668831a9e3dfbe76663ca580512b7a5276fa38cf, CI run 49988767097 validate job 154087076101 and browser-adm job 154087076564 success; merged c1001de08ff897e41279fc73251b39df796f20d0.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "VIGENTE",
-      "gap": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
-      "next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement.",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: 8336 de 8336 criterios sin fuente 7.11 vinculada y grafo de dependencias incompleto. Ver qa/stem/STEM-05.md.",
+      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
       "receipts": {
         "review_50036206810": {
           "source": {
@@ -1004,11 +1004,21 @@
       "STEM-03": {
         "estado_legacy_previo": "IMPLEMENTADO",
         "estado_vigencia_previo": "VIGENTE",
-        "decision": "IMPLEMENTADO — VIGENTE",
+        "decision": "PARCIAL",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "residual": "No functional residual. Structural similarity remains a signal only and does not adjudicate.",
-        "next_action": "Reference E1; do not reimplement without a new material change."
+        "residual": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
+        "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
+        "correction": {
+          "date": "2026-12-23",
+          "authorized_by": "PROPIETARIO",
+          "previous_decision": "IMPLEMENTADO — VIGENTE",
+          "previous_vigencia": "VIGENTE",
+          "previous_residual": "No functional residual. Structural similarity remains a signal only and does not adjudicate.",
+          "previous_next_action": "Reference E1; do not reimplement without a new material change.",
+          "previous_gap": "No functional residual. Structural similarity remains a signal only and does not adjudicate.",
+          "previous_cell_next_action": "Reference E1; do not reimplement without a new material change."
+        }
       },
       "STEM-04": {
         "estado_legacy_previo": "IMPLEMENTADO",
@@ -1022,11 +1032,21 @@
       "STEM-05": {
         "estado_legacy_previo": "IMPLEMENTADO",
         "estado_vigencia_previo": "VIGENTE",
-        "decision": "IMPLEMENTADO — VIGENTE",
+        "decision": "PARCIAL",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "residual": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
-        "next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement."
+        "residual": "PARCIAL desde 2026-12-23: 8336 de 8336 criterios sin fuente 7.11 vinculada y grafo de dependencias incompleto. Ver qa/stem/STEM-05.md.",
+        "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+        "correction": {
+          "date": "2026-12-23",
+          "authorized_by": "PROPIETARIO",
+          "previous_decision": "IMPLEMENTADO — VIGENTE",
+          "previous_vigencia": "VIGENTE",
+          "previous_residual": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
+          "previous_next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement.",
+          "previous_gap": "Dependency preimage per criterion verified in the native planner for the tested scope. Lease/CAS across independent processes (STEM-06) and stable cross-repo provider consumption (STEM-07) remain separate residuals; they do not affect this cell. Historical numeric pins unchanged.",
+          "previous_cell_next_action": "Keep the mechanism; revalidate only if the criterion dependency contract changes. Do not reimplement."
+        }
       },
       "STEM-06": {
         "estado_legacy_previo": "IMPLEMENTADO",
@@ -1123,11 +1143,11 @@
       }
     },
     "counts": {
-      "V": 15,
+      "V": 13,
       "N": 0,
       "U": 0,
-      "P": 0,
-      "base_01_08": "8/8",
+      "P": 2,
+      "base_01_08": "6/8",
       "extension_09_15": "7/7"
     },
     "metrics": "PASS netos STEM: no aplica; productivity UNKNOWN; UNKNOWN no es cero.",
