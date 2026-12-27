@@ -1,5 +1,30 @@
 # STEM-02 · Oráculos independientes · ADM PAA-PHUMA
 
+## AA-02 · 27 dic 2026 · revisión del consumidor
+
+[main 3a0bef85](https://github.com/c2melendez/academia-paa-phuma/commit/3a0bef856f4905fdd73331468d9846d4af7a81a8) · [STEM y ADM v2.2](https://github.com/c2melendez/Academia_Play/tree/63c218bac868119db3257ce2257c4d874cf3356a/sistema-maestro/stem/v2.2) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_02_3a0bef85.
+
+Los cuatro oráculos numéricos de Porcentajes, Fracciones, Operaciones y Genética reciben el estímulo sin clave. La referencia de los ocho modelos conserva 112 comparaciones y cinco contraejemplos de umbral. Se agregan 32 comparaciones con permutaciones emparejadas. [El corte anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52122996020/artifacts/17981008537) conserva PARCIAL. La prueba adicional es candidata hasta verificar la integración. Colas 7.11 sin cambio de identidad (1.042 ID de PAA, 80 iniciales). SAC MEASURE_AND_CONTINUE. Sin PASS, REUSE ni publicación de producto.
+
+H-02/R-02 · Se cotejaron los dos ZIP por SHA-256. La tabla histórica del 24 se vincula al productor 17792817261. H-04/R-04 · El lector ya diagnosticaba los límites del oráculo, pero asociaba las huellas al primer recibo. Se exige origen local y vínculo por artefacto para distinguir revisiones. El corte inicial tenía 3 discrepancias. Pruebas de recibo ambiguo, origen incompatible y selección exacta en .github/scripts/test_stem_audit.py.
+
+H-01/R-01 conserva revisión amplia con grafo incompleto. H-03/R-03 excluye los otros tres oráculos sin evidencia. H-05/R-05 limita la medición a puntuación didáctica, sin calibración oficial.
+
+- [51646946211 · 159643129031](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51646946211/job/159643129031) · [ZIP 17792817261](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51646946211/artifacts/17792817261) · SHA-256 `a7d8eb1d27918d16e70794053757c17102e4a62d1733108b895af25409d47407`
+- [52121788738 · 161168123955](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52121788738/job/161168123955) · [ZIP 17980727919](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52121788738/artifacts/17980727919) · SHA-256 `d226bd3500011faae869174bbcfaed826435dba57586fe63f43187f0808afd22`
+
+| Ruta en el checkout de partida | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` | E1=17980727919 |
+| `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` | E1=17980727919 |
+| `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` | E1=17980727919 |
+| `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` | E1=17980727919 |
+| `qa/certification/criterion-impact.mjs` | `6b590e74c9172de3bab5125edcbf065b406baf6f` | E1=17980727919 |
+| `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` | E1=17980727919 |
+| `src/scoring/models.js` | `9811f140ffb12217aa187d461b75f8118e412409` | E1=17980727919 |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` | E1=17980727919 |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` | E1=17980727919 |
+
 **Estado de esta auditoría:** diagnóstico de trazabilidad, no cierre.  
 **Implementación observada:** sí, en porcentajes R207, fracciones R208, operaciones de simulacro, genética de estudio y en la referencia independiente de los ocho modelos de puntuación.  
 **Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
@@ -66,12 +91,14 @@ El lector existente solo une run y artefacto en la misma línea, y solo lee la h
 
 - [validate 153453455435](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/job/153453455435) · [artifact 17004943496](https://github.com/c2melendez/academia-paa-phuma/actions/runs/49806947168/artifacts/17004943496) · SHA-256 `2928315f5bd020797aa7dca94ddad96c7931c52744fe29f84754c0e4925c75d1`
 
-| `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` |
-| `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` |
-| `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` |
-| `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` |
-| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
-| `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` |
+| Ruta del 24 de diciembre | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/percentages-r207-oracle.mjs` | `6343a45d0e98dcf14d1693885d8d611d6f0c32f0` | E1=17792817261 |
+| `qa/certification/fractions-r208-oracle.mjs` | `b5a8f65c4e3ebaa705534ca0b629beaaee411918` | E1=17792817261 |
+| `qa/certification/operations-exam-oracle.mjs` | `30ed5930d39164fadfa670fdeab724139f875b44` | E1=17792817261 |
+| `qa/certification/genetics-study-oracle.mjs` | `686b07db51134e3dfd481bcfd539760fa48a0cc0` | E1=17792817261 |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` | E1=17792817261 |
+| `tests/stem-scoring-oracle.test.js` | `05da7df8706216f6aa591f706dc8e75b2bffda8b` | E1=17792817261 |
 
 ## Próxima acción
 
@@ -112,3 +139,5 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 3 huellas verificadas, 3 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-02 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+**Próxima acción** AA-02 · Verificar el control «STEM-02 scoring: four visible families and eight models under paired permutations» en el productor integrado y comprobar la vigencia de su contrato. H-01/R-01 conserva revisión amplia con grafo incompleto. H-03/R-03 excluye los otros tres oráculos sin evidencia. H-05/R-05 limita la medición a puntuación didáctica, sin calibración oficial.
