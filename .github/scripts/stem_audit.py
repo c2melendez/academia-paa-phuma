@@ -429,6 +429,7 @@ def assess_stem_receipt(record, run, jobs, artifacts):
         "status": "VERIFIED_METADATA" if not errors else "REVIEW",
         "errors": errors,
         "head_sha": run.get("head_sha"),
+        "head_branch": run.get("head_branch"),
         "event": run.get("event"),
         "run_url": run.get("html_url"),
         "artifact_name": artifact.get("name") if artifact else None,
@@ -1531,6 +1532,66 @@ def format_stem15_observation(obs):
     return lines
 
 
+# STEM-01 checks the consumer surface only. A matching tree cannot grant reuse.
+STEM01_REPO = "c2melendez/academia-paa-phuma"
+STEM01_RECEIPT = {
+    "repository": STEM01_REPO, "head_sha": "3cf5fd09dac2c673f0544f500c70cb14afaf97ec",
+    "run_id": 52052020756, "job_id": 160945067250, "artifact_id": 17953025855,
+    "artifact_name": "m0-verification",
+    "declared_sha256": "b28978be0a948e0dc13476819401bb09c94ccaf3ee5ea3e20afaf00c55b6f61e",
+}
+STEM01_PATHS = (
+    "PROMPT_EJECUTOR_REPOSITORIO.md",
+    ".github/workflows/stem-audit.yml",
+    "scripts/phuma-pair-baseline.mjs",
+    "qa/certification/current-continuity-cursor.mjs",
+    "qa/certification/criterion-impact.mjs",
+    "qa/certification/incremental-index.mjs",
+    ".github/workflows/deploy.yml",
+    "qa/certification/adjudication-current.mjs",
+    "tests/adm-adjudication.test.js",
+    "tests/adm-operational-dispatch.test.js",
+    "scripts/qa-module.mjs",
+)
+
+
+def stem01_delta(repository, receipts, sources, tree):
+    """Compare one pinned producer with the current Git tree, including sparse checkouts."""
+    pin = STEM01_RECEIPT
+    matches = [r for r in receipts if r["stem_id"] == "01" and r["artifact_id"] == pin["artifact_id"]]
+    if (repository != STEM01_REPO or len(matches) != 1
+            or any(matches[0].get(k) != v for k, v in pin.items())
+            or matches[0].get("status") != "VERIFIED_METADATA"
+            or matches[0].get("event") != "push" or matches[0].get("head_branch") != "main"):
+        return ["autoridad o productor E1 incompatible"]
+    rows = [s for s in sources if s["stem_id"] == "01" and s.get("e1_artifact") == pin["artifact_id"]]
+    by_path = {s["path"]: s for s in rows}
+    if len(rows) != len(by_path) or set(by_path) != set(STEM01_PATHS):
+        return ["inventario E2 incompleto, duplicado o ajeno"]
+    return [p for p, s in by_path.items() if s.get("status") != "VERIFIED_SOURCE"
+            or s.get("checkout") != pin["head_sha"] or not tree.get(p)
+            or s.get("actual_sha") != tree[p]]
+
+
+def stem01_report(receipts, sources):
+    try:
+        raw = subprocess.check_output(
+            ["git", "ls-tree", "-r", "-z", "HEAD", "--", *STEM01_PATHS], text=True)
+        tree = {}
+        for row in raw.split("\0"):
+            if row:
+                meta, path = row.split("\t", 1)
+                mode, kind, oid = meta.split()
+                if kind == "blob" and mode in ("100644", "100755"):
+                    tree[path] = oid
+        delta = stem01_delta(REPO, receipts, sources, tree)
+    except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+        delta = [type(exc).__name__]
+    result = ("REVIEW · " + ", ".join(delta) if delta else
+              f"{len(STEM01_PATHS)} rutas coincidentes con E1 {STEM01_RECEIPT['artifact_id']}")
+    return f"STEM-01 · {result}. Alcance local, sin equivalencia transitiva, PASS ni REUSE."
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
@@ -1636,6 +1697,7 @@ def audit_stem_receipts():
             f"| STEM-{result['stem_id']} | `{result['path']}` | "
             f"`{result['declared_sha'][:12]}` | `{actual}` | {status} |"
         )
+    lines += ["", stem01_report(results, source_results)]
     scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
     if scope_notes:
         lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]

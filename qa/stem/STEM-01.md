@@ -1,5 +1,29 @@
 # STEM-01 · Autoridad e interoperabilidad · PAA
 
+## AA-01 · 27 dic 2026 · autoridad local y dependencias
+
+[c2melendez/academia-paa-phuma · main 3cf5fd09](https://github.com/c2melendez/academia-paa-phuma/commit/3cf5fd09dac2c673f0544f500c70cb14afaf97ec) · STEM y ADM v2.2 en [81568e1b](https://github.com/c2melendez/Academia_Play/tree/81568e1b4ca68e20c26f0c6acf67544875dc3bf8/sistema-maestro/stem/v2.2). [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_3cf5fd09.
+
+- [m0-verification](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52052020756/job/160945067250) · [ZIP 17953025855](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52052020756/artifacts/17953025855) · SHA-256 `b28978be0a948e0dc13476819401bb09c94ccaf3ee5ea3e20afaf00c55b6f61e`
+
+El cursor de M0 reproduce 80 ID iniciales de 1.042 desde blandas-avanzado-20 al incorporar SAC. La instantánea rechaza deriva de criterio. El productor de impacto empieza en espanol-avanzado-24. Conservar su orden separado. Sin cambio de identidad de la cola. SAC MEASURE_AND_CONTINUE, sin ventanas comparables. El [corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/52058487051/artifacts/17955786770) mantiene PARCIAL y revalidación pendiente. Sin PASS, REUSE ni publicación.
+
+H-01/R-01 conserva su cierre. H-02 y R-02/R-04 siguen en revisión. 8.009 de 8.336 vínculos de criterio siguen sin fuente. Contrastar la autoridad de qa-module.mjs y mantener la revisión amplia. R-03 mantiene las decisiones separadas. H-03 conserva la distinción de alcance del §9. H-04/R-05 y H-05-04/R-05-03 tienen lector integrado. Las 6 huellas históricas se cotejaron contra 17943646519 y se vinculó cada fila a ese recibo. El control adicional de .github/scripts/stem_audit.py compara el productor exacto con el árbol Git e identifica las rutas afectadas. Prueba de salida en .github/scripts/test_stem_audit.py · Stem01ConsumerTests, con cambios pertinentes, ajenos, fuente duplicada y autoridad incompatible. Revalidar ante cambio de contrato o de cualquiera de las rutas. El alcance no acredita el grafo A–H completo.
+
+| Fuente | Blob Git | Recibo |
+|---|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` | E1=17953025855 |
+| `.github/workflows/stem-audit.yml` | `3441a9aadfd6ab2595cfc674c3e023352f734fba` | E1=17953025855 |
+| `scripts/phuma-pair-baseline.mjs` | `9a2b9bbb8bf03bc9b5cae29a47b8db5b5b4e3265` | E1=17953025855 |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` | E1=17953025855 |
+| `qa/certification/criterion-impact.mjs` | `6b590e74c9172de3bab5125edcbf065b406baf6f` | E1=17953025855 |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` | E1=17953025855 |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` | E1=17953025855 |
+| `qa/certification/adjudication-current.mjs` | `f5cbde7b86558ced85cd3c1a6762df785848bc80` | E1=17953025855 |
+| `tests/adm-adjudication.test.js` | `089a6967cbcb7d109f2b2ded057959a04aba022e` | E1=17953025855 |
+| `tests/adm-operational-dispatch.test.js` | `de55c2c81fd8416e1998672b4f5bc6d05a0c6e6b` | E1=17953025855 |
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` | E1=17953025855 |
+
 ## ADM · AA-01 · 26 de diciembre de 2026 · segunda verificación
 
 **Dictamen** 26-dic-2026 · AA-01 · main 32166a45 · REVIEW. H-02 y R-02/R-04 pendientes. Vincular las fuentes A–H por ID y reconstruir la partición de dependencias. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029050379/17943646519. Sin PASS ni REUSE.
@@ -11,14 +35,14 @@
 
 Los cuatro ZIP de ADM del nuevo corte y los cuatro anteriores se contrastaron por SHA-256 con GitHub. El checkout del productor coincide con el artefacto de cola. La asociación de trabajo se contrastó con los pasos de Actions. No hay firma independiente del contenido. Las pruebas locales usan archivos seleccionados por SHA, sin clon completo.
 
-| Fuente en el checkout observado | Blob Git |
-|---|---|
-| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` |
-| `.github/workflows/stem-audit.yml` | `056cd0266656b90e4818b22dc9e13dc1c7bb648e` |
-| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
-| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
-| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
-| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| Fuente en el checkout observado | Blob Git | Recibo |
+|---|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `08d586dc2e4b5a7fb3d708a03ed5c5377db07151` | E1=17943646519 |
+| `.github/workflows/stem-audit.yml` | `056cd0266656b90e4818b22dc9e13dc1c7bb648e` | E1=17943646519 |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` | E1=17943646519 |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` | E1=17943646519 |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` | E1=17943646519 |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` | E1=17943646519 |
 
 ### Decisión de 7.11 y continuidad
 
