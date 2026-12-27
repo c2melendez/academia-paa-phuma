@@ -988,6 +988,28 @@ def format_stem06_observation(obs):
 
 
 
+# Aggregate routing metadata is outside academic reuse. Reopen this
+# exclusion if the reviewed conservative 7.11 planner changes.
+STEM07_PLANNER = "9081c1b0d0b7b5456007bf7fd81cf58b89e972206d95ac310c46d486b2951789"
+STEM07_PROVIDER = "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f"
+
+
+def stem07_exclusion(raw):
+    import hashlib
+    return (hashlib.sha256(raw).hexdigest() == STEM07_PLANNER
+            and b"REVIEW_FULL_NATIVE_SCOPE" in raw and b"reuse_authorized:false" in raw)
+
+
+def stem07_consumer_matches(parity, baseline):
+    lines = [line.strip() for line in baseline.splitlines()]
+    cohort = "const cellStudy=recoverCurrentCellStudyCohort({includeBridge:true});"
+    consume = "continuity.play_cell_provider=await observePlayCellProvider(fetch,cellStudy.records);"
+    return (cohort in lines and consume in lines and lines.index(cohort) < lines.index(consume)
+            and ("const providerDigest='" + STEM07_PROVIDER + "';") in parity.splitlines()
+            and "digest('hex')!==providerDigest" in parity
+            and "matchCellProvider(JSON.parse(bytes),records)" in parity)
+
+
 def assess_paa_stem07_observation(obs):
     """Diagnostic STEM-07 contrast for PAA. Never grants PASS, REUSE or acceptance."""
     findings = []
@@ -1007,15 +1029,16 @@ def assess_paa_stem07_observation(obs):
         for key, finding_id, detail in checks:
             if obs.get(key) is False:
                 findings.append({"id": finding_id, "detail": detail})
-        if obs.get("planner_binds_stem07") is False:
+        if obs.get("planner_binds_stem07") is False and not obs.get("reviewed_exclusion"):
             findings.append({
                 "id": "PLANNER_NO_STEM07_BINDING",
-                "detail": "criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07",
+                "detail": "Cambió el planificador 7.11. Revisar la exclusión de los metadatos STEM-07 antes de reutilizar evidencia.",
             })
     required = ("cell_current_parity", "phuma_pair_baseline", "native_tests", "ci_invocation", "no_pass_guard")
     observed = all(obs.get(k) is True for k in required)
     return {
         "mechanism": "STEM-07",
+        "academic_reuse_excluded": obs.get("reviewed_exclusion") is True,
         "implementation_observed": None if obs.get("checkout_incomplete") else observed,
         "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
         "product_acceptance": "NOT_GRANTED",
@@ -1037,25 +1060,20 @@ def observe_paa_stem07(root):
     parity = (root / "qa/certification/cell-current-parity.mjs").read_text(encoding="utf-8")
     baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
     tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
-    stem_audit = (root / ".github/workflows/stem-audit.yml").read_text(encoding="utf-8")
     deploy = ""
     deploy_path = root / ".github/workflows/deploy.yml"
     if deploy_path.is_file():
         deploy = deploy_path.read_text(encoding="utf-8")
-    try:
-        # criterion-impact planner binding (diagnostic only)
-        planner_path = root / "qa/certification/criterion-impact.mjs"
-        planner = planner_path.read_text(encoding="utf-8") if planner_path.is_file() else ""
-        planner_binds = bool(re.search(r"STEM-07|cell.provider|cell-provider|cellProvider|guided|observePlayCellProvider", planner, re.I))
-    except (OSError, ValueError, TypeError):
-        planner_binds = False
+    planner_path = root / "qa/certification/criterion-impact.mjs"
+    planner = planner_path.read_bytes() if planner_path.is_file() else b""
     return assess_paa_stem07_observation({
         "cell_current_parity": ("export async function observePlayCellProvider" in parity),
-        "phuma_pair_baseline": ("observePlayCellProvider" in baseline),
+        "phuma_pair_baseline": stem07_consumer_matches(parity, baseline),
         "native_tests": ("STEM-07" in tests or "observePlayCellProvider" in tests),
-        "ci_invocation": (stem_audit.count("phuma-pair-baseline.mjs") >= 1 or deploy.count("phuma-pair-baseline.mjs") >= 1),
-        "no_pass_guard": ("publication_authorized:false" in parity or "CAPABILITY_OBSERVATION_ONLY" in parity),
-        "planner_binds_stem07": planner_binds,
+        "ci_invocation": ("node scripts/phuma-pair-baseline.mjs" in deploy),
+        "no_pass_guard": all(x in parity for x in ("publication_authorized:false", "CAPABILITY_OBSERVATION_ONLY", "c09_authorized:false", "new_pass:0")),
+        "planner_binds_stem07": False,
+        "reviewed_exclusion": stem07_exclusion(planner),
     })
 
 
