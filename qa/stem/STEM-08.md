@@ -1,65 +1,105 @@
-# STEM-08 — Ritmo, productividad y SAC (ADM · Academia PAA-PHUMA)
+# STEM-08 · Productividad verificable y sentinel de restricciones heredadas · PAA
 
-**Estado: IMPLEMENTADO—VIGENTE en alcance acotado · ventana Pages: REVALIDACIÓN PENDIENTE · productividad global: MEASURE**
+**Parcial · 25 de diciembre de 2026**
+Corte de main `6a5453a4eb5dff252abe74ff293aa6ddddf665e5` (observación STEM-08 añadida en este corte; CI del corte en éxito).
 
-**Decisión vigente:** la matriz nativa `qa/certification/stem-adm-matrix-2026-12-16.json` clasifica STEM-08 como `IMPLEMENTADO—VIGENTE` para 18 admisiones nativas de `NATURALES-01/SIM`. El contraste de este corte confirma que el mecanismo falla cerrado. También muestra que su observación de Pages ya es histórica: Pages sirve las mismas 18 identidades, pero 5 de ellas tienen otra versión.
+## Auditoría independiente STEM-08 · corte 2026-12-25 · PAA
 
-## Contrato verificado
+**Alcance:** vista de productividad (`productivityReview`), sentinel de restricciones heredadas (`policy_sentinel.py`), invocación en CI y alcance de pruebas nativas. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
 
-- `qa/certification/macro-coverage.mjs::cellPaceAction` liga la construcción parcial al hash de cohorte y aceptación. Solo eleva la lectura a Pages cuando coinciden la prueba, el recibo y `published_sha256`; aun así responde `live_verified_now=false`.
-- `scripts/phuma-pair-baseline.mjs` consume la observación y la incluye en `reports/phuma-certification-continuity.json`.
-- **Revalidación:** la matriz registró `NO_INSTRUMENT_CHANGE_SINCE_CLOSURE` en `ffdcc402`. Después cambiaron `scripts/phuma-pair-baseline.mjs` (+47/−17, STEM-14) y `tests/stem-adm-mechanisms.test.js` (pruebas STEM-05/14). El diff no toca la productividad ni el SAC, y las pruebas STEM-08 no cambiaron. La base declarada quedó desactualizada, pero el resultado es una **revalidación selectiva superada**: 8 pruebas STEM-08/15 aprobadas y 3/3 en `adm-cell-continuation-admission.test.js`.
-- `scripts/policy_sentinel.py` existe con el mismo blob que Play, pero **ningún workflow de PAA lo ejecuta**. La matriz no lo reclama para PAA. En ejecución local escaneó 403 de 555 archivos y emitió 434 advertencias.
+### Alcance real implementado
 
-## Evidencia E1 — ejecución real
+- **Productividad.** `qa/certification/macro-coverage.mjs` (blob `e226048d9a2bd30bf28a349025f3ecd0887108b2`) exporta `productivityReview`.
+- **Consumidor.** `scripts/phuma-pair-baseline.mjs` (blob `e84dd5e099dc062bb92fce6be19e1b260686e682`) consume `productivityReview(ledger.productivity_observations)`.
+- **Sentinel.** `scripts/policy_sentinel.py` (blob `337e38d89057225c6be5aa5d5778b805ddb8b02d`) implementa el sentinel STEM-08.
+- **Pruebas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) cubre la productividad STEM-08.
+- **CI.** `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) y `.github/workflows/deploy.yml` (blob `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79`) invocan `phuma-pair-baseline.mjs`.
+- **Alcance.** La vista conserva `PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS`, `new_pass:0` y no cuenta candidatos ni CI verde como PASS.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` (blob `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551`) se usa como planificador; no vincula recibos STEM-08 (hallazgo abierto).
 
-- **PAA, continuidad y SAC:** [CI run 51487711829, intento 1](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829), job [validate 159115526625](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/job/159115526625), resultado SUCCESS. Artefacto [m0-verification 17727863655](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/artifacts/17727863655), SHA-256 `bb250b1afbc02e193ec0fa7fffb0fe28a14b616ba5a1a1433e450916e70a394b`. Checkout: `903c05b090d725a233f3dfb92ae8c4d0a53f5f5d`.
-- **PAA, construcción parcial de Célula:** [CI run 51487711829, intento 1](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829), job [browser-adm 159115526109](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/job/159115526109), resultado SUCCESS. Artefacto [adm-cell-partial-publication 17728129824](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/artifacts/17728129824), SHA-256 `0b625862aeca9e721d700f003d62641eda738863ae420d1ec5b1078fe8a401cc`. Checkout: `903c05b090d725a233f3dfb92ae8c4d0a53f5f5d`.
-- **Play, verificación bilateral:** [CI run 51487541602, intento 1](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602), job [verificar 159115338016](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/job/159115338016), resultado SUCCESS. Artefacto [phuma-rdg-incremental-work-queue 17728268099](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/artifacts/17728268099), SHA-256 `ade4eea46fa4114486ec17db15f7cdeaa2237a63e93a633628f7ea97e692e5ba`. Checkout: `964dc282a510b388a6a40920ee33fde1f258409e`.
+### Trazabilidad, huellas y dependencias
 
-Se descargaron los ZIP y su SHA-256 coincide con el digest de GitHub. Además, se reprodujo localmente la secuencia de CI: worktree Play fijado en `3d99d26d`, `npm run qa:m0`, `publish-cell-exclusive.mjs` y `phuma-pair-baseline.mjs`. La sección `productivity` y `criterion_dependency_snapshot` son idénticas a las del artefacto.
-
-## Contraste con Pages vigente
-
-Pages sirve `revision-docente.txt` = `903c05b0…` ([despliegue 51489345121](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51489345121)).
-
-| Comparación | Resultado |
-|---|---|
-| IDs de Célula servidos en `data/contractualPublished.js` | 18; hash de cohorte `d4625581…35f4`, igual al recibo |
-| `digest([id, content_hash])` servido | `3c71be92a16f17fbeca4e38aa582b218183ab81fdf2bfd55f796a1da3af4e9b2` |
-| `published_sha256` del recibo (checkout `0b15897c`, 17-dic) | `e8726b3580ebe5aa1d89929c75fbf843fa949e2a24a15c5c86e835a86bece8db` — **no coincide** |
-| Construcción parcial frente a lo servido | 12 IDs; 7 con la misma versión y 5 `avanzado` (001, 002, 004, 005, 006) con versión distinta |
-| Causa probable | #362 (`05f03fa`, 22-dic): sustitución de 22 versiones de Célula tras adjudicación individual |
-
-El instrumento no afirma vigencia en vivo, así que no hay defecto del mecanismo. La observación de Pages del 17-dic ya no describe el banco publicado y no debe presentarse como actual. El `DIAGNOSE/STALLED` de la construcción parcial (12/18, seis IDs retenidos) es estructural: el publicador de Pages agrega esos seis después de M0. No es una señal de productividad.
-
-## Lectura del SAC
-
-| Medida | Valor |
-|---|---|
-| Productividad global | `MEASURE`; 0 ventanas; neto, integrado y publicado `null` |
-| Célula SIM | `REVIEW_CURRENT_PAGES`; 18/18 históricos; neto 0; horas activas `null` |
-| Proyección exclusiva | 36 IDs (24 Operaciones + 12 Célula) frente al objetivo 1.800 de Simulacro; `new_pass=0` |
-| Índice 7.11 | 1.042 IDs × 8 = 8.336 posiciones; 0 vinculadas a fuente; política de dependencias incompleta |
-| Desfase bilateral | no calculable; no hay mapa ni ventanas comparables con Play |
-
-## Huellas E2 — fuentes y dependencias
-
-| Fuente | Blob SHA |
+| Archivo (E2 de main) | Blob SHA |
 |---|---|
 | `qa/certification/macro-coverage.mjs` | `e226048d9a2bd30bf28a349025f3ecd0887108b2` |
-| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
-| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
-| `scripts/publish-cell-exclusive.mjs` | `b5aeb51509e2f5756cd38c43120025a0ae49ca29` |
+| `scripts/policy_sentinel.py` | `337e38d89057225c6be5aa5d5778b805ddb8b02d` |
 | `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
-| `tests/adm-cell-continuation-admission.test.js` | `617e1146fc0574b0a7e47d7068d3c310aa2d04a4` |
-| `.github/workflows/deploy.yml` | `519d1ea8b47a34251c2a73e3f1cba178cb92e515` |
-| `qa/certification/stem-adm-matrix-2026-12-16.json` | `a7e99255ddb3ef838b5c525e92985c7e439ff399` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
 
-`criterion_dependency_snapshot`: 29 rutas; las 29 coinciden con los bytes actuales; SHA-256 `c76ade7a21c6a674e0610080da6313076465652c3d392c634ec8cbd936f23aad`. `graph_complete=false`; se mantiene el superconjunto conservador.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-08 como cierre de producto.
+- No se concede PASS, REUSE ni publicación.
+### Recibos contrastados
 
-## E3 — autoridad y límites
+- **CI del corte.** Sobre la punta `6a5453a4eb5dff252abe74ff293aa6ddddf665e5`: `Auditoría STEM horaria` run `51712852998` en éxito (compare `159860868492`, audit `159860929438`), `R54 bilateral visible screen` run `51712852960` en éxito y `Validate and build Academia PAA PHUMA` run `51712853111` en éxito (validate `159860868873`, browser-adm `159860869429`, stem05 `159860869450`, test `159860869858`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
-No se concede PASS, REUSE, publicación ni aceptación pedagógica. Los recibos acreditan identidad de ejecución y artefacto, no el contenido académico.
+### Hallazgos
 
-**Siguiente acción:** registrar, con el instrumento nativo (`cell_pages_windows`), la observación de la publicación `903c05b0` con su nuevo digest de pares, sin contar las sustituciones como PASS nuevos. Después, alimentar ventanas de productividad global. No crear un ledger, gate ni cron.
+- **H-08-01 · Vista y sentinel observados.** `productivityReview` y `policy_sentinel.py` están implementados; la invocación en CI está presente. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-08-02 · No se miden tiempos reales.** La auditoría PAA no ejecuta ventanas reales ni atribuye ahorro. Estado: **LÍMITE VIGENTE**.
+- **H-08-03 · Exclusión de alcance del planificador 7.11.** `criterion-impact.mjs` declara STEM-08 fuera del binding del planificador (observación, no PASS/REUSE). Estado: **RESUELTA por exclusión de alcance**.
+- **H-08-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-08. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-08
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-08 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-08-01 — Mantener la vista como observación, no como PASS.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-02 — No atribuir ahorro sin ventanas comparables.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-03 — Exclusión de alcance declarada en `criterion-impact.mjs`.** Estado: **RESUELTA por exclusión de alcance**.
+- **R-08-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-08-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** vista de productividad y sentinel observados en PAA; la medición real y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-08
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `f3562dba8a2df5d21411bf2ce4e7b19ebccf7890fc92d991932b9a3ceafe455f`
+- Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Definir meta del banco, forma viable y ritmo por criterio
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-08 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-08 · main 6f25dca3 · REVIEW. Δ 0. Sin ventanas macro comparables. Conservar separación entre incorporación, publicación y PASS.
+
+
+### ADM · AA-08 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 0 metadatos verificados, 0 huellas verificadas y 7 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AA-08 · main e437e25d · REVIEW. Δ 0 cierres. M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.
+
+### AA-08 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-08 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-08 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-08 · 27 de diciembre de 2026 · Productividad y SAC
+
+ADM · STEM y ADM v2.2 · Academia_Play 824397ee · c2melendez/academia-paa-phuma · main `cd93dcdad55881a0d645aea301367ce60a2bc689`.
+- [Trabajo 161318717061](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52168786187/job/161318717061) · [ZIP 17999681329](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52168786187/artifacts/17999681329) · SHA-256 `9729bb42728dc4046a4cebeaa11019ee401a89ee19236351a72794ab60a4eac4`
+
+**H-08-01/02 · R-08-01/02.** Simulacro de Célula. Dos ventanas históricas. La compilación parcial 12/18 y los seis ID retenidos conservan su diagnóstico. Pages histórico 18/18. REVIEW_CURRENT_PAGES no acredita la publicación actual. El auditor anterior comprobaba la definición sin verificar el consumo de la señal. Corrección candidata en `.github/scripts/stem_audit.py` y pruebas de desconexión, orden y duplicación en `.github/scripts/test_stem_audit.py`. El sentinel sigue siendo consultivo.
+
+**H-08-03 · R-08-03.** El planificador 7.11 excluye explícitamente la observación de productividad de la reutilización académica. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_08. Revalidar al cambiar productor, criterios, dependencias, consumidor o ventanas.
+
+**H-08-04 · R-08-04/05.** Contrastar el ZIP sucesor, los controles y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID. Cero ventanas globales comparables, MEASURE_AND_CONTINUE. No convertir tiempos ausentes en cero ni atribuir ahorro, PASS, REUSE o publicación. Proyección automática pendiente.
+
+[Antecedente de recibos, huellas y diagnóstico del PR recuperado](https://github.com/c2melendez/academia-paa-phuma/blob/2a880e8aaf3b9955d6be66fd2b999fbb2f76a065/qa/stem/STEM-08.md). Conservar como corte histórico.

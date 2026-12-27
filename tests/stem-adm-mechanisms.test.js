@@ -423,3 +423,118 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
  assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
 });
+
+test('STEM-05 7.11: reviewed dossiers bind assessed criteria only and reject altered sources',async()=>{
+ const {BANK}=await import('../data/questionBank.js');
+ const {checkDependencies}=await import('../qa/certification/check-provenance.mjs');
+ const {reviewNumericReceiptSources,projectDossiers}=await import('../qa/certification/adjudication-current.mjs');
+ const {reviewedDossierSources}=await import('../qa/certification/criterion-impact.mjs');
+ const {receipts}=JSON.parse(readFileSync('qa/certification/verified-checks.json'));
+ const dependencies=checkDependencies();
+ const index=reviewNumericReceiptSources(buildIndex(BANK,auditIdentities(BANK),receipts,dependencies),receipts);
+ const dossiers=projectDossiers(index,BANK,receipts,dependencies);
+ const rows=reviewedDossierSources(index.entries,dossiers);
+ const pairs=new Set(rows.map(r=>r.id+'|'+r.criterion));
+ assert.equal(pairs.size,327);
+ assert.equal(new Set(rows.map(r=>r.id)).size,48);
+ for(const r of dossiers.records)for(const [k,c] of Object.entries(r.criteria)){
+  assert.equal(pairs.has(r.id+'|'+k),['ASSESSED_SUFFICIENT','ASSESSED_INSUFFICIENT'].includes(c.status));
+ }
+ const id='matematicas-v2-basico-0';
+ const e=index.entries.find(x=>x.id===id),q=BANK.find(x=>x.id===id);
+ const options={dependencies,...criterionDependencyPolicy(criterionDependencySnapshot()),source_receipts:rows};
+ const inspect=readSource=>attachCriterionEvidence([e],[q],{...options,readSource})[0].criterion_evidence;
+ const valid=inspect(readFileSync);
+ assert.equal(valid.B.source_status,'BOUND_7.11');
+ assert.equal(valid.B.source_files.length,3);
+ const edited=inspect(path=>path==='tests/operationsR1-oracle.mjs'?Buffer.from('changed'):readFileSync(path));
+ assert.equal(edited.B.source_status,'STALE_7.11');
+ assert.deepEqual(edited.H,valid.H);
+ const altered=structuredClone(dossiers);
+ altered.records.find(r=>r.id===id).criteria.B.score=0;
+ const rejected=reviewedDossierSources(index.entries,altered);
+ assert.ok(!rejected.some(r=>r.id===id));
+ assert.deepEqual(rejected,rows.filter(r=>r.id!==id));
+ const swapped=reviewedDossierSources([{...e,check_hash:'0'.repeat(64)}],dossiers);
+ assert.deepEqual(swapped,[]);
+ assert.throws(()=>reviewedDossierSources(index.entries,{...dossiers,criteria_revision:'7.10'}));
+});
+
+import {planStem03Overlap} from '../qa/certification/criterion-impact.mjs';
+test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
+ const run=(rows,read)=>planStem03Overlap('a'.repeat(40),rows,read);
+ const item={id:'one',content_hash:'b'.repeat(64)};
+ const receipt=run([item,{...item,id:'two'}]);
+ assert.equal(receipt.decision,'KEEP_DISTINCT_OBLIGATIONS');
+ assert.equal(receipt.repeated_content_groups,1);
+ assert.equal(new Set(receipt.jobs.map(j=>j.obligation)).size,2);
+ assert.equal(receipt.reuse_authorized,false);
+ assert.equal(receipt.new_pass,0);
+ assert.throws(()=>run([item,item]),/identity/);
+ assert.throws(()=>run([{...item,content_hash:'stale'}]),/identity/);
+ assert.notEqual(run([item]).inventory_sha256,run([{...item,id:'other'}]).inventory_sha256);
+ for(const path of [".github/workflows/deploy.yml", ".github/workflows/stem-audit.yml", "qa/certification/preventive-originality.mjs", ".github/workflows/stem03-bilateral.yml"]){
+  const changed=run([item],p=>p===path?'changed':readFileSync(p));
+  assert.equal(changed.decision,'REVIEW');
+  assert.deepEqual(changed.changed,[path]);
+ }
+});
+
+import {observeNativeM0} from '../qa/certification/criterion-impact.mjs';
+test('STEM-04: bind native M0 and reject stale, partial or substituted obligations',()=>{
+ const checkout='a'.repeat(40);
+ const shape=[
+  ["syntax", null, null],
+  ["tests", null, null],
+  ["coverage", null, null],
+  ["quality", null, null],
+  ["games", null, null],
+  ["inventory", null, null],
+  ["build", "syntax", [["npm", ["run", "check:m1"]], ["node", ["scripts/build-current.mjs"]], ["node", ["scripts/publish-study-c09.mjs"]]]]
+ ];
+ const receipt={module:'M0',gitSha:checkout,ok:true,failed:[],missing:[],
+  results:shape.map(([stage,sharedSyntaxFrom,buildCommands])=>({stage,status:'PASS',exitCode:0,error:null,durationMs:1,
+   ...(sharedSyntaxFrom?{sharedSyntaxFrom,buildCommands,syntaxExecutions:1}:{})}))};
+ const run=r=>observeNativeM0(checkout,()=>JSON.stringify(r));
+ assert.equal(run(receipt).decision,'OBSERVED_NATIVE_M0');
+ assert.equal(run(receipt).reuse_authorized,false);
+ assert.equal(observeNativeM0(checkout,()=>{throw Error('unavailable')}).decision,'REVIEW_FULL_NATIVE_SCOPE');
+ for(const mutate of [r=>r.gitSha='b'.repeat(40),r=>r.results.pop(),r=>r.results[1]=r.results[0],
+  r=>r.results[0].status='FAIL',r=>r.results[0].exitCode=1,r=>r.results.at(-1).syntaxExecutions=2,r=>r.results.at(-1).buildCommands.pop()]){
+  const bad=structuredClone(receipt);
+  mutate(bad);
+  assert.equal(run(bad).decision,'REVIEW_FULL_NATIVE_SCOPE');
+  assert.equal(run(bad).dispatch_authorized,false);
+ }
+});
+
+import {createHash as stem05Crypto} from 'node:crypto';
+import {digest as stem05Digest} from '../qa/certification/incremental-index.mjs';
+
+import {planStem05Review} from '../qa/certification/criterion-impact.mjs';
+test('STEM-05: compare sources and dependencies without granting reuse',()=>{
+ const checkout='b'.repeat(40);
+ const h='a'.repeat(64);
+ const sha=value=>stem05Crypto('sha256').update(JSON.stringify(value)).digest('hex');
+ const row={id:'id',content_hash:h,check_hash:h,criterion_evidence:Object.fromEntries([...'ABCDEFGH'].map(k=>{
+  const x={content_sha256:h,source_status:'MISSING_7.11',source_files:[],source_sha256:null,dependencies:h};
+  return [k,{...x,hash:stem05Digest(x)}];
+ }))};
+ const front={entries:[row],criterion_evidence_index:[row],criterion_dependency_snapshot:{hashes:{test:h}}};
+ const reference={repository:'c2melendez/academia-paa-phuma',checkout:'1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e',reference:{artifact:123,sha256:'d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548'},
+  groups:[Object.fromEntries([...'ABCDEFGH'].map(k=>[k,sha([['id',h,h,'MISSING_7.11',null,[]]])]))],
+  dependency_sha256:sha([[['test',h]]])};
+ const run=(f=front,r=reference)=>planStem05Review(checkout,[f],()=>JSON.stringify({stem_revalidation_20261227_05:r}));
+ assert.equal(run().reason,'MATCHED_WITH_RESIDUALS');
+ assert.equal(run().reuse_authorized,false);
+ assert.equal(run().decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(run(front,{...reference,dependency_sha256:h}).reason,'DEPENDENCY_CHANGED');
+ assert.deepEqual(run(front,{...reference,groups:[{...reference.groups[0],B:h}]}).changed,[[0,'B']]);
+ assert.equal(run(front,{...reference,checkout:checkout.replace(/b/g,'c')}).reason,'INVALID_OR_MISSING_EVIDENCE');
+ for(const change of [f=>f.entries=[],f=>delete f.criterion_evidence_index[0].criterion_evidence.H,
+  f=>{f.entries.push(row);f.criterion_evidence_index.push(row)},
+  f=>f.criterion_evidence_index[0].criterion_evidence.A.source_files.push({source_ref:'test',source_sha256:h})]){
+  const f=structuredClone(front);change(f);
+  assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
+ }
+});

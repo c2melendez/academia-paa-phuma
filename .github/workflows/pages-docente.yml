@@ -56,6 +56,7 @@ jobs:
           is_stem_only_path() {
             case "$1" in
               .github/workflows/pages-docente.yml|.github/workflows/stem-audit.yml|qa/certification/criterion-impact.mjs|qa/certification/incremental-index.mjs|qa/certification/current-continuity-cursor.mjs|qa/certification/verified-checks.json|qa/certification/stem-adm-matrix-2026-12-16.json|qa/certification/native-admission-segment-current.mjs|scripts/phuma-pair-baseline.mjs|tests/stem-adm-mechanisms.test.js) return 0 ;;
+              .github/scripts/stem_audit.py|.github/scripts/test_stem_audit.py|qa/stem/STEM-0[1-9].md|qa/stem/STEM-1[0-5].md ) return 0 ;;
               *) return 1 ;;
             esac
           }
@@ -68,6 +69,12 @@ jobs:
           # Positive and negative controls; unknown/empty scope fails closed.
           if publish_required .github/workflows/stem-audit.yml qa/certification/criterion-impact.mjs scripts/phuma-pair-baseline.mjs; then
             echo 'STEM-only change incorrectly requires publication' >&2; exit 1
+          fi
+          if publish_required qa/stem/STEM-01.md qa/stem/STEM-15.md .github/scripts/stem_audit.py .github/scripts/test_stem_audit.py; then
+            echo 'STEM audit metadata incorrectly requires publication' >&2; exit 1
+          fi
+          if ! publish_required qa/stem/STEM-05.md src/unknown.js || ! publish_required qa/stem/STEM-16.md; then
+            echo 'Mixed or unknown scope incorrectly skips publication' >&2; exit 1
           fi
           if ! publish_required src/catalog.js; then
             echo 'Product change incorrectly skips publication' >&2; exit 1

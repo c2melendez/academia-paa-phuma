@@ -1,0 +1,85 @@
+# STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM PAA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación:** `a5fa762f5cfe53e5ea03bcbbdfce3dc7b6097859` (referencia de corte 26-dic)  
+**Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-15. **Resultado de esta auditoría:** implementación estructural parcial observada en PAA; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
+
+## 1. Alcance real e instrumentos nativos
+
+- `.github/scripts/stem_audit.py`: observación local STEM-15 con pruebas positivas y negativas; no autentica recibos E1 ni concede PASS/REUSE.
+- `.github/workflows/deploy.yml`: ejecuta `qa:m0` → `npm test`; no mide SAC ni tiempos de pared.
+- `tests/stem-adm-mechanisms.test.js`: pruebas de mecanismos ADM; sin cobertura STEM-15 específica.
+- No existe `pace.py` en PAA; las señales SAC residen en el coordinador UNI.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El planificador 7.11 y las huellas E2 se contrastan por separado; esta ficha no concede PASS ni REUSE. STEM-15 consume 03/05/06/08. La medición de rendimiento y la aplicación efectiva de SAC no están acreditadas en PAA: no existe `pace.py` ni señales SAC comparables por cohorte en este repositorio.
+
+## 3. Recibos E1 contrastados
+
+- CI del corte 26-dic sobre `a5fa762`: Validate (run `51905862265`) SUCCESS, intento 1; Auditoría STEM horaria (run `51905862282`) SUCCESS, intento 1; R54 (run `51905862227`) SUCCESS; Pages (run `51905862265` workflow_run) SUCCESS. Estos recibos documentan CI del corte; no conceden PASS, REUSE ni adjudicación.
+- No hay recibo E1 específico de STEM-15 en PAA. La vigencia E1 sigue REVALIDACIÓN PENDIENTE.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H15-01 | No existe medición de rendimiento SAC en PAA | No hay `pace.py` ni instrumento equivalente; `deploy.yml` solo ejecuta `npm test`. | REVALIDACIÓN PENDIENTE |
+| H15-02 | El auditor emite Observación local STEM-15 con discrepancias detectadas (PACE_MEASUREMENT_MISSING, SAC_SIGNALS_MISSING, PRODUCTIVITY_VIEW_MISSING) | `stem_audit.py` observa archivos presentes y reporta hallazgos. | OBSERVADO |
+| H15-03 | La aplicación efectiva de SAC requiere el coordinador UNI; PAA solo consume evidencia | `pace.py` reside en `Academia_Play`. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: no mide tiempos reales, no verifica SAC efectivo ni compara ventanas.
+- No se demostró en esta ventana una medición de rendimiento con denominador válido en PAA.
+
+## Observación local STEM-15 (2026-12-26)
+
+Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos: PACE_MEASUREMENT_MISSING, SAC_SIGNALS_MISSING, PRODUCTIVITY_VIEW_MISSING. Esta observación es estática y no concede PASS ni REUSE.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-15
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
+- Huella de la entrada local · `b089919545e4c4571d8f6b58e09a086ed474e9bca2b0b49e594d48e53418e0f3`
+- Acción del informe · Medir cobertura macro y aplicar SAC
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-15 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-15 · main 6f25dca3 · REVIEW. Δ 0. phuma-pair-baseline.mjs · COMPARED desde espanol-avanzado-24, 80 visibles de 1042, lote ≤450. Sin baseline inicia en blandas-avanzado-20, no mezclar. Célula Sim REVIEW_CURRENT_PAGES, 18 históricos. MEASURE_AND_CONTINUE. Faltan ventanas comunes por banco, horas activas, cola y retrabajo comparables.
+
+### Contraste tras integración · AA-15 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+La vista de productividad, sus pruebas y la señal local se contrastan por separado de las mediciones reales. Sin estimación de ahorro ni PASS/h. Repetir python -m unittest discover -s .github/scripts y revisar SAC_WINDOW_REVIEW contra proyecto, criterio, cohorte, revisión e intervalo.
+
+**Próxima acción** 26-dic-2026 · AA-15 · main 0188a7cd · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.
+
+
+### ADM · AA-15 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 0 metadatos verificados, 0 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+[Observación del coordinador](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723/artifacts/17724513275) · MEASURE. El cronómetro técnico no acredita la ventana de producto.
+
+**Próxima acción** 26-dic-2026 · AA-15 · main e437e25d · REVIEW. Δ 0 cierres. M0 17948138608, tests 25975 ms. Célula Simulacro 18/18 histórico, REVIEW_CURRENT_PAGES. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.
+
+### AA-15 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. MEASURE_AND_CONTINUE · SAC_WINDOW_REVIEW. pace.py MEASURE, sin ventanas comparables, coste y conversión UNKNOWN. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-15 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-15](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933458467) · [ZIP 17950884938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938) · SHA-256 `31b7b0608c63fa0b125e6fec89a0e6cf8115475af741058a31566c69f67971a9`
+
+**Próxima acción** AA-15 · 38b12cdc · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.

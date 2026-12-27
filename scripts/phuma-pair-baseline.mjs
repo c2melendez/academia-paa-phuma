@@ -1,5 +1,6 @@
 import {observePlayCellProvider,tracePlayProfiles} from '../qa/certification/cell-current-parity.mjs';
 import {BANK} from '../data/questionBank.js';
+import {GAME_BANK} from '../data/gameBank.js';
 import {AREAS,LEVELS} from '../src/catalog.js';
 import {auditIdentities,stimulusKey,canonicalPrompt} from '../src/certification/identity.js';
 import {assembleFreshExam,ExamCapacityError} from '../src/certification/freshExam.js';
@@ -10,9 +11,9 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
+import {planStem05Review,observeNativeM0,planStem03Overlap,reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
-import {stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
+import {stimulusIdentityIndex,buildPaaStimulusIndexes} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
 import {projectDossiers,reviewNumericReceiptSources} from '../qa/certification/adjudication-current.mjs';
@@ -49,17 +50,17 @@ console.log('PHUMA_PAIR_BASELINE '+JSON.stringify({checkout:report.checkout,reco
 if(audit.duplicateIds.length)process.exitCode=1;
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
-const records=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones').map(q=>({
- id:q.id,level:q.level,mode:'simulacro',prompt_sha256:sha(canonicalPrompt(q.prompt)),
- stimulus_sha256:sha(stimulusKey(q)),family:q.familyId??null
-}));
-if(!records.length||new Set(records.map(q=>q.id)).size!==records.length)throw Error('Invalid MAT-ARIT-01 index');
+const operationsItems=BANK.filter(q=>q.area==='matematicas'&&q.topic==='Aritmética'&&q.subtopic==='Operaciones').map(q=>({...q,mode:'simulacro'}));
+const operationsIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-simulacro-operations-v3',items:operationsItems});
+if(!operationsItems.length||new Set(operationsItems.map(q=>q.id)).size!==operationsItems.length)throw Error('Invalid MAT-ARIT-01 index');
 writeFileSync('reports/phuma-pair-operations-index.json',JSON.stringify({
  schema:1,repository:'c2melendez/academia-paa-phuma',scope:'MAT-ARIT-01',
- checkout:report.checkout,identity_revision:'d85040f0457a6411b3e1e9e44b42ed78d11ad4b6',
- status:'SCREEN_ONLY',records,limitations:'Legacy exam bank only; exact prompt/stimulus screening, no semantic PASS.'
+ checkout:report.checkout,identity_revision:operationsIndex.identity_revision,
+ version:operationsIndex.version,status:'SCREEN_ONLY',records:operationsIndex.records,
+ duplicate_groups:operationsIndex.duplicate_groups,distinct_stimuli:operationsIndex.distinct_stimuli,new_pass:0,
+ limitations:'Per-ID fingerprints only, including separate visual and structural hashes; no prompt, option, key or semantic PASS.'
 },null,2)+'\n');
-console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:records.length,checkout:report.checkout}));
+console.log('PHUMA_PAIR_OPERATIONS '+JSON.stringify({records:operationsIndex.records.length,checkout:report.checkout,identity_revision:operationsIndex.identity_revision}));
 
 const ledgerUrl=new URL('../qa/certification/verified-checks.json',import.meta.url);
 const ledgerBytes=readFileSync(ledgerUrl);
@@ -75,7 +76,8 @@ const continuity=reviewNumericReceiptSources(buildIndex(BANK,audit,ledger.receip
 continuity.checkout=report.checkout;
 continuity.adjudication=projectDossiers(continuity,BANK,ledger.receipts,snapshot.dependencies);
 const criterionPolicy=criterionDependencyPolicy(criterionDependency);
-const criterionOptions={dependencies:snapshot.dependencies,...criterionPolicy,source_receipts:ledger.receipts};
+const criterionOptions={dependencies:snapshot.dependencies,...criterionPolicy,source_receipts:[...ledger.receipts,
+ ...reviewedDossierSources(continuity.entries,continuity.adjudication)]};
 const criterionEntries=attachCriterionEvidence(continuity.entries,BANK,criterionOptions);
 continuity.criterion_dependency_snapshot=criterionDependency;
 continuity.criterion_evidence_index=criterionEntries;
@@ -97,8 +99,12 @@ const criterionBaseline=existsSync(criterionBaselinePath)?JSON.parse(readFileSyn
 continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
  continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
-const stimulusIndex=stimulusIdentityIndex({checkout:report.checkout,version:'active-bank-v3',items:BANK});
-continuity.stimulus_index_summary={authority:stimulusIndex.authority,records:stimulusIndex.records.length,distinct_stimuli:stimulusIndex.distinct_stimuli,duplicate_groups:stimulusIndex.duplicate_groups.length,new_pass:0};
+const paaStimulusIndexes=buildPaaStimulusIndexes({checkout:report.checkout,questionBank:BANK,gameBank:GAME_BANK});
+writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify(paaStimulusIndexes,null,2)+'\n');
+continuity.stimulus_index_summary={authority:paaStimulusIndexes.question_bank.authority,records:paaStimulusIndexes.question_bank.records.length,
+ distinct_stimuli:paaStimulusIndexes.question_bank.distinct_stimuli,duplicate_groups:paaStimulusIndexes.question_bank.duplicate_groups.length,new_pass:0};
+continuity.game_stimulus_index_summary={authority:paaStimulusIndexes.game_bank.authority,records:paaStimulusIndexes.game_bank.records.length,
+ distinct_stimuli:paaStimulusIndexes.game_bank.distinct_stimuli,duplicate_groups:paaStimulusIndexes.game_bank.duplicate_groups.length,new_pass:0};
 // Resume the shared attempt from M0 17096566059. Local observations may
 // extend a common history but cannot drop a claim or invent a new attempt.
 const matrix=JSON.parse(readFileSync(new URL('../qa/certification/stem-adm-matrix-2026-12-16.json',import.meta.url)));
@@ -216,6 +222,9 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
 // Do not advertise an actionable pointer before all native projections finish.
 // A moved HEAD, changed ledger or changed check dependency invalidates this observation.
 assertContinuitySnapshot(snapshot,observeSnapshot());
+continuity.stem05=planStem05Review(checkout,[continuity]);
+continuity.stem04=observeNativeM0(checkout);
+continuity.stem03=planStem03Overlap(checkout,continuity.entries);
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
 console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,native_productive_fronts:continuity.next.native_productive_fronts,native_front_gap:continuity.next.native_front_gap,eligible_writer_fronts:continuity.next.eligible_writer_fronts,initial_fronts:continuity.next.initial_fronts,deferred_writer_fronts:continuity.next.deferred_writer_fronts,new_pass:0}));
 console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));
