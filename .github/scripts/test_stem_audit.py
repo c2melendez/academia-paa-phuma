@@ -1056,5 +1056,38 @@ class Native04Tests(unittest.TestCase):
             obj[key] = old
 
 
+
+
+class Stem06BindingTest(unittest.TestCase):
+    def test_native_continuity_requires_exact_binding(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            observe = audit.observe_paa_stem06
+            self.assertIsNone(observe(root)["implementation_observed"])
+            def put(name, text):
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            prefix = "qa/certification/"
+            put(prefix + "continuity-cas.mjs", "readSharedAttempt publishCas casClaimWriter claimRdgWriter claimCurrentBatch CAS_REJECTED expectHead")
+            put(prefix + "production-batches.mjs", "validAttempt createContinuityAttempt observeContinuity recordMoment claimWriter M1 M2 CONTINUITY_ATTEMPT_ONLY_NO_PASS")
+            put(prefix + "incremental-index.mjs", "")
+            put(prefix + "current-continuity-cursor.mjs", "currentContinuityCursor assertContinuitySnapshot")
+            put("tests/stem-adm-mechanisms.test.js", "STEM-06 CAS:")
+            put("tests/adm-current-continuity-cursor.test.js", "STEM-06 DC: native continuity snapshot")
+            put(".github/workflows/deploy.yml", "node scripts/phuma-pair-baseline.mjs")
+            put(".github/workflows/stem-audit.yml", "continuity-cas.mjs current-continuity-cursor.mjs")
+            name = "scripts/phuma-pair-baseline.mjs"
+            calls = ["continuity.continuity_attempt=observeContinuity(priorAttempt,{});",
+                     "continuity.next=currentContinuityCursor(continuity.production_batches);",
+                     "assertContinuitySnapshot(snapshot,observeSnapshot());"]
+            put(name, "\n".join(calls))
+            self.assertTrue(observe(root)["implementation_observed"])
+            for bad in (calls[1:], calls[:2], calls[::-1], [calls[0], "//" + calls[1], calls[2]]):
+                put(name, "\n".join(bad))
+                self.assertFalse(observe(root)["implementation_observed"])
+
 if __name__ == "__main__":
     unittest.main()

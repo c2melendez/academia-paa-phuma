@@ -92,3 +92,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 9 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-06 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-06 · 27 de diciembre de 2026 · Continuidad por ID y escritor
+
+ADM · STEM y ADM v2.2 · Academia_Play f56dcb39 · c2melendez/academia-paa-phuma · main `435fc71c9ce1a2e55e069900c4030dcd341fa1b9`. [Trabajo 161274892298](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52155116120/job/161274892298) · [ZIP 17994695923](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52155116120/artifacts/17994695923) · SHA-256 `09ad8d2ed80a87b4804ae63045937b4224e270990b0c5c851448af2d8e67db33`. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_06.
+
+**H-06-01/02 · R-06-01/02**. 1.042 ID y 364 lotes. RECOVER_BASELINE desde blandas-avanzado-20. Los 80 ID iniciales son una vista. Se validaron currentContinuityCursor y assertContinuitySnapshot. Intento 1 sin reinicio. Mantener separada la proyección COMPARED. La espera conserva el intento y M1/M2. Las pruebas CAS compiten en remotos aislados. Sin lease real ni escritura de producto.
+
+**H-06-03 · R-06-03**. El auditor anterior aceptaba un cursor desconectado del productor. Corrección candidata y pruebas negativas en `.github/scripts/test_stem_audit.py`. El índice conserva las huellas de fuente y dependencias y la proyección de los lotes 7.11 por ID, contenido, criterio y escritor para contrastar el recibo sucesor. RECOVER_EXISTING. Revisión amplia si cambia el contrato o la evidencia.
+
+**H-06-04 · R-06-04/05**. Δ 0 ID. Sin PASS, REUSE ni publicación. MEASURE_AND_CONTINUE por falta de ventanas SAC comparables. Verificar el ZIP integrado, controles y vigencia por consumidor en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Proyección automática pendiente.
