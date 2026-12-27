@@ -8,7 +8,7 @@ import {auditIdentities} from '../src/certification/identity.js';
 import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
 import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
-import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
+import {buildBatches,simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
 
@@ -422,4 +422,51 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  assert.throws(()=>tracePlayProfiles(stalePlan,readPlay),/stale profile/);
  const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
  assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
+});
+
+
+test('STEM-11 PAA: 901 homogeneous tasks partition exactly 450 + 450 + 1 without truncation or duplicate admission',()=>{
+ const scope=JSON.stringify(['matematicas','Aritmética','Operaciones','basico']);
+ const tasks=Array.from({length:901},(_,i)=>({id:'OP-'+String(i).padStart(4,'0'),hash:String(i+1).padStart(64,'0'),scope,stage:'COMPLETE_CRITERIA',criteria:['A','B']}));
+ const plan=buildBatches(tasks);
+ assert.deepEqual(plan.batches.map(batch=>batch.items.length),[450,450,1]);
+ assert.equal(plan.unique_ids,901);
+ assert.equal(plan.batch_limit,450);
+ assert.equal(plan.new_pass,0);
+ assert.equal(plan.authority,'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE');
+ assert.deepEqual(plan,buildBatches([...tasks].reverse()));
+ const ids=plan.batches.flatMap(batch=>batch.items.map(item=>item.id));
+ assert.equal(ids.length,901);
+ assert.equal(new Set(ids).size,901);
+ assert.deepEqual(ids,[...ids].sort());
+ assert.throws(()=>buildBatches([...tasks,tasks[0]]),/identity/);
+ assert.throws(()=>buildBatches(tasks,451),/batch limit/);
+});
+
+test('STEM-11 PAA: batch grouping preserves stage, criterion and family boundaries while serializing one curricular writer',()=>{
+ const scope=(level,subtopic='Operaciones')=>JSON.stringify(['matematicas','Aritmética',subtopic,level]);
+ const tasks=[
+  ...Array.from({length:451},(_,i)=>({id:'B-'+i,hash:String(i+1).padStart(64,'0'),scope:scope('basico'),stage:'COMPLETE_CRITERIA',criteria:['A'],family:'suma'})),
+  {id:'repair',hash:'a'.repeat(64),scope:scope('basico'),stage:'REPAIR',criteria:['F'],family:'suma'},
+  {id:'other-family',hash:'b'.repeat(64),scope:scope('basico'),stage:'COMPLETE_CRITERIA',criteria:['A'],family:'resta'},
+  {id:'intermediate',hash:'c'.repeat(64),scope:scope('intermedio'),stage:'COMPLETE_CRITERIA',criteria:['A'],family:'suma'},
+  {id:'independent-front',hash:'d'.repeat(64),scope:scope('basico','Fracciones'),stage:'COMPLETE_CRITERIA',criteria:['A'],family:'suma'}
+ ];
+ const plan=buildBatches(tasks);
+ assert.equal(plan.unique_ids,tasks.length);
+ const completion=plan.batches.filter(batch=>batch.stage==='COMPLETE_CRITERIA'&&batch.family==='suma'&&batch.scope===scope('basico'));
+ assert.deepEqual(completion.map(batch=>batch.items.length),[450,1]);
+ assert.equal(plan.batches.some(batch=>batch.stage==='REPAIR'&&batch.criteria.join('')==='F'),true);
+ assert.equal(plan.batches.some(batch=>batch.family==='resta'),true);
+ const lanes=plan.adm_operational.writer_lanes;
+ const operationsLane=lanes.find(lane=>lane.writer_scope===JSON.stringify(['matematicas','Aritmética','Operaciones']));
+ assert.ok(operationsLane);
+ assert.equal(operationsLane.serial_batch_indices.length,5);
+ assert.equal(plan.adm_operational.first_wave.filter(batch=>batch.scope.includes('Operaciones')).length,1);
+ assert.ok(lanes.some(lane=>lane.writer_scope===JSON.stringify(['matematicas','Aritmética','Fracciones'])));
+ assert.equal(plan.adm_operational.admission_candidates,0);
+ assert.equal(plan.adm_operational.new_pass,0);
+ assert.equal(plan.adm_operational.proposal_allowed_in_observed_scope,true);
+ assert.match(plan.adm_operational.writer_lane_contract,/serially/);
+ assert.match(plan.adm_operational.scope_limit,/No global proposal permission/);
 });
