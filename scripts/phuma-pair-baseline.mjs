@@ -11,7 +11,7 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {observeNativeM0,planStem03Overlap,reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
+import {planStem05Review,observeNativeM0,planStem03Overlap,reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex,buildPaaStimulusIndexes} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
@@ -222,6 +222,7 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
 // Do not advertise an actionable pointer before all native projections finish.
 // A moved HEAD, changed ledger or changed check dependency invalidates this observation.
 assertContinuitySnapshot(snapshot,observeSnapshot());
+continuity.stem05=planStem05Review(checkout,[continuity]);
 continuity.stem04=observeNativeM0(checkout);
 continuity.stem03=planStem03Overlap(checkout,continuity.entries);
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');

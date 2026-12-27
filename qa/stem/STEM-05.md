@@ -148,3 +148,24 @@ H-05-04 · Procedencia E1 y E2 del productor. La auditoría se cita por separado
 | `qa/certification/criterion-impact.mjs` | `6b590e74c9172de3bab5125edcbf065b406baf6f` | E1=17950884938 |
 | `scripts/phuma-pair-baseline.mjs` | `9a2b9bbb8bf03bc9b5cae29a47b8db5b5b4e3265` | E1=17950884938 |
 | `qa/certification/preventive-originality.mjs` | `7b584c2c871be116553079d04ba2fdc1ee9c7abb` | E1=17950884938 |
+
+### AA-05 · 27-dic-2026 · ADM · vigencia de evidencia
+
+Main `1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e` · STEM y ADM v2.2 · Academia_Play 9455d14c · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_05.
+
+[Productor 7.11](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52147314527/job/161249875951) · [ZIP 17990859667](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52147314527/artifacts/17990859667) · intento 1 · SHA-256 `d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548`
+
+| Entrada observada | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/criterion-impact.mjs` | `c5b0999af657dcb14af68108b278d9099a0ee7e1` | E1=17990859667 |
+| `scripts/phuma-pair-baseline.mjs` | `f59f0589a2977d214f737dc302ed9d33061e40f3` | E1=17990859667 |
+| `tests/stem-adm-mechanisms.test.js` | `c293197941a5d5fa483113fcd5f897d1b237b77b` | E1=17990859667 |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` | E1=17990859667 |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` | E1=17990859667 |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` | E1=17990859667 |
+
+H-05-01/02 · R-05-02/03 · 1.042 ID. 327 criterios con fuente y 8.009 sin vínculo. El índice histórico de 989 ID conserva su carácter de referencia. La comparación conserva el baseline admitido. Lee los bytes de fuente, contrasta A–H por ID y la huella del conjunto de dependencias. En `tests/stem-adm-mechanisms.test.js` y `.github/scripts/test_stem_audit.py` se prueban sustituciones, duplicados, referencias caducadas y desconexión del consumidor. Corrección candidata hasta comprobar E1 integrado.
+
+H-05-03 · R-05-05 · 64 rutas en la política conservadora. El grafo por criterio sigue incompleto. Los hashes históricos de identidad no acreditan bytes de fuente. H-05-05 · R-05-06 · mantener las mediciones de STEM-03 y M0. Sin ventanas SAC comparables ni ahorro atribuido. R-05-07/08 · Δ 0 ID, sin PASS ni REUSE.
+
+**Próxima acción** H-05-04/06 · R-05-01/04 · Cotejar la salida stem05 con el ZIP integrado y sus controles. Mantener revisión amplia ante fuentes o dependencias incompletas. Recuperar ejecuciones equivalentes. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la verificación transversal. Proyección automática pendiente.

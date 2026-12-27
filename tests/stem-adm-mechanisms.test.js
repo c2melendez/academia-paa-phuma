@@ -507,3 +507,34 @@ test('STEM-04: bind native M0 and reject stale, partial or substituted obligatio
   assert.equal(run(bad).dispatch_authorized,false);
  }
 });
+
+import {createHash as stem05Crypto} from 'node:crypto';
+import {digest as stem05Digest} from '../qa/certification/incremental-index.mjs';
+
+import {planStem05Review} from '../qa/certification/criterion-impact.mjs';
+test('STEM-05: compare sources and dependencies without granting reuse',()=>{
+ const checkout='b'.repeat(40);
+ const h='a'.repeat(64);
+ const sha=value=>stem05Crypto('sha256').update(JSON.stringify(value)).digest('hex');
+ const row={id:'id',content_hash:h,check_hash:h,criterion_evidence:Object.fromEntries([...'ABCDEFGH'].map(k=>{
+  const x={content_sha256:h,source_status:'MISSING_7.11',source_files:[],source_sha256:null,dependencies:h};
+  return [k,{...x,hash:stem05Digest(x)}];
+ }))};
+ const front={entries:[row],criterion_evidence_index:[row],criterion_dependency_snapshot:{hashes:{test:h}}};
+ const reference={repository:'c2melendez/academia-paa-phuma',checkout:'1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e',reference:{artifact:123,sha256:'d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548'},
+  groups:[Object.fromEntries([...'ABCDEFGH'].map(k=>[k,sha([['id',h,h,'MISSING_7.11',null,[]]])]))],
+  dependency_sha256:sha([[['test',h]]])};
+ const run=(f=front,r=reference)=>planStem05Review(checkout,[f],()=>JSON.stringify({stem_revalidation_20261227_05:r}));
+ assert.equal(run().reason,'MATCHED_WITH_RESIDUALS');
+ assert.equal(run().reuse_authorized,false);
+ assert.equal(run().decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(run(front,{...reference,dependency_sha256:h}).reason,'DEPENDENCY_CHANGED');
+ assert.deepEqual(run(front,{...reference,groups:[{...reference.groups[0],B:h}]}).changed,[[0,'B']]);
+ assert.equal(run(front,{...reference,checkout:checkout.replace(/b/g,'c')}).reason,'INVALID_OR_MISSING_EVIDENCE');
+ for(const change of [f=>f.entries=[],f=>delete f.criterion_evidence_index[0].criterion_evidence.H,
+  f=>{f.entries.push(row);f.criterion_evidence_index.push(row)},
+  f=>f.criterion_evidence_index[0].criterion_evidence.A.source_files.push({source_ref:'test',source_sha256:h})]){
+  const f=structuredClone(front);change(f);
+  assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
+ }
+});

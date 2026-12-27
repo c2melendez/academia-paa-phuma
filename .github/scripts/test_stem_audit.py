@@ -425,9 +425,9 @@ class Stem01AuditScopeTests(unittest.TestCase):
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("STEM-05 incremental")
-            path.write_text("if(actual!==row.source_sha256) reject()")
+            path.write_text("if(actual!==row.source_sha256) reject()\nexport function planStem05Review( cache.get(p)===h REVIEW_FULL_NATIVE_SCOPE")
             baseline = root / "scripts/phuma-pair-baseline.mjs"
-            calls = ("attachCriterionEvidence(continuity.entries,BANK,criterionOptions)\n"
+            calls = ("continuity.stem05=planStem05Review(checkout,[continuity])\nattachCriterionEvidence(continuity.entries,BANK,criterionOptions)\n"
                      "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)")
             def findings():
                 return {f["id"] for f in audit.observe_paa_stem05(root)["findings"]}
@@ -1028,6 +1028,14 @@ class Native04Tests(unittest.TestCase):
             src = audit.parse_stem_source_line(line + suffix, "04")
             self.assertEqual(audit.source_checkout(src, rows), expected)
 
+
+    def test_native05_consumer(self):
+        planner = "export function planStem05Review( cache.get(p)===h REVIEW_FULL_NATIVE_SCOPE"
+        call = "continuity.stem05=planStem05Review(checkout,[continuity])"
+        self.assertTrue(audit.stem05_binding(planner, call))
+        self.assertFalse(audit.stem05_binding("STEM-05", call))
+        self.assertFalse(audit.stem05_binding(planner, "incremental"))
+        self.assertFalse(audit.stem05_binding(planner.replace("===h", "!==h"), call))
 
     def test_native04_wrong_producer(self):
         row = dict(stem_id="04", repository=audit.REPO, run_id=1, job_id=2,

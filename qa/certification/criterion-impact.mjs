@@ -499,3 +499,55 @@ export function observeNativeM0(checkout,read=readFileSync){
    obligations:shape.length,syntax_invocations:1};
  }catch{return fallback}
 }
+
+// STEM-05. Preserve the native planner's immutable admissions. This second
+// observation compares actual source bytes against the reviewed queue, even
+// for criteria whose historical receipts do not authorize selective reuse.
+export function planStem05Review(checkout,fronts,read=readFileSync){
+ const base={checkout,revision:'7.11',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  new_pass:0,reuse_authorized:false,dispatch_authorized:false,graph_complete:false,
+  decision:'REVIEW_FULL_NATIVE_SCOPE'};
+ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const hash=value=>sha(JSON.stringify(value));
+ try{
+  const ref=JSON.parse(read('qa/certification/stem-adm-matrix-2026-12-16.json')).stem_revalidation_20261227_05;
+  need(/^[a-f0-9]{40}$/.test(checkout)&&ref.repository==='c2melendez/academia-paa-phuma'&&
+   ref.checkout==='1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e'&&ref.reference.sha256==='d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548'&&fronts.length===ref.groups.length,'reference');
+  const cache=new Map(),ids=new Set(),changed=[],states={},dependencies=[];
+  for(const [index,front] of fronts.entries()){
+   const rows=front.criterion_evidence_index;
+   need(rows.length>0&&rows.length===front.entries.length,'inventory');
+   const inputs=front.criterion_dependency_snapshot.hashes;
+   dependencies.push(Object.keys(inputs).sort().map(p=>[p,inputs[p]]));
+   for(const [j,row] of rows.entries()){
+    const live=front.entries[j];
+    need(row.id&&row.id===live.id&&!ids.has(row.id)&&hex(row.content_hash)&&row.content_hash===live.content_hash&&
+     live.check_hash===row.check_hash&& Object.keys(row.criterion_evidence).sort().join('')==='ABCDEFGH','identity');
+    ids.add(row.id);
+   }
+   for(const k of 'ABCDEFGH'){
+    const projection=rows.map(row=>{
+     const x=row.criterion_evidence[k],state=x.source_status,source=x.source_sha256;
+     need(x.content_sha256===row.check_hash&&hex(x.dependencies)&&x.hash===evidenceHash(x),'criterion');
+     states[state]=(states[state]??0)+1;
+     const files=x.source_files.map(({source_ref:p,source_sha256:h})=>{
+      need(typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').includes('..'),'path');
+      if(!cache.has(p))cache.set(p,sha(read(p)));
+      need(cache.get(p)===h,'bytes');
+      return [p,h];
+     });
+     need(state!=='BOUND_7.11'||(hex(source)&&files.length>0),'missing source');
+     return [row.id,row.content_hash,x.content_sha256,state,source,files];
+    });
+    if(hash(projection)!==ref.groups[index][k])changed.push([index,k]);
+   }
+  }
+  const dependency_sha256=hash(dependencies);
+  const drift=dependency_sha256!==ref.dependency_sha256;
+  return {...base,reference:ref.reference.artifact,records:ids.size,states,source_files:cache.size,
+   dependency_sha256,changed,dependency_drift:drift,
+   reason:drift?'DEPENDENCY_CHANGED':changed.length?'EVIDENCE_CHANGED':'MATCHED_WITH_RESIDUALS'};
+ }catch{
+  return {...base,reason:'INVALID_OR_MISSING_EVIDENCE'};
+ }
+}
