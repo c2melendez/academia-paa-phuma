@@ -195,8 +195,8 @@ Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-01 · main 6f25dca3 · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
-- Huella de la entrada local · `d6570661f99dfd882a9d8077b8f4322867ba3a4c18bd09c8efef516838255cc8`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.
+- Huella de la entrada local · `dbfd496cd2443e01a15b80c4df8e5552d24321c63c51b09c17fe00bc02f7ea7c`
 - Acción del informe · Reconciliar referencias locales con revisión coordinadora vigente; Verificar revisión integrada y límites de licencia
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -227,3 +227,9 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 ### AA-01 · 26-dic-2026 · cd28e98e
 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 5 metadatos y 2 huellas verificadas, 6 filas REVIEW. E2 por artefacto E1 integrado. Mantener REVIEW donde falta checkout unívoco. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-01 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 5 metadatos y 2 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-01 · 38b12cdc · Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.
