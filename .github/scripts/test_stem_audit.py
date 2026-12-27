@@ -1089,5 +1089,27 @@ class Stem06BindingTest(unittest.TestCase):
                 put(name, "\n".join(bad))
                 self.assertFalse(observe(root)["implementation_observed"])
 
+class Stem07ScopeTests(unittest.TestCase):
+    def test_exact_provider_and_planner_scope(self):
+        import hashlib
+        parity = ("const providerDigest='" + audit.STEM07_PROVIDER + "';\n"
+                  "digest('hex')!==providerDigest;matchCellProvider(JSON.parse(bytes),records)")
+        lines = ["const cellStudy=recoverCurrentCellStudyCohort({includeBridge:true});",
+                 "continuity.play_cell_provider=await observePlayCellProvider(fetch,cellStudy.records);"]
+        consumer = "\n".join(lines)
+        self.assertTrue(audit.stem07_consumer_matches(parity, consumer))
+        for bad in ("//" + consumer, "\n".join(lines[::-1]), consumer.replace("cellStudy.records", "[]")):
+            self.assertFalse(audit.stem07_consumer_matches(parity, bad))
+        self.assertFalse(audit.stem07_consumer_matches(parity.replace(audit.STEM07_PROVIDER, "0" * 64), consumer))
+        raw = b"REVIEW_FULL_NATIVE_SCOPE reuse_authorized:false"
+        with patch.object(audit, "STEM07_PLANNER", hashlib.sha256(raw).hexdigest()):
+            self.assertTrue(audit.stem07_exclusion(raw))
+            self.assertFalse(audit.stem07_exclusion(raw + b" changed"))
+        assess = audit.assess_paa_stem07_observation
+        observed = assess(dict(planner_binds_stem07=False, reviewed_exclusion=False))
+        self.assertIn("PLANNER_NO_STEM07_BINDING", [f["id"] for f in observed["findings"]])
+        self.assertEqual("NOT_GRANTED", observed["product_acceptance"])
+
+
 if __name__ == "__main__":
     unittest.main()

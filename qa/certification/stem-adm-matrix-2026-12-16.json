@@ -405,7 +405,8 @@
           "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
           "authority": "LOCAL_MECHANISM_ONLY",
           "prior_evidence": "PAA #301 main baseline observed the exact Play v2 capability at ff65703066e2679291258b9b87b91b0027fa0597. 150/150 local links across four objectives, 600 quiz options, 1200 construction choices and 450 classification statements. Negative controls for broken links, duplicates and missing transfer. V3 additionally requires 150 classification explanations."
-        }
+        },
+        "capability_20261227": "stem_revalidation_20261227_07"
       }
     },
     {
@@ -3406,5 +3407,54 @@
     "dispatch_authorized": false,
     "residual": "Revisión amplia. Revalidar al cambiar cola, escritor, fuentes, dependencias o contrato.",
     "next_action": "Contrastar la proyección con la ejecución integrada y el lector transversal. Sincronizar las fichas desde el recibo de main."
+  },
+  "stem_revalidation_20261227_07": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "CAPABILITY_OBSERVATION_ONLY",
+    "mandate": "ADM/STEM v2.2 · Academia_Play cf5d375d",
+    "reference": {
+      "checkout": "54f4bc24d0319909b6945489de3cad806093ee37",
+      "run": 52162244825,
+      "job": 161297657430,
+      "attempt": 1,
+      "artifact": 17996862003,
+      "sha256": "12f4c1e1480b41a8941a1e982d1ae64bca7b2986dadce40ae18ea2f254097525"
+    },
+    "source_blobs": {
+      ".github/scripts/stem_audit.py": "8c2c3fc706d01854b737b4a4301930966c8e3c5c",
+      ".github/scripts/test_stem_audit.py": "5ca1c2ffa8fe18edbd56d54f91741351386bb974",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "qa/certification/cell-current-parity.mjs": "da4ca1901fd6fc6a0888af5528a334b96e31c7f1",
+      "qa/certification/cell-study-cohort-recovery.mjs": "d29fbebb6a69c103fcf965ca3b56cddfc91dce65",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "scripts/phuma-pair-baseline.mjs": "acabd38041d6ddffe0d5222af0ba74b0774eaeeb",
+      "tests/adm-cell-uni-procedure-links.test.js": "99b307dc3d66bea9e12e49f74b8e101ae2b169df",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5"
+    },
+    "provider_revision": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+    "provider_sha256": "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f",
+    "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
+    "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
+    "license_scope": "Owner-authorized aggregate metadata only. No executable redistribution or item transfer.",
+    "planner": {
+      "revision": "7.11",
+      "sha256": "9081c1b0d0b7b5456007bf7fd81cf58b89e972206d95ac310c46d486b2951789",
+      "decision": "EXCLUDED_FROM_ACADEMIC_REUSE",
+      "fallback": "REVIEW_FULL_NATIVE_SCOPE"
+    },
+    "writer": "STEM-07 · qa/stem/STEM-07.md + matrix · Git PR",
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "delta_ids": 0,
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "residual": "No inferir equivalencia de UI, licencias externas, C09, admisión o publicación.",
+    "next_action": "Cotejar ambos ZIP y controles de main. Revalidar los enlaces afectados ante cambios materiales. Proyección de fichas pendiente."
   }
 }
