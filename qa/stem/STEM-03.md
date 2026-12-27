@@ -72,7 +72,7 @@ Ahora `stem_audit.py` emite una **Observación local STEM-03** cuando el checkou
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
 - [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-03-03 y R-03-05 · #387 integrado y verificado en Operaciones (450 Play, 30 PAA). R54 y R128 conservados. Dos productores coinciden en 1042 preguntas y 270 juegos. H-03-01 abierto, falta observador local entre workflows. Mantener ambos controles.
-- Huella de la entrada local · `2e41a0bacfda06ea88d7246617bee557961dfc87781e995bfb572f21aa51134a`
+- Huella de la entrada local · `efd6a89a656c8814c07e821ac3abbc9cc79bf9886d397fbd218422630ce86dfc`
 - Acción del informe · Adjudicar señales semánticas y capacidad inédita
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -97,6 +97,8 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 
 ### AA-03 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 0 huellas verificadas, 0 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431053/artifacts/17950269697). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-03](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431053/job/160933457512) · [ZIP 17950269697](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431053/artifacts/17950269697) · SHA-256 `70520d0196e2a63018580372db0eee3ceaffdb61af131d53447a805f4d16a9e9`
 
 **Próxima acción** AA-03 · 38b12cdc · H-03-03 y R-03-05 · #387 integrado y verificado en Operaciones (450 Play, 30 PAA). R54 y R128 conservados. Dos productores coinciden en 1042 preguntas y 270 juegos. H-03-01 abierto, falta observador local entre workflows. Mantener ambos controles.

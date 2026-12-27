@@ -80,7 +80,7 @@ Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkou
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
 - [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-03-02 y R-03-04 · 64 rutas en 7.11, control amplio. H-05-04 integrado. 327 criterios evaluados con fuente, 7601 ausentes y 408 señales. R-05-03 pendiente hasta completar las dependencias y fuentes admisibles.
-- Huella de la entrada local · `ddb17a46d27f8f00467213b6579923f22a907d0abffd70bb5efbb23fb48e239f`
+- Huella de la entrada local · `a4fd29fb6b832a882c69f9e416df769266db4a027de908d4955bc427df4b1fe0`
 - Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -135,6 +135,16 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 
 ### AA-05 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 6 metadatos y 3 huellas verificadas, 6 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 6 metadatos y 3 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-05](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933458467) · [ZIP 17950884938](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/artifacts/17950884938) · SHA-256 `31b7b0608c63fa0b125e6fec89a0e6cf8115475af741058a31566c69f67971a9`
 
 **Próxima acción** AA-05 · 38b12cdc · H-03-02 y R-03-04 · 64 rutas en 7.11, control amplio. H-05-04 integrado. 327 criterios evaluados con fuente, 7601 ausentes y 408 señales. R-05-03 pendiente hasta completar las dependencias y fuentes admisibles.
+
+H-05-04 · Procedencia E1 y E2 del productor. La auditoría se cita por separado.
+
+| Fuente | Blob | Recibo |
+|---|---|---|
+| `qa/certification/criterion-impact.mjs` | `6b590e74c9172de3bab5125edcbf065b406baf6f` | E1=17950884938 |
+| `scripts/phuma-pair-baseline.mjs` | `9a2b9bbb8bf03bc9b5cae29a47b8db5b5b4e3265` | E1=17950884938 |
+| `qa/certification/preventive-originality.mjs` | `7b584c2c871be116553079d04ba2fdc1ee9c7abb` | E1=17950884938 |
