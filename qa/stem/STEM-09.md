@@ -83,8 +83,8 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Δ 0. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.
-- Huella de la entrada local · `0b411bab32716157b73857051a363389b284d97c74122802627a5730ece4ca32`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+- Huella de la entrada local · `5bd8a03fdcaf308bf7541ce98c5eead475500f1084b7b6ac2c2017d1d6abb374`
 - Acción del informe · Consumir recibo equivalente una vez y separar pruebas, build y publicación
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -95,3 +95,7 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
 
 **Próxima acción** 26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Δ 0. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.
+
+H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
+
+**Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.

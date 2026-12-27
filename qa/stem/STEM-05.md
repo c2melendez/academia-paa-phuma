@@ -79,8 +79,8 @@ Ahora `stem_audit.py` emite una **Observación local STEM-05** cuando el checkou
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
-- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI.
-- Huella de la entrada local · `cca0206ad65f2e2c448088a11e7ef2c1b066d1f5c8db82734170913c1f3d5604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI. COMPARED · 0 → 327 vínculos. 8009 sin 
+- Huella de la entrada local · `8263b4f499edb8508348919e62a1def21133fe31875a9e2c0b7c45ee0a3223ef`
 - Acción del informe · WAIT_EXISTING run 51478720288 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Ampliar recibos semánticos y revalidación por ID
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -97,3 +97,9 @@ H-05-04 · El auditor aceptaba como VERIFIED_METADATA artefactos de otro reposit
 H-05-02 y H-05-03 · La salida original registra cero vínculos. SAC RECOVER_EXISTING #389. Se cotejaron los expedientes de 17705578438 y 17945613978, incluidas evaluaciones insuficientes. Conservar el control amplio y ejecutar tests/stem-adm-mechanisms.test.js.
 
 **Próxima acción** 26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI.
+
+[Trabajo 160897630236](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52037296089/job/160897630236) · [ZIP 17946509357](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52037296089/artifacts/17946509357) · SHA-256 `00ed3106f7304b2ba9d0e571229562c27fed5010689272e84f17a2186f32b7a7`
+
+Cabeza 19043744fb1bb52fd3ccd70d10d2a4a433f6c917 · revisión de integración del PR 1cdcdd176ddf9b20998b88039d57896ba053f9fd. COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar. Sin transferencia al siguiente SHA.
+
+**Próxima acción** COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar.

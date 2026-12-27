@@ -1705,11 +1705,12 @@
       ".github/scripts/stem_audit.py": "7dd7434fa4b0a25b4a7f5cf8ce6d8e8532762c655f701b3bc4c5913a96fbd0f4",
       "scripts/phuma-pair-baseline.mjs": "1bb2d0fcf8cfa30807962a2dc11cf8ffc4f287ed0c53768a308db685a37d09c0",
       "qa/certification/criterion-impact.mjs": "04df4ed71183e37bf649b38dc84478d4039397cfbf9005c87aad2c5dfd014831",
-      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed"
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      ".github/workflows/pages-docente.yml": "62df8baef75a4c5e34292cc9c0593c9034d08abea0549f179b2b3406a11ba611"
     },
     "continuity": "phuma-pair-baseline.mjs · COMPARED desde espanol-avanzado-24, 80 visibles de 1042, lote ≤450. Sin baseline inicia en blandas-avanzado-20, no mezclar. Célula Sim REVIEW_CURRENT_PAGES, 18 históricos.",
     "pace": "MEASURE_AND_CONTINUE · 0 ventanas macro compatibles. SAC INTERVENE por identidad E1 · RECOVER_EXISTING #389",
-    "sync": "Reverificar proyección tras integración de ambos consumidores. Conservar historial y corte del coordinador.",
+    "sync": "Proyección con stem_sync.py sobre copia de trabajo. Metadatos completados desde push, workflow y artefacto. CRLF de UNI-02 normalizado en copia temporal. Se preservan las huellas de UNI-01/02 de main. Coordinador pendiente de conciliar esas dos huellas y verificar ambos main.",
     "mechanisms": {
       "STEM-01": {
         "cell": "AA-01",
@@ -1768,7 +1769,7 @@
         "consumer": "c2melendez/academia-paa-phuma",
         "branch": "main",
         "checkout": "6f25dca3e402a3caef34398e1c35a02174131e1b",
-        "decision": "26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI.",
+        "decision": "26-dic-2026 · AA-05 · main 6f25dca3 · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. PR #389 recuperado. 753 referencias cotejadas en siete archivos para 327/8336 criterios de 48 ID. Restan 8009 sin vínculo y grafo incompleto. Verificar manifiesto de CI. COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
@@ -1820,7 +1821,7 @@
         "consumer": "c2melendez/academia-paa-phuma",
         "branch": "main",
         "checkout": "6f25dca3e402a3caef34398e1c35a02174131e1b",
-        "decision": "26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Δ 0. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.",
+        "decision": "26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "academia-paa-phuma CI/build/Pages",
@@ -1833,7 +1834,7 @@
         "consumer": "c2melendez/academia-paa-phuma",
         "branch": "main",
         "checkout": "6f25dca3e402a3caef34398e1c35a02174131e1b",
-        "decision": "26-dic-2026 · AA-10 · main 6f25dca3 · REVIEW. Δ 0. Revalidate only criterion-impact/index/oracle contract changes.",
+        "decision": "26-dic-2026 · AA-10 · main 6f25dca3 · REVIEW. Revalidate only criterion-impact/index/oracle contract changes. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "academia-paa-phuma selector de impacto",
@@ -1906,6 +1907,14 @@
         "acceptance": "NOT_GRANTED",
         "net_pass": 0
       }
+    },
+    "candidate_ci": {
+      "head": "19043744fb1bb52fd3ccd70d10d2a4a433f6c917",
+      "pr_merge": "1cdcdd176ddf9b20998b88039d57896ba053f9fd",
+      "run": 52037296089,
+      "job": 160897630236,
+      "result": "COMPARED · 0 → 327 vínculos. 8009 sin vínculo. Lotes idénticos y 1042 ID pendientes. Nueva dependencia Pages obliga a revalidar.",
+      "artifact": 17946509357
     }
   }
 }
