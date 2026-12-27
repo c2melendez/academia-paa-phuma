@@ -702,6 +702,13 @@ def assess_paa_stem04_observation(obs):
     }
 
 
+def stem05_binding(planner, producer):
+    return ("export function planStem05Review(" in planner
+            and "cache.get(p)===h" in planner
+            and "REVIEW_FULL_NATIVE_SCOPE" in planner
+            and "continuity.stem05=planStem05Review(checkout,[continuity])" in producer)
+
+
 def stem04_binding(planner, producer):
     return ("export function observeNativeM0(checkout," in planner
             and "read('reports/qa-m0.json')" in planner
@@ -859,7 +866,7 @@ def observe_paa_stem05(root):
             "reviewedDossierSources(continuity.entries,continuity.adjudication)" in baseline
             and "attachCriterionEvidence(continuity.entries,BANK,criterionOptions)" in baseline
             and "planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions)" in baseline
-            and "actual!==row.source_sha256" in planner),
+            and "actual!==row.source_sha256" in planner and stem05_binding(planner, baseline)),
         "dependency_graph_complete": False if "graph_complete:false" in planner else None,
     })
 

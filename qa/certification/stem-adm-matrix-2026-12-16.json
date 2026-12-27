@@ -191,13 +191,13 @@
     },
     {
       "mechanism": "STEM-05",
-      "instrument": "qa/certification/criterion-impact.mjs + qa/certification/production-batches.mjs (simBatches impact input)",
-      "consumer": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
-      "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched. Local focused suite 50/50 PASS; baseline real exit 0 with 989 criterion records and 364 batches. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout. 2026-12-17 revalidation: reproduced a well-formed but obsolete dependency digest preserving A-H after the oracle changed; criterionImpact now recomputes the dependency preimage from the declared policy and invalidates only the affected criterion. tests/stem-adm-mechanisms.test.js 11/11 PASS (positive: UI change invalidates only H; negative: fabricated digest invalidates B and preserves A,C-H); tests/adm-adjudication.test.js + tests/incremental-certification.test.js 19/19 PASS; real baseline exit 0, EXACT_INDEX_MATCH, 989 criterion records, 364 batches, stale_ids []. PR #296 head 668831a9e3dfbe76663ca580512b7a5276fa38cf, CI run 49988767097 validate job 154087076101 and browser-adm job 154087076564 success; merged c1001de08ff897e41279fc73251b39df796f20d0.",
+      "instrument": "qa/certification/criterion-impact.mjs · planStem05Review",
+      "consumer": "scripts/phuma-pair-baseline.mjs",
+      "evidence": "1.042 ID. 327 criterios con fuente y 8.009 sin vínculo. El índice histórico de 989 ID conserva su carácter de referencia.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "PARCIAL",
-      "gap": "PARCIAL desde 2026-12-23: 8336 de 8336 criterios sin fuente 7.11 vinculada y grafo de dependencias incompleto. Ver qa/stem/STEM-05.md.",
-      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+      "estado_vigencia": "VIGENTE",
+      "gap": "64 rutas en la política conservadora. El grafo por criterio sigue incompleto. Los hashes históricos de identidad no acreditan bytes de fuente.",
+      "next_action": "Cotejar la salida stem05 con el ZIP integrado y sus controles. Mantener revisión amplia ante fuentes o dependencias incompletas. Recuperar ejecuciones equivalentes.",
       "receipts": {
         "review_50036206810": {
           "source": {
@@ -227,7 +227,14 @@
           154087076564
         ],
         "merge_commit": "c1001de08ff897e41279fc73251b39df796f20d0",
-        "local_tests": "11/11 + 19/19 PASS"
+        "local_tests": "11/11 + 19/19 PASS",
+        "observed_index": {
+          "run": 52147314527,
+          "job": 161249875951,
+          "attempt": 1,
+          "artifact": 17990859667,
+          "sha256": "d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548"
+        }
       }
     },
     {
@@ -3248,6 +3255,104 @@
       "tests/check-syntax.test.js",
       "tests/qa-module.test.js",
       "tests/stem-adm-mechanisms.test.js"
+    ],
+    "sync": "Pendiente de proyección automática"
+  },
+  "stem_revalidation_20261227_05": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e",
+    "authority": "STEM/ADM v2.2 · Academia_Play 9455d14c · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "previous": {
+      "mechanism": "STEM-05",
+      "instrument": "qa/certification/criterion-impact.mjs + qa/certification/production-batches.mjs (simBatches impact input)",
+      "consumer": "scripts/phuma-pair-baseline.mjs (criterion_evidence_index, criterion_impact_baseline, production_batches)",
+      "evidence": "Previous scope only. tests/stem-adm-mechanisms.test.js: stimulus/key change invalidates A-H; unrelated dependency/UI preserves A-G and reopens only H; forged hash rejected; existing 7.9/7.10 numeric history remains untouched. Local focused suite 50/50 PASS; baseline real exit 0 with 989 criterion records and 364 batches. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker matches checkout. 2026-12-17 revalidation: reproduced a well-formed but obsolete dependency digest preserving A-H after the oracle changed; criterionImpact now recomputes the dependency preimage from the declared policy and invalidates only the affected criterion. tests/stem-adm-mechanisms.test.js 11/11 PASS (positive: UI change invalidates only H; negative: fabricated digest invalidates B and preserves A,C-H); tests/adm-adjudication.test.js + tests/incremental-certification.test.js 19/19 PASS; real baseline exit 0, EXACT_INDEX_MATCH, 989 criterion records, 364 batches, stale_ids []. PR #296 head 668831a9e3dfbe76663ca580512b7a5276fa38cf, CI run 49988767097 validate job 154087076101 and browser-adm job 154087076564 success; merged c1001de08ff897e41279fc73251b39df796f20d0.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: 8336 de 8336 criterios sin fuente 7.11 vinculada y grafo de dependencias incompleto. Ver qa/stem/STEM-05.md.",
+      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+      "receipts": {
+        "review_50036206810": {
+          "source": {
+            "repository": "c2melendez/academia-paa-phuma",
+            "checkout": "e8aaaa0c1efb334766878401295d717b9900752a",
+            "run": 50036206810,
+            "job": 154246360901,
+            "attempt": 1,
+            "artifact": 17107847810,
+            "digest": "sha256:f712335c84e030758232c5a158e992bada7194aa4eef4a4e3981d315f7b58a7b",
+            "command": "npm run qa:m0 && node scripts/phuma-pair-baseline.mjs",
+            "exit": 0
+          },
+          "criterion": "7.11",
+          "scope": "Native criterion planner only. Preserve historical 7.9/7.10. Cross-repository audit remains partial.",
+          "reuse_authorized": false
+        },
+        "current_ci_run": 49806947168,
+        "current_ci_job": 153453455435,
+        "artifact": 17004943496,
+        "current_pages_run": 49809055567,
+        "revalidation_pr": 296,
+        "revalidation_head": "668831a9e3dfbe76663ca580512b7a5276fa38cf",
+        "revalidation_ci_run": 49988767097,
+        "revalidation_ci_jobs": [
+          154087076101,
+          154087076564
+        ],
+        "merge_commit": "c1001de08ff897e41279fc73251b39df796f20d0",
+        "local_tests": "11/11 + 19/19 PASS"
+      }
+    },
+    "reference": {
+      "run": 52147314527,
+      "job": 161249875951,
+      "attempt": 1,
+      "artifact": 17990859667,
+      "sha256": "d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548"
+    },
+    "source_blobs": {
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "scripts/phuma-pair-baseline.mjs": "acabd38041d6ddffe0d5222af0ba74b0774eaeeb",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      ".github/scripts/stem_audit.py": "d88731e5fc32d10e7e008974ba43bd0c06fe39e8",
+      ".github/scripts/test_stem_audit.py": "59b1d5bf944b7dae5e41315497200f7d17f86668",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "qa/certification/production-batches.mjs": "586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549",
+      "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f"
+    },
+    "groups": [
+      {
+        "A": "4d0cef88fb5fa8a69ac4c36c61e11e3bc12c6b69d1dbc2a0bf2dee46a46c22f6",
+        "B": "4d0cef88fb5fa8a69ac4c36c61e11e3bc12c6b69d1dbc2a0bf2dee46a46c22f6",
+        "C": "b5d14f59a6be723c8aa6a63733d42a0d48fadfc55e1fce794058f74e5df8babe",
+        "D": "4d0cef88fb5fa8a69ac4c36c61e11e3bc12c6b69d1dbc2a0bf2dee46a46c22f6",
+        "E": "579fde5893a05490e63bda0bb300799eb33d6e83dc1c316209951fce82c8224d",
+        "F": "7cda6cf831662cef6128520cc489b846d9fcaf834cdb90834e7edef0e9f5272f",
+        "G": "a482ddecddb4819d339b50beb5bf160d40edfd61c49f3f49197845ec4fa41907",
+        "H": "58c905cfaaf203c4097f9ea2f4124cc4325e917b46509ee82a5fa52f7795c1c3"
+      }
+    ],
+    "previous_dependency_sha256": "db1aa30b6564f5accdae7a44e6a1095be7d14cc8ba6e27a1d4cecd2418ce684b",
+    "dependency_sha256": "533920f47f02e69c7e95a73ceba2bfdc23bfe77512a6569b190e9799fb0e0bad",
+    "queue": {
+      "records": 1042,
+      "delta": 0
+    },
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "mechanisms": {
+      "AA-05": "Control local de vigencia. Integración pendiente de E1 en main. Sin adjudicación."
+    },
+    "decision": "7.11 · REVIEW_FULL_NATIVE_SCOPE",
+    "writer": "Native CI observation only, checkout-bound",
+    "tests": [
+      "tests/stem-adm-mechanisms.test.js",
+      ".github/scripts/test_stem_audit.py"
     ],
     "sync": "Pendiente de proyección automática"
   }
