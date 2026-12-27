@@ -11,7 +11,7 @@ import {readActivation,reconcileR128Publication} from '../qa/certification/r128-
 import {reconcileProportionsPublication} from '../qa/certification/proportions-r191-publication.mjs';
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
-import {reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
+import {planStem03Overlap,reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex,buildPaaStimulusIndexes} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
@@ -222,6 +222,7 @@ if(existsSync(new URL('../dist/data/questionBank.js',import.meta.url))){
 // Do not advertise an actionable pointer before all native projections finish.
 // A moved HEAD, changed ledger or changed check dependency invalidates this observation.
 assertContinuitySnapshot(snapshot,observeSnapshot());
+continuity.stem03=planStem03Overlap(checkout,continuity.entries);
 writeFileSync('reports/phuma-certification-continuity.json',JSON.stringify(continuity,null,2)+'\n');
 console.log('STEM_CURRENT_CURSOR '+JSON.stringify({checkout:continuity.checkout,action:continuity.next.action,initial_ids:continuity.next.ids.length,initial_eligible_ids:continuity.next.initial_eligible_ids,remaining_native_ids:continuity.next.remaining_native_ids,native_productive_fronts:continuity.next.native_productive_fronts,native_front_gap:continuity.next.native_front_gap,eligible_writer_fronts:continuity.next.eligible_writer_fronts,initial_fronts:continuity.next.initial_fronts,deferred_writer_fronts:continuity.next.deferred_writer_fronts,new_pass:0}));
 console.log('PHUMA_MACRO '+JSON.stringify({checkout:continuity.checkout,inventory:continuity.macro.inventory,approved_bank_target:continuity.macro.approved_bank_target,semantic_pass:continuity.macro.semantic_pass,review:continuity.macro.review,strata:continuity.macro.strata.length,unmapped_ids:continuity.macro.unmapped_ids}));

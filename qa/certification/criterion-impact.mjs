@@ -426,3 +426,54 @@ export function planAgainstReviewedIndex(entries,previous,options={}){
 // STEM-08 scope: productivityReview and policy_sentinel are observation-only.
 // They are intentionally excluded from planner 7.11 binding; no PASS, REUSE or
 // product acceptance. Receipts and bytes remain in qa/stem/STEM-08.md.
+
+
+// STEM-03 · 7.11. Compare only reviewed job definitions. A declared
+// command is not a successful run. Preserve both obligations and all IDs.
+const stem03Sources = {
+  ".github/workflows/deploy.yml": "60e08d9585de5cc134b3d97b9c8ad9ac884e72828bd4d23e02b461c826fda09a",
+  ".github/workflows/stem-audit.yml": "16f89d998b47d7f1cfa12bfd4655a50db1115c74e2a7506982b0058f83d412a3",
+  "qa/certification/preventive-originality.mjs": "65c3ee2c444cd6ca21d62422360fa1ba4d93849396ebdbeed7013f72b3560a9c",
+  ".github/workflows/stem03-bilateral.yml": "ff8ae4ff7db49ce9845e25875beb357f1d211a6b9b2afd821e324ef0bdb9e4dd"
+};
+const stem03Jobs = [
+  {
+    "workflow": ".github/workflows/deploy.yml",
+    "job": "validate",
+    "obligation": "M0",
+    "effect": "publication inputs",
+    "inputs": "bank + deployment"
+  },
+  {
+    "workflow": ".github/workflows/stem-audit.yml",
+    "job": "stem05",
+    "obligation": "7.11",
+    "effect": "impact manifest",
+    "inputs": "bank + reviewed baseline"
+  }
+];
+export function planStem03Overlap(checkout,entries,read=readFileSync){
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const command='node scripts/phuma-pair-baseline.mjs';
+ const ids=new Set(), groups=new Map();
+ const inventory=entries.map(row=>{
+  const {id,content_hash:content}=row;
+  if(typeof id!=='string'||!id||ids.has(id)||!/^[a-f0-9]{64}$/.test(content))
+   throw Error('invalid STEM-03 identity');
+  ids.add(id);
+  groups.set(content,(groups.get(content)??0)+1);
+  return [id,content];
+ });
+ if(!inventory.length||!/^[a-f0-9]{40}$/.test(checkout)) throw Error('invalid STEM-03 checkout');
+ const changed=[];
+ for(const [path,expected] of Object.entries(stem03Sources)){
+  try{if(hash(read(path))!==expected)changed.push(path)}
+  catch{changed.push(path)}
+ }
+ return {checkout,revision:'7.11',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  records:ids.size,inventory_sha256:hash(JSON.stringify(inventory)),
+  repeated_content_groups:[...groups.values()].filter(n=>n>1).length,
+  command,environment:'ubuntu-latest / Node 22',jobs:stem03Jobs.map(job=>({...job})),
+  result:'DECLARATIONS_ONLY',changed,decision:changed.length?'REVIEW':'KEEP_DISTINCT_OBLIGATIONS',
+  new_pass:0,reuse_authorized:false,saved_seconds:0};
+}
