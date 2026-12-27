@@ -135,18 +135,25 @@
     },
     {
       "mechanism": "STEM-03",
-      "instrument": "qa/certification/preventive-originality.mjs (stimulusIdentityIndex/classifyIdentityPair)",
-      "consumer": "scripts/phuma-pair-baseline.mjs (stimulus_index_summary)",
-      "evidence": "tests/stem-adm-mechanisms.test.js: exact duplicate and option permutation blocked; parametric consolidation G allowed; exported index omits raw options/keys/prompts. Real baseline exit 0 produced 878 distinct stimuli and 65 duplicate groups. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1.",
+      "instrument": "qa/certification/preventive-originality.mjs (stimulusIdentityIndex/classifyIdentityPair) + planStem03Overlap (7.11)",
+      "consumer": "scripts/phuma-pair-baseline.mjs (stimulus_index_summary) + scripts/phuma-pair-baseline.mjs",
+      "evidence": "M0 52125878965/161181181089 y STEM-05 52125878996/161181181795 ejecutaron phuma-pair-baseline en aafe9aca. Los índices de estímulos de 17983040492, 17982138423 y 17982319483 coinciden en 1042 preguntas y 270 juegos. Difieren el manifiesto 7.11 y las entradas de publicación.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "PARCIAL",
-      "gap": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
-      "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Conservar ambos controles. La identidad bilateral cubre Operaciones (450 Play, 30 PAA). Siguen en revisión 172 pares, 608 y 3645 candidatos G y 77 señales estructurales históricas. Sin adjudicación automática.",
+      "next_action": "Contrastar el recibo stem03 de la cola integrada, sus huellas y las dos pruebas con contract QA. Revalidar solo la pareja afectada si cambia una dependencia.",
       "receipts": {
         "current_ci_run": 49806947168,
         "current_ci_job": 153453455435,
         "artifact": 17004943496,
-        "current_pages_run": 49809055567
+        "current_pages_run": 49809055567,
+        "stem03_observation": {
+          "run": 52125878965,
+          "artifact": 17983040492,
+          "checkout": "aafe9acaf4eb587440c03b5df5554f027cc3efe7",
+          "sha256": "370fda84ee0b766199bd73fbf282fb6497afe2d4e5840f718ba3722c443f59c8",
+          "bilateral": 17982319483
+        }
       }
     },
     {
@@ -3119,5 +3126,56 @@
       ".github/scripts/test_stem_audit.py"
     ],
     "sync": "Proyección global pendiente del escritor de las cinco fuentes."
+  },
+  "stem_revalidation_20261227_03_aafe9aca": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "branch": "main",
+    "checkout": "aafe9acaf4eb587440c03b5df5554f027cc3efe7",
+    "authority": "STEM v2.2 / ADM v2.2 · Academia_Play d4609206 · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "previous": {
+      "mechanism": "STEM-03",
+      "instrument": "qa/certification/preventive-originality.mjs (stimulusIdentityIndex/classifyIdentityPair)",
+      "consumer": "scripts/phuma-pair-baseline.mjs (stimulus_index_summary)",
+      "evidence": "tests/stem-adm-mechanisms.test.js: exact duplicate and option permutation blocked; parametric consolidation G allowed; exported index omits raw options/keys/prompts. Real baseline exit 0 produced 878 distinct stimuli and 65 duplicate groups. CI run 49806947168 validate job 153453455435 success; artifact m0-verification 17004943496; Pages run 49809055567 marker bb93c6ded0fbe7957c17c06cdd309f1bd10dd4e1.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
+      "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
+      "receipts": {
+        "current_ci_run": 49806947168,
+        "current_ci_job": 153453455435,
+        "artifact": 17004943496,
+        "current_pages_run": 49809055567
+      }
+    },
+    "source_blobs": {
+      "tests/stem-adm-mechanisms.test.js": "ccf892e4893867afd83afc7c2cc33effa5732240",
+      "scripts/phuma-pair-baseline.mjs": "611c91cb8436fee04b86d6e7fc29fae7fd4e882a",
+      ".github/scripts/test_stem_audit.py": "72c1d33faefb66d2ec74e4e6b79c970818b9dcfa",
+      ".github/scripts/stem_audit.py": "dcef633a7c7765e11a2077dadd058d269791aa8e",
+      "qa/certification/criterion-impact.mjs": "94ffac5ba3054c566cd19cfb208e8617b373da0f",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      ".github/workflows/stem-audit.yml": "3441a9aadfd6ab2595cfc674c3e023352f734fba",
+      "qa/certification/preventive-originality.mjs": "7b584c2c871be116553079d04ba2fdc1ee9c7abb",
+      ".github/workflows/stem03-bilateral.yml": "7b9bd26e8150530b0ed2a497d7723a6e754f9970"
+    },
+    "queue": {
+      "records": 1042,
+      "delta": 0
+    },
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "mechanisms": {
+      "AA-03": "Candidato local. Cierre transversal pendiente de E1 de main. Sin cambios en 01/02."
+    },
+    "decision": "7.11 KEEP_DISTINCT_OBLIGATIONS. Sin ahorro atribuido.",
+    "tests": [
+      ".github/scripts/test_stem_audit.py",
+      "tests/stem-adm-mechanisms.test.js"
+    ],
+    "sync": "Pendiente de proyección automática"
   }
 }

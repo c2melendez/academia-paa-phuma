@@ -459,3 +459,23 @@ test('STEM-05 7.11: reviewed dossiers bind assessed criteria only and reject alt
  assert.deepEqual(swapped,[]);
  assert.throws(()=>reviewedDossierSources(index.entries,{...dossiers,criteria_revision:'7.10'}));
 });
+
+import {planStem03Overlap} from '../qa/certification/criterion-impact.mjs';
+test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
+ const run=(rows,read)=>planStem03Overlap('a'.repeat(40),rows,read);
+ const item={id:'one',content_hash:'b'.repeat(64)};
+ const receipt=run([item,{...item,id:'two'}]);
+ assert.equal(receipt.decision,'KEEP_DISTINCT_OBLIGATIONS');
+ assert.equal(receipt.repeated_content_groups,1);
+ assert.equal(new Set(receipt.jobs.map(j=>j.obligation)).size,2);
+ assert.equal(receipt.reuse_authorized,false);
+ assert.equal(receipt.new_pass,0);
+ assert.throws(()=>run([item,item]),/identity/);
+ assert.throws(()=>run([{...item,content_hash:'stale'}]),/identity/);
+ assert.notEqual(run([item]).inventory_sha256,run([{...item,id:'other'}]).inventory_sha256);
+ for(const path of [".github/workflows/deploy.yml", ".github/workflows/stem-audit.yml", "qa/certification/preventive-originality.mjs", ".github/workflows/stem03-bilateral.yml"]){
+  const changed=run([item],p=>p===path?'changed':readFileSync(p));
+  assert.equal(changed.decision,'REVIEW');
+  assert.deepEqual(changed.changed,[path]);
+ }
+});

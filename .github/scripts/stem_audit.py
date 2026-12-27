@@ -537,6 +537,36 @@ def format_stem02_observation(obs):
     return lines
 
 
+
+STEM03_PAIR = [('deploy', 'push', 'validate', 'Measure PHUMA pair baseline without granting semantic PASS'), ('stem-audit', 'push', 'stem05', 'Run the existing PHUMA Pair index and 7.11 planner')]
+
+
+def stem03_overlap(runs, checkout, fetch=collection):
+    """Bounded, read-only contrast of two actual steps on the audited SHA."""
+    if not re.fullmatch("[a-f0-9]{40}", checkout or ""):
+        return "REVIEW · checkout"
+    evidence = []
+    for workflow, event, job, title in STEM03_PAIR:
+        candidates = [r for r in runs if r.get("head_sha") == checkout
+                      and r.get("head_branch") == "main" and r.get("event") == event
+                      and r.get("path") == f".github/workflows/{workflow}.yml"
+                      and r.get("run_attempt") == 1 and r.get("id")]
+        if not candidates:
+            return "REVIEW · sin pareja completa en ventana"
+        run = max(candidates, key=lambda r: r["id"])["id"]
+        jobs = fetch(f"repos/{REPO}/actions/runs/{run}/attempts/1/jobs",
+                     "jobs", count_key="total_count")
+        matches = [(j, step) for j in jobs if j.get("name") == job
+                   and j.get("head_sha") == checkout and j.get("run_id") == run
+                   and j.get("run_attempt") == 1 for step in j.get("steps", [])
+                   if step.get("name") == title]
+        if len(matches) != 1 or matches[0][1].get("conclusion") != "success":
+            return f"REVIEW · {run}/{job}"
+        j, step = matches[0]
+        evidence.append(f"{workflow} {run}/{j['id']} paso {step['number']} success")
+    return f"{checkout} · node scripts/phuma-pair-baseline.mjs · " + " / ".join(evidence) + " · KEEP_DISTINCT_OBLIGATIONS · sin REUSE"
+
+
 def assess_stem03_observation(obs):
     """Diagnostic STEM-03 contrast. Never grants product acceptance or reuse."""
     findings = []
@@ -581,16 +611,27 @@ def observe_paa_stem03(root):
     baseline = (root / "scripts/phuma-pair-baseline.mjs").read_text(encoding="utf-8")
     tests = (root / "tests/stem-adm-mechanisms.test.js").read_text(encoding="utf-8")
     planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
-    overlap = [p for p in (list((root / "scripts").glob("*overlap*")) + list((root / "qa/certification").glob("*overlap*")))
-               if p.is_file()]
+    # Check the reviewed dependencies, not filenames or comments.
+    import hashlib
+    source = root / "scripts/phuma-pair-baseline.mjs"
+    bound = source.is_file() and "stem03=planStem03Overlap(" in source.read_text()
+    expected = {
+        ".github/workflows/deploy.yml": "60e08d9585de5cc134b3d97b9c8ad9ac884e72828bd4d23e02b461c826fda09a",
+        ".github/workflows/stem-audit.yml": "16f89d998b47d7f1cfa12bfd4655a50db1115c74e2a7506982b0058f83d412a3",
+        "qa/certification/preventive-originality.mjs": "65c3ee2c444cd6ca21d62422360fa1ba4d93849396ebdbeed7013f72b3560a9c",
+        ".github/workflows/stem03-bilateral.yml": "ff8ae4ff7db49ce9845e25875beb357f1d211a6b9b2afd821e324ef0bdb9e4dd"
+    }
+    observed = all((root / p).is_file() and
+                   hashlib.sha256((root / p).read_bytes()).hexdigest() == digest and
+                   f'"{p}": "{digest}"' in planner for p, digest in expected.items())
     return assess_stem03_observation({
         "identity_index_present": ("export function stimulusIdentityIndex" in preventive
                                     and "export function classifyIdentityPair" in preventive),
         "identity_consumer": "stimulusIdentityIndex" in baseline and "stimulus_index_summary" in baseline,
         "identity_test": all(token in tests for token in (
             "STEM-03 PAA", "BLOCK_EXACT_DUPLICATE", "BLOCK_OPTION_PERMUTATION", "ALLOW_PARAMETRIC_CONSOLIDATION_G")),
-        "planner_binds_stem03": bool(re.search(r"STEM-03|stimulus.?ident|stimulus_index|identity_screen|overlap", planner, re.I)),
-        "overlap_observer": bool(overlap),
+        "planner_binds_stem03": bound and "export function planStem03Overlap(" in planner,
+        "overlap_observer": observed and bound,
     })
 
 
@@ -1748,7 +1789,13 @@ def main():
     comments = comments_in_window(start, end)
     receipt_lines = audit_stem_receipts()
     stem02_lines = format_stem02_observation(observe_paa_stem02(Path(".")))
-    stem03_lines = format_stem03_observation(observe_paa_stem03(Path(".")))
+    observation03 = observe_paa_stem03(Path("."))
+    stem03_lines = format_stem03_observation(observation03)
+    if not observation03["findings"]:
+        try:
+            stem03_lines.append(stem03_overlap(runs_raw, os.getenv("GITHUB_SHA")))
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            stem03_lines.append("REVIEW · " + type(error).__name__)
     stem04_lines = format_stem04_observation(observe_paa_stem04(Path(".")))
     stem05_lines = format_stem05_observation(observe_paa_stem05(Path(".")))
     stem06_lines = format_stem06_observation(observe_paa_stem06(Path(".")))

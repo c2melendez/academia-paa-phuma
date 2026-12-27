@@ -984,5 +984,32 @@ class Stem01ConsumerTests(unittest.TestCase):
         self.sources.pop()
         self.assertTrue(self.check())
 
+
+class Stem03WorkflowTests(unittest.TestCase):
+    def test_paired_steps_fail_closed(self):
+        sha = "a" * 40
+        runs, jobs = [], {}
+        for n, (workflow, event, job, title) in enumerate(audit.STEM03_PAIR, 1):
+            runs.append(dict(id=n, event=event, path=f".github/workflows/{workflow}.yml",
+                             head_sha=sha, head_branch="main", run_attempt=1))
+            jobs[n] = dict(id=n, run_id=n, name=job, run_attempt=1, head_sha=sha,
+                           steps=[dict(name=title, number=4, conclusion="success")])
+
+        def fetch(path, *args, **kwargs):
+            return [jobs[int(path.split("/")[-4])]]
+
+        def observe():
+            return audit.stem03_overlap(runs, sha, fetch)
+
+        self.assertIn("KEEP_DISTINCT_OBLIGATIONS", observe())
+        for row, field, value in [(runs[0], "head_sha", "b"*40), (jobs[2], "run_attempt", 2),
+                                  (jobs[1]["steps"][0], "conclusion", "skipped"),
+                                  (jobs[2], "steps", jobs[2]["steps"]*2)]:
+            old = row[field]
+            row[field] = value
+            self.assertIn("REVIEW", observe())
+            row[field] = old
+
+
 if __name__ == "__main__":
     unittest.main()

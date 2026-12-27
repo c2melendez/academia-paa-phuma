@@ -102,3 +102,14 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Productor STEM-03](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431053/job/160933457512) · [ZIP 17950269697](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431053/artifacts/17950269697) · SHA-256 `70520d0196e2a63018580372db0eee3ceaffdb61af131d53447a805f4d16a9e9`
 
 **Próxima acción** AA-03 · 38b12cdc · H-03-03 y R-03-05 · #387 integrado y verificado en Operaciones (450 Play, 30 PAA). R54 y R128 conservados. Dos productores coinciden en 1042 preguntas y 270 juegos. H-03-01 abierto, falta observador local entre workflows. Mantener ambos controles.
+
+### AA-03 · 27-dic-2026 · ADM · main `aafe9acaf4eb587440c03b5df5554f027cc3efe7`
+
+[Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_03_aafe9aca · STEM/ADM v2.2, Academia_Play d4609206. [Cola E1 de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878965/artifacts/17983040492) · 1042 ID. [Bilateral integrado](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878961/artifacts/17982319483).
+
+M0 52125878965/161181181089 y STEM-05 52125878996/161181181795 ejecutaron phuma-pair-baseline en aafe9aca. Los índices de estímulos de 17983040492, 17982138423 y 17982319483 coinciden en 1042 preguntas y 270 juegos. Difieren el manifiesto 7.11 y las entradas de publicación. Conservar ambos controles. La identidad bilateral cubre Operaciones (450 Play, 30 PAA). Siguen en revisión 172 pares, 608 y 3645 candidatos G y 77 señales estructurales históricas. Sin adjudicación automática.
+
+- H-03-01 y H-03-02 · R-03-02/03/04 · corrección candidata. La detección por nombre podía admitir un archivo vacío. El auditor coteja las fuentes y los pasos de dos jobs del mismo SHA e intento. El planificador registra ID y contenido, entorno, comando, entradas, efectos y obligación. Un resultado declarado no prueba ejecución. Una huella distinta exige REVIEW. H-03-03 y H-03-04 · R-03-01/05 resueltas en el alcance de #387 y la actualización de recibos.
+- Pruebas en .github/scripts/test_stem_audit.py, tests/stem-adm-mechanisms.test.js. Cambios de ID, dependencia, SHA, intento, paso duplicado y omitido. Decisión 7.11 KEEP_DISTINCT_OBLIGATIONS. SAC sin ventanas comparables para esta pareja. Δ 0 ID. R-03-06 vigente. Sin PASS, REUSE, ahorro ni publicación autorizada.
+
+**Próxima acción** AA-03 · Contrastar el recibo stem03 de la cola integrada, sus huellas y las dos pruebas con contract QA. Revalidar solo la pareja afectada si cambia una dependencia. Proyección programada pendiente.
