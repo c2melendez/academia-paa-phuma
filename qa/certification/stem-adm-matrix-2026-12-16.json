@@ -3513,11 +3513,11 @@
     "source_blobs": {
       ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
       ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
-      "scripts/wait-exact-ci.mjs": "9742d4cef7c0c7babb1fc69b4dfa2d066de5d804",
+      "scripts/wait-exact-ci.mjs": "3e74e78ed254f75b167b69f7a2eb3e4f9fe44f77",
       "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
       "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
-      "scripts/qa-module.mjs": "e2a2fc4e0274c7c4f8e40a37516f67e9deee1563",
-      "tests/wait-exact-ci.test.js": "f09bf214e1fb4769e7b709d80c747492297d17c8",
+      "scripts/qa-module.mjs": "97dc6353922cb5ee1c4bfde6d10b68c7c89587fd",
+      "tests/wait-exact-ci.test.js": "ed360c28161aae7db1e2560212b08a96107a68ce",
       "tests/qa-module.test.js": "8380d387e68836a37b53cb705794395e21ba95a5",
       "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
       "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d"

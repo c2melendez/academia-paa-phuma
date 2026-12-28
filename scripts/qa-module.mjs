@@ -61,7 +61,18 @@ export function syntaxFingerprint(cwd=process.cwd()){
 export function testRuntime(){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
  if(!process.env.ImageOS||!process.env.ImageVersion||process.env.NODE_OPTIONS||
-    process.env.NODE_PATH||git('status','--porcelain','--untracked-files=normal'))return null;
+    process.env.NODE_PATH)return null;
+ // validate alone checks out the pinned sibling for the additional STEM-14
+ // assertion. Never exclude tracked edits or arbitrary untracked paths.
+ const status=git('status','--porcelain','--untracked-files=normal');
+ if(process.env.ADM_PLAY_ROOT){
+  if(process.env.GITHUB_JOB!=='validate'||process.env.ADM_PLAY_ROOT!=='play-current'||
+     process.env.ADM_PLAY_PROFILE_REPORT!=='reports/adm-cell-current-route.json'||
+     status!=='?? play-current/'||lstatSync('play-current').isSymbolicLink()||
+     git('-C','play-current','rev-parse','HEAD')!=='3d99d26d642ede0f92fe1755ab1b37275b4b088d'||
+     git('-C','play-current','status','--porcelain','--', '.',':!scripts/adm-cell-current-route.mjs')||
+     !readFileSync('scripts/adm-cell-current-route.mjs').equals(readFileSync('play-current/scripts/adm-cell-current-route.mjs')))return null;
+ }else if(status||process.env.ADM_PLAY_PROFILE_REPORT)return null;
  return {checkout:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),
   platform:process.platform,arch:process.arch,image:process.env.ImageOS,version:process.env.ImageVersion,
   node:process.version,npm:execFileSync('npm',['--version'],{encoding:'utf8'}).trim()};
@@ -72,7 +83,7 @@ export function testObservation(runtime,stdout,env=process.env){
  const text=String(stdout),rows=[...text.matchAll(/^ok (\d+) - (.+)$/gm)];
  const count=key=>{const hits=text.split('\n').filter(s=>s.startsWith('# '+key+' '));
   return hits.length===1?Number(hits[0].split(' ')[2]):NaN;};
- if(!rows.length||count('tests')!==rows.length||count('pass')+count('skipped')!==rows.length||
+ if(/^not ok /m.test(text)||!rows.length||count('tests')!==rows.length||count('pass')+count('skipped')!==rows.length||
     ['fail','todo','cancelled'].some(k=>count(k)!==0)||rows.some((r,i)=>Number(r[1])!==i+1))return null;
  const tests=rows.map(r=>r[2]);
  const omitted=tests.filter(s=>s.endsWith(' # SKIP')).map(s=>s.slice(0,-7)).sort();
