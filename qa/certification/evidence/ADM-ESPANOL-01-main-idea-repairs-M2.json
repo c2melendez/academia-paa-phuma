@@ -354,6 +354,104 @@
     }
    ],
    "decision": "Cuatro sucesores en proyección aislada. Observación H del log, sin artefacto independiente. Conservar los cuatro modelos sin cambios y sus recibos. Revisar A–H sobre cada nueva huella antes de admitir."
+  },
+  "balanced_observation": {
+   "authority": "ISOLATED_CANDIDATE_BROWSER_NO_PASS_NO_ACTIVATION",
+   "run_id": null,
+   "records": [
+    {
+     "id": "reading-original-intermedio-5-0",
+     "content_hash": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    },
+    {
+     "id": "espanol-basico-3",
+     "content_hash": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+     "study_paths": 4,
+     "exam_review_paths": 4,
+     "checks": [
+      "keyboard_enter_space",
+      "visible_text_feedback",
+      "focus_after_study",
+      "disabled_after_study",
+      "exam_no_key_display",
+      "aria_pressed_choice",
+      "review_text_status",
+      "per_option_feedback"
+     ],
+     "semantic_status": "REVIEW",
+     "H_status": "BROWSER_SUBCHECK_EXECUTED"
+    }
+   ],
+   "summary": {
+    "ids": 2,
+    "study_paths": 8,
+    "exam_review_paths": 8,
+    "new_pass": 0
+   },
+   "limits": "Chromium keyboard and DOM checks on the isolated projection; not screen-reader, contrast, full H, teacher or empirical certification.",
+   "scope": "2 repaired Idea principal identities in isolated temporary projection; active production bank unchanged",
+   "command": "ADM_PLAYWRIGHT_ROOT=<root> node scripts/audit-main-idea-repairs-browser.mjs --balanced",
+   "exit_code": 0,
+   "playwright_version": "1.56.1",
+   "runner_source_sha256": "0d6413a13eddfa5098ce6143169b8e9d1d238218f45b28125bfa5419bb4fee6b",
+   "runner_sha256": "830245a21b72d048f6229d4b0bdc82452e6c46cd26327cb573530f9849650e32",
+   "projection_sha256": "83270ff945126ce46c1c4af0d834cb3781f9f46af90dcce9db49a0cfe08bf858",
+   "candidates": [
+    {
+     "id": "espanol-basico-3",
+     "objective": "IP-01",
+     "prior": "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+     "private_hash": "1931cb613090e75556815da5452675b0fa80db9b7a5b8f061e57c4ceda4dcd0a",
+     "candidate_digest": "e4e10c5b253276e99a325d9577958cfa757af129fdb1cfd75cbb77a745237f15",
+     "browser_content_hash": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": false,
+      "shortest": false
+     }
+    },
+    {
+     "id": "reading-original-intermedio-5-0",
+     "objective": "IP-02",
+     "prior": "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+     "private_hash": "6fe4a71f1e858e9ce4343a06a3f34698df861403d68b363c7ad26de53a066d83",
+     "candidate_digest": "4e35497c429f0a1571b0a74cda349e588749de14f320e77c1aeba6f3bf9417d4",
+     "browser_content_hash": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+     "before": {
+      "longest": true,
+      "shortest": false
+     },
+     "after": {
+      "longest": false,
+      "shortest": false
+     }
+    }
+   ],
+   "observed_base": "aedca81639021627ed9ff554f5be83f520e92ca1",
+   "source_blobs": {
+    "scripts/audit-main-idea-repairs-browser.mjs": "1b06b82ba0cc9a126620eb109f973e3c2754c36b",
+    "qa/certification/main-idea-repairs.mjs": "68f8aa255b97e3fcf82ee31e01f3153846b9bb53",
+    "tests/adm-main-idea-repairs.test.js": "81dcba3d68342694bd3a7a4b5a5ceefe00647d9c"
+   },
+   "chromium": "141.0.7390.0",
+   "decision": "REVIEW. espanol-basico-3, IP-01, mantiene la dirección descanso → atención y contrapone la inversión causal. reading-original-intermedio-5-0, IP-02, exige integrar comparación documental e incertidumbre. Descartar testimonios omite la investigación. En cada caso cambia solo una opción falsa y se mantiene la explicación causal. No heredar el dictamen anterior."
   }
  },
  "family_review": {

@@ -227,3 +227,42 @@ test('Idea principal · separar las cuatro revisiones de contraste de las cuatro
  }
  assert.throws(()=>check({...observation,checkout:dossier.h_evidence.ci_observation.checkout}),/contrast receipt/);
 });
+
+test('Idea principal · corregir solo los dos descartes determinantes y conservar seis huellas',()=>{
+ const before=projectMainIdeas(),after=projectMainIdeas(BANK,{balanced:true});
+ const h=dossier.h_evidence.balanced_observation;
+ assert.equal(h.authority,'ISOLATED_CANDIDATE_BROWSER_NO_PASS_NO_ACTIVATION');
+ assert.deepEqual(h.summary,{ids:2,study_paths:8,exam_review_paths:8,new_pass:0});
+ assert.equal(h.records.length,2);
+ assert.throws(()=>projectMainIdeas(BANK,{contrast:true,balanced:true}),/mixed projection/);
+ for(const [i,r] of after.entries()){
+  const q=r.candidate,old=before[i];
+  assert.equal(q.id,old.id);
+  const hits=witnesses.filter(([anchor])=>(q.passage||q.prompt).includes(anchor));
+  assert.equal(hits.length,1);
+  assert.deepEqual(q.options.filter(s=>hits[0][1].test(s)),[q.options[q.correct]]);
+  const remaining=new Set([0,1,2,3]);
+  for(const measure of [s=>s.length,s=>s.trim().split(/\s+/u).length]){
+   const sizes=q.options.map(measure);
+   for(const extreme of [Math.min(...sizes),Math.max(...sizes)])
+    if(sizes.filter(n=>n===extreme).length===1)remaining.delete(sizes.indexOf(extreme));
+  }
+  assert.ok(remaining.size>=2&&remaining.has(q.correct),q.id);
+  if(!['espanol-basico-3','reading-original-intermedio-5-0'].includes(q.id)){
+   assert.deepEqual(r,old);continue;
+  }
+  assert.equal(r.previous_candidate_digest,old.candidate_digest);
+  assert.equal(stimulusKey(q),stimulusKey(old.candidate));
+  assert.equal(q.options.filter((text,j)=>text!==old.candidate.options[j]).length,1);
+  assert.equal(q.options[q.correct],old.candidate.options[old.candidate.correct]);
+  const observed=h.records.find(x=>x.id===q.id);
+  assert.equal(observed.content_hash,createHash('sha256').update(JSON.stringify(q)).digest('hex'));
+  assert.equal(observed.semantic_status,'REVIEW');
+  assert.equal(observed.study_paths,4);
+  assert.equal(observed.exam_review_paths,4);
+  assert.equal(observed.H_status,'BROWSER_SUBCHECK_EXECUTED');
+  assert.equal(h.candidates.find(x=>x.id===q.id).candidate_digest,digest(q));
+  assert.throws(()=>verifyMainIdea(old.candidate,{balanced:true}),/distractor drift/);
+  assert.throws(()=>verifyMainIdea({...q,correct:(q.correct+1)%4},{balanced:true}));
+ }
+});
