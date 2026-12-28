@@ -121,8 +121,11 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // The IP delta adds 177 identity checks and counts 27 more reserved IDs.
  // Require both the exact delta and its byte-identical historical parent.
  const observedAudit=read(r3Audit);
- const currentAudit=gitBlob(observedAudit)==='7c868f5053bc1a0bbc840effdda9cc04f8931431'
-  ? Buffer.from(observedAudit.toString().replace(/    # The public review bundle[\s\S]*?(?=    assert observed\['paths'\])/,
+ const currentAudit=gitBlob(observedAudit)==='ea7da09cf96ca56d094d9e46b5b96612a252fefb'
+  ? Buffer.from(observedAudit.toString()
+     .replace("scope in ('Fracciones', 'Porcentajes', 'Idea principal')","scope in ('Fracciones', 'Porcentajes')")
+     .replace("q.role==='estudio' && q.subtopic!=='Idea principal' ?","q.role==='estudio' ?")
+     .replace(/    # The public review bundle[\s\S]*?(?=    assert observed\['paths'\])/,
      "    cohort = 450 + sum(r.get('simulacro',0)*3 for r in quotas.values())\n"))
   : observedAudit;
  const updatedAudit=gitBlob(currentAudit)==='cf9100193d9df7ada4f2d1cfe79aea3f640a340a'

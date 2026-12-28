@@ -57,4 +57,19 @@ export function nextStudy({area,topic,subtopic,level,history=[]}){
  const prior=JSON.parse(read('idea-principal-huellas.json')).filter(x=>EXCLUSIVE_BANK.some(q=>q.id===x.id));
  assert.equal(prior.length,27);
  writeFileSync(file('idea-principal-huellas.json'),JSON.stringify([...rows,...prior])+'\n');
+ const bundle=JSON.parse(read('revision-docente-publica.json'));
+ const {validateTeacherBundle}=await load('src/revision-docente.js');
+ const updated=withTeacherIdeas(validateTeacherBundle(bundle),[...clean,...EXCLUSIVE_BANK.filter(q=>q.subtopic==='Idea principal')]);
+ validateTeacherBundle(updated);
+ writeFileSync(file('revision-docente-publica.json'),JSON.stringify(updated)+'\n');
+}
+
+export function withTeacherIdeas(bundle,items){
+ const rows=items.map(q=>{
+  const {id,subtopic,bankRole:role,level,objective,options,correct,explanation,optionExplanations}=q;
+  assert.equal(subtopic,'Idea principal');
+  const prompt=[q.passageTitle,q.passage,q.prompt].filter(Boolean).join(' ');
+  return {id,hash:digest(q),subtopic,role,level,objective,prompt,options,correct,explanation,optionExplanations,review_status:'REVIEW_DOCENTE'};
+ });
+ return {...bundle,releases:[...bundle.releases,{subtopic:'Idea principal',per_level:9}],rows:[...bundle.rows,...rows]};
 }
