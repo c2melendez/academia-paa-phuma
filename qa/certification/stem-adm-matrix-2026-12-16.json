@@ -3943,9 +3943,9 @@
         "added": 0,
         "revoked": 0,
         "net": 0,
-        "coverage": 0.0,
+        "coverage": 0,
         "wall_hours": 1.3600845263888888,
-        "rate_wall": 0.0,
+        "rate_wall": 0,
         "rate_active": null,
         "baseline": null,
         "rate_basis": "rate_wall",
@@ -4031,6 +4031,210 @@
       "active_hours": null,
       "savings_seconds": null,
       "new_pass": 0
+    },
+    "ip01_ip02_67a9b10d": {
+      "observation": "28-dic-2026 · AA-15 · Idea principal Estudio IP-01 e IP-02 · ADM y STEM v2.2 8dbfbbaf. PAA main 67a9b10d6ebcd425763e6c8b4d2be4ef703acba6, CI 52322656060 M0 18061446932. 7.11 REVIEW_FULL_NATIVE_SCOPE, SAC MEASURE_AND_CONTINUE. Conciliación de seis modelos M2 y dos sustituciones de distractor por ID, hash de contenido y navegador. C y E reexaminados. Ocho conservan H parcial en proyección aislada. Verificar ampliación, navegación y reanudación en el componente de Estudio con estos modelos. Sin alta ni exportación. C09 abierto. Proyección transversal pendiente.",
+      "coordinator": 18067755711,
+      "play": "f446776503cd6a568f83e8872ac0d7d79c9dcb44",
+      "plan_sha256": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+      "contract": "ESPANOL-01 R2 UNI. IP-A1 / IP-T1 e IP-A2 / IP-T2. La selección de 36 en Play solo cubre IP-03.",
+      "receipt": "qa/certification/evidence/ADM-ESPANOL-01-main-idea-repairs-M2.json",
+      "verification": "node --test tests/adm-main-idea-repairs.test.js · currentContinuityCursor y assertContinuitySnapshot sobre 64 dependencias. Stock fuente 25/23/21 REVIEW. No sumar las proyecciones.",
+      "records": [
+        {
+          "id": "espanol-basico-0",
+          "objective": "IP-01",
+          "level": "basico",
+          "prior": "64476a511438dfefecf304fd84cfb0b3bbf4c8045eb9708363e01f219ed55073",
+          "predecessor": "27f3e197c5c387db4496cd0f75b1aea5923da5c53d3347121a3d4b6b8dfe1394",
+          "content_sha256": "27f3e197c5c387db4496cd0f75b1aea5923da5c53d3347121a3d4b6b8dfe1394",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+          "transfer": "IP-T1",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "espanol-basico-1",
+          "objective": "IP-01",
+          "level": "basico",
+          "prior": "b2f63b40eb1980603162f9a73da38c75a046165a9e8ed00050e4ff5786339450",
+          "predecessor": "3cd086356f1b3c1b4c109e775885b161123e4a70caba81e3b44ca451e3db9bf0",
+          "content_sha256": "3cd086356f1b3c1b4c109e775885b161123e4a70caba81e3b44ca451e3db9bf0",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+          "transfer": "IP-T1",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "espanol-basico-2",
+          "objective": "IP-01",
+          "level": "basico",
+          "prior": "1903bbb15601f295ea4133da9e81daede2e6957abcfba005bd1240070c787445",
+          "predecessor": "87d81a09400c07b5a624a87d68e8bf4b541669fcfccf3638ccdcb017a103efa1",
+          "content_sha256": "87d81a09400c07b5a624a87d68e8bf4b541669fcfccf3638ccdcb017a103efa1",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+          "transfer": "IP-T1",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "espanol-basico-3",
+          "objective": "IP-01",
+          "level": "basico",
+          "prior": "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+          "predecessor": "6c2c76923b4a5e0a6efd23f8067d68e33cac2a83e62b7f2461337304691d64ee",
+          "content_sha256": "e4e10c5b253276e99a325d9577958cfa757af129fdb1cfd75cbb77a745237f15",
+          "source": "balanced_observation",
+          "revision_ce": {
+            "C": {
+              "status": "ASSESSED_SUFFICIENT",
+              "score": 3,
+              "reason": "La alternativa convierte la atención en causa del descanso. El enunciado establece la dirección inversa.",
+              "evidence": [
+                "e4e10c5b253276e99a325d9577958cfa757af129fdb1cfd75cbb77a745237f15",
+                "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d"
+              ]
+            },
+            "E": {
+              "status": "ASSESSED_SUFFICIENT",
+              "score": 3,
+              "reason": "La opción invierte la relación que examinó la investigación. La alternativa convierte la atención en causa del descanso. El enunciado establece la dirección inversa.",
+              "evidence": [
+                "e4e10c5b253276e99a325d9577958cfa757af129fdb1cfd75cbb77a745237f15",
+                "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d"
+              ]
+            }
+          },
+          "browser_sha256": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+          "transfer": "IP-T1",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "reading-original-basico-0-0",
+          "objective": "IP-02",
+          "level": "basico",
+          "prior": "659a41a5a6003321819d89ce60d4c4afeffef6ca3d07b85320c0aff472d3a437",
+          "predecessor": "e7fcc4f994bdd40b6cb9f159a5b9d8dad284433cd18261164e80aae1d32cafee",
+          "content_sha256": "e7fcc4f994bdd40b6cb9f159a5b9d8dad284433cd18261164e80aae1d32cafee",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+          "transfer": "IP-T2",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "reading-original-basico-1-0",
+          "objective": "IP-02",
+          "level": "basico",
+          "prior": "c0ff699e56738ec8dc4734615bf4fcb028b3bca15f90fcb6acd8873760d00cf3",
+          "predecessor": "d1d0870a39745c297d9f3a4b1f1f24817b1df04b22e287dedd7544c681f7dd9f",
+          "content_sha256": "d1d0870a39745c297d9f3a4b1f1f24817b1df04b22e287dedd7544c681f7dd9f",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+          "transfer": "IP-T2",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "reading-original-basico-2-0",
+          "objective": "IP-02",
+          "level": "basico",
+          "prior": "70bfe435c61da5e99941e390439453a17e209e8e7389df3d019914a11f6c1b6f",
+          "predecessor": "aa16f719618413007c2ad1211e6cb637f52f3ef70d78ba6c2e1a6bf6a651f0ed",
+          "content_sha256": "aa16f719618413007c2ad1211e6cb637f52f3ef70d78ba6c2e1a6bf6a651f0ed",
+          "source": "ci_observation",
+          "revision_ce": null,
+          "browser_sha256": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+          "transfer": "IP-T2",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        },
+        {
+          "id": "reading-original-intermedio-5-0",
+          "objective": "IP-02",
+          "level": "intermedio",
+          "prior": "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+          "predecessor": "0897a1a8b6f2eed4b6222ddeb6ef8aeef8882f72bb1a60d9505412e3c39e742f",
+          "content_sha256": "4e35497c429f0a1571b0a74cda349e588749de14f320e77c1aeba6f3bf9417d4",
+          "source": "balanced_observation",
+          "revision_ce": {
+            "C": {
+              "status": "ASSESSED_SUFFICIENT",
+              "score": 3,
+              "reason": "Descartar los testimonios elimina la discrepancia que origina la verificación documental del museo.",
+              "evidence": [
+                "4e35497c429f0a1571b0a74cda349e588749de14f320e77c1aeba6f3bf9417d4",
+                "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286"
+              ]
+            },
+            "E": {
+              "status": "ASSESSED_SUFFICIENT",
+              "score": 3,
+              "reason": "La discrepancia motivó la consulta de otras fuentes antes de descartar testimonios. Descartar los testimonios elimina la discrepancia que origina la verificación documental del museo.",
+              "evidence": [
+                "4e35497c429f0a1571b0a74cda349e588749de14f320e77c1aeba6f3bf9417d4",
+                "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286"
+              ]
+            }
+          },
+          "browser_sha256": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+          "transfer": "IP-T2",
+          "pending": [
+            "H"
+          ],
+          "insufficient": [],
+          "decision": "COMPLETE_CRITERIA",
+          "semantic_status": "REVIEW",
+          "new_pass": 0
+        }
+      ],
+      "new_pass": 0,
+      "active_hours": null,
+      "savings_seconds": null
     }
   }
 }
