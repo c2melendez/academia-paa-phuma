@@ -137,3 +137,33 @@ export function cellPaceAction(cell,proof,pages,receipt,recent){
    published_cohort_action:recent.diagnosis.decision,revoked:recent.diagnosis.revoked}:{})};
 
 }
+
+// STEM-15. A prior pace diagnosis is a baseline, never a second observation
+// of the current checkout. Match the complete cohort before selecting work.
+function paceDigest(value){return createHash('sha256').update(JSON.stringify(value)).digest('hex');}
+export function selectSacWork(projection,binding,checkout,writers,scope,ids){
+ const base={checkout,authority:'DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH',
+  new_pass:0,active_hours:null,savings_seconds:null,measurement:'MEASURE_AND_CONTINUE'};
+ const hold={...base,action:'RECOVER_EVIDENCE',ids:[]};
+ if(!projection||paceDigest(projection)!=='61d2a668977fc23d8e2c285797d61e782319188385f2a9672ce4091c1a78060a'||
+    projection.binding!==binding||!/^[a-f0-9]{40}$/.test(checkout)||!Array.isArray(ids)||
+    ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length||
+    !ids.length||!scope||!writers||typeof writers!=='object'||Array.isArray(writers))return hold;
+ const {advice,window}=projection;
+ const observed={...base,source_run:projection.run,through:window.after_sha,signals:advice.signals,
+  cohort:window.cohort_sha256,decision:window.decision,advice:advice.action,scope};
+ const occupied=[scope,...ids.map(id=>'id:'+id)].some(key=>Object.hasOwn(writers,key));
+ if(occupied)return {...observed,action:'WAIT',recovery:'RECOVER_EXISTING',ids:[]};
+ if(advice.action==='INVESTIGATE'&&window.decision==='DIAGNOSE'&&ids.length===window.denominator)
+  return {...observed,action:'INVESTIGATE',ids};
+ if(advice.action==='CONTINUE'&&window.decision==='COMPLETE_COHORT')
+  return {...observed,action:'MEASURE_AND_CONTINUE',ids};
+ return hold;
+}
+
+export function paceSelection(projection,entries,attempt,checkout){
+ const rows=entries.filter(r=>r.area==='matematicas'&&r.topic==='Aritmética'&&r.subtopic==='Operaciones');
+ const binding=paceDigest(rows.map(r=>[r.id,r.content_hash,r.semantic_status]).sort());
+ return selectSacWork(projection,binding,checkout,attempt?.checkout===checkout?attempt.writers:null,
+  'MAT-ARIT-01',rows.map(r=>r.id).sort());
+}
