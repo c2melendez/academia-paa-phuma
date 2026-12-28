@@ -129,6 +129,13 @@ test('STEM-15: compare three positive windows, never count CI or duplicate time'
  assert.equal(select().active_hours,null);
  assert.equal(select(p,{'id:test-3':'owner'}).action,'WAIT');
  assert.deepEqual(select(p,{'MAT-ARIT-01':'owner'}).ids,[]);
+ const lane=subtopic=>buildBatches([{scope:JSON.stringify(['matematicas','Aritmética',subtopic,'avanzado']),
+  id:ids[0],hash:'a'.repeat(64),criteria:['G'],stage:'COMPLETE_CRITERIA'}]).adm_operational.writer_lanes[0].writer_scope;
+ const held=select(p,{[lane('Operaciones')]:'owner'});
+ assert.equal(held.action,'WAIT');
+ assert.equal(held.recovery,'RECOVER_EXISTING');
+ assert.deepEqual(held.ids,[]);
+ assert.equal(select(p,{[lane('Fracciones')]:'other'}).action,'INVESTIGATE');
  assert.equal(select(p,{},[...ids,ids[0]]).action,'RECOVER_EVIDENCE');
  assert.equal(select(p,{},ids,'0'.repeat(64)).action,'RECOVER_EVIDENCE');
  for(const change of [{repository:'other'},{cohort_sha256:'0'.repeat(64)},{end:p.window.start},{rate_active:0}]){

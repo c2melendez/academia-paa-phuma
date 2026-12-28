@@ -152,7 +152,10 @@ export function selectSacWork(projection,binding,checkout,writers,scope,ids){
  const {advice,window}=projection;
  const observed={...base,source_run:projection.run,through:window.after_sha,signals:advice.signals,
   cohort:window.cohort_sha256,decision:window.decision,advice:advice.action,scope};
- const occupied=[scope,...ids.map(id=>'id:'+id)].some(key=>Object.hasOwn(writers,key));
+ // The native writer owns every level of the curricular lane.
+ const resources=[scope,...ids.map(id=>'id:'+id)];
+ if(scope==='MAT-ARIT-01')resources.push(JSON.stringify(['matematicas','Aritmética','Operaciones']));
+ const occupied=resources.some(key=>Object.hasOwn(writers,key));
  if(occupied)return {...observed,action:'WAIT',recovery:'RECOVER_EXISTING',ids:[]};
  if(advice.action==='INVESTIGATE'&&window.decision==='DIAGNOSE'&&ids.length===window.denominator)
   return {...observed,action:'INVESTIGATE',ids};

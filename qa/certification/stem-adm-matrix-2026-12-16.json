@@ -3886,9 +3886,9 @@
     "observed_sha": "ecb0b487658cda4a31d57408be214f7c40f1c500",
     "authority": "STEM v2.2 / ADM v2.2",
     "source_blobs": {
-      "qa/certification/macro-coverage.mjs": "864fa5d8cbcd796dc9fa84b373d7c31c141687a8",
+      "qa/certification/macro-coverage.mjs": "84e9a5be93b63dc0aaf0204e02daafa2f2e1a42f",
       "scripts/phuma-pair-baseline.mjs": "b8fb96fe8fecfde1bc435b0a13d899d2f7326083",
-      "tests/phuma-pair-certification.test.js": "3d64a0f8b6abc963f03d95ab2cc35e1ea1490f94",
+      "tests/phuma-pair-certification.test.js": "eec7fc127fdfa3932f3487c421b92ed03f97c95d",
       ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
       "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2"
     },
@@ -3960,6 +3960,36 @@
       "binding": "52f3a77c9becb144c318a23b206dbbba3d7c2791943c83f25d39fe6d1b3c30a9"
     },
     "continuity": "SAC · WAIT ante escritor equivalente · verificar E1 del sucesor en el registro ADM",
+    "new_pass": 0
+  },
+  "stem15_sac_20261228": {
+    "date": "2026-12-28",
+    "consumer": "AA-15",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "observed_sha": "478c6d8690cd8c165bb4a33d0f62f95698821f51",
+    "authority": "ADM v2.2 / STEM v2.2 §12–13",
+    "run": 52284051015,
+    "job": 161691044283,
+    "artifact": 18044509473,
+    "sha256": "c20a12a9f3b9770c83ca6778d60da746b9191d7feafb9ae342eec6efdc38c7d3",
+    "source_blobs": {
+      "qa/certification/macro-coverage.mjs": "864fa5d8cbcd796dc9fa84b373d7c31c141687a8",
+      "scripts/phuma-pair-baseline.mjs": "b8fb96fe8fecfde1bc435b0a13d899d2f7326083",
+      "tests/phuma-pair-certification.test.js": "3d64a0f8b6abc963f03d95ab2cc35e1ea1490f94",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2"
+    },
+    "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+    "baseline": 52271956299,
+    "coordinator": 18046167182,
+    "observation": "H15-02 · DIAGNOSE por STALLED. El selector omitía writer_scope curricular. Simulación con claimWriter en el intento 1 sobre el lote 99 de Operaciones ocupado. INVESTIGATE 18 pasó a WAIT 0 y RECOVER_EXISTING. Fracciones conserva INVESTIGATE 18. Sin escritor real en la captura. H15-03 · matematicas-v2-avanzado-0, op-compensate, B verificado, 37 × (19 − 16) = 111. F sin demostración de estrategia y G sin contraste suficiente. En los 18 faltan G en 18, F en 6, C en 2 y E en 1. No sumar faltantes como ID.",
+    "verification": "tests/phuma-pair-certification.test.js · bloque STEM-15 con buildBatches y negativos por escritor e ID. Cursor reproducido, 80 visibles de 274 en primera ola, 90 escritores posibles, 1042 REVIEW y 0 admisibles en ese inventario.",
+    "pages": 52285320514,
+    "deploy": "skipped",
+    "continuity": "Recuperar titular si aparece. Contrastar G con los bancos hermanos y F con la exigencia observable. Mantener separado el cierre previo y revalidar selector en M0.",
+    "active_hours": null,
+    "savings_seconds": null,
     "new_pass": 0
   }
 }

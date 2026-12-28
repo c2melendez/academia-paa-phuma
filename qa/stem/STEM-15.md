@@ -1,5 +1,13 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM PAA
 
+### AA-15 · 28-dic-2026 · Seguimiento SAC de ADM v2.2 y STEM v2.2
+
+main `478c6d8690cd8c165bb4a33d0f62f95698821f51` · [E1 de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52284051015/artifacts/18044509473) · [job](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52284051015/job/161691044283) · [deploy omitido](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52285320514/job/161695946742). 7.11 REVIEW_FULL_NATIVE_SCOPE. Huellas y continuidad en [stem15_sac_20261228](../certification/stem-adm-matrix-2026-12-16.json).
+
+H15-02 · DIAGNOSE por STALLED. El selector omitía writer_scope curricular. Simulación con claimWriter en el intento 1 sobre el lote 99 de Operaciones ocupado. INVESTIGATE 18 pasó a WAIT 0 y RECOVER_EXISTING. Fracciones conserva INVESTIGATE 18. Sin escritor real en la captura. H15-03 · matematicas-v2-avanzado-0, op-compensate, B verificado, 37 × (19 − 16) = 111. F sin demostración de estrategia y G sin contraste suficiente. En los 18 faltan G en 18, F en 6, C en 2 y E en 1. No sumar faltantes como ID.
+
+tests/phuma-pair-certification.test.js · bloque STEM-15 con buildBatches y negativos por escritor e ID. Cursor reproducido, 80 visibles de 274 en primera ola, 90 escritores posibles, 1042 REVIEW y 0 admisibles en ese inventario. Corrección candidata hasta integración y verificación. Recuperar titular si aparece. Contrastar G con los bancos hermanos y F con la exigencia observable. Mantener separado el cierre previo y revalidar selector en M0. H15-01 sigue abierto. Tiempo activo, ritmo y ahorro UNKNOWN. Δ PASS 0. El [coordinador](https://github.com/c2melendez/Academia_Play/actions/runs/52286321472/artifacts/18046167182) requiere revisar los nuevos blobs. Sin transferencia de vigencia, dictamen docente ni aceptación empírica.
+
 ## AA-15 · 28-dic-2026 · ADM y STEM v2.2
 
 **H15-02 · 28-dic · Corrección del lector tras [#417](https://github.com/c2melendez/academia-paa-phuma/pull/417).** En main `230871dc` el auditor local emitía STEM15_NATIVE_TESTS_MISSING. Buscaba el estado en la prueba que verifica el indicador booleano. Ahora contrasta ambos archivos de tests por separado. El control de .github/scripts/test_stem_audit.py retira cada aserción y exige el hallazgo. La comprobación local recupera la observación y conserva SAC_WINDOW_REVIEW. Revalidar el ZIP de main con el coordinador. Sin cambios en el productor, los 18 ID ni 7.11.
