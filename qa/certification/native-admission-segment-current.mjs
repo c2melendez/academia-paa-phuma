@@ -118,7 +118,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // The AMS browser assertion is additive. Require both the exact enhanced
  // audit and the historical R3 audit after reverting just the two additions.
  // Restore only the reviewed Fracciones quota extension for the R3 comparison.
- const currentAudit=read(r3Audit);
+ // The IP delta adds 177 identity checks and counts 27 more reserved IDs.
+ // Require both the exact delta and its byte-identical historical parent.
+ const observedAudit=read(r3Audit);
+ const currentAudit=gitBlob(observedAudit)==='7c868f5053bc1a0bbc840effdda9cc04f8931431'
+  ? Buffer.from(observedAudit.toString().replace(/    # The public review bundle[\s\S]*?(?=    assert observed\['paths'\])/,
+     "    cohort = 450 + sum(r.get('simulacro',0)*3 for r in quotas.values())\n"))
+  : observedAudit;
  const updatedAudit=gitBlob(currentAudit)==='cf9100193d9df7ada4f2d1cfe79aea3f640a340a'
   ? Buffer.from(currentAudit.toString().replaceAll('2160','2064').replaceAll('540','516').replaceAll('840','816').replace('27 strata','24 strata')
     .replaceAll("scope == 'Porcentajes'","scope in ('Fracciones', 'Porcentajes')")
