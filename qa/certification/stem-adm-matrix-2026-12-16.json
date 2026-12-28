@@ -4235,6 +4235,51 @@
       "new_pass": 0,
       "active_hours": null,
       "savings_seconds": null
+    },
+    "ip_pages_5fce7ea3": {
+      "date": "2026-12-28",
+      "branch": "adm/ip-paa-5fce7ea3",
+      "observed_sha": "5fce7ea39f378456bb5b9186d100b61d2af5b9cf",
+      "play": "c3059ad1dd462d0a0644ccb01c19e07167229489",
+      "coordinator": "f10a33210155ace33d1dde6d84f921423a62663d",
+      "contract_qa": 52378795459,
+      "implementation": 18085242352,
+      "drift": 18084277668,
+      "pace": 18084857953,
+      "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "planner": "REVIEW_FULL_NATIVE_SCOPE",
+      "sac": "MEASURE_AND_CONTINUE",
+      "limits": "La medición coordinada corresponde a MAT-ARIT-01. No hay ventana IP equivalente. Simulacro en borrador local, sin lector físico ni calibración. La observación no sustituye la vigencia del consumidor.",
+      "observation": "28-dic-2026 · AA-11/14/15 · ADM y STEM v2.2 f10a3321 · adm/ip-paa-5fce7ea3 desde main 5fce7ea3. H11-10 / H14-03 / H15-03. 7.11 REVIEW_FULL_NATIVE_SCOPE, MEASURE_AND_CONTINUE. Recuperados ocho expedientes por huella, 96 recorridos. Dos estímulos se cruzan con Play (biblioteca y huerto), seis aptos para publicación. En los otros 61 heredados, 60 claves eran la única alternativa más larga en caracteres. Reparar por contraste, sin resolver por longitud. Simulacro 27 de 27 preparados, 162 recorridos de borrador, sin activar examen. C09 abierto. Falta E1 de contenido y marcador exacto. Proyección del coordinador pendiente.",
+      "receipt": "qa/certification/evidence/ADM-ESPANOL-01-ip-pages-review.json",
+      "sha256": "d9610c64aab605eb5af2d5ab27c2f3f951fe33f783175a342ca283da4afb10d5",
+      "source_blobs": {
+        "scripts/audit-ip-exclusive.mjs": "ebdafe1f9ea25a76f399e47a68ed93a6975361e4",
+        "scripts/audit-ip-study-pages.mjs": "f1fe0c76b9fd10823dea837b211080c7e1938dd2",
+        "scripts/ip-pair-evidence.mjs": "4df6f0c356c8c871d03ff29b512050c3ec66c6e6",
+        "scripts/publish-ip-pages.mjs": "1eb91833a38f82feab866361b85a60d7b1811a8d",
+        "scripts/publish-proportions-exam.mjs": "7bd6763aac4619456349089bec9d0599b48d9a7b",
+        "qa/certification/main-idea-adjudication.mjs": "2c92201e81ab34c3f4bfa052580b7b8099862c11",
+        "qa/certification/main-idea-exclusive.mjs": "e2da218c38f305e77b378ceb40b12773ba2061af",
+        "qa/certification/main-idea-repairs.mjs": "988b2ebc4ef98ebc83bb4ca68bbb88c7cc70adf6",
+        "tests/adm-main-idea-pages.test.js": "2bda7ef967a83d2ce7ba2bbada5507ddd45343d9"
+      },
+      "verification": [
+        "node --test tests/adm-main-idea*.test.js",
+        "node scripts/ip-pair-evidence.mjs ../play",
+        "node scripts/audit-ip-exclusive.mjs",
+        "node scripts/audit-ip-study-pages.mjs"
+      ],
+      "active_hours": null,
+      "cost": null,
+      "new_pass": 0,
+      "eligible": {
+        "study": 6,
+        "exam": 27
+      },
+      "held": 2,
+      "c09": "OPEN",
+      "continuity": "Verificar CI y Pages por SHA, cotejar 33 huellas desde el selector de Estudio y EXCLUSIVE_BANK. Reparar 2 + 61, completar 81 plazas y comprobar cinco sesiones inéditas por nivel. No relanzar H sin cambio."
     }
   }
 }

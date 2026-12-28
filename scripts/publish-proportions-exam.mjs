@@ -45,6 +45,8 @@ export async function publishExam(root){
   const {publishVersions}=await import('./adm92-successors.mjs');
   await publishVersions(root,{operations:OPERATIONS_STUDY_PUBLISHED,cell:CELL_STUDY_PUBLISHED,
     study:PROPORTIONS_STUDY,bank,admissions,contract:CONTRACT,bundle,excluded:BANK});
+  const {publishIdeas}=await import("./publish-ip-pages.mjs");
+  await publishIdeas(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
