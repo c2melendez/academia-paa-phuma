@@ -1268,5 +1268,38 @@ class Stem12RecoveryTests(unittest.TestCase):
                 audit.stem12_archives(ref, folder)
 
 
+class Stem13RecoveryTests(unittest.TestCase):
+    def test_study_order_is_not_identity(self):
+        rows = [dict(id=str(i), correct_path=True) for i in range(150)]
+        def payload(items):
+            return audit.stem13_payload("adm-cell-repaired-study-browser-h", dict(records=items))
+        self.assertEqual(payload(rows), payload(rows[::-1]))
+        self.assertNotEqual(payload(rows), payload([dict(rows[0], correct_path=False)] + rows[1:]))
+        for other in (rows[:-1], rows[1:] + [rows[1]]):
+            with self.assertRaises(ValueError):
+                payload(other)
+
+
+    def test_successor_log_requires_exact_lineage_and_every_output(self):
+        import tempfile
+        from pathlib import Path
+        sha, base, head = "a"*40, "b"*40, "c"*40
+        lines = ["Syncing repository: " + audit.REPO, "HEAD is now at aaaaaaa Merge " + head + " into " + base,
+                 "git log -1 --format=%H", sha, "BASE_SHA: " + base, audit.STEM13_CONTROL]
+        with tempfile.TemporaryDirectory() as d:
+            def read(values):
+                (Path(d) / "job.log").write_text("\n".join(values))
+                return audit.stem13_recover({"observed_head":base}, d)
+            if audit.STEM13_EXPECTED:
+                with self.assertRaises(ValueError):
+                    read(lines)
+            with patch.object(audit, "STEM13_EXPECTED", {}):
+                self.assertEqual(read(lines)["checkout"], sha)
+                for changed in (lines[:-1], lines + lines[-1:], ["Syncing repository: fork"] + lines[1:],
+                                lines[:3] + [base] + lines[4:], lines[:1] + ["adm/celula-m2-witness-visible-binding"] + lines[2:]):
+                    with self.assertRaises(ValueError):
+                        read(changed)
+
+
 if __name__ == "__main__":
     unittest.main()
