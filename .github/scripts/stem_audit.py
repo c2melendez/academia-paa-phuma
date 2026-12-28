@@ -1865,10 +1865,11 @@ def observe_paa_stem15(root):
     """Observe the native producer and caller. A rate field is not a measured window."""
     root = Path(root)
     inputs = (root / "qa/certification/macro-coverage.mjs", root / "scripts/phuma-pair-baseline.mjs",
-              root / "tests/phuma-pair-certification.test.js", root / ".github/workflows/deploy.yml")
+              root / "tests/phuma-pair-certification.test.js", root / ".github/workflows/deploy.yml",
+              root / "tests/stem-adm-mechanisms.test.js")
     if not all(p.is_file() for p in inputs):
         return assess_stem15_observation({"checkout_incomplete": True})
-    producer, caller, tests, workflow = (p.read_text(encoding="utf-8") for p in inputs)
+    producer, caller, tests, workflow, mechanisms = (p.read_text(encoding="utf-8") for p in inputs)
     linked = "productivityReview(" in caller and ".productivity_observations)" in caller
     linked = linked and "stem15=paceSelection(" in caller and stem15_bound(root)
     obs = assess_stem15_observation({
@@ -1879,7 +1880,8 @@ def observe_paa_stem15(root):
         "productivity_view": linked and all(k in producer for k in
             ("net_semantic_pass", "eligible_to_admitted", "integrated:", "published:", "eligible_to_published")),
         "native_tests": all(k in tests for k in
-            ("productivityReview(", "INTERVENTION_REQUIRED", "Invalid productivity")),
+            ("productivityReview(", "assert.equal(report.intervention_required,true)", "Invalid productivity"))
+            and "assert.equal(intervention.status,'INTERVENTION_REQUIRED')" in mechanisms,
         "ci_invocation": "node scripts/phuma-pair-baseline.mjs" in workflow,
         "no_pass_guard": all(k in producer for k in
             ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS", "candidates_included_in_pass:false",
