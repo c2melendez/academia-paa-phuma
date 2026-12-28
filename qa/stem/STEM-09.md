@@ -1,4 +1,15 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM PAA-PHUMA
+## AA-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
+
+Cierre técnico del checkout [`131a98133259e186856dcecf2d51a4eb47f8323d`](https://github.com/c2melendez/academia-paa-phuma/commit/131a98133259e186856dcecf2d51a4eb47f8323d) · [PR #409](https://github.com/c2melendez/academia-paa-phuma/pull/409) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).
+
+- E1 de push a main, intento 1 · [run 52207556483](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483) · [job 161443487888](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483/job/161443487888) · [ZIP 18015251310](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483/artifacts/18015251310) · SHA-256 `001f24c69300671581ad0ed17be7c048b1fac1af5f53590f22bd6bd8deac3945`.
+- [Build 161446710012](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52208553742/job/161446710012) · [deploy 161447381857](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52208553742/job/161447381857) · marcador servido igual al checkout en el primer intento.
+- M0 compartió sintaxis con build. De las 537 pruebas, 532 pasaron y 5 se omitieron. El perfil adicional de Play pasó en CI. Pages evitó repetir npm test, que duró 18,782 s en el productor, y mantuvo la proyección y las pruebas del sitio. Comprobación del recibo en 2228 ms. Desde el inicio de CI hasta el fin del despliegue transcurrieron 599 s.
+
+El cierre corresponde al SHA citado. Ante cambios de productor, consumidor, dependencias u omisiones, volver a contrastar el recibo. Sin transferencia de PASS ni REUSE académico.
+
+## Antecedentes previos al cierre
 
 **Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `1b87d73327d3fa97da82435084e7c407b0f4939f`  
 **Estado heredado:** IMPLEMENTADO — VIGENTE para el alcance exacto CI→Pages de M0 (inventario de 457 pruebas, checkout `2d8ceae`). **Actualización vigente:** REVALIDACIÓN PENDIENTE para el pin de 460 pruebas y la extensión v2.2. No se revoca el cierre histórico.  
