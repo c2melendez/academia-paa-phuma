@@ -28,7 +28,8 @@ test('STEM-10 PAA: unknown base, wrong checkout lineage and incomplete diff keep
  assert.equal(cellCandidateScope({...common,event:'push',changedPaths:['README.md'],readmeOnlyDiffWhitespace:true}).required,true);
 });
 
-test('STEM-10 PAA: workflow resolver derives the editorial exception from the exact Git diff',()=>{
+test('STEM-10 PAA: workflow resolver derives the editorial exception from the exact Git diff',t=>{
+ verifyWorkflowOutput(t);
  const fakeGit=(changed,otherClean=true,readmeClean=true,lineage=true)=>(command,args)=>{
   if(args[0]==='rev-parse'&&args[1]==='HEAD')return {status:0,stdout:head+'\n'};
   if(args[0]==='rev-parse'&&args[1]==='HEAD^1')return {status:0,stdout:(lineage?base:'c'.repeat(40))+'\n'};
@@ -50,7 +51,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-test('STEM-10 real checkout: CLI and workflow output retain both controls on impact',t=>{
+function verifyWorkflowOutput(t){
  const cwd=mkdtempSync(join(tmpdir(),'cell-scope-'));
  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
  const git=(...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
@@ -80,4 +81,4 @@ test('STEM-10 real checkout: CLI and workflow output retain both controls on imp
  renameSync(join(cwd,'shared.js'),join(cwd,'oracle.js'));check(true);
  rmSync(join(cwd,'oracle.js'));check(true);
  write('README.md','contract changed\n');check(true,true);
-});
+}

@@ -3552,7 +3552,7 @@
     "mechanism": "STEM-10",
     "source_blobs": {
       "scripts/qa-module.mjs": "97dc6353922cb5ee1c4bfde6d10b68c7c89587fd",
-      "tests/stem-10-cell-scope.test.js": "d7373da170dbcb7ed1dcea557f11c85c70b48c7d",
+      "tests/stem-10-cell-scope.test.js": "328f6becb7d6e3b05152cf15f474f200c6bdfd9d",
       ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
       "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
       "scripts/run-adm-browser-cohorts.mjs": "ae615ca59ac4482269c0a786802d68a26490f541",
