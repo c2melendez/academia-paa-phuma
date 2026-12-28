@@ -829,13 +829,25 @@ class Stem14ObservationTests(unittest.TestCase):
             "stem-audit.yml": "test_stem_audit",
         }
         with patch.object(Path, "is_file", return_value=True), patch.object(
-                Path, "read_text", lambda p, **kw: files.get(p.name, "")):
+                Path, "read_text", lambda p, **kw: files.get(p.name, "")), patch.object(audit, "stem14_bound", return_value=True):
             obs = audit.observe_paa_stem14("/fixture")
             self.assertTrue(obs["implementation_observed"])
             self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
             files["phuma-pair-baseline.mjs"] = "cell_scope"
             self.assertIn("VALIDATED_PROFILE_CONSUMPTION_MISSING", {
                 f["id"] for f in audit.observe_paa_stem14("/fixture")["findings"]})
+
+    def test_stem14_reviewed_sources(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[2]
+        record = {"repository": audit.REPO, "new_pass": 0,
+                  "source_blobs": dict.fromkeys(audit.STEM14_INPUTS, "a" * 40)}
+        with patch.object(Path, "read_text", return_value=json.dumps({"stem14_profiles": record})), \
+                patch.object(audit, "stem09_blob", return_value="a" * 40) as blob:
+            self.assertTrue(audit.stem14_bound(root))
+            blob.return_value = "0" * 40
+            self.assertFalse(audit.stem14_bound(root))
 
     def test_stem14_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_paa_stem14("/tmp/stem14-absent-paa")

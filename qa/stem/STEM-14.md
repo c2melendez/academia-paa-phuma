@@ -1,5 +1,15 @@
 # STEM-14 — Integridad de perfiles, contratos y dependencias sustantivas · ADM PAA
 
+## 2026-12-28 · AA-14 · ADM v2.2 y STEM v2.2
+
+Base main `50e00f41ccaf22308884a1b9bade9071d14fe5a7` · [job 161609184007](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52259366952/job/161609184007) · [ZIP 18035152838](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52259366952/artifacts/18035152838) · `sha256:b6c7b1702450637d11c29ec829ffefad2bea3614466b32a54abcd41927823258`
+
+H14-01 · El consumidor tracePlayProfiles usa --uni de Play en 3d99d26d642ede0f92fe1755ab1b37275b4b088d. Rechaza incluso la sustitución conjunta de plan y recibo. H14-02 · Persisten 13 condiciones históricas en nueve workflows. Revisar por evento y alcance sin relanzarlos. H14-03 · La evidencia anterior no acredita el sucesor. Corrección candidata en `qa/certification/cell-current-parity.mjs`, control positivo y sustituciones negativas en `tests/stem-adm-mechanisms.test.js`. Huellas y continuidad en `stem14_profiles` del índice. Verificar el nuevo SHA, job y ZIP en el consolidado.
+
+7.11 REVIEW_FULL_NATIVE_SCOPE · SAC REVIEW_CURRENT_PAGES. Se reutiliza la cola base de 1042 entradas. PHUMA/UNAH 2026 pp. 7, 54, 56, 58 y 61 (8 perfiles) y 8, 28 y 73 (4). REVIEW de producto. Antes de promover, comprobar apoyo previo en la ruta activa de Operaciones R5 frente a R6 y renovar contrato y evidencia de plan y componente de Célula R4. Revalidar transferencia, accesibilidad y PC/PF/C09 por identidad. C09 histórico intacto, cero PASS nuevos.
+
+### Historial
+
 **Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `8f7057fba5ceb8a78dcb1865e268bec36c33107d` (observación inicial `449828f`)  
 **Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-14. **Resultado de esta auditoría:** implementación estructural no observada para el consumo del perfil validado; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
 
