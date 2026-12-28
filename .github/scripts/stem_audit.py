@@ -1861,6 +1861,35 @@ def stem15_bound(root):
         return False
 
 
+def observe_ip_receipt(root):
+    """AA-15 continuity only. Preserve sparse and historical checkout semantics."""
+    import hashlib
+    path = root / "qa/certification/stem-adm-matrix-2026-12-16.json"
+    if not path.is_file():
+        return "NO_VERIFICADO"
+    try:
+        ref = json.loads(path.read_text()).get("stem15_sac_20261228", {}).get("ip_pages_5fce7ea3")
+        if ref is None:
+            return "NO_VERIFICADO"
+        receipt = "qa/certification/evidence/ADM-ESPANOL-01-ip-pages-review.json"
+        if ref["receipt"] != receipt or ref["new_pass"] != 0 or ref["eligible"] != {"study": 6, "exam": 27}:
+            return "REVIEW"
+        if not (root / receipt).is_file():
+            return "NO_VERIFICADO"
+        data = (root / receipt).read_bytes()
+        x = json.loads(data)
+        if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
+                x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
+                len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in ref["source_blobs"].items()) or
+                len(x["pair"]["observed"]) != 35 or x["pair"]["count"] != 450 or
+                sum(r["paths"] for r in x["studyH"]["records"]) != 96 or
+                sum(r["paths"] for r in x["examH"]["records"]) != 162):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_paa_stem15(root):
     """Observe the native producer and caller. A rate field is not a measured window."""
     root = Path(root)
@@ -2140,6 +2169,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · ESPANOL-01 · recibo local 5fce7ea3 · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]

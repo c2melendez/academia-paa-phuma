@@ -1,0 +1,1390 @@
+{
+ "pair": {
+  "play": "c3059ad1dd462d0a0644ccb01c19e07167229489",
+  "paa": "5fce7ea39f378456bb5b9186d100b61d2af5b9cf",
+  "dependencies": {
+   "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+   "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+   "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+   "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+   "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+   "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+   "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+   "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+   "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+   "src/lib/rdg/review-support.ts": "bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007",
+   "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+   "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+   "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+   "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+  },
+  "games": "e65f5d99cbc8ba080b6ac297c19b6620ea99c8407c006c8d44e0368ed193f20d",
+  "route": "87a53efa8500b42758d8e305160673fa2529b06cc3c2a15923b6d56e81e398d8",
+  "count": 450,
+  "peers": 2662,
+  "bank_hash": "fdc70be2adc00a95276de02b76ad77c66e51e07fdc03bcac48368769f63effd8",
+  "legacy": [
+   {
+    "id": "reading-original-basico-0-0",
+    "level": "basico",
+    "hash": "659a41a5a6003321819d89ce60d4c4afeffef6ca3d07b85320c0aff472d3a437",
+    "longest": true
+   },
+   {
+    "id": "reading-original-basico-1-0",
+    "level": "basico",
+    "hash": "c0ff699e56738ec8dc4734615bf4fcb028b3bca15f90fcb6acd8873760d00cf3",
+    "longest": true
+   },
+   {
+    "id": "reading-original-basico-2-0",
+    "level": "basico",
+    "hash": "70bfe435c61da5e99941e390439453a17e209e8e7389df3d019914a11f6c1b6f",
+    "longest": true
+   },
+   {
+    "id": "reading-original-intermedio-5-0",
+    "level": "intermedio",
+    "hash": "14fb1aab6f9b62e4b0e756640fadc8e8546c916be33cbd61e23c9a8091a7e435",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-0",
+    "level": "basico",
+    "hash": "6f0334013c25be6fde967c9134c7a7276c703648fff6e7aedf218317b33a397d",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-1",
+    "level": "basico",
+    "hash": "ef0d1cc51cdccd982b1a29605cd49d68046ac0b961d47c8c651db91f90ab23a6",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-2",
+    "level": "basico",
+    "hash": "56719d2363309db2f3f1f2ed31b5b7b80a751a21eeed2dec922d9b384db0ab9d",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-3",
+    "level": "basico",
+    "hash": "8947e9b6d3cf4c79158657ee2003bcb22210cd41c111c7ee9aba955f24433d7e",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-0",
+    "level": "intermedio",
+    "hash": "375fe7b5e5bd04f1e2e400ee99391aa4c88ac78d779f9927fc4211483675d208",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-1",
+    "level": "intermedio",
+    "hash": "a0c406a325327cfd71038428c4c5b9f65aaf4d9d06dd4296b416b0bb10117e3e",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-2",
+    "level": "intermedio",
+    "hash": "37f27b70b575ab0e39110c588dd5a1547db89da498fe5ae3576e331a93b3dbfb",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-3",
+    "level": "intermedio",
+    "hash": "e2bcb12bd353752eb05ca1daf5bc99946914cb859d117fc50d05de71bfa2bc2d",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-0",
+    "level": "avanzado",
+    "hash": "9935d1bb8927dafac48a14ed8a6488eedadd9a863c9729633e9e620612fde17f",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-1",
+    "level": "avanzado",
+    "hash": "1f0fa6c257b7c8a076a238dcf7496d22e2436babdd4f3484e343263be948c271",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-2",
+    "level": "avanzado",
+    "hash": "36a78463deecb3f94d4277d8972bf3a5b0eb55e928f57385834170e5021b05ba",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-3",
+    "level": "avanzado",
+    "hash": "b9f3a78f947952091ea3e4bf82279e4f0eec8e7111c89a5bae8f9cfe081549c1",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-4",
+    "level": "basico",
+    "hash": "fe5e5a66ed9486169cfff7263b484342d2eecdbac8b2511af858bc695eecb518",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-5",
+    "level": "basico",
+    "hash": "fa41709cd48c8020e0c63bcaae3ef5dfdb74fb2e71809f81de54cbf238e5a4b1",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-6",
+    "level": "basico",
+    "hash": "bf6da980b807973cf51a1e0a45a17c6db0d71627842d0200d9ae5b7581aaee80",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-7",
+    "level": "basico",
+    "hash": "921f0bc25062622322e385c14ad11e792be5dee0bc24cb80152c7ab89d1284f2",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-8",
+    "level": "basico",
+    "hash": "63e2b12e1fc59010de58b8f7a72ef087795490b19348b95dcd02d05416eaddcb",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-4",
+    "level": "intermedio",
+    "hash": "4c8b0826674ac74304d0894fafcc2ea380af9b4c600503219d0956f4621fc8a1",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-5",
+    "level": "intermedio",
+    "hash": "6c141257ceb59a959b62429242cae2f843dc24f84d1ef7d74edda98e93080489",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-6",
+    "level": "intermedio",
+    "hash": "62c4e0ad1e48b4afbb787eaad1a915e2ce8b2821eaa61c7b96bfb2ad3af023c6",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-7",
+    "level": "intermedio",
+    "hash": "b5210545dfb85ac85e41adc65a7054e92a413724ca34fdebef2dbc1345a71476",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-8",
+    "level": "intermedio",
+    "hash": "1e420539fdffb91755c23a7a001641adb9dc3d6bb9f83742d524afec6fff2194",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-4",
+    "level": "avanzado",
+    "hash": "9ff6b86d3153eec9e1af1d55f9c8334b3f22115273891bc581ca741398d2b4f8",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-5",
+    "level": "avanzado",
+    "hash": "0312a25b5415e35fcbd1a87fa1005801b3275a26f4c57a41d286f2cfc100a501",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-6",
+    "level": "avanzado",
+    "hash": "fa1d42db83a684352520387d64bcf06848a6dd944bac578ae4c298f8e16971cf",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-7",
+    "level": "avanzado",
+    "hash": "4124989cf455f12c13738e6c7adfdde22da5e177b22cdb591cf73f08298b47c0",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-8",
+    "level": "avanzado",
+    "hash": "73bfa54d89567752ea2b5ebb92b5fc76a57e9cbf647e2d353f13764daed5bd59",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-9",
+    "level": "basico",
+    "hash": "61af01dd64d47d08040553b915cb3b745e29035a9f7dddc550d9adc297dc57d2",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-10",
+    "level": "basico",
+    "hash": "3dce36ec3e9983fa53f958fe57ec66bbfdaa7201e523d32fdf846d76d7828c50",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-9",
+    "level": "intermedio",
+    "hash": "91b7edb9310f634fe4b28a021c91f177ffe3bc9482cb54f1e3c8865657cf0683",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-10",
+    "level": "intermedio",
+    "hash": "590ee2e53a5d04ba536b63c8c74373e919270f29b627a003fcb9eec3c43f714a",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-9",
+    "level": "avanzado",
+    "hash": "fca63303b64900fc3635dc335bf1195075361a580340fbd7ffa1b9bf59639338",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-11",
+    "level": "basico",
+    "hash": "a2f3424f8261605fcdd5f1dad283df22fdfefbf0d5d3a7de8b111a3e33adf145",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-12",
+    "level": "basico",
+    "hash": "7fb99259e321f1f6b21c8211a1cc236e18bba0e21057366b01df5fc30f3c8af3",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-13",
+    "level": "basico",
+    "hash": "86f0312de611185d90c0ed7f75dbfb34a0c60de9e46e2dcf80d9399e92e5d839",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-14",
+    "level": "basico",
+    "hash": "84f6c1266249daa9f788fcb7e8b7f214a46f83c774b5f341d8f8d39c26f20f26",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-15",
+    "level": "basico",
+    "hash": "de35cdb4d775c82a935af33ec5ee6e32665447b5582bfdd0c541a31ce2abbf39",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-16",
+    "level": "basico",
+    "hash": "cead97e296d77b0d998d17ff233615ad33bc630cf64f3828cc551764e6af30b2",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-basico-17",
+    "level": "basico",
+    "hash": "47031136793374215d5c89956a7c16f71c021f647e7ee2a8e3e0af7ed0cf1d7d",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-11",
+    "level": "intermedio",
+    "hash": "732e3e9e2e45463d74d543bc32fec3a20f26eeb39af0a33db0c42cea55fd2f86",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-12",
+    "level": "intermedio",
+    "hash": "564cbfaa2d9c8d890e70e2a4e55164dc4d0dc9805a71e1790eaf33a17ea047c5",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-13",
+    "level": "intermedio",
+    "hash": "2a513824570cd193be35235e6f014b716a0271709652fdbfd21311c02226f9db",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-14",
+    "level": "intermedio",
+    "hash": "33bb147007a6c765f516c2d556b61716c44a15aa4fcbd6ce4174db859f1d6208",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-15",
+    "level": "intermedio",
+    "hash": "f57f5d7b9a59763c354478d69c2cb7b028140b31195f6f9af961b357908335de",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-16",
+    "level": "intermedio",
+    "hash": "89e4662b1bc00f873e8bf8d8eb8c29f5aec52cf1d52349163f9d6e37570bdccc",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-intermedio-17",
+    "level": "intermedio",
+    "hash": "938bc8aa65c30d5834bc8b1052f11c391f1f9f7b19e8a3f1bfe43aef0d1fda72",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-10",
+    "level": "avanzado",
+    "hash": "48a7e8999ec6ed8c79e4afeb473c66f13ccd0fb8634d5bb8ab3f7ab7d16a14b1",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-11",
+    "level": "avanzado",
+    "hash": "074a4bacd5c2289a0fbfaa5ecf356a654f50b1746340016655cc412deedb5576",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-12",
+    "level": "avanzado",
+    "hash": "1be3a6f8fa95902a19e6d02c4a37dd2e11629e2989bd870ba50b9dcb86113cbc",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-13",
+    "level": "avanzado",
+    "hash": "4ee6d154b274d0ba45b42809eba5aecab74f7cf6f93defe38e2b8d13268b3d38",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-14",
+    "level": "avanzado",
+    "hash": "a815d7fc04b11b6d2dc6a29a66836311d09652e4fc52a641d90cb7d828473b8c",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-15",
+    "level": "avanzado",
+    "hash": "a85ca021a985808de4fc9ff89320998206404d897bf871ecba92a9e47907f610",
+    "longest": true
+   },
+   {
+    "id": "idea-principal-study-avanzado-16",
+    "level": "avanzado",
+    "hash": "99be4485e8ef26d82507812f75596a40572e825cba5539bc9bb2a338caea317f",
+    "longest": true
+   },
+   {
+    "id": "espanol-basico-0",
+    "level": "basico",
+    "hash": "64476a511438dfefecf304fd84cfb0b3bbf4c8045eb9708363e01f219ed55073",
+    "longest": true
+   },
+   {
+    "id": "espanol-basico-1",
+    "level": "basico",
+    "hash": "b2f63b40eb1980603162f9a73da38c75a046165a9e8ed00050e4ff5786339450",
+    "longest": true
+   },
+   {
+    "id": "espanol-basico-2",
+    "level": "basico",
+    "hash": "1903bbb15601f295ea4133da9e81daede2e6957abcfba005bd1240070c787445",
+    "longest": true
+   },
+   {
+    "id": "espanol-basico-3",
+    "level": "basico",
+    "hash": "3a607ddbd26e22f2b7cc00d59df9e5a7cfed677b65f2727b1e106fffeed0778e",
+    "longest": true
+   },
+   {
+    "id": "espanol-intermedio-0",
+    "level": "intermedio",
+    "hash": "9d0a9647b94ed118d39242ea2fa6e4e17a148339cf29acee78b412fe66e7e2c5",
+    "longest": true
+   },
+   {
+    "id": "espanol-intermedio-1",
+    "level": "intermedio",
+    "hash": "c14c34c5293384f08bc04a58b7f6ae5cdd1c30bdf70c475fd7b970caccf5b1d5",
+    "longest": true
+   },
+   {
+    "id": "espanol-intermedio-2",
+    "level": "intermedio",
+    "hash": "7d2e175749d57e8e748c4ab3389b4b2d008f186d2df5c7dfde56f40863e1bb8e",
+    "longest": true
+   },
+   {
+    "id": "espanol-intermedio-3",
+    "level": "intermedio",
+    "hash": "96740c3487945866902281cd75af7d237fa2872c5cc13654f6b4e7e125c547ce",
+    "longest": false
+   },
+   {
+    "id": "espanol-avanzado-0",
+    "level": "avanzado",
+    "hash": "4a02850629f4f6de320e563134960971120ae291a2ab71e22990889bf34efe0d",
+    "longest": true
+   },
+   {
+    "id": "espanol-avanzado-1",
+    "level": "avanzado",
+    "hash": "b3761f8e642242cfb6fbb723454189f10fa2087384699c46214de007d65a610c",
+    "longest": true
+   },
+   {
+    "id": "espanol-avanzado-2",
+    "level": "avanzado",
+    "hash": "821eaf7633129d43eec0719cae9978771004a900e5b7c1cb261f434608b3cdcf",
+    "longest": true
+   },
+   {
+    "id": "espanol-avanzado-3",
+    "level": "avanzado",
+    "hash": "9884b3c5cffa619bc5acacd36d3fa52692a9cdb961d28304cb7f475ae9390826",
+    "longest": true
+   }
+  ],
+  "observed": [
+   {
+    "id": "espanol-basico-0",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "espanol-basico-1",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "espanol-basico-2",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "espanol-basico-3",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "reading-original-basico-0-0",
+    "level": "basico",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": [
+     "reading-original-basico-0-1",
+     "reading-original-basico-0-2",
+     "reading-original-basico-0-3"
+    ]
+   },
+   {
+    "id": "reading-original-basico-1-0",
+    "level": "basico",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": [
+     "reading-original-basico-1-1",
+     "reading-original-basico-1-2",
+     "reading-original-basico-1-3"
+    ]
+   },
+   {
+    "id": "reading-original-basico-2-0",
+    "level": "basico",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": [
+     "reading-original-basico-2-1",
+     "reading-original-basico-2-2",
+     "reading-original-basico-2-3"
+    ]
+   },
+   {
+    "id": "reading-original-intermedio-5-0",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": [
+     "reading-original-intermedio-5-1",
+     "reading-original-intermedio-5-2",
+     "reading-original-intermedio-5-3"
+    ]
+   },
+   {
+    "id": "adm-simulacro-ip-basico-1",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-2",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-3",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-4",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-5",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-6",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-7",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-8",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-basico-9",
+    "level": "basico",
+    "objective": "IP-01",
+    "lesson": "IP-A1",
+    "transfer": "IP-T1",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-1",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-2",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-3",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-4",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-5",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-6",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-7",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-8",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-9",
+    "level": "intermedio",
+    "objective": "IP-02",
+    "lesson": "IP-A2",
+    "transfer": "IP-T2",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-1",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-2",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-3",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-4",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-5",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-6",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-7",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-8",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-9",
+    "level": "avanzado",
+    "objective": "IP-03",
+    "lesson": "IP-A3",
+    "transfer": "IP-T3",
+    "signals": []
+   }
+  ]
+ },
+ "studyH": {
+  "checkout": "5fce7ea39f378456bb5b9186d100b61d2af5b9cf",
+  "authority": "ISOLATED_PAGES_PROJECTION_NO_PASS",
+  "version": "1.56.1",
+  "records": [
+   {
+    "id": "espanol-basico-0",
+    "hash": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-1",
+    "hash": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-2",
+    "hash": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-3",
+    "hash": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-0-0",
+    "hash": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-1-0",
+    "hash": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-2-0",
+    "hash": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-intermedio-5-0",
+    "hash": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-0",
+    "hash": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-1",
+    "hash": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-2",
+    "hash": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-3",
+    "hash": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-0-0",
+    "hash": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-1-0",
+    "hash": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-2-0",
+    "hash": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-intermedio-5-0",
+    "hash": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+    "width": 640,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-0",
+    "hash": "603b13f12c7a4ef9f20d353f23e1e9ec35960a50aa193ae9b66faed493dde3dc",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-1",
+    "hash": "69a86c79636671133797872a416e3e61bd03deecc81aec74568597cab31f4fb0",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-2",
+    "hash": "3bec17b3ab61c305b4318a996380bc54816a8240c67848a421c94b88fbbf1a69",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "espanol-basico-3",
+    "hash": "7d0e1deb0cf38365b14e2742f0c402d2ccafd25ea696ce61e61c257bd324f17d",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-0-0",
+    "hash": "7bb29775df1acae4304a758b5563cbbab753e97479b74b3405740ea97e6f78bc",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-1-0",
+    "hash": "31237a18fd148e1dc3ff9a91b8a7ae5248a72d55c0a31483496e70b8928b148d",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-basico-2-0",
+    "hash": "c8a740cf7467372bb8d3c281087271cfd7de72427543191b087a1428bb38e42e",
+    "width": 360,
+    "paths": 4
+   },
+   {
+    "id": "reading-original-intermedio-5-0",
+    "hash": "7680d842dd5b385d78503e50ddb5302a3ddb8c21a68f82ad3d49d726aa542286",
+    "width": 360,
+    "paths": 4
+   }
+  ],
+  "bank": "4993d7c6635334440ff922b74c8f422ed259a972f763442d042b89d74847fc22",
+  "ui": "f17cd0024ec05f96635910518585a43a7fd803c609c6f1fb60287eb281d79535",
+  "chromium": "141.0.7390.0"
+ },
+ "examH": {
+  "checkout": "5fce7ea39f378456bb5b9186d100b61d2af5b9cf",
+  "version": "1.56.1",
+  "chromium": "141.0.7390.0",
+  "authority": "PROVISIONAL_UI_DRAFT_ONLY_NO_PASS",
+  "records": [
+   {
+    "id": "adm-simulacro-ip-basico-1",
+    "content_hash": "03bce2453ee8038ecb8f06c615c5e88ab9c913fc217b4989c94a45da6868e13e",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-2",
+    "content_hash": "901d203a76a73952009255401a83c006828e0f99ac6483a215b476d569bb7fb4",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-3",
+    "content_hash": "6735bf4de191f1576f8433264d2378f807d74b159c1cb2c703a6243491702db2",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-4",
+    "content_hash": "e5c63ba1cc9440015375be260f112867c69bf090d33c2880d3a353e0e8337507",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-5",
+    "content_hash": "a7cda2d7fc8c447fa0a2386b35ae7aa107ec9830b1f824b3da690e81b7579b27",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-6",
+    "content_hash": "bcceff1033e464ba8baabdd1af54de27dd4a64027857f37402ba79878ce9d283",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-7",
+    "content_hash": "fdd238e21baeeed80ebcb0a9c24376c7abeaecad8a8952d18a5695b64a5dc90f",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-8",
+    "content_hash": "b062f90694f117c70c986b8462ffc09ed3485aad42c9638b0bf18221f673dc54",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-9",
+    "content_hash": "b3abadfebd83c762df70a8c756227de7ec12fabb43cf672176cbe9e3e46ad1bd",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-1",
+    "content_hash": "fede726f6822da1a69d445b5a4779b5e6ddbf5f167802d5e7774c855eb80aa1e",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-2",
+    "content_hash": "d43a037fb309ac4ed3fa21f03f791016477b0bd24d0a3ab2ea40409e800806fd",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-3",
+    "content_hash": "aaf2350b527785a3c812d7fe802e2f3d2f58403b6289721acccc77c370c9a5f2",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-4",
+    "content_hash": "ead443f1e7c51b02a9e84ee7af20c129d5d555433b5da45958df10f459895ac8",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-5",
+    "content_hash": "da9b07a0ca6553b822eb47a23261fd9b53a7b70a65f294f471ceee8b75708558",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-6",
+    "content_hash": "5b286cbd4fac45fa319437961e0d02f804ce111b302bfe392b6890dcb516f937",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-7",
+    "content_hash": "5fb44fa1e0886f28a87a2aaf58f358aa234e510ad555843d70107f3b77e28de9",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-8",
+    "content_hash": "7219c72a29474e164b7dceda8dbd5d53a820c41a319933c8d5903586f917e3a1",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-9",
+    "content_hash": "525d8ec4c0441657c38f94fcb43f96e73a1b70f9ee203f835af1fd38f3ba9a8f",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-1",
+    "content_hash": "0a16b54fbf4d7b07034a87307f3094d28928748aeccb1d105de2d2cf7779b37a",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-2",
+    "content_hash": "d6bc0ffc828e829ef066992f125b4e066967925939238273642e94d8f8e47b88",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-3",
+    "content_hash": "1483412b7e29095ed5b7987e8eb7045ef2aa6749bbc8e1e38f7c2115609998a9",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-4",
+    "content_hash": "9adc357d8407cc1895b74054d5391295889c27a8008963d3abc81ae011ee36c6",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-5",
+    "content_hash": "1e16af1382da2de1aa83e562d539c7dd86ae556dcd640daf5aee6019cd7eacb3",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-6",
+    "content_hash": "88cdf68158048ecec0628ea4dc378ee79d4a91351eb20b5e145f6851eacf3b9b",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-7",
+    "content_hash": "8fd56557e89204c570c2851e7285431745380ed7c4c375de3b1db25461e669bd",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-8",
+    "content_hash": "5c0ff30cd8e51a95ccd167e648447f138cb07694212088701747dfaa46970ef4",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-9",
+    "content_hash": "191e67659d9dec034af9e2fdd8aebcd8e6900123f101051c064375f16a856c81",
+    "width": 1280,
+    "paths": 4
+   },
+   {
+    "id": "adm-simulacro-ip-basico-1",
+    "content_hash": "03bce2453ee8038ecb8f06c615c5e88ab9c913fc217b4989c94a45da6868e13e",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-2",
+    "content_hash": "901d203a76a73952009255401a83c006828e0f99ac6483a215b476d569bb7fb4",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-3",
+    "content_hash": "6735bf4de191f1576f8433264d2378f807d74b159c1cb2c703a6243491702db2",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-4",
+    "content_hash": "e5c63ba1cc9440015375be260f112867c69bf090d33c2880d3a353e0e8337507",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-5",
+    "content_hash": "a7cda2d7fc8c447fa0a2386b35ae7aa107ec9830b1f824b3da690e81b7579b27",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-6",
+    "content_hash": "bcceff1033e464ba8baabdd1af54de27dd4a64027857f37402ba79878ce9d283",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-7",
+    "content_hash": "fdd238e21baeeed80ebcb0a9c24376c7abeaecad8a8952d18a5695b64a5dc90f",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-8",
+    "content_hash": "b062f90694f117c70c986b8462ffc09ed3485aad42c9638b0bf18221f673dc54",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-9",
+    "content_hash": "b3abadfebd83c762df70a8c756227de7ec12fabb43cf672176cbe9e3e46ad1bd",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-1",
+    "content_hash": "fede726f6822da1a69d445b5a4779b5e6ddbf5f167802d5e7774c855eb80aa1e",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-2",
+    "content_hash": "d43a037fb309ac4ed3fa21f03f791016477b0bd24d0a3ab2ea40409e800806fd",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-3",
+    "content_hash": "aaf2350b527785a3c812d7fe802e2f3d2f58403b6289721acccc77c370c9a5f2",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-4",
+    "content_hash": "ead443f1e7c51b02a9e84ee7af20c129d5d555433b5da45958df10f459895ac8",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-5",
+    "content_hash": "da9b07a0ca6553b822eb47a23261fd9b53a7b70a65f294f471ceee8b75708558",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-6",
+    "content_hash": "5b286cbd4fac45fa319437961e0d02f804ce111b302bfe392b6890dcb516f937",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-7",
+    "content_hash": "5fb44fa1e0886f28a87a2aaf58f358aa234e510ad555843d70107f3b77e28de9",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-8",
+    "content_hash": "7219c72a29474e164b7dceda8dbd5d53a820c41a319933c8d5903586f917e3a1",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-9",
+    "content_hash": "525d8ec4c0441657c38f94fcb43f96e73a1b70f9ee203f835af1fd38f3ba9a8f",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-1",
+    "content_hash": "0a16b54fbf4d7b07034a87307f3094d28928748aeccb1d105de2d2cf7779b37a",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-2",
+    "content_hash": "d6bc0ffc828e829ef066992f125b4e066967925939238273642e94d8f8e47b88",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-3",
+    "content_hash": "1483412b7e29095ed5b7987e8eb7045ef2aa6749bbc8e1e38f7c2115609998a9",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-4",
+    "content_hash": "9adc357d8407cc1895b74054d5391295889c27a8008963d3abc81ae011ee36c6",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-5",
+    "content_hash": "1e16af1382da2de1aa83e562d539c7dd86ae556dcd640daf5aee6019cd7eacb3",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-6",
+    "content_hash": "88cdf68158048ecec0628ea4dc378ee79d4a91351eb20b5e145f6851eacf3b9b",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-7",
+    "content_hash": "8fd56557e89204c570c2851e7285431745380ed7c4c375de3b1db25461e669bd",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-8",
+    "content_hash": "5c0ff30cd8e51a95ccd167e648447f138cb07694212088701747dfaa46970ef4",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-9",
+    "content_hash": "191e67659d9dec034af9e2fdd8aebcd8e6900123f101051c064375f16a856c81",
+    "width": 360,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-1",
+    "content_hash": "03bce2453ee8038ecb8f06c615c5e88ab9c913fc217b4989c94a45da6868e13e",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-2",
+    "content_hash": "901d203a76a73952009255401a83c006828e0f99ac6483a215b476d569bb7fb4",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-3",
+    "content_hash": "6735bf4de191f1576f8433264d2378f807d74b159c1cb2c703a6243491702db2",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-4",
+    "content_hash": "e5c63ba1cc9440015375be260f112867c69bf090d33c2880d3a353e0e8337507",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-5",
+    "content_hash": "a7cda2d7fc8c447fa0a2386b35ae7aa107ec9830b1f824b3da690e81b7579b27",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-6",
+    "content_hash": "bcceff1033e464ba8baabdd1af54de27dd4a64027857f37402ba79878ce9d283",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-7",
+    "content_hash": "fdd238e21baeeed80ebcb0a9c24376c7abeaecad8a8952d18a5695b64a5dc90f",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-8",
+    "content_hash": "b062f90694f117c70c986b8462ffc09ed3485aad42c9638b0bf18221f673dc54",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-basico-9",
+    "content_hash": "b3abadfebd83c762df70a8c756227de7ec12fabb43cf672176cbe9e3e46ad1bd",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-1",
+    "content_hash": "fede726f6822da1a69d445b5a4779b5e6ddbf5f167802d5e7774c855eb80aa1e",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-2",
+    "content_hash": "d43a037fb309ac4ed3fa21f03f791016477b0bd24d0a3ab2ea40409e800806fd",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-3",
+    "content_hash": "aaf2350b527785a3c812d7fe802e2f3d2f58403b6289721acccc77c370c9a5f2",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-4",
+    "content_hash": "ead443f1e7c51b02a9e84ee7af20c129d5d555433b5da45958df10f459895ac8",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-5",
+    "content_hash": "da9b07a0ca6553b822eb47a23261fd9b53a7b70a65f294f471ceee8b75708558",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-6",
+    "content_hash": "5b286cbd4fac45fa319437961e0d02f804ce111b302bfe392b6890dcb516f937",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-7",
+    "content_hash": "5fb44fa1e0886f28a87a2aaf58f358aa234e510ad555843d70107f3b77e28de9",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-8",
+    "content_hash": "7219c72a29474e164b7dceda8dbd5d53a820c41a319933c8d5903586f917e3a1",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-intermedio-9",
+    "content_hash": "525d8ec4c0441657c38f94fcb43f96e73a1b70f9ee203f835af1fd38f3ba9a8f",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-1",
+    "content_hash": "0a16b54fbf4d7b07034a87307f3094d28928748aeccb1d105de2d2cf7779b37a",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-2",
+    "content_hash": "d6bc0ffc828e829ef066992f125b4e066967925939238273642e94d8f8e47b88",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-3",
+    "content_hash": "1483412b7e29095ed5b7987e8eb7045ef2aa6749bbc8e1e38f7c2115609998a9",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-4",
+    "content_hash": "9adc357d8407cc1895b74054d5391295889c27a8008963d3abc81ae011ee36c6",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-5",
+    "content_hash": "1e16af1382da2de1aa83e562d539c7dd86ae556dcd640daf5aee6019cd7eacb3",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-6",
+    "content_hash": "88cdf68158048ecec0628ea4dc378ee79d4a91351eb20b5e145f6851eacf3b9b",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-7",
+    "content_hash": "8fd56557e89204c570c2851e7285431745380ed7c4c375de3b1db25461e669bd",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-8",
+    "content_hash": "5c0ff30cd8e51a95ccd167e648447f138cb07694212088701747dfaa46970ef4",
+    "width": 640,
+    "paths": 1
+   },
+   {
+    "id": "adm-simulacro-ip-avanzado-9",
+    "content_hash": "191e67659d9dec034af9e2fdd8aebcd8e6900123f101051c064375f16a856c81",
+    "width": 640,
+    "paths": 1
+   }
+  ]
+ },
+ "limits": "Chromium local. Estudio sobre copia del selector, Simulacro en borrador provisional. Sin prueba física, psicométrica o docente. C09 abierto."
+}
