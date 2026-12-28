@@ -118,7 +118,23 @@ import {productivityReview} from '../qa/certification/macro-coverage.mjs';
 import {currentContinuityCursor} from '../qa/certification/current-continuity-cursor.mjs';
 import {buildBatches} from '../qa/certification/production-batches.mjs';
 
-test('STEM-15: compare three positive windows, never count CI or duplicate time',()=>{
+test('STEM-15: compare three positive windows, never count CI or duplicate time',async()=>{
+ const {selectSacWork}=await import('../qa/certification/macro-coverage.mjs');
+ const {readFileSync:read}=await import('node:fs');
+ const {projection:p}=JSON.parse(read('qa/certification/stem-adm-matrix-2026-12-16.json')).stem15_performance;
+ const ids=Array.from({length:18},(_,i)=>'test-'+i);
+ const select=(input=p,writers={},work=ids,binding=p.binding)=>selectSacWork(input,binding,'a'.repeat(40),writers,'MAT-ARIT-01',work);
+ assert.equal(select().action,'INVESTIGATE');
+ assert.deepEqual(select().ids,ids);
+ assert.equal(select().active_hours,null);
+ assert.equal(select(p,{'id:test-3':'owner'}).action,'WAIT');
+ assert.deepEqual(select(p,{'MAT-ARIT-01':'owner'}).ids,[]);
+ assert.equal(select(p,{},[...ids,ids[0]]).action,'RECOVER_EVIDENCE');
+ assert.equal(select(p,{},ids,'0'.repeat(64)).action,'RECOVER_EVIDENCE');
+ for(const change of [{repository:'other'},{cohort_sha256:'0'.repeat(64)},{end:p.window.start},{rate_active:0}]){
+  assert.equal(select({...p,window:{...p.window,...change}}).action,'RECOVER_EVIDENCE');
+ }
+ assert.equal(select({...p,advice:{...p.advice,action:'UNKNOWN'}}).action,'RECOVER_EVIDENCE');
  const row=(window_id,n)=>({window_id,comparison_scope:'cell/one-bank/reviewed',net_semantic_pass:n,
   active_seconds:1800,integrated:0,published:0,ci_green:50});
  const windows=[row('a',10),row('b',12),row('c',9)];

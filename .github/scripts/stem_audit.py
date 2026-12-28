@@ -1844,15 +1844,33 @@ def assess_stem15_observation(obs):
             "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
+STEM15_INPUTS = ('qa/certification/macro-coverage.mjs', 'scripts/phuma-pair-baseline.mjs', 'tests/phuma-pair-certification.test.js', '.github/workflows/deploy.yml', 'qa/certification/current-continuity-cursor.mjs')
+
+
+def stem15_bound(root):
+    try:
+        ref = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem15_performance"]
+        import hashlib
+        pins = ref["source_blobs"]
+        observed = hashlib.sha256(json.dumps(ref["projection"], sort_keys=True).encode()).hexdigest()
+        return (observed == "0cdc73fd46473146ba08aab51bc95f49434ccf3c1b4d9a23d3ec355020dbf7dc" and ref["repository"] == REPO and ref["new_pass"] == 0
+                and ref["projection"]["window"]["after_sha"] == ref["observed_sha"]
+                and set(pins) == set(STEM15_INPUTS)
+                and all(stem09_blob(root, p) == pins[p] for p in STEM15_INPUTS))
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return False
+
+
 def observe_paa_stem15(root):
     """Observe the native producer and caller. A rate field is not a measured window."""
     root = Path(root)
     inputs = (root / "qa/certification/macro-coverage.mjs", root / "scripts/phuma-pair-baseline.mjs",
-              root / "tests/stem-adm-mechanisms.test.js", root / ".github/workflows/deploy.yml")
+              root / "tests/phuma-pair-certification.test.js", root / ".github/workflows/deploy.yml")
     if not all(p.is_file() for p in inputs):
         return assess_stem15_observation({"checkout_incomplete": True})
     producer, caller, tests, workflow = (p.read_text(encoding="utf-8") for p in inputs)
     linked = "productivityReview(" in caller and ".productivity_observations)" in caller
+    linked = linked and "stem15=paceSelection(" in caller and stem15_bound(root)
     obs = assess_stem15_observation({
         "pace_measurement": linked and all(k in producer for k in
             ("net_pass_per_active_hour", "prior_positive_median", "MEASURE_AND_CONTINUE")),

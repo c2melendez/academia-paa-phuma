@@ -884,19 +884,22 @@ class Stem15ObservationTests(unittest.TestCase):
                 "eligible_to_admitted integrated: published: eligible_to_published "
                 "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS candidates_included_in_pass:false "
                 "ci_green_included_in_pass:false new_pass:0",
-            "tests/stem-adm-mechanisms.test.js": "productivityReview( INTERVENTION_REQUIRED Invalid productivity",
+            "tests/phuma-pair-certification.test.js": "productivityReview( INTERVENTION_REQUIRED Invalid productivity",
             ".github/workflows/deploy.yml": "node scripts/phuma-pair-baseline.mjs",
         }
         with patch.object(Path, "is_file", return_value=True), patch.object(
-                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")):
+                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")), patch.object(audit, "stem15_bound", return_value=True) as bound:
             missing = audit.observe_paa_stem15(".")
             self.assertFalse(missing["implementation_observed"])
             inputs["scripts/phuma-pair-baseline.mjs"] = inputs.get("scripts/phuma-pair-baseline.mjs", "") + (
-                " productivityReview(input.productivity_observations) cellPaceAction(")
+                " stem15=paceSelection( productivityReview(input.productivity_observations) cellPaceAction(")
             observed = audit.observe_paa_stem15(".")
             self.assertTrue(observed["implementation_observed"])
             self.assertEqual(observed["evidence_validity"], "REVALIDACION_PENDIENTE")
             self.assertEqual(observed["product_acceptance"], "NOT_GRANTED")
+
+            bound.return_value = False
+            self.assertFalse(audit.observe_paa_stem15(".")["implementation_observed"])
 
     def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_paa_stem15("/tmp/stem15-absent-paa")

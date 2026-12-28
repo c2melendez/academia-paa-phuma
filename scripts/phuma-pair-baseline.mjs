@@ -12,7 +12,7 @@ import {reconcileProportionsPublication} from '../qa/certification/proportions-r
 import {execFileSync} from 'node:child_process';
 import {buildIndex} from '../qa/certification/incremental-index.mjs';
 import {planStem05Review,observeNativeM0,planStem03Overlap,reviewedDossierSources,attachCriterionEvidence,planAgainstReviewedIndex,criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
-import {macroCoverage,productivityReview,cellPaceAction} from '../qa/certification/macro-coverage.mjs';
+import {macroCoverage,productivityReview,cellPaceAction,paceSelection} from '../qa/certification/macro-coverage.mjs';
 import {stimulusIdentityIndex,buildPaaStimulusIndexes} from '../qa/certification/preventive-originality.mjs';
 import {observeContinuity} from '../qa/certification/production-batches.mjs';
 import {checkDependencies} from '../qa/certification/check-provenance.mjs';
@@ -122,6 +122,7 @@ continuity.productivity=productivityReview(ledger.productivity_observations);
 // The index pointer is a historical diagnostic, not the current dispatcher.
 continuity.historical_next=continuity.next;
 continuity.next=currentContinuityCursor(continuity.production_batches);
+continuity.stem15=paceSelection(matrix.stem15_performance?.projection,continuity.entries,continuity.continuity_attempt,report.checkout);
 continuity.policy='PHUMA_PAIR_V1_STEM05_06';
 const cellStudy=recoverCurrentCellStudyCohort({includeBridge:true});
 continuity.play_cell_provider=await observePlayCellProvider(fetch,cellStudy.records);

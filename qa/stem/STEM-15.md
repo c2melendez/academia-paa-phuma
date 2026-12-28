@@ -1,5 +1,17 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM PAA
 
+## AA-15 · 28-dic-2026 · ADM y STEM v2.2
+
+Base main `ecb0b487658cda4a31d57408be214f7c40f1c500` · [job 161650896240](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52271956299/job/161650896240) · [ZIP 18041015877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52271956299/artifacts/18041015877) · `sha256:dda0c63143552e419f3a7860e7a983895ecca7a381d37928936ed7a739161134`
+
+H15-01 · Se recuperan las mediciones de CI y las siete ventanas comparables del piloto de Operaciones. H15-02 · Las 18 identidades siguen en REVIEW por A_H_NOT_ADJUDICATED. SAC marca STALLED y el selector de macro-coverage.mjs aplicado por scripts/phuma-pair-baseline.mjs prioriza INVESTIGATE en esas 18. H15-03 · No transferir a ese piloto los 150 de Estudio ni los 24 de Simulacro de las cohortes nativas. Cursor de 80 sobre 1.042 ID, límite de lote 450. Control en tests/phuma-pair-certification.test.js. Repetir la comparación solo ante una ventana efectiva.
+
+[Observación de coordinación](https://github.com/c2melendez/Academia_Play/actions/runs/52275298361/artifacts/18041578025) · [flujo](https://github.com/c2melendez/Academia_Play/actions/runs/52275298361/artifacts/18041972457). 7.11 REVIEW_FULL_NATIVE_SCOPE. Registro y huellas en stem15_performance. Cambia la selección diagnóstica, sin crear escritores. Una campaña equivalente produce WAIT y una huella incompatible exige recuperar evidencia. Corrección candidata hasta verificar el ZIP sucesor en el consolidado.
+
+Cola inicial 3 s, pared 606 s, runner 669 s y unión 602 s. Tiempo activo académico, ahorro comparable, ritmo activo y eficacia posterior UNKNOWN. Medir durante el siguiente trabajo independiente. No se crean ventanas con cambios documentales. Cero altas o revocaciones observadas. Sin PASS, REUSE, despacho ni aceptación de producto.
+
+### Historial
+
 **Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación:** `a5fa762f5cfe53e5ea03bcbbdfce3dc7b6097859` (referencia de corte 26-dic)  
 **Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-15. **Resultado de esta auditoría:** implementación estructural parcial observada en PAA; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
 
