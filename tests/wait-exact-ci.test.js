@@ -160,9 +160,26 @@ test('served SHA rejects invalid expected identity or insecure URL before any re
  }
 });
 
-import {compatibleM0,verifiedProducer} from '../scripts/wait-exact-ci.mjs';
+import {compatibleM0,verifiedProducer,readM0Zip} from '../scripts/wait-exact-ci.mjs';
 import {testObservation} from '../scripts/qa-module.mjs';
 test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=>{
+ const zip=body=>{
+  const fixture=spawnSync('python3',['-c',`import io,sys,zipfile
+out=io.BytesIO()
+with zipfile.ZipFile(out,'w') as z:
+ z.writestr('qa-m0.json',sys.stdin.buffer.read())
+sys.stdout.buffer.write(out.getvalue())`],{input:body});
+  assert.equal(fixture.status,0);
+  return fixture.stdout;
+ };
+ const hash=body=>'sha256:'+createHash('sha256').update(body).digest('hex');
+ const valid=zip('{"tests":{"ok":true}}');
+ assert.deepEqual(readM0Zip(valid,hash(valid)),{tests:{ok:true}});
+ assert.throws(()=>readM0Zip(valid,'sha256:'+'0'.repeat(64)),/integrity/);
+ for(const invalid of ['{"tests":{"ok":false,"ok":true}}','{"ms":1e999}','{"ok":NaN}']){
+  const bad=zip(invalid);
+  assert.throws(()=>readM0Zip(bad,hash(bad)),/ambiguous M0|non-finite M0/);
+ }
  const runtime={checkout:SHA};
  const env={GITHUB_EVENT_NAME:'push',GITHUB_SHA:SHA,GITHUB_REF:'refs/heads/main',GITHUB_JOB:'validate',
   GITHUB_REPOSITORY:'c2melendez/academia-paa-phuma',GITHUB_RUN_ID:'1',GITHUB_RUN_ATTEMPT:'2'};
@@ -188,6 +205,13 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.equal(compatibleM0(report,run,{checkout:OTHER}),false);
  const current=createHash('sha256').update(JSON.stringify([...observation.tests].sort())).digest('hex');
  assert.equal(compatibleM0(report,run,runtime,{inventories:[current]}),true);
+ for(const tests of [['alpha','alpha'],['alpha # SKIP','old # SKIP'],['alpha','old # SKIP','alpha']]){
+  const changed=structuredClone(report);
+  changed.results[1].observation.tests=tests;
+  assert.equal(compatibleM0(changed,run,runtime,{inventories:[current]}),false);
+ }
+ assert.equal(testObservation(runtime,tap+'not ok 3 - mismatch\n',env),null);
+ assert.equal(compatibleM0(report,run,{...runtime,tree:OTHER},{inventories:[current]}),false);
  assert.equal(compatibleM0(report,run,runtime,{inventories:['0'.repeat(64)]}),false);
  const source=readFileSync(new URL('../scripts/wait-exact-ci.mjs',import.meta.url),'utf8');
  assert.ok(source.includes('"beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"'));

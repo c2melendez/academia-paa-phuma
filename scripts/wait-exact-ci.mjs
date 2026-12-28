@@ -101,6 +101,16 @@ const inventories=[
  "475e001d6cd1ee4ff0cc35ce041c06dd907fb379aada67bd07197ddd49581f1f",
  "78d862f529c7041aae9bba0ce4b458dc2199894513257355e99784fe26aff625"];
 const digest=b=>createHash('sha256').update(b).digest('hex');
+// Reviewed against push 52195781818 and Pages 52197031739. The sole
+// difference is a passing CI-only profile assertion. Require BOTH complete
+// multisets, including multiplicity. Never erase or accept an extra skip.
+export function coversPages(tests){
+ const profile='STEM-14 PAA: current Play --uni profiles are consumed without granting PASS';
+ const pin=rows=>digest(JSON.stringify([...rows].sort()));
+ return pin(tests)==='4b7e1192f19324eb2481747bb81fb55503af4fe19040bc74c62abeed870f0699'&&
+  tests.filter(t=>t===profile).length===1&&
+  pin(tests.map(t=>t===profile?t+' # SKIP':t))==='c2161a9e6e0daa28cfb7963348dd419ad8d9e2006da96083aa6464e3a7ec15f2';
+}
 export function compatibleM0(report,run,runtime,options={}){
  const allowed=options.inventories??inventories;
  const stages=['syntax','tests','coverage','quality','games','inventory','build'];
@@ -117,7 +127,8 @@ export function compatibleM0(report,run,runtime,options={}){
   o.attempt===String(run.run_attempt)&&o.command==='npm test'&&isDeepStrictEqual(o.runtime,runtime)&&
   Array.isArray(o.tests)&&o.tests.every(x=>typeof x==='string')&&
   isDeepStrictEqual(o.omitted,o.tests.filter(s=>s.endsWith(' # SKIP')).map(s=>s.slice(0,-7)).sort())&&
-  allowed.includes(digest(JSON.stringify([...o.tests].sort())));
+  (options.inventories ? allowed.includes(digest(JSON.stringify([...o.tests].sort()))) :
+   run.run_attempt===1&&coversPages(o.tests));
 }
 
 export function verifiedProducer(page,run){
@@ -129,14 +140,46 @@ export function verifiedProducer(page,run){
   j.head_sha===run.head_sha&&j.status==='completed'&&j.conclusion==='success';
 }
 
+// Parse only the approved data member. Reject ambiguous fields at every
+// depth before evaluating the TAP inventory or recording any reuse.
+export function readM0Zip(archive,expected){
+ if('sha256:'+digest(archive)!==expected)throw Error('M0 archive integrity mismatch');
+ const raw=execFileSync('python3',['-c',`import io,json,sys,zipfile
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("ambiguous M0 key")
+        result[key] = value
+    return result
+def reject(value):
+    raise ValueError("non-finite M0 value")
+def decode(raw):
+    import math
+    def finite(n):
+        value = float(n)
+        return value if math.isfinite(value) else reject(n)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_constant=reject, parse_float=finite)
+with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z:
+    if z.namelist().count('qa-m0.json') != 1 or z.getinfo('qa-m0.json').file_size > 1000000:
+        raise ValueError('unexpected M0 archive')
+    raw = z.read('qa-m0.json')
+    decode(raw)
+    sys.stdout.buffer.write(raw)`],{input:archive,timeout:10000,stdio:'pipe'});
+ return JSON.parse(raw);
+}
+
 function recoverM0(run){
  const env=process.env;
  if(env.GITHUB_EVENT_NAME!=='workflow_run'||env.GITHUB_JOB!=='build'||
     env.GITHUB_REPOSITORY!=='c2melendez/academia-paa-phuma')return false;
- let archive,artifact,runtime;
+ let archive,artifact,runtime,job;
+ const start=Date.now();
  try{
   const trigger=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH,'utf8')).workflow_run;
-  if(trigger.id!==run.id||trigger.run_attempt!==run.run_attempt||trigger.head_sha!==run.head_sha||
+  if(run.run_attempt!==1||trigger.event!=='push'||trigger.head_branch!=='main'||
+     trigger.head_repository?.full_name!==env.GITHUB_REPOSITORY||trigger.id!==run.id||trigger.run_attempt!==run.run_attempt||trigger.head_sha!==run.head_sha||
      trigger.workflow_id!==run.workflow_id||trigger.conclusion!=='success')return false;
   runtime=testRuntime();
   if(!runtime||runtime.checkout!==run.head_sha)return false;
@@ -144,23 +187,19 @@ function recoverM0(run){
    {timeout:30000,maxBuffer:32*1024*1024});
   const jobs=JSON.parse(api('runs/'+run.id+'/attempts/'+run.run_attempt+'/jobs?per_page=100'));
   if(!verifiedProducer(jobs,run))return false;
+  job=jobs.jobs.find(j=>j.name==='validate').id;
   const list=JSON.parse(api('runs/'+run.id+'/artifacts?name=m0-verification'));
-  if(list.total_count!==1)return false;
+  if(list.total_count!==1||list.artifacts?.length!==1)return false;
   artifact=list.artifacts[0];
-  if(artifact.expired||artifact.name!=='m0-verification'||artifact.workflow_run?.id!==run.id||
+  if(artifact.expired!==false||artifact.workflow_run?.head_branch!=='main'||artifact.name!=='m0-verification'||artifact.workflow_run?.id!==run.id||
     artifact.workflow_run.head_sha!==run.head_sha||!Number.isSafeInteger(artifact.id)||
     !/^sha256:[0-9a-f]{64}$/.test(artifact.digest))return false;
   archive=api('artifacts/'+artifact.id+'/zip');
  }catch{return false;}
- if('sha256:'+digest(archive)!==artifact.digest)throw Error('M0 archive integrity mismatch');
- // Read only the data member, never extract or execute the archive.
- const raw=execFileSync('python3',['-c',`import io,sys,zipfile
-z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))
-if z.namelist().count('qa-m0.json')!=1 or z.getinfo('qa-m0.json').file_size>1000000: sys.exit(1)
-sys.stdout.buffer.write(z.read('qa-m0.json'))`],{input:archive,timeout:10000});
- const report=JSON.parse(raw);
+ const report=readM0Zip(archive,artifact.digest);
  if(!compatibleM0(report,run,runtime))return false;
  console.log('STEM-09 M0 validate '+JSON.stringify({run:run.id,attempt:run.run_attempt,checkout:run.head_sha,
+  job,json_contract:"UNIQUE_KEYS_FINITE_V1",elapsed_ms:Date.now()-start,producer_tests_ms:report.results[1].durationMs,
   artifact:artifact.id,digest:artifact.digest,tests:report.results[1].observation.tests.length}));
  return true;
 }

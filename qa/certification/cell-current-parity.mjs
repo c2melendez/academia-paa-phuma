@@ -5,7 +5,8 @@ import {digest} from './incremental-index.mjs';
 // Historical C09 receipts remain bound to their original validator.
 const validators=new Map([
  ['5566cdf1a7d753e06b17ffa113208b034b092af0','3d6b77fa3e011145edef1091e6aebe503130861dbfede87c9cfa8b6fad41c3f4'],
- ['39f4a460e458db7f69f01e79c4c3e07f423d3115','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330']
+ ['39f4a460e458db7f69f01e79c4c3e07f423d3115','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330'],
+ ['3d99d26d642ede0f92fe1755ab1b37275b4b088d','6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330']
 ]);
 const links={
  'CE-01':['La célula como unidad funcional, continuidad de linaje y niveles de organización','Separar observación puntual de seguimiento y distinguir número de células de tamaño.','CE-T1','CE-T5-R4'],
@@ -118,6 +119,18 @@ export async function observePlayCellProvider(request=fetch,records){
 
 // Consume Play's own --uni observations. A structural match is never
 // authority to replace the historical contract or to admit a question.
+const reviewedProfiles={
+  "NATURALES-01": {
+    "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+    "contract_sha256": "ee15461fb1d0dfc0e0bf3d9ac8c970f9a455874089562bc434272ae27a6abf35",
+    "evidence_sha256": "56d6be198e0d7f494758ebe86eff86d5c8c486cf8a1e1e8f22a426e6a203a859"
+  },
+  "MAT-ARIT-01": {
+    "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+    "contract_sha256": "e024f049558dd13546fef9a59a05f3ecfa6bf55d9bff19ba712ada877c749ffd",
+    "evidence_sha256": "161613c1146f0b3f831e68eafdfd088612fb519d793a3ffb09b20c2046e0bc82"
+  }
+};
 export function tracePlayProfiles(route,read){
  const hash=b=>createHash('sha256').update(b).digest('hex');
  const expected=[
@@ -149,6 +162,13 @@ export function tracePlayProfiles(route,read){
   const raw=read(contractPath),contract=JSON.parse(raw);
   assert.equal(contract.block_id,block);
   assert.deepEqual(contract.subtopic_scope,spec.scope);
+  // Reviewed independently of the producer report. A self-consistent replacement
+  // of the plan and its reported digest must still fail closed.
+  const pin=reviewedProfiles[block];
+  assert.equal(r.sha256,pin.plan_sha256,'unreviewed UNI profile');
+  assert.equal(hash(raw),pin.contract_sha256,'foreign publication contract');
+  const evidence_sha256=hash(read(contract.evidence_ref));
+  assert.equal(evidence_sha256,pin.evidence_sha256,'foreign publication evidence');
   const impacted=Object.entries(contract.dependency_hashes)
    .filter(([file,pin])=>hash(read(file))!==pin).map(([file])=>file);
   const view='src/components/review/'+component+'.tsx';
@@ -161,7 +181,7 @@ export function tracePlayProfiles(route,read){
   const active='src/components/review/'+dispatched+'.tsx';
   const bytesActive=read(active).toString();
   const bridge=bytesActive.indexOf('<LearningBridge '),prediction=bytesActive.indexOf('aria-label="Descubrimiento"');
-  return {dispatcher_sha256:hash(dispatcher),dispatched_component:active,dispatched_sha256:hash(bytesActive),
+  return {evidence:contract.evidence_ref,evidence_sha256,promotion_authorized:false,dispatcher_sha256:hash(dispatcher),dispatched_component:active,dispatched_sha256:hash(bytesActive),
    same_component:active===view,bridge_before_prediction:block==='MAT-ARIT-01'?bridge>=0&&bridge<prediction:null,
    block,checkout:route.checkout,plan:path,plan_sha256:r.sha256,profiles:count,
    validator_sha256:receipt.validator_sha256,source:source.source_id,pages:source.pages,

@@ -1,0 +1,188 @@
+# STEM-13 — Activación de controles por obligación y linaje · ADM PAA-PHUMA
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `c33c9a18963f8d52e8894dd0f2a869626811d35b` (observación previa `31681e493f04d7435b421fe45c10cd9cb756d4c0`; anotación previa `4e50f6be8f3365978d2f63f98efdeaa22391512c`)  
+**Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance registrado. **Resultado actual:** implementación estructural observada con `BRANCH_NAME_GATE` residual; vigencia **REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a main, por `BRANCH_NAME_GATE` y por `DEPENDENCY_GRAPH_INCOMPLETE`.  
+**Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni autorización de REUSE selectivo.
+
+## 1. Alcance real e instrumentos nativos
+
+- Obligación histórica localizada: la condición `github.head_ref == 'adm/celula-m2-witness-visible-binding'` gobernaba en `.github/workflows/r54-bilateral.yml` (cuatro pasos y dos cargas de artefacto de reconciliación R3 de Célula) y la activación de pruebas de controlador exclusivo y Estudio. En `deploy.yml` esa condición se sustituyó por el selector operativo `cell_scope`.
+- `.github/workflows/deploy.yml`, job `browser-adm`: el paso `Resolve Cell candidate controls on the tested PR tree` (`id: cell_scope`, solo en `pull_request`) invoca `node scripts/qa-module.mjs --cell-scope` con `BASE_SHA` y escribe `required=<true|false>`. La misma expresión `github.event_name == 'pull_request' && steps.cell_scope.outputs.required == 'true'` activa las pruebas `audit-cell-repaired-exclusive-browser.mjs` y `audit-cell-study-repaired-browser.mjs` y las cargas de los artefactos `adm-cell-repaired-exclusive-browser-h` y `adm-cell-repaired-study-browser-h`: la misma decisión cubre prueba, recibo y recuperación.
+- `scripts/qa-module.mjs`: `cellCandidateScope()` devuelve `required: true` salvo PR con identidades SHA-40 válidas, `headSha === githubSha`, `firstParentSha === baseSha`, diff completo y cambio exactamente editorial en `README.md` (solo espacios al final de línea). Cualquier otro caso —evento `push`, identidad desconocida (`IDENTITY_UNKNOWN`), linaje incorrecto (`LINEAGE_MISMATCH`), diff incompleto (`DIFF_INCOMPLETE`), cambio sustantivo o mixto (`SUBSTANTIVE_OR_MIXED_CHANGE`)— exige los controles. `resolveCellCandidateScope()` deriva la decisión del diff Git real con `--no-renames`.
+- `tests/stem-10-cell-scope.test.js`: prueba nativa del selector para README editorial, README sustantivo, cambio funcional, cambio mixto con contrato, base ausente, linaje incorrecto, diff incompleto, evento `push` y resolución Git simulada. `tests/stem-adm-mechanisms.test.js` cubre espera por branch/SHA conservando intento y M1/M2, y rechazo de escritor o scope ajeno.
+- `.github/workflows/pages-docente.yml` y `scripts/wait-exact-ci.mjs`: la publicación exige `workflow_run` exitoso, evento `push`, `head_branch == 'main'` y `head_repository.full_name == github.repository`; `wait-exact-ci.mjs` exige checkout, intento y trabajos exactos de CI y falla cerrado ante productor inesperado. Se conservan las restricciones de confianza, evento, rama protegida y publicación.
+- Consumidor de artefactos y recibos: `scripts/publish-cell-exclusive-pending.mjs` (`prepareCellPublication()`) ata `qa/certification/evidence/ADM-cell-current-pair-equivalence.json` a `authority: EXECUTED_CURRENT_PAIR_EQUIVALENCE_NO_PASS`, `new_pass: 0`, `artifact_digest`, `review_head`, run/job/artifact y huellas de dependencias (`stale pair dependency`); no habilita el examen completo (`full_exam_enabled:false`) ni concede PASS.
+- Hallazgo residual `BRANCH_NAME_GATE`: subsisten 13 condiciones `github.head_ref == '<rama>'` en nueve workflows: `r54-bilateral.yml` (4 pasos con `adm/celula-m2-witness-visible-binding`), `adm-r238-cell-local-witness.yml`, `adm-r239-cell-pair-witness.yml`, `adm-r240-cell-level-witness.yml`, `adm-r241-cell-remaining-witness.yml`, `adm-r242-cell-reserved-witness.yml`, `adm-r246-cell-bilateral.yml`, `adm-r247-cell-coverage.yml` y `adm-r249-cell-composition.yml` (dos jobs, uno con `adm/celula-c09-ce03-20261212`). Esos controles usan SHAs fijos de Play, no publican ni conceden PASS, pero una rama sucesora con otro nombre los pierde y el nombre histórico por sí solo los activa.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `a7e99255ddb3ef838b5c525e92985c7e439ff399`). La celda STEM-13 conserva la adjudicación histórica (`IMPLEMENTADO`/`VIGENTE`, PR 322 validate run 50201022808, validate job 154822096877) y el bloque `stem_09_15_observations_20261217` registra la causa histórica y la intervención de PR #308 (`053f34b` activa controles por alcance y linaje en PR).
+
+- `qa/certification/criterion-impact.mjs` (blob `136a6e394d54e823b77f105b762facf0354305ad`) es el planificador 7.11; `criterionDependencySnapshot()` fija 29 rutas locales con `graph_complete: false`: persiste `DEPENDENCY_GRAPH_INCOMPLETE` y el REUSE selectivo sigue bloqueado.
+- `qa/certification/production-batches.mjs` (blob `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`) y el cursor de continuidad se contrastan como dependencias de trazabilidad del linaje.
+- El observador STEM-13 usa el selector nativo, el workflow, las pruebas y el consumidor de recibos; no crea ledger, gate ni cron paralelo.
+
+### Huellas E2 de main (Git blob SHA)
+
+| Archivo | Blob SHA |
+|---|---|
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `.github/workflows/r54-bilateral.yml` | `c48697f8c59b10a0119cf10483f28a31d103e3f0` |
+| `.github/workflows/pages-docente.yml` | `dd758c2c3c0537623cacdfb35301ea584dfe1704` |
+| `.github/workflows/adm-r238-cell-local-witness.yml` | `ee819606f4806e4e5dba6fdeedb6a5fb5aa85993` |
+| `.github/workflows/adm-r239-cell-pair-witness.yml` | `f4a3f9976590a5476194a659c383de45f10d793e` |
+| `.github/workflows/adm-r240-cell-level-witness.yml` | `f7f85fc370cc00e5cedd75ab4410117d42c6e7f6` |
+| `.github/workflows/adm-r241-cell-remaining-witness.yml` | `d76d32d7a1f85d753ead591f6890fb56589bbabc` |
+| `.github/workflows/adm-r242-cell-reserved-witness.yml` | `84a8db23c7dc44cd86ab6c754d44ff03b922850e` |
+| `.github/workflows/adm-r246-cell-bilateral.yml` | `1cbc77bc7f0335ad313b89c453e231243d927968` |
+| `.github/workflows/adm-r247-cell-coverage.yml` | `ce73ab697ef0063bd130e9a4a00beb7ece504c30` |
+| `.github/workflows/adm-r249-cell-composition.yml` | `6f9f13621aca778f65cb2d4f3544c64870d2c5ff` |
+| `.github/workflows/adm-cell-ce03-study-g.yml` | `2486a40f061442c8d08bf36fa965bee63baf3bd2` |
+| `scripts/qa-module.mjs` | `e2a2fc4e0274c7c4f8e40a37516f67e9deee1563` |
+| `scripts/publish-cell-exclusive-pending.mjs` | `3c0bf0d81a576b29a9c0b0cdaeb81433a334ebfe` |
+| `tests/stem-10-cell-scope.test.js` | `3e43763b9796ce6d6a49ce1693036b92e8e1a5cf` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+| `qa/certification/criterion-impact.mjs` | `136a6e394d54e823b77f105b762facf0354305ad` |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+
+## 3. Recibos E1 contrastados
+
+- Recibo histórico: [Run 50201022808 / job validate 154822096877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50201022808/job/154822096877) · PR 322 · checkout `5b6b2578bf5d28e0d926ca4b38bec1769265da45` · SUCCESS; la matriz cita también browser job 154822096503. No verifica los blobs actuales de main.
+- Observación local de este corte: implementación observada, vigencia REVALIDACIÓN PENDIENTE, aceptación NOT_GRANTED; hallazgos locales `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`. La CI del commit que publica el observador se anota en una sección posterior tras verificarla.
+
+## Recibos E1 del commit que publica el observador STEM-13 (2026-12-26)
+
+- Recibo E1: [Run 51975523082 / job browser-adm 160699912776](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082/job/160699912776) / [artefacto adm-r146-published-browser-h 17922568873](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082/artifacts/17922568873) · intento **1** · SUCCESS · rama `main` · checkout `31681e493f04d7435b421fe45c10cd9cb756d4c0` · SHA-256 `efc229a34ed6b187dca3c64f04e0b3bceb91f9760cc36f02cb4a9d60d9a480c8`.
+- Run Validate and build Academia PAA PHUMA [51975523082](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082): SUCCESS, intento 1, evento `push`; jobs validate `160699912295` y browser-adm `160699912776`, en éxito. [Artefacto m0-verification 17922807720](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082/artifacts/17922807720) · SHA-256 `79a3e0ec7466cb3c008555f539d25b9dc3ab73e6d380aa048a31c65f7a8bedf9`. [Artefacto adm-r184-proportions-published-browser-h 17923770133](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082/artifacts/17923770133) · SHA-256 `07cc15821b8460834fa170d3b6208bae40bbba527ed713a547b969cd8bfbec54`. [Artefacto adm-cell-partial-publication 17923561102](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523082/artifacts/17923561102) · SHA-256 `d8fd69b07187ab1db62e61c92ae9bfbd2f36638c494a3f8ae57de78312722d75`.
+- [Run Auditoría STEM horaria 51975523057 / job test 160699913041](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523057/job/160699913041) · intento 1 · SUCCESS · evento `push` · jobs stem05 `160699912678` y audit `160699994013`; ejecuta 65 pruebas, publica la observación local STEM-13 (`BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`) y adjunta [artefacto stem05-criterion-impact 17923085282](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523057/artifacts/17923085282) · SHA-256 `2241fef35e82c7be94616aceeb95e29ae26bf89c385d1bb0ec61b7bad842e9cd`.
+- [Run R54 bilateral visible screen 51975523071](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523071) · SUCCESS · intento 1 · evento `push`; [artefacto r54-bilateral-screen 17923110949](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51975523071/artifacts/17923110949) · SHA-256 `54567fd2c37ef1e4e8a7c099b0d2ff4f166b901342447b5229e753942f26c373`.
+- [Run Revisión docente - GitHub Pages 51976811708](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51976811708) · SUCCESS · evento `workflow_run` sobre `31681e49`, intento 1; jobs build `160703955428` en éxito y deploy `160704699179` omitido (skipped); sin artefacto `github-pages` adjunto.
+- Corrección de traza: el primer commit de publicación `db6e0ae4` mostró en CI `CHECKOUT_INCOMPLETE` para STEM-13 porque el `sparse-checkout` de `stem-audit.yml` no incluía los instrumentos nuevos; se corrigió en `31681e49` añadiendo los archivos y `.github/workflows`, y el run 51975523057 confirma `Implementación observada: True` con 65 pruebas y los hallazgos `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`. Su Validate 51973979028 y su Auditoría 51973979051 se citan solo como antecedente de la corrección.
+- Estos recibos documentan CI sobre el commit que publica el observador STEM-13; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE; `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` continúan.
+
+## Recibos E1 del commit de anotación (2026-12-26)
+
+- Recibo E1: [Run 51977527081 / job browser-adm 160706205329](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081/job/160706205329) / [artefacto adm-r146-published-browser-h 17923617592](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081/artifacts/17923617592) · intento **1** · SUCCESS · rama `main` · checkout `b41d4a801fbab7a154867d0840abbc079a0f7acf` · SHA-256 `c6a638051816a8fc2281fafed82275231b1aa63a6e408c9ecda904c1652afcce`.
+- Run Validate and build Academia PAA PHUMA [51977527081](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081): SUCCESS, intento 1, evento `push`; jobs validate `160706205453` y browser-adm `160706205329`, en éxito. [Artefacto m0-verification 17923147641](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081/artifacts/17923147641) · SHA-256 `47c54a6611d298485eb6b21ef092db53e6f759516eb359552375209d5a52704c`. [Artefacto adm-r184-proportions-published-browser-h 17923672422](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081/artifacts/17923672422) · SHA-256 `80288ed2796b47de0b3bb129c3a1df9863f783288563cfde12a981c32c1d5eaf`. [Artefacto adm-cell-partial-publication 17923434579](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527081/artifacts/17923434579) · SHA-256 `29218b6a1ad92c618c97b973bd0d02716a9417ff157658bfa078bf20b5b323f7`.
+- [Run Auditoría STEM horaria 51977527091 / job test 160706206005](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527091/job/160706206005) · intento 1 · SUCCESS · evento `push` · jobs stem05 `160706205679` y audit `160706291572`; ejecuta 65 pruebas, publica la observación local STEM-13 y adjunta [artefacto stem05-criterion-impact 17923154132](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527091/artifacts/17923154132) · SHA-256 `0046d9e3fa642bbb279333e522445d3785af33981137767c138b09af77508e05`.
+- [Run R54 bilateral visible screen 51977527141](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527141) · SUCCESS · intento 1 · evento `push`; [artefacto r54-bilateral-screen 17923626510](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51977527141/artifacts/17923626510) · SHA-256 `79e25595bfb378ed5797851bacba082d31ca356277df5aec21953192c6ca2aef`.
+- [Run Revisión docente - GitHub Pages 51978441452](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51978441452) · SUCCESS · evento `workflow_run` sobre `b41d4a80`; jobs build `160709109986` y deploy `160709730096`, en éxito; [artefacto github-pages 17923474777](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51978441452/artifacts/17923474777) · SHA-256 `cf94a54ae97bb4f8ac5370e4b0a48cdd28e2323013fb3d0854f7ac030958153f`.
+- Estos recibos documentan CI sobre el commit que anota los recibos en la ficha PAA; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE; `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` continúan.
+
+## Recibos E1 del commit que anota los recibos de anotación (2026-12-26)
+
+- Recibo E1: [Run 51979151733 / job browser-adm 160711383408](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733/job/160711383408) / [artefacto adm-r146-published-browser-h 17924012859](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733/artifacts/17924012859) · intento **1** · SUCCESS · rama `main` · checkout `4e50f6be8f3365978d2f63f98efdeaa22391512c` · SHA-256 `74deeb46147a17f8ac69da5c304f3f882deee241385339b0faa1336f2ad3d8a4`.
+- Run Validate and build Academia PAA PHUMA [51979151733](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733): SUCCESS, intento 1, evento `push`; jobs validate `160711382957` y browser-adm `160711383408`, en éxito. [Artefacto m0-verification 17924516116](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733/artifacts/17924516116) · SHA-256 `29b6b6bce27ea7315328293692aca6d03a6471048c81850f58e6577a5c65678e`. [Artefacto adm-r184-proportions-published-browser-h 17923389538](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733/artifacts/17923389538) · SHA-256 `3165ab81bd3e61a0da0e5a4e26767789b639f9d0ec4a3cd0398dd1e7322cbf31`. [Artefacto adm-cell-partial-publication 17924142528](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151733/artifacts/17924142528) · SHA-256 `c68d6fb2ff840bc9f1a4305df8ac3148476e038200fe5048b8e14306ec71f1c3`.
+- [Run Auditoría STEM horaria 51979151721 / job test 160711383673](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151721/job/160711383673) · intento 1 · SUCCESS · evento `push` · jobs stem05 `160711384006` y audit `160711466027`; ejecuta 65 pruebas, publica la observación local STEM-13 y adjunta [artefacto stem05-criterion-impact 17923668445](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151721/artifacts/17923668445) · SHA-256 `49364b1cf82c07c2a4c66a4af5e8702bbebc0aef6c20a40ffbba9c8b153573f9`.
+- [Run R54 bilateral visible screen 51979151804](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151804) · SUCCESS · intento 1 · evento `push`; [artefacto r54-bilateral-screen 17923862878](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51979151804/artifacts/17923862878) · SHA-256 `88e1bfc2cea778d4256b80a840bb25bca38dec78846f3491562341879c67f798`.
+- [Run Revisión docente - GitHub Pages 51980161911](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51980161911) · SUCCESS · evento `workflow_run` sobre `4e50f6be`, intento 1; jobs build `160714540719` y deploy `160715225053`, en éxito; [artefacto github-pages 17924197584](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51980161911/artifacts/17924197584) · SHA-256 `c3d5e50cb1c8f3d5f9af6c5d7e9e944eb3db4f00497ac236cbd700e71790110d`.
+- Estos recibos documentan CI sobre el commit que anota los recibos de anotación en la ficha PAA; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE; `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` continúan.
+
+
+## Recibos E1 del commit que anota los recibos de anotación en ficha PAA (2026-12-26)
+
+- Recibo E1: [Run 51981147393 / job browser-adm 160717656568](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393/job/160717656568) / [artefacto adm-r146-published-browser-h 17924967421](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393/artifacts/17924967421) · intento **1** · SUCCESS · rama `main` · checkout `c33c9a18963f8d52e8894dd0f2a869626811d35b` · SHA-256 `fcfed3a9b7808effd4d322666e8deda69bfe8e2d4ce93c50d80c5e7fc6f05875`.
+- Run Validate and build Academia PAA PHUMA [51981147393](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393): SUCCESS, intento 1, evento `push`; jobs validate `160717656327` y browser-adm `160717656568`, en éxito. [Artefacto m0-verification 17924907022](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393/artifacts/17924907022) · SHA-256 `b1a3b5eaa660da8cf0b5bf6c954c3918daa83d289cc38f35a3b5a439c963e450`. [Artefacto adm-r184-proportions-published-browser-h 17924738149](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393/artifacts/17924738149) · SHA-256 `070d4b2c4c60ac432b00d02487812fba7f2de2c9cb04418e36d1b7db414dbeb2`. [Artefacto adm-cell-partial-publication 17924638189](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147393/artifacts/17924638189) · SHA-256 `c8de97118d6c050d844124109cee22944f51a6a38f72d96c49b74955513e20c7`.
+- [Run Auditoría STEM horaria 51981147420 / job test 160717657366](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147420/job/160717657366): intento 1 · SUCCESS · evento `push` · jobs stem05 `160717657067` y audit `160717726705`; ejecuta 65 pruebas, publica la observación local STEM-13 y adjunta [artefacto stem05-criterion-impact 17924932914](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147420/artifacts/17924932914) · SHA-256 `655146aa28307f72a54ee267331bb489ccbb6ebe9788d3aefb1a78855dfb9231`.
+- [Run R54 bilateral visible screen 51981147396](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147396): SUCCESS, intento 1, evento `push`; [artefacto r54-bilateral-screen 17923709943](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51981147396/artifacts/17923709943) · SHA-256 `8b85ed4a89cb2513426462a4ee638bcedfa9ad3175b80436c357820ee4433c66`.
+- [Run Revisión docente - GitHub Pages 51982287187](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51982287187): SUCCESS, evento `workflow_run` sobre `c33c9a18`, intento 1; jobs build `160721294384` y deploy `160721939905`, en éxito; [artefacto github-pages 17924219988](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51982287187/artifacts/17924219988) · SHA-256 `f340052fc423c5dd8f840ef5a1712e79f6274c49b7188f870a0d298135a4295c`.
+- Estos recibos documentan CI sobre el commit que anota los recibos en la ficha PAA; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE; `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` continúan.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H13-01 | Sustitución de la condición por nombre de rama en controles de Célula | `deploy.yml` usa `cell_scope.outputs.required`; `cellCandidateScope()`/`resolveCellCandidateScope()` deciden por evento, identidad base/head/primer padre, diff completo y contenido editorial; cualquier duda exige controles. | OBSERVADO |
+| H13-02 | Misma decisión para prueba y recibo | La expresión de `cell_scope` activa las pruebas de controlador exclusivo y Estudio y las cargas de sus artefactos; una rama sucesora con el mismo alcance recibe las pruebas exigibles. | OBSERVADO |
+| H13-03 | Clasificación de la obligación histórica | Absorbido por alcance/linaje: pruebas de controlador exclusivo y Estudio, sus artefactos y la decisión `cell_scope`. Histórico: reconciliación R3 de pares y los workflows witness R238–R249 con SHAs fijos de Play. Vivo: el alcance no editorial exige controles en toda rama sucesora. | OBSERVADO |
+| H13-04 | Linaje, cambio ajeno y rama sin confianza | `cellCandidateScope()` exige PR, SHA-40, `headSha === githubSha`, primer padre igual a `BASE_SHA` y diff completo; falla cerrado ante incertidumbre. La excepción editorial solo aplica a PR con base válida. No se ejecutó un PR ajeno real en esta ventana. | OBSERVADO / SIN EJECUCIÓN DE PR AJENO EN ESTA VENTANA |
+| H13-05 | Restricciones de confianza, evento, rama protegida y publicación | `pages-docente.yml` exige `workflow_run` exitoso, `push`, `head_branch == 'main'` y mismo repositorio; `deploy.yml` valida `push`/`pull_request` a `main`; `adm-cell-ce03-study-g.yml` exige `head.repo.full_name == github.repository`. `wait-exact-ci.mjs` falla cerrado ante productor inesperado. | OBSERVADO |
+| H13-06 | Consumidor de artefactos y recibo ausente | `prepareCellPublication()` ata el recibo `ADM-cell-current-pair-equivalence.json` a run/job/artifact, digest, checkout y huellas de dependencias; rechaza dependencia obsoleta (`stale pair dependency`), mantiene `new_pass: 0` y `full_exam_enabled:false`. No se acreditó recuperación real de los artefactos `cell-current-pair-equivalence`/`cell-repaired-moment2` en esta ventana. | OBSERVADO / RECUPERACIÓN REAL NO ACREDITADA |
+| H13-07 | Compuertas por nombre de rama histórico persistentes | 13 condiciones `github.head_ref == '<rama>'` en nueve workflows (`r54-bilateral.yml` y witness R238–R249); una rama sucesora renombrada pierde esos controles y el nombre histórico los activa sin decidir por alcance. No publican ni conceden PASS; quedan como límite vivo. | OBSERVADO / BRANCH_NAME_GATE |
+| H13-08 | Grafo de dependencias incompleto | `criterion-impact.mjs` mantiene `graph_complete: false`; el observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` y el REUSE selectivo sigue bloqueado. | REVALIDACIÓN PENDIENTE |
+| H13-09 | Drift E1/E2 | El recibo histórico es de `5b6b2578` y los blobs de main difieren; renovar E1 sobre cada sucesor que cambie los instrumentos. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: verifica marcadores, estructura y pruebas; no ejecuta workflows, no abre PR ajenos ni demuestra recuperación real de artefactos en una rama sucesora.
+- La excepción editorial del selector solo omite dos controles browser específicos de Célula; M0, la suite base y las cohortes R146/R184 continúan ejecutándose.
+- Los workflows witness con compuerta por nombre de rama siguen siendo evidencia histórica con SHAs fijos; no se elevan a controles por alcance.
+- El recibo histórico no verifica los blobs de main; la CI del corte documenta la ejecución, no el consumo de producto ni publicación.
+- `DEPENDENCY_GRAPH_INCOMPLETE` continúa abierto.
+
+## 6. Recomendaciones y estado
+
+| Recomendación | Estado |
+|---|---|
+| Incorporar STEM-13 a `stem_audit.py`, contrastar selector de alcance, misma decisión prueba/recibo, linaje, confianza/publicación, consumidor de artefactos y compuertas por nombre de rama. | CORREGIDA_CANDIDATA; observación local con `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE`; pendiente CI del commit que la publica |
+| Mantener la sustitución de la condición por nombre de rama en los controles vivos de Célula y usar la misma decisión para prueba, recibo y recuperación. | OBSERVADO en `deploy.yml` y `scripts/qa-module.mjs` |
+| Retirar o migrar a detección de alcance/linaje las 13 compuertas por `head_ref` de `r54-bilateral.yml` y witness R238–R249. | PENDIENTE; observador reporta `BRANCH_NAME_GATE` |
+| Demostrar ejecución real en rama sucesora, PR ajeno/sin confianza, cambio indirecto y recibo ausente en entorno permitido. | PARCIAL: cubierto por pruebas nativas; falta ejecución real de sucesor y PR ajeno en CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 322; recibos del observador `31681e49` (run 51975523082, browser-adm 160699912776, artefacto 17922568873), del commit de anotación `b41d4a80` (run 51977527081, browser-adm 160706205329, artefacto 17923617592) y del commit que anota esos recibos `4e50f6be` (run 51979151733, browser-adm 160711383408, artefacto 17924012859) y del commit que anota los recibos de anotación en ficha PAA `c33c9a18` (run 51981147393, browser-adm 160717656568, artefacto 17924967421) anotados; no queda commit de anotación posterior pendiente en esta cadena |
+| Completar el grafo de dependencias del planificador 7.11. | ABIERTA; observador reporta `DEPENDENCY_GRAPH_INCOMPLETE` |
+
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-13 y consume los prerrequisitos 01/04/05/06. La activación por alcance y linaje sustituye la condición histórica en los controles vivos, no confía en etiquetas del autor ni nombres de rama para omitir controles o conceder privilegios y no adjudica semánticamente. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** el alcance y el linaje no sustituyen A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+
+## 7. Instrumentación, continuidad y dictamen
+
+Auditor nativo: `.github/scripts/stem_audit.py`; pruebas: `.github/scripts/test_stem_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta selector de alcance por contenido, misma decisión para pruebas y recibos, linaje exacto, restricciones de confianza y publicación, vínculo del consumidor de artefactos, pruebas nativas, invocación en CI y compuertas por nombre de rama histórico. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..12. Las señales `BRANCH_NAME_GATE` y `DEPENDENCY_GRAPH_INCOMPLETE` conservan las limitaciones.
+
+**Dictamen STEM-13 PAA:** implementación estructural observada con `BRANCH_NAME_GATE` residual; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. Próxima acción: migrar las compuertas históricas por nombre de rama a alcance/linaje y demostrar ejecución real en rama sucesora y PR sin confianza; completar el grafo de dependencias.
+
+## Observación local STEM-13 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos locales: `BRANCH_NAME_GATE` (13 condiciones `head_ref ==` en r54-bilateral.yml, adm-r238, adm-r239, adm-r240, adm-r241, adm-r242, adm-r246, adm-r247 y adm-r249) y `DEPENDENCY_GRAPH_INCOMPLETE`. No se reportan ausencias de selector de alcance, misma decisión prueba/recibo, linaje, confianza/publicación, consumidor de artefactos, pruebas nativas, invocación CI ni guardia sin PASS. Esta observación es estática: no ejecuta workflows ni ramas remotas y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51975523057, job audit 160699994013, éxito, 65 pruebas).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-13
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `a8383888575211eefc009dcbdda0484dd27cd11816905faf079058f1149826b9`
+- Acción del informe · Conservar controles por alcance y linaje de rama
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-13 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-13 · main 6f25dca3 · REVIEW. Δ 0. Revalidate only on successor contract, branch/SHA or writer-scope change.
+
+
+### ADM · AA-13 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 8 metadatos verificados, 19 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AA-13 · main e437e25d · REVIEW. Δ 0 cierres. Revalidate only on successor contract, branch/SHA or writer-scope change.
+
+### AA-13 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 8 metadatos y 19 huellas verificadas, 0 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-13 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 8 metadatos y 19 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-13 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-13 · 28-dic-2026 · ADM · revisión de linaje
+
+STEM v2.2 §12 y ADM v2.2 en Academia_Play ce5dfe56. [Entrada 18028620098](https://github.com/c2melendez/Academia_Play/actions/runs/52239592403/artifacts/18028620098) PARCIAL. [main observado](https://github.com/c2melendez/academia-paa-phuma/commit/3ca2198af6b4b0f9dc9ed05dc5858d2234d49fa9) · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) en `stem13_lineage`. Dependencias 01/04/05/06 verificadas. Plan 7.11 REVIEW_FULL_NATIVE_SCOPE, 30 fuentes, 1042 ID, cola 18026013254. SAC INTERVENE por falta de prueba enlazada, sin ventanas comparables ni ahorro atribuible.
+
+H13-01 a H13-06 · browser-adm, controlador exclusivo y Estudio de Célula en PR. [Referencia](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52236093283). Se conserva el selector nativo. El auditor contrasta ahora el log del checkout probado con ambos padres y la decisión exigible mediante `--stem13-dir DIR` (job.log y ZIP por ID si corresponde). Una rama renombrada conserva el alcance. El nombre anterior no acredita confianza. README editorial aislado conserva la excepción nativa. Cambio indirecto, identidad incierta o recibo ausente exigen revisión amplia. El coordinador debe verificar origen, integración y éxito antes de aceptar evidencia.
+
+H13-09 · corrección candidata frente al desfase E1. H13-07 BRANCH_NAME_GATE pendiente en 13 condiciones de R54 y R238–249. Testigos de versiones fijas fuera del par activo, sin transferencia. H13-08 grafo incompleto. Recuperar el PR sucesor y confirmar árbol, intento y resultados en main. Ante deriva o ausencia, revisar en alcance completo sin reutilizar. Δ 0 cierres hasta recibo transversal. Pruebas positivas y negativas en [test_stem_audit.py](../../.github/scripts/test_stem_audit.py). Sin PASS, REUSE, adjudicación ni publicación.
+
+### AA-13 · 28-dic-2026 · H13-08 · recuperación de Estudio
+
+El [ZIP 18029946479](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52244418794/artifacts/18029946479) de #414 difería del [ZIP 18025444015](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52236093283/artifacts/18025444015) en el orden de llegada de los registros. Los 150 ID únicos, sus 300 rutas y todos los campos coinciden tras ordenar por ID y separar el checkout. Huella de comparación SHA-256 `3eba9fda84d3d360dc59e7e71d66b8edadfeb7aa5f9ba72c4916b22ade492cfe`. Se verifica aparte el digest original de cada ZIP y su revisión. Corrección candidata en stem13_payload. La prueba test_study_order_is_not_identity conserva la equivalencia por permutación y rechaza omisiones, duplicados y diferencias de resultado. Revalidar con el sucesor y ambos artefactos. Sin PASS ni REUSE.

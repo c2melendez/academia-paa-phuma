@@ -1,0 +1,104 @@
+# STEM-06 · Continuidad y recuperación · PAA
+
+**Parcial · 24 de diciembre de 2026**
+Corte de main `92d93f3` (observación STEM-06 añadida en este corte; CI del corte en éxito).
+
+## Auditoría independiente STEM-06 · corte 2026-12-24 · PAA
+
+**Alcance:** continuidad y recuperación por intento compartido, publicación CAS, reclamación del escritor, momentos M1/M2, cursor de continuidad y planificador 7.11. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Lectura y publicación CAS.** `qa/certification/continuity-cas.mjs` (blob `dc2368b9702d9e386dd4bb5dd3d8875d76990644`) implementa `readSharedAttempt`, `publishCas`, `casClaimWriter` y `claimCurrentBatch`. La publicación es no forzada y compara `expectHead`.
+- **Intento y momentos.** `qa/certification/production-batches.mjs` (blob `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549`) conserva `validAttempt`, `createContinuityAttempt`, `observeContinuity`, `recordMoment` y `claimWriter`.
+- **Cursor de continuidad.** `qa/certification/current-continuity-cursor.mjs` (blob `c9f4cb22e3e090450765f3dbbd3be7a833e882f2`) deriva y valida el cursor inicial; el límite 80 es tamaño de ola, no detención.
+- **Pruebas.** `tests/stem-adm-mechanisms.test.js` (blob `6cff49f34f890afb8fa98916d8c69831a15a3abe`) y `tests/adm-current-continuity-cursor.test.js` (blob `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4`) cubren continuidad, CAS y cursor.
+- **CI.** `.github/workflows/stem-audit.yml` (blob `2bc8ffdcde6ea211e058ba722726daa650573d7a`) incluye `continuity-cas.mjs` y `current-continuity-cursor.mjs`.
+- **Planificador 7.11.** `qa/certification/criterion-impact.mjs` conserva `reuse_authorized:false` y `new_pass:0`.
+
+### Trazabilidad, huellas y dependencias
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/continuity-cas.mjs` | `dc2368b9702d9e386dd4bb5dd3d8875d76990644` |
+| `qa/certification/production-batches.mjs` | `586f4bf29052e2a2e516b7c1cd5fa1c27f5a5549` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| `scripts/phuma-pair-baseline.mjs` | `e84dd5e099dc062bb92fce6be19e1b260686e682` |
+| `tests/stem-adm-mechanisms.test.js` | `6cff49f34f890afb8fa98916d8c69831a15a3abe` |
+| `tests/adm-current-continuity-cursor.test.js` | `bd1b5204a79ba9eb86577c3ccbfdec6fdfda6cf4` |
+| `.github/workflows/deploy.yml` | `f1661c3bcb7da8ef8d057b3ad70bec8eded31a79` |
+| `.github/workflows/stem-audit.yml` | `2bc8ffdcde6ea211e058ba722726daa650573d7a` |
+
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` declara STEM-06 `IMPLEMENTADO—VIGENTE` con recibos históricos, no de este HEAD.
+- No se ha reclamado ni abierto un escritor en el remoto de producción.
+
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `92d93f3`: `Auditoría STEM horaria` run `51679583588` en éxito (test job `159751467521`, stem05 `159751468189`, auditor `159751557069`), `R54 bilateral visible screen` run `51679583466` en éxito (compare `159751466977`) y `Validate and build Academia PAA PHUMA` run `51679583398` en éxito (validate `159751467183`, browser-adm `159751466805`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+
+### Hallazgos
+
+- **H-06-01 · Continuidad, CAS y cursor observados.** La lectura compartida, la publicación no forzada, la reclamación del escritor, el intento con M1/M2 y el cursor están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-06-02 · No se ejecutó CAS real en producción.** Las pruebas usan repositorios aislados; no hay lease ni escritor abierto en el remoto real. Estado: **LÍMITE VIGENTE**.
+- **H-06-03 · El planificador 7.11 no vincula recibos STEM-06.** Solo se usa como planificador; no referencia recibos ni bytes STEM-06. Estado: **ABIERTA**.
+- **H-06-04 · Recibo E1 histórico no es del HEAD.** El E1 de STEM-06 es histórico; no hay recibo E1 del HEAD actual. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-06
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-06 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-06-01 — Mantener la reclamación explícita ligada al intento persistente.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-02 — No abrir ni reclamar un escritor en el remoto de producción sin autorización.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-03 — Vincular recibos y bytes STEM-06 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-06-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-06-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** continuidad y recuperación observadas en PAA con CAS, intento y cursor; la ejecución real en producción y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-06
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `efe5d487c7208759498f28ae84c3a67d3b94edfc0cd1b5d3b7e0657ee974f777`
+- Acción del informe · Reconciliar estado de banco, forma y publicación
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-06 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-06 · main 6f25dca3 · REVIEW. Δ 0. Read continuity_attempt and require a frozen batch, matching checkout and expected head for each explicit claim.
+
+
+### ADM · AA-06 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 0 metadatos verificados, 0 huellas verificadas y 9 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AA-06 · main e437e25d · REVIEW. Δ 0 cierres. 1042 ID y 346 lotes iguales a 17947224583, COMPARED desde espanol-avanzado-24. 327/8336 vínculos, 8009 ausentes. M0 17948138608 usa RECOVER_BASELINE, 364 lotes desde blandas-avanzado-20. No mezclar cursores. Cambió stem-audit.yml. Snapshot coincidente entre productores actuales, divergencia anterior rechazada.
+
+### AA-06 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 0 metadatos y 0 huellas verificadas, 9 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-06 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 0 metadatos y 0 huellas verificadas, 9 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-06 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-06 · 27 de diciembre de 2026 · Continuidad por ID y escritor
+
+ADM · STEM y ADM v2.2 · Academia_Play f56dcb39 · c2melendez/academia-paa-phuma · main `435fc71c9ce1a2e55e069900c4030dcd341fa1b9`. [Trabajo 161274892298](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52155116120/job/161274892298) · [ZIP 17994695923](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52155116120/artifacts/17994695923) · SHA-256 `09ad8d2ed80a87b4804ae63045937b4224e270990b0c5c851448af2d8e67db33`. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_06.
+
+**H-06-01/02 · R-06-01/02**. 1.042 ID y 364 lotes. RECOVER_BASELINE desde blandas-avanzado-20. Los 80 ID iniciales son una vista. Se validaron currentContinuityCursor y assertContinuitySnapshot. Intento 1 sin reinicio. Mantener separada la proyección COMPARED. La espera conserva el intento y M1/M2. Las pruebas CAS compiten en remotos aislados. Sin lease real ni escritura de producto.
+
+**H-06-03 · R-06-03**. El auditor anterior aceptaba un cursor desconectado del productor. Corrección candidata y pruebas negativas en `.github/scripts/test_stem_audit.py`. El índice conserva las huellas de fuente y dependencias y la proyección de los lotes 7.11 por ID, contenido, criterio y escritor para contrastar el recibo sucesor. RECOVER_EXISTING. Revisión amplia si cambia el contrato o la evidencia.
+
+**H-06-04 · R-06-04/05**. Δ 0 ID. Sin PASS, REUSE ni publicación. MEASURE_AND_CONTINUE por falta de ventanas SAC comparables. Verificar el ZIP integrado, controles y vigencia por consumidor en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Proyección automática pendiente.

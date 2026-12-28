@@ -140,8 +140,12 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
   if(r3&&(path===r3Audit||path===r3Pages))continue;
   const actual=gitBlob(read(path));
   if(path==='data/questionBank.js'&&matchesProportionsBank(expected,actual,read))continue;
+  // STEM-09: 2920dfb differs from dd758c2 only in the audit-only path
+  // classifier and its shell controls. Study build, selector and marker
+  // checks are byte-identical. This preserves only the historical observation.
   if(path==='.github/workflows/pages-docente.yml'&&expected==='8e699a7d318ef1d6ea6157ac90e7771deefafde5'&&
-     actual==='0a867592dd0756d1a4fd4c3690f342a59392198a')continue;
+     (actual==='0a867592dd0756d1a4fd4c3690f342a59392198a'||actual==='dd758c2c3c0537623cacdfb35301ea584dfe1704'||
+      actual==='2920dfb4830f730097af1e400c8ac16312c5a77b'))continue;
   // R208 updates only the candidate rows of the teacher bundle, after both
   // selector files are written. Preserve the historical observation only.
   if(path==='scripts/publish-revision-docente-publica.mjs'&&actual==='a1bb53f360999074767fb8899ea4a5fdc3871f37'&&

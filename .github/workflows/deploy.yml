@@ -15,15 +15,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Checkout pinned current Play profile source
+        uses: actions/checkout@v4
+        with:
+          repository: c2melendez/desafio-gramatical
+          ref: 3d99d26d642ede0f92fe1755ab1b37275b4b088d
+          path: play-current
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install current Play dependencies
+        working-directory: play-current
+        run: bun install --frozen-lockfile
+      - name: Validate Play UNI profiles and route dispatch
+        run: |
+          mkdir -p reports
+          cp scripts/adm-cell-current-route.mjs play-current/scripts/adm-cell-current-route.mjs
+          (cd play-current && node --import ./scripts/ts-resolve.mjs scripts/adm-cell-current-route.mjs > ../reports/adm-cell-current-route.json)
       # The native runner executes syntax, tests, coverage, quality, games,
       # inventory and build once; build includes the M1 quota guard.
       # Its nonzero exit preserves all mandatory gates and its report lists
       # each actual stage and elapsed time. Do not duplicate those commands.
       - name: Exercise fail-closed M0 QA runner
+        env:
+          ADM_PLAY_ROOT: play-current
+          ADM_PLAY_PROFILE_REPORT: reports/adm-cell-current-route.json
         run: npm run qa:m0
       - name: Append exact Cell partial projection after historical M0 build
         run: node scripts/publish-cell-exclusive.mjs
       - name: Measure PHUMA pair baseline without granting semantic PASS
+        env:
+          ADM_PLAY_ROOT: play-current
+          ADM_PLAY_PROFILE_REPORT: reports/adm-cell-current-route.json
         run: node scripts/phuma-pair-baseline.mjs
       - name: Upload M0 verification evidence
         if: always()
@@ -45,25 +69,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The merge checkout includes both parents. Unknown lineage or an
-          # incomplete diff keeps both isolated controls. Only an editorial
-          # README diff can be excluded, never contracts or executable data.
-          required=true
-          if [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]] &&
-             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]] &&
-             [[ "$(git rev-parse HEAD^1)" == "$BASE_SHA" ]] &&
-             git diff --no-renames --no-ext-diff --name-only -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/cell-scope"; then
-            mapfile -d '' -t paths < "$RUNNER_TEMP/cell-scope"
-            if [[ ${#paths[@]} == 1 && "${paths[0]}" == README.md ]] &&
-               git diff --quiet "$BASE_SHA" HEAD -- . ':(exclude)README.md' &&
-               git diff --quiet --ignore-space-at-eol "$BASE_SHA" HEAD -- README.md; then
-              required=false
-            fi
-          fi
-          echo "required=$required" >> "$GITHUB_OUTPUT"
+        run: node scripts/qa-module.mjs --cell-scope
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

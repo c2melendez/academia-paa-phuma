@@ -1,9 +1,13 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tracePlayProfiles} from '../qa/certification/cell-current-parity.mjs';
 import {auditIdentities} from '../src/certification/identity.js';
-import {buildIndex,digest} from '../qa/certification/incremental-index.mjs';
+import {buildIndex,digest,fingerprint} from '../qa/certification/incremental-index.mjs';
 import {attachCriterionEvidence,criterionImpact} from '../qa/certification/criterion-impact.mjs';
+import {criterionDependencySnapshot,criterionDependencyPolicy} from '../qa/certification/criterion-impact.mjs';
 import {simBatches,createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from '../qa/certification/production-batches.mjs';
 import {classifyIdentityPair,stimulusIdentityIndex} from '../qa/certification/preventive-originality.mjs';
 import {productivityReview,macroCoverage} from '../qa/certification/macro-coverage.mjs';
@@ -11,10 +15,31 @@ import {productivityReview,macroCoverage} from '../qa/certification/macro-covera
 const q={id:'op-1',area:'matematicas',topic:'Aritmética',subtopic:'Operaciones',level:'basico',bankVersion:3,prompt:'2 + 3',options:['4','5','6','7'],correct:1,explanation:'Suma dos y tres.'};
 const deps=digest('oracle v1');
 const policy={criterion_dependencies:{A:['source'],B:['oracle'],C:['source'],D:['source'],E:['source'],F:['source'],G:['source'],H:['ui']},dependency_hashes:{source:'a'.repeat(64),oracle:'b'.repeat(64),ui:'c'.repeat(64)}};
-const opts={dependencies:deps,...policy};
-const indexFor=(bank,options=policy)=>{
+const sourceFiles=Object.fromEntries([...'ABCDEFGH'].map(k=>[
+ 'qa/certification/fixtures/stem05-'+k+'.txt',Buffer.from('source bytes '+k)
+]));
+const sourceReceipts=[...'ABCDEFGH'].map(k=>{
+ const source_ref='qa/certification/fixtures/stem05-'+k+'.txt';
+ return {
+  id:q.id,criterion:k,criteria_revision:'7.11',repository:'c2melendez/academia-paa-phuma',
+  evidence_kind:'E1_CRITERION_SOURCE_FINGERPRINT',result:'success',
+  checkout:'1'.repeat(40),run_id:1,job_id:2,check_hash:fingerprint(q),
+  source_ref,source_sha256:createHash('sha256').update(sourceFiles[source_ref]).digest('hex')
+ };
+});
+const readSource=path=>sourceFiles[path];
+const evidenceOptions={...policy,source_receipts:sourceReceipts,readSource,
+ dependency_policy_complete:true,dependency_policy_mode:'EXACT_TEST_FIXTURE'};
+const opts={dependencies:deps,...evidenceOptions};
+const criterionEvidenceHash=row=>digest({
+ content_sha256:row.content_sha256,source_status:row.source_status,source_files:row.source_files,
+ source_sha256:row.source_sha256,source_receipt_sha256:row.source_receipt_sha256,
+ source_identity_sha256:row.source_identity_sha256,source_errors:row.source_errors,
+ dependencies:row.dependencies
+});
+const indexFor=(bank,options={})=>{
  const index=buildIndex(bank,auditIdentities(bank),[],deps);
- index.entries=attachCriterionEvidence(index.entries,bank,{dependencies:deps,...options});
+ index.entries=attachCriterionEvidence(index.entries,bank,{dependencies:deps,...evidenceOptions,...options});
  return index;
 };
 const task=(id,stage,criteria)=>({id,hash:'a'.repeat(64),scope:JSON.stringify(['naturales','Biología','Célula','basico']),stage,criteria});
@@ -32,7 +57,7 @@ test('STEM-05 PAA: per-criterion evidence revalidates only affected criterion an
  const changedStimulus=indexFor([{...q,prompt:'2 + 4'}]);
  assert.deepEqual(criterionImpact(changedStimulus.entries,base.entries,opts).records[0].stale_criteria,[...'ABCDEFGH']);
  const unrelatedFeedback=indexFor([{...q,explanation:'Otro feedback.'}]);
- assert.equal(criterionImpact(unrelatedFeedback.entries,base.entries,opts).records[0].stale_criteria.length,0);
+ assert.deepEqual(criterionImpact(unrelatedFeedback.entries,base.entries,opts).records[0].stale_criteria,['E']);
  assert.throws(()=>indexFor([q],{criterion_dependencies:{...policy.criterion_dependencies,H:['missing']},dependency_hashes:policy.dependency_hashes}),/Missing criterion dependency/);
  const forged=structuredClone(base.entries);delete forged[0].criterion_evidence.B.hash;
  assert.throws(()=>criterionImpact(forged,base.entries,opts),/per-criterion/);
@@ -42,7 +67,7 @@ test('STEM-05 PAA: planner consumes criterion impact and narrows REVALIDATE to a
  const base=indexFor([q]);
  const changed=indexFor([q],{...policy,dependency_hashes:{...policy.dependency_hashes,ui:'d'.repeat(64)}});
  const impact=criterionImpact(changed.entries,base.entries,opts);
- const criteria=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{kind:'INDIVIDUAL_CRITERION',criteria_revision:'7.11',source_sha256:'a'.repeat(64)}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
+ const criteria=Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{status:'ASSESSED_SUFFICIENT',score:3,reason:'fixture',evidence:[{kind:'INDIVIDUAL_CRITERION',criteria_revision:'7.11',source_sha256:base.entries[0].criterion_evidence[k].source_sha256}],...(k==='B'?{oracle_status:'VERIFIED'}:{})}]));
  const dossiers={authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',new_pass:0,criteria_revision:'7.11',records:[{id:q.id,content_hash:changed.entries[0].content_hash,semantic_status:'REVIEW',criteria_revision:'7.11',criteria,stale_criteria:[],decision:'SUBMIT_NATIVE_ADJUDICATION',pending:[],insufficient:[]}]};
  const plan=simBatches(changed,dossiers,[q],impact);
  const batch=plan.batches.find(b=>b.items.some(i=>i.id===q.id));
@@ -127,13 +152,13 @@ test('STEM-05: a well-formed but fabricated dependency digest cannot preserve a 
  const base=indexFor([q]);
  const changedOpts={...policy,dependency_hashes:{...policy.dependency_hashes,oracle:'e'.repeat(64)}};
  const changedOracle=indexFor([q],changedOpts);
- assert.deepEqual(criterionImpact(changedOracle.entries,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
+ assert.deepEqual(criterionImpact(changedOracle.entries,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].stale_criteria,['B']);
  const forged=structuredClone(changedOracle.entries);
  const old=base.entries[0].criterion_evidence.B.dependencies;
  forged[0].criterion_evidence.B.dependencies=old;
- forged[0].criterion_evidence.B.hash=digest({content_sha256:forged[0].criterion_evidence.B.content_sha256,source_sha256:forged[0].criterion_evidence.B.source_sha256,dependencies:old});
- assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].stale_criteria,['B']);
- assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
+ forged[0].criterion_evidence.B.hash=criterionEvidenceHash(forged[0].criterion_evidence.B);
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].stale_criteria,['B']);
+ assert.deepEqual(criterionImpact(forged,base.entries,{dependencies:deps,...evidenceOptions,...changedOpts}).records[0].preserved_criteria,[...'ACDEFGH']);
 });
 
 test('STEM-07: absent and altered Play capabilities never propagate item data',async()=>{
@@ -153,6 +178,60 @@ test('STEM-05: never treat an unmatched index as its own historical baseline',as
  assert.equal(result.status,'RECOVER_BASELINE');
  assert.equal(result.stale_ids,null);
 });
+test('STEM-05 PAA: source bytes are read and a changed source invalidates only its criterion',()=>{
+ const base=indexFor([q]);
+ const changedFiles={...sourceFiles,'qa/certification/fixtures/stem05-A.txt':Buffer.from('changed source bytes A')};
+ const changedRead=path=>changedFiles[path];
+ const current=indexFor([q],{readSource:changedRead});
+ const impact=criterionImpact(current.entries,base.entries,{dependencies:deps,...evidenceOptions,readSource:changedRead});
+ assert.deepEqual(impact.records[0].stale_criteria,['A']);
+ assert.equal(impact.records[0].source_missing_criteria.includes('A'),true);
+ assert.equal(impact.reuse_authorized,false);
+});
+test('STEM-05 PAA: missing 7.11 source receipts and incomplete dependency policy fail closed',()=>{
+ const base=indexFor([q]);
+ const missing=indexFor([q],{source_receipts:[]});
+ const missingImpact=criterionImpact(missing.entries,base.entries,{dependencies:deps,...evidenceOptions,source_receipts:[]});
+ assert.deepEqual(missingImpact.records[0].stale_criteria,[...'ABCDEFGH']);
+ const incomplete=indexFor([q],{dependency_policy_complete:false});
+ const incompleteImpact=criterionImpact(incomplete.entries,base.entries,{dependencies:deps,...evidenceOptions,dependency_policy_complete:false});
+ assert.deepEqual(incompleteImpact.records[0].stale_criteria,[...'ABCDEFGH']);
+ assert.equal(incompleteImpact.dependency_policy_complete,false);
+});
+test('STEM-05 PAA: dependency snapshot fingerprints the existing native graph without claiming selective completeness',()=>{
+ const snapshot=criterionDependencySnapshot();
+ assert.equal(snapshot.graph_complete,false);
+ assert.equal(snapshot.policy_mode,'BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC');
+ for(const path of ['qa/certification/criterion-impact.mjs','qa/certification/adjudication-current.mjs',
+  'qa/certification/production-batches.mjs','qa/certification/current-continuity-cursor.mjs',
+  'data/questionBank.js','tests/operationsR1-oracle.mjs','.github/workflows/stem-audit.yml','.github/workflows/pages-docente.yml','qa/certification/native-admission-segment-current.mjs'])
+  assert.ok(snapshot.paths.includes(path),path);
+ assert.ok(Object.values(snapshot.hashes).every(value=>/^[a-f0-9]{64}$/.test(value)));
+ const policy=criterionDependencyPolicy(snapshot);
+ assert.deepEqual(Object.keys(policy.criterion_dependencies),[...'ABCDEFGH']);
+ assert.equal(policy.dependency_policy_complete,false);
+});
+test('STEM-05 PAA: criterion dependency fingerprint participates in continuity CAS',async()=>{
+ const {assertContinuitySnapshot}=await import('../qa/certification/current-continuity-cursor.mjs');
+ const expected={checkout:'a'.repeat(40),dependencies:'b'.repeat(64),ledger:'c'.repeat(64),criterion_dependencies:'d'.repeat(64)};
+ assert.doesNotThrow(()=>assertContinuitySnapshot(expected,{...expected}));
+ assert.throws(()=>assertContinuitySnapshot(expected,{...expected,criterion_dependencies:'e'.repeat(64)}),/criterion_dependencies/);
+});
+
+test('STEM-05 PAA: new and removed IDs are reported without dropping the cohort',()=>{
+ const base=indexFor([q]);
+ const q2={...q,id:'op-2',prompt:'3 + 4'};
+ const current=indexFor([q,q2]);
+ const impact=criterionImpact(current.entries,base.entries,opts);
+ assert.deepEqual(impact.new_ids,['op-2']);
+ assert.deepEqual(impact.removed_ids,[]);
+ assert.deepEqual(impact.records.find(x=>x.id==='op-2').stale_criteria,[...'ABCDEFGH']);
+ const onlyNew=indexFor([q2],{source_receipts:[]});
+ const changed=criterionImpact(onlyNew.entries,base.entries,{dependencies:deps,...evidenceOptions,source_receipts:[]});
+ assert.deepEqual(changed.new_ids,['op-2']);
+ assert.deepEqual(changed.removed_ids,['op-1']);
+});
+
 
 test('STEM-08: reconcile losses with recorded revocations and exclude missing counts',()=>{
  const loss={net_semantic_pass:-1,revoked:2,integrated:0,published:0};
@@ -293,4 +372,181 @@ test('STEM-09 to STEM-15: native ADM PAA matrix has 15 unique cells and no PASS 
   assert.ok(c.next_action);
  }
  assert.equal(new Set(matrix.cells.map(c=>c.mechanism)).size,15);
+});
+
+test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow and does not alter Pages deployment',()=>{
+ const audit=readFileSync('.github/workflows/stem-audit.yml','utf8');
+ const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
+ const pages=readFileSync('.github/workflows/pages-docente.yml','utf8');
+ const nativeAdmission=readFileSync('qa/certification/native-admission-segment-current.mjs','utf8');
+ assert.ok(audit.includes('  stem05:'));
+ assert.ok(audit.includes('node scripts/phuma-pair-baseline.mjs'));
+ assert.ok(audit.includes("if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'"));
+ assert.ok(audit.includes('artifact-ids: 17012826874'));
+ assert.ok(audit.includes('qa/certification/criterion-impact.mjs'));
+ assert.ok(audit.includes('qa/certification/native-admission-segment-current.mjs'));
+ assert.ok(audit.includes('scripts/phuma-pair-baseline.mjs'));
+ assert.ok(!deploy.includes('STEM-05'));
+ assert.ok(pages.includes('id: publication_scope'));
+ assert.ok(pages.includes('needs.build.outputs.publish'));
+ assert.ok(pages.includes('PAGES_PUBLICATION_REQUIRED'));
+ assert.ok(nativeAdmission.includes("actual==='dd758c2c3c0537623cacdfb35301ea584dfe1704'"));
+});
+
+
+import {createHash as digest14} from 'node:crypto';
+const cryptoHash14=b=>digest14('sha256').update(b).digest('hex');
+test('STEM-14 PAA: current Play --uni profiles are consumed without granting PASS', {skip: !process.env.ADM_PLAY_ROOT}, () => {
+ const root=process.env.ADM_PLAY_ROOT;
+ const reportPath=process.env.ADM_PLAY_PROFILE_REPORT||'reports/adm-cell-current-route.json';
+ const route=JSON.parse(readFileSync(reportPath,'utf8'));
+ const readPlay=path=>readFileSync(join(root,path));
+ const observed=tracePlayProfiles(route,readPlay);
+ assert.equal(observed.length,2);
+ const cell=observed[0],operations=observed[1];
+ for(const row of observed){
+  assert.equal(row.promotion_authorized,false);
+  for(const file of [row.contract,row.evidence]){
+   assert.throws(()=>tracePlayProfiles(route,path=>path===file?Buffer.concat([readPlay(path),Buffer.from(' ')]):readPlay(path)),/foreign publication/);
+  }
+ }
+ const altered=Buffer.concat([readPlay(cell.plan),Buffer.from(' ')]);
+ const forged=structuredClone(route);
+ forged.profiles[0].report.sha256=cryptoHash14(altered);
+ assert.throws(()=>tracePlayProfiles(forged,path=>path===cell.plan?altered:readPlay(path)),/unreviewed UNI profile/);
+ assert.equal(cell.block,'NATURALES-01');
+ assert.equal(cell.same_plan,false);
+ assert.equal(cell.same_component,true);
+ assert.equal(cell.status,'REVIEW');
+ assert.equal(cell.new_pass,0);
+ assert.ok(cell.impacted.includes('src/components/review/CellReviewR4.tsx'));
+ assert.equal(operations.block,'MAT-ARIT-01');
+ assert.equal(operations.same_plan,false);
+ assert.equal(operations.same_component,false);
+ assert.equal(operations.status,'REVIEW');
+ assert.equal(operations.new_pass,0);
+ const clone=value=>JSON.parse(JSON.stringify(value));
+ const foreign=clone(route);foreign.checkout='0000000000000000000000000000000000000000';
+ assert.throws(()=>tracePlayProfiles(foreign,readPlay),/foreign Play revision/);
+ const validatorDrift=clone(route);validatorDrift.profiles[0].validator_sha256='0'.repeat(64);
+ assert.throws(()=>tracePlayProfiles(validatorDrift,readPlay),/validator revision drift/);
+ const stalePlan=clone(route);stalePlan.profiles[0].report.sha256='0'.repeat(64);
+ assert.throws(()=>tracePlayProfiles(stalePlan,readPlay),/stale profile/);
+ const dispatchDrift=path=>path==='src/routes/index.tsx'?Buffer.from('export {};'):readPlay(path);
+ assert.throws(()=>tracePlayProfiles(route,dispatchDrift),/route dispatch drift/);
+});
+
+test('STEM-05 7.11: reviewed dossiers bind assessed criteria only and reject altered sources',async()=>{
+ const {BANK}=await import('../data/questionBank.js');
+ const {checkDependencies}=await import('../qa/certification/check-provenance.mjs');
+ const {reviewNumericReceiptSources,projectDossiers}=await import('../qa/certification/adjudication-current.mjs');
+ const {reviewedDossierSources}=await import('../qa/certification/criterion-impact.mjs');
+ const {receipts}=JSON.parse(readFileSync('qa/certification/verified-checks.json'));
+ const dependencies=checkDependencies();
+ const index=reviewNumericReceiptSources(buildIndex(BANK,auditIdentities(BANK),receipts,dependencies),receipts);
+ const dossiers=projectDossiers(index,BANK,receipts,dependencies);
+ const rows=reviewedDossierSources(index.entries,dossiers);
+ const pairs=new Set(rows.map(r=>r.id+'|'+r.criterion));
+ assert.equal(pairs.size,327);
+ assert.equal(new Set(rows.map(r=>r.id)).size,48);
+ for(const r of dossiers.records)for(const [k,c] of Object.entries(r.criteria)){
+  assert.equal(pairs.has(r.id+'|'+k),['ASSESSED_SUFFICIENT','ASSESSED_INSUFFICIENT'].includes(c.status));
+ }
+ const id='matematicas-v2-basico-0';
+ const e=index.entries.find(x=>x.id===id),q=BANK.find(x=>x.id===id);
+ const options={dependencies,...criterionDependencyPolicy(criterionDependencySnapshot()),source_receipts:rows};
+ const inspect=readSource=>attachCriterionEvidence([e],[q],{...options,readSource})[0].criterion_evidence;
+ const valid=inspect(readFileSync);
+ assert.equal(valid.B.source_status,'BOUND_7.11');
+ assert.equal(valid.B.source_files.length,3);
+ const edited=inspect(path=>path==='tests/operationsR1-oracle.mjs'?Buffer.from('changed'):readFileSync(path));
+ assert.equal(edited.B.source_status,'STALE_7.11');
+ assert.deepEqual(edited.H,valid.H);
+ const altered=structuredClone(dossiers);
+ altered.records.find(r=>r.id===id).criteria.B.score=0;
+ const rejected=reviewedDossierSources(index.entries,altered);
+ assert.ok(!rejected.some(r=>r.id===id));
+ assert.deepEqual(rejected,rows.filter(r=>r.id!==id));
+ const swapped=reviewedDossierSources([{...e,check_hash:'0'.repeat(64)}],dossiers);
+ assert.deepEqual(swapped,[]);
+ assert.throws(()=>reviewedDossierSources(index.entries,{...dossiers,criteria_revision:'7.10'}));
+});
+
+import {planStem03Overlap} from '../qa/certification/criterion-impact.mjs';
+test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
+ const run=(rows,read)=>planStem03Overlap('a'.repeat(40),rows,read);
+ const item={id:'one',content_hash:'b'.repeat(64)};
+ const receipt=run([item,{...item,id:'two'}]);
+ assert.equal(receipt.decision,'KEEP_DISTINCT_OBLIGATIONS');
+ assert.equal(receipt.repeated_content_groups,1);
+ assert.equal(new Set(receipt.jobs.map(j=>j.obligation)).size,2);
+ assert.equal(receipt.reuse_authorized,false);
+ assert.equal(receipt.new_pass,0);
+ assert.throws(()=>run([item,item]),/identity/);
+ assert.throws(()=>run([{...item,content_hash:'stale'}]),/identity/);
+ assert.notEqual(run([item]).inventory_sha256,run([{...item,id:'other'}]).inventory_sha256);
+ for(const path of [".github/workflows/deploy.yml", ".github/workflows/stem-audit.yml", "qa/certification/preventive-originality.mjs", ".github/workflows/stem03-bilateral.yml"]){
+  const changed=run([item],p=>p===path?'changed':readFileSync(p));
+  assert.equal(changed.decision,'REVIEW');
+  assert.deepEqual(changed.changed,[path]);
+ }
+});
+
+import {observeNativeM0} from '../qa/certification/criterion-impact.mjs';
+test('STEM-04: bind native M0 and reject stale, partial or substituted obligations',()=>{
+ const checkout='a'.repeat(40);
+ const shape=[
+  ["syntax", null, null],
+  ["tests", null, null],
+  ["coverage", null, null],
+  ["quality", null, null],
+  ["games", null, null],
+  ["inventory", null, null],
+  ["build", "syntax", [["npm", ["run", "check:m1"]], ["node", ["scripts/build-current.mjs"]], ["node", ["scripts/publish-study-c09.mjs"]]]]
+ ];
+ const receipt={module:'M0',gitSha:checkout,ok:true,failed:[],missing:[],
+  results:shape.map(([stage,sharedSyntaxFrom,buildCommands])=>({stage,status:'PASS',exitCode:0,error:null,durationMs:1,
+   ...(sharedSyntaxFrom?{sharedSyntaxFrom,buildCommands,syntaxExecutions:1}:{})}))};
+ const run=r=>observeNativeM0(checkout,()=>JSON.stringify(r));
+ assert.equal(run(receipt).decision,'OBSERVED_NATIVE_M0');
+ assert.equal(run(receipt).reuse_authorized,false);
+ assert.equal(observeNativeM0(checkout,()=>{throw Error('unavailable')}).decision,'REVIEW_FULL_NATIVE_SCOPE');
+ for(const mutate of [r=>r.gitSha='b'.repeat(40),r=>r.results.pop(),r=>r.results[1]=r.results[0],
+  r=>r.results[0].status='FAIL',r=>r.results[0].exitCode=1,r=>r.results.at(-1).syntaxExecutions=2,r=>r.results.at(-1).buildCommands.pop()]){
+  const bad=structuredClone(receipt);
+  mutate(bad);
+  assert.equal(run(bad).decision,'REVIEW_FULL_NATIVE_SCOPE');
+  assert.equal(run(bad).dispatch_authorized,false);
+ }
+});
+
+import {createHash as stem05Crypto} from 'node:crypto';
+import {digest as stem05Digest} from '../qa/certification/incremental-index.mjs';
+
+import {planStem05Review} from '../qa/certification/criterion-impact.mjs';
+test('STEM-05: compare sources and dependencies without granting reuse',()=>{
+ const checkout='b'.repeat(40);
+ const h='a'.repeat(64);
+ const sha=value=>stem05Crypto('sha256').update(JSON.stringify(value)).digest('hex');
+ const row={id:'id',content_hash:h,check_hash:h,criterion_evidence:Object.fromEntries([...'ABCDEFGH'].map(k=>{
+  const x={content_sha256:h,source_status:'MISSING_7.11',source_files:[],source_sha256:null,dependencies:h};
+  return [k,{...x,hash:stem05Digest(x)}];
+ }))};
+ const front={entries:[row],criterion_evidence_index:[row],criterion_dependency_snapshot:{hashes:{test:h}}};
+ const reference={repository:'c2melendez/academia-paa-phuma',checkout:'1f1fee9019f14b2bdde9253d5b1ab5ba891d4a1e',reference:{artifact:123,sha256:'d93ccae8e186708f170d1a4320e2b2721fca8254e58cccf2b00d788afefc8548'},
+  groups:[Object.fromEntries([...'ABCDEFGH'].map(k=>[k,sha([['id',h,h,'MISSING_7.11',null,[]]])]))],
+  dependency_sha256:sha([[['test',h]]])};
+ const run=(f=front,r=reference)=>planStem05Review(checkout,[f],()=>JSON.stringify({stem_revalidation_20261227_05:r}));
+ assert.equal(run().reason,'MATCHED_WITH_RESIDUALS');
+ assert.equal(run().reuse_authorized,false);
+ assert.equal(run().decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(run(front,{...reference,dependency_sha256:h}).reason,'DEPENDENCY_CHANGED');
+ assert.deepEqual(run(front,{...reference,groups:[{...reference.groups[0],B:h}]}).changed,[[0,'B']]);
+ assert.equal(run(front,{...reference,checkout:checkout.replace(/b/g,'c')}).reason,'INVALID_OR_MISSING_EVIDENCE');
+ for(const change of [f=>f.entries=[],f=>delete f.criterion_evidence_index[0].criterion_evidence.H,
+  f=>{f.entries.push(row);f.criterion_evidence_index.push(row)},
+  f=>f.criterion_evidence_index[0].criterion_evidence.A.source_files.push({source_ref:'test',source_sha256:h})]){
+  const f=structuredClone(front);change(f);
+  assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
+ }
 });

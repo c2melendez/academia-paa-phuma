@@ -1,0 +1,161 @@
+# STEM-09 — Reutilización de evidencia entre etapas · ADM PAA-PHUMA
+
+## AA-09 · 28-dic-2026 · revisión de recibos M0
+
+ADM y STEM v2.2 · Academia_Play 520148b7 · [informe anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52250477876/artifacts/18032365630) · PARCIAL. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261228_09. Entrada main `30fb53da7e1f5389903651e6c40f55215499fb75` · [productor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52248391613/job/161573671400) · [ZIP 18031515705](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52248391613/artifacts/18031515705) · intento 1 · SHA-256 `6a5835b9586ff96c0e531a8328d18539b4551441ce8f57eded343e5408a10a29`.
+
+**H-09-ADM-JSON · R-09-ADM-JSON.** El lector aceptaba dos valores de module en la copia de prueba aunque la decisión dependía del orden. El ZIP original permanece intacto. `scripts/wait-exact-ci.mjs` exige claves únicas y números finitos antes de usar el informe. `tests/wait-exact-ci.test.js` cubre un recibo ambiguo con el digest recalculado y el control negativo de integridad. El auditor exige la entrada actual si existe. Las pruebas locales aceptaron el original y rechazaron la mutación. Corrección candidata hasta verificar el sucesor. 537 pruebas de validate, cinco omisiones, una comprobación de perfil adicional en CI. Proyección y navegador siguen siendo específicos de Pages.
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52249525815/job/161577295912) correcto y [deploy](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52249525815/job/161577925964) omitido por alcance. El contrato de publicación no cambia. Se conservan los recibos previos y las huellas compartidas de linaje. Cola 7.11 · 1042 ID, Δ 0. Sin ventanas SAC comparables, PASS ni REUSE académico.
+
+**Próxima acción** Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica. Ver el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la decisión transversal y la duración observada.
+
+### Historial de cierres
+
+## AA-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
+
+Cierre técnico del checkout [`131a98133259e186856dcecf2d51a4eb47f8323d`](https://github.com/c2melendez/academia-paa-phuma/commit/131a98133259e186856dcecf2d51a4eb47f8323d) · [PR #409](https://github.com/c2melendez/academia-paa-phuma/pull/409) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).
+
+- E1 de push a main, intento 1 · [run 52207556483](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483) · [job 161443487888](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483/job/161443487888) · [ZIP 18015251310](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52207556483/artifacts/18015251310) · SHA-256 `001f24c69300671581ad0ed17be7c048b1fac1af5f53590f22bd6bd8deac3945`.
+- [Build 161446710012](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52208553742/job/161446710012) · [deploy 161447381857](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52208553742/job/161447381857) · marcador servido igual al checkout en el primer intento.
+- M0 compartió sintaxis con build. De las 537 pruebas, 532 pasaron y 5 se omitieron. El perfil adicional de Play pasó en CI. Pages evitó repetir npm test, que duró 18,782 s en el productor, y mantuvo la proyección y las pruebas del sitio. Comprobación del recibo en 2228 ms. Desde el inicio de CI hasta el fin del despliegue transcurrieron 599 s.
+
+El cierre corresponde al SHA citado. Ante cambios de productor, consumidor, dependencias u omisiones, volver a contrastar el recibo. Sin transferencia de PASS ni REUSE académico.
+
+## Antecedentes previos al cierre
+
+**Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `1b87d73327d3fa97da82435084e7c407b0f4939f`  
+**Estado heredado:** IMPLEMENTADO — VIGENTE para el alcance exacto CI→Pages de M0 (inventario de 457 pruebas, checkout `2d8ceae`). **Actualización vigente:** REVALIDACIÓN PENDIENTE para el pin de 460 pruebas y la extensión v2.2. No se revoca el cierre histórico.  
+**Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
+
+## Alcance y flujo real
+
+Se contrastaron los instrumentos nativos del repositorio:
+
+- `scripts/qa-module.mjs` ejecuta etapas syntax, tests, coverage, quality, games, inventory y build. En el M0 estándar puede compartir la cadena syntax→build solo si la huella de sintaxis permanece idéntica; si hay incertidumbre, conserva el build original. La huella contempla archivos JavaScript rastreados, manifiestos de paquete relevantes, ejecutable Node, versión y entorno. No consolida las etapas tests, coverage, quality, games o inventory.
+- `testRuntime()` registra checkout, tree, plataforma/arquitectura, imagen, Node y npm; `testObservation()` solo produce observación para push a `main`, checkout igual a `GITHUB_SHA` y job `validate`, con salida TAP consistente y omisiones identificadas. La observación no es adjudicación ni recibo suficiente para REUSE por sí sola.
+- `qa/certification/criterion-impact.mjs` es el planificador 7.11 de STEM-05: vincula bytes de fuente reales y fingerprints de dependencias por criterio; contrasta el índice actual con un baseline y devuelve impacto consultivo, `new_pass:0`, `reuse_authorized:false` y `publication_authorized:false`. Su `criterionDependencySnapshot()` incluye un superset conservador del grafo productor/consumidor, pero declara `graph_complete:false` y `BROAD_CONSERVATIVE_SUPERSET_NOT_CRITERION_SPECIFIC`; por tanto no habilita reutilización selectiva A–H. Los recibos de fuente requieren `E1_CRITERION_SOURCE_FINGERPRINT`, repositorio, ID, criterio, revisión 7.11, check hash, checkout, run/job exitosos y SHA-256 real de cada archivo.
+- **Planificador 7.11 (alcance).** `qa/certification/criterion-impact.mjs` se usa como planificador; declara STEM-09 fuera del binding automático de REUSE (exclusión de alcance; `reuse_authorized:false`, `publication_authorized:false`, `graph_complete:false`; observación, no PASS/REUSE).
+- `qa/certification/current-continuity-cursor.mjs` valida el orden y la partición del plan nativo; es un cursor de trabajo, no un registro de aceptación ni un recibo de ejecución.
+- `.github/workflows/deploy.yml` y `.github/workflows/pages-docente.yml` no se consideran intercambiables. El contrato ADM exige Pages y verificación docente exacta; la mera ejecución de QA o build no demuestra publicación.
+
+## Recibos E1 contrastados y consumo observado
+
+| Papel | Run / job / artefacto | Checkout y resultado |
+|---|---|---|
+| Productor histórico CI | [run 50158180451](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451) · [validate 154673620262](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451/job/154673620262) · [m0-verification 17166071695](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50158180451/artifacts/17166071695) · SHA-256 `56689d7a36e843d7b6f190514ee27846a42622bf6a8bc24721ab596071897904` | `2d8ceae29197ba52999ae92da1f137efa1d209d9`, intento 1, CI SUCCESS; inventario 457 pruebas. |
+| Consumidor Pages histórico | [run 50160354705](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705) · [build 154681306257](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705/job/154681306257) · [deploy 154683090513](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50160354705/job/154683090513) | Log real: `STEM-09 M0 validate`, `reuse_tests=true`; la condición evitó `npm test`; build/deploy SUCCESS. Este es el consumo histórico que sustenta el alcance heredado. |
+| Productor con inventario actualizado | [run 50193071637](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637) · [validate 154795073740](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637/job/154795073740) · [m0-verification 17181682567](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50193071637/artifacts/17181682567) · SHA-256 `1a7b03f9f0895f00309500b3987088752d7a97dfd410d0f30101ffe69e6ff5b2` | `f51c31089ed4f4e3a00354611780429f6eda1989`, intento 1, validate y browser-adm SUCCESS; artefacto no expirado; inventario revisado de 460 pruebas. |
+| Consumidor Pages del inventario actualizado | [run 50195205511](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511) · [build 154802309147](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511/job/154802309147) · [deploy 154808453661](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50195205511/job/154808453661) | Pages SUCCESS, pero log muestra `if [[ "" != true ]]` y ejecuta `npm test`. Por tanto el pin actualizado aún no fue consumido en este checkout. |
+
+El PR [#322](https://github.com/c2melendez/academia-paa-phuma/pull/322), fusionado en `985d793d40cbe0e539696e62f6245b20b508d67a`, amplió el pin al inventario TAP de 460 pruebas con digest `beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5`. La actualización quedó integrada, pero no se debe atribuirle consumo efectivo hasta observar un Pages build posterior con `reuse_tests=true` y `npm test` omitido.
+
+
+
+| Etapa / obligación | Evidencia reutilizable | Control que permanece fresco |
+|---|---|---|
+| Syntax→build dentro de M0 | Cadena exacta y fingerprint estable del runner/inputs | Build completo si cambia cualquier input o no se reconoce la cadena |
+| Tests | Observación TAP ligada a push/main/validate y checkout limpio | Pruebas del SHA actual; identidad de fixtures/oráculos y cobertura |
+| Fuentes/dependencias 7.11 | `criterion-impact.mjs` liga bytes fuente y huellas de un superset conservador | Completar partición A–H; `graph_complete:false` mantiene REUSE selectivo deshabilitado |
+| Índice de estímulos | Huellas de contenido, estímulo y dependencias por ID | Adjudicación individual, A–H y oráculo independiente |
+| Adjudicación numérica | Pins históricos exactos y observación de recibos | Vigencia por ID, alcance, criterio y dependencias; no promover PASS |
+| Pages | Ninguna equivalencia automática con QA/build | Build, deploy, marcador servido y revisión docente exacta |
+
+**Resultado:** el alcance heredado CI→Pages para M0 sí está IMPLEMENTADO y VIGENTE: hay un consumo real de un recibo exacto (457 pruebas) con run/job/attempt, artefacto/digest, runtime/tree y omisión de `npm test`. El pin ampliado a 460 pruebas está integrado, pero su consumo en Pages sigue pendiente: el build posterior reejecutó `npm test`. Por separado, el planificador 7.11 de recibos por criterio confirma que el grafo de dependencias A–H es un superset conservador incompleto (`graph_complete:false`), por lo que REUSE selectivo por criterio permanece deshabilitado. No mezclar esa limitación con el mecanismo M0 histórico ni transferirle PASS semántico. Estado global: **IMPLEMENTADO — VIGENTE (alcance histórico); REVALIDACIÓN PENDIENTE (pin sucesor y extensión v2.2)**.
+
+## Huellas E2 del consumidor (Git blob SHA en HEAD observado)
+
+| Archivo | Git blob SHA |
+|---|---|
+| `scripts/wait-exact-ci.mjs` | `9742d4cef7c0c7babb1fc69b4dfa2d066de5d804` |
+| `tests/wait-exact-ci.test.js` | `f09bf214e1fb4769e7b709d80c747492297d17c8` |
+| `scripts/qa-module.mjs` | `0f0a1c255b0230b823329784e1bf024e2a84211f` |
+| `qa/certification/criterion-impact.mjs` | `8b0a2cd03a9b3a8bfca5e1c2884f998313f30551` |
+| `qa/certification/adjudication-current.mjs` | `f5cbde7b86558ced85cd3c1a6762df785848bc80` |
+| `qa/certification/adjudication.mjs` | `2476a30a494083f7ef7f68390495c797b5d05a93` |
+| `qa/certification/incremental-index.mjs` | `0b6d06c15cc2df1c020044acb96ade23e994782f` |
+| `qa/certification/current-continuity-cursor.mjs` | `c9f4cb22e3e090450765f3dbbd3be7a833e882f2` |
+| `.github/workflows/deploy.yml` | `519d1ea8b47a34251c2a73e3f1cba178cb92e515` |
+| `.github/workflows/pages-docente.yml` | `dd758c2c3c0537623cacdfb35301ea584dfe1704` |
+| `package.json` | `63f5bb3d8791a3095baea212f66e2f25afb67018` |
+
+Estas son huellas E2 del HEAD consultado; no se presentan como huellas de un checkout E1 ni como recibos de ejecución. El checkout tree de la observación TAP puede identificar el árbol completo, pero no reemplaza la verificación de run/job/attempt/artefacto ni el análisis de dependencias requerido.
+
+## Pruebas requeridas para cerrar
+
+1. Recibo E1 de un run exitoso del primer intento, con job, checkout, evento y productor autorizados.
+2. Artefacto del mismo run, identificador, nombre y digest cotejados; contenido inspeccionado para cobertura y omisiones.
+3. Huella transitiva del runner, test files, fixtures, oráculos, workflow, package manifests/lockfiles, runtime y configuración; identidad y multiplicidad por obligación.
+4. Positivo: la cadena syntax→build se comparte solo con fingerprint idéntico y el consumidor registra la ejecución una sola vez.
+5. Negativos: cambio de fuente/configuración/runtime, árbol sucio, workflow distinto, checkout/run/job/attempt ajeno, artefacto ausente/alterado y omisión nueva impiden la reutilización.
+6. Mantener tests, coverage, quality, games, inventory y Pages como obligaciones independientes salvo equivalencia demostrada por separado.
+
+## Instrumentación y continuidad
+
+El auditor `.github/scripts/stem_audit.py` debe leer esta ficha y verificar sus recibos/huellas contra E1; sus resultados son metadatos, no adjudicación. Las pruebas correspondientes deben demostrar que STEM-09 se procesa sin alterar los cierres históricos STEM-01–08 ni aceptar IDs o estados desconocidos. No se ha creado ledger, workflow, gate o planificador paralelo.
+
+## Observación local STEM-09
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-09 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+**E1 STEM-09:** NO_VERIFICADO. No se declara run/job/artefacto ni se inventa un recibo.  
+**Siguiente acción:** producir un recibo auténtico desde el flujo nativo y comprobar consumo/omisión en el consumidor, manteniendo fresca la verificación Pages cuando aplique.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AA-09
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `61dd71f61a8fa4d7edc7fa9d491531bbac35c604`
+- [Fuente nativa](https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `e3dfb169e7434c41f77a12dba5d88cf585e90496a8428d4d11890276d15bebd1`
+- Acción del informe · Consumir recibo equivalente una vez y separar pruebas, build y publicación
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AA-09 · 26-dic-2026 · 6f25dca3
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_6f25dca3 · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AA-09 · main 6f25dca3 · REVIEW. Δ 0. Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.
+
+H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
+
+**Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+### Contraste tras integración · AA-09 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52039031872/job/160903246148) · 43/45 metadatos, 75/121 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_0188a7cd. Vigencia pendiente. Sin aceptación de producto.
+
+
+
+**Próxima acción** 26-dic-2026 · AA-09 · main 0188a7cd · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.
+
+
+### ADM · AA-09 · 26-dic-2026 · e437e25d
+
+[Auditor de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52040899095/job/160909184667) · 2 metadatos verificados, 5 huellas verificadas y 6 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_e437e25d. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 61dd71f6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AA-09 · main e437e25d · REVIEW. Δ 0 cierres. CI correcta. Sin nuevo deploy acreditado. Conservar comprobación de alcance mixto y marcador exacto.
+
+### AA-09 · 26-dic-2026 · cd28e98e
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52047014248/job/160928975805) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_cd28e98e. Tras #397, 2 metadatos y 5 huellas verificadas, 6 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AA-09 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 2 metadatos y 5 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AA-09 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-09 · 27 de diciembre de 2026 · ADM
+
+STEM y ADM v2.2 · Academia_Play 54c44476 · c2melendez/academia-paa-phuma · main `15a3db57ee4a4d2516146d8f141751355d4fdd59`
+- [Trabajo 161347753702](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52177749980/job/161347753702) · [ZIP 18002564547](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52177749980/artifacts/18002564547) · SHA-256 `59f1f4388ad12814677eb69facb7d3ae7e245d2a31f408ea857995b7b65144ce`
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build y smoke](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52178659629/job/161350608418) correctos. [Deploy](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52178659629/job/161351412834) omitido por alcance documental. El filtro está verificado en este corte. M0 compartió sintaxis con build una vez y conservó las siete etapas. El ZIP no contiene observación TAP reutilizable. CI y Pages registraron 537 pruebas con cinco y seis omisiones respectivamente. Pages ejecutó npm test completo. La omisión adicional corresponde al perfil de Play de STEM-14.
+
+**STEM09_SOURCE_DRIFT.** El auditor anterior aceptaba nombres en comentarios. Ahora contrasta 10 huellas del [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_09. Prueba de alteración de cada entrada en `.github/scripts/test_stem_audit.py`. El planificador 7.11 excluye la reutilización académica. Δ 0 ID, sin PASS, REUSE ni estimación de ahorro global.
+
+**Próxima acción** Contrastar el recibo sucesor y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Revalidar si cambia alguna dependencia. Mantener pendiente la publicación hasta verificar el marcador servido del checkout en un despliegue autorizado.
