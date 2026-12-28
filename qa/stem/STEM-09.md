@@ -1,4 +1,17 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM PAA-PHUMA
+
+## AA-09 · 28-dic-2026 · revisión de recibos M0
+
+ADM y STEM v2.2 · Academia_Play 520148b7 · [informe anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52250477876/artifacts/18032365630) · PARCIAL. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261228_09. Entrada main `30fb53da7e1f5389903651e6c40f55215499fb75` · [productor](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52248391613/job/161573671400) · [ZIP 18031515705](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52248391613/artifacts/18031515705) · intento 1 · SHA-256 `6a5835b9586ff96c0e531a8328d18539b4551441ce8f57eded343e5408a10a29`.
+
+**H-09-ADM-JSON · R-09-ADM-JSON.** El lector aceptaba dos valores de module en la copia de prueba aunque la decisión dependía del orden. El ZIP original permanece intacto. `scripts/wait-exact-ci.mjs` exige claves únicas y números finitos antes de usar el informe. `tests/wait-exact-ci.test.js` cubre un recibo ambiguo con el digest recalculado y el control negativo de integridad. El auditor exige la entrada actual si existe. Las pruebas locales aceptaron el original y rechazaron la mutación. Corrección candidata hasta verificar el sucesor. 537 pruebas de validate, cinco omisiones, una comprobación de perfil adicional en CI. Proyección y navegador siguen siendo específicos de Pages.
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52249525815/job/161577295912) correcto y [deploy](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52249525815/job/161577925964) omitido por alcance. El contrato de publicación no cambia. Se conservan los recibos previos y las huellas compartidas de linaje. Cola 7.11 · 1042 ID, Δ 0. Sin ventanas SAC comparables, PASS ni REUSE académico.
+
+**Próxima acción** Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica. Ver el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la decisión transversal y la duración observada.
+
+### Historial de cierres
+
 ## AA-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
 
 Cierre técnico del checkout [`131a98133259e186856dcecf2d51a4eb47f8323d`](https://github.com/c2melendez/academia-paa-phuma/commit/131a98133259e186856dcecf2d51a4eb47f8323d) · [PR #409](https://github.com/c2melendez/academia-paa-phuma/pull/409) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).
