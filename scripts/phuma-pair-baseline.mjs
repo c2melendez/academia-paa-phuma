@@ -98,7 +98,7 @@ const criterionBaselinePath='reports/stem05-reviewed-baseline.json';
 const criterionBaseline=existsSync(criterionBaselinePath)?JSON.parse(readFileSync(criterionBaselinePath,'utf8')):null;
 continuity.criterion_impact_baseline=planAgainstReviewedIndex(criterionEntries,criterionBaseline,criterionOptions);
 continuity.production_batches=simBatches(continuity,continuity.adjudication,BANK,
- continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline);
+ continuity.criterion_impact_baseline.status==='RECOVER_BASELINE'?null:continuity.criterion_impact_baseline,receipt=>{continuity.stem11=receipt});
 const paaStimulusIndexes=buildPaaStimulusIndexes({checkout:report.checkout,questionBank:BANK,gameBank:GAME_BANK});
 writeFileSync('reports/phuma-pair-stimulus-index.json',JSON.stringify(paaStimulusIndexes,null,2)+'\n');
 continuity.stimulus_index_summary={authority:paaStimulusIndexes.question_bank.authority,records:paaStimulusIndexes.question_bank.records.length,

@@ -51,7 +51,7 @@ export function buildBatches(tasks,limit=450){
   adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.reduce((n,b)=>n+b.items.length,0),proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.size,front_target:5,front_gap:Math.max(0,5-eligible.size),first_wave:firstWave,writer_lanes:writerLanes,writer_lane_contract:'One writer per curricular scope; process listed batch indices serially, recheck current native state after each write. Independent fronts may proceed. No actual lock or concurrency authorization.',scope_limit:'Native observed dossiers only; Repaso and open PR candidates in both products must be reconciled before proposing. No global proposal permission.',new_pass:0}};
 }
 
-export function simBatches(index,dossiers,bank,impact=null){
+export function simBatches(index,dossiers,bank,impact=null,observe=null){
  need(index.semanticPromotionAuthorized===false&&dossiers.new_pass===0&&dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE','invalid native authority');
  const impacted=new Map();
  if(impact!==null){
@@ -63,7 +63,7 @@ export function simBatches(index,dossiers,bank,impact=null){
  }
  const rows=new Map(index.entries.map(e=>[e.id,e])),items=new Map(bank.map(q=>[q.id,q])),seen=new Set();
  need(rows.size===index.entries.length&&items.size===bank.length&&rows.size===items.size&&dossiers.records.length===rows.size,'cohort mismatch');
- return buildBatches(dossiers.records.map(r=>{
+ const tasks=dossiers.records.map(r=>{
   const e=rows.get(r.id),q=items.get(r.id);
   need(e&&q&&!seen.has(r.id)&&r.content_hash===e.content_hash&&r.semantic_status==='REVIEW'&&e.semantic_status==='REVIEW','invalid native dossier');
   // Index and dossier agreement alone does not establish current bank identity.
@@ -92,7 +92,10 @@ export function simBatches(index,dossiers,bank,impact=null){
   const stage=r.decision==='ADJUDICATE_IDENTITY_SIGNAL'?'RESOLVE_BLOCKERS':r.decision==='REVALIDATE_B_SUBCHECK'?'REVALIDATE':r.decision==='REPAIR'?'REPAIR':r.decision==='SUBMIT_NATIVE_ADJUDICATION'?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA';
   need(['ADJUDICATE_IDENTITY_SIGNAL','REVALIDATE_B_SUBCHECK','COMPLETE_CRITERIA','REPAIR','SUBMIT_NATIVE_ADJUDICATION'].includes(r.decision),'unknown native decision');
   return {id:r.id,hash:r.content_hash,scope,stage,family:q.familyId,criteria:stage==='RESOLVE_BLOCKERS'?['G']:stage==='REVALIDATE'?['B']:stage==='REPAIR'?r.insufficient:r.pending};
- }));
+ });
+ const plan=buildBatches(tasks);
+ if(observe)observe(reconcileWork(tasks,plan,dossiers.records,id=>['simulacro',items.get(id).level]).receipt);
+ return plan;
 }
 const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
 // Reconcile the native snapshot before any observation, claim or transition.
@@ -173,4 +176,55 @@ export function claimWriter(state,{scope,writer,expectedVersion,ids=[],files=[]}
  if(keys.every(k=>Object.hasOwn(writers,k)))return state;
  return {...state,version:state.version+1,writers:{...writers,...Object.fromEntries(keys.map(k=>[k,writer]))},
   history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion,resources:keys}]};
+}
+
+// Reconcile the ungrouped work decisions against every native batch, including
+// deferred writer lanes. A recovered row skips preparation only, never a gate.
+import {createHash as batchHash} from 'node:crypto';
+export function reconcileWork(tasks,plan,records,location,prior=[]){
+ const started=performance.now();
+ const sha=value=>batchHash('sha256').update(JSON.stringify(value)).digest('hex');
+ need(plan.authority==='WORK_BATCHES_ONLY_NO_PASS_NO_REUSE'&&plan.new_pass===0&&
+  Number.isSafeInteger(plan.batch_limit)&&plan.batch_limit>0&&plan.batch_limit<=450,'invalid work authority');
+ const dossiers=new Map(records.map(r=>[r.id,r])),pending=new Map(tasks.map(t=>[t.id,t]));
+ need(dossiers.size===records.length&&pending.size===tasks.length&&tasks.length===plan.unique_ids,'duplicate or missing work');
+ const resumed=new Map(prior.map(r=>[r.id,r.fingerprint]));
+ need(resumed.size===prior.length,'duplicate recovery');
+ const prepared=new Map(),rows=[],partitions=[],decisions=[];
+ for(const b of plan.batches){
+  need(b.items.length>0&&b.items.length<=plan.batch_limit,'invalid batch size');
+  const operation=JSON.stringify([b.scope,b.stage,b.family,b.criteria]);
+  for(const {id,content_sha256:hash} of b.items){
+   const t=pending.get(id),r=dossiers.get(id);
+   need(t&&hex(hash)&&t.hash===hash&&r&&(r.content_sha256??r.content_hash)===hash&&
+    typeof r.decision==='string'&&r.decision.length>0,'foreign, stale or repeated ID');
+   pending.delete(id);
+   const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
+   need(operation===JSON.stringify([t.scope,t.stage,family,[...t.criteria].sort()]),'incompatible work');
+   const [mode,level]=location(id);
+   need([mode,level].every(v=>typeof v==='string'&&v.trim()),'missing partition');
+   const decision=[id,hash,b.scope,b.stage,b.family,b.criteria,mode,level,r.decision];
+   const fingerprint=sha(decision);
+   decisions.push(decision);
+   rows.push({id,fingerprint});
+   if(resumed.has(id)){
+    need(resumed.get(id)===fingerprint,'stale recovery');
+    resumed.delete(id);
+    continue;
+   }
+   // Only the checklist is shared. Never coalesce writer or dossier decisions.
+   const key=JSON.stringify([operation,mode,level]);
+   let group=prepared.get(key);
+   if(!group||group.size===plan.batch_limit){
+    group={mode,level,criteria:[...b.criteria],size:0,ids:[]};
+    partitions.push(group);
+    prepared.set(key,group);
+   }
+   group.ids.push(id);group.size++;
+  }
+ }
+ need(!pending.size&&!resumed.size,'incomplete union or foreign recovery');
+ return {rows,receipt:{authority:'PREPARATION_ONLY_NO_PASS_NO_REUSE',new_pass:0,
+  shared_decisions:false,unique_ids:rows.length,recovered:prior.length,
+  decisions_sha256:sha(decisions),partitions,elapsed_ms:performance.now()-started}};
 }

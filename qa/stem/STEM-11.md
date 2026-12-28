@@ -153,3 +153,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 1 metadatos y 4 huellas verificadas, 3 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-11 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-11 · 27-dic-2026 · preparación y recuperación por ID
+
+STEM y ADM v2.2 · c2melendez/academia-paa-phuma · main `b615efe8baddb15f93c3b9b85bcb2fbf1d5548c7`. [CI de referencia](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52217528630/job/161475524766) · intento 1 · [ZIP 18018587324](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52217528630/artifacts/18018587324) · sha256:b9d9f5b0a3048a36041fac5301fb766cf4cdc8ac7a8aeeb5bf56469a94f6a881. Huellas y continuidad en [índice](../certification/stem-adm-matrix-2026-12-16.json), stem_revalidation_20261227_11.
+
+PAA · 1042 ID, 364 lotes M0, 90 escritores curriculares. Cursor blandas-avanzado-20. COMPARED 18018662381 conserva 346 lotes desde espanol-avanzado-24. Ambos cursores y snapshot verificados por separado. La vista de 80 no limita el inventario. Casos de #393 recuperados en la suite existente.
+
+H11-01/02 y H11-07/08 · CORREGIDA_CANDIDATA. El lector 18019327612 detectó cambios de instrumentos. El plan carecía de una comprobación integral de decisiones por ID al recuperar resultados. SAC INTERVENE. RUN técnico 7.11 en el mismo intento. Se contrasta cada tarea con el dossier y el lote, se prepara por modalidad, nivel, familia, etapa y criterios y se verifica la unión sin duplicados. tests/adm-current-continuity-cursor.test.js cubre 901, deriva, interrupción y recuperación. Sin escritura curricular ni tercer momento. Sin PASS, REUSE, publicación ni ahorro inferido.
+
+**Próxima acción** Verificar E1 del sucesor integrado y su recibo transversal. Conservar los pendientes anteriores, CAS antes de escribir y cobertura amplia por grafo incompleto. Revisar ante cambio de dependencia o dictamen.

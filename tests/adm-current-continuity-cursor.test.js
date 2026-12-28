@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildBatches} from '../qa/certification/production-batches.mjs';
+import {buildBatches,reconcileWork} from '../qa/certification/production-batches.mjs';
 import {currentContinuityCursor,assertContinuitySnapshot} from '../qa/certification/current-continuity-cursor.mjs';
 const task=(id,sub,stage,criteria)=>({id,hash:'a'.repeat(64),scope:JSON.stringify(['naturales','Biología',sub,'basico']),stage,criteria});
 test('current cursor derives admission priority and independent work from actual native batches, not historical index priorities',()=>{
@@ -20,6 +20,28 @@ test('current cursor derives admission priority and independent work from actual
  assert.notEqual(prepare(more.map(t=>t.id==='held'?{...t,hash:'b'.repeat(64)}:t)).inventory_sha256,wave.inventory_sha256);
  assert.equal(prepare(more,1).groups.length,4);
  assert.equal(prepare(more.map(t=>t.id==='c'?{...t,family:'other'}:t)).groups.length,4);
+ const tasks11=Array.from({length:901},(_,i)=>({id:'op-'+i,hash:'a'.repeat(64),scope:'x',family:'op',stage:'COMPLETE_CRITERIA',criteria:['B']}));
+ const plan11=buildBatches(tasks11),records=tasks11.map(t=>({id:t.id,content_sha256:t.hash,decision:t.id==='op-1'?'HOLD':'REVIEW'}));
+ const run11=(p=plan11,prior=[])=>reconcileWork(tasks11,p,records,()=>['quiz','basico'],prior);
+ assert.deepEqual(plan11.batches.map(b=>b.items.length),[450,450,1]);
+ assert.throws(()=>buildBatches([...tasks11,tasks11[0]]),/identity/);
+ assert.throws(()=>buildBatches(tasks11,451),/batch limit/);
+ const full=run11(),resume=run11(plan11,full.rows.slice(0,451));
+ assert.deepEqual(full.receipt.partitions.map(p=>p.size),[450,450,1]);
+ assert.deepEqual(resume.rows,full.rows);
+ assert.equal(resume.receipt.recovered,451);
+ assert.deepEqual(resume.receipt.partitions.map(p=>p.size),[450]);
+ assert.equal(full.receipt.new_pass,0);
+ assert.equal(full.receipt.shared_decisions,false);
+ assert.throws(()=>run11(plan11,[full.rows[0],full.rows[0]]),/duplicate/);
+ assert.throws(()=>run11(plan11,[{...full.rows[0],fingerprint:'bad'}]),/stale/);
+ const bad=structuredClone(plan11);
+ bad.batches[0].family='other';
+ assert.throws(()=>run11(bad),/incompatible/);
+ assert.throws(()=>run11({...plan11,batches:plan11.batches.slice(1)}),/union/);
+ const split=reconcileWork(tasks11,plan11,records,id=>['quiz',id==='op-1'?'alto':'basico']);
+ assert.equal(split.receipt.partitions.filter(p=>p.level==='alto')[0].size,1);
+ assert.equal(split.rows.filter((r,i)=>r.fingerprint!==full.rows[i].fingerprint).length,1);
  const many=Array.from({length:901},(_,i)=>task(String(i),'Mismo','COMPLETE_CRITERIA',['B']));
  const batches=buildBatches(many);
  assert.deepEqual(batches.batches.map(b=>b.items.length),[450,450,1]);
