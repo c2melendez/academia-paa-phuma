@@ -1240,5 +1240,33 @@ class Stem11Pins(unittest.TestCase):
             self.assertFalse(audit.stem11_sources(root))
 
 
+class Stem12RecoveryTests(unittest.TestCase):
+    def test_serial_equivalence_and_missing_worker(self):
+        import hashlib
+        def pin(x):
+            return [1, 1, hashlib.sha256(json.dumps([x]).encode()).hexdigest()]
+        plan = {"one": pin(1), "two": pin(2)}
+        serial = [("one", [1]), ("two", [2])]
+        result = audit.stem12_reduce(plan, serial)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result, audit.stem12_reduce(plan, reversed(serial)))
+        partial = audit.stem12_reduce(plan, serial[:1])
+        self.assertEqual(partial["pending"], ["two"])
+        self.assertFalse(partial["complete"])
+        for bad in (serial[:1]*2, [("one", [2])], [("two", [])], [("other", [1])]):
+            with self.assertRaises(ValueError):
+                audit.stem12_reduce(plan, bad)
+
+    def test_refuse_unverified_zip(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            ref = dict(archives=[dict(id=7, digest="sha256:"+"a"*64)], partitions={"test": [7]})
+            self.assertFalse(audit.stem12_archives(ref, folder)["complete"])
+            Path(folder, "7.zip").write_bytes(b"worker failed")
+            with self.assertRaisesRegex(ValueError, "wrong Actions ZIP"):
+                audit.stem12_archives(ref, folder)
+
+
 if __name__ == "__main__":
     unittest.main()
