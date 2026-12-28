@@ -160,3 +160,71 @@ export function verifyMainIdea(q,{contrast=false,balanced=false}={}){
  assert.equal(q.optionExplanations[q.correct],q.explanation);
  return signal(q);
 }
+
+// Reconciliar M2 contra la proyección equilibrada, sin exponerla al banco.
+// El recibo histórico conserva su propia redacción y sus ocho huellas.
+import {createHash} from 'node:crypto';
+import {decideNativeDossier} from './native-dossier-gate-current.mjs';
+export function reconcileMainIdeaStudy(receipt,bank=BANK){
+ const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ const only=(rows,id)=>{
+  const matches=rows.filter(x=>x.id===id);
+  assert.equal(matches.length,1,'identidad no única '+id);
+  return matches[0];
+ };
+ assert.equal(receipt.criteria_revision,'7.11');
+ assert.equal(receipt.records.length,8);
+ const seeds=projectMainIdeas(bank);
+ return projectMainIdeas(bank,{balanced:true}).map(row=>{
+  const {id,candidate:q,objective}=row;
+  const prior=only(receipt.records,id),seed=only(seeds,id);
+  assert.equal(prior.prior_hash,row.prior);
+  assert.equal(prior.content_sha256,seed.candidate_digest);
+  assert.equal(prior.private_hash,row.private_hash);
+  assert.equal(prior.level,q.level);
+  assert.equal(prior.objective,objective);
+  assert.equal(prior.pc.lesson,objective==='IP-01'?'IP-A1':'IP-A2');
+  assert.equal(prior.pf.status,'STRUCTURAL_MATCH_DOCUMENTED_NOT_PSYCHOMETRIC');
+  const changed=seed.candidate_digest!==row.candidate_digest;
+  const source=changed?'balanced_observation':'ci_observation';
+  const h=receipt.h_evidence[source],observed=only(h.records,id);
+  if(changed){
+   const pin=only(h.candidates,id);
+   assert.equal(pin.candidate_digest,row.candidate_digest);
+   assert.equal(pin.browser_content_hash,sha(q));
+   assert.equal(pin.prior,row.prior);
+   assert.equal(row.previous_candidate_digest,prior.content_sha256);
+   const delta=q.options.filter((s,i)=>s!==seed.candidate.options[i]);
+   assert.deepEqual(delta,[balancedOptions[id].text]);
+   assert.equal(q.options[q.correct],seed.candidate.options[seed.candidate.correct]);
+  }
+  assert.equal(observed.content_hash,sha(q),'H ajena '+id);
+  assert.equal(observed.H_status,'BROWSER_SUBCHECK_EXECUTED');
+  assert.equal(observed.study_paths,4);
+  assert.equal(observed.exam_review_paths,4);
+  assert.deepEqual(observed.checks,['keyboard_enter_space','visible_text_feedback','focus_after_study','disabled_after_study','exam_no_key_display','aria_pressed_choice','review_text_status','per_option_feedback']);
+  const criteria={};
+  for(const k of 'ABCDEFGH'){
+   const c=prior.criteria[k];
+   assert.ok(c.evidence_ref&&c.reason.trim());
+   criteria[k]={...c,evidence:[c.evidence_ref]};
+  }
+  // La prueba aislada de escritorio acredita recorridos, no H completo.
+  // Reexaminar C y E para las dos alternativas sustituidas.
+  if(changed){
+   const reason=id==='espanol-basico-3'
+    ?'La alternativa convierte la atención en causa del descanso. El enunciado establece la dirección inversa.'
+    :'Descartar los testimonios elimina la discrepancia que origina la verificación documental del museo.';
+   const option=balancedOptions[id].text;
+   const feedback=distinctOptionFeedback(q,q.options.indexOf(option));
+   assert.equal(feedback,errors[id][balancedOptions[id].index][1]);
+   for(const k of ['C','E'])criteria[k]={status:'ASSESSED_SUFFICIENT',score:3,
+    reason:k==='C'?reason:feedback+' '+reason,evidence:[row.candidate_digest,observed.content_hash]};
+  }
+  const staleCriteria=['H'];
+  return {id,objective,level:q.level,prior:row.prior,predecessor:seed.candidate_digest,
+   content_sha256:row.candidate_digest,source,revision_ce:changed?{C:criteria.C,E:criteria.E}:null,browser_sha256:observed.content_hash,
+   transfer:objective==='IP-01'?'IP-T1':'IP-T2',
+   ...decideNativeDossier({id,criteria},{staleCriteria})};
+ });
+}

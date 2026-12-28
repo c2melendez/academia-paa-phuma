@@ -266,3 +266,27 @@ test('Idea principal · corregir solo los dos descartes determinantes y conserva
   assert.throws(()=>verifyMainIdea({...q,correct:(q.correct+1)%4},{balanced:true}));
  }
 });
+
+import {reconcileMainIdeaStudy} from '../qa/certification/main-idea-repairs.mjs';
+test('IP-01/02: seis modelos conservados y dos sucesores con H vinculada sin transferir aceptación',()=>{
+ const rows=reconcileMainIdeaStudy(dossier);
+ assert.equal(rows.length,8);
+ assert.deepEqual(rows.filter(r=>r.source==='balanced_observation').map(r=>r.id),
+  ['espanol-basico-3','reading-original-intermedio-5-0']);
+ for(const r of rows){
+  assert.deepEqual(r.pending,['H']);
+  assert.equal(Boolean(r.revision_ce),r.content_sha256!==r.predecessor);
+  assert.equal(r.decision,'COMPLETE_CRITERIA');
+  assert.equal(r.new_pass,0);
+ }
+ for(const mutate of [
+  d=>d.h_evidence.balanced_observation.records.reverse()[0].content_hash='0'.repeat(64),
+  d=>d.h_evidence.ci_observation.records[0].study_paths=3,
+  d=>d.records[1].id=d.records[0].id,
+  d=>d.records[0].pc.lesson='IP-A3',
+  d=>d.h_evidence.balanced_observation.candidates[0].candidate_digest=d.records[3].content_sha256
+ ]){
+  const copy=structuredClone(dossier);mutate(copy);
+  assert.throws(()=>reconcileMainIdeaStudy(copy),assert.AssertionError);
+ }
+});
