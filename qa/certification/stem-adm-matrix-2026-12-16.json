@@ -13,6 +13,25 @@
       "PROMPT_EJECUTOR_REPOSITORIO.md"
     ]
   },
+  "stem05_adm92_20261228": {
+    "date": "2026-12-28",
+    "mechanism": "STEM-05",
+    "consumer": "ADM PAA · §9.2",
+    "authority": "ADM v2.2 / STEM v2.2",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/publicacion-contrato-90-pc",
+    "observed_sha": "9b5376fa20b1d45c7f429d3be47b26a4aa043cb4",
+    "run": 52302004507,
+    "job": 161750933504,
+    "source_sha256": {
+      "scripts/adm92-native.mjs": "6404896b409a91b0da97626acc17dc2a1a3f9a15f05153decfd45c6669933b95",
+      "qa/certification/criterion-impact.mjs": "9081c1b0d0b7b5456007bf7fd81cf58b89e972206d95ac310c46d486b2951789"
+    },
+    "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+    "observation": "H-05-02 / H-05-03 · scripts/adm92-native.mjs:176 esperaba solo H obsoleto aun sin fuentes 7.11. R-05-05 conserva A–H en REVIEW y separa el cambio de huellas de dependencia exclusivo de H.",
+    "continuity": "Candidata. Verificar 516 ID en Chromium y conservar conciliación Pages pendiente para 24 de Porcentajes. Sin REUSE ni promoción.",
+    "new_pass": 0
+  },
   "checkpoint": {
     "checkout": "f51c31089ed4f4e3a00354611780429f6eda1989",
     "ci_run": 49822018770,

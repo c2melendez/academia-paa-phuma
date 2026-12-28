@@ -5,6 +5,12 @@ Corte de main `4703ae797b98b764c21e3d92f654ff7fccab2e46` (CI del corte en éxito
 
 Ejecuté `node scripts/phuma-pair-baseline.mjs` con `reports/stem05-reviewed-baseline.json`; reprodujo el índice, las dependencias, el impacto y los lotes del trabajo STEM-05. Pasaron las pruebas locales de mecanismos STEM-05. Conservar la comprobación de entradas del recibo compartido antes de compilar. Este flujo general registra `RECOVER_BASELINE` para STEM-05. La comparación completa pertenece al trabajo específico que se documenta en [STEM-05](STEM-05.md).
 
+## AA-05 · 28-dic-2026 · Consumidor de interfaces ADM §9.2
+
+[PR 385 · 9b5376fa · fallo de Chromium](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52302004507/job/161750933504) · ADM y STEM v2.2 · [huellas y continuidad](../certification/stem-adm-matrix-2026-12-16.json) en stem05_adm92_20261228.
+
+H-05-02 / H-05-03 · scripts/adm92-native.mjs:176 esperaba solo H obsoleto aun sin fuentes 7.11. R-05-05 conserva A–H en REVIEW y separa el cambio de huellas de dependencia exclusivo de H. Reproducción local en 24 versiones públicas de Porcentajes con el planificador nativo. El control acepta el cambio exclusivo de H y rechaza tanto la ausencia de cambio como G+H. El auditor local mantiene DEPENDENCY_GRAPH_INCOMPLETE. Candidata. Verificar 516 ID en Chromium y conservar conciliación Pages pendiente para 24 de Porcentajes. Sin REUSE ni promoción. Actualizar la proyección AA-05 por el escritor de Play. Beneficio y tiempo académico UNKNOWN.
+
 ## Recibos verificados
 
 - [m0-verification · ejecución 51437380009, trabajo 158945610229](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380009/job/158945610229) · [ZIP 17705278732](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51437380009/artifacts/17705278732) · SHA-256 `0ced276ebcd861fd993cb4c9feb60d0f9055b881c46ae9426771565d7e1067cc`
