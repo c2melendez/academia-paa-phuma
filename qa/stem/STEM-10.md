@@ -166,3 +166,11 @@ El valor anterior 4e127276ded134e6a0a9fe8e03ee0a9fe039e45114bded0d972be4016035f8
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 4 metadatos y 27 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-10 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-10 · 27-dic-2026 · regresión por impacto
+
+STEM y ADM v2.2 · Academia_Play 939abc39 · c2melendez/academia-paa-phuma · main `74556052f2ef82d00085b1e9b9f858178a4c6051` · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_10.
+
+Se verificó el CLI real con Git y GITHUB_OUTPUT. Solo el README editorial exime dos controles de Célula en PR. Contrato, cambio mixto, renombrado, borrado y base desconocida los conservan. M0 y el resto de browser siguen completos. Prueba local `node --test tests/stem-10-cell-scope.test.js` (exit 0). H-10-ADM · El lector aceptaba nombres en comentarios. Ahora compara 8 blobs y rechaza cada mutación por separado. R-10-ADM · Conservar la cobertura amplia ante entradas desconocidas. [CI de referencia](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52211278237/job/161455539167) · [inventario M0](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52211278237/artifacts/18016027366) · SHA-256 `7e02909e7e9d21af88208e3f5ee79c68f96e038ab05c386f80807de6aa745aee`. El artefacto es anterior al cambio y no certifica el selector nuevo.
+
+**Próxima acción** REVIEW · verificar CI del sucesor y reconciliar el lector transversal. 7.11 RUN técnico, Δ 0 ID, sin PASS, REUSE ni publicación. Sin ventanas SAC comparables. Se mantienen los pendientes anteriores.
