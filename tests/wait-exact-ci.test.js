@@ -188,6 +188,13 @@ test('STEM-09: require exact CI attempt, reviewed TAP inventory and runtime',()=
  assert.equal(compatibleM0(report,run,{checkout:OTHER}),false);
  const current=createHash('sha256').update(JSON.stringify([...observation.tests].sort())).digest('hex');
  assert.equal(compatibleM0(report,run,runtime,{inventories:[current]}),true);
+ for(const tests of [['alpha','alpha'],['alpha # SKIP','old # SKIP'],['alpha','old # SKIP','alpha']]){
+  const changed=structuredClone(report);
+  changed.results[1].observation.tests=tests;
+  assert.equal(compatibleM0(changed,run,runtime,{inventories:[current]}),false);
+ }
+ assert.equal(testObservation(runtime,tap+'not ok 3 - mismatch\n',env),null);
+ assert.equal(compatibleM0(report,run,{...runtime,tree:OTHER},{inventories:[current]}),false);
  assert.equal(compatibleM0(report,run,runtime,{inventories:['0'.repeat(64)]}),false);
  const source=readFileSync(new URL('../scripts/wait-exact-ci.mjs',import.meta.url),'utf8');
  assert.ok(source.includes('"beabc912e83328a6158e0aedb1eb664e52333582ae99fb81d3b01dd42f0c4da5"'));
