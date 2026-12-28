@@ -47,6 +47,9 @@ export async function publishExam(root){
     study:PROPORTIONS_STUDY,bank,admissions,contract:CONTRACT,bundle,excluded:BANK});
   const {publishIdeas}=await import("./publish-ip-pages.mjs");
   await publishIdeas(root);
+  const {reviewStudy}=await import("../qa/certification/ip-c09.mjs");
+  const {projectIdeaStudy}=await import("./ip-study-selector.mjs");
+  await projectIdeaStudy(root,reviewStudy().study);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

@@ -1878,9 +1878,24 @@ def observe_ip_receipt(root):
             return "NO_VERIFICADO"
         data = (root / receipt).read_bytes()
         x = json.loads(data)
+        pins = dict(ref["source_blobs"])
+        current = json.loads(path.read_text())["stem15_sac_20261228"].get("ip_study_8e2bfc7f")
+        if current is not None:
+            revised = root / "qa/certification/evidence/ADM-ESPANOL-01-ip-177.json"
+            if not revised.is_file():
+                return "NO_VERIFICADO"
+            payload = revised.read_bytes()
+            study = json.loads(payload)
+            if (current["sha256"] != hashlib.sha256(payload).hexdigest() or current["new_pass"] != 0 or
+                    current["play"] != study["play"] or len(study["records"]) != 177 or
+                    len(study["cases"]) != 150 or any(len(case) != 7 for case in study["cases"]) or
+                    current["eligible"] != {"study": 150, "exam": 27} or len(current["source_blobs"]) != 8):
+                return "REVIEW"
+            # The reviewed Pages hook extends the six revisions after #423.
+            pins.update(current["source_blobs"])
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
                 x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
-                len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in ref["source_blobs"].items()) or
+                len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in pins.items()) or
                 len(x["pair"]["observed"]) != 35 or x["pair"]["count"] != 450 or
                 sum(r["paths"] for r in x["studyH"]["records"]) != 96 or
                 sum(r["paths"] for r in x["examH"]["records"]) != 162):
@@ -2169,7 +2184,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
-    stem15_lines.append("H15-03 · ESPANOL-01 · recibo local 5fce7ea3 · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
+    stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3 y 8e2bfc7f · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]

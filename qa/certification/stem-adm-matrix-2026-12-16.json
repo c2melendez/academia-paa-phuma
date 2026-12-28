@@ -4280,6 +4280,54 @@
       "held": 2,
       "c09": "OPEN",
       "continuity": "Verificar CI y Pages por SHA, cotejar 33 huellas desde el selector de Estudio y EXCLUSIVE_BANK. Reparar 2 + 61, completar 81 plazas y comprobar cinco sesiones inéditas por nivel. No relanzar H sin cambio."
+    },
+    "ip_study_8e2bfc7f": {
+      "date": "2026-12-28",
+      "branch": "adm/ip-study-8e2bfc7f",
+      "consumer": "PAA",
+      "observed_sha": "8e2bfc7f09850bc1e4a2ad0244e66e0b3c525ae0",
+      "play": "c3059ad1dd462d0a0644ccb01c19e07167229489",
+      "coordinator": "f10a33210155ace33d1dde6d84f921423a62663d",
+      "contract_qa": 52378795459,
+      "implementation": 18085242352,
+      "drift": 18084277668,
+      "pace": 18084857953,
+      "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "planner": "REVIEW_FULL_NATIVE_SCOPE",
+      "sac": "MEASURE_AND_CONTINUE",
+      "observation": "28-dic-2026 · AA-11/14/15 · ADM y STEM v2.2 f10a3321 · main 8e2bfc7f → adm/ip-study-8e2bfc7f. H11-10 / H14-03 / H15-03. #423 integrado, CI de main 52393191739 en curso al corte. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. 6 recuperados + 63 reparaciones + 81 vacantes. En 60/61 heredados fuera de M2 la clave era la única más larga. Ahora cero extremos únicos entre los 144 sucesores. Dos solapamientos materiales con Play corregidos. Cuatro reglas ambiguas de B corregidas antes de la adjudicación. 900 caminos de Estudio, 162 de Simulacro y 450 hashes de Juegos. Tres objetivos en los dos sentidos. No sumar los enlaces de Juegos. E1 y cierre C09 pendientes.",
+      "receipt": "qa/certification/evidence/ADM-ESPANOL-01-ip-177.json",
+      "sha256": "a9a3762bf856c6cb48d270c5b65e2cbd23f7664ebcfedb4dbb2934e475cf4798",
+      "source_blobs": {
+        "scripts/ip-study-selector.mjs": "b0320da908a026f3c0b9070cbcc4bd3f5adf2dd6",
+        "scripts/ip-study-pair.mjs": "a8201b8664ef82eb286dde7ab965501d9d0e1719",
+        "scripts/audit-ip-study-full.mjs": "258adb86051c107d1742949b16967cefe74155a7",
+        "scripts/publish-proportions-exam.mjs": "eb722783c7ea28c6f24ced4ecbb169b5d644daa6",
+        "qa/certification/main-idea-study.mjs": "80ec22812e0a1954db86cbccf591e16d924eea08",
+        "qa/certification/ip-study-oracle.mjs": "380662401aae6510ee3a4470e5e195319f6e21c3",
+        "qa/certification/ip-c09.mjs": "f5c31a963984c468e461993a1aaafcbdeca471ea",
+        "tests/adm-ip-study-c09.test.js": "4792d4ec3f3a702fe0eb2e7436b873236ffd96fe"
+      },
+      "verification": [
+        "node --test tests/adm-ip-study-c09.test.js",
+        "node scripts/audit-ip-study-full.mjs <copia Pages>",
+        "node scripts/ip-study-pair.mjs ../play"
+      ],
+      "previous": {
+        "pr": 423,
+        "ci": 52391282552,
+        "job": 162056200914,
+        "adm92": 52391282705
+      },
+      "active_hours": null,
+      "cost": null,
+      "new_pass": 0,
+      "eligible": {
+        "study": 150,
+        "exam": 27
+      },
+      "c09": "OPEN",
+      "continuity": "Exigir Pages de main por SHA exacto y leer 177 identidades en selector y EXCLUSIVE_BANK. Conciliar publicación en PAA y Play. Sin habilitar examen ni extrapolar H físico, docente o empírico. Proyección del coordinador pendiente."
     }
   }
 }

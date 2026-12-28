@@ -183,14 +183,14 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
+                if scope in ('Fracciones', 'Porcentajes', 'Idea principal') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
                       const select=document.getElementById('item-id'), retry=document.getElementById('retry');
                       let paths=0;
                       for(const id of ids){
-                        const q=rows.get(id); if(!q || (q.role==='estudio' ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
+                        const q=rows.get(id); if(!q || (q.role==='estudio' && q.subtopic!=='Idea principal' ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
                         select.value=id; select.dispatchEvent(new Event('change'));
                         for(let i=0;i<4;i++){
                           retry.click();
@@ -338,7 +338,47 @@ with sync_playwright() as p:
       document.documentElement.style.zoom = '2';
       return (await window.auditCandidate(true,null,true).next()).value;
     }""")
+    # The public review bundle and the reserved bank are different sets.
+    # Verify every additional ID before expanding the existing zoom audit.
+    ip = measured.evaluate('''async () => {
+      const {EXCLUSIVE_BANK,CONTRACT}=await import('./data/contractualPublished.js');
+      const {ideaStudyAvailability}=await import('./data/questionBank.js');
+      const plan=CONTRACT.areas.flatMap(a=>a.subtopics).find(s=>s.subtopic==='Idea principal');
+      const pins=await fetch('./idea-principal-huellas.json').then(r=>r.json());
+      const ordered=x=>Array.isArray(x)?x.map(ordered):x&&typeof x==='object'
+        ?Object.fromEntries(Object.keys(x).sort().map(k=>[k,ordered(x[k])])):x;
+      const extra=EXCLUSIVE_BANK.filter(q=>q.subtopic==='Idea principal');
+      const study=[];
+      for(const level of ['basico','intermedio','avanzado']){
+        const scope={area:'espanol',topic:'Comprensión lectora',subtopic:'Idea principal',level};
+        const rows=ideaStudyAvailability(scope,[]);
+        if(rows.length!==50||extra.filter(q=>q.level===level&&q.bankRole==='simulacro').length!==9||
+           ideaStudyAvailability(scope,rows.map(q=>q.id)).length)throw Error('IP coverage '+level);
+        study.push(...rows);
+      }
+      const all=[...study,...extra];
+      if(plan.total!==27||plan.per_level!==9||pins.length!==177||new Set(all.map(q=>q.id)).size!==177)
+        throw Error('IP contract or duplicate');
+      const bundle=await fetch('./revision-docente-publica.json').then(r=>r.json());
+      const teacher=new Map(bundle.rows.map(r=>[r.id,r]));
+      for(const q of all){
+        const row=teacher.get(q.id);
+        if(row.role!==q.bankRole||row.level!==q.level||row.correct!==q.correct||
+           row.prompt!==[q.passageTitle,q.passage,q.prompt].filter(Boolean).join(' ')||
+           JSON.stringify(row.options)!==JSON.stringify(q.options)||row.explanation!==q.explanation||
+           row.objective!==q.objective||JSON.stringify(row.optionExplanations)!==JSON.stringify(q.optionExplanations))
+          throw Error('IP teacher '+q.id);
+        const data=new TextEncoder().encode(JSON.stringify(ordered(q)));
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),
+          b=>b.toString(16).padStart(2,'0')).join('');
+        if(row.hash!==hash||!pins.some(p=>p.id===q.id&&p.hash===hash))throw Error('IP identity '+q.id);
+      }
+      return extra.map(q=>q.id);
+    }''')
+    assert len(set(ip)) == 27 and set(ip).issubset(observed['snapshots'])
+    assert quotas['Idea principal'] == dict(estudio=50,simulacro=9)
     cohort = 450 + sum(r.get('simulacro',0)*3 for r in quotas.values())
+    print('IP_PAGES_VERIFIED 150 study + 27 reserved, all hashes verified')
     assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
     assert all(observed['snapshots'][key] == value for key, value in expected.items())
     print(f'ADM92_FINAL_PAGES {cohort} IDs, {4*cohort} paths, 41 exact replacements, 200%')
