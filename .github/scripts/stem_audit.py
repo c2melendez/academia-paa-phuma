@@ -1604,7 +1604,7 @@ def format_stem12_observation(obs):
 
 STEM13_PATHS = ('.github/workflows/deploy.yml', 'scripts/qa-module.mjs', 'scripts/check-syntax.mjs', 'scripts/audit-cell-repaired-exclusive-browser.mjs', 'scripts/audit-cell-study-repaired-browser.mjs', 'scripts/publish-cell-exclusive-pending.mjs', 'scripts/adm-cell-ce03-study-g.mjs', 'tests/stem-10-cell-scope.test.js', 'tests/stem-adm-mechanisms.test.js', 'package.json', 'qa/certification/cell-family-reconciliation.mjs', 'qa/certification/cell-focus-dossiers.mjs', 'qa/certification/cell-publication-e1.mjs', 'qa/certification/cell-study-current-evidence.mjs', 'qa/certification/criterion-impact.mjs', 'qa/certification/current-continuity-cursor.mjs', '.github/workflows/r54-bilateral.yml', '.github/workflows/adm-r238-cell-local-witness.yml', '.github/workflows/adm-r239-cell-pair-witness.yml', '.github/workflows/adm-r240-cell-level-witness.yml', '.github/workflows/adm-r241-cell-remaining-witness.yml', '.github/workflows/adm-r242-cell-reserved-witness.yml', '.github/workflows/adm-r246-cell-bilateral.yml', '.github/workflows/adm-r247-cell-coverage.yml', '.github/workflows/adm-r249-cell-composition.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'scripts/audit-cell-exclusive-browser.mjs', 'qa/certification/cell-repaired-projection.mjs', 'qa/certification/check-provenance.mjs')
 STEM13_CONTROL = 'STEM10_CELL_SCOPE {"required":true,"reason":"SUBSTANTIVE_OR_MIXED_CHANGE"}'
-STEM13_EXPECTED = {'adm-cell-repaired-exclusive-browser-h': '208f1c802c0cd52a1acb0c150f752887783e009453b5c01a25847e30eb6b4f4d', 'adm-cell-repaired-study-browser-h': '136608a91b860c8c150fd705c89c4c398942758e221c02b7c2908b57b3959621'}
+STEM13_EXPECTED = {'adm-cell-repaired-exclusive-browser-h': '208f1c802c0cd52a1acb0c150f752887783e009453b5c01a25847e30eb6b4f4d', 'adm-cell-repaired-study-browser-h': '3eba9fda84d3d360dc59e7e71d66b8edadfeb7aa5f9ba72c4916b22ade492cfe'}
 
 
 def stem13_review(root):
@@ -1625,6 +1625,18 @@ def stem13_summary(root):
         return "STEM-13 · fuentes cotejadas. E1 exige PR y productor verificados por el coordinador."
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
         return "STEM-13 · REVIEW · contrato o fuente no verificados. Control amplio obligatorio."
+
+
+def stem13_payload(name, data):
+    # The browser workers finish out of order. Compare every field by ID
+    # while preserving the original ZIP digest, checkout and other arrays.
+    if name != "adm-cell-repaired-study-browser-h":
+        return data
+    rows = data["records"]
+    ids = [row["id"] for row in rows]
+    if len(ids) != 150 or not all(isinstance(x, str) and x for x in ids) or len(set(ids)) != 150:
+        raise ValueError("invalid study inventory")
+    return dict(data, records=sorted(rows, key=lambda row: row["id"]))
 
 
 def stem13_recover(ref, directory):
@@ -1658,7 +1670,7 @@ def stem13_recover(ref, directory):
                 raise ValueError("unexpected archive " + name)
             data = json.loads(z.read(file))
         if data.pop("checkout") != heads[0] or hashlib.sha256(json.dumps(
-                data, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+                stem13_payload(name, data), sort_keys=True, ensure_ascii=False, separators=(",", ":"),
                 allow_nan=False).encode()).hexdigest() != expected:
             raise ValueError("different browser result " + name)
         result["artifacts"][name] = dict(id=int(ids[0]), sha256=digest, records=len(data["records"]))

@@ -1269,6 +1269,17 @@ class Stem12RecoveryTests(unittest.TestCase):
 
 
 class Stem13RecoveryTests(unittest.TestCase):
+    def test_study_order_is_not_identity(self):
+        rows = [dict(id=str(i), correct_path=True) for i in range(150)]
+        def payload(items):
+            return audit.stem13_payload("adm-cell-repaired-study-browser-h", dict(records=items))
+        self.assertEqual(payload(rows), payload(rows[::-1]))
+        self.assertNotEqual(payload(rows), payload([dict(rows[0], correct_path=False)] + rows[1:]))
+        for other in (rows[:-1], rows[1:] + [rows[1]]):
+            with self.assertRaises(ValueError):
+                payload(other)
+
+
     def test_successor_log_requires_exact_lineage_and_every_output(self):
         import tempfile
         from pathlib import Path
