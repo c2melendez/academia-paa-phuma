@@ -39,3 +39,28 @@ export function publicExam(segment,questions,teacher,contract,objectives){
  }
  return rows;
 }
+
+// Caller pins the E1 bytes. Join the validated public rows to that exact observation.
+export function publicAdmissions(s,rows,e){
+ assert.equal(e.scope,s.scope);
+ assert.equal(e.repository,s.repository);
+ assert.equal(e.criteria_revision,'7.11');
+ assert.equal(e.decision,'PASS');
+ assert.equal(e.full_exam_enabled,false);
+ assert.equal(e.ci.checkout,e.checkout);
+ assert.equal(e.pages.marker,e.checkout);
+ assert.equal(e.ci.conclusion,'success');
+ assert.equal(e.pages.conclusion,'success');
+ assert.equal(e.pages.destination,'github-pages');
+ assert.deepEqual(rows,e.rows);
+ assert.equal(rows.length,e.simulacro);
+ assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+ return rows.map(({id,content_hash,dossier_sha256})=>{
+  const record=s.records.find(x=>x.id===id);
+  return {id,content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:record.oracle_status,
+   criteria:Object.fromEntries(Array.from('ABCDEFGH',(key,i)=>[key,{score:Number(record.criteria_scores[i])}])),
+   teacher_status:e.teacher_status,empirical_status:e.empirical_status,
+   publication:{checkout:e.checkout,ci_run:e.ci.run,pages_run:e.pages.run,pages_deploy_job:e.pages.deploy_job,
+    artifact:e.pages.artifact,adjudication_dossier_sha256:dossier_sha256}};
+ });
+}

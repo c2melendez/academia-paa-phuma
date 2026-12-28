@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {publicExam} from './public-c09.mjs';
+import {publicExam,publicAdmissions} from './public-c09.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readNativeAdmissionSegment,checkReservedProjection} from './native-admission-segment-current.mjs';
@@ -55,13 +55,5 @@ export function fractionAdmissions(items,teacher){
  const s=readNativeAdmissionSegment(e.scope,'simulacro');
  const contract=JSON.parse(readFileSync(new URL('./contracts/ADM-SIM-EXAM-001_v1.0.json',import.meta.url)));
  const rows=publicExam(s,items,teacher,contract,e.coverage.map(x=>x.objective));
- assert.deepEqual(rows,e.rows);
- return rows.map(({id,content_hash,dossier_sha256})=>{
-  const record=s.records.find(x=>x.id===id);
-  return {id,content_hash,bank_role:'simulacro',semantic_status:'PASS_SEMANTIC',oracle_status:record.oracle_status,
-   criteria:Object.fromEntries(Array.from('ABCDEFGH',(key,i)=>[key,{score:Number(record.criteria_scores[i])}])),
-   teacher_status:e.teacher_status,empirical_status:e.empirical_status,
-   publication:{checkout:e.checkout,ci_run:e.ci.run,pages_run:e.pages.run,pages_deploy_job:e.pages.deploy_job,
-    artifact:e.pages.artifact,adjudication_dossier_sha256:dossier_sha256}};
- });
+ return publicAdmissions(s,rows,e);
 }
