@@ -169,16 +169,34 @@ const policy=ui=>({dependencies:digest(evidence),
  criterion_dependencies:Object.fromEntries(Array.from('ABCDEFGH',k=>[k,k==='H'?['ui']:['content']])),
  dependency_hashes:{content:digest(index),ui}});
 const base=policy(sha(main)),preview=policy(digest({base:sha(main),patch:sha(patch),dependencies}));
-const plan=criterionImpact(attachCriterionEvidence(index,bank,preview),attachCriterionEvidence(index,bank,base),preview);
+const beforeUI=attachCriterionEvidence(index,bank,base);
+const afterUI=attachCriterionEvidence(index,bank,preview);
+const plan=criterionImpact(afterUI,beforeUI,preview);
 assert.equal(plan.records.length,516);
-for(const r of plan.records){
- assert.equal(r.content_changed,false);
- assert.deepEqual(r.stale_criteria,['H']);
+assert.deepEqual(plan.removed_ids,[]);
+assert.deepEqual(plan.new_ids,[]);
+assert.equal(plan.reuse_authorized,false);
+assert.equal(plan.publication_authorized,false);
+assert.equal(plan.new_pass,0);
+// Without 7.11 sources this isolated UI experiment cannot establish currency.
+// Keep the broad review and test the dependency delta independently for every ID.
+for(const [i,r] of plan.records.entries()){
+ assert.equal(r.content_changed,false,r.id);
+ assert.equal(r.semantic_status,'REVIEW',r.id);
+ assert.deepEqual(r.source_missing_criteria,[...'ABCDEFGH'],r.id);
+ assert.deepEqual(r.stale_criteria,[...'ABCDEFGH'],r.id);
+ const old=beforeUI[i],current=afterUI[i];
+ assert.equal(old.id,r.id);
+ assert.equal(current.id,r.id);
+ assert.equal(old.check_hash,current.check_hash,r.id);
+ const changed=Object.keys(old.criterion_evidence).filter(k=>
+  old.criterion_evidence[k].dependencies!==current.criterion_evidence[k].dependencies);
+ assert.deepEqual(changed,['H'],r.id);
 }
 const browser=JSON.parse(readFileSync(0,'utf8'));
 const observed=Object.keys(browser.views).sort();
 assert(digest(observed)===digest(evidence.map(r=>r.id).sort()),'Native/browser inventory mismatch');
-console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.stale_ids.length,new_pass:0});
+console.log('ADM92_NATIVE_PAA',{historical:evidence.length,H:plan.records.length,full_review:plan.stale_ids.length,new_pass:plan.new_pass});
 // Teacher variants were already pinned by reconcile(). Recheck their visible
 // content, separately from the live evidence above. No key or per-ID report leaves CI.
 import {reconstructOperationsContextualForm} from '../qa/certification/operations-uni-procedure-links.mjs';
