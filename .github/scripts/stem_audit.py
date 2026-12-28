@@ -1602,6 +1602,69 @@ def format_stem12_observation(obs):
     return lines
 
 
+STEM13_PATHS = ('.github/workflows/deploy.yml', 'scripts/qa-module.mjs', 'scripts/check-syntax.mjs', 'scripts/audit-cell-repaired-exclusive-browser.mjs', 'scripts/audit-cell-study-repaired-browser.mjs', 'scripts/publish-cell-exclusive-pending.mjs', 'scripts/adm-cell-ce03-study-g.mjs', 'tests/stem-10-cell-scope.test.js', 'tests/stem-adm-mechanisms.test.js', 'package.json', 'qa/certification/cell-family-reconciliation.mjs', 'qa/certification/cell-focus-dossiers.mjs', 'qa/certification/cell-publication-e1.mjs', 'qa/certification/cell-study-current-evidence.mjs', 'qa/certification/criterion-impact.mjs', 'qa/certification/current-continuity-cursor.mjs', '.github/workflows/r54-bilateral.yml', '.github/workflows/adm-r238-cell-local-witness.yml', '.github/workflows/adm-r239-cell-pair-witness.yml', '.github/workflows/adm-r240-cell-level-witness.yml', '.github/workflows/adm-r241-cell-remaining-witness.yml', '.github/workflows/adm-r242-cell-reserved-witness.yml', '.github/workflows/adm-r246-cell-bilateral.yml', '.github/workflows/adm-r247-cell-coverage.yml', '.github/workflows/adm-r249-cell-composition.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'scripts/audit-cell-exclusive-browser.mjs', 'qa/certification/cell-repaired-projection.mjs', 'qa/certification/check-provenance.mjs')
+STEM13_CONTROL = 'STEM10_CELL_SCOPE {"required":true,"reason":"SUBSTANTIVE_OR_MIXED_CHANGE"}'
+STEM13_EXPECTED = {'adm-cell-repaired-exclusive-browser-h': '208f1c802c0cd52a1acb0c150f752887783e009453b5c01a25847e30eb6b4f4d', 'adm-cell-repaired-study-browser-h': '136608a91b860c8c150fd705c89c4c398942758e221c02b7c2908b57b3959621'}
+
+
+def stem13_review(root):
+    ref = json.loads((Path(root) / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem13_lineage"]
+    pins = ref["source_blobs"]
+    if (ref["repository"] != REPO or ref["mechanism"] != "STEM-13"
+            or ref["branch"] != "main" or ref["new_pass"] != 0
+            or ref["publication_authorized"] is not False or ref["reuse_authorized"] is not False
+            or ref["controls"] != STEM13_CONTROL or ref["expected"] != STEM13_EXPECTED
+            or set(pins) != set(STEM13_PATHS) or any(stem09_blob(root, p) != pins[p] for p in pins)):
+        raise ValueError("STEM-13 source or obligation drift")
+    return ref
+
+
+def stem13_summary(root):
+    try:
+        stem13_review(root)
+        return "STEM-13 · fuentes cotejadas. E1 exige PR y productor verificados por el coordinador."
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return "STEM-13 · REVIEW · contrato o fuente no verificados. Control amplio obligatorio."
+
+
+def stem13_recover(ref, directory):
+    """Offline comparison only. Local files cannot attest GitHub trust or authorize publication."""
+    root = Path(directory)
+    lines = [re.sub(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z\s+", "", l) for l in (root / "job.log").read_text().splitlines()]
+    heads = [lines[n+1] for n, line in enumerate(lines[:-1]) if "git log -1 --format=%H" in line]
+    merges = [m.groups() for l in lines if (m := re.fullmatch(
+        r"HEAD is now at ([0-9a-f]+) Merge ([0-9a-f]{40}) into ([0-9a-f]{40})", l))]
+    if (len(heads) != 1 or not re.fullmatch("[0-9a-f]{40}", heads[0]) or len(merges) != 1
+            or not heads[0].startswith(merges[0][0]) or merges[0][2] != ref["observed_head"]
+            or merges[0][1] == merges[0][2] or lines.count("Syncing repository: " + REPO) != 1
+            or "BASE_SHA: " + ref["observed_head"] not in lines or lines.count(STEM13_CONTROL) != 1):
+        raise ValueError("STEM-13 missing decision or wrong checkout lineage")
+    result = dict(checkout=heads[0], head=merges[0][1], base=merges[0][2],
+                  authority="LOCAL_COMPARISON_ONLY", new_pass=0, reuse_authorized=False)
+    import zipfile
+    result["artifacts"] = {}
+    for name, expected in STEM13_EXPECTED.items():
+        prefix = "Artifact " + name + ".zip successfully finalized. Artifact ID "
+        ids = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+        if len(ids) != 1 or not re.fullmatch("[1-9][0-9]*", ids[0]):
+            raise ValueError("missing or repeated receipt " + name)
+        path = root / (ids[0] + ".zip")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if lines.count("SHA256 digest of uploaded artifact zip is " + digest) != 1:
+            raise ValueError("wrong digest " + name)
+        with zipfile.ZipFile(path) as z:
+            file = name[:-2] + ".json"
+            if z.namelist() != [file] or z.getinfo(file).file_size > 2000000:
+                raise ValueError("unexpected archive " + name)
+            data = json.loads(z.read(file))
+        if data.pop("checkout") != heads[0] or hashlib.sha256(json.dumps(
+                data, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+                allow_nan=False).encode()).hexdigest() != expected:
+            raise ValueError("different browser result " + name)
+        result["artifacts"][name] = dict(id=int(ids[0]), sha256=digest, records=len(data["records"]))
+    return result
+
+
 def assess_stem13_observation(obs):
     """Static STEM-13 scope/lineage control contrast; never authenticates E1 or product acceptance."""
     required={"scope_selector":"SCOPE_SELECTOR_MISSING",
@@ -2018,6 +2081,7 @@ def main():
     stem12_lines = format_stem12_observation(observe_paa_stem12(Path(".")))
     stem12_lines.extend(stem12_summary(Path(".")))
     stem13_lines = format_stem13_observation(observe_paa_stem13(Path(".")))
+    stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
 
@@ -2082,6 +2146,9 @@ def main():
 
 if __name__ == "__main__":
     try:
+        if len(sys.argv) == 3 and sys.argv[1] == "--stem13-dir":
+            print(json.dumps(stem13_recover(stem13_review(Path(".")), sys.argv[2])))
+            sys.exit(0)
         if len(sys.argv) == 3 and sys.argv[1] == "--stem12-dir":
             report = stem12_archives(stem12_source_review(Path(".")), sys.argv[2])
             print(json.dumps(report))
