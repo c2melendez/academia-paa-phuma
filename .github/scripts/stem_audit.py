@@ -1351,28 +1351,34 @@ def assess_paa_stem10_observation(obs):
     }
 
 
+STEM10_SOURCES = ('scripts/qa-module.mjs', 'tests/stem-10-cell-scope.test.js', '.github/workflows/deploy.yml', 'qa/certification/criterion-impact.mjs', 'scripts/run-adm-browser-cohorts.mjs', 'tests/adm-operational-dispatch.test.js', 'qa/certification/incremental-index.mjs', 'scripts/check-syntax.mjs')
+
+
 def observe_paa_stem10(root):
-    """Read the native PAA selector, tests, workflow and planner. No network."""
+    """Compare the reviewed impact selector and its consumers, including sparse checkouts."""
     root = Path(root)
-    needed = [
-        "scripts/qa-module.mjs",
-        "tests/stem-10-cell-scope.test.js",
-        ".github/workflows/deploy.yml",
-        "qa/certification/criterion-impact.mjs",
-    ]
-    if any(not (root / rel).is_file() for rel in needed):
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text(encoding="utf-8"))
+        ref = matrix["stem_revalidation_20261227_10"]
+        pins = ref["source_blobs"]
+        if (ref["repository"] != "c2melendez/academia-paa-phuma" or ref["mechanism"] != "STEM-10"
+                or ref["reuse_authorized"] is not False or ref["new_pass"] != 0
+                or ref["publication_authorized"] is not False or set(pins) != set(STEM10_SOURCES)):
+            raise ValueError("unreviewed impact contract")
+        changed = [p for p in STEM10_SOURCES if stem09_blob(root, p) != pins[p]]
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError):
         return assess_paa_stem10_observation({"checkout_incomplete": True})
-    module = (root / "scripts/qa-module.mjs").read_text(encoding="utf-8")
-    tests = (root / "tests/stem-10-cell-scope.test.js").read_text(encoding="utf-8")
-    deploy = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
-    return assess_paa_stem10_observation({
-        "cell_scope": ("cellCandidateScope" in module and "resolveCellCandidateScope" in module),
-        "native_tests": ("STEM-10" in tests),
-        "ci_invocation": ("qa-module.mjs --cell-scope" in deploy),
-        "no_pass_guard": all(tok in planner for tok in ("new_pass:0", "reuse_authorized:false", "graph_complete:false")),
-        "planner_binds_stem10": bool(re.search(r"STEM-10|impact|criterion|cell", planner, re.I)),
+    result = assess_paa_stem10_observation({
+        "cell_scope": STEM10_SOURCES[0] not in changed,
+        "native_tests": STEM10_SOURCES[1] not in changed,
+        "ci_invocation": STEM10_SOURCES[2] not in changed,
+        "no_pass_guard": STEM10_SOURCES[3] not in changed,
+        "planner_binds_stem10": STEM10_SOURCES[3] not in changed,
     })
+    if changed:
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM10_SOURCE_DRIFT", "detail": ", ".join(changed)})
+    return result
 
 
 def format_stem10_observation(obs):

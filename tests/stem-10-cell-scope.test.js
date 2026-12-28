@@ -43,3 +43,41 @@ test('STEM-10 PAA: workflow resolver derives the editorial exception from the ex
  assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md','src/catalog.js'])}).required,true);
  assert.equal(resolveCellCandidateScope({env,run:fakeGit(['README.md'],true,true,false)}).required,true);
 });
+
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,readFileSync,renameSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+test('STEM-10 real checkout: CLI and workflow output retain both controls on impact',t=>{
+ const cwd=mkdtempSync(join(tmpdir(),'cell-scope-'));
+ t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
+ const write=(name,text)=>writeFileSync(join(cwd,name),text);
+ const cli=fileURLToPath(new URL('../scripts/qa-module.mjs',import.meta.url));
+ git('init','-q');
+ git('config','user.email','qa@example.invalid');
+ git('config','user.name','QA');
+ const commit=()=>{git('add','-A');git('commit','-qm','fixture');return git('rev-parse','HEAD')};
+ write('README.md','original\n');
+ write('shared.js','export const key=1;\n');
+ let previous=commit();
+ function check(required,wrongBase=false){
+  const sha=commit(),output=join(cwd,'.git','scope');
+  writeFileSync(output,'');
+  const env={...process.env,GITHUB_EVENT_NAME:'pull_request',GITHUB_SHA:sha,
+   BASE_SHA:wrongBase?'0'.repeat(40):previous,GITHUB_OUTPUT:output};
+  const line=execFileSync(process.execPath,[cli,'--cell-scope'],{cwd,env,encoding:'utf8'});
+  assert.equal(JSON.parse(line.replace(/^STEM10_CELL_SCOPE /,'')).required,required);
+  assert.equal(readFileSync(output,'utf8').trim(),'required='+required);
+  previous=sha;
+ }
+ write('README.md','original\r\n');check(false);
+ write('README.md','contract changed\n');check(true);
+ write('README.md','contract changed\r\n');
+ write('shared.js','export const key=2;\n');check(true);
+ renameSync(join(cwd,'shared.js'),join(cwd,'oracle.js'));check(true);
+ rmSync(join(cwd,'oracle.js'));check(true);
+ write('README.md','contract changed\n');check(true,true);
+});

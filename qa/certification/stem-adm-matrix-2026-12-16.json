@@ -3542,5 +3542,41 @@
     "delta_ids": 0,
     "residual": "Sin publicación de este SHA. No transferir evidencias entre etapas distintas.",
     "next_action": "Verificar build, deploy, smoke y marcador servido en la próxima publicación autorizada."
+  },
+  "stem_revalidation_20261227_10": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2 · 939abc39",
+    "mechanism": "STEM-10",
+    "source_blobs": {
+      "scripts/qa-module.mjs": "97dc6353922cb5ee1c4bfde6d10b68c7c89587fd",
+      "tests/stem-10-cell-scope.test.js": "d7373da170dbcb7ed1dcea557f11c85c70b48c7d",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "scripts/run-adm-browser-cohorts.mjs": "ae615ca59ac4482269c0a786802d68a26490f541",
+      "tests/adm-operational-dispatch.test.js": "de55c2c81fd8416e1998672b4f5bc6d05a0c6e6b",
+      "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+      "scripts/check-syntax.mjs": "f2ccb5aef69c8923b2d4f545b0e7dd26e9dbf512"
+    },
+    "reference": {
+      "checkout": "74556052f2ef82d00085b1e9b9f858178a4c6051",
+      "run": 52211278237,
+      "job": 161455539167,
+      "attempt": 1,
+      "artifact": 18016027366,
+      "sha256": "7e02909e7e9d21af88208e3f5ee79c68f96e038ab05c386f80807de6aa745aee",
+      "scope": "M0 baseline only"
+    },
+    "decision": "RUN",
+    "criteria_revision": "7.11",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "observation": "Se verificó el CLI real con Git y GITHUB_OUTPUT. Solo el README editorial exime dos controles de Célula en PR. Contrato, cambio mixto, renombrado, borrado y base desconocida los conservan. M0 y el resto de browser siguen completos.",
+    "command": "node --test tests/stem-10-cell-scope.test.js",
+    "local_exit": 0,
+    "next_action": "Contrastar CI y auditoría del sucesor. Sin equivalencia de coste ni ventana SAC comparable."
   }
 }
