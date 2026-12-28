@@ -1762,6 +1762,8 @@ def assess_stem14_observation(obs):
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
 STEM14_INPUTS = (
+    "scripts/adm-cell-ce03-study-g.mjs",
+    ".github/workflows/adm-cell-ce03-study-g.yml",
     "qa/certification/cell-current-parity.mjs",
     "scripts/adm-cell-current-route.mjs",
     "scripts/phuma-pair-baseline.mjs",

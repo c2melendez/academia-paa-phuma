@@ -8,6 +8,8 @@ H14-01 · El consumidor tracePlayProfiles usa --uni de Play en 3d99d26d642ede0f9
 
 7.11 REVIEW_FULL_NATIVE_SCOPE · SAC REVIEW_CURRENT_PAGES. Se reutiliza la cola base de 1042 entradas. PHUMA/UNAH 2026 pp. 7, 54, 56, 58 y 61 (8 perfiles) y 8, 28 y 73 (4). REVIEW de producto. Antes de promover, comprobar apoyo previo en la ruta activa de Operaciones R5 frente a R6 y renovar contrato y evidencia de plan y componente de Célula R4. Revalidar transferencia, accesibilidad y PC/PF/C09 por identidad. C09 histórico intacto, cero PASS nuevos.
 
+H14-02 · CE-03. [Proveedor equivocado](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52268888462/job/161641184635) y [comparación entre versiones distintas](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52269338216/job/161642681420). Se fija 3d99d26d en el workflow y se coteja la ruta de Célula de 012450e9 con su propia huella en adm-cell-ce03-study-g.mjs. Se conserva la selección de R4 en ambas. El cotejo local de 450 juegos y 168 evaluaciones usa [huellas](https://github.com/c2melendez/academia-paa-phuma/actions/runs/50167403597/artifacts/17168729030) y [pruebas de navegador](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52269338216/artifacts/18039652498). Revalidar CE-03 sobre la corrección.
+
 ### Historial
 
 **Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `8f7057fba5ceb8a78dcb1865e268bec36c33107d` (observación inicial `449828f`)  

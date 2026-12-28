@@ -3737,7 +3737,7 @@
       "scripts/audit-cell-repaired-exclusive-browser.mjs": "cea37cbc41ff7a2e43fd968aadd402c374531c16",
       "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
       "scripts/publish-cell-exclusive-pending.mjs": "3c0bf0d81a576b29a9c0b0cdaeb81433a334ebfe",
-      "scripts/adm-cell-ce03-study-g.mjs": "9b20d237e1dc0366bfcdb3a14622eac93adcdee0",
+      "scripts/adm-cell-ce03-study-g.mjs": "7b2960c2e11ec0625e8c6cdb4984e5bebdaf02ce",
       "tests/stem-10-cell-scope.test.js": "328f6becb7d6e3b05152cf15f474f200c6bdfd9d",
       "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
       "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
@@ -3869,7 +3869,9 @@
       "tests/adm-cell-c09-adjudication.test.js": "ba081d28e5f71e1b32e81b953aa0559605d657c9",
       ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
       "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
-      ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b"
+      ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
+      "scripts/adm-cell-ce03-study-g.mjs": "7b2960c2e11ec0625e8c6cdb4984e5bebdaf02ce",
+      ".github/workflows/adm-cell-ce03-study-g.yml": "efb3a7cb65e197db8ce9e420fb83c936e1e7fe31"
     },
     "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
     "sac": "REVIEW_CURRENT_PAGES",

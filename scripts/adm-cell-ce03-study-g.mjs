@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 
 const playCheckout = '012450e94a4c5893da130d65866907fec3151854';
 const pinnedStudy = new Map([
@@ -263,7 +263,18 @@ if (mode === '--export-play') {
   const originalUI=read('play-reference/src/components/review/CellReviewR4.tsx');
   for(const [file,hash] of Object.entries(route.pins)){
    assert.equal(sha(read('play-current/'+file)),hash);
-   if(!file.endsWith('/CellReviewR4.tsx'))assert.equal(sha(read('play-reference/'+file)),hash);
+   // The old provider predates extraction of review-support. Bind both
+   // dispatchers independently and preserve the Cell selection in each.
+   const prior='play-reference/'+file;
+   if(file==='src/lib/rdg/review-support.ts'){
+    assert.equal(existsSync(prior),false);
+   }else if(file==='src/routes/index.tsx'){
+    assert.equal(sha(read(prior)),'f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b');
+    const cell='if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR4 back={back}/>;';
+    for(const tree of ['play-reference','play-current'])assert.ok(read(tree+'/'+file).includes(cell));
+   }else if(file.endsWith('/CellReviewR4.tsx')){
+    assert.equal(sha(read(prior)),'b3b54c6bc3a244b3f37bd5fecef1994b471c589832d1f7bd4ffd696510b39da7');
+   }else assert.equal(sha(read(prior)),hash);
   }
   const transfer=s=>s.split('"id": "CE-T5-R4"')[1].split('"id": "CE-T6-R4"')[0];
   assert.equal(liveUI.replace(transfer(liveUI),''),originalUI.replace(transfer(originalUI),''));
