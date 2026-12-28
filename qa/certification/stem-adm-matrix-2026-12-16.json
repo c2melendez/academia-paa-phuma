@@ -3616,7 +3616,7 @@
       "scripts/phuma-pair-baseline.mjs": "bf71a61b2034c63431441a47112548f2f65b182c",
       "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
       "tests/adm-current-continuity-cursor.test.js": "398f99d0b371c91c9544dd821abd3fa068b38270",
-      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
       "tests/phuma-pair-certification.test.js": "4ee0c5433905713be928a959db432ee0c6c44d62",
       "qa/certification/macro-coverage.mjs": "e226048d9a2bd30bf28a349025f3ecd0887108b2",
       "qa/certification/native-dossier-gate-current.mjs": "48cdd76f48ac3444777ecf2356c76a16f2e9a495",
@@ -3737,9 +3737,9 @@
       "scripts/audit-cell-repaired-exclusive-browser.mjs": "cea37cbc41ff7a2e43fd968aadd402c374531c16",
       "scripts/audit-cell-study-repaired-browser.mjs": "d968f700686f993d9f972e411e525a61e75b3069",
       "scripts/publish-cell-exclusive-pending.mjs": "3c0bf0d81a576b29a9c0b0cdaeb81433a334ebfe",
-      "scripts/adm-cell-ce03-study-g.mjs": "9b20d237e1dc0366bfcdb3a14622eac93adcdee0",
+      "scripts/adm-cell-ce03-study-g.mjs": "7b2960c2e11ec0625e8c6cdb4984e5bebdaf02ce",
       "tests/stem-10-cell-scope.test.js": "328f6becb7d6e3b05152cf15f474f200c6bdfd9d",
-      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
       "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
       "qa/certification/cell-family-reconciliation.mjs": "94667730b363f3369d3655c31ebbfa5168bb896d",
       "qa/certification/cell-focus-dossiers.mjs": "03e98fe590f91b44ecd74d44d03d61e9521d9e30",
@@ -3799,7 +3799,7 @@
       "scripts/qa-module.mjs": "97dc6353922cb5ee1c4bfde6d10b68c7c89587fd",
       "tests/wait-exact-ci.test.js": "b79e66e6607e0f412c767c0dc9469a401d852252",
       "tests/qa-module.test.js": "8380d387e68836a37b53cb705794395e21ba95a5",
-      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
       "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d"
     },
     "reference": {
@@ -3847,5 +3847,35 @@
       "decision": "MEASURE_AND_CONTINUE",
       "comparable_windows": 0
     }
+  },
+  "stem14_profiles": {
+    "date": "2026-12-28",
+    "mechanism": "STEM-14",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "STEM v2.2 / ADM v2.2",
+    "observed_sha": "50e00f41ccaf22308884a1b9bade9071d14fe5a7",
+    "baseline": {
+      "run": 52259366952,
+      "job": 161609184007,
+      "artifact": 18035152838,
+      "digest": "sha256:b6c7b1702450637d11c29ec829ffefad2bea3614466b32a54abcd41927823258"
+    },
+    "source_blobs": {
+      "qa/certification/cell-current-parity.mjs": "5925db9805b3bd30b3cfb80c7276d886968390f0",
+      "scripts/adm-cell-current-route.mjs": "73f10454eec08e5020cb1d24d0f9d028d1cd9adf",
+      "scripts/phuma-pair-baseline.mjs": "bf71a61b2034c63431441a47112548f2f65b182c",
+      "tests/adm-arithmetic-rank-pc-pf.test.js": "bfb5e41931ed2827d1ad0ecad93fa8eb450d6156",
+      "tests/adm-cell-c09-adjudication.test.js": "ba081d28e5f71e1b32e81b953aa0559605d657c9",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "tests/stem-adm-mechanisms.test.js": "bcc0a8f7573ee0d2dc799974d2044cf5aac707eb",
+      ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
+      "scripts/adm-cell-ce03-study-g.mjs": "7b2960c2e11ec0625e8c6cdb4984e5bebdaf02ce",
+      ".github/workflows/adm-cell-ce03-study-g.yml": "efb3a7cb65e197db8ce9e420fb83c936e1e7fe31"
+    },
+    "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+    "sac": "REVIEW_CURRENT_PAGES",
+    "continuity": "H14-01..03 · REVIEW · REPASO-UNI · Operaciones R5/R6 y Célula R4 · verificar E1 del sucesor en el coordinador",
+    "new_pass": 0
   }
 }

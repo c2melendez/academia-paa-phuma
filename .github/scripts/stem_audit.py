@@ -1761,6 +1761,29 @@ def assess_stem14_observation(obs):
             "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
+STEM14_INPUTS = (
+    "scripts/adm-cell-ce03-study-g.mjs",
+    ".github/workflows/adm-cell-ce03-study-g.yml",
+    "qa/certification/cell-current-parity.mjs",
+    "scripts/adm-cell-current-route.mjs",
+    "scripts/phuma-pair-baseline.mjs",
+    "tests/adm-arithmetic-rank-pc-pf.test.js",
+    "tests/adm-cell-c09-adjudication.test.js",
+    ".github/workflows/deploy.yml",
+    "tests/stem-adm-mechanisms.test.js",
+    ".github/workflows/pages-docente.yml",
+)
+
+def stem14_bound(root):
+    try:
+        record = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem14_profiles"]
+        pins = record["source_blobs"]
+        return (record["repository"] == REPO and record["new_pass"] == 0
+                and set(pins) == set(STEM14_INPUTS)
+                and all(stem09_blob(root, p) == pins[p] for p in STEM14_INPUTS))
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return False
+
 def observe_paa_stem14(root):
     root=Path(root)
     paths = [root / p for p in (
@@ -1779,7 +1802,7 @@ def observe_paa_stem14(root):
             "contract_sha256", "plan_sha256", "dispatcher_sha256", "validator revision drift")),
         "uni_review": all(k in trace for k in (
             "r.uni[0].status,'PASS_STRUCTURAL'", "r.uni[0].profiles,count", "status:'REVIEW'")),
-        "validated_profile_consumption": all(k in baseline for k in (
+        "validated_profile_consumption": stem14_bound(root) and  all(k in baseline for k in (
             "continuity.uni_profile_observation", "tracePlayProfiles(routeReceipt,readPlay)",
             "PLAY_UNI_PROFILE_RECEIPT_MISSING", "OBSERVATION_ONLY_NO_PASS_NO_REUSE")),
         "native_tests": all(k in tests for k in (

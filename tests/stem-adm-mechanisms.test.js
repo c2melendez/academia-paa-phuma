@@ -394,6 +394,8 @@ test('STEM-05 PAA: native 7.11 execution reuses the existing STEM audit workflow
 });
 
 
+import {createHash as digest14} from 'node:crypto';
+const cryptoHash14=b=>digest14('sha256').update(b).digest('hex');
 test('STEM-14 PAA: current Play --uni profiles are consumed without granting PASS', {skip: !process.env.ADM_PLAY_ROOT}, () => {
  const root=process.env.ADM_PLAY_ROOT;
  const reportPath=process.env.ADM_PLAY_PROFILE_REPORT||'reports/adm-cell-current-route.json';
@@ -402,6 +404,16 @@ test('STEM-14 PAA: current Play --uni profiles are consumed without granting PAS
  const observed=tracePlayProfiles(route,readPlay);
  assert.equal(observed.length,2);
  const cell=observed[0],operations=observed[1];
+ for(const row of observed){
+  assert.equal(row.promotion_authorized,false);
+  for(const file of [row.contract,row.evidence]){
+   assert.throws(()=>tracePlayProfiles(route,path=>path===file?Buffer.concat([readPlay(path),Buffer.from(' ')]):readPlay(path)),/foreign publication/);
+  }
+ }
+ const altered=Buffer.concat([readPlay(cell.plan),Buffer.from(' ')]);
+ const forged=structuredClone(route);
+ forged.profiles[0].report.sha256=cryptoHash14(altered);
+ assert.throws(()=>tracePlayProfiles(forged,path=>path===cell.plan?altered:readPlay(path)),/unreviewed UNI profile/);
  assert.equal(cell.block,'NATURALES-01');
  assert.equal(cell.same_plan,false);
  assert.equal(cell.same_component,true);
