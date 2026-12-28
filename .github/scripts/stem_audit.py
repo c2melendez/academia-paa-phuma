@@ -1402,6 +1402,24 @@ def format_stem10_observation(obs):
     return lines
 
 
+STEM11_SOURCES = ('qa/certification/production-batches.mjs', 'qa/certification/continuity-cas.mjs', 'qa/certification/criterion-impact.mjs', 'qa/certification/incremental-index.mjs', '.github/workflows/deploy.yml', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/current-continuity-cursor.mjs', 'tests/adm-current-continuity-cursor.test.js', 'tests/stem-adm-mechanisms.test.js', 'tests/phuma-pair-certification.test.js', 'qa/certification/macro-coverage.mjs', 'qa/certification/native-dossier-gate-current.mjs', 'qa/certification/native-dossier-gate.mjs')
+
+
+def stem11_sources(root):
+    """Verify the real writer, recovery tests and dependencies even on sparse checkouts."""
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())
+        ref = matrix["stem_revalidation_20261227_11"]
+        pins = ref["source_blobs"]
+        return (ref["repository"] == "c2melendez/academia-paa-phuma" and ref["mechanism"] == "STEM-11"
+                and ref["criteria_revision"] == "7.11" and ref["new_pass"] == 0
+                and ref["reuse_authorized"] is False and ref["publication_authorized"] is False
+                and set(pins) == set(STEM11_SOURCES)
+                and all(stem09_blob(root, path) == pins[path] for path in STEM11_SOURCES))
+    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError):
+        return False
+
+
 def observe_paa_stem11(root):
     root=Path(root)
     paths=["qa/certification/production-batches.mjs","qa/certification/incremental-index.mjs",
@@ -1412,7 +1430,7 @@ def observe_paa_stem11(root):
     if any(not (root/p).is_file() for p in paths):
         return assess_stem11_observation({"checkout_incomplete":True})
     batch,index,cas,planner,cursor,tests_a,tests_b,deploy,pkg=[(root/p).read_text() for p in paths]
-    return assess_stem11_observation({
+    result = assess_stem11_observation({
         "batching":all(x in batch for x in ("buildBatches","simBatches","writer_lanes","batch_limit")),
         "indexing":all(x in index for x in ("buildIndex","fingerprint","stimulusKey")),
         "continuity":all(x in batch for x in ("validAttempt","recordMoment","claimWriter","M1","M2")) and
@@ -1425,6 +1443,12 @@ def observe_paa_stem11(root):
         "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
         "dependency_graph_complete":False if "graph_complete:false" in planner else None,
     })
+
+
+    if not stem11_sources(root):
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM11_SOURCE_DRIFT", "detail": "Verificar productor, CAS y pruebas de recuperación"})
+    return result
 
 
 def format_stem11_observation(obs):

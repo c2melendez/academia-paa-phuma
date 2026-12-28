@@ -1216,5 +1216,29 @@ class Stem10ConsumptionTests(unittest.TestCase):
             self.assertIsNone(read()["implementation_observed"])
 
 
+class Stem11Pins(unittest.TestCase):
+    def test_missing_or_stale_work_input(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            for p in audit.STEM11_SOURCES:
+                (root/p).parent.mkdir(parents=True, exist_ok=True)
+                (root/p).write_text("reviewed")
+            pins = {p: audit.stem09_blob(root,p) for p in audit.STEM11_SOURCES}
+            ref = dict(repository="c2melendez/academia-paa-phuma",mechanism="STEM-11",criteria_revision="7.11",
+                       new_pass=0,publication_authorized=False,reuse_authorized=False,source_blobs=pins)
+            path = root/"qa/certification/stem-adm-matrix-2026-12-16.json"
+            path.write_text(json.dumps({"stem_revalidation_20261227_11":ref}))
+            self.assertTrue(audit.stem11_sources(root))
+            for name in pins:
+                (root/name).write_text("changed")
+                self.assertFalse(audit.stem11_sources(root),name)
+                (root/name).write_text("reviewed")
+            del pins[audit.STEM11_SOURCES[0]]
+            path.write_text(json.dumps({"stem_revalidation_20261227_11":ref}))
+            self.assertFalse(audit.stem11_sources(root))
+
+
 if __name__ == "__main__":
     unittest.main()

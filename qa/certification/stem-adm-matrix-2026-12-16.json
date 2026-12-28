@@ -3578,5 +3578,45 @@
     "command": "node --test tests/stem-10-cell-scope.test.js",
     "local_exit": 0,
     "next_action": "Contrastar CI y auditoría del sucesor. Sin equivalencia de coste ni ventana SAC comparable."
+  },
+  "stem_revalidation_20261227_11": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "mechanism": "STEM-11",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2",
+    "criteria_revision": "7.11",
+    "reference": {
+      "checkout": "b615efe8baddb15f93c3b9b85bcb2fbf1d5548c7",
+      "run": 52217528630,
+      "artifact": 18018587324,
+      "digest": "sha256:b9d9f5b0a3048a36041fac5301fb766cf4cdc8ac7a8aeeb5bf56469a94f6a881",
+      "attempt": 1,
+      "job": 161475524766
+    },
+    "source_blobs": {
+      "qa/certification/production-batches.mjs": "0154761fe75b4c40324ff7ca4bffc920617a3874",
+      "qa/certification/continuity-cas.mjs": "dc2368b9702d9e386dd4bb5dd3d8875d76990644",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "qa/certification/incremental-index.mjs": "0b6d06c15cc2df1c020044acb96ade23e994782f",
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "scripts/phuma-pair-baseline.mjs": "bf71a61b2034c63431441a47112548f2f65b182c",
+      "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
+      "tests/adm-current-continuity-cursor.test.js": "398f99d0b371c91c9544dd821abd3fa068b38270",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "tests/phuma-pair-certification.test.js": "4ee0c5433905713be928a959db432ee0c6c44d62",
+      "qa/certification/macro-coverage.mjs": "e226048d9a2bd30bf28a349025f3ecd0887108b2",
+      "qa/certification/native-dossier-gate-current.mjs": "48cdd76f48ac3444777ecf2356c76a16f2e9a495",
+      "qa/certification/native-dossier-gate.mjs": "c0d21d330514eeae4da1e9c559e5504b2794df6b"
+    },
+    "prior_transversal": 18019327612,
+    "continuity": "PAA · 1042 ID, 364 lotes M0, 90 escritores curriculares. Cursor blandas-avanzado-20. COMPARED 18018662381 conserva 346 lotes desde espanol-avanzado-24. Ambos cursores y snapshot verificados por separado. La vista de 80 no limita el inventario. Casos de #393 recuperados en la suite existente.",
+    "sac": "INTERVENE",
+    "decision": "RUN",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "next_action": "Reconciliar stem11 del productor de main en el lector transversal. Mantener CAS y cobertura amplia."
   }
 }
