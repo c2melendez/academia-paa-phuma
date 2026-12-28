@@ -170,3 +170,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 15 metadatos y 6 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-12 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-12 · 28 dic 2026 · conciliación por partición
+
+STEM y ADM v2.2 · [main 6341a3ef](https://github.com/c2melendez/academia-paa-phuma/commit/6341a3efb61b000405390ef67ba3f1e57c3b997f) · [Trabajo de navegador](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/job/161510608273) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · `stem12_browser`.
+
+R98 conserva 400 recorridos en tres cohortes. R146 (Operaciones R128) y R184 añaden 1.200 cada uno. Se conservan los dos trabajadores, puertos disjuntos y la barrera previa a la siguiente mutación. [adm-r146-published-browser-h](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/artifacts/18023472105) · [adm-r184-proportions-published-browser-h](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/artifacts/18023168859) · [adm-r94-browser-h](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/artifacts/18023023116) · [adm-r88-browser-h](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/artifacts/18022608646) · [adm-r92-browser-h](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52228497674/artifacts/18022189555).
+
+H12-07/08/11 · CORREGIDA_CANDIDATA para recuperación de evidencia. El auditor comprueba 14 huellas de fuente, digest del ZIP, particiones, resultados y aserciones. Ejecutar `python3 .github/scripts/stem_audit.py --stem12-dir DIRECTORIO` con ZIP nombrados por ID. Si falta un archivo, recuperar solo el indicado del mismo intento. Una colisión o un trabajador fallido impiden confirmar la unión. Las campañas mantienen sus controles completos.
+
+H12-09/10 · Pendiente. Grafo incompleto. Mantener revisión amplia 7.11 y CAS. Sin ventanas de coste comparables, sin ahorro atribuido ni PASS ni REUSE. [Recibo previo](https://github.com/c2melendez/Academia_Play/actions/runs/52232090752/artifacts/18025550170) parcial. Verificar el sucesor con STEM-02/04/06/07 y conservar los hallazgos históricos.

@@ -3618,5 +3618,94 @@
     "reuse_authorized": false,
     "publication_authorized": false,
     "next_action": "Reconciliar stem11 del productor de main en el lector transversal. Mantener CAS y cobertura amplia."
+  },
+  "stem12_browser": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "mechanism": "STEM-12",
+    "authority": "STEM/ADM v2.2",
+    "checkout": "6341a3efb61b000405390ef67ba3f1e57c3b997f",
+    "run": 52228497674,
+    "job": 161510608273,
+    "attempt": 1,
+    "archives": [
+      {
+        "name": "adm-r146-published-browser-h",
+        "id": 18023472105,
+        "digest": "sha256:009c317a9578fc5f0b40e4949fc0891e96fde011fc29f58708018b1af5a3b9cb"
+      },
+      {
+        "name": "adm-r184-proportions-published-browser-h",
+        "id": 18023168859,
+        "digest": "sha256:fbe7b46c4d0bab2ed32233d99497f241de925a6122a293bb9f7ec269da2a43ca"
+      },
+      {
+        "name": "adm-r94-browser-h",
+        "id": 18023023116,
+        "digest": "sha256:d7e939924d297c838d3f079009f19142c56a245684957d5b320223c8738c384b"
+      },
+      {
+        "name": "adm-r88-browser-h",
+        "id": 18022608646,
+        "digest": "sha256:a6b108d640b3b2484c364de1a3c172642d3ceb068cce72dfb5b531ff0a28168a"
+      },
+      {
+        "name": "adm-r92-browser-h",
+        "id": 18022189555,
+        "digest": "sha256:864588555b7a60741bbe4825e5b29eac471ef61a5dcbf44c0302bb7a4ba4b522"
+      }
+    ],
+    "partitions": {
+      "adm-r88-browser-h.json": [
+        18022608646,
+        18,
+        "69110cee42346c7d3e05ea923d2111f487d641874345e48f66f1da2c785b8b36"
+      ],
+      "adm-r92-browser-h.json": [
+        18022189555,
+        20,
+        "df55ea8abf201aff66788f2e5a22fdd6d80f518df5b8efdabb8fb1a5e57b6ce8"
+      ],
+      "adm-r94-browser-h.json": [
+        18023023116,
+        12,
+        "8337eca48703e3a3741b683d94f50d2f4f35987a29a44f5f482de0c06c8beaf6"
+      ],
+      "adm-r146-published-browser.json": [
+        18023472105,
+        150,
+        "c459de2a65f30e70b19833a7e578f3bcac41701d424556bc9f759984b96d5b56"
+      ],
+      "adm-r184-published-browser.json": [
+        18023168859,
+        150,
+        "117a40f9f80b43558b71d65f8eb90cdab73378e0719dc02d039fe4081d75691f"
+      ]
+    },
+    "source_blobs": {
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      "scripts/run-adm-browser-cohorts.mjs": "ae615ca59ac4482269c0a786802d68a26490f541",
+      "tests/adm-browser-cohort-receipts.test.js": "8c72cd92526706bfeeb74d9c3c7629a9e0d63e88",
+      "tests/adm-cell-reconciled-dossiers.test.js": "0d30272c591d755ba0b275969a31bfc31dc07cfb",
+      "tests/adm-genetics-study.test.js": "19ff170f330cb86e2d56e8ac7ace7f0a3971604e",
+      "tests/check-syntax.test.js": "05cbb2477d647eb8fb45cc6fdf9d8b1b40a37e43",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+      "scripts/audit-adm-r146-published-browser.mjs": "9615e7999dc21307aef0de8c12427d45eb49f135",
+      "scripts/audit-adm-r184-published-browser.mjs": "61193ecd422382ed547a02793750a4af4b1b059b",
+      "scripts/audit-adm-r88-browser.mjs": "5e25ac9d75b36e1402306840d0ec759f534b9060",
+      "scripts/audit-adm-r92-browser.mjs": "26096df44ba3714934818832e9defb23b02088e3",
+      "scripts/audit-adm-r94-browser.mjs": "da19de7511c2a733da58a882c3e49995eaa67282",
+      "qa/certification/production-batches.mjs": "0154761fe75b4c40324ff7ca4bffc920617a3874"
+    },
+    "previous_transversal": 18025550170,
+    "decision": "REVIEW_FULL_NATIVE_SCOPE",
+    "criteria_revision": "7.11",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "next_action": "Contrastar la unión del productor integrado con el lector transversal. No omitir controles."
   }
 }
