@@ -14,9 +14,10 @@ const playwrightRoot=process.env.ADM_PLAYWRIGHT_ROOT;
 assert.ok(playwrightRoot,'ADM_PLAYWRIGHT_ROOT required');
 const playwrightVersion=JSON.parse(readFileSync(join(playwrightRoot,'node_modules/playwright/package.json'),'utf8')).version;
 const contrast=process.argv.includes('--contrast');
-const rows=projectMainIdeas(undefined,{contrast}).filter(r=>!contrast||r.previous_candidate_digest);
-const count=contrast?4:8;
-const output=contrast?'reports/adm-main-idea-contrast-browser.json':'reports/adm-main-idea-repairs-browser.json';
+const balanced=process.argv.includes('--balanced');
+const rows=projectMainIdeas(undefined,{contrast,balanced}).filter(r=>!(contrast||balanced)||r.previous_candidate_digest);
+const count=balanced?2:contrast?4:8;
+const output=balanced?'reports/adm-main-idea-balanced-browser.json':contrast?'reports/adm-main-idea-contrast-browser.json':'reports/adm-main-idea-repairs-browser.json';
 assert.equal(rows.length,count,'repair inventory drift');
 const candidates=rows.map(r=>r.candidate);
 const ids=candidates.map(q=>q.id).sort();
@@ -60,7 +61,7 @@ try{
  }
  report.scope=count+' repaired Idea principal identities in isolated temporary projection; active production bank unchanged';
  report.checkout=checkout;
- report.command='ADM_PLAYWRIGHT_ROOT=<root> node scripts/audit-main-idea-repairs-browser.mjs'+(contrast?' --contrast':'');
+ report.command='ADM_PLAYWRIGHT_ROOT=<root> node scripts/audit-main-idea-repairs-browser.mjs'+(balanced?' --balanced':contrast?' --contrast':'');
  report.exit_code=0;
  report.playwright_version=playwrightVersion;
  report.runner_source_sha256=createHash('sha256').update(original).digest('hex');

@@ -1,5 +1,13 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM PAA
 
+### AA-15 · Idea principal · 28 de diciembre
+
+28-dic-2026 · Idea principal IP-01 e IP-02 · ADM y STEM v2.2 · AA-15 · MEASURE_AND_CONTINUE. PAA main aedca81639021627ed9ff554f5be83f520e92ca1. El descarte por caracteres y palabras aislaba dos claves de ocho en M2. La alternativa --contrast dejaba cuatro claves en extremos únicos. --balanced cambia un distractor en espanol-basico-3 y otro en reading-original-intermedio-5-0, conserva los otros seis modelos M2 y reduce las claves aisladas de 2/8 a 0/8 sin colocar ninguna en extremos únicos. Corrección local, ocho REVIEW, cero admisiones. Sin ventana comparable.
+
+7/7 en node --test tests/adm-main-idea-repairs.test.js. Chromium 141 local aislado con scripts/audit-main-idea-repairs-browser.mjs --balanced, ocho rutas de Estudio y ocho de revisión diferida. Sin evidencia física. El cursor 7.11 recupera 80 de 1042 registros globales, sin autorizar nuevas altas. 69 preguntas fuente del subtema (25/23/21), sin segmento de Estudio para Idea principal. El build local contiene 0/27 de Simulacro para el subtema y conserva deshabilitado el examen global.
+
+[Recibo y linaje](../certification/evidence/ADM-ESPANOL-01-main-idea-repairs-M2.json) · [Índice](../certification/stem-adm-matrix-2026-12-16.json) · [Pruebas](../../tests/adm-main-idea-repairs.test.js). Revisar los dos sucesores por hash en balanced_observation. Conservar las seis proyecciones M2 compatibles. Contrastar con el plan UNI vigente y la selección de Play, completar C09, adjudicar y exportar solo los aptos por el segmento nativo. No transferir H ni PASS desde los cuatro contrastes históricos.
+
 ### AA-15 · 28-dic-2026 · Seguimiento SAC de ADM v2.2 y STEM v2.2
 
 main `478c6d8690cd8c165bb4a33d0f62f95698821f51` · [E1 de entrada](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52284051015/artifacts/18044509473) · [job](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52284051015/job/161691044283) · [deploy omitido](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52285320514/job/161695946742). 7.11 REVIEW_FULL_NATIVE_SCOPE. Huellas y continuidad en [stem15_sac_20261228](../certification/stem-adm-matrix-2026-12-16.json).

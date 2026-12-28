@@ -96,7 +96,15 @@ const contrasts={
   explanation:'El museo comparó los relatos con documentos de la época. Al distinguir lo confirmado de lo que seguía en estudio, hizo explícitos los límites de la evidencia.'
  }
 };
-function distractors(id,contrast){
+// Keep M2 and the four contrast witnesses immutable. One alternative per
+// affected item ties both lengths without changing the misconception.
+const balancedOptions={
+ 'espanol-basico-3':{index:0,text:'Prestar atención favorece el descanso del escolar'},
+ 'reading-original-intermedio-5-0':{index:2,text:'Descartar los testimonios orales discrepantes'}
+};
+function distractors(id,contrast,balanced){
+ const patch=balanced&&balancedOptions[id];
+ if(patch)return errors[id].map(([text,reason],i)=>[i===patch.index?patch.text:text,reason]);
  const edit=contrast&&contrasts[id];
  return edit?errors[id].map(([,reason],i)=>[edit.options[i],reason]):errors[id];
 }
@@ -107,8 +115,9 @@ function signal(q){
  return {longest:unique(Math.max(...sizes)),shortest:unique(Math.min(...sizes))};
 }
 
-export function projectMainIdeas(bank=BANK,{contrast=false}={}){
- const originals=contrast?new Map(projectMainIdeas(bank).map(r=>[r.id,r.candidate_digest])):null;
+export function projectMainIdeas(bank=BANK,{contrast=false,balanced=false}={}){
+ assert.ok(!(contrast&&balanced),'mixed projection');
+ const originals=contrast||balanced?new Map(projectMainIdeas(bank).map(r=>[r.id,r.candidate_digest])):null;
  return Object.entries(pins).map(([id,[prior,private_hash]])=>{
   const matches=bank.filter(q=>q.id===id);
   assert.equal(matches.length,1,'inventory drift');
@@ -122,7 +131,7 @@ export function projectMainIdeas(bank=BANK,{contrast=false}={}){
   }
   const edit=contrast&&contrasts[id];
   if(edit?.explanation)q.explanation=edit.explanation;
-  const choices=distractors(id,contrast);
+  const choices=distractors(id,contrast,balanced);
   Object.assign(q,{candidateOnly:true,semantic_status:'REVIEW',reviewStatus:'REVIEW',wrongExplanation:q.explanation,optionExplanations:{}});
   const before=signal(q);
   const stimulus=stimulusKey(q);
@@ -135,15 +144,15 @@ export function projectMainIdeas(bank=BANK,{contrast=false}={}){
   }
   assert.equal(stimulusKey(q),stimulus);
   assert.equal(bank.filter(x=>x.id!==id&&stimulusKey(x)===stimulusKey(q)).length,0);
-  return {id,prior,private_hash,objective:q.passage?'IP-02':'IP-01',before,after:verifyMainIdea(q,{contrast}),...(edit?{previous_candidate_digest:originals.get(id)}:{}),candidate_digest:digest(q),candidate:q};
+  return {id,prior,private_hash,objective:q.passage?'IP-02':'IP-01',before,after:verifyMainIdea(q,{contrast,balanced}),...(edit||balanced&&balancedOptions[id]?{previous_candidate_digest:originals.get(id)}:{}),candidate_digest:digest(q),candidate:q};
  });
 }
 
-export function verifyMainIdea(q,{contrast=false}={}){
+export function verifyMainIdea(q,{contrast=false,balanced=false}={}){
  assert.ok(Object.hasOwn(errors,q.id)&&q.candidateOnly===true&&q.reviewStatus==='REVIEW'&&q.semantic_status==='REVIEW','scope drift');
  assert.equal(q.options.length,4);
  assert.equal(new Set(q.options.map(s=>s.trim())).size,4,'duplicate option');
- for(const [text,reason] of distractors(q.id,contrast)){
+ for(const [text,reason] of distractors(q.id,contrast,balanced)){
   const i=q.options.indexOf(text);
   assert.ok(i>=0&&i!==q.correct,'distractor drift');
   assert.equal(distinctOptionFeedback(q,i),reason,'feedback drift');
