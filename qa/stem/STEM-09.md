@@ -124,3 +124,14 @@ H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicab
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 2 metadatos y 5 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-09 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AA-09 · 27 de diciembre de 2026 · ADM
+
+STEM y ADM v2.2 · Academia_Play 54c44476 · c2melendez/academia-paa-phuma · main `15a3db57ee4a4d2516146d8f141751355d4fdd59`
+- [Trabajo 161347753702](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52177749980/job/161347753702) · [ZIP 18002564547](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52177749980/artifacts/18002564547) · SHA-256 `59f1f4388ad12814677eb69facb7d3ae7e245d2a31f408ea857995b7b65144ce`
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build y smoke](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52178659629/job/161350608418) correctos. [Deploy](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52178659629/job/161351412834) omitido por alcance documental. El filtro está verificado en este corte. M0 compartió sintaxis con build una vez y conservó las siete etapas. El ZIP no contiene observación TAP reutilizable. CI y Pages registraron 537 pruebas con cinco y seis omisiones respectivamente. Pages ejecutó npm test completo. La omisión adicional corresponde al perfil de Play de STEM-14.
+
+**STEM09_SOURCE_DRIFT.** El auditor anterior aceptaba nombres en comentarios. Ahora contrasta 10 huellas del [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_09. Prueba de alteración de cada entrada en `.github/scripts/test_stem_audit.py`. El planificador 7.11 excluye la reutilización académica. Δ 0 ID, sin PASS, REUSE ni estimación de ahorro global.
+
+**Próxima acción** Contrastar el recibo sucesor y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Revalidar si cambia alguna dependencia. Mantener pendiente la publicación hasta verificar el marcador servido del checkout en un despliegue autorizado.
