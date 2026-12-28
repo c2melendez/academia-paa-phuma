@@ -1178,6 +1178,11 @@ class Stem09ConsumptionTests(unittest.TestCase):
             path.write_text(json.dumps({"stem_revalidation_20261227_09": ref}))
             read = lambda: audit.observe_paa_stem09(tmp)
             self.assertTrue(read()["implementation_observed"])
+            path.write_text(json.dumps({"stem_revalidation_20261227_09": ref,
+                                        "stem_revalidation_20261228_09": dict(ref, new_pass=1)}))
+            self.assertIsNone(read()["implementation_observed"])
+            path.write_text(json.dumps({"stem_revalidation_20261228_09": ref}))
+            self.assertTrue(read()["implementation_observed"])
             for name in pins:
                 f = Path(tmp, name)
                 f.write_bytes(b"changed")

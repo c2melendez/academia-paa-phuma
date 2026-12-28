@@ -1276,7 +1276,8 @@ def observe_paa_stem09(root):
     root = Path(root)
     try:
         matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text(encoding="utf-8"))
-        ref = matrix["stem_revalidation_20261227_09"]
+        ref = (matrix["stem_revalidation_20261228_09"] if "stem_revalidation_20261228_09" in matrix
+               else matrix["stem_revalidation_20261227_09"])
         pins = ref["source_blobs"]
         if (ref["repository"] != "c2melendez/academia-paa-phuma" or set(pins) != set(STEM09_SOURCES)
                 or ref["reuse_authorized"] is not False or ref["new_pass"] != 0):

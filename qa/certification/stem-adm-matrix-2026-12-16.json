@@ -648,11 +648,11 @@
       "mechanism": "STEM-09",
       "instrument": "wait-exact-ci + CI/Pages exact checkout",
       "consumer": "academia-paa-phuma CI/build/Pages",
-      "evidence": "PR 322 head 5b6b2578bf5d28e0d926ca4b38bec1769265da45: validate run 50201022808 job 154822096877 success, browser 154822096503 success, Pages build 50201022826 success. Native wait-exact-ci suite passed 13/13 locally.",
+      "evidence": "M0 y control de CI exacto en Pages. Revisión 20261228_09. El cierre histórico se conserva por separado.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
-      "gap": "Checkout/run/attempt/artifact reuse is verified; publication is not counted as STEM PASS.",
-      "next_action": "Conservar exact-CI binding; revalidar solo por cambio de wait-exact-CI, deploy o Pages.",
+      "gap": "Revalidar ante deriva de contrato, consumidor, entorno o cobertura. Despliegue omitido en la entrada documental.",
+      "next_action": "Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica.",
       "receipts": {
         "pr": 322,
         "pr_head": "5b6b2578bf5d28e0d926ca4b38bec1769265da45",
@@ -661,7 +661,19 @@
         "validate_job": 154822096877,
         "browser_job": 154822096503,
         "pages_run": 50201022826,
-        "local_wait_tests": "13/13"
+        "local_wait_tests": "13/13",
+        "stage_review_20261228": {
+          "checkout": "30fb53da7e1f5389903651e6c40f55215499fb75",
+          "run": 52248391613,
+          "job": 161573671400,
+          "attempt": 1,
+          "artifact": 18031515705,
+          "sha256": "6a5835b9586ff96c0e531a8328d18539b4551441ce8f57eded343e5408a10a29",
+          "pages": 52249525815,
+          "build": 161577295912,
+          "deploy": 161577925964,
+          "deploy_result": "skipped"
+        }
       }
     },
     {
@@ -3745,7 +3757,7 @@
       ".github/workflows/adm-r247-cell-coverage.yml": "ce73ab697ef0063bd130e9a4a00beb7ece504c30",
       ".github/workflows/adm-r249-cell-composition.yml": "6f9f13621aca778f65cb2d4f3544c64870d2c5ff",
       ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
-      "scripts/wait-exact-ci.mjs": "3e74e78ed254f75b167b69f7a2eb3e4f9fe44f77",
+      "scripts/wait-exact-ci.mjs": "aaa7164986abb58c36e6bc1ac85dbea0832c0201",
       "scripts/audit-cell-exclusive-browser.mjs": "753ad702bb5f771b5aab31fea6a8960a31ab6172",
       "qa/certification/cell-repaired-projection.mjs": "3f168f0eb887099988aaf50c9f212674420d6659",
       "qa/certification/check-provenance.mjs": "701367b23b67bdd238b4742f302c1bf6cfe3b0de"
@@ -3771,5 +3783,69 @@
     "baseline_run": 52236093283,
     "residual": "H13-07 BRANCH_NAME_GATE pendiente en 13 condiciones de R54 y R238–249. Testigos de versiones fijas fuera del par activo, sin transferencia. H13-08 grafo incompleto.",
     "next_action": "Recuperar el PR sucesor y confirmar árbol, intento y resultados en main. Ante deriva o ausencia, revisar en alcance completo sin reutilizar."
+  },
+  "stem_revalidation_20261228_09": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 · Academia_Play 520148b7",
+    "source_blobs": {
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
+      "scripts/wait-exact-ci.mjs": "aaa7164986abb58c36e6bc1ac85dbea0832c0201",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+      "scripts/qa-module.mjs": "97dc6353922cb5ee1c4bfde6d10b68c7c89587fd",
+      "tests/wait-exact-ci.test.js": "b79e66e6607e0f412c767c0dc9469a401d852252",
+      "tests/qa-module.test.js": "8380d387e68836a37b53cb705794395e21ba95a5",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d"
+    },
+    "reference": {
+      "checkout": "30fb53da7e1f5389903651e6c40f55215499fb75",
+      "run": 52248391613,
+      "job": 161573671400,
+      "attempt": 1,
+      "artifact": 18031515705,
+      "sha256": "6a5835b9586ff96c0e531a8328d18539b4551441ce8f57eded343e5408a10a29",
+      "pages": 52249525815,
+      "build": 161577295912,
+      "deploy": 161577925964,
+      "deploy_result": "skipped"
+    },
+    "m0_contract": "6c2ac6f0efbc84da0243483a3134fb36cb7cef8194a49b31cec9a36518e00b62",
+    "planner": "7.11 EXCLUDED_FROM_ACADEMIC_REUSE",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "delta_ids": 0,
+    "residual": "Revalidar ante deriva de contrato, consumidor, entorno o cobertura. Despliegue omitido en la entrada documental.",
+    "next_action": "Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica.",
+    "prior_shared_blobs": {
+      "scripts/wait-exact-ci.mjs": "3e74e78ed254f75b167b69f7a2eb3e4f9fe44f77"
+    },
+    "prior_audit": 18032365630,
+    "queue": {
+      "artifact": 18031515705,
+      "records": 1042,
+      "delta": 0
+    },
+    "writer": "main · CAS por SHA del PR",
+    "criteria_revision": "7.11",
+    "json_contract": "UNIQUE_KEYS_FINITE_V1",
+    "status": "CANDIDATE_PENDING_INTEGRATED_E1",
+    "tests": [
+      "tests/wait-exact-ci.test.js",
+      ".github/scripts/test_stem_audit.py"
+    ],
+    "findings": {
+      "H-09-ADM-PAGES": "Metadatos excluidos por el filtro. Verificar el siguiente cambio de consumidor.",
+      "H-09-ADM-JSON": "El lector anterior aceptó dos claves module en la copia de prueba. Rechazar ambigüedad incluso con digest coincidente."
+    },
+    "pace": {
+      "decision": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    }
   }
 }

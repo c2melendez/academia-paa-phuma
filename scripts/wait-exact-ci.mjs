@@ -140,6 +140,36 @@ export function verifiedProducer(page,run){
   j.head_sha===run.head_sha&&j.status==='completed'&&j.conclusion==='success';
 }
 
+// Parse only the approved data member. Reject ambiguous fields at every
+// depth before evaluating the TAP inventory or recording any reuse.
+export function readM0Zip(archive,expected){
+ if('sha256:'+digest(archive)!==expected)throw Error('M0 archive integrity mismatch');
+ const raw=execFileSync('python3',['-c',`import io,json,sys,zipfile
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("ambiguous M0 key")
+        result[key] = value
+    return result
+def reject(value):
+    raise ValueError("non-finite M0 value")
+def decode(raw):
+    import math
+    def finite(n):
+        value = float(n)
+        return value if math.isfinite(value) else reject(n)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_constant=reject, parse_float=finite)
+with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z:
+    if z.namelist().count('qa-m0.json') != 1 or z.getinfo('qa-m0.json').file_size > 1000000:
+        raise ValueError('unexpected M0 archive')
+    raw = z.read('qa-m0.json')
+    decode(raw)
+    sys.stdout.buffer.write(raw)`],{input:archive,timeout:10000,stdio:'pipe'});
+ return JSON.parse(raw);
+}
+
 function recoverM0(run){
  const env=process.env;
  if(env.GITHUB_EVENT_NAME!=='workflow_run'||env.GITHUB_JOB!=='build'||
@@ -166,16 +196,10 @@ function recoverM0(run){
     !/^sha256:[0-9a-f]{64}$/.test(artifact.digest))return false;
   archive=api('artifacts/'+artifact.id+'/zip');
  }catch{return false;}
- if('sha256:'+digest(archive)!==artifact.digest)throw Error('M0 archive integrity mismatch');
- // Read only the data member, never extract or execute the archive.
- const raw=execFileSync('python3',['-c',`import io,sys,zipfile
-z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))
-if z.namelist().count('qa-m0.json')!=1 or z.getinfo('qa-m0.json').file_size>1000000: sys.exit(1)
-sys.stdout.buffer.write(z.read('qa-m0.json'))`],{input:archive,timeout:10000});
- const report=JSON.parse(raw);
+ const report=readM0Zip(archive,artifact.digest);
  if(!compatibleM0(report,run,runtime))return false;
  console.log('STEM-09 M0 validate '+JSON.stringify({run:run.id,attempt:run.run_attempt,checkout:run.head_sha,
-  job,elapsed_ms:Date.now()-start,producer_tests_ms:report.results[1].durationMs,
+  job,json_contract:"UNIQUE_KEYS_FINITE_V1",elapsed_ms:Date.now()-start,producer_tests_ms:report.results[1].durationMs,
   artifact:artifact.id,digest:artifact.digest,tests:report.results[1].observation.tests.length}));
  return true;
 }
