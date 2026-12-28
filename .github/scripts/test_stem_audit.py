@@ -884,7 +884,8 @@ class Stem15ObservationTests(unittest.TestCase):
                 "eligible_to_admitted integrated: published: eligible_to_published "
                 "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS candidates_included_in_pass:false "
                 "ci_green_included_in_pass:false new_pass:0",
-            "tests/phuma-pair-certification.test.js": "productivityReview( INTERVENTION_REQUIRED Invalid productivity",
+            "tests/phuma-pair-certification.test.js": "productivityReview( assert.equal(report.intervention_required,true) Invalid productivity",
+            "tests/stem-adm-mechanisms.test.js": "assert.equal(intervention.status,'INTERVENTION_REQUIRED')",
             ".github/workflows/deploy.yml": "node scripts/phuma-pair-baseline.mjs",
         }
         with patch.object(Path, "is_file", return_value=True), patch.object(
@@ -898,6 +899,11 @@ class Stem15ObservationTests(unittest.TestCase):
             self.assertEqual(observed["evidence_validity"], "REVALIDACION_PENDIENTE")
             self.assertEqual(observed["product_acceptance"], "NOT_GRANTED")
 
+            for path in ("tests/phuma-pair-certification.test.js", "tests/stem-adm-mechanisms.test.js"):
+                with self.subTest(path=path), patch.dict(inputs, {path: "productivityReview( Invalid productivity"}):
+                    broken = audit.observe_paa_stem15(".")
+                    self.assertFalse(broken["implementation_observed"])
+                    self.assertIn("STEM15_NATIVE_TESTS_MISSING", {x["id"] for x in broken["findings"]})
             bound.return_value = False
             self.assertFalse(audit.observe_paa_stem15(".")["implementation_observed"])
 

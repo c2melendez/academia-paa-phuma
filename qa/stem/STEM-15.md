@@ -2,6 +2,8 @@
 
 ## AA-15 · 28-dic-2026 · ADM y STEM v2.2
 
+**H15-02 · 28-dic · Corrección del lector tras [#417](https://github.com/c2melendez/academia-paa-phuma/pull/417).** En main `230871dc` el auditor local emitía STEM15_NATIVE_TESTS_MISSING. Buscaba el estado en la prueba que verifica el indicador booleano. Ahora contrasta ambos archivos de tests por separado. El control de .github/scripts/test_stem_audit.py retira cada aserción y exige el hallazgo. La comprobación local recupera la observación y conserva SAC_WINDOW_REVIEW. Revalidar el ZIP de main con el coordinador. Sin cambios en el productor, los 18 ID ni 7.11.
+
 Base main `ecb0b487658cda4a31d57408be214f7c40f1c500` · [job 161650896240](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52271956299/job/161650896240) · [ZIP 18041015877](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52271956299/artifacts/18041015877) · `sha256:dda0c63143552e419f3a7860e7a983895ecca7a381d37928936ed7a739161134`
 
 H15-01 · Se recuperan las mediciones de CI y las siete ventanas comparables del piloto de Operaciones. H15-02 · Las 18 identidades siguen en REVIEW por A_H_NOT_ADJUDICATED. SAC marca STALLED y el selector de macro-coverage.mjs aplicado por scripts/phuma-pair-baseline.mjs prioriza INVESTIGATE en esas 18. H15-03 · No transferir a ese piloto los 150 de Estudio ni los 24 de Simulacro de las cohortes nativas. Cursor de 80 sobre 1.042 ID, límite de lote 450. Control en tests/phuma-pair-certification.test.js. Repetir la comparación solo ante una ventana efectiva.
