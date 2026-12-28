@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {publicExam} from './public-c09.mjs';
+import {createHash} from 'node:crypto';
+import {publicExam,publicAdmissions} from './public-c09.mjs';
 import {digest} from './incremental-index.mjs';
 import {readNativeAdmissionSegment} from './native-admission-segment-current.mjs';
 import {PUBLIC_PROFILE,validateTeacherBundle} from '../../src/revision-docente.js';
@@ -38,7 +39,14 @@ export function projectPublic(contract,prior,entries=data('index')){
    rows.push({id,hash:digest(q),subtopic,level,objective,prompt,options,correct,explanation,optionExplanations,
     role:'simulacro',review_status:'REVIEW_DOCENTE'});
   }
-  publicExam(segment,items,rows,contract,objectives);
+  const verified=publicExam(segment,items,rows,contract,objectives);
+  if(scope==='MATEMATICAS-01-PORCENTAJES'){
+   const bytes=readFileSync(new URL('./evidence/ADM-MATEMATICAS-01-PORCENTAJES-c09-pages-e1.json',import.meta.url));
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),'a67a053e41714857613b1aa76bbeeca6414736cbc30b672e8df11c9bd6216af2');
+   const receipt=JSON.parse(bytes);
+   assert.deepEqual(receipt.coverage.map(row=>row.objective),objectives);
+   admissions.push(...publicAdmissions(segment,verified,receipt));
+  }
   bank.push(...items);
   releases.push({subtopic,per_level:quota.per_level});
  }
