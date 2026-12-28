@@ -1255,7 +1255,7 @@ def assess_paa_stem09_observation(obs):
 STEM09_SOURCES = ('.github/workflows/deploy.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/criterion-impact.mjs', 'package.json', 'scripts/qa-module.mjs', 'tests/wait-exact-ci.test.js', 'tests/qa-module.test.js', 'tests/stem-adm-mechanisms.test.js', 'scripts/build-current.mjs')
 
 
-def stem09_blob(root, path):
+def stem09_bytes(root, path):
     """Read omitted sparse paths from this checkout, never replace a deleted file."""
     import hashlib
     f = root / path
@@ -1268,6 +1268,12 @@ def stem09_blob(root, path):
         if state.strip() != "S " + path:
             raise ValueError(path)
         data = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+    return data
+
+
+def stem09_blob(root, path):
+    import hashlib
+    data = stem09_bytes(root, path)
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
@@ -1864,27 +1870,23 @@ def stem15_bound(root):
 def observe_ip_receipt(root):
     """AA-15 continuity only. Preserve sparse and historical checkout semantics."""
     import hashlib
-    path = root / "qa/certification/stem-adm-matrix-2026-12-16.json"
-    if not path.is_file():
+    try:
+        matrix = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))
+    except (OSError, ValueError, subprocess.CalledProcessError):
         return "NO_VERIFICADO"
     try:
-        ref = json.loads(path.read_text()).get("stem15_sac_20261228", {}).get("ip_pages_5fce7ea3")
+        ref = matrix.get("stem15_sac_20261228", {}).get("ip_pages_5fce7ea3")
         if ref is None:
             return "NO_VERIFICADO"
         receipt = "qa/certification/evidence/ADM-ESPANOL-01-ip-pages-review.json"
         if ref["receipt"] != receipt or ref["new_pass"] != 0 or ref["eligible"] != {"study": 6, "exam": 27}:
             return "REVIEW"
-        if not (root / receipt).is_file():
-            return "NO_VERIFICADO"
-        data = (root / receipt).read_bytes()
+        data = stem09_bytes(root, receipt)
         x = json.loads(data)
         pins = dict(ref["source_blobs"])
-        current = json.loads(path.read_text())["stem15_sac_20261228"].get("ip_study_8e2bfc7f")
+        current = matrix["stem15_sac_20261228"].get("ip_study_8e2bfc7f")
         if current is not None:
-            revised = root / "qa/certification/evidence/ADM-ESPANOL-01-ip-177.json"
-            if not revised.is_file():
-                return "NO_VERIFICADO"
-            payload = revised.read_bytes()
+            payload = stem09_bytes(root, "qa/certification/evidence/ADM-ESPANOL-01-ip-177.json")
             study = json.loads(payload)
             if (current["sha256"] != hashlib.sha256(payload).hexdigest() or current["new_pass"] != 0 or
                     current["play"] != study["play"] or len(study["records"]) != 177 or
@@ -1893,6 +1895,22 @@ def observe_ip_receipt(root):
                 return "REVIEW"
             # The reviewed Pages hook extends the six revisions after #423.
             pins.update(current["source_blobs"])
+            cut = matrix["stem15_sac_20261228"].get("ip_c09_e1")
+            if cut is not None:
+                raw = stem09_bytes(root, "qa/certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json")
+                e = json.loads(raw)
+                records = e["study_rows"] + e["rows"]
+                if (hashlib.sha256(raw).hexdigest() != cut["sha256"] or
+                        e["checkout"] != cut["observed_sha"] or e["pages"]["marker"] != e["checkout"] or
+                        e["ci"]["checkout"] != e["checkout"] or e["play"]["checkout"] != study["play"] or
+                        e["pages"]["conclusion"] != "success" or e["ci"]["conclusion"] != "success" or
+                        e["full_exam_enabled"] is not False or e["decision"] != "PASS" or
+                        len(e["study_rows"]) != 150 or len(e["rows"]) != 27 or
+                        len({r["id"] for r in records}) != 177 or
+                        {r["id"]: r["reviewed_content_hash"] for r in records} !=
+                        {r["id"]: r["hash"] for r in study["records"]}):
+                    return "REVIEW"
+                pins.update(cut["source_blobs"])
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
                 x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
                 len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in pins.items()) or
@@ -2184,7 +2202,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
-    stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3 y 8e2bfc7f · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
+    stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3, 8e2bfc7f y E1 si consta · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]

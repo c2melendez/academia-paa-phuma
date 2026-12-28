@@ -1,0 +1,1599 @@
+{
+  "schema": 1,
+  "authority": "E1_NATIVE_IDEA_PRINCIPAL_C09_GITHUB_PAGES",
+  "repository": "c2melendez/academia-paa-phuma",
+  "scope": "ESPANOL-01-IDEA-PRINCIPAL",
+  "criteria_revision": "7.11",
+  "decision": "PASS",
+  "games": 450,
+  "study": 150,
+  "simulacro": 27,
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "full_exam_enabled": false,
+  "play": {
+    "checkout": "c3059ad1dd462d0a0644ccb01c19e07167229489",
+    "plan_sha256": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+    "games_index": "507bf2c83bbf96efec910c0c2490291d70d8e7fd92417bbbe88035fda0c9aa8b",
+    "ci_run": 52379984499,
+    "pages_run": 52381293137,
+    "build_job": 162022235907,
+    "deploy_job": 162023467059,
+    "artifact": 18086500999,
+    "artifact_sha256": "sha256:3d92f7bc214dabeabb11a138fcb736417e11d3f8dfe633df23f29f8d36de70c9"
+  },
+  "checkout": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+  "ci": {
+    "checkout": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+    "run": 52399235423,
+    "conclusion": "success",
+    "event": "push",
+    "validate_job": 162083160914,
+    "browser_job": 162083160483
+  },
+  "pages": {
+    "marker": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+    "destination": "github-pages",
+    "conclusion": "success",
+    "run": 52400590272,
+    "build_job": 162087716045,
+    "deploy_job": 162088559473,
+    "artifact": 18092559124,
+    "artifact_sha256": "sha256:e58c97c27e7c3c5b4b3cc88b61ebccd99c49a40291d396660856a162521278ca",
+    "assets": {
+      "data/contractualPublished.js": "c81afd70d99f4c80023523eb996ba444a7e7e5b96ff8e8aa8577a4b02f274cb2",
+      "data/ideaStudyPublished.js": "19def8d743c9101e93b43f6b00b7fc63949e89f1a85a4c29d6f15e81b37cd3ce",
+      "data/questionBank.js": "4b975e1ee39378ff95e5c617fcae0caaa9c7dd961693b9c3512bb6c47b76724a",
+      "revision-docente-publica.json": "674c088298296e06b825acfe4bf921e56ced003555bd8e020a6c6f2a5be98c86",
+      "idea-principal-huellas.json": "b44251adc5cb74e58da83f454627c67ba1ebb01cf775dae000153cd2bc8debd5",
+      "src/main.js": "ffa4377b5b786a934b6fbee59bbfe4e794ec2af4f888409a5a526b85725c5679",
+      "src/revision-docente.js": "5827eec2e4d1e528019839e0e8e982662491540b2172bfc878a84c34e33d99eb",
+      "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+    }
+  },
+  "coverage": [
+    {
+      "objective": "IP-01",
+      "lesson": "IP-A1",
+      "transfer": "IP-T1",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            30,
+            0,
+            0
+          ],
+          "families": [
+            "construir"
+          ]
+        },
+        {
+          "bank": "estudio",
+          "counts": [
+            49,
+            0,
+            0
+          ],
+          "families": [
+            "Identificar proposición que engloba el texto, no solo palabra temática."
+          ]
+        },
+        {
+          "bank": "simulacro",
+          "counts": [
+            9,
+            0,
+            0
+          ],
+          "families": [
+            "Identificar proposición que engloba el texto, no solo palabra temática."
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "IP-02",
+      "lesson": "IP-A2",
+      "transfer": "IP-T2",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            60,
+            100,
+            140
+          ],
+          "families": [
+            "clasificar",
+            "construir"
+          ]
+        },
+        {
+          "bank": "estudio",
+          "counts": [
+            1,
+            50,
+            0
+          ],
+          "families": [
+            "Integrar proposiciones y descartar generalizaciones no sustentadas."
+          ]
+        },
+        {
+          "bank": "simulacro",
+          "counts": [
+            0,
+            9,
+            0
+          ],
+          "families": [
+            "Integrar proposiciones y descartar generalizaciones no sustentadas."
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "IP-03",
+      "lesson": "IP-A3",
+      "transfer": "IP-T3",
+      "profiles": [
+        {
+          "bank": "Juegos",
+          "counts": [
+            30,
+            100,
+            140
+          ],
+          "families": [
+            "quiz",
+            "construir"
+          ]
+        },
+        {
+          "bank": "estudio",
+          "counts": [
+            0,
+            0,
+            50
+          ],
+          "families": [
+            "Justificar la mejor síntesis sin incorporar hechos ajenos."
+          ]
+        },
+        {
+          "bank": "simulacro",
+          "counts": [
+            0,
+            0,
+            9
+          ],
+          "families": [
+            "Justificar la mejor síntesis sin incorporar hechos ajenos."
+          ]
+        }
+      ]
+    }
+  ],
+  "links_sha256": "392b0bf096d8669919b1de94fe58d040596cdf4f8ac4e7363859eda80078ffc0",
+  "study_rows": [
+    {
+      "id": "espanol-basico-0",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "0ad0e2a4d20ff6cf781a05780a946128535697ec1c660424367f69722718819e",
+      "dossier_sha256": "f9a6568cc58a39be78a66b68d887d59896be3a406407ff0ebc1fc1caef52be34",
+      "content_hash": "aeab217b045430321a951e8cf221af526e6437305f6c215dbc29385d0a350fbb"
+    },
+    {
+      "id": "espanol-basico-1",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "ee0b6be2d3e9217da31d03d4f7c76ace48cf3c158f823956ac7b93196a39eab5",
+      "dossier_sha256": "9235f3bc9c4ecb798b1732f35ab26e8a5a5b2fe93f825a7f002d04d482c9215a",
+      "content_hash": "3f96824ad4eeff66a398cd95c77bbec1f1b5ad6b6f0474d579b9862d90f1a5a0"
+    },
+    {
+      "id": "espanol-basico-2",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "de80a6b8a640a6843497f322724fad3b456897ae84b48550caf06f389dab65ff",
+      "dossier_sha256": "3ffd3c7c0b62773a7441e4b4d6b2c8445f2cd7a05e9856620615f3ea2a3e04ba",
+      "content_hash": "5f54d14ae45ddcb853fb162b2cdd2dcf566e456f95a845e7abd0d4fb01025ef5"
+    },
+    {
+      "id": "espanol-basico-3",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "d0c43eac3ab6aea476d12c16686f1afd591612e4240aa9596fdd03fc76217679",
+      "dossier_sha256": "33b1308416262531d6db3cc50723276086de06dc3aa508e41852efef78a7c52e",
+      "content_hash": "e7d7d5bd319eaf7310f797215589f6348ed50251cccaedd2be9d2b2780d92487"
+    },
+    {
+      "id": "reading-original-basico-2-0",
+      "level": "basico",
+      "objective": "IP-02",
+      "reviewed_content_hash": "5f0097d18b509f3f7875ebc569a89fb32c97a8c425253a30798aa1f0c9238c4b",
+      "dossier_sha256": "627e158cac0adaf7df14de9de1f5a593a2783899f951df0ab9ccbc8e34bb7cc9",
+      "content_hash": "e3c44a72ef8ee93780cbd905ecb0c12a984b1e2a9ba83b7f7baf01deaa064101"
+    },
+    {
+      "id": "reading-original-intermedio-5-0",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "c17a1fecaf8538de2dc774865c2e8fdee48ae48dedc3f7c192ff74995499d0c8",
+      "dossier_sha256": "cccd24b517e0a9862b03281105cda85a5489f62ce58c4c0cc28fdba575e64cba",
+      "content_hash": "b69a907b8070217984772a1992ddac8e192e7f4e3afc10eeb668fe6f75f49f18"
+    },
+    {
+      "id": "idea-principal-study-basico-0",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "2b1046a5b244c20c7c2f5bc8f5122ef5429efb2968847f6ce60ec00dc7b34e5e",
+      "dossier_sha256": "8a6f977598c818ae3fc9351b31d9fd5281b355452a3ab62f24155ce20af8e257",
+      "content_hash": "3c36dea483f57f8a8d5baf21ebe50b35ba741707faf120174f44c3be5753e640"
+    },
+    {
+      "id": "idea-principal-study-basico-1",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "d2b82c1f9edff5746e6c4f94e1dc6af173b8189abe111bfe939afa37e55a3b34",
+      "dossier_sha256": "3917e0d2d2f653e91472b99d34608c24371805c540d5929c1db881d2446b0c2d",
+      "content_hash": "d68cee209c04eb70e1603d74fd52d75e70f43000cb9ce91941af9641b7e4d5b4"
+    },
+    {
+      "id": "idea-principal-study-basico-2",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "2e6eb0ff35c778711453e0417b76989676e74a3a85750b1170727b0b8067a58b",
+      "dossier_sha256": "e2ddc52b926d0ba1d8d072974d593289e118771e9249ce4ad615d4407d11244a",
+      "content_hash": "a9840954a8e7f79942dcdd399adeff524a0921d39bb6f6b1c6efef4e8bcb14af"
+    },
+    {
+      "id": "idea-principal-study-basico-3",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "d1e5caa55f64f8715022973fc5818692a7bda47773c09071d7dfb2a395e112f7",
+      "dossier_sha256": "909ee089bd741ded7c06c416e0307909fd7db9b40f6368dc4933b99036f11cd4",
+      "content_hash": "dd9169da4ae7b64e6b661886f32b904701c2b26f1ce3338ee1faf3d9b3196faa"
+    },
+    {
+      "id": "idea-principal-study-basico-4",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "3ccf14d1cba33517eabe05a02a835cde966a69ba25e1bd410fef74ed07afafe2",
+      "dossier_sha256": "05b2aac69981df55e57a708d076ee36dba8ed6a4d93642fad7357b930a8c5485",
+      "content_hash": "7d5e3189bdd16b422ad2a5a24dbc66e15824e75530cebb239efa6bec4c94e56f"
+    },
+    {
+      "id": "idea-principal-study-basico-5",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "fc47cb2aa18160a7f11e62085d18d51b641bb9bfc132a66f5afb039c0e458633",
+      "dossier_sha256": "2021d4678b0a4b6de5e82ca10db0837154cb17ea164b875157475e399399eb77",
+      "content_hash": "7e6dd9cbdbfcd714dc739c9b39798fe3cef9b101531ee40bd7c62978b07a17d4"
+    },
+    {
+      "id": "idea-principal-study-basico-6",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "29fa7273c67c7d2be6cbc75cba5a5dc55ce94ab82466b64fb65732e5fdde0f4a",
+      "dossier_sha256": "f06fdfa67e3a64bf38f65674979cc324ed3d1c58edcd3762585df39d766785f5",
+      "content_hash": "5aba806f64bc588466e94ceaee591d34fe7093f315f25091ed068548640ff040"
+    },
+    {
+      "id": "idea-principal-study-basico-7",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "524bd3e79dadab874bbf20a345d2328aaec9978ff083c43a3a8f2e7fa9542f03",
+      "dossier_sha256": "08fa1dd4504f6c704201dcd3f2f3b7d350fb7b3873521a8d95b93a5e271d05b7",
+      "content_hash": "ec15f3738b31be72462b3fcd168667f426b641f48aa5461d0bb9de271bd86a16"
+    },
+    {
+      "id": "idea-principal-study-basico-8",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "c8f9dd51419ce2c317e5a04ab22c597745f464f59a034f9a1a88ff40df1ad81a",
+      "dossier_sha256": "5f4950c4689087b2073232c7fd04c44757e7dd36d6747444ca979390e6412400",
+      "content_hash": "90d4931e66622770c1fda99ac204a19a524d9a5a379f6b7f70d19c31a84eef61"
+    },
+    {
+      "id": "idea-principal-study-basico-9",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "cc7373c8b2bf14daafba02ace45dcff58eab8442cc560e34fa4b84510aa6d755",
+      "dossier_sha256": "e9655e4c1ec3a00f5f9cdc1f010d41ce5341543ade231d2e110a4b9985dc87e2",
+      "content_hash": "74986d760a069e38fbfcb8eff021093a0a519e80ed1a10b65c4d52f78009c5fb"
+    },
+    {
+      "id": "idea-principal-study-basico-10",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "e4f596d6aaf13c1c629d7115aa164b1a5fbfac5500b395009ff9bfed17d01c5c",
+      "dossier_sha256": "e1ca812d2bea460f9985471ae66ceb0f95ffdf2b464c695445b307c0ea86361d",
+      "content_hash": "346a4658689ad098e690692567ddb1a1f02e0fd7463ea5866efc0172b6a30a8d"
+    },
+    {
+      "id": "idea-principal-study-basico-11",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "5223913e1f35e5d58d23aa2635ef87499bfa9d5f885b70408f8ea8f66486470c",
+      "dossier_sha256": "3cfb26daf257abe1f8dde2ef09a254002fb53fbc2f3092b810b4f3ffabe82d0c",
+      "content_hash": "d25a13d0391d2cd565a371f0b52294b045afe5681daf6fa78ff3e60c2c217848"
+    },
+    {
+      "id": "idea-principal-study-basico-12",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "a9391921e2c4c8444c831fab327af6b899a7da46b76e10fbd532cc78881fba95",
+      "dossier_sha256": "c48ac190bd73e520d4aa69b8412aa1324bc3c9d0249dcdb88d72ef7e7a884e70",
+      "content_hash": "803aef61170683055ea209283bc8aacc823051946ddff1d805483b96020358fa"
+    },
+    {
+      "id": "idea-principal-study-basico-13",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "ebc3d667c43d53041c71be5ddbb7ce1b1b01baaf0e6d6649aeb01c21fe872b18",
+      "dossier_sha256": "be4457cecf7676908112d6815ba3b00a7d6ea47201354ad0717fee6b4181b509",
+      "content_hash": "5802ef63c30926c159edc5dca13bbffbda6355d085baf7ba9cb8c6ca040669f7"
+    },
+    {
+      "id": "idea-principal-study-basico-14",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "ccc5ca0395188be71fb9b966211ad73221a81058c47d66ef45fa20a8e7b51954",
+      "dossier_sha256": "c4108b16ab9569f70f8f250fa5466a2b07c3d4e55910b553dc0fad7afc2427e5",
+      "content_hash": "c41518a742c9c7e1a92f760f67cd58d56835342525f8886938259d594758cdc5"
+    },
+    {
+      "id": "idea-principal-study-basico-15",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "cb59ea829d3aaa499aaea1fa8ffc241e98ada56c2f39386aa3fe61e3fd144cfa",
+      "dossier_sha256": "cf22dfcef9a90b0e67c67114cd9052eee83fbecb51cd947b40ea2b0fd726ce3b",
+      "content_hash": "6ea6918d3ef8cb66b764407bc76e5df10b12111789667ab04cb99bcd0dacd4c8"
+    },
+    {
+      "id": "idea-principal-study-basico-16",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "31b278dd190d4e186e23e93bbe13f2e5fc28940add35fd3226c6fa3c409b03c5",
+      "dossier_sha256": "f7f68d636ea98fc5452ca4c3f4573a350273306faa21bb9c942aee75f36bab00",
+      "content_hash": "84528ad127248b9b8083f2388645cf04e5c2a06a98795ef5699ac601b1c6f734"
+    },
+    {
+      "id": "idea-principal-study-basico-17",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "7a028fb2c1d7cfb66a73eca46674601eb70ef7143eb5bbfe8ae7755e80b8815d",
+      "dossier_sha256": "19506d28c31b1d45180fb515fc28cdd6fabcecffe4c6be386a43333c72ef90c3",
+      "content_hash": "f3d54dd466438bda63f2d99472e9ad2db66faec1194080f626036c6cc4ae3f7a"
+    },
+    {
+      "id": "reading-original-basico-0-0",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "0b47bc05e851524c231a3f1c3f80e31a6022cb93448325917e5111ece886dbe9",
+      "dossier_sha256": "169f4651227eb7074285cf07f47aa5050704d6e9163174c23c1aed58b0c6dd26",
+      "content_hash": "e3e92bfedbf99609d55a96d7746ce9f53f2756e029be1eeece8ec720bfbf5cd7"
+    },
+    {
+      "id": "reading-original-basico-1-0",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "d6dbbb7deb47fe4d2235482f6961a8869f29e7d449ca1e0c9d92cefa57550b37",
+      "dossier_sha256": "589a23c22594133a10bc6bf40f538ef843d7428470c0817a923723a43a5bdd29",
+      "content_hash": "c976baeb3a4d0c5c3611d482fb729215657848a83e38d155c2c3203f3b57826f"
+    },
+    {
+      "id": "adm-estudio-ip-basico-01",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "ceb7cb673a976d6300424c03cc62c79f46fd766cb82914ea53d7295d66871408",
+      "dossier_sha256": "10a926dfb997be47ddf3a139cce3e1c61e0823a8263b4a763debbcc72bcf2bf5",
+      "content_hash": "f6b45981402783242d8473528754b65215e5b1d8b4d0f4279534268755fb800a"
+    },
+    {
+      "id": "adm-estudio-ip-basico-02",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "3f6afa41e4c61992b9ee36c8a0029b28a8ef18934a10d907cbbcb0bd341861d0",
+      "dossier_sha256": "f5e05ef1240702ff2021894daf5c2c57d188dc67ca6a70a2f4ef66c5200d4f87",
+      "content_hash": "4eda8029a75a1105bf950acc726dd5b883f3061b65217c13db4590598fdd4a63"
+    },
+    {
+      "id": "adm-estudio-ip-basico-03",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "1d2e26f85955ac9e9b9176ad784ff4d80422561010956f7f6da8c9efb8b2f6eb",
+      "dossier_sha256": "38872d005c195426f3644099b4e0cacfb4786b0328f9f2b22118b9201b63a664",
+      "content_hash": "e5014c2397efa919e43e46f495ac3879cda14d2065116a29e6d558de776c0192"
+    },
+    {
+      "id": "adm-estudio-ip-basico-04",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "78a9be091f5a9b6a75c0c7ffd6056720fe0ebac24812b06bd82da8001c833873",
+      "dossier_sha256": "6f901ffa4305d8052612368cb18f3a6b09266aa3090e03a980a2c7d318707e67",
+      "content_hash": "c8a0872e83b53bc592dd03803d727ee51d35ca4f6879dc30cd2b1142d5f9cb5d"
+    },
+    {
+      "id": "adm-estudio-ip-basico-05",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "252239587350ac3fc395d138ef7a202fb9f79092af8ac9f1870e50f8fd677d8f",
+      "dossier_sha256": "e2e80f02fe5816a4d261ddfdea71ab3475e1662c043597b89fe3d24effc9501e",
+      "content_hash": "b2a136b0713b388d3d8afd52795482108dc2bd5e9e669c98498eb59e3d2d9dd1"
+    },
+    {
+      "id": "adm-estudio-ip-basico-06",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "778f9f4d27b86bbc8935c362c7df4f147755e33ac330b6c859c1698a471c15ab",
+      "dossier_sha256": "fdbcf54d2cbf27ea93b46368a9bdc1cb4bc43980648a64e8a406b22aba40ccc8",
+      "content_hash": "6738568d9a764df3e590974f8d9a9ce83b349f819415015a5c7bbe169ca814d1"
+    },
+    {
+      "id": "adm-estudio-ip-basico-07",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "312961a0ee8a106a13052ef1e4c9c6dd57bb3057cd057632344b695de43fb848",
+      "dossier_sha256": "908aec44777bd1d1e741991a4976c06d53590a9bec58e301ab0b3f8cb76e7666",
+      "content_hash": "1564ea9c9139dee14c5534a834478444402286629b4167e7613b50c0bf8d2532"
+    },
+    {
+      "id": "adm-estudio-ip-basico-08",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "052f1abb5ae1014ce5221ec9014ad324be46b4ee642b3d671d071d0ff2ce9d95",
+      "dossier_sha256": "6cd61d29b8306b884199ab03531b5fb71009588d8538f7fdb121108121f3fb40",
+      "content_hash": "db3106c347c073afe2c4d0a7d6f8a99b7b50fd00814ce2b2a6f03786c956389e"
+    },
+    {
+      "id": "adm-estudio-ip-basico-09",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "87bf541c761d6d8bf6d9ce6bcbf3ed67ee5b9d21f3ef84e6a931127a7ee65a67",
+      "dossier_sha256": "46a98ac1e66fd2e8004385f5d62d62798254bf3cdda21bfe8a20aa8273fbd679",
+      "content_hash": "a0dafff43383724e5df939cedd3783e89d5b024fea51af74c092140fbb481da9"
+    },
+    {
+      "id": "adm-estudio-ip-basico-10",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "19350fe084a3e9e1e12e8283b0444fc8e995040ee07e08f3208c9f9c138b7165",
+      "dossier_sha256": "7ef492201b5ab9490dae5ad71aa5f77b30d95a962f454f1ddb3e49d7e20aa4a5",
+      "content_hash": "5346a3a2c58081a94ab54b48861db3f173e1517bd140521bf79f456939ca4d53"
+    },
+    {
+      "id": "adm-estudio-ip-basico-11",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "3ca1213d8ad7bf5b10ec116005bf554dec935da7043d5ca2410b4c3cad98f3ea",
+      "dossier_sha256": "45759f50381c48a978868b3a54fce163a10e7583c1d740d8b488df42b5561114",
+      "content_hash": "b497ee9139fb0d475727b51099cbac97c368a18ed44ab118f7df8779c07a2e82"
+    },
+    {
+      "id": "adm-estudio-ip-basico-12",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "a4e85fcab58510afad030242047cd114c733e45fa116194fc4a62d791a739831",
+      "dossier_sha256": "470c881c44072342e7cc12bd1a1c627d9857f491cd51d0ce6058da5bcfdab02c",
+      "content_hash": "7586e52c21b26c3cfdae3adb6f4191d3721a58ab59925e0a093859bd756d40dd"
+    },
+    {
+      "id": "adm-estudio-ip-basico-13",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "c1421b86001c173419821860aef8c175f7dd083d529cd2c1f8a7dd74e60fc4d3",
+      "dossier_sha256": "8c1c453f363d1050fdc5ffb40d4e73a1ae6a4ff50197f94db9fd261d11f3821d",
+      "content_hash": "b483dcaa0b0dad769e709891b113c4300a24b3fa6a14d26d6a5ba22fe145d8af"
+    },
+    {
+      "id": "adm-estudio-ip-basico-14",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "db072e6cb2f92c04678a692820200753d1d5b4392084f05f26418b33b31934e8",
+      "dossier_sha256": "dc9437065f1640fa367ad65a1ee4dede41173d94699e1c0aa88eea8aac605cb4",
+      "content_hash": "ccecf15fbb4a1a84a408f2e02007b7ca399941cfce2ebdd473bcbe47b863ee8a"
+    },
+    {
+      "id": "adm-estudio-ip-basico-15",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "f0367e540b544b59bffa956b3636bcf81763808a01a8128c019ba27fc58ab74e",
+      "dossier_sha256": "ee4dad3df3116bd02ea2f3b6b867c52d25f1166c63cdb9591aa83000c1812f0d",
+      "content_hash": "5924bc11f46f5ec1b810aa3c35ace8883e280250a4c5c7e752cbc5455f2e1deb"
+    },
+    {
+      "id": "adm-estudio-ip-basico-16",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "e651d46ce537c9ac24ffd7ad7e0e710df41e70b1f426d9f04b15275e34599f39",
+      "dossier_sha256": "ff18cbf50717f4b1bba2d6dee73dcf9f408df74dff300f7564c9997aed7d7924",
+      "content_hash": "ec42f226a4136c177b96abeb1c5bb074c7a6674fe5f6d8f15b98570eddeb9b6a"
+    },
+    {
+      "id": "adm-estudio-ip-basico-17",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "c717a0c93d44929dec3847abe550342a1f086005317e4cab8f239dfc795ca991",
+      "dossier_sha256": "4d2550992bc3c417e8b64d7e1ef771af94f551253871a26eb4a94a95bbd9359d",
+      "content_hash": "582517f1b80ae4916aafa6b58b19dc4389da1013bfb21438188f29a56ef9971a"
+    },
+    {
+      "id": "adm-estudio-ip-basico-18",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "c166d88bd9b61d13fd23cedb1b290ee3315f75e2511d4170ebf8342fd0e53995",
+      "dossier_sha256": "c835ca83a70a6407df179bc4b01a29722115ac1826ee67da89d58c6bc9291a41",
+      "content_hash": "c19f932f9716e61cb351ee899f91d5fbbabdf8fa6a00e5c48f1ca2a7a4af6480"
+    },
+    {
+      "id": "adm-estudio-ip-basico-19",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "ead84c926a171d9a026de3c28512df9c1626b13c8e0affc06de02603160c7416",
+      "dossier_sha256": "b671247304a41b7f00a9b5325e2ff09ffbe99d89b539dfb70671db9bcbedd5c5",
+      "content_hash": "22839155ff3fee7e3b7678641718cc1acf0a45e61bfd93f40eff94cfedc09597"
+    },
+    {
+      "id": "adm-estudio-ip-basico-20",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "b7fe10441f52ae751839193edc40b4f121db6752e318011c1595723709da1dbf",
+      "dossier_sha256": "222ffbbfc5bf95c04d94c4e659f33e7d8f3ab69774fb73e77ac935b17bdc8028",
+      "content_hash": "2b87fd0f46f56d39b17a3d6d368c889997b3a79ad60d29aea3f1052df572a54c"
+    },
+    {
+      "id": "adm-estudio-ip-basico-21",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "e3998ad46683e65877e89eb58a9726f6f4bfbf922f41315ccdcb44a09b2c887f",
+      "dossier_sha256": "8193dfe874301637a119480e57771ca1878e4b23d1b73e41b3433890c0711eee",
+      "content_hash": "e98ec42f65254256dfbacd9205c1708f976b8801dcb165ee59a9dcc27ee55d4b"
+    },
+    {
+      "id": "adm-estudio-ip-basico-22",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "7993d7c1ca7a12b4e551e352f76db5bca9aa32ddc8691410004604dc053d6ab0",
+      "dossier_sha256": "6a452f0324e571c058acdc521c046138391f06d64581286f4f311ba54880dae9",
+      "content_hash": "1661ff671a807e540366774b31a2eeee21e0377b3e610c14e101d77af86ecc80"
+    },
+    {
+      "id": "adm-estudio-ip-basico-23",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "e5416de7887e07164e01883dd2ba2ee2f776bf03baaae6260312363f32c80a0a",
+      "dossier_sha256": "ca51420d52c7b2d397351e27adb855b023b07fbfe6fe834230db88e85b224399",
+      "content_hash": "b5ebdb267b064f98076bddd500af8ae28109f271f7a8a62fef95590a04df7e81"
+    },
+    {
+      "id": "adm-estudio-ip-basico-24",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "3e4ab47fc1147e2f6e4a9147b9172e1b2c91074ab487260e2b21b7201b22d677",
+      "dossier_sha256": "3f7fd4c0f852e79815273d2e7d83e5b6eeddf5d7a82d45bf48a9f150d202ac33",
+      "content_hash": "47fe6321d84c9735042c7060227ce706611b13a8667010447b2d6e406775e84e"
+    },
+    {
+      "id": "adm-estudio-ip-basico-25",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "0e75342ed05a76d4bdc0c10b85abd6414c4dfd7bbfa1f22577f22dc828f17967",
+      "dossier_sha256": "952da40d8020c67844c441820c74d65cd8d7d08852a7a0ff50cb8fae820beaf4",
+      "content_hash": "71e1420e29e1e734ce167d2d5030aadae46d203cc4e6dc9efe108df0060b1852"
+    },
+    {
+      "id": "idea-principal-study-intermedio-0",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "4999b723dc50a6b3b03058e6755f402d9f66331e6a227efce27c83249eb9ef08",
+      "dossier_sha256": "ef14bcd8f8ccc2d69a4e5b81cc11c2864fe7df14f1e8bbe60eadea551632f0c4",
+      "content_hash": "b5b182848c4eafb2c2ef45b1d2f492543f5c794553eb1ce86111b14ea5a1cd62"
+    },
+    {
+      "id": "idea-principal-study-intermedio-1",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "b4e7d5acf26ef5cdbbccec0721bd32028bc135d6022bd9c14aad879a07cf43db",
+      "dossier_sha256": "159e0ff93179030ecb0b2839c6aa8570396058ff7943c271fd7661ac724ddc2e",
+      "content_hash": "13572060838c5e6e34307415c21b1aa491686e9e22c3feac2aaf58c88f9c6bf7"
+    },
+    {
+      "id": "idea-principal-study-intermedio-2",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "c733aea186fe6e04cf531d9a1cf116f161eab17887b56cdf1e5ea60ac717476f",
+      "dossier_sha256": "7713869012c331457698947a47e5d3ce8d3edefebe77e865cf8a9104eaec5e7d",
+      "content_hash": "cb1032d2d09cfc83eba9a97f2b52234467c338a8192a5211fabca0457dd2b137"
+    },
+    {
+      "id": "idea-principal-study-intermedio-3",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "6e6e58613e74a1a84920759b815a7374639bb9c19898266292031113b1130113",
+      "dossier_sha256": "0754d9aadff7b60b8dae61b28620bd9cfe5ef94e6289da3b6f7c2fbb4c1763e1",
+      "content_hash": "d96b53aa810418634d0d581bef3fc9029c5df86c5fde0560626f49c68269c67a"
+    },
+    {
+      "id": "idea-principal-study-intermedio-4",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "40ba81fdd8873b0503ac0d8b69c8678b0826a3621ec1c5c138281db78c80816e",
+      "dossier_sha256": "4556f490f5b6ce200d7662ed44b1deea9dc616f359e7635856c46bbca94cb44b",
+      "content_hash": "f82927d936197c054e8a2f3368fa43afef06e89478db80c3345b8c9631861bbf"
+    },
+    {
+      "id": "idea-principal-study-intermedio-5",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "fc72299f6b47d087ee2b90ec4f0535ee7591a6cb169373d83615781e54beca63",
+      "dossier_sha256": "204bf36ac028c3db06a9c423983642558c05d280bbb97d776f54d14ab440974d",
+      "content_hash": "85dd74cb010aba9ea1b5ded57dd0b9f4f68aa4caad0079cf302394d1defcbac1"
+    },
+    {
+      "id": "idea-principal-study-intermedio-6",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "bbb7ea45ddf4fb0a9a75ecda5f982fcb7cfde7d7d4c4214080eda4941f322648",
+      "dossier_sha256": "90ba352f6df89615f3ec9d86aa45c74e453dcaeb50cdef2434308c056cb05535",
+      "content_hash": "af3d00e2a0548bc4938a0bc0fa9353fc9ba438a3d992e2edbfd01e1fdd0bb160"
+    },
+    {
+      "id": "idea-principal-study-intermedio-7",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "b58b9778924a299a8077352f32d56a8283366e24cf29b6cd06a8bfaf6c5caee7",
+      "dossier_sha256": "e121c7fa190f1c31b8cdaecabc45a11e711a5fc0153b7e86b3717caccfb9ac9f",
+      "content_hash": "83be0ac86dc214ea33b928229301c0c959787e5125deb4698cfe950283a652f0"
+    },
+    {
+      "id": "idea-principal-study-intermedio-8",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "fae33b88dce0b33d307ee8c4e84b006f8f27d6cea0b2a30c2ac002a9fe76034b",
+      "dossier_sha256": "e05f242c9c6994f6cc0fc169e7167ae57025cafc98b4a7c5bfb19d03190812c4",
+      "content_hash": "a10a597807ccd0b044384d62c64449ef397e79bef2eda342c7b21f2a31e446de"
+    },
+    {
+      "id": "idea-principal-study-intermedio-9",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "61fe40941170b270c31131ec4d32aa15e3dcc069f950f49b88885ba85b615041",
+      "dossier_sha256": "f778708a2942bf40ddeb144aa884795f956f16dcc55335653296dd62de56d89c",
+      "content_hash": "33396458f81f88080368bf4a0e0f1878d0d846f4ac034bf6327578326e064ef2"
+    },
+    {
+      "id": "idea-principal-study-intermedio-10",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "9dfcf10a5e59abbf6dca74ff59fa4a62a3b364e8f794be97d56457392ff25a91",
+      "dossier_sha256": "8f6acff733f97c02a75e245d9f1419a121d25fe72097687e49c9591922a0463e",
+      "content_hash": "93d2016329ed6ea5ce7390eed63fb871e18422124cdfde1ad2b2b858ea9e7164"
+    },
+    {
+      "id": "idea-principal-study-intermedio-11",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "40fd870c1244ef6c008746e552c64b1241b8609d4fb35c042831d7c532459967",
+      "dossier_sha256": "43c26f1ebb06ea3145892eeb305a0d60d68058cac0b0dac76713b07a9737ff3e",
+      "content_hash": "d3238e0cecd2209cb2c5328e582ef2749298a78aade39d06d7712d76750aa660"
+    },
+    {
+      "id": "idea-principal-study-intermedio-12",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "9073008f4f466840e171d286e10849730e488365bad554f7eaf46e5eafc47e61",
+      "dossier_sha256": "adae8753bedc3422ff1696c202fdff3949cb7d713f55aabd0a7e939a772a3e57",
+      "content_hash": "a30f6a30ab8e7c4d199d1dd72babed4210a22269d204a31a83bd4cb9b2362e44"
+    },
+    {
+      "id": "idea-principal-study-intermedio-13",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "574dcb38fa1d75864ebccd98770205bf495c7ac115782e4d706e9f258c6f0a35",
+      "dossier_sha256": "905526c9550931fb31f28b0be6c40696bd9b132cc1efe751cd8f946e61b2346d",
+      "content_hash": "8d36a5763e18f3658b2b78b14540273e27f8b27f358f46a02d408a01ed12add8"
+    },
+    {
+      "id": "idea-principal-study-intermedio-14",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "98dc5924a2a8e73ee66311b1e2d6c8bee8d05a99f662f623008f4ce8fa0f27f6",
+      "dossier_sha256": "4aa7356418a7b0bb705774d94b58ab7c9dddee7a6bf5421feebb1a52b714bf28",
+      "content_hash": "084540bed9e347f67b527bec8fbf8cf1aea14d79f630c1209dadca5040355a24"
+    },
+    {
+      "id": "idea-principal-study-intermedio-15",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "adc035c6b4709278471c86b1444cee833d2de92e2689098c0b2c147b34a19955",
+      "dossier_sha256": "efc459b035afe2241158e82dc435e3f58f69a73e9551a3a0a3e1f3bc6d18b9a3",
+      "content_hash": "76963ca5d077a733254837ffcc929a123bd5f9a78734855933674753d1131653"
+    },
+    {
+      "id": "idea-principal-study-intermedio-16",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "f222c0047cfa7caf83fea360aa82b71edc522f0a01bfaeb4220e739f8b8b7282",
+      "dossier_sha256": "a774097d62b2f806c51ebf777e9def4eb09da72012b281a6e24f62ea13574dbb",
+      "content_hash": "0920b12a991c549b25adc2c51ad8a8d661b96f696a922105d0a0016f6957af60"
+    },
+    {
+      "id": "idea-principal-study-intermedio-17",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "5c1f3b1398eba29b491e415d692f8264c2c0b41e17afe89fa68a8e0f68621ede",
+      "dossier_sha256": "5cc9cd4822459be646563fb4b48e54970e3ff2e086e9a3a5d121e823c21fd25a",
+      "content_hash": "58d55142828a9a33ae369f60bd99fd3b9cdae9cc9bb6fef65c02890b457500ad"
+    },
+    {
+      "id": "espanol-intermedio-0",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "b6b2821ea65938b58a4ede8b3b73b9cf516b9b7dc7427edc5d2adeaf9ef2e81f",
+      "dossier_sha256": "68b24edbfed70778d64910870f52fca87d4bf0e9a23bd8a8c16d88e169b24ced",
+      "content_hash": "543fddc4e42198abdbc2f26f39dc4c547210393f98498d78abf31b2d9eba02c6"
+    },
+    {
+      "id": "espanol-intermedio-1",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "b77892111a44a00545c11fd5e7ba3276d181ede793cdf9b537b29daff43240a5",
+      "dossier_sha256": "309e38dd8af56b36bbf78e9262a0e53ce5fb0320a37f3aac284bd639541e9bf8",
+      "content_hash": "4b4c874cbd334a6e4aaa1a0157a23fcaf29ec4d4286e99110c01d047ebcdf8fa"
+    },
+    {
+      "id": "espanol-intermedio-2",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "ce78a93a6b42242c3a2411f2bcc3daf8896f811e1e67bed1689207e37cc1d2ca",
+      "dossier_sha256": "4decffeea5ba9baa9fba34f5e0ced6aca6dcbe74c8d2529583162e84684253f0",
+      "content_hash": "21a4aa6ffd132e7154b09b5eeda345ac90cea7990ff5a731452d77bcf7539b1b"
+    },
+    {
+      "id": "espanol-intermedio-3",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "6d44bc569e46ef2da131e92b12add21a6845af4e1e91ce5ec24d5f00c9111be5",
+      "dossier_sha256": "75cf7d1200ac3637cfd03a3a6eb57ca072e49960ae1324bb316e07dc4bd4809d",
+      "content_hash": "20542f3dca2d437d78633ab0f968a3e5ef6fec99e6aecb1a6ac24aa69a36b744"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-01",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "cb2b50df9941c3706f71f8f54a66297fdd9bbcd7a885f3525c161b068798a73d",
+      "dossier_sha256": "9c9db8c5db74cb42da909ce319e5d943cab3c7cf3edf41b4c86bfae6769dc9f9",
+      "content_hash": "2484504297a356034e5a654316a5e8ca337c17cd84c807cbb0c522a70553b00d"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-02",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "8db9693e16b07ff45322abf9f86273ff61ca2c5d92e3c2b66c99f24010a2f9d8",
+      "dossier_sha256": "dbc9b1dad5a1ca279693480af95e4bba0bfa816e2bf859b22971f8b859f164c8",
+      "content_hash": "9973efa63af2b6bae58c16827b6f779e0443b541797917b6684ced89e8958e99"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-03",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "e3cc89387e196ff2616763f684ee68e3ff363c5714a7db25bf79ed2008351802",
+      "dossier_sha256": "84dec9556c33a3dbd900574a3f22c9e9404843d46eb94c128a82281f3ae5abdf",
+      "content_hash": "81d66f07e9ff0ed3f95d221104b33fcf388f6c60ae88567ede2e764025a53712"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-04",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "17160c34db9e9c72ceb3e2dedc754f24c6bc17dac1815f2b3a6707854a3bddea",
+      "dossier_sha256": "32eee91e92170722541b0bfd3541c88cdefd203e7738e5e92d83f32a97e3e9ff",
+      "content_hash": "9100fe5e528c0d5f73212d890ddfe38f81868ab58fed190a484f19e8145cd8a0"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-05",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "0e2117899c2eca4bfd9d5ecce6aa5526f78e2d303ae8f074338a9617186af04c",
+      "dossier_sha256": "8b4ee91a2c75b8c5f3f0301e713a5b051fd1829abf06be484752a5be8953a8a9",
+      "content_hash": "e63652f8b9c838d9dbf54627392387b7d72824bc91ab171b0158ea07596b3dd3"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-06",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "6ddd5b4a603ca23a2c84125bc86c446891180df30ec461fec072b4cf9ed5829d",
+      "dossier_sha256": "286d0fde630e978702192e01f92936229712836151bc795b5174badca56d5e31",
+      "content_hash": "23243c2f71e79d8de3c1d832674b81567aa7aec1b0a6f04d3774a8d00c9ef58e"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-07",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "0f22810b6e133f0494c6c7f427c3c0051bd83b5b396cb3e6c304f53c7133333b",
+      "dossier_sha256": "d1f86cb4164894807dfca7b0e9c4cc0428b9463748f94742af880533327bfb3d",
+      "content_hash": "cc15a6ebe8b87632f2cd8866031e7306039c3f320204a478555593552d5f508c"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-08",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "fc89a1abbb24a433a3a7b5da4a08244dd0209c98e590fcab63677bbb0cf9dddf",
+      "dossier_sha256": "e281be4f4627baf0b59cf35a2e88910802d701671d2e19c6746dfddb46e8c263",
+      "content_hash": "54294ce3937094f05afa618664983eaba3165a09d3cff7161dfb78b26db466eb"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-09",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "62ee99bcab25ae0acb455c5e58dd055ac434e8dee6bfa4facb49ee59d5ea0898",
+      "dossier_sha256": "6e75f0755da67e5398a8301604e7cf1095e88fb58ee09cfc0132a17534e42a02",
+      "content_hash": "5c4706b9716b7eb522f375ec0a306bcbeb65a48a451aad09f59e1464094ddd71"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-10",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "072aa2716b21f68e787af18fe03433ddd62212b837651214bc31d6221ce8a41b",
+      "dossier_sha256": "c681cbbf86cd93e3d3385f260a28835190fb4de91a5104ac51458a0f89ee4f99",
+      "content_hash": "65a9b23bee093491ea990773e503b6b0a0ce00956a9aeca714e0d038d2510685"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-11",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "1f54b2e06e5238cfdc356ffb2c368ad47883a21ba6be2af167cac15b078c2862",
+      "dossier_sha256": "bc308cbc0aff1cbe4baf1216ea86664bc286b5b5ecf3270a8ccd6448801838cd",
+      "content_hash": "fe2f29deb81d53f03302ebf02e28240365d5b3dacd20aeee3a4d6c95fa5535b4"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-12",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "56cacd85f0a95d4f120066c0b2e38647eca7db0ade876982d5bd3283bb0b398f",
+      "dossier_sha256": "71e894e1febc622a342cf78545981722696b1f6c241d988ef62b67305e9202ae",
+      "content_hash": "bf901adef5809a1ffa29160c039b149ca2d61deb02aac93dda1a6ef504dd0a30"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-13",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "84621470ffe7388f57e8c3ff864b7fda5148b901096a70aff9651fa4a9cfbb9d",
+      "dossier_sha256": "77560bf6d2030eb8741200dc766b4910e13edcf528bd5fd9d7d4ef3eb4bc7854",
+      "content_hash": "7e77760b00681a49b9beeb2adf70ac69edc1edd86578e8b09f0842ccd08cc7f6"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-14",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "429baf9823f126a694e4e6239b2f0426366ded5aa457b9291e134b8775fad0a3",
+      "dossier_sha256": "6aaab19ddfc053af0ae0faa76b7f568831cd26c52f45e7fc82bcfb9dd1909e2d",
+      "content_hash": "249c262a930681e6ec586a183dcb0e9f3b674d5b433361840b303a72f99f7454"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-15",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "feb15f2493ebd4847a2d7f51efb141996fb864cc252050dba683da4dcbba608d",
+      "dossier_sha256": "7fd5704b59219328e5e3eae61ac89e89ae524a0f901523d33f9434e5afd07b62",
+      "content_hash": "657e232bd9368e41a88efe4eebee9272e5fce72fc7cfcb5055eaf91691da6ede"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-16",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "88f918ef93feac7d117d3c8f3a9c826e8c9f0f4e9273b7d397b5b03742f60974",
+      "dossier_sha256": "2996d67cb5724c24e3daf99dd6a660e00dd390a2c0a0e7db6b999ae418dcb0df",
+      "content_hash": "9a346d91bb7a2277bd06b5ead1f071a12544ff7bbdf3834c7f4d543337de2a36"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-17",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "8d170a85bb4df90f115e40d2275ef2ccb1711e38be89951ca2a1991cd8d93f06",
+      "dossier_sha256": "fc7a8d30c80108185507fced314952aebeeb6321b455c1c7bb9471380b71b6cf",
+      "content_hash": "dbd69f141333795d55bbf97e1bf0291372e8165e54425ff19ce453a2c7079dfd"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-18",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "9c3a317942cc745061d552bb39f3116dbf40f798ed6daf28b88bc73aaf258903",
+      "dossier_sha256": "abcbe1fd435e0f9784c3d1e84869771da6b296e91a311f9eb86d74bf3e58d939",
+      "content_hash": "4a527c50057e5284d0ac52a3480ee732e8c5435be4fa7ec7ff237d1780f6113a"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-19",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "ccfba1a8c2fb91e0d5fc7b6081f4ae673d44076911b5b08970f8f7b7029b9ca1",
+      "dossier_sha256": "e203a5ba9774b6893866233f4a9e95e2cfb201e3a7d6f448e23af768ab67d77a",
+      "content_hash": "658950445db2f3879cd36a5b43155ec9172eb2d51fbe774c813c9c8590e98322"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-20",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "485c14e05f5c963f3fd4a1b44f3cfa86e1383c8411310817412e912f4bdc2b99",
+      "dossier_sha256": "282ecfe48f18dd01b0bcbb12a361e2a961ac67d1544b8562aa0b1c1bd99754bb",
+      "content_hash": "a6af78adb9143902977003ae28d1713c8a8d2e06d46d823f8780d5231f33bb8a"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-21",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "a3afdf7e4b568b1a02a193c7836c2359cb439756706e34cc1a0af9f87ac02708",
+      "dossier_sha256": "fa7aeb6859c095a7638e31f8f47fe121b5d73e52a49e5cad1f9b34e954885b01",
+      "content_hash": "8b870c9b2793a1a909b77089d0b8dad55191f435ec8c56682afc1c7eff0bf258"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-22",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "f6e0469528a0f52ec56121fed3a010311dbf5524c966f30b13b0b7ce4b32ff43",
+      "dossier_sha256": "f36ef2df84e6f31b246451f584634fcc72c1c795dc9356becdabef3480a00128",
+      "content_hash": "42664e8a9a4bd56986769934587b833672c2d68af53671cf90fb164548dfd7b8"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-23",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "1d2cb6cf1c34b8997d3ff4999db35714f67f3312c07ae633a2820ba0f6c7ec1e",
+      "dossier_sha256": "cef440f54833a6816bea7ca26593d58343d96c7e58ddd6fda051c9c5c533abf5",
+      "content_hash": "caebe555c1c55f2411afd48a1e2e6a1ebc9424b88e2a51e2aab2842b679c19e6"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-24",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "74ddec87abc0ffba9dddbad495e4908f080c66f17d587330e61a2f2a26e0f060",
+      "dossier_sha256": "4890985a5e5d89350594b49423af53e644b6aad466b97aad7d921fd893b1bf6c",
+      "content_hash": "65ef726392a949ce7834f1b1b3d2df3b3d92f6b9fc26c426e01a682d6a306058"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-25",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "f885cc2ac73ccfdeb12f5f724764ade6e845ff292f4ecb0a90959180d8f81721",
+      "dossier_sha256": "7687acd94476d6baa88171e48e53d03c52b2474f57cba3ae18662c9133629ca3",
+      "content_hash": "2565373b870e63bb5e3cfdb7c8010d66517b51ffc721d47462d63e5863bf3bdb"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-26",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "006326fa5b0602c2b1b11b3e6144ac42e24053acefffe64882f0cb87c8a09b98",
+      "dossier_sha256": "901e22ea875ff5db1158cc1cc4ba82122d9570cfff25e6e71692713d1c6f19d9",
+      "content_hash": "850170cbd2dee6048c69525acae10d3c59ed423009bda236ba418022a8c6a7e5"
+    },
+    {
+      "id": "adm-estudio-ip-intermedio-27",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "2b2098e640e30717e6aba7a65b4b0d827e6e8a230d6dcc575dbcf8899218090f",
+      "dossier_sha256": "892239db6608aa12de767e539024b9092f8ec1972b0b201b8adf70f0b1139335",
+      "content_hash": "5c14f8e513a5ebbac87196dd7a74a7c72a05768622a83943962313b858998820"
+    },
+    {
+      "id": "idea-principal-study-avanzado-0",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "2d2f0dde256aa25c953686cafcbd0cdbd56958d978960a02a5244d90d3f42210",
+      "dossier_sha256": "8e15090e102472bb5baa640f79f8de5ca853b6b27a80ffcceddf476f906da6f5",
+      "content_hash": "dd929ab0648adea18596e7a518c7b955913ab893d9186572178c69880fad8bd9"
+    },
+    {
+      "id": "idea-principal-study-avanzado-1",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "fd7c4a95beebdf166110a3d4f960d0a55d3e1f00041179cce15e3cb61a88db68",
+      "dossier_sha256": "cf68a1923db0ff53f444372e2694035b9d1e10555912e28e49c856a032971d08",
+      "content_hash": "bacab9ac62de0303feb7c17f355f8525ebac4d0add70e051b641e26f99708c2f"
+    },
+    {
+      "id": "idea-principal-study-avanzado-2",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "c8ef6736ea6fc0c81af749980002d88539c7af389e89d070cb1f57af08db2948",
+      "dossier_sha256": "87598ec2385917ba4cb0eb939806b2f84cc843c4a7e1b2d90c9ed2a76e3a853d",
+      "content_hash": "65242dab7a056e2a78227b219a0e116859c24782e194c01cb86b0c0c52d257e1"
+    },
+    {
+      "id": "idea-principal-study-avanzado-3",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "f7070c7c116d74cdad2c7820cb87ccaa5f5ceb20ce577f0d8a05f55e907ad15d",
+      "dossier_sha256": "031d243df2064f6563c88c33aedecb3ccbc3456819e3b1ab6650a295ab11cad9",
+      "content_hash": "3299bbeeb9c9cd8a67158b8b34f399eea2c9b76389ec5b398500e58680bafa96"
+    },
+    {
+      "id": "idea-principal-study-avanzado-4",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "770f6eb7f22a4355c97a58d65029038929a5c95c4bc939268e09a5c11614386e",
+      "dossier_sha256": "c7e6b82a683d47c436ef4cf487fab7f42b1d259a055501d8a02995f0bb6ca265",
+      "content_hash": "6ea893daee0948bddc3e8ce201181f1545e0f5e9b283667a62974a48bf07a28f"
+    },
+    {
+      "id": "idea-principal-study-avanzado-5",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "11749465f2a750e2a81f2d4589cd2943699c70b88e21c7923bfce330ce992be5",
+      "dossier_sha256": "3256eb3317375e799df3907b04edc4cd10b6e55bd6b4320551aa7e7f60d75258",
+      "content_hash": "f7dfa4cb4fcb128b93a127b593bd9ed6c098d7bf4007e7de836d1019ca7bb255"
+    },
+    {
+      "id": "idea-principal-study-avanzado-6",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "9aad4bbf8db92a38db703b4c254557076c69d4de189b0a76db184b1f655f9782",
+      "dossier_sha256": "7a207ac0171c3b3b3bcb93ae37e287677f7d249bfb2d7594ff4603ad21b0fab6",
+      "content_hash": "8f6a97a13a4f5ebc987c04032776a09bddffc5ffd0aab9517088e3fe6b0c8ec3"
+    },
+    {
+      "id": "idea-principal-study-avanzado-7",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "6f09052e226905d8ff66ba94af3b2c4d28fea157b8263f7dd2f0ce7457db06a6",
+      "dossier_sha256": "5f3362e807bac2f1de68774de9b2cb4644b40fb6f79eaca103a4dc233b934611",
+      "content_hash": "df7fd5e0799aa93c960b151f4a4882e8af850bfe459bb793c153331eacd45131"
+    },
+    {
+      "id": "idea-principal-study-avanzado-8",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "c42bb8e297e0ff2bc4aa3daf6306e0c89e44c6fcc7f5b84485b01335ba4f3691",
+      "dossier_sha256": "a4b4e51ff1a87a46704e07a623bfe4df36d8b70c5829699fdc19f6ddceca7c5c",
+      "content_hash": "f366b289f65419414e0ed3f5a9dea1a46b6ba62fd5333161af6de26efc727bb9"
+    },
+    {
+      "id": "idea-principal-study-avanzado-9",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "54883bf31883db5fbb05ad90fb22f1f6ac32779153e474bc00fe89b9f5c16cad",
+      "dossier_sha256": "cba9977380fb959069740c0014798711209fbf9d8c4780a27fde7b513bcbb572",
+      "content_hash": "d65cb7e137af712af88741956f4116cab556d2ae2d46d090f489cd28fca38e39"
+    },
+    {
+      "id": "idea-principal-study-avanzado-10",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "a1556d9b7578f90e5d542e1fefa7d4a7c7691526fe4f27d191f7b50b41bc4de1",
+      "dossier_sha256": "a240e288447e84c5bc88be12edf7e7e2d99395b3fde56276e4758121b4eee888",
+      "content_hash": "93f714093cac3c3ec7b16a68e390d195ba20637eca1f258e9ac8aa49a2be4217"
+    },
+    {
+      "id": "idea-principal-study-avanzado-11",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "5332c85c4c35396d896ac9d3633028f2889f356901328284bdd342d27cc3f1bb",
+      "dossier_sha256": "0fe5ace232aa67a76809b18de7c1bd9aa6d074a73c49f1a07a89ebd6b0254833",
+      "content_hash": "54bb454dd66bff843008b4c339dcdb0d154137fb267359a092d706c7136d5799"
+    },
+    {
+      "id": "idea-principal-study-avanzado-12",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "ddf539ffcd955ed38f3b78846a9fcb81e825163333bcc883789558f9bd90779e",
+      "dossier_sha256": "dac785b7e13a9ec2f6fd0a0d44592e25f3e4513ea64f59f0804138c4f19ad8f6",
+      "content_hash": "1d8c99fdf2eabd2fe7a42debf3b95d8243ab142136b8e152e75d57b3391d2c8a"
+    },
+    {
+      "id": "idea-principal-study-avanzado-13",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "09ff0e976eb83f753808faa77ac7e99a9e6587609227f9845a71b8beb0a0ff7a",
+      "dossier_sha256": "f7f828346d4703c8b4ad001182d782fb0f4695abf0f78b24c4358b0be437b102",
+      "content_hash": "3bbc5df73f3505b2644dbecacdafaa2f9dc22fa3f88987248cc375365d6ee839"
+    },
+    {
+      "id": "idea-principal-study-avanzado-14",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "5905c8f084ebec0859143140ede7fdeac1a5f0ea623beda5229c2157564fe6fa",
+      "dossier_sha256": "b8c114c29c71be558badf331bb931590cd552b80516a2e312c745700174ad7ad",
+      "content_hash": "0674e6e62752884406fde66c49aae9e57c645355a5332bb428dc492cc75cb373"
+    },
+    {
+      "id": "idea-principal-study-avanzado-15",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "f09b9d6429371f64e25135e1e5afeaab4897768349ff74333c94149f36b20fe4",
+      "dossier_sha256": "87281e7065018afc9da023b23277ca32f9b26f3dc9b86be06090eec581966452",
+      "content_hash": "e14060d5cba52882ca61fbb61eec322565f89432ca2539b4677fbd7f58b0a6f5"
+    },
+    {
+      "id": "idea-principal-study-avanzado-16",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "5caff985a5474b7b3e5f0914c63af611ca18ad93642bb621be767c10cc676fa6",
+      "dossier_sha256": "3da16776d5ffedd77eb37b31956ee1104d08a2a79cc97a49721f4398a802f688",
+      "content_hash": "c0bcc730e43b254c246bb7e6c66f407d6e1bdd0a38cbc7e2210ea526521f6208"
+    },
+    {
+      "id": "espanol-avanzado-0",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "6db6a556259acd30da3e878617ef2819b5994ade64bc919b2df44a408b2df4c4",
+      "dossier_sha256": "5d58a424cb5b9df3da775e739720cbb3c6005ea4c246d8a9938f2077f86ae8d2",
+      "content_hash": "ce5de14c6d44e3d484b02c1d673609997559baaa416c7cb17f42970dc47143f2"
+    },
+    {
+      "id": "espanol-avanzado-1",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "c2eaf17b7a082e2600720755638b41e646501dc670bbc4b6f0e07d7808fe1904",
+      "dossier_sha256": "b6d66f82976f77ffe1c100e8f89dd753fe3608b98983f2f1cd43feeb69d0e83d",
+      "content_hash": "9cadd41192d482342784d563a2b4ebc2d0415de4c909bb99dc4a782f786272b7"
+    },
+    {
+      "id": "espanol-avanzado-2",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "322f3afb469ab97775361d8313423430ac55fde70594023143735582dbbf6bee",
+      "dossier_sha256": "3fd1f16bda071dc659edb37bef9497505635aee495d334405364cef6f9f0477a",
+      "content_hash": "9f5c8b038f0ca533b1714f15ff032a5a7b9700fe9b4b97ae128eebc5cb1f7ee9"
+    },
+    {
+      "id": "espanol-avanzado-3",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "0842533d4fcc1db3116148241e384da34827f402ffac1bf6b649d2d27857daf6",
+      "dossier_sha256": "cfc972b9fe374e97e26b72c6869056e181a0d1306b31b11f58fee9170d310d92",
+      "content_hash": "1db3b984ff840e5082c445408fa596d12f95e42499f8e2207b5f4822a11dede9"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-01",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "538d9878c3471817bb9f075720a63f1fd3f034c201516d2fef52e85a7af9ae2c",
+      "dossier_sha256": "0da333f53690ae2ab36032c8cc197f6685ed77ac51ec22679c28af345f8af2d3",
+      "content_hash": "28756798ddd1642bbcde8163f94544b3bbce4d15e6f27ba547e38cd02b127684"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-02",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "a9c8335aca19abde5655dc240192311a49871a91d9f671704e4dbac32be8fc3b",
+      "dossier_sha256": "95134a5789bc7f4fb90a6735712127c016562c165812b5d22cdcf787edf02144",
+      "content_hash": "047cccc520da20e8105d20cdd2b83a5bfc3bb832e61effe9f1e9e6e28ed57324"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-03",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "c315b84261ec2d1e2d37f9d7e1eb3da9002165202b1a1526f6a8bc8020f73227",
+      "dossier_sha256": "b16c9414567caaba20f79ecb2eb210ab588eddcd0b45802fecda5ec91386a57f",
+      "content_hash": "e2efbee56f3cf9bd7a35327f65b15e73ea6d5cb77f0a309041185e7b03aae17d"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-04",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "4939dcdf91cfdf91f82598f6acc3ba596c6e29d64c00bb2e995a1d4ee099e290",
+      "dossier_sha256": "297385ac2d1cc264fdb1ad3d47984fed690e479f036e40b5cd04448c5762ac7c",
+      "content_hash": "f8d9b237ac04edfcc92d73914337590d9f4f1971ef9c4ce6d0ecdb2e247106ed"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-05",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "4e843c9c575fcd6f670786b70e30020e9e61fcf4a33ebe505aace9d7e078bd63",
+      "dossier_sha256": "91133093fa92ed517ccf15acb0f3f3cb1c482491e063ae56fa22fc5d6b433128",
+      "content_hash": "6f179761ac38553099fe3809a2a82c27e1952fc8c584839ff90f4c7afa405382"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-06",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "bb074325dce30757d41cfb5f5a8f7fac87f223c90b70098ddb694bec8efae7bf",
+      "dossier_sha256": "22e444bd597e5c23dce49586e6b02c6a3bd0751582d6668a1a4c7717e5828525",
+      "content_hash": "438242165ad8d1e1ed56c7beb2388ce4cf6fc1288b4f3e5cb5c1afb3909dac91"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-07",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "b4df930835ba18426385ebe101994704ae02c7a76911b8dbee2b022881b0f56f",
+      "dossier_sha256": "d8bf9f77193e9beeed514541afc17d598280a2e7d277811afca9069fa66be898",
+      "content_hash": "99bbb3c209431c281fe48a3ed681fa204b13c4faeab4ddf5f3f1f82a4edf70fa"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-08",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "74d35569a57d205569c9120009437cc1af396a188233754e771f62e3670b2f58",
+      "dossier_sha256": "e26815c55c58f4408862fe6a8ee5b1c56294a5b5ee48d578c9127b09b8f818a8",
+      "content_hash": "2f31bd4d1909077d3b7bc0959bb642b372302212a8775adf8d6e138a754c2c4a"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-09",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "ec6b5b41f30af760de5df2f4eb3f47d54f062f673444e933e98e00186e8dbc0c",
+      "dossier_sha256": "817901eea75ee9423f9505f23f87b7ced62c610f1f548268f102d50f6dd7ed42",
+      "content_hash": "8da6dde71db1160e3baaea97204dd16d46b1b90fe5a436e0ecd959c7a787cec2"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-10",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "27fbca913aca14dd9afb27ab4c36186942819316b500ebf92604cab9e81ffb2c",
+      "dossier_sha256": "c89bfcfdf7b4500420debccadf79dd2c744056404298db394cbe5e33ea082223",
+      "content_hash": "1e6429c14ca4e936df421f88d5685346d3a701d5438d02e5ca89c352a15683b5"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-11",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "76adf772470094db9336ac0b6f6972fd4bfb6e2d8270d6bce71fa3628b6cd18a",
+      "dossier_sha256": "0ff635a2b3d382a70f7f11abef3b8f39371d32a0eabe1ffa9e7d19a8134d21ce",
+      "content_hash": "e5f8cb9317619f151f1bdcfdd568767fd7cac82a118818a37671f429058c681d"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-12",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "559cdf7d943019b27cf586f3b741ddf78c415d087b5eaf252d31de72cf0fef54",
+      "dossier_sha256": "b5ad221fe09a5ef036c8569944406e241a692dc11ef5fb02fa8e666c0e5bb333",
+      "content_hash": "1ae809978a6e4dd9fdd540c29e9d435cbf5cf387819769374ee21a505045c4f9"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-13",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "ea23e19fc08612f56844754cbf337797767e973b613de7a3c44b31d92174ea3f",
+      "dossier_sha256": "b44f3b0090d2696a30146511fdd7c05926369c42f72397258dc578b4f77b0490",
+      "content_hash": "e814fd872abb03464937b3ace76e5e4742357e23fe67d8a50a7165b132302933"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-14",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "0fea363c8e63dc88b71fc9d8d0135fffbd38c612d549f7afdcc3b5aa4dffc11c",
+      "dossier_sha256": "33d3410db8647dc2435b0892364b90547f9b6d8248d6f63f6d71e9e3f6321e3f",
+      "content_hash": "bf9158e1f9ab64e1cfff7aee8264235e7cb4573c38ff999565ae1393fbfb3558"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-15",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "cddb14ff66288a5260f0e0ede35c9962759b3d449ba3d2338c21498a75a1fea3",
+      "dossier_sha256": "8da863fd44fe0c33c4c4440586d1f66d540521fd780fe135ded83acdae2ee408",
+      "content_hash": "e6fc35549c2e4c2157ba2d4ec8c72b1ec0905c84a7932ea2715c6e7729ef9c62"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-16",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "0f169ea3c16510bc4dc96a1d85b06950379661578314b6941f102221ce78136a",
+      "dossier_sha256": "00732037d082d80e924d8a6e4f988bf6558f98559e40305b7f7089194fd07571",
+      "content_hash": "7a6794568f2bd1cbe9d9a4a6c77248fb0912901395badd24b883689d1b1cce26"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-17",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "44201df7e816fbf3d59427077f1696fcd9daba2faab9b3ca2dfaa3c175e8a366",
+      "dossier_sha256": "99e26657cf79c0fbbd03cbe29f23850fb029e79409cb83155c2b933fbc3a015e",
+      "content_hash": "e433a9664990a4af4c91fe3eec82969affe62d7c272c84286114134a35a0ec84"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-18",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "3f1f9c312a5339a713aee080983afba96855b039c15d769d0a3cbc53e1604e52",
+      "dossier_sha256": "a8c6cee743eaf8ee731ed4af708131373ba44f2f190931fef3f303304c8c7f4a",
+      "content_hash": "4a10b08f276440d1222a4648ba72585624a4a7e43fc88ba5c4994aee41fe600d"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-19",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "da84ee9230d894dcfbf98a1731de0e7d626d9b070691dfd18d0823932b551b76",
+      "dossier_sha256": "8a2f8ff472fe1460a211a28d480df150b97e56411948243fcea076620caa06ca",
+      "content_hash": "09ee630a728b45553cdc22c027ac0a1d1024817fdd3de887f2d2b40a6748fb7b"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-20",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "cfc9414824fb7e4aed79442b96d4ab1122a31f21ca7edbe3be53c70763a3eb36",
+      "dossier_sha256": "2fe558d90a73fe752aa2c3b341c15228e8ceee448887fac8e2458b5fc7b8745b",
+      "content_hash": "2eee1d251b1846b22e98ceddb5606fb235ceac2ed4f95cc3d636d992b3d744ad"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-21",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "150173008b61d49f3c43cf8ef55d055299f133da330c0a9c5b74d5e58673901e",
+      "dossier_sha256": "e8e0231e1e27ce6d5fd432f8e97c0426bc59beb5f1487a58ccc3cd827b8594ff",
+      "content_hash": "699973494e7a615b77e69c44c8f90a5fa2e5b95626c5340cce64779a3621c534"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-22",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "8d04c4897acf8829e85f7e2c6398f1ce2f97d36d97abf3bb75a1eae975000409",
+      "dossier_sha256": "201124649e0f949b03967d0f5565d66a467ef30f4b426b80f9df872571ea7fa2",
+      "content_hash": "5e896ca0a1cf3c64f544b4e27d5d07ed32ced989d2a00121400cd54b8c305f3b"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-23",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "b5049900114cc9dad576496cf322a453f9169c72b70fadcd833cce18fd5934e6",
+      "dossier_sha256": "acfe678bb9260a03d2d9a913423d4373e8758ceaeceef2192e73bd866114e8cf",
+      "content_hash": "18815db99f23b6367f1d9f695204bd8de132f4863bec15d15d49a40dc188d348"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-24",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "e0fc412532e1aa2c1c5079d4156cd5eded94577a85e5f6e3ddde38721560c1fe",
+      "dossier_sha256": "6d128653f3078a28033393ae15eabba1432057d6245036a79e804672a1b77c7c",
+      "content_hash": "20da0e988781f580c864d8d4884b7ce581060004557d64b6df969068eb53983f"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-25",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "7ae6c7b427bc6b2cf71e710bb09d3135076dd3596a386b41d89777b732f158ba",
+      "dossier_sha256": "5e4d3cc3be4d91f346e7841ece9a2a3e3a55913a0af66b52976eb1b2448c02a2",
+      "content_hash": "70e0f5c10f3ab366fa7f1af04f46d55069eed937eb6d1389be18d38425cc8fab"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-26",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "1821426a403b3790dd151d4e7bfde56f5156640754e88736fb63a4944662e912",
+      "dossier_sha256": "4cba3a6499e64926676ee7bce4514628da480ea0f89a1dc9582a3ffe022fb36f",
+      "content_hash": "c91c71d64e1fab037ee79f21ed890d310d6866fad089c0cebd07644065c89ccc"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-27",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "175d02617a5ba792c6bde44f884785f8f219277a3f14522f0a76ae2a3ee55950",
+      "dossier_sha256": "40eeb21167870a740d203d0d07be77be7f0568ea1f5cb82cc0341a6a84cc1c8d",
+      "content_hash": "efa83e52ed46b0083b1c477ba5c40d3bbc97efc393ea9bdbec206a9aa00355a3"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-28",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "ba32d165b5d31aefe7a920d462fe627eeea2abde8c2b554f4ec959bf7d528161",
+      "dossier_sha256": "f4c065b6b7ee14df1302d5ca24b3ee7dd9334acf09fd02c12aec0fb315316003",
+      "content_hash": "4b8e5faa7496ca8d76e0d7d9f3c0854634688f3e7f283dd6f6e35b7a326339da"
+    },
+    {
+      "id": "adm-estudio-ip-avanzado-29",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "26705a7116d87c0cda56dc9f18f98c3e83b5fa8d15adee67563e60d67161929e",
+      "dossier_sha256": "88d7a21ee83b7a9441a47f6887338fa7a87324b95c1688710f6b7bd2d01508c2",
+      "content_hash": "8bd4cfae5327f1799140e57f0794d182c5b41167d27c24a76aa8564974674c3f"
+    }
+  ],
+  "rows": [
+    {
+      "id": "adm-simulacro-ip-basico-1",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "03bce2453ee8038ecb8f06c615c5e88ab9c913fc217b4989c94a45da6868e13e",
+      "dossier_sha256": "701b714eeb46bae3d41aab9f1d4235701373983527e4c3f7d0da1bda70995caf",
+      "content_hash": "ce4385c73988a1e6fbe0745fef1f7acd60172bb93f56e5c34188344922a2719f"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-2",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "901d203a76a73952009255401a83c006828e0f99ac6483a215b476d569bb7fb4",
+      "dossier_sha256": "567f43cce9f05520f24e03b8a6751452bfced6947de6f02ade97961470b1b4ec",
+      "content_hash": "029bbe5a34e7b60a28e9e6aa40459f4421aa2ab7ef20297ee56069c8bf417cd0"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-3",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "6735bf4de191f1576f8433264d2378f807d74b159c1cb2c703a6243491702db2",
+      "dossier_sha256": "9d94cfe2af08493b6403a9da81bdd0ba8c0b4b04490e86a934637f77bb7d8a64",
+      "content_hash": "a1e4df10e9ce99f998ec9907da02ea713f83124a7a6daec0b8603506d5fcfdb8"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-4",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "e5c63ba1cc9440015375be260f112867c69bf090d33c2880d3a353e0e8337507",
+      "dossier_sha256": "3600fc688deea35660a5d387e01b6fe6e722f657ede4fab66b766c08c24f969e",
+      "content_hash": "c1743aae87ede4fbbcdf24f2675681970b7ab52c699dbb9359ecff0782cb23a2"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-5",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "a7cda2d7fc8c447fa0a2386b35ae7aa107ec9830b1f824b3da690e81b7579b27",
+      "dossier_sha256": "599c0f98b3d36e2a2de058e4305642cf2fa57eebae9208a33511da733caddd61",
+      "content_hash": "0fa8d8407789fb9175d90c475440cb1632af4314b2f8f73f742b388291f40ee9"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-6",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "bcceff1033e464ba8baabdd1af54de27dd4a64027857f37402ba79878ce9d283",
+      "dossier_sha256": "d20fe61207aed5bfdb4f6f2c46152dc3e29d16d86d3272fd37ce6b993eefb81c",
+      "content_hash": "57fea2043c9ea2c3db8e9a68819dfa1dec61945c4b0072fb8319e509d08b576b"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-7",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "fdd238e21baeeed80ebcb0a9c24376c7abeaecad8a8952d18a5695b64a5dc90f",
+      "dossier_sha256": "de28383bca0a09f0a8efbc5081de30df8b62c604bf9b6198efabce2e034f2222",
+      "content_hash": "2c364d1c83c3c3a5a47189ba9c3dbb48d124e75ee092779eb03c370c936bff90"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-8",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "b062f90694f117c70c986b8462ffc09ed3485aad42c9638b0bf18221f673dc54",
+      "dossier_sha256": "eb5bfa9c403692d6b01c98bd0e1cc1f6e563cfd9bc6fa49e68c029612b38cbbd",
+      "content_hash": "ee9d33e4ee0df1265e76371ab6babbe6d81315214f655c9b569a8d9fe5530cd7"
+    },
+    {
+      "id": "adm-simulacro-ip-basico-9",
+      "level": "basico",
+      "objective": "IP-01",
+      "reviewed_content_hash": "b3abadfebd83c762df70a8c756227de7ec12fabb43cf672176cbe9e3e46ad1bd",
+      "dossier_sha256": "275a9799f9dcb83f734d9de49c1e25bbe4ec0db5ec9de38e568908591791cdbd",
+      "content_hash": "854e4962878c3f6b4b9d7c2edb71598a642338c1774428df147e9679fdb2b413"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-1",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "fede726f6822da1a69d445b5a4779b5e6ddbf5f167802d5e7774c855eb80aa1e",
+      "dossier_sha256": "9d90706655f50e9f055898797e2b791099b8bd4c224eae7e0daf67ac38bcbba8",
+      "content_hash": "4292e4a426cc51f6845f71994d6f993999a91cd7715445699775b4947d291465"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-2",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "d43a037fb309ac4ed3fa21f03f791016477b0bd24d0a3ab2ea40409e800806fd",
+      "dossier_sha256": "0ef4e234abde8332ab45694a30b7ce5a7cd9d23b4fce23cc66cfb0e0c841173b",
+      "content_hash": "ec1883f526888794e7e5689fba441780dbba3c2ef98f5ea83e9747c097ae7708"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-3",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "aaf2350b527785a3c812d7fe802e2f3d2f58403b6289721acccc77c370c9a5f2",
+      "dossier_sha256": "c37f6e1b2d391e0e892fc2d0873a2b55ffedf061422c2f3c172366f003072a23",
+      "content_hash": "fba41ea86d89c33948b77b87b253a80a0207550ec1fcaa715eb6257049746fce"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-4",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "ead443f1e7c51b02a9e84ee7af20c129d5d555433b5da45958df10f459895ac8",
+      "dossier_sha256": "14d3ce45e04bb13f26e15a1dccd8d1cfbb4174afac7e0d6ee26c54babc8d3aa8",
+      "content_hash": "e5f49669e1f60f7bc9808d4ae554b13cca6ee9ffc37e5da0e9dde56754a0b6bd"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-5",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "da9b07a0ca6553b822eb47a23261fd9b53a7b70a65f294f471ceee8b75708558",
+      "dossier_sha256": "88e5d8e2c9d21cdb527d6365b60ed370ad8b7877777c90ee49fed765f4e794ed",
+      "content_hash": "8b3176311042e8150fd606aa79904419fc4be6ecbb4bac953c0fd19ab362b0c8"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-6",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "5b286cbd4fac45fa319437961e0d02f804ce111b302bfe392b6890dcb516f937",
+      "dossier_sha256": "af715b2f89af5af144c2515fc4b2b0bcd382a892ddf9ee22be4bf22725092f5a",
+      "content_hash": "caa6c9c84aad70ce7a6cec42a09d4280c92916bdf7e57066dda1a15189ff229c"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-7",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "5fb44fa1e0886f28a87a2aaf58f358aa234e510ad555843d70107f3b77e28de9",
+      "dossier_sha256": "997a346a24c0f2b4b53383d6bfb8f3c5482e8c573df264c7350e271c068f181d",
+      "content_hash": "4ceb0b21f92cff4cb877880a1cea89d2a26f800e63555a91d400c232132ada55"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-8",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "7219c72a29474e164b7dceda8dbd5d53a820c41a319933c8d5903586f917e3a1",
+      "dossier_sha256": "a1e4ec6667d3ebf89768df06b06fc42f1b90e7ec8f9bde14bf9331a8e2e9b29c",
+      "content_hash": "f51135fc9bd3ffa65842c7e1d090f8c4e8d0b97d392c6b639e1d7cc940c65d82"
+    },
+    {
+      "id": "adm-simulacro-ip-intermedio-9",
+      "level": "intermedio",
+      "objective": "IP-02",
+      "reviewed_content_hash": "525d8ec4c0441657c38f94fcb43f96e73a1b70f9ee203f835af1fd38f3ba9a8f",
+      "dossier_sha256": "b754c96cdd221029bacb1c51d37d2ffa633ab1473357df7f89d0f087a5308e3d",
+      "content_hash": "95374166d8b6e7a02fc5e1197ab6ec659874aae4d9b7a71ef42346ef9183c0c7"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-1",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "0a16b54fbf4d7b07034a87307f3094d28928748aeccb1d105de2d2cf7779b37a",
+      "dossier_sha256": "e6b823f2c325cf4ea626451188b3aee472d1b737e83db637ec9a525a9e1e7ce8",
+      "content_hash": "0120a4332b7f1b173336d9be548a13bd92ad5629e1131744e523b167d3b56bb0"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-2",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "d6bc0ffc828e829ef066992f125b4e066967925939238273642e94d8f8e47b88",
+      "dossier_sha256": "733acdef8f6753208dfde8f990adf86f02a37690ac7f80eec4d088b01a1a0720",
+      "content_hash": "e46b98fd06d6b5572dfaae8063a2d0467aa1a10900e64a9728a8ffa835c6340c"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-3",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "1483412b7e29095ed5b7987e8eb7045ef2aa6749bbc8e1e38f7c2115609998a9",
+      "dossier_sha256": "5e7c5b2469f1c9ba3799fa1b0f67c4f4fcc09604d06c42d895fc480e52473740",
+      "content_hash": "05c2f5967897ba134ca4caa56001734e91ea8e469d0d8d38c17c304d6a0bf7d2"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-4",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "9adc357d8407cc1895b74054d5391295889c27a8008963d3abc81ae011ee36c6",
+      "dossier_sha256": "190161fdbf0b55ad75fb10b8cb6028fb03ecad9cc48f86bf27251668e018817d",
+      "content_hash": "92479a3c89065374327c65742638876899e8ad19f5067771e39d9a5921c7f23d"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-5",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "1e16af1382da2de1aa83e562d539c7dd86ae556dcd640daf5aee6019cd7eacb3",
+      "dossier_sha256": "51418e2eff891e05f9684258f96c2f22f57c78f1be444c55a0c39a49e21faead",
+      "content_hash": "10d2bf755c1f7c77d9761230ea0aa2a5ab3dab1106f0a3942b7f1b24cb374602"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-6",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "88cdf68158048ecec0628ea4dc378ee79d4a91351eb20b5e145f6851eacf3b9b",
+      "dossier_sha256": "e869893b8789ce2faa08dafe665d602f77591cde12ad3831ffedba9ccaa168c4",
+      "content_hash": "140b1b72b651e599a371a06abce1d8e2b68a5859ee45bfa94b96185904a87499"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-7",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "8fd56557e89204c570c2851e7285431745380ed7c4c375de3b1db25461e669bd",
+      "dossier_sha256": "d119258a01422072eb62877a97cff6d7d0783c31c2cbdcb520410b9e97641c28",
+      "content_hash": "1900a47dad245817c859892d83b8e69f633a7760e0ff7f98d2df2c9527953e12"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-8",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "5c0ff30cd8e51a95ccd167e648447f138cb07694212088701747dfaa46970ef4",
+      "dossier_sha256": "b7ff4f710c0586e3a973e2a16901f3567d9009f6d80188472b396fada4f022f5",
+      "content_hash": "ca1a126a11f50834c0d07d7de9d35e80ecdda84c5a2133f19dc19b8d331524a6"
+    },
+    {
+      "id": "adm-simulacro-ip-avanzado-9",
+      "level": "avanzado",
+      "objective": "IP-03",
+      "reviewed_content_hash": "191e67659d9dec034af9e2fdd8aebcd8e6900123f101051c064375f16a856c81",
+      "dossier_sha256": "76ea602e7dc64c4e2a14731821e274c77ddaaa9ee835f1e00d85e340dc65b3c3",
+      "content_hash": "03488bbb1ce0ec0bf31014371a52a9da11713a2c063deb935d7b71686e6e7731"
+    }
+  ]
+}

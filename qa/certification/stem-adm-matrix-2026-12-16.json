@@ -4328,6 +4328,134 @@
       },
       "c09": "OPEN",
       "continuity": "Exigir Pages de main por SHA exacto y leer 177 identidades en selector y EXCLUSIVE_BANK. Conciliar publicación en PAA y Play. Sin habilitar examen ni extrapolar H físico, docente o empírico. Proyección del coordinador pendiente."
+    },
+    "ip_c09_e1": {
+      "date": "2026-12-28",
+      "repository": "c2melendez/academia-paa-phuma",
+      "consumer": "AA",
+      "branch": "adm/ip-c09-e1-fcd3e4be",
+      "observed_sha": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+      "scope": "ESPANOL-01 · Idea principal",
+      "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "policy": "ADM y STEM v2.2 · 7.11",
+      "planner": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "../certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json",
+      "sha256": "9d3226177edb7f1d5db6b2f96822802d00314522531185daa182602a611de0c3",
+      "play": {
+        "checkout": "c3059ad1dd462d0a0644ccb01c19e07167229489",
+        "plan_sha256": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "games_index": "507bf2c83bbf96efec910c0c2490291d70d8e7fd92417bbbe88035fda0c9aa8b",
+        "ci_run": 52379984499,
+        "pages_run": 52381293137,
+        "build_job": 162022235907,
+        "deploy_job": 162023467059,
+        "artifact": 18086500999,
+        "artifact_sha256": "sha256:3d92f7bc214dabeabb11a138fcb736417e11d3f8dfe633df23f29f8d36de70c9"
+      },
+      "pages": {
+        "marker": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+        "destination": "github-pages",
+        "conclusion": "success",
+        "run": 52400590272,
+        "build_job": 162087716045,
+        "deploy_job": 162088559473,
+        "artifact": 18092559124,
+        "artifact_sha256": "sha256:e58c97c27e7c3c5b4b3cc88b61ebccd99c49a40291d396660856a162521278ca",
+        "assets": {
+          "data/contractualPublished.js": "c81afd70d99f4c80023523eb996ba444a7e7e5b96ff8e8aa8577a4b02f274cb2",
+          "data/ideaStudyPublished.js": "19def8d743c9101e93b43f6b00b7fc63949e89f1a85a4c29d6f15e81b37cd3ce",
+          "data/questionBank.js": "4b975e1ee39378ff95e5c617fcae0caaa9c7dd961693b9c3512bb6c47b76724a",
+          "revision-docente-publica.json": "674c088298296e06b825acfe4bf921e56ced003555bd8e020a6c6f2a5be98c86",
+          "idea-principal-huellas.json": "b44251adc5cb74e58da83f454627c67ba1ebb01cf775dae000153cd2bc8debd5",
+          "src/main.js": "ffa4377b5b786a934b6fbee59bbfe4e794ec2af4f888409a5a526b85725c5679",
+          "src/revision-docente.js": "5827eec2e4d1e528019839e0e8e982662491540b2172bfc878a84c34e33d99eb",
+          "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+        }
+      },
+      "ci": {
+        "checkout": "fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32",
+        "run": 52399235423,
+        "conclusion": "success",
+        "event": "push",
+        "validate_job": 162083160914,
+        "browser_job": 162083160483
+      },
+      "sac": "MEASURE_AND_CONTINUE",
+      "active_hours": null,
+      "cost": null,
+      "pass_per_hour": null,
+      "coordinator": "0a59a638a50631a415265058f08322ac875afac1",
+      "contract_qa": 52398595690,
+      "implementation": 18092853675,
+      "policy_drift": 18092123411,
+      "product": "150 Estudio y 27 Simulacro de adjudicación condicionada a admisión E1. Revisión de las 177 identidades por el selector y el banco reservado.",
+      "teacher": "PENDING",
+      "empirical": "NOT_RUN",
+      "full_exam_enabled": false,
+      "history": {
+        "09": "Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto.",
+        "11": "H11-10 · Se preservan los 450 Juegos de R243/R244. Los 177 expedientes PAA se vinculan individualmente a contenido, rúbrica, nivel y rol. Conservar la partición sin sumar objetivos compartidos.",
+        "14": "H14-03 · PHUMA 2026 pp. 6 y 68. Tres objetivos, tres lecciones y transferencia en ambas direcciones. Se verificaron 50 + 9 por nivel, oráculo B y A–H por ID. Reabrir ante cambios del plan, del selector o del contenido.",
+        "15": "H15-03 · RECOVER_EVIDENCE en Play. INVESTIGATE de PAA atañe a MAT-ARIT-01. Sin ventana SAC comparable para IP. MEASURE_AND_CONTINUE. Tiempo activo, tasa y coste desconocidos. El lector anterior no conciliaba E1 en checkout parcial. Verificar lectura positiva, ausencia y mutación de huella en CI."
+      },
+      "coordinator_flow": {
+        "artifact": 18093676280,
+        "observed_at": "2026-12-28T22:28:11.328208+00:00",
+        "sample": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 5,
+          "failed_runs": 1,
+          "run_outcomes": {
+            "success": 4,
+            "failure": 1
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 3234.0,
+            "failure": 64.0
+          },
+          "runner_seconds": 3298.0,
+          "failed_job_seconds": 64.0,
+          "non_success_run_runner_seconds": 659.0,
+          "active_academic_hours": null
+        },
+        "equivalent_ip_window": false
+      },
+      "queue": {
+        "before": {
+          "conditional": 177
+        },
+        "after": {
+          "conditional": 0,
+          "study": 150,
+          "exam": 27
+        },
+        "source": 18091549021
+      },
+      "rework": {
+        "pages_failure": 52394535617,
+        "pinned_dependency_failure": 52396663811,
+        "browser_recheck": 52397281361,
+        "paths": 2364,
+        "teacher_ids": 1041
+      },
+      "continuity": "E1 de producto separada del auditor. Verificar integración y proyección por stem_sync.py al recuperar contract QA íntegro. 18092853675 resuelve PLAY_HEAD en eb236dd5/8e2bfc7f. Fichas automáticas pendientes. No transferir vigencia. Preservar seguimiento docente y empírico.",
+      "verification": [
+        "python -m unittest test_stem_audit.Stem15ObservationTests",
+        "node --test tests/adm-ip-study-c09.test.js",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/52400590272",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/52381293137"
+      ],
+      "source_blobs": {
+        "scripts/ip-study-selector.mjs": "a81dfbd83d87319e69ec10fd2c776a45e6d0022f",
+        "scripts/audit-teacher-pages.py": "ea7da09cf96ca56d094d9e46b5b96612a252fefb",
+        "src/revision-docente.js": "36f53ac402eb49c462d31c8d705ca53915c1e863",
+        "qa/certification/native-admission-segment-current.mjs": "eb0c86576fd5ce85ad2b5ddf051110b91e9cf1bc",
+        "qa/certification/ip-c09.mjs": "739f9e54df33788ebea8761ca32549f092440b1c",
+        "qa/certification/public-c09.mjs": "ebb2077b33ac0e8af21053dca05914444a950f9c",
+        "tests/adm-ip-study-c09.test.js": "5d0f022cb6310752c8f75ce69cd12807fbd8c858"
+      }
     }
   }
 }

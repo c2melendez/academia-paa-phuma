@@ -159,3 +159,9 @@ STEM y ADM v2.2 · Academia_Play 54c44476 · c2melendez/academia-paa-phuma · ma
 **STEM09_SOURCE_DRIFT.** El auditor anterior aceptaba nombres en comentarios. Ahora contrasta 10 huellas del [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_09. Prueba de alteración de cada entrada en `.github/scripts/test_stem_audit.py`. El planificador 7.11 excluye la reutilización académica. Δ 0 ID, sin PASS, REUSE ni estimación de ahorro global.
 
 **Próxima acción** Contrastar el recibo sucesor y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Revalidar si cambia alguna dependencia. Mantener pendiente la publicación hasta verificar el marcador servido del checkout en un despliegue autorizado.
+
+### AA-09 · Idea principal · 28 dic 2026
+
+ADM y STEM v2.2 · main `fcd3e4bed8bd0c1dc7ead0768fd8bcfa36d60a32` · `adm/ip-c09-e1-fcd3e4be` · 7.11 REVIEW. 150 Estudio y 27 Simulacro de adjudicación condicionada a admisión E1. Revisión de las 177 identidades por el selector y el banco reservado.
+
+Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto. [Índice ip_c09_e1](../certification/stem-adm-matrix-2026-12-16.json) · [E1](../certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52381293137) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52400590272). Verificar integración. Matriz 18092853675 en eb236dd5/8e2bfc7f. Bloques automáticos pendientes de sincronización. Se conserva la vigencia anterior sin nueva acreditación STEM.

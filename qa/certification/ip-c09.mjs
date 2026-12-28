@@ -80,3 +80,56 @@ export function reviewStudy(proof=readReview(),study=studyIdeas()){
  const links=checkCoverage(records,proof.reverse);
  return {study,exam:prior.exam,records,links,full_exam_enabled:false,publication_pending:true,c09:'OPEN',new_pass:0};
 }
+
+// E1 is an observation of one deployed pair. Keep reviewStudy pre-publication.
+import {publicAdmissions} from './public-c09.mjs';
+export const readIdeaE1=()=>JSON.parse(readFileSync(new URL('./evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json',import.meta.url)));
+export function publishedIdeas(e=readIdeaE1()){
+ const {records,study,exam}=reviewStudy();
+ const proof=readReview();
+ assert.equal(e.play.checkout,proof.play);
+ assert.equal(e.links_sha256,digest(proof.reverse));
+ assert.equal(e.pages.marker,e.checkout);
+ assert.equal(e.ci.checkout,e.checkout);
+ assert.equal(e.ci.conclusion,'success');
+ assert.equal(e.pages.conclusion,'success');
+ assert.equal(e.pages.destination,'github-pages');
+ assert.equal(e.teacher_status,'PENDING');
+ assert.equal(e.empirical_status,'NOT_RUN');
+ assert.equal(e.full_exam_enabled,false);
+ assert.deepEqual([e.games,e.study,e.simulacro],[450,150,27]);
+ assert.deepEqual(e.coverage.map(v=>v.objective),['IP-01','IP-02','IP-03']);
+ for(const {objective,lesson,transfer,profiles} of e.coverage){
+  assert.equal(lesson,'IP-A'+objective.at(-1));
+  assert.equal(transfer,'IP-T'+objective.at(-1));
+  assert.equal(profiles[0].counts.reduce((a,b)=>a+b),proof.reverse[objective].length);
+  for(const role of ['estudio','simulacro']){
+   const profile=profiles.find(p=>p.bank===role);
+   assert.deepEqual(profile.counts,levels.map(l=>records.filter(r=>r.level===l&&r.bank_role===role&&r.objective===objective).length));
+  }
+ }
+ const segment={scope:'ESPANOL-01-IDEA-PRINCIPAL',repository:'c2melendez/academia-paa-phuma',records:[]};
+ const projected=records.map(r=>{
+  const {id,level,objective,criteria,bank_role,decision,content_hash:reviewed_content_hash}=r;
+  const {candidateOnly,reviewStatus,semantic_status,...item}=(bank_role==='estudio'?study:exam).find(q=>q.id===id);
+  assert.equal(decision,'ADJUDICATION_ACCEPTED_PENDING_CURRENT_PAIR_PUBLICATION');
+  assert.equal(criteria.B.oracle_status,'VERIFIED');
+  const scores=[...'ABCDEFGH'].map(k=>criteria[k].score).join('');
+  assert.match(scores,/^[34]{8}$/);
+  const row={id,level,objective,reviewed_content_hash,dossier_sha256:digest(criteria),content_hash:digest(item)};
+  if(bank_role==='simulacro')segment.records.push({...row,oracle_status:criteria.B.oracle_status,criteria_scores:scores});
+  return row;
+ });
+ const studyRows=projected.slice(0,study.length);
+ assert.deepEqual(e.study_rows,studyRows);
+ assert.deepEqual(e.rows,projected.slice(study.length));
+ assert.equal(digest(e),'7c7ffc8556bee6373a228b5933a743bccadf7f8e912bf04aab8fa8c7cbb7f082');
+ const reserved=publicAdmissions(segment,e.rows,e);
+ const practice=studyRows.map(row=>{
+  const r=records.find(x=>x.id===row.id);
+  return {...row,bank_role:r.bank_role,semantic_status:'PASS_SEMANTIC',oracle_status:r.criteria.B.oracle_status,
+   criteria:r.criteria,teacher_status:e.teacher_status,empirical_status:e.empirical_status,
+   publication:{checkout:e.checkout,ci_run:e.ci.run,pages_run:e.pages.run,pages_deploy_job:e.pages.deploy_job,artifact:e.pages.artifact,adjudication_dossier_sha256:row.dossier_sha256}};
+ });
+ return {study:practice,exam:reserved,checkout:e.checkout,c09:e.decision,full_exam_enabled:false};
+}

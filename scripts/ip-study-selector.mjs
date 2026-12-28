@@ -1,4 +1,4 @@
-// Pages successor after the six reviewed revisions. Study data only.
+// Pages successor after the six reviewed revisions. Keep the global simulator disabled.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -18,7 +18,7 @@ export async function projectIdeaStudy(root,models){
  const clean=models.map(({reviewStatus,candidateOnly,semantic_status,...q})=>q);
  assert.equal(clean.length,150);assert.equal(auditIdentities(clean).distinctStimuli,150);
  const load=p=>import(pathToFileURL(file(p)).href+'?study-ip');
- const {EXCLUSIVE_BANK}=await load('data/contractualPublished.js');
+ const {CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS}=await load('data/contractualPublished.js');
  const identity=auditIdentities([...clean,...EXCLUSIVE_BANK]);
  assert.deepEqual(identity.duplicateIds,[]);assert.deepEqual(identity.stimulusCollisions,[]);
  const selector=`export function ideaStudyAvailability({area,topic,subtopic,level},history=[]){
@@ -62,6 +62,17 @@ export function nextStudy({area,topic,subtopic,level,history=[]}){
  const updated=withTeacherIdeas(validateTeacherBundle(bundle),[...clean,...EXCLUSIVE_BANK.filter(q=>q.subtopic==='Idea principal')]);
  validateTeacherBundle(updated);
  writeFileSync(file('revision-docente-publica.json'),JSON.stringify(updated)+'\n');
+ const {publishedIdeas}=await import('../qa/certification/ip-c09.mjs');
+ const accepted=publishedIdeas();
+ const admissions=await joinIdeaAdmissions({CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS},clean,accepted);
+ const published={CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS:admissions};
+ writeFileSync(file('data/contractualPublished.js'),Object.entries(published)
+  .map(([k,v])=>'export const '+k+'='+JSON.stringify(v)+';\n').join(''));
+ const output=await import(pathToFileURL(file('data/contractualPublished.js')).href+'?ip-e1');
+ assert.deepEqual(output.EXCLUSIVE_ADMISSIONS,admissions);
+ assert.deepEqual(output.EXCLUSIVE_BANK,EXCLUSIVE_BANK);
+ console.log('IP_E1_BOUND',accepted.checkout,accepted.study.length,accepted.exam.length);
+
 }
 
 export function withTeacherIdeas(bundle,items){
@@ -72,4 +83,34 @@ export function withTeacherIdeas(bundle,items){
   return {id,hash:digest(q),subtopic,role,level,objective,prompt,options,correct,explanation,optionExplanations,review_status:'REVIEW_DOCENTE'};
  });
  return {...bundle,releases:[...bundle.releases,{subtopic:'Idea principal',per_level:9}],rows:[...bundle.rows,...rows]};
+}
+
+export async function joinIdeaAdmissions({CONTRACT,EXCLUSIVE_BANK,EXCLUSIVE_ADMISSIONS},study,accepted){
+ const {prepareContractualPlan}=await import('../src/certification/contractualExam.js');
+ const {allocateExclusiveSubtopic}=await import('../src/certification/exclusiveSubtopic.js');
+ const exam=EXCLUSIVE_BANK.filter(q=>q.subtopic==='Idea principal');
+ const scope=CONTRACT.areas.find(a=>a.id==='espanol').subtopics.find(s=>s.subtopic==='Idea principal');
+ assert.equal(scope.total,27);
+ assert.equal(accepted.full_exam_enabled,false);
+ for(const [items,decisions,role,n] of [[study,accepted.study,'estudio',150],[exam,accepted.exam,'simulacro',27]]){
+  assert.equal(items.length,n);
+  const matching=new Map(decisions.map(d=>[d.id,d]));
+  assert.equal(matching.size,n);
+  for(const q of items){
+   const d=matching.get(q.id);
+   assert.equal(d?.content_hash,digest(q),q.id);
+   assert.equal(d.bank_role,role);
+   assert.equal(d.semantic_status,'PASS_SEMANTIC');
+   matching.delete(q.id);
+  }
+ }
+ const admissions=[...EXCLUSIVE_ADMISSIONS,...accepted.exam];
+ await assert.rejects(()=>prepareContractualPlan(EXCLUSIVE_BANK,CONTRACT,admissions,{excluded:study}),/Déficit/);
+ const admitted=new Map(exam.map(q=>[q.id,JSON.stringify(q)]));
+ for(const level of CONTRACT.levels){
+  const group=exam.filter(q=>q.level===level);
+  const result=allocateExclusiveSubtopic(group,{...scope,area:'espanol',level},{admitted});
+  assert.deepEqual(result.forms.map(f=>f.length),scope.reference_forms);
+ }
+ return admissions;
 }
