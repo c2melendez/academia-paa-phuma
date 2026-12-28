@@ -1229,7 +1229,7 @@ def assess_paa_stem09_observation(obs):
         checks = (
             ("reuse_runner", "REUSE_RUNNER_MISSING", "scripts/wait-exact-ci.mjs no implementa el consumo exacto STEM-09"),
             ("native_tests", "STEM09_NATIVE_TESTS_MISSING", "tests/wait-exact-ci.test.js no cubre STEM-09"),
-            ("ci_invocation", "STEM09_RUNNER_NOT_IN_CI", "pages-docente.yml no invoca wait-exact-ci.mjs"),
+            ("ci_invocation", "STEM09_RUNNER_NOT_IN_CI", "Cambió el productor CI o su consumidor Pages"),
             ("no_pass_guard", "STEM09_PASS_GUARD_MISSING", "el mecanismo no conserva reuse_tests ni graph_complete:false"),
         )
         for key, finding_id, detail in checks:
@@ -1251,28 +1251,49 @@ def assess_paa_stem09_observation(obs):
     }
 
 
+STEM09_SOURCES = ('.github/workflows/deploy.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/criterion-impact.mjs', 'package.json', 'scripts/qa-module.mjs', 'tests/wait-exact-ci.test.js', 'tests/qa-module.test.js', 'tests/stem-adm-mechanisms.test.js', 'scripts/build-current.mjs')
+
+
+def stem09_blob(root, path):
+    """Read omitted sparse paths from this checkout, never replace a deleted file."""
+    import hashlib
+    f = root / path
+    if f.is_symlink():
+        raise ValueError(path)
+    if f.is_file():
+        data = f.read_bytes()
+    else:
+        state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
+        if state.strip() != "S " + path:
+            raise ValueError(path)
+        data = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
 def observe_paa_stem09(root):
-    """Read the native PAA reuse runner, tests, CI and planner. No network."""
+    """Match the reviewed producer, fallback, browser smoke and deployment controls."""
     root = Path(root)
-    needed = [
-        "scripts/wait-exact-ci.mjs",
-        "tests/wait-exact-ci.test.js",
-        ".github/workflows/pages-docente.yml",
-        "qa/certification/criterion-impact.mjs",
-    ]
-    if any(not (root / rel).is_file() for rel in needed):
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text(encoding="utf-8"))
+        ref = matrix["stem_revalidation_20261227_09"]
+        pins = ref["source_blobs"]
+        if (ref["repository"] != "c2melendez/academia-paa-phuma" or set(pins) != set(STEM09_SOURCES)
+                or ref["reuse_authorized"] is not False or ref["new_pass"] != 0):
+            raise ValueError("unreviewed scope")
+        same = {p: stem09_blob(root, p) == pins[p] for p in STEM09_SOURCES}
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError):
         return assess_paa_stem09_observation({"checkout_incomplete": True})
-    wait_exact = (root / "scripts/wait-exact-ci.mjs").read_text(encoding="utf-8")
-    tests = (root / "tests/wait-exact-ci.test.js").read_text(encoding="utf-8")
-    pages = (root / ".github/workflows/pages-docente.yml").read_text(encoding="utf-8")
-    planner = (root / "qa/certification/criterion-impact.mjs").read_text(encoding="utf-8")
-    return assess_paa_stem09_observation({
-        "reuse_runner": ("STEM-09" in wait_exact),
-        "native_tests": ("STEM-09" in tests),
-        "ci_invocation": ("wait-exact-ci.mjs" in pages),
-        "no_pass_guard": ("reuse_tests" in pages and "graph_complete:false" in planner),
-        "planner_binds_stem09": bool(re.search(r"STEM-09|reuse|wait.exact|graph_complete", planner, re.I)),
+    changed = [p for p in STEM09_SOURCES if not same[p]]
+    result = assess_paa_stem09_observation({
+        "reuse_runner": all(same[p] for p in STEM09_SOURCES if p.startswith("scripts/")),
+        "native_tests": all(same[p] for p in STEM09_SOURCES if "test" in p),
+        "ci_invocation": same[STEM09_SOURCES[0]] and same[STEM09_SOURCES[1]],
+        "no_pass_guard": same[STEM09_SOURCES[3]],
     })
+    if changed:
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM09_SOURCE_DRIFT", "detail": ", ".join(changed)})
+    return result
 
 
 def format_stem09_observation(obs):

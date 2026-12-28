@@ -1161,5 +1161,33 @@ class Stem08ConsumerTests(unittest.TestCase):
                 self.assertEqual("source", audit.stem08_sentinel(root))
 
 
+
+class Stem09ConsumptionTests(unittest.TestCase):
+    def test_reviewed_producer_and_consumer_are_both_required(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp, "qa/certification/stem-adm-matrix-2026-12-16.json")
+            path.parent.mkdir(parents=True)
+            for name in audit.STEM09_SOURCES:
+                f = Path(tmp, name)
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(b"reviewed")
+            pins = {p: audit.stem09_blob(Path(tmp), p) for p in audit.STEM09_SOURCES}
+            ref = dict(source_blobs=pins, repository="c2melendez/academia-paa-phuma", new_pass=0, reuse_authorized=False)
+            path.write_text(json.dumps({"stem_revalidation_20261227_09": ref}))
+            read = lambda: audit.observe_paa_stem09(tmp)
+            self.assertTrue(read()["implementation_observed"])
+            for name in pins:
+                f = Path(tmp, name)
+                f.write_bytes(b"changed")
+                self.assertFalse(read()["implementation_observed"], name)
+                self.assertEqual(read()["product_acceptance"], "NOT_GRANTED")
+                f.write_bytes(b"reviewed")
+            del pins[audit.STEM09_SOURCES[1]]
+            path.write_text(json.dumps({"stem_revalidation_20261227_09": ref}))
+            self.assertIsNone(read()["implementation_observed"])
+
+
 if __name__ == "__main__":
     unittest.main()

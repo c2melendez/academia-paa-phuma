@@ -3503,5 +3503,44 @@
     "dispatch_authorized": false,
     "residual": "No extrapolar las cohortes históricas ni atribuir ahorro. Tiempo activo y rendimiento global desconocidos.",
     "next_action": "Contrastar ZIP y controles en main. Mantener separadas observación histórica y publicación vigente. Sincronizar desde el coordinador."
+  },
+  "stem_revalidation_20261227_09": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2 · 54c44476",
+    "source_blobs": {
+      ".github/workflows/deploy.yml": "f1661c3bcb7da8ef8d057b3ad70bec8eded31a79",
+      ".github/workflows/pages-docente.yml": "2920dfb4830f730097af1e400c8ac16312c5a77b",
+      "scripts/wait-exact-ci.mjs": "9742d4cef7c0c7babb1fc69b4dfa2d066de5d804",
+      "qa/certification/criterion-impact.mjs": "3eb13f12820a4ae8c2a48884ca27f3dc6f5a0866",
+      "package.json": "63f5bb3d8791a3095baea212f66e2f25afb67018",
+      "scripts/qa-module.mjs": "e2a2fc4e0274c7c4f8e40a37516f67e9deee1563",
+      "tests/wait-exact-ci.test.js": "f09bf214e1fb4769e7b709d80c747492297d17c8",
+      "tests/qa-module.test.js": "8380d387e68836a37b53cb705794395e21ba95a5",
+      "tests/stem-adm-mechanisms.test.js": "247addfe3198666950efcad13334398cf7c700b5",
+      "scripts/build-current.mjs": "f313d5ba8ffdf9c632686971540f2969861bde1d"
+    },
+    "reference": {
+      "checkout": "15a3db57ee4a4d2516146d8f141751355d4fdd59",
+      "run": 52177749980,
+      "job": 161347753702,
+      "attempt": 1,
+      "artifact": 18002564547,
+      "sha256": "59f1f4388ad12814677eb69facb7d3ae7e245d2a31f408ea857995b7b65144ce",
+      "pages": 52178659629,
+      "build": 161350608418,
+      "deploy": 161351412834,
+      "deploy_result": "skipped"
+    },
+    "m0_contract": "6c2ac6f0efbc84da0243483a3134fb36cb7cef8194a49b31cec9a36518e00b62",
+    "planner": "7.11 EXCLUDED_FROM_ACADEMIC_REUSE",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "delta_ids": 0,
+    "residual": "Sin publicación de este SHA. No transferir evidencias entre etapas distintas.",
+    "next_action": "Verificar build, deploy, smoke y marcador servido en la próxima publicación autorizada."
   }
 }
