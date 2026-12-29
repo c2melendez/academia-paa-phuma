@@ -32,7 +32,7 @@ export function solveLC(text,options){
   ['asistencia previa','trayectorias iniciales'],
   ['credenciales únicas','comparten fuente'],
 ].filter(([signal])=>text.includes(signal));
- if(evidence.length){assert.equal(evidence.length,1);return one(x=>x.includes(evidence[0][1]));}
+ if(!text.startsWith('En «')&&evidence.length){assert.equal(evidence.length,1);return one(x=>x.includes(evidence[0][1]));}
  const table=[...text.matchAll(/([^.,]+) = (\d+)/g)].map(m=>[m[1].trim(),Number(m[2])]);
  if(table.length){
   assert.equal(table.length,4);
@@ -43,15 +43,22 @@ export function solveLC(text,options){
   if(text.includes('por persona'))return matches(/personas de cada/);
   if(text.includes('personas distintas'))return matches(/ambos periodos.*únicas/);
  }
- const [a,b,c,d]=text.match(/\d+/g).map(Number);
- if(text.includes('listas de asistencia'))return one(x=>x.startsWith('Hubo ')&&Number(x.split(' ')[1])+a===b);
- if(text.includes('Inscríbete'))return matches(/inscripciones/);
- if(text.includes('reingresos')&&a>b)return matches(/más entradas que visitantes/);
- if(text.includes('solo se entrevistó'))return matches(/entrevistados/);
- if(text.includes('efecto del horario'))return matches(/Distinto horario.*igual transporte/);
- if(text.includes('excelentes'))return matches(/calidad/);
- if(text.includes('mismo boletín'))return matches(/diario de acceso/);
- if(text.includes('términos relativos')&&a*d===b*c)return matches(/igual proporción/);
- if(text.includes('máximo diez'))return one(x=>x.startsWith(a+10>=b?'Se cumple ':'Se incumple ')&&x.includes(' '+(b-a)+' bajas'));
+ if(text.includes('sin emitir un juicio'))return one(x=>x.startsWith('El total de ')&&text.includes(x.slice(12)));
+ if(text.includes('¿Qué pretende el cierre?'))return matches(text.includes('¡Reserva')?/reserve una plaza/:/apoyo para otra/);
+ if(text.includes('¿Qué permite comprobarlo?')){
+  const [a,b,c]=text.match(/\d+/g).map(Number);assert.equal(b-a,c);return matches(/dos totales/);
+ }
+ if(text.includes('Respondieron únicamente'))return one(x=>x.includes('respondieron')&&x.includes(text.match(/\d+/)[0]+' personas'));
+ if(text.includes('aislaría ese factor'))return matches(text.includes('solo al horario')?/igual presupuesto/:/igual horario/);
+ if(text.includes('criterio de valor'))return one(x=>x.includes(text.match(/añade («[^»]+»)/)[1]));
+ if(text.includes('sin depender de ese comunicado'))return matches(/fecha.*externo/);
+ if(text.includes('en términos relativos')){
+  const [a,b,c,d]=text.match(/\d+/g).map(Number);
+  return matches(a*d===c*b?/iguales/:a*d>c*b?/sur fue mayor/:/norte fue mayor/);
+ }
+ if(text.includes('al menos')&&text.includes('juicio editorial')){
+  const [a,b]=text.match(/\d+/g).map(Number);
+  return one(x=>x.startsWith((a<b?'Faltaron ':'Sobraron ')+Math.abs(b-a)+' ')&&x.endsWith(' '+b));
+ }
  throw Error('Estímulo no reconocido '+text);
 }

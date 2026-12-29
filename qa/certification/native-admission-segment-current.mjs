@@ -122,7 +122,18 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // Require both the exact delta and its byte-identical historical parent.
  // VC adds a scoped probe for the 168 new items. Only reconstruct the
  // exact prior driver for the historical PR-07 observation, never for VC.
- const inAudit=read(r3Audit);
+ // LC adds 177 IDs to both surfaces. Only the exact historical driver
+ // may witness the prior cohort. The LC gate consumes the unmodified file.
+ const lcAudit=read(r3Audit);
+ const inAudit=gitBlob(lcAudit)==='a0d29bf8844ca89e0b8e9af31f0ace07e3254560'
+  ? Buffer.from(lcAudit.toString()
+    .replace("'Inferencias', 'Lectura crítica')","'Inferencias')")
+    .replace("'Inferencias','Lectura crítica'].includes","'Inferencias'].includes")
+    .replace("const {LC_STUDY}=await import('../data/criticalStudyPublished.js');",'')
+    .replace('...IN_STUDY,...LC_STUDY]','...IN_STUDY]')
+    .replace(/    assert quotas\['Lectura crítica'\][\s\S]*?cohort = 450 \+ 150 \+ 150 \+ 150 \+ sum/,'    cohort = 450 + 150 + 150 + sum'))
+  : lcAudit;
+ if(inAudit!==lcAudit)assert.equal(gitBlob(inAudit),'3f929d1e53cc0afd2584c372e71ca0eda9e87ee2');
  const vcAudit=gitBlob(inAudit)==='3f929d1e53cc0afd2584c372e71ca0eda9e87ee2'
   ? Buffer.from(inAudit.toString()
     .replace("'Vocabulario en contexto', 'Inferencias')","'Vocabulario en contexto')")

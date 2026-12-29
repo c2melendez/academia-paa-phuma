@@ -25,3 +25,13 @@ test('Lectura crítica · 177 claves, sin transferir aprobación a la reserva',(
  assert.throws(()=>preflightLC(rows.map((q,i)=>i?q:{...q,correct:(q.correct+1)%4})));
  assert.throws(()=>preflightLC([...rows.slice(1),rows[1]]));
 });
+test('LC · la proyección conserva opciones distintas y rechaza una serie intercambiada',()=>{
+ const all=preflightLC(), study=all.filter(x=>x.bankRole==='estudio');
+ assert.equal(new Set(study.map(q=>JSON.stringify([...q.options].sort()))).size,150);
+ const q=study.find(r=>r.prompt.includes('en términos relativos'));
+ const flipped=q.prompt.replace(/y en el sur, de (\d+) a (\d+)/,(_,a,b)=>'y en el sur, de '+a+' a '+(+b+25));
+ const weaker=q.prompt.replace(/y en el sur, de (\d+) a (\d+)/,(_,a,b)=>'y en el sur, de '+a+' a '+(+b-10));
+ assert.notEqual(solveLC(flipped,q.options),solveLC(weaker,q.options));
+ const one=study.find(r=>r.prompt.includes('juicio editorial'));
+ assert.throws(()=>solveLC(one.prompt.replace(/al menos \d+/,'al menos 500'),one.options));
+});
