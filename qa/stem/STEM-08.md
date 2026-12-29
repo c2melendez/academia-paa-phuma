@@ -103,3 +103,7 @@ ADM · STEM y ADM v2.2 · Academia_Play 824397ee · c2melendez/academia-paa-phum
 **H-08-04 · R-08-04/05.** Contrastar el ZIP sucesor, los controles y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID. Cero ventanas globales comparables, MEASURE_AND_CONTINUE. No convertir tiempos ausentes en cero ni atribuir ahorro, PASS, REUSE o publicación. Proyección automática pendiente.
 
 [Antecedente de recibos, huellas y diagnóstico del PR recuperado](https://github.com/c2melendez/academia-paa-phuma/blob/2a880e8aaf3b9955d6be66fd2b999fbb2f76a065/qa/stem/STEM-08.md). Conservar como corte histórico.
+
+**Hallazgo · STEM-08 · seguimiento M1**
+
+29 dic 2026 · ADM AA · main 327eee1f32e447a42b917208bb25a455069bb02b · adm/ge-m1-327eee1f · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Genética. Recuperados 150 de Estudio y seis de #43. Doce vacantes cubiertas. Opciones de rango fijo corregidas en siete familias. 336 negativos y selector 50/50/50 con agotamiento. tests/adm-ge-bank.test.js. Examen bloqueado. SAC sin ventana GE comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ge_m1](../certification/stem-adm-matrix-2026-12-16.json).

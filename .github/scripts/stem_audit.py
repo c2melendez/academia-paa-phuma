@@ -1867,6 +1867,29 @@ def stem15_bound(root):
         return False
 
 
+def observe_ge_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ge_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'c92e83189dd83d59d02b7f379ac9ef3589a1ce0c3529cab9ad79949751f35703':
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def ge_successor(root, pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('026f6f25631f3c7f81c1cad8adb0e9113a3d8d7e', '64d1bd9d341bd36538593262f6bc25202a2bc4ee'), 'scripts/audit-teacher-pages.py': ('a0d29bf8844ca89e0b8e9af31f0ace07e3254560', '89fb7122337bc3ca2042d25f85123e3252129a50'), 'scripts/publish-proportions-exam.mjs': ('f30d83b481288d55e123cfc1d8f26e82ade5e536', '7304751bea872229a50aa8c9637b8e6b503afe99'), 'src/revision-docente.js': ('fd091a005f9f02312912b54ef283ce1033d7edcd', '19f950399435de750d239c9f18b6400817a2b5dd')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('16e219e69cdc096bb90a7845b8e884e8d5de932a522c4841355e25b56398f90a', '4b6fd382f48900cca17dc7e539a1746d8714a8566d8ded24209ac79bb4be16d1'), 'scripts/audit-teacher-pages.py': ('ce60e2e8ab07244e72e0f3f259081852b9a9e37574d105adf123344f1627b733', 'ae3a3b512c7b4e49b1d3d56e7e59c43a913275f78d6fb5639013744040bab4c4'), 'scripts/publish-proportions-exam.mjs': ('5efe14ca398f037258eea1acc56221466fa7ab9215e7601f206849bbd7596cb4', '5595fb075c4b8828c1f7a739a8508d635450eb206720a5516e87264f6ba09a74'), 'src/revision-docente.js': ('68d08dc8c5324992a40810e2ff33fd3dd4141dccf0ea903347ef2c3c4cbdff53', 'cc7c36dc915d1a97413767b43771575feff7a76008463b824c15beeefe6038a1')}
+    if observe_ge_m1(root) != "MATCHED":
+        return pins
+    result = dict(pins)
+    for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    return result
+
+
 def observe_lc_m1(root):
     """Local evidence only. No inference of product acceptance."""
     try:
@@ -1876,7 +1899,7 @@ def observe_lc_m1(root):
         pins = dict(ref["sources"])
         if pins.get("scripts/publish-lc-pages.mjs") == "054f7d357428a7b942805e3f6437a778b11c257da03d6636e2aeb6f0a7e72cbc" and hashlib.sha256(stem09_bytes(root, "scripts/publish-lc-pages.mjs")).hexdigest() == "af2c23df995ab47cc9227600ba94c2acd96ebe918c8ee3473d3fd3312c4098bd":
             pins["scripts/publish-lc-pages.mjs"] = "af2c23df995ab47cc9227600ba94c2acd96ebe918c8ee3473d3fd3312c4098bd"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ge_successor(root, pins).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1893,7 +1916,7 @@ def lc_compatible(root, pins, blobs=False):
     for name, (old, new) in changes.items():
         if pins.get(name) == old:
             current[name] = new
-    return current
+    return ge_successor(root, current, blobs)
 
 
 def observe_inference_m1(root):
@@ -2317,6 +2340,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Genética M1 · " + observe_ge_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica E1 · " + observe_lc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Inferencias 177 · " + observe_inference_m1(Path(".")) + " · sin dictamen.")
