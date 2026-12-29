@@ -4393,10 +4393,10 @@
       "empirical": "NOT_RUN",
       "full_exam_enabled": false,
       "history": {
+        "09": "Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto.",
         "11": "H11-10 · Se preservan los 450 Juegos de R243/R244. Los 177 expedientes PAA se vinculan individualmente a contenido, rúbrica, nivel y rol. Conservar la partición sin sumar objetivos compartidos.",
         "14": "H14-03 · PHUMA 2026 pp. 6 y 68. Tres objetivos, tres lecciones y transferencia en ambas direcciones. Se verificaron 50 + 9 por nivel, oráculo B y A–H por ID. Reabrir ante cambios del plan, del selector o del contenido.",
-        "15": "H15-03 · RECOVER_EVIDENCE en Play. INVESTIGATE de PAA atañe a MAT-ARIT-01. Sin ventana SAC comparable para IP. MEASURE_AND_CONTINUE. Tiempo activo, tasa y coste desconocidos. El lector anterior no conciliaba E1 en checkout parcial. Verificar lectura positiva, ausencia y mutación de huella en CI.",
-        "09": "Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto."
+        "15": "H15-03 · RECOVER_EVIDENCE en Play. INVESTIGATE de PAA atañe a MAT-ARIT-01. Sin ventana SAC comparable para IP. MEASURE_AND_CONTINUE. Tiempo activo, tasa y coste desconocidos. El lector anterior no conciliaba E1 en checkout parcial. Verificar lectura positiva, ausencia y mutación de huella en CI."
       },
       "coordinator_flow": {
         "artifact": 18093676280,
@@ -4412,12 +4412,12 @@
             "failure": 1
           },
           "job_runner_seconds_by_outcome": {
-            "success": 3234,
-            "failure": 64
+            "success": 3234.0,
+            "failure": 64.0
           },
-          "runner_seconds": 3298,
-          "failed_job_seconds": 64,
-          "non_success_run_runner_seconds": 659,
+          "runner_seconds": 3298.0,
+          "failed_job_seconds": 64.0,
+          "non_success_run_runner_seconds": 659.0,
           "active_academic_hours": null
         },
         "equivalent_ip_window": false
@@ -4824,8 +4824,8 @@
       "art": 18117968129
     },
     "browser": {
-      "390": "d13720c5dc7844570af821e89ca965fa0f0575d0f042f327ddf49d691dc99f5e",
-      "1365": "d13720c5dc7844570af821e89ca965fa0f0575d0f042f327ddf49d691dc99f5e"
+      "1365": "d13720c5dc7844570af821e89ca965fa0f0575d0f042f327ddf49d691dc99f5e",
+      "390": "d13720c5dc7844570af821e89ca965fa0f0575d0f042f327ddf49d691dc99f5e"
     },
     "initial": {
       "window": {
@@ -4862,9 +4862,9 @@
             "added": 0,
             "revoked": 0,
             "net": 0,
-            "coverage": 0,
+            "coverage": 0.0,
             "wall_hours": 0.013025448055555555,
-            "rate_wall": 0,
+            "rate_wall": 0.0,
             "rate_active": null,
             "baseline": null,
             "rate_basis": "rate_wall",
@@ -4939,9 +4939,9 @@
           "added": 0,
           "revoked": 0,
           "net": 0,
-          "coverage": 0,
+          "coverage": 0.0,
           "wall_hours": 0.213872395,
-          "rate_wall": 0,
+          "rate_wall": 0.0,
           "rate_active": null,
           "baseline": null,
           "rate_basis": "rate_wall",
