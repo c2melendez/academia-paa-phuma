@@ -4798,7 +4798,7 @@
     "records": 177,
     "cohort": "cda92b040cd266605db25b5ddf96fd1463a00427ba8af1eb938a3aacb37067c9",
     "sources": {
-      "qa/certification/lc-bank.mjs": "af5559c0440f2f6cd80f39607317e43ab1c3046af7763dcdf1aa3f32dfe35c88",
+      "qa/certification/lc-bank.mjs": "ff9902d23cc94bb88586952e3299eb7455d02f45b207c48d938f5e541281964c",
       "qa/certification/lc-oracle.mjs": "10f0a8c60447f42864d22ec8753f65470d1a7142f1871f543be031954785ffe9",
       "qa/certification/lc-reserva.txt": "003eedc72c5a07f42b6fd283d27e5d62504528f9d22f2e2a2bceb87fef197ff9",
       "qa/certification/lc-preview.mjs": "65a4dd73641b56fce65bc43d0d91a99425d76938608efefce9875db151099a19",
@@ -5012,7 +5012,12 @@
       "full_exam_enabled": false,
       "continuity": "scripts/phuma-pair-baseline.mjs",
       "cost": null,
-      "active_hours": null
+      "active_hours": null,
+      "table_revision": {
+        "previous": "af5559c0440f2f6cd80f39607317e43ab1c3046af7763dcdf1aa3f32dfe35c88",
+        "cohort": "ef8add048cc8c7d59173300115247c5cffe13c59cf66db86ce0676a0c0dec056",
+        "observation": "H11-10 · 29 dic · 27 tablas. Eliminado doble verbo presenta/informa en la consigna. Revalidación D, B y proyección. REVIEW."
+      }
     }
   },
   "stem_revalidation_lc_m1_bb7d47a8": {
