@@ -1871,7 +1871,7 @@ def observe_lc_m1(root):
     """Local evidence only. No inference of product acceptance."""
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lc_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "513e0139f467079cd887d06b3e9df7e9b4e7c7df6fcc740355507552b917ea76":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "122627d58bfb21bdcb4700897c5492fe7ec3f590283c6f39a7e4f9f4fd1c5717":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
@@ -1883,6 +1883,7 @@ def observe_lc_m1(root):
 def lc_compatible(root, pins, blobs=False):
     # Exact LC-only delta. Historical receipts and pins remain unchanged.
     changes = {'src/revision-docente.js': ('43abdb91fab533658bd8b524745c9e59be2a348d', 'fd091a005f9f02312912b54ef283ce1033d7edcd')} if blobs else {'src/revision-docente.js': ('188b33ab00d5c1356c9187399e080411e16754b4d7c12c0d8b8e88c3b709c1a1', '68d08dc8c5324992a40810e2ff33fd3dd4141dccf0ea903347ef2c3c4cbdff53')}
+    changes.update({'qa/certification/lc-bank.mjs': ('43735a44e44f8d58d723958c05d188f1a63d0314', 'f723c30adb45cbf7a79c7102da52e40ed5b794e4'), 'qa/certification/lc-oracle.mjs': ('5313a7830addb363aa957395441161fa78e4d202', 'f4640d78f04fe3c308a8b7261d053777072c98e4'), 'scripts/publish-proportions-exam.mjs': ('044d1d54c41e624217d29c5867bd32f43b456317', 'f30d83b481288d55e123cfc1d8f26e82ade5e536'), 'scripts/audit-teacher-pages.py': ('3f929d1e53cc0afd2584c372e71ca0eda9e87ee2', 'a0d29bf8844ca89e0b8e9af31f0ace07e3254560'), 'qa/certification/native-admission-segment-current.mjs': ('26778e63c4df103444d057485b696d550e1a2d12', '026f6f25631f3c7f81c1cad8adb0e9113a3d8d7e'), 'tests/adm-lc-bank.test.js': ('08779fe262ff28c5c68d5188f658c079fad4cc77', '6612461546690c9ae0638e310422ca2b77c53c3d')} if blobs else {'qa/certification/lc-bank.mjs': ('d4d59a88c9db93097aca428ff96b1ad45bbd75a3d031fcac877bcde77f7b9252', 'ff9902d23cc94bb88586952e3299eb7455d02f45b207c48d938f5e541281964c'), 'qa/certification/lc-oracle.mjs': ('6b8c58ab078026dea1ca32e03c6e8a051e2bf3ad386e201d0df743cf7291b734', '10f0a8c60447f42864d22ec8753f65470d1a7142f1871f543be031954785ffe9'), 'scripts/publish-proportions-exam.mjs': ('27af43936e1356c3617bdeb64e5b51220e82616284cfe373f5fd6713b417949f', '5efe14ca398f037258eea1acc56221466fa7ab9215e7601f206849bbd7596cb4'), 'scripts/audit-teacher-pages.py': ('6e171fa9ca3b81702e8cca4e064f0bb009eb5bbfbbe10dce26bffbedd48287b4', 'ce60e2e8ab07244e72e0f3f259081852b9a9e37574d105adf123344f1627b733'), 'qa/certification/native-admission-segment-current.mjs': ('84df2a749ff64e07e4db9092931ba5c13aa850180082c4bea1d61e000214aa67', '16e219e69cdc096bb90a7845b8e884e8d5de932a522c4841355e25b56398f90a'), 'tests/adm-lc-bank.test.js': ('d059a7a846b8dd526bed056eea2d8998d99550492849368342cee284905e866c', '6b1cc74b4f906fd1d84758f820d52c8455470e136384397233bae2d51129da9f')})
     if observe_lc_m1(root) != "MATCHED":
         return pins
     current = dict(pins)

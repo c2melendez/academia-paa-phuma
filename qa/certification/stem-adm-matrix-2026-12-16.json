@@ -4798,18 +4798,22 @@
     "records": 177,
     "cohort": "cda92b040cd266605db25b5ddf96fd1463a00427ba8af1eb938a3aacb37067c9",
     "sources": {
-      "qa/certification/lc-bank.mjs": "d4d59a88c9db93097aca428ff96b1ad45bbd75a3d031fcac877bcde77f7b9252",
-      "qa/certification/lc-oracle.mjs": "6b8c58ab078026dea1ca32e03c6e8a051e2bf3ad386e201d0df743cf7291b734",
+      "qa/certification/lc-bank.mjs": "ff9902d23cc94bb88586952e3299eb7455d02f45b207c48d938f5e541281964c",
+      "qa/certification/lc-oracle.mjs": "10f0a8c60447f42864d22ec8753f65470d1a7142f1871f543be031954785ffe9",
       "qa/certification/lc-reserva.txt": "003eedc72c5a07f42b6fd283d27e5d62504528f9d22f2e2a2bceb87fef197ff9",
       "qa/certification/lc-preview.mjs": "65a4dd73641b56fce65bc43d0d91a99425d76938608efefce9875db151099a19",
       "scripts/audit-lc-preview.py": "4e59bc12ff3eefc11aa065cd95289509d8f7279ab1376e2a2c0bd2f73957c28a",
-      "tests/adm-lc-bank.test.js": "d059a7a846b8dd526bed056eea2d8998d99550492849368342cee284905e866c",
+      "tests/adm-lc-bank.test.js": "6b1cc74b4f906fd1d84758f820d52c8455470e136384397233bae2d51129da9f",
       "src/revision-docente.js": "68d08dc8c5324992a40810e2ff33fd3dd4141dccf0ea903347ef2c3c4cbdff53",
       "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
       "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
       "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "e6b1e22a5329cd21c1c2bdf74db6ed9bbbb68ab7682fb51b0ed6f874d7db3d3e",
       "src/certification/exclusiveSubtopic.js": "77cb1a0a411fe9ea9f77be02ee3b56cb82444a016c826ec58855323f69357689",
-      "data/visualBank.js": "49ccc250cb13362fd1e3f5942d50ed7b454f894f6f1cbe180f7fd201d5a0a9e9"
+      "data/visualBank.js": "49ccc250cb13362fd1e3f5942d50ed7b454f894f6f1cbe180f7fd201d5a0a9e9",
+      "scripts/publish-lc-pages.mjs": "054f7d357428a7b942805e3f6437a778b11c257da03d6636e2aeb6f0a7e72cbc",
+      "scripts/publish-proportions-exam.mjs": "5efe14ca398f037258eea1acc56221466fa7ab9215e7601f206849bbd7596cb4",
+      "scripts/audit-teacher-pages.py": "ce60e2e8ab07244e72e0f3f259081852b9a9e37574d105adf123344f1627b733",
+      "qa/certification/native-admission-segment-current.mjs": "16e219e69cdc096bb90a7845b8e884e8d5de932a522c4841355e25b56398f90a"
     },
     "command": "node --test tests/adm-lc-bank.test.js && python scripts/audit-lc-preview.py <Pages-18117968129> <Chromium>",
     "local_evidence": "61 originales examinados como inventario. 27 tablas de origen reformuladas en Estudio, 123 casos adicionales y 27 reservas propias. 354 pruebas de clave ausente o duplicada. 708 elecciones y 27 respuestas con devolución diferida por ancho. Revisar recurrencias de plantilla, F y G antes de integrar el selector.",
@@ -4981,7 +4985,40 @@
     "status": "CANDIDATE",
     "c09": "OPEN",
     "new_pass": 0,
-    "next_action": "28 dic 2026 · ADM AA · main bb7d47a81d95c1de9d2c01c24f6f7b9fa60cece3 · ADM/STEM 2.2 · 7.11 REVIEW. H11-10 / H14-03 / H15-03. 61 originales examinados como inventario. 27 tablas de origen reformuladas en Estudio, 123 casos adicionales y 27 reservas propias. 354 pruebas de clave ausente o duplicada. 708 elecciones y 27 respuestas con devolución diferida por ancho. Revisar recurrencias de plantilla, F y G antes de integrar el selector. Prueba local en Chromium a 1365 y 390 px. node --test tests/adm-lc-bank.test.js && python scripts/audit-lc-preview.py <Pages-18117968129> <Chromium>. C09 abierto. Sin PASS, REUSE ni aprobación docente. Falta E1 integrado y proyección de stem_sync. [Recibo lc_m1](../certification/stem-adm-matrix-2026-12-16.json)."
+    "next_action": "28 dic 2026 · ADM AA · main bb7d47a81d95c1de9d2c01c24f6f7b9fa60cece3 · ADM/STEM 2.2 · 7.11 REVIEW. H11-10 / H14-03 / H15-03. 61 originales examinados como inventario. 27 tablas de origen reformuladas en Estudio, 123 casos adicionales y 27 reservas propias. 354 pruebas de clave ausente o duplicada. 708 elecciones y 27 respuestas con devolución diferida por ancho. Revisar recurrencias de plantilla, F y G antes de integrar el selector. Prueba local en Chromium a 1365 y 390 px. node --test tests/adm-lc-bank.test.js && python scripts/audit-lc-preview.py <Pages-18117968129> <Chromium>. C09 abierto. Sin PASS, REUSE ni aprobación docente. Falta E1 integrado y proyección de stem_sync. [Recibo lc_m1](../certification/stem-adm-matrix-2026-12-16.json).",
+    "projection": {
+      "date": "2026-12-29",
+      "previous_cohort": "cda92b040cd266605db25b5ddf96fd1463a00427ba8af1eb938a3aacb37067c9",
+      "previous_sources": {
+        "qa/certification/lc-bank.mjs": "d4d59a88c9db93097aca428ff96b1ad45bbd75a3d031fcac877bcde77f7b9252",
+        "qa/certification/lc-oracle.mjs": "6b8c58ab078026dea1ca32e03c6e8a051e2bf3ad386e201d0df743cf7291b734",
+        "qa/certification/lc-reserva.txt": "003eedc72c5a07f42b6fd283d27e5d62504528f9d22f2e2a2bceb87fef197ff9",
+        "qa/certification/lc-preview.mjs": "65a4dd73641b56fce65bc43d0d91a99425d76938608efefce9875db151099a19",
+        "scripts/audit-lc-preview.py": "4e59bc12ff3eefc11aa065cd95289509d8f7279ab1376e2a2c0bd2f73957c28a",
+        "tests/adm-lc-bank.test.js": "d059a7a846b8dd526bed056eea2d8998d99550492849368342cee284905e866c",
+        "src/revision-docente.js": "68d08dc8c5324992a40810e2ff33fd3dd4141dccf0ea903347ef2c3c4cbdff53",
+        "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+        "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+        "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "e6b1e22a5329cd21c1c2bdf74db6ed9bbbb68ab7682fb51b0ed6f874d7db3d3e",
+        "src/certification/exclusiveSubtopic.js": "77cb1a0a411fe9ea9f77be02ee3b56cb82444a016c826ec58855323f69357689",
+        "data/visualBank.js": "49ccc250cb13362fd1e3f5942d50ed7b454f894f6f1cbe180f7fd201d5a0a9e9"
+      },
+      "prior_digest": "513e0139f467079cd887d06b3e9df7e9b4e7c7df6fcc740355507552b917ea76",
+      "cohort": "6849e8d76ec7da1c64af6ac2063ea89d32646bdc221dacfeee415812c675635a",
+      "observation": "29 dic 2026 · ADM AA · main 4b80b51049efc6b57b0d364de1722a3d6b181a95 · adm/lc-pages-4b80b510 · ADM y STEM v2.2. H11-10/H14-03/H15-03. 7.11 REVIEW. Los 150 de Estudio repetían conjuntos de opciones. Por nivel 24/4/8 → 50/50/50 distintos. Se conservaron ID, 27 tablas, 27 reservas y cuotas. Casos contextualizados, umbrales y tasas con variaciones de conclusión. 354 negativos de oráculo y mutaciones de cifras. Reproducción local sobre 18117968129, 50 selecciones por nivel y agotamiento. Cursor 18118259729 validado con 64 dependencias y negativo. SAC de Célula no transferible. MEASURE_AND_CONTINUE. Validar CI y Pages, cotejar por ID antes de E1. Examen global deshabilitado.",
+      "new_pass": 0,
+      "simulacro": 27,
+      "study": 150,
+      "full_exam_enabled": false,
+      "continuity": "scripts/phuma-pair-baseline.mjs",
+      "cost": null,
+      "active_hours": null,
+      "table_revision": {
+        "previous": "af5559c0440f2f6cd80f39607317e43ab1c3046af7763dcdf1aa3f32dfe35c88",
+        "cohort": "ef8add048cc8c7d59173300115247c5cffe13c59cf66db86ce0676a0c0dec056",
+        "observation": "H11-10 · 29 dic · 27 tablas. Eliminado doble verbo presenta/informa en la consigna. Revalidación D, B y proyección. REVIEW."
+      }
+    }
   },
   "stem_revalidation_lc_m1_bb7d47a8": {
     "mechanisms": {
