@@ -4600,6 +4600,47 @@
       "rate": null,
       "queue": "168 pending E1 → 150 + 18 individual decisions. Integration and publication of the admission metadata pending. No change to the legacy 1042 index.",
       "limits": "E1 only. E2/E3 pending. No mechanism promotion or global exam."
+    },
+    "inference_m1": {
+      "note": "H11-10 / H14-03 / H15-03 · 28 dic 2026 · AA · 64eae493 → adm/run-20261228-inferencias-177. ADM + STEM v2.2. 7.11 RUN. SAC MAT-ARIT-01 INVESTIGATE fuera de cohorte. MEASURE_AND_CONTINUE sin ventana equivalente, tasa y coste desconocidos. 21 ID recuperados + 156 vacantes. node --test tests/adm-in-bank.test.js y publishInference sobre Pages 52435136819: 150 + 27, sin duplicados, se rechaza clave alterada y opción ausente. Recuperar CI y H por ID, cotejar marcador, adjudicar y contrastar con AP #517. C09 abierto.",
+      "repository": "c2melendez/academia-paa-phuma",
+      "observed_sha": "64eae4938d70a781d38709ac96ffd6c5967582f8",
+      "branch": "adm/run-20261228-inferencias-177",
+      "play": "10702a571f71942ce1b057e964be62b0339854c6",
+      "coordinator": "52398595690 · 75 · heads anteriores",
+      "cohort": "2f72fd1482524d2af36a8a861b355971a74677c7c381e0a9892768cdee78dccd",
+      "sources": {
+        "qa/certification/in-bank.mjs": "0aedfd11561b516c72a7f6012155d0b9e92fd4ec7ddfeda0d8cef009b3653051",
+        "qa/certification/in-contexts.txt": "703fcc7f1e28ed3cb9aae9f1dce3fe66ecded76c8346b717295639e8047f2529",
+        "qa/certification/in-cases.txt": "98ac8bf7127412d6a5d83aa953aac7a0d8d6b2f55bc3eb456408e6fab146d00c",
+        "qa/certification/in-oracle.mjs": "2e281f208b886579d2c231734afbbdd5ba3eba630f7b913d88c79dc48f0ccd9c",
+        "scripts/publish-in-pages.mjs": "a5413549e1b8592c4705237d4ff539a520c02bbeacbe868abe490c37f98b49da",
+        "tests/adm-in-bank.test.js": "b1c8105fcc3d4c3d3a9e5c5c322a185501f261cc1c035888a521652794ae3937",
+        "scripts/publish-proportions-exam.mjs": "27af43936e1356c3617bdeb64e5b51220e82616284cfe373f5fd6713b417949f",
+        "scripts/audit-teacher-pages.py": "6e171fa9ca3b81702e8cca4e064f0bb009eb5bbfbbe10dce26bffbedd48287b4",
+        "src/revision-docente.js": "188b33ab00d5c1356c9187399e080411e16754b4d7c12c0d8b8e88c3b709c1a1",
+        "qa/certification/native-admission-segment-current.mjs": "84df2a749ff64e07e4db9092931ba5c13aa850180082c4bea1d61e000214aa67"
+      },
+      "overlay": {
+        "scripts/publish-proportions-exam.mjs": [
+          "0508960930835a15e329df3db36f4ff220bccd92",
+          "044d1d54c41e624217d29c5867bd32f43b456317"
+        ],
+        "scripts/audit-teacher-pages.py": [
+          "06d2a21d8524c1747cce3a76ee4d77a1e5d47030",
+          "3f929d1e53cc0afd2584c372e71ca0eda9e87ee2"
+        ],
+        "src/revision-docente.js": [
+          "ec1b0589380f8ac6ddb50fb509be44b056ab0ddd",
+          "43abdb91fab533658bd8b524745c9e59be2a348d"
+        ],
+        "qa/certification/native-admission-segment-current.mjs": [
+          "32afc1c49e37333ace7427dc37403cd3eb0a139e",
+          "26778e63c4df103444d057485b696d550e1a2d12"
+        ]
+      },
+      "new_pass": 0,
+      "continuity": "IN_PAGES_H → adjudicación E1"
     }
   },
   "stem_revalidation_vc_m1_c9838134": {

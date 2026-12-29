@@ -1,0 +1,156 @@
+la encuadernación|doblar las hojas|prensar el lomo|coser los cuadernillos|pegar la cubierta
+la cosecha de cacao|abrir las mazorcas|secar las semillas|fermentar el grano|empacar los sacos
+la emisora escolar|elegir el tema|editar el audio|grabar las entrevistas|emitir el programa
+el mural del patio|dibujar el boceto|pintar el fondo|lijar la pared|aplicar la protección
+el taller de barro|amasar la arcilla|hornear la pieza|formar el cuenco|dejarlo enfriar
+el torneo de ajedrez|inscribir equipos|anotar resultados|sortear parejas|entregar los premios
+la feria del libro|recibir las cajas|abrir al público|ordenar los títulos|recoger las mesas
+el huerto escolar|trazar los surcos|regar la tierra|distribuir semillas|medir los brotes
+el vivero forestal|seleccionar semillas|trasladar las plantas|llenar las bolsas|plantar en el bosque
+la exposición de fotos|elegir imágenes|colgar los marcos|imprimir las fotos|recibir las visitas
+la obra de teatro|repartir papeles|presentar el estreno|ensayar las escenas|recoger el vestuario
+el festival de cometas|cortar las varillas|sujetar la cola|tensar el papel|probar el vuelo
+la restauración del archivo|localizar daños|guardar las carpetas|reparar las hojas|abrir la consulta
+la panadería|el horno|el temporizador|la bandeja|la balanza
+la carpintería|la sierra|la prensa|el banco|el torno
+la imprenta|la guillotina|la prensa|el rodillo|el secador
+el campamento|el toldo|la linterna|la mochila|el mapa
+el grupo musical|el tambor|la guitarra|la flauta|el violín
+el aula de informática|el ratón|la pantalla|el teclado|la cámara
+la cocina comunal|la olla|el cucharón|el colador|la jarra
+el puesto de frutas|la caja|el canasto|la báscula|el rótulo
+el estadio|el silbato|la red|el marcador|el balón
+la sala de proyección|el cable|el altavoz|la cortina|el control
+el refugio de animales|la correa|el bebedero|la manta|el cepillo
+el puesto de costura|la aguja|el hilo|la cinta|el dedal
+el observatorio|el trípode|la brújula|el telescopio|la libreta
+las canoas|Norte|Laguna|Brisa|Espuma
+las comparsas|Sol|Luna|Estrella|Nube
+los autobuses|Centro|Puerto|Jardín|Colina
+las editoriales|Tinta|Papel|Trazo|Letra
+los corredores|Luis|Saúl|Iván|Joel
+las nadadoras|Inés|Alba|Rosa|Cora
+los equipos de debate|Rojo|Azul|Verde|Oro
+las agrupaciones corales|Eco|Voz|Canto|Ritmo
+los restaurantes|Pino|Roble|Cedro|Sauce
+las radios locales|Río|Valle|Monte|Mar
+las imprentas|Pliego|Tipo|Sello|Línea
+los mensajeros|Álex|José|Raúl|Noel
+las cooperativas|Miel|Grano|Flor|Campo
+la bodega de telas|lino|seda|lana|algodón
+el archivo sonoro|boleros|rondas|marchas|vals
+la tienda de semillas|maíz|arroz|sorgo|frijol
+la estación de reciclaje|papel|vidrio|metal|cartón
+la librería del centro|poesía|ensayo|novela|teatro
+la escuela de artes|pintura|música|danza|dibujo
+el almacén de especias|canela|clavo|anís|pimienta
+la finca de flores|rosas|lirios|dalias|tulipanes
+la tienda de deportes|tenis|remo|fútbol|natación
+la venta de lácteos|crema|queso|leche|yogur
+el museo de ciencias|rocas|fósiles|insectos|plantas
+la sala de juegos|dominó|damas|ajedrez|cartas
+el taller de idiomas|lectura|habla|escritura|escucha
+la gira escolar|subir al bus|entregar el permiso|confirmar la plaza|pagar el almuerzo
+el laboratorio de sonido|usar la cabina|recibir una clave|completar la inducción|traer audífonos
+el curso de fotografía|retirar la cámara|obtener un vale|registrar la matrícula|entregar una foto
+el concurso de poesía|leer en público|pasar la selección|enviar un texto|presentar un cartel
+la carrera comunitaria|cruzar la salida|recibir un número|validar la ficha|recoger una gorra
+el préstamo de bicicletas|retirar la bicicleta|activar la tarjeta|firmar el acuerdo|comprar un casco
+la reserva biológica|entrar al sendero|recoger el pase|ver el video|descargar el mapa
+la sala de ensayo|reservar un turno|crear un perfil|verificar la cuenta|llevar un instrumento
+la biblioteca digital|abrir la colección|validar el acceso|actualizar los datos|imprimir una ficha
+el encuentro de autores|ocupar la mesa|recibir el gafete|acreditar la invitación|comprar un libro
+la muestra de cine|proyectar el corto|obtener autorización|declarar la autoría|asistir al debate
+el curso de remo|salir al agua|aprobar la práctica|completar la teoría|reservar una lancha
+la cocina de prácticas|usar el equipo|obtener una credencial|cursar la orientación|preparar el menú
+la restauración del puente|medición|refuerzo|inspección|apertura
+el proyecto de cine|guion|rodaje|montaje|estreno
+la gaceta del instituto|entrevista|redacción|corrección|difusión
+el plan de reforestación|diagnóstico|siembra|riego|seguimiento
+la colección de tejidos|diseño|corte|costura|exhibición
+el certamen de cuentos|convocatoria|recepción|lectura|fallo
+la expedición científica|preparación|viaje|muestreo|retorno
+la encuesta vecinal|prueba piloto|aplicación|análisis|informe
+el festival de danza|audición|ensayo|función|clausura
+la campaña deportiva|inscripción|sorteo|eliminatoria|final
+el sistema de riego|trazado|instalación|prueba|entrega
+la cooperativa de café|cosecha|secado|tostado|venta
+el atlas municipal|exploración|dibujo|revisión|impresión
+el préstamo de tabletas|estudiantes|docentes|familias|visitantes
+el uso de los senderos|guías|ciclistas|peatones|corredores
+la feria artesanal|artesanos|músicos|comerciantes|clientes
+la jornada de limpieza|residentes|brigadistas|recolectores|supervisores
+la atención en la terminal|pasajeros|taxistas|conductores|inspectores
+el programa de radio|locutores|oyentes|técnicos|invitados
+el servicio del comedor|cocineros|proveedores|alumnos|ayudantes
+la actividad del puerto|pescadores|marineros|turistas|cargadores
+el mercado de granos|mayoristas|productores|minoristas|transportistas
+la editorial regional|autores|lectores|editores|traductores
+el vivero municipal|jardineros|vecinos|voluntarios|agrónomos
+el campeonato escolar|árbitros|jugadores|entrenadores|espectadores
+la red de museos|curadores|artistas|investigadores|escolares
+la matrícula nocturna|abrir otra sede|agregar rutas de bus|publicar becas|ampliar los cupos
+las visitas al acuario|reducir tarifas|renovar las vitrinas|ofrecer visitas guiadas|cambiar horarios
+las ventas de miel|rediseñar el frasco|asistir a ferias|abrir un quiosco|publicar anuncios
+el préstamo de novelas|cambiar estanterías|abrir los sábados|organizar lecturas|enviar sugerencias
+la asistencia al teatro|añadir funciones|repartir invitaciones|ofrecer descuentos|cambiar el elenco
+los pedidos a domicilio|estrenar una aplicación|cambiar las tarifas|sumar repartidores|aceptar tarjetas
+las consultas del catálogo|mejorar el buscador|digitalizar títulos|instalar pantallas|capacitar usuarios
+el uso del autobús|ampliar el recorrido|reducir la espera|renovar asientos|crear un abono
+las inscripciones al club|cambiar la cuota|estrenar la cancha|ofrecer talleres|visitar colegios
+la llegada de viajeros|abrir una carretera|instalar señales|promover excursiones|iluminar la plaza
+la participación en el foro|emitir anuncios|simplificar el acceso|invitar ponentes|agregar subtítulos
+las entregas puntuales|contratar personal|cambiar de bodega|renovar vehículos|ajustar turnos
+la venta de pan|renovar el escaparate|cambiar la receta|ofrecer muestras|ampliar el local
+el uso de bibliotecas|lectores frecuentes|usuarios ocasionales|socios nuevos|antiguos socios
+la movilidad urbana|peatones del centro|ciclistas del sur|viajeros del norte|taxistas del este
+las compras en línea|clientes con cuenta|visitantes sin cuenta|compradores por teléfono|usuarios de la aplicación
+la formación docente|profesores titulares|docentes suplentes|practicantes|tutores externos
+la pesca artesanal|tripulaciones locales|pescadores de temporada|dueños de lanchas|cooperativas vecinas
+la jornada de vacunación de mascotas|hogares con perros|hogares con gatos|refugios locales|criadores registrados
+el cultivo de hortalizas|huertos familiares|fincas comerciales|parcelas escolares|viveros privados
+los hábitos de estudio|alumnos presenciales|estudiantes a distancia|aspirantes inscritos|egresados recientes
+la calidad del alumbrado|barrios residenciales|colonias periféricas|zonas industriales|áreas comerciales
+el consumo de energía|talleres pequeños|grandes fábricas|hoteles rurales|tiendas de barrio
+la oferta de cine|salas independientes|centros culturales|clubes escolares|cadenas comerciales
+la señal de internet|aldeas costeras|comunidades del valle|pueblos fronterizos|fincas de montaña
+la práctica musical|bandas juveniles|coros escolares|orquestas municipales|solistas locales
+el registro de lluvia|estaciones nuevas|lecturas manuales|sensores digitales|pluviómetros antiguos
+el conteo de aves|observaciones costeras|registros fotográficos|avistamientos urbanos|reportes del bosque
+la asistencia al parque|entradas escolares|visitas familiares|pases anuales|entradas individuales
+el seguimiento de envíos|paquetes urgentes|sobres nacionales|cargas internacionales|devoluciones
+la medición de temperatura|mínimas nocturnas|lecturas del mediodía|máximas diarias|lecturas del amanecer
+el registro de tránsito|vehículos de carga|motocicletas|autobuses públicos|automóviles particulares
+el censo de viviendas|casas habitadas|edificios en obra|casas vacías|viviendas de temporada
+la estadística de empleo|contratos temporales|puestos permanentes|trabajos por hora|empleos de verano
+el inventario de libros|ediciones impresas|libros digitales|audiolibros|ejemplares en préstamo
+el balance de residuos|envases reciclables|restos orgánicos|material industrial|residuos de obra
+el registro de nacimientos de ganado|terneros|cabritos|potros|corderos
+la producción de frutas|cosechas de mango|cultivos de piña|cosechas de banano|cultivos de melón
+la matrícula universitaria|estudiantes de grado|alumnos de posgrado|visitantes de intercambio|asistentes libres
+la productividad del taller|un turno adicional|una máquina nueva|una pausa más larga|un cambio de supervisor
+la puntualidad del tren|una vía alternativa|un horario revisado|un nuevo motor|una parada adicional
+la precisión de los mapas|un nuevo satélite|una escala distinta|un algoritmo de ajuste|una revisión de campo
+el rendimiento del huerto|un abono distinto|una variedad resistente|una cubierta de sombra|un riego automático
+la duración de baterías|un sensor nuevo|una carcasa ligera|una pantalla distinta|un nuevo procesador
+la comprensión de textos|una guía de lectura|un debate semanal|una tutoría individual|un glosario ilustrado
+la rapidez del servicio|una caja adicional|un menú reducido|una fila única|una capacitación previa
+la retención de socios|una tarifa anual|un descuento familiar|una nueva sede|un programa de puntos
+la calidad del sonido|un micrófono nuevo|un panel acústico|una consola digital|una sala distinta
+la conservación de granos|un envase sellado|un secador solar|una bodega ventilada|una inspección semanal
+el ahorro de combustible|un motor eficiente|un ajuste de rutas|un límite de velocidad|una revisión técnica
+la legibilidad de avisos|una tipografía nueva|un color diferente|un fondo mate|una luz adicional
+la participación estudiantil|un buzón virtual|una reunión mensual|una elección directa|un foro abierto
+el acuerdo entre cronistas|el lugar|la fecha|la duración|el motivo
+la reconstrucción de un viaje|la salida|el itinerario|el destino|la llegada
+la historia de un edificio|el arquitecto|el estilo|el propietario|el presupuesto
+la edición de una obra|la autoría|la traducción|la portada|el tiraje
+la fundación del pueblo|el nombre|el año|la ubicación|el trazado
+el rescate de una pieza|el material|el origen|la antigüedad|el tamaño
+la reconstrucción del partido|el marcador|la alineación|el estadio|la asistencia
+la memoria de una asamblea|el orden del día|la votación|el quórum|la presidencia
+el relato de un concierto|el repertorio|el escenario|el horario|la dirección
+la crónica de una expedición|la distancia|la ruta|el clima|el equipaje
+la historia de un periódico|la imprenta|la frecuencia|el precio|el formato
+la identificación de una pintura|la técnica|el título|la firma|el modelo
+la restauración de una plaza|el diseño|el costo|el plazo|la financiación

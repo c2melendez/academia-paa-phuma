@@ -183,3 +183,7 @@ H-05-03 · R-05-05 · 64 rutas en la política conservadora. El grafo por criter
 ### Vocabulario en contexto · 28 dic 2026 · VC E1
 
 ADM y STEM v2.2 · 0a59a638 · PAA main f538700f → adm/vc-c09-f538700f. Comparar por ID las versiones de 450 Juegos y 168 reactivos, sin recertificar Juegos. 7.11 REVIEW_FULL_NATIVE_SCOPE. RECOVER_EVIDENCE y MEASURE_AND_CONTINUE. [Recibo E1](../certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json) · [Índice y dependencias](../certification/stem-adm-matrix-2026-12-16.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52421482518) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52430064967). Contenido contrastado con Pages. Verificar integración de metadatos y proyección por stem_sync.py. 18092853675 observó versiones anteriores. Sin transferencia de vigencia, E2, E3 ni activación del examen.
+
+### Inferencias · AA · 28 dic 2026
+
+H11-10 / H14-03 / H15-03 · 28 dic 2026 · AA · 64eae493 → adm/run-20261228-inferencias-177. ADM + STEM v2.2. 7.11 RUN. SAC MAT-ARIT-01 INVESTIGATE fuera de cohorte. MEASURE_AND_CONTINUE sin ventana equivalente, tasa y coste desconocidos. 21 ID recuperados + 156 vacantes. node --test tests/adm-in-bank.test.js y publishInference sobre Pages 52435136819: 150 + 27, sin duplicados, se rechaza clave alterada y opción ausente. Recuperar CI y H por ID, cotejar marcador, adjudicar y contrastar con AP #517. C09 abierto. [Recibo inference_m1](../certification/stem-adm-matrix-2026-12-16.json)

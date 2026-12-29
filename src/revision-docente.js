@@ -23,8 +23,8 @@ export function teacherQuotas(b){
     if(per_level!==6)throw Error('Cupo de Vocabulario inválido');
     quotas[subtopic]={estudio:50};
    }
-   if(subtopic==='Idea principal'){
-    if(per_level!==9)throw Error('Cupo de Idea principal inválido');
+   if(subtopic==='Idea principal'||subtopic==='Inferencias'){
+    if(per_level!==9)throw Error('Cupo de lectura inválido');
     quotas[subtopic]={estudio:50};
    }
    quotas[subtopic]={...quotas[subtopic],simulacro:per_level};
