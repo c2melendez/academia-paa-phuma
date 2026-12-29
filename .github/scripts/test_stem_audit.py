@@ -1354,6 +1354,20 @@ class CriticalReadingEvidence(unittest.TestCase):
                 self.assertEqual(audit.observe_lc_m1(root), "REVIEW")
 
 
+class ConnectorReceiptTest(unittest.TestCase):
+    def test_cn_dependency_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        for check in (subject.observe_cn_m1, subject.observe_ih_m1, subject.observe_ih_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        for path in ['qa/certification/cn-bank.mjs', 'scripts/publish-cn-pages.mjs', 'tests/adm-cn.test.js', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_cn_m1(root), "REVIEW")
+
+
 if __name__ == "__main__":
     unittest.main()
 

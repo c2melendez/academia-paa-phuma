@@ -19,6 +19,10 @@ export function teacherQuotas(b){
   for(const {subtopic,per_level} of b.releases){
    if(!subtopic||typeof subtopic!=='string'||subtopic in Object.prototype||quotas[subtopic]?.simulacro||
     !Number.isSafeInteger(per_level)||per_level<1||per_level>600)throw Error('Publicación inválida');
+   if(subtopic==='Conectores'){
+    if(per_level!==6)throw Error('Cupo de Conectores inválido');
+    quotas[subtopic]={estudio:50};
+   }
    if(subtopic==='Independencia'){
     if(per_level!==4)throw Error('Cupo de Independencia inválido');
     quotas[subtopic]={estudio:50};

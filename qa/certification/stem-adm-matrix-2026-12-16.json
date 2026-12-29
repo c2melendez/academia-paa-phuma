@@ -5682,5 +5682,202 @@
       "tests/adm-ih-c09.test.js": "ca6866ee43cb7052703cc76c5c40b47ff7bd39d981d041d0d5d4e815906aaa5d",
       "src/certification/exclusiveSubtopic.js": "77cb1a0a411fe9ea9f77be02ee3b56cb82444a016c826ec58855323f69357689"
     }
+  },
+  "cn_m1": {
+    "date": "2026-12-29",
+    "branch": "main",
+    "head": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "scope": "PAA · 150 Estudio y 18 Simulacro",
+    "observation": "PAA · 150 Estudio y 18 Simulacro · 4bdf940209ab0bf46fe83c83bdb307dfa570d688 main · ADM y STEM v2.2. CN-AA-01 · cuatro entradas de origen insuficientes, reemplazo por cohorte exclusiva 50+6 por nivel. Corrección candidata. qa/certification/cn-bank.mjs · scripts/publish-cn-pages.mjs · scripts/audit-teacher-pages.py. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
+    "pace": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-03/Conectores/168",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+        "before_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+        "after_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+        "start": "2026-12-29T21:08:03.754248+00:00",
+        "end": "2026-12-29T21:08:10.654204+00:00",
+        "denominator": 168,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "14861f987fc893ec9b73d9f04ad485686187eea419b804de8c81ea64b74b8138"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Conectores/168",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "14861f987fc893ec9b73d9f04ad485686187eea419b804de8c81ea64b74b8138",
+            "denominator": 168,
+            "before_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+            "after_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+            "start": "2026-12-29T21:08:03.754248+00:00",
+            "end": "2026-12-29T21:08:10.654204+00:00",
+            "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.0019166544444444446,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 168
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Conectores/168",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "ESPANOL-03/Conectores/168",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "14861f987fc893ec9b73d9f04ad485686187eea419b804de8c81ea64b74b8138",
+            "before_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+            "after_sha": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+            "start": "2026-12-29T21:08:03.754248+00:00",
+            "end": "2026-12-29T21:08:10.654204+00:00",
+            "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "sources": {
+      "qa/certification/cn-bank.mjs": "cf2439e0f06ff25a7ca3f9728a6a6adb5c1f1e7da71d22fe734ef0a425e7d1f3",
+      "scripts/publish-cn-pages.mjs": "a771fd059fe4c7d41df016bf2643a4017398bb2e6c607539aeebe40ff08829a5",
+      "tests/adm-cn.test.js": "f4ad3b62a5cc6a0882be596ea6442b23a2cfe17d50fb8ac0bf817e2a56a4346f",
+      "qa/certification/native-admission-segment-current.mjs": "47f136028a9f571b7281bf04a67d92b6cb35b12c22de3bed180d8af9584bba8b",
+      "scripts/audit-teacher-pages.py": "e817513c7ae91a43d1b1144ef8928c545333d572c50d4152df0a977be2792184",
+      "scripts/publish-proportions-exam.mjs": "9e7f715322659a7dd48c5bef4ef75eb10084c08ee036d88bdf4aaa92b8eaa7fe",
+      "src/revision-docente.js": "116cd70ce48c5ce71cfb6edf80be993591bd5e1fb6703c66f031751f37b492db"
+    },
+    "contract_qa": {
+      "run": 52398595690,
+      "matrix_75": 75,
+      "decision": "REVIEW"
+    },
+    "mechanisms": [
+      "STEM-01",
+      "STEM-02",
+      "STEM-03",
+      "STEM-04",
+      "STEM-05",
+      "STEM-06",
+      "STEM-07",
+      "STEM-08",
+      "STEM-09",
+      "STEM-10",
+      "STEM-11",
+      "STEM-12",
+      "STEM-13",
+      "STEM-14",
+      "STEM-15"
+    ]
+  },
+  "stem_revalidation_cn_m1_20261229": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "PAA · 150 Estudio y 18 Simulacro"
+      }
+    }
   }
 }
