@@ -1356,3 +1356,17 @@ class CriticalReadingEvidence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class CriticalReceiptTest(unittest.TestCase):
+    def test_lc_integrity_and_prior(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        for check in (subject.observe_lc_m1, subject.observe_in_e1, subject.observe_vc_e1, subject.observe_lc_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        original = subject.stem09_bytes
+        def altered(root, path):
+            return b"{}" if str(path).endswith("lc-bank.mjs") or str(path).endswith("lc-review.mjs") else original(root, path)
+        with patch.object(subject, "stem09_bytes", altered):
+            self.assertEqual(subject.observe_lc_e1(root), "REVIEW")
