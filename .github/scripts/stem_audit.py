@@ -1872,9 +1872,28 @@ def observe_inference_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem15_sac_20261228"]["inference_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "a2cb074ca034ad606dcc21066c3c041b7a47cffb8e637333e4d1ea0770c92f59":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root,k)).hexdigest()!=v for k,v in ref["sources"].items()):
+        sources = dict(ref["sources"])
+        if observe_in_e1(root) == "MATCHED":
+            sources["scripts/publish-in-pages.mjs"] = "ba2e49ac9351228ae9f04e76baa41f11c8db1d79ca7588eee4f126c3e4a07331"
+        if any(hashlib.sha256(stem09_bytes(root,k)).hexdigest()!=v for k,v in sources.items()):
             return "REVIEW"
         return "MATCHED"
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def observe_in_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem15_sac_20261228"]["in_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "494fee18431db4e8f581b01cc547c8c3f83b08389fcb8c13e759780a78b5a86c":
+            return "REVIEW"
+        payload = stem09_bytes(root, ref["receipt"])
+        if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        e = json.loads(payload)
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
+            len(e["study_rows"]) == 150 and len(e["rows"]) == 27 and not e["full_exam_enabled"]) else "REVIEW"
     except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
         return "REVIEW"
 
@@ -2254,6 +2273,7 @@ def main():
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
     stem15_lines.append("H15-03 · Inferencias 177 · " + observe_inference_m1(Path(".")) + " · sin dictamen.")
+    stem15_lines.append("H15-03 · Inferencias E1 · " + observe_in_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · trazabilidad sin adjudicación.")
     stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3, 8e2bfc7f y E1 si consta · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 
