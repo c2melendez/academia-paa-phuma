@@ -29,7 +29,7 @@ const clues=[
 ];
 const docs=['Convocatoria provincial de 1821','Declaración absoluta de 1823','Constitución federal de 1824','Registro local de recepción de 1821'];
 function documents(i){
- const a=i%4,b=(a+1+Math.floor(i/4)%3)%4,x=clues[a][Math.floor(i/12)],y=clues[b][(i+3+Math.floor(i/12))%6];
+ const a=i%4,b=i===31?0:i===43?2:(a+1+Math.floor(i/4)%3)%4,x=clues[a][Math.floor(i/12)],y=clues[b][(i+3+Math.floor(i/12))%6];
  const order=i%3===0?[y,x]:[x,y];
  const options=docs.map((d,j)=>d+' y '+docs[(j+b-a+4)%4]);
  const reversed=i%3===0;
@@ -110,6 +110,8 @@ export function preflightIH(){
   const bankRole=i<50?'estudio':'simulacro',objective='IH-0'+(k+1);
   return {id:'adm-ih-'+bankRole+'-'+level+'-'+(i%50+1),level,area:'sociales',topic:'Historia de Honduras',subtopic:scope,bankRole,objective,prompt,options,correct,explanation,optionExplanations:options.map((s,j)=>j===correct?explanation:'Revisa «'+s+'». '+explanation),familyId:objective+'-'+['fechas','documentos','requisitos'][k],source:'Guía PRE-U UNAH 2026 · Historia de Honduras, p. impresa 10'};
  }));
+ const pairs=all.filter(q=>q.prompt.startsWith('Dos descripciones')).map(q=>q.prompt.match(/I propone (.*?)\. II busca (.*?)\./).slice(1).sort().join('|'));
+ assert.equal(new Set(pairs).size,50,'Una permutación no crea una tarea documental nueva');
  const prior=new Set([...BANK,...GAME_BANK].map(stimulusKey));
  assert.equal(auditIdentities(all).distinctStimuli,162);
  for(const q of all){assert(!prior.has(stimulusKey(q)),q.id);inspectIH(q)}

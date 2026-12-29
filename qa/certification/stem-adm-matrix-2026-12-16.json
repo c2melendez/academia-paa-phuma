@@ -5604,5 +5604,37 @@
       "receipt": "ih_followup_513bec60",
       "cohort": "150 + 12"
     }
+  },
+  "ih_g_repair": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "consumer": "AA",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/ih-pages-513bec60",
+    "observed_sha": "b281d8a89e6f2895ea77270c0c6921c92a4987dd",
+    "authority": "ADM y STEM v2.2",
+    "scope": "IH-02",
+    "mechanisms": [
+      "STEM-02",
+      "STEM-03",
+      "STEM-05",
+      "STEM-08",
+      "STEM-10",
+      "STEM-11",
+      "STEM-14",
+      "STEM-15"
+    ],
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "previous": "ih_m1",
+    "finding": "H14-03 / H11-10",
+    "observation": "Estudio IH-02, adm-ih-estudio-intermedio-32 y 44 repetían los pares 6 y 18. Se cambia el documento de contraste. 160 huellas conservadas. PAA 513bec60 queda histórico para ambos ID. Control negativo de inversión y oráculo desde el estímulo. Revalidar CI, H y Pages antes de P2. Sin admisión. H15-03 MEASURE_AND_CONTINUE, sin ventana IH comparable.",
+    "changed": 2,
+    "bank": "Estudio",
+    "sources": {
+      "qa/certification/ih-bank.mjs": "54b332d774e97fad389c147030317f0da1774f025a2ef809b61346c92fba43cf"
+    },
+    "baseline_run": 52580121278,
+    "new_pass": 0,
+    "continuity": "Mismo escritor. Recuperar M4 y Pages, verificar 612 identidades entre consumidores. Proyección pendiente de identidad UNI."
   }
 }
