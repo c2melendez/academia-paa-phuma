@@ -1370,3 +1370,15 @@ class CriticalReceiptTest(unittest.TestCase):
             return b"{}" if str(path).endswith("lc-bank.mjs") or str(path).endswith("lc-review.mjs") else original(root, path)
         with patch.object(subject, "stem09_bytes", altered):
             self.assertEqual(subject.observe_lc_e1(root), "REVIEW")
+
+class GeneticsReceiptTest(unittest.TestCase):
+    def test_ge_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_ge_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_lc_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/ge-bank.mjs') else original(r, p)):
+            self.assertEqual(subject.observe_ge_m1(root), "REVIEW")
