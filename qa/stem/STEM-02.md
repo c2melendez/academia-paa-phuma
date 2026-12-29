@@ -141,3 +141,7 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 **Próxima acción** AA-02 · 38b12cdc · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
 
 **Próxima acción** AA-02 · Verificar el control «STEM-02 scoring: four visible families and eight models under paired permutations» en el productor integrado y comprobar la vigencia de su contrato. H-01/R-01 conserva revisión amplia con grafo incompleto. H-03/R-03 excluye los otros tres oráculos sin evidencia. H-05/R-05 limita la medición a puntuación didáctica, sin calibración oficial.
+
+**Hallazgo · STEM-02 · seguimiento M1**
+
+29 dic 2026 · ADM AA · main e3b1338c1d5bcade73ead9f717681b9c2b273e25 · adm/ih-m1-e3b1338c · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Independencia. H11-10 recurrente. Solo 9 ID técnicos en la cola. IH-01–03. tests/adm-ih-bank.test.js y proyección local de 150 prácticas + 12 exclusivas sin examen global. Corregida colisión de fichas. 369 pruebas aptas, 5 omitidas. Verificar H y E1. SAC sin ventana IH comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ih_m1](../certification/stem-adm-matrix-2026-12-16.json).

@@ -125,7 +125,15 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const geAudit=read(r3Audit);
+ const ihAudit=read(r3Audit);
+ const geAudit=gitBlob(ihAudit)==='06e2000f95b90d1bf4fe083fec47231c21141dde'
+  ? Buffer.from(ihAudit.toString()
+    .replace("'Genética', 'Independencia') or","'Genética') or")
+    .replace("'Genética','Independencia'].includes","'Genética'].includes")
+    .replace("const {IH_STUDY}=await import('../data/independenceStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY","const admitted=[...c,...o,...p,...b,...VC_STUDY")
+    .replace("...LC_STUDY,...GE_STUDY,...IH_STUDY];","...LC_STUDY,...GE_STUDY];")
+    .replace("    assert quotas['Independencia'] == dict(estudio=50, simulacro=4)\n    ih = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Independencia']\n    assert len(ih)==162 and len(set(r['id'] for r in ih))==162 and all(r['id'] in observed['snapshots'] for r in ih)\n    print('IH_PAGES_H 162 IDs 648 paths per surface',receipt['ih'])\n    cohort = 450 + 150 + 150 + 150 + 150 + 150 + sum","    cohort = 450 + 150 + 150 + 150 + 150 + sum")) : ihAudit;
+ if(geAudit!==ihAudit)assert.equal(gitBlob(geAudit),'125ed63e00257a36ca803928ff8338d954f62421');
  const lcAudit=gitBlob(geAudit)==='125ed63e00257a36ca803928ff8338d954f62421'
   ? Buffer.from(geAudit.toString()
     .replace("'Lectura crítica', 'Genética') or","'Lectura crítica') or")

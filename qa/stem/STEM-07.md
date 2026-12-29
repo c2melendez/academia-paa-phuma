@@ -100,3 +100,7 @@ ADM · STEM y ADM v2.2 · Academia_Play cf5d375d · c2melendez/academia-paa-phum
 **H-07-03 · R-07-03**. Exclusión explícita del REUSE académico en 7.11. La matriz identifica plan, fuentes y dependencias. El auditor comprueba la huella del planificador conservador. Si cambia, revisar la exclusión. Revalidar los enlaces afectados por cambios de objetivo, transferencia, modelos, consumidor o entorno.
 
 **H-07-04 · R-07-04/05**. Verificar el nuevo recibo integrado en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID, sin PASS, C09 ni publicación. MEASURE_AND_CONTINUE sin ventanas SAC comparables. Sincronización automática pendiente.
+
+**Hallazgo · STEM-07 · seguimiento M1**
+
+29 dic 2026 · ADM AA · main e3b1338c1d5bcade73ead9f717681b9c2b273e25 · adm/ih-m1-e3b1338c · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Independencia. H11-10 recurrente. Solo 9 ID técnicos en la cola. IH-01–03. tests/adm-ih-bank.test.js y proyección local de 150 prácticas + 12 exclusivas sin examen global. Corregida colisión de fichas. 369 pruebas aptas, 5 omitidas. Verificar H y E1. SAC sin ventana IH comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ih_m1](../certification/stem-adm-matrix-2026-12-16.json).

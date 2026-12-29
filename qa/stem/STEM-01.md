@@ -257,3 +257,7 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 [Auditor de main](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52048431084/job/160933567460) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_38b12cdc · 5 metadatos y 2 huellas verificadas, 6 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AA-01 · 38b12cdc · Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.
+
+**Hallazgo · STEM-01 · seguimiento M1**
+
+29 dic 2026 · ADM AA · main e3b1338c1d5bcade73ead9f717681b9c2b273e25 · adm/ih-m1-e3b1338c · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Independencia. H11-10 recurrente. Solo 9 ID técnicos en la cola. IH-01–03. tests/adm-ih-bank.test.js y proyección local de 150 prácticas + 12 exclusivas sin examen global. Corregida colisión de fichas. 369 pruebas aptas, 5 omitidas. Verificar H y E1. SAC sin ventana IH comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ih_m1](../certification/stem-adm-matrix-2026-12-16.json).

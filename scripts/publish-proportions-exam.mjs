@@ -58,6 +58,8 @@ export async function publishExam(root){
   await publishCritical(root);
   const {publishGenetics}=await import('./publish-ge-pages.mjs');
   await publishGenetics(root);
+  const {publishIndependence}=await import('./publish-ih-pages.mjs');
+  await publishIndependence(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
