@@ -4486,7 +4486,26 @@
       "continuity": "scripts/phuma-pair-baseline.mjs · RECOVER_NATIVE_FIRST_WAVE, 1042 REVIEW. INVESTIGATE/STALLED en MAT-ARIT-01 no se traslada a Español. 7.11 amplio por proveedor, oráculo y presentación. 168 mutaciones de clave y 168 omisiones rechazadas. PHUMA 2026 pp. 6, 13 y 70. Control de longitud por caracteres y palabras, sin extremo único de la clave. Reserva separada, historial 50→0 por nivel.",
       "coordinator": "0a59a638 · 18092853675 · 40+35 pares. SIM 8e2bfc7f y PLAY eb236dd5 anteriores. Pendiente proyección por stem_sync.py en Play y medición SAC comparable. MEASURE_AND_CONTINUE",
       "active_hours": null,
-      "savings_seconds": null
+      "savings_seconds": null,
+      "ip_overlay": {
+        "scripts/publish-proportions-exam.mjs": [
+          "eb722783c7ea28c6f24ced4ecbb169b5d644daa6",
+          "0508960930835a15e329df3db36f4ff220bccd92"
+        ],
+        "scripts/audit-teacher-pages.py": [
+          "ea7da09cf96ca56d094d9e46b5b96612a252fefb",
+          "06d2a21d8524c1747cce3a76ee4d77a1e5d47030"
+        ],
+        "src/revision-docente.js": [
+          "36f53ac402eb49c462d31c8d705ca53915c1e863",
+          "ec1b0589380f8ac6ddb50fb509be44b056ab0ddd"
+        ],
+        "qa/certification/native-admission-segment-current.mjs": [
+          "eb0c86576fd5ce85ad2b5ddf051110b91e9cf1bc",
+          "32afc1c49e37333ace7427dc37403cd3eb0a139e"
+        ]
+      },
+      "ip_observation": "H15-03 · 28-dic-2026 · ec3c5cdb429cabfc27549deb5d8269631e3bfa42, #426. El lector STEM-15 local daba REVIEW por cuatro dependencias compartidas. PR Pages 52426836977, build 162176343126, verificó las 177 identidades IP y 672 recorridos VC por superficie. Compatibilidad histórica limitada a cuatro transiciones y proyector VC exacto. Mantener 7.11 amplio y comprobar la publicación en main. Sin transferencia de aceptación."
     }
   },
   "stem_revalidation_vc_m1_c9838134": {

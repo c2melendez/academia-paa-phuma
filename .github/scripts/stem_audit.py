@@ -1911,6 +1911,17 @@ def observe_ip_receipt(root):
                         {r["id"]: r["hash"] for r in study["records"]}):
                     return "REVIEW"
                 pins.update(cut["source_blobs"])
+
+        # VC extends four shared producers. Only reconcile the historical IP
+        # receipt when both endpoints match the reviewed overlay, including the
+        # projection hook. Runtime publication is verified separately.
+        overlay=matrix.get('stem15_sac_20261228',{}).get('vc_m1_c9838134',{}).get('ip_overlay')
+        if overlay is not None:
+            pairs={'scripts/publish-proportions-exam.mjs': ['eb722783c7ea28c6f24ced4ecbb169b5d644daa6', '0508960930835a15e329df3db36f4ff220bccd92'], 'scripts/audit-teacher-pages.py': ['ea7da09cf96ca56d094d9e46b5b96612a252fefb', '06d2a21d8524c1747cce3a76ee4d77a1e5d47030'], 'src/revision-docente.js': ['36f53ac402eb49c462d31c8d705ca53915c1e863', 'ec1b0589380f8ac6ddb50fb509be44b056ab0ddd'], 'qa/certification/native-admission-segment-current.mjs': ['eb0c86576fd5ce85ad2b5ddf051110b91e9cf1bc', '32afc1c49e37333ace7427dc37403cd3eb0a139e']}
+            if (overlay != pairs or any(pins.get(k)!=v[0] for k,v in pairs.items()) or
+                    stem09_blob(root,'scripts/publish-vc-pages.mjs')!='596a492151b7f7fb72ee6c2177068143e67c4214'):
+                return 'REVIEW'
+            pins.update({k:v[1] for k,v in pairs.items()})
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
                 x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
                 len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in pins.items()) or
