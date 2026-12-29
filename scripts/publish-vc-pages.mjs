@@ -24,9 +24,13 @@ export async function publishVocabulary(root){
  const quota=CONTRACT.areas.flatMap(a=>a.subtopics).find(s=>s.subtopic===scope);
  assert.equal(quota.per_level,6);assert.equal(quota.total,18);
  const combined=[...EXCLUSIVE_BANK,...exam];
+ const {verifyVC}=await import('../qa/certification/vc-c09.mjs');
+ const admitted=verifyVC(undefined,all);
+ assert.deepEqual([admitted.study.length,admitted.exam.length,admitted.full_exam_enabled],[150,18,false]);
+ const decisions=[...EXCLUSIVE_ADMISSIONS,...admitted.exam];
  const check=auditIdentities([...combined,...study]);
  assert.deepEqual(check.duplicateIds,[]);assert.deepEqual(check.stimulusCollisions,[]);
- await assert.rejects(()=>prepareContractualPlan(combined,CONTRACT,EXCLUSIVE_ADMISSIONS,{excluded:study}),/Déficit/);
+ await assert.rejects(()=>prepareContractualPlan(combined,CONTRACT,decisions,{excluded:study}),/Déficit/);
  const b=validateTeacherBundle(JSON.parse(read(teacher)));
  assert.equal(b.checkout,receipt.checkout);
  const rows=all.map(q=>{
@@ -54,7 +58,7 @@ export async function publishVocabulary(root){
  ui=change(ui,'BANK.filter('+old+').concat(ideaStudyAvailability','BANK.filter('+filter+').concat(vocabularyAvailability({...study,topic:"Comprensión lectora",subtopic:"Vocabulario en contexto"},state.studySeen)??[]).concat(ideaStudyAvailability');
  writeFileSync(file(main),ui);writeFileSync(file(bank),code);
  writeFileSync(file(teacher),JSON.stringify(updated)+'\n');
- const output={CONTRACT,EXCLUSIVE_BANK:combined,EXCLUSIVE_ADMISSIONS};
+ const output={CONTRACT,EXCLUSIVE_BANK:combined,EXCLUSIVE_ADMISSIONS:decisions};
  writeFileSync(file('data/contractualPublished.js'),Object.entries(output).map(([k,v])=>'export const '+k+'='+JSON.stringify(v)+';\n').join(''));
  writeFileSync(file('adm92.json'),JSON.stringify({...receipt,priorVCMain:receipt.main,main:sha(ui),vc:digest(all)}));
  const {nextStudy,vocabularyAvailability}=await load(bank);
