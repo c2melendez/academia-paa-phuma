@@ -183,14 +183,14 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura crítica', 'Genética', 'Independencia') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
+                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura crítica', 'Genética', 'Independencia','Conectores') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
                       const select=document.getElementById('item-id'), retry=document.getElementById('retry');
                       let paths=0;
                       for(const id of ids){
-                        const q=rows.get(id); if(!q || (q.role==='estudio' && !['Idea principal','Vocabulario en contexto','Inferencias','Lectura crítica','Genética','Independencia'].includes(q.subtopic) ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
+                        const q=rows.get(id); if(!q || (q.role==='estudio' && !['Idea principal','Vocabulario en contexto','Inferencias','Lectura crítica','Genética','Independencia','Conectores'].includes(q.subtopic) ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
                         select.value=id; select.dispatchEvent(new Event('change'));
                         for(let i=0;i<4;i++){
                           retry.click();
@@ -314,7 +314,7 @@ with sync_playwright() as p:
        test(visual.scrollWidth<=visual.clientWidth+1,'overflow inside math '+host.textContent);""")
         anchor = b'const admitted=[...c,...o,...p,...b];'
         assert probe.count(anchor) == 1
-        probe = probe.replace(anchor, b"const {VC_STUDY}=await import('../data/vocabularyStudyPublished.js');const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');const {LC_STUDY}=await import('../data/criticalStudyPublished.js');const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const {IH_STUDY}=await import('../data/independenceStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY,...IN_STUDY,...LC_STUDY,...GE_STUDY,...IH_STUDY];")
+        probe = probe.replace(anchor, b"const {VC_STUDY}=await import('../data/vocabularyStudyPublished.js');const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');const {LC_STUDY}=await import('../data/criticalStudyPublished.js');const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const {IH_STUDY}=await import('../data/independenceStudyPublished.js');const {CN_STUDY}=await import('../data/connectorsStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY,...IN_STUDY,...LC_STUDY,...GE_STUDY,...IH_STUDY,...CN_STUDY];")
         display = b'''case 'mstyle':
        if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
           node.firstElementChild.localName==='mfrac')return children[0];
@@ -400,7 +400,11 @@ with sync_playwright() as p:
     ih = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Independencia']
     assert len(ih)==162 and len(set(r['id'] for r in ih))==162 and all(r['id'] in observed['snapshots'] for r in ih)
     print('IH_PAGES_H 162 IDs 648 paths per surface',receipt['ih'])
-    cohort = 450 + 150 + 150 + 150 + 150 + 150 + sum(r.get('simulacro',0)*3 for r in quotas.values())
+    assert quotas['Conectores'] == dict(estudio=50, simulacro=6)
+    cn = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Conectores']
+    assert len(cn)==168 and len(set(r['id'] for r in cn))==168 and all(r['id'] in observed['snapshots'] for r in cn)
+    print('CN_PAGES_H 168 IDs 672 paths per surface',receipt['cn'])
+    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + sum(r.get('simulacro',0)*3 for r in quotas.values())
     print('IP_PAGES_VERIFIED 150 study + 27 reserved, all hashes verified')
     assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
     assert all(observed['snapshots'][key] == value for key, value in expected.items())
