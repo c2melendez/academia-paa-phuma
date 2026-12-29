@@ -1870,7 +1870,7 @@ def stem15_bound(root):
 def observe_cn_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["cn_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "f7ecb26874fde6aefe66f80679da1c56ffee1e30277b00b5ce4121ed8b7a2afd":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "5b365c25862403b7d91430cba64398931182e1a4c7a9a7183fc7570723c6979b":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
@@ -1880,7 +1880,7 @@ def observe_cn_m1(root):
 
 
 def cn_successor(root, pins, blobs=False):
-    changes = {'qa/certification/native-admission-segment-current.mjs': ('9611bffcec49b9d2ac3fc8276ded61381d245ad9', 'c53de9f9968e9d3325b51392c72bb3edfc3c7970'), 'scripts/audit-teacher-pages.py': ('06e2000f95b90d1bf4fe083fec47231c21141dde', 'b48966b28f2b371764c6fb657becfedc677c0266'), 'scripts/publish-proportions-exam.mjs': ('ef8cced93a4c53c4d417a4160e7b0b5344b89ac0', 'bb51e3a7ac71f7c5864fd1a0c4f536054127eb9f'), 'src/revision-docente.js': ('11c125b23f2d0e852728e50c97a7811044ff2544', 'bf63026d18e2321f30084505e2faf74a78583ad3')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('82cb55d5ca7d8aeba4e2a41e6c62bd4fe4f60a80a00d242a1840dd1cb7ed45ad', '47f136028a9f571b7281bf04a67d92b6cb35b12c22de3bed180d8af9584bba8b'), 'scripts/audit-teacher-pages.py': ('e75d7756a09158dadc47d92dda2d21dc8c263d65657bfc75e0ad2af40df756d3', 'e817513c7ae91a43d1b1144ef8928c545333d572c50d4152df0a977be2792184'), 'scripts/publish-proportions-exam.mjs': ('7003f49acac5b796f9b86fd14c5e11ba6db13bf8db4d7912926f4254c69b10bd', '9e7f715322659a7dd48c5bef4ef75eb10084c08ee036d88bdf4aaa92b8eaa7fe'), 'src/revision-docente.js': ('610f1cff244eb3e1939050cc784116ff7fe827d2f5793c481b7855c5bf9ada99', '116cd70ce48c5ce71cfb6edf80be993591bd5e1fb6703c66f031751f37b492db')}
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('9611bffcec49b9d2ac3fc8276ded61381d245ad9', '04a516afa6991a6fa607be121207c2aa479baf48'), 'scripts/audit-teacher-pages.py': ('06e2000f95b90d1bf4fe083fec47231c21141dde', '58671cc85a831a4ab0513705a21b32a7a96a6de1'), 'scripts/publish-proportions-exam.mjs': ('ef8cced93a4c53c4d417a4160e7b0b5344b89ac0', 'bb51e3a7ac71f7c5864fd1a0c4f536054127eb9f'), 'src/revision-docente.js': ('11c125b23f2d0e852728e50c97a7811044ff2544', 'bf63026d18e2321f30084505e2faf74a78583ad3')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('82cb55d5ca7d8aeba4e2a41e6c62bd4fe4f60a80a00d242a1840dd1cb7ed45ad', '590b647f4a748c1d88b370dd3b9ea5b08f0e198d1d56e39c5cb5bf72194d9131'), 'scripts/audit-teacher-pages.py': ('e75d7756a09158dadc47d92dda2d21dc8c263d65657bfc75e0ad2af40df756d3', '0864f3d0c4d481507d02a4519a7c9ec91c64f9b8e1801793b8a125fc36a590f7'), 'scripts/publish-proportions-exam.mjs': ('7003f49acac5b796f9b86fd14c5e11ba6db13bf8db4d7912926f4254c69b10bd', '9e7f715322659a7dd48c5bef4ef75eb10084c08ee036d88bdf4aaa92b8eaa7fe'), 'src/revision-docente.js': ('610f1cff244eb3e1939050cc784116ff7fe827d2f5793c481b7855c5bf9ada99', '116cd70ce48c5ce71cfb6edf80be993591bd5e1fb6703c66f031751f37b492db')}
     if observe_cn_m1(root) != "MATCHED":
         return pins
     result = dict(pins)

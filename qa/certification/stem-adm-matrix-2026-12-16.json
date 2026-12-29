@@ -5686,11 +5686,11 @@
   "cn_m1": {
     "date": "2026-12-29",
     "branch": "main",
-    "head": "4bdf940209ab0bf46fe83c83bdb307dfa570d688",
+    "head": "84110560cac7e7f15cec08c2749bb479f04e45e1",
     "project": "ADM",
     "repository": "c2melendez/academia-paa-phuma",
     "scope": "PAA · 150 Estudio y 18 Simulacro",
-    "observation": "PAA · 150 Estudio y 18 Simulacro · 4bdf940209ab0bf46fe83c83bdb307dfa570d688 main · ADM y STEM v2.2. CN-AA-01 · cuatro entradas de origen insuficientes, reemplazo por cohorte exclusiva 50+6 por nivel. Corrección candidata. qa/certification/cn-bank.mjs · scripts/publish-cn-pages.mjs · scripts/audit-teacher-pages.py. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
+    "observation": "PAA · 150 Estudio y 18 Simulacro · 84110560cac7e7f15cec08c2749bb479f04e45e1 main · ADM y STEM v2.2. CN-AA-01 · cuatro entradas de origen insuficientes, reemplazo por cohorte exclusiva 50+6 por nivel. Corrección candidata. CN-H-01 · 8411056 contabilizaba 150 de Estudio de menos pese a observar los 168 ID. Se corrige el total de H sin cambiar bancos y se exige repetir la prueba completa. qa/certification/cn-bank.mjs · scripts/publish-cn-pages.mjs · scripts/audit-teacher-pages.py. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
     "pace": {
       "window": {
         "line": "ADM",
@@ -5771,12 +5771,12 @@
     },
     "sources": {
       "qa/certification/cn-bank.mjs": "cf2439e0f06ff25a7ca3f9728a6a6adb5c1f1e7da71d22fe734ef0a425e7d1f3",
+      "qa/certification/native-admission-segment-current.mjs": "590b647f4a748c1d88b370dd3b9ea5b08f0e198d1d56e39c5cb5bf72194d9131",
+      "scripts/audit-teacher-pages.py": "0864f3d0c4d481507d02a4519a7c9ec91c64f9b8e1801793b8a125fc36a590f7",
       "scripts/publish-cn-pages.mjs": "a771fd059fe4c7d41df016bf2643a4017398bb2e6c607539aeebe40ff08829a5",
-      "tests/adm-cn.test.js": "f4ad3b62a5cc6a0882be596ea6442b23a2cfe17d50fb8ac0bf817e2a56a4346f",
-      "qa/certification/native-admission-segment-current.mjs": "47f136028a9f571b7281bf04a67d92b6cb35b12c22de3bed180d8af9584bba8b",
-      "scripts/audit-teacher-pages.py": "e817513c7ae91a43d1b1144ef8928c545333d572c50d4152df0a977be2792184",
       "scripts/publish-proportions-exam.mjs": "9e7f715322659a7dd48c5bef4ef75eb10084c08ee036d88bdf4aaa92b8eaa7fe",
-      "src/revision-docente.js": "116cd70ce48c5ce71cfb6edf80be993591bd5e1fb6703c66f031751f37b492db"
+      "src/revision-docente.js": "116cd70ce48c5ce71cfb6edf80be993591bd5e1fb6703c66f031751f37b492db",
+      "tests/adm-cn.test.js": "f4ad3b62a5cc6a0882be596ea6442b23a2cfe17d50fb8ac0bf817e2a56a4346f"
     },
     "contract_qa": {
       "run": 52398595690,

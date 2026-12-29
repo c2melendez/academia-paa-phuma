@@ -1363,7 +1363,7 @@ class ConnectorReceiptTest(unittest.TestCase):
         read = subject.stem09_bytes
         for check in (subject.observe_cn_m1, subject.observe_ih_m1, subject.observe_ih_e1):
             self.assertEqual(check(root), "MATCHED", check.__name__)
-        for path in ['qa/certification/cn-bank.mjs', 'scripts/publish-cn-pages.mjs', 'tests/adm-cn.test.js', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+        for path in ['qa/certification/cn-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-cn-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-cn.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_cn_m1(root), "REVIEW")
 

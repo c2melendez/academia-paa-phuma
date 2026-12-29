@@ -404,7 +404,7 @@ with sync_playwright() as p:
     cn = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Conectores']
     assert len(cn)==168 and len(set(r['id'] for r in cn))==168 and all(r['id'] in observed['snapshots'] for r in cn)
     print('CN_PAGES_H 168 IDs 672 paths per surface',receipt['cn'])
-    cohort = 450 + 150 + 150 + 150 + 150 + 150 + sum(r.get('simulacro',0)*3 for r in quotas.values())
+    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + sum(r.get('simulacro',0)*3 for r in quotas.values())
     print('IP_PAGES_VERIFIED 150 study + 27 reserved, all hashes verified')
     assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
     assert all(observed['snapshots'][key] == value for key, value in expected.items())
