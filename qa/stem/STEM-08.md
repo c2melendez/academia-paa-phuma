@@ -107,3 +107,5 @@ ADM · STEM y ADM v2.2 · Academia_Play 824397ee · c2melendez/academia-paa-phum
 **Hallazgo · STEM-08 · seguimiento M1**
 
 29 dic 2026 · ADM AA · main 327eee1f32e447a42b917208bb25a455069bb02b · adm/ge-m1-327eee1f · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Genética. Recuperados 150 de Estudio y seis de #43. Doce vacantes cubiertas. Opciones de rango fijo corregidas en siete familias. 336 negativos y selector 50/50/50 con agotamiento. tests/adm-ge-bank.test.js. Examen bloqueado. SAC sin ventana GE comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ge_m1](../certification/stem-adm-matrix-2026-12-16.json).
+
+29 dic · H14-03/H15-03 · f9b70fa · 52473574826 rechazó el ancla duplicada en audit-teacher-pages.py. Restaurado el literal histórico. AST válido y 5/5 en adm-revision-docente-local.test.js con negativo. Revalidar publicación, sin altas.

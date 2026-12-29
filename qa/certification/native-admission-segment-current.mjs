@@ -126,7 +126,7 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
  const geAudit=read(r3Audit);
- const lcAudit=gitBlob(geAudit)==='89fb7122337bc3ca2042d25f85123e3252129a50'
+ const lcAudit=gitBlob(geAudit)==='125ed63e00257a36ca803928ff8338d954f62421'
   ? Buffer.from(geAudit.toString()
     .replace("'Lectura crítica', 'Genética') or","'Lectura crítica') or")
     .replace("'Lectura crítica','Genética'].includes","'Lectura crítica'].includes")

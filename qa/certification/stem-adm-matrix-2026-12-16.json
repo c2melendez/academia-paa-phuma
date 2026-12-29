@@ -5178,8 +5178,8 @@
     "projection": "PENDING",
     "sources": {
       "qa/certification/ge-bank.mjs": "3addcebedba1c678ce9625f7d88eb95338959f135cb2377cf899241e0fcaca16",
-      "qa/certification/native-admission-segment-current.mjs": "4b6fd382f48900cca17dc7e539a1746d8714a8566d8ded24209ac79bb4be16d1",
-      "scripts/audit-teacher-pages.py": "ae3a3b512c7b4e49b1d3d56e7e59c43a913275f78d6fb5639013744040bab4c4",
+      "qa/certification/native-admission-segment-current.mjs": "bb10ff3c70041021bc7d449edbe3354ee0c6f14799e39ee06304f6d12da547eb",
+      "scripts/audit-teacher-pages.py": "35c65fcb9a6b88c59c2d6e892f2ed039d3b898a4d355e9d594d24bb2c9955495",
       "scripts/publish-ge-pages.mjs": "bf14256eb6a1665a858fdeb34db5c8d60e63a38ac53fc0241bb3b28964fa8a70",
       "scripts/publish-proportions-exam.mjs": "5595fb075c4b8828c1f7a739a8508d635450eb206720a5516e87264f6ba09a74",
       "src/revision-docente.js": "cc7c36dc915d1a97413767b43771575feff7a76008463b824c15beeefe6038a1",
@@ -5191,7 +5191,10 @@
       "qa/certification/genetics-study-oracle.mjs": "83728d517169b5e8241b111705a6ef285ed1fe15d2a60bf6b6596f510636bbd6",
       "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
       "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8"
-    }
+    },
+    "history": [
+      "29 dic · H14-03/H15-03 · f9b70fa · 52473574826 rechazó el ancla duplicada en audit-teacher-pages.py. Restaurado el literal histórico. AST válido y 5/5 en adm-revision-docente-local.test.js con negativo. Revalidar publicación, sin altas."
+    ]
   },
   "stem_revalidation_ge_m1_327eee1f": {
     "mechanisms": {

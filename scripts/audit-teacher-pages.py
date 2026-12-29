@@ -312,7 +312,7 @@ with sync_playwright() as p:
         probe = probe.replace(b'verifyMath(host,q.id);', b"""verifyMath(host,q.id);
        const visual=host.shadowRoot.querySelector('[inert]');
        test(visual.scrollWidth<=visual.clientWidth+1,'overflow inside math '+host.textContent);""")
-        anchor = b'const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const admitted=[...c,...o,...p,...b];'
+        anchor = b'const admitted=[...c,...o,...p,...b];'
         assert probe.count(anchor) == 1
         probe = probe.replace(anchor, b"const {VC_STUDY}=await import('../data/vocabularyStudyPublished.js');const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');const {LC_STUDY}=await import('../data/criticalStudyPublished.js');const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY,...IN_STUDY,...LC_STUDY,...GE_STUDY];")
         display = b'''case 'mstyle':
