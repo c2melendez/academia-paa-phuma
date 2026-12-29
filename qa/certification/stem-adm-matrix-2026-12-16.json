@@ -4456,6 +4456,85 @@
         "qa/certification/public-c09.mjs": "ebb2077b33ac0e8af21053dca05914444a950f9c",
         "tests/adm-ip-study-c09.test.js": "5d0f022cb6310752c8f75ce69cd12807fbd8c858"
       }
+    },
+    "vc_m1_c9838134": {
+      "note": "28-dic-2026 · ADM y STEM v2.2 · PAA main c9838134d5c06b5706eac70df17c007a0476b9b1 → adm/vc-168-c9838134. H15-03 · ESPANOL-01 · Vocabulario en contexto. [Selección](../certification/vc-bank.mjs) y [controles](../../tests/adm-vc-bank.test.js). 14 REVIEW recuperados, seis reparaciones conservadas y ocho distractores o conjuntos de alternativas ajustados. 154 vacantes cubiertas. 150 Estudio y 18 exclusivos en M1. C09 abierto. Sin PASS ni examen completo. Comprobar 672 recorridos por interfaz, CI y Pages de main antes de M2.",
+      "repository": "c2melendez/academia-paa-phuma",
+      "branch": "adm/vc-168-c9838134",
+      "authority": "ADM/STEM 2.2 · 7.11",
+      "phase": "M1",
+      "planner": "REVIEW_FULL_NATIVE_SCOPE",
+      "play": "645528a46e2f36ab05fa37d81d29512592b58584",
+      "queue": 18103426076,
+      "play_plan": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+      "play_contract": "98b3bae4b1ab0b2d00dc373acd580c43c94e72a9bd66c114ae8cdb46dc08b88f",
+      "sources": {
+        "qa/certification/vc-bank.mjs": "b26dbdea71830a750bbc30aee5258bd53e7227221a575e5cc5fa78794fbf3ee8",
+        "qa/certification/vc-cases.txt": "bdd8c116fa38a5e04cb4dbb41f23b9a70160265f9a674ef02ab80b1241ac53f9",
+        "qa/certification/vc-oracle.mjs": "d8866b176b04f716391ac3aaf1a4bea63b590715ae2bed8cdb2c8119655fab70",
+        "qa/certification/vocabulary-context-repairs.mjs": "06e74edc2d77e5a049831ddbd52f53fb49afe2ab10c2231433844fdfd2a6aaf9",
+        "scripts/publish-vc-pages.mjs": "b1162382497912986b40f0ad577e526968e68c8e1121cf8e1a072c44170cf4a6",
+        "scripts/audit-teacher-pages.py": "458a087479c2d54760897125396bd487f8b702d9d1ec02fc7008c1b37a8f87c4",
+        "src/revision-docente.js": "98bdfda11a59a0a6ef32b9cfe9f21549e83aca58f82b1f932051272b9d70eb4c",
+        "scripts/publish-proportions-exam.mjs": "8ab5f3f34776eb6e20627ac67ec7156b0ebcc211dde73be3560d793a1e3eeecc",
+        "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+        "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+        "qa/certification/native-dossier-gate-current.mjs": "a3d3c0bb500cd881574dc5b589f87320ad85a6bb0867d17729019007b0e3c5b4"
+      },
+      "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83",
+      "new_pass": 0,
+      "continuity": "scripts/phuma-pair-baseline.mjs · RECOVER_NATIVE_FIRST_WAVE, 1042 REVIEW. INVESTIGATE/STALLED en MAT-ARIT-01 no se traslada a Español. 7.11 amplio por proveedor, oráculo y presentación. 168 mutaciones de clave y 168 omisiones rechazadas. PHUMA 2026 pp. 6, 13 y 70. Control de longitud por caracteres y palabras, sin extremo único de la clave. Reserva separada, historial 50→0 por nivel.",
+      "coordinator": "0a59a638 · 18092853675 · 40+35 pares. SIM 8e2bfc7f y PLAY eb236dd5 anteriores. Pendiente proyección por stem_sync.py en Play y medición SAC comparable. MEASURE_AND_CONTINUE",
+      "active_hours": null,
+      "savings_seconds": null,
+      "ip_overlay": {
+        "scripts/publish-proportions-exam.mjs": [
+          "eb722783c7ea28c6f24ced4ecbb169b5d644daa6",
+          "0508960930835a15e329df3db36f4ff220bccd92"
+        ],
+        "scripts/audit-teacher-pages.py": [
+          "ea7da09cf96ca56d094d9e46b5b96612a252fefb",
+          "06d2a21d8524c1747cce3a76ee4d77a1e5d47030"
+        ],
+        "src/revision-docente.js": [
+          "36f53ac402eb49c462d31c8d705ca53915c1e863",
+          "ec1b0589380f8ac6ddb50fb509be44b056ab0ddd"
+        ],
+        "qa/certification/native-admission-segment-current.mjs": [
+          "eb0c86576fd5ce85ad2b5ddf051110b91e9cf1bc",
+          "32afc1c49e37333ace7427dc37403cd3eb0a139e"
+        ]
+      },
+      "ip_observation": "H15-03 · 28-dic-2026 · ec3c5cdb429cabfc27549deb5d8269631e3bfa42, #426. El lector STEM-15 local daba REVIEW por cuatro dependencias compartidas. PR Pages 52426836977, build 162176343126, verificó las 177 identidades IP y 672 recorridos VC por superficie. Compatibilidad histórica limitada a cuatro transiciones y proyector VC exacto. Mantener 7.11 amplio y comprobar la publicación en main. Sin transferencia de aceptación."
+    }
+  },
+  "stem_revalidation_vc_m1_c9838134": {
+    "mechanisms": {
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      }
     }
   }
 }
