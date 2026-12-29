@@ -52,6 +52,8 @@ export async function publishExam(root){
   await projectIdeaStudy(root,reviewStudy().study);
   const {publishVocabulary}=await import('./publish-vc-pages.mjs');
   await publishVocabulary(root);
+  const {publishInference}=await import('./publish-in-pages.mjs');
+  await publishInference(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

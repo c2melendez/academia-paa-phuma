@@ -1867,6 +1867,18 @@ def stem15_bound(root):
         return False
 
 
+def observe_inference_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem15_sac_20261228"]["inference_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "a2cb074ca034ad606dcc21066c3c041b7a47cffb8e637333e4d1ea0770c92f59":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root,k)).hexdigest()!=v for k,v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_vc_e1(root):
     """Join VC E1 and its current consumer. This observation cannot grant PASS."""
     try:
@@ -1874,8 +1886,14 @@ def observe_vc_e1(root):
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "237858d78fae023cc27fba89ce95e1a77ec1d8e471eed5d2ea77a00dc3c80b5c":
             return "REVIEW"
         payload = stem09_bytes(root, ref["receipt"])
+        sources = dict(ref["sources"])
+        if observe_inference_m1(root) == "MATCHED":
+            for name, (before, after) in {'scripts/publish-proportions-exam.mjs': ['8ab5f3f34776eb6e20627ac67ec7156b0ebcc211dde73be3560d793a1e3eeecc', '27af43936e1356c3617bdeb64e5b51220e82616284cfe373f5fd6713b417949f'], 'scripts/audit-teacher-pages.py': ['458a087479c2d54760897125396bd487f8b702d9d1ec02fc7008c1b37a8f87c4', '6e171fa9ca3b81702e8cca4e064f0bb009eb5bbfbbe10dce26bffbedd48287b4'], 'src/revision-docente.js': ['98bdfda11a59a0a6ef32b9cfe9f21549e83aca58f82b1f932051272b9d70eb4c', '188b33ab00d5c1356c9187399e080411e16754b4d7c12c0d8b8e88c3b709c1a1'], 'qa/certification/native-admission-segment-current.mjs': ['e017d93d558b27f6d6f404467393161578d3f625e9a91582fa8d088f7ea3fec5', '84df2a749ff64e07e4db9092931ba5c13aa850180082c4bea1d61e000214aa67']}.items():
+                if sources.get(name) != before:
+                    return "REVIEW"
+                sources[name] = after
         if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
-                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in sources.items()):
             return "REVIEW"
         e = json.loads(payload)
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
@@ -1939,6 +1957,11 @@ def observe_ip_receipt(root):
                     stem09_blob(root,'scripts/publish-vc-pages.mjs') not in ('596a492151b7f7fb72ee6c2177068143e67c4214','55549f646840591b6e7c2593d80af2fc0dd46ca0')):
                 return 'REVIEW'
             pins.update({k:v[1] for k,v in pairs.items()})
+            if observe_inference_m1(root) == "MATCHED":
+                for name,(before,after) in {'scripts/publish-proportions-exam.mjs': ['0508960930835a15e329df3db36f4ff220bccd92', '044d1d54c41e624217d29c5867bd32f43b456317'], 'scripts/audit-teacher-pages.py': ['06d2a21d8524c1747cce3a76ee4d77a1e5d47030', '3f929d1e53cc0afd2584c372e71ca0eda9e87ee2'], 'src/revision-docente.js': ['ec1b0589380f8ac6ddb50fb509be44b056ab0ddd', '43abdb91fab533658bd8b524745c9e59be2a348d'], 'qa/certification/native-admission-segment-current.mjs': ['32afc1c49e37333ace7427dc37403cd3eb0a139e', '26778e63c4df103444d057485b696d550e1a2d12']}.items():
+                    if pins.get(name) != before:
+                        return "REVIEW"
+                    pins[name] = after
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
                 x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
                 len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in pins.items()) or
@@ -2230,6 +2253,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Inferencias 177 · " + observe_inference_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · trazabilidad sin adjudicación.")
     stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3, 8e2bfc7f y E1 si consta · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 

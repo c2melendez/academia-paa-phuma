@@ -122,7 +122,16 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // Require both the exact delta and its byte-identical historical parent.
  // VC adds a scoped probe for the 168 new items. Only reconstruct the
  // exact prior driver for the historical PR-07 observation, never for VC.
- const vcAudit=read(r3Audit);
+ const inAudit=read(r3Audit);
+ const vcAudit=gitBlob(inAudit)==='3f929d1e53cc0afd2584c372e71ca0eda9e87ee2'
+  ? Buffer.from(inAudit.toString()
+    .replace("'Vocabulario en contexto', 'Inferencias')","'Vocabulario en contexto')")
+    .replace("'Vocabulario en contexto','Inferencias'].includes","'Vocabulario en contexto'].includes")
+    .replace("const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');",'')
+    .replace('...VC_STUDY,...IN_STUDY]','...VC_STUDY]')
+    .replace(/    assert quotas\['Inferencias'\][\s\S]*?cohort = 450 \+ 150 \+ 150 \+ sum/,'    cohort = 450 + 150 + sum'))
+  : inAudit;
+ if(vcAudit!==inAudit)assert.equal(gitBlob(vcAudit),'06d2a21d8524c1747cce3a76ee4d77a1e5d47030');
  const observedAudit=gitBlob(vcAudit)==='06d2a21d8524c1747cce3a76ee4d77a1e5d47030'
   ? Buffer.from(vcAudit.toString()
     .replace("'Idea principal', 'Vocabulario en contexto')","'Idea principal')")
