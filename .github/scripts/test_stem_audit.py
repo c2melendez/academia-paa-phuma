@@ -1339,5 +1339,20 @@ class Stem13RecoveryTests(unittest.TestCase):
                         read(changed)
 
 
+class CriticalReadingEvidence(unittest.TestCase):
+    def test_lc_and_prior_reading_receipts(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_lc_m1(root), "MATCHED")
+        self.assertEqual(audit.observe_in_e1(root), "MATCHED")
+        self.assertEqual(audit.observe_vc_e1(root), "MATCHED")
+        read = audit.stem09_bytes
+        matrix = "qa/certification/stem-adm-matrix-2026-12-16.json"
+        for path in [matrix, *json.loads(read(root, matrix))["lc_m1"]["sources"]]:
+            with self.subTest(path=path), patch.object(
+                    audit, "stem09_bytes", lambda r, k: read(r, k) + (b"x" if k == path else b"")):
+                self.assertEqual(audit.observe_lc_m1(root), "REVIEW")
+
+
 if __name__ == "__main__":
     unittest.main()
