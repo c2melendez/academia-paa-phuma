@@ -187,3 +187,7 @@ ADM y STEM v2.2 · 0a59a638 · PAA main f538700f → adm/vc-c09-f538700f. Compar
 ### Inferencias · AA · 28 dic 2026
 
 H11-10 / H14-03 / H15-03 · 28 dic 2026 · AA · 64eae493 → adm/run-20261228-inferencias-177. ADM + STEM v2.2. 7.11 RUN. SAC MAT-ARIT-01 INVESTIGATE fuera de cohorte. MEASURE_AND_CONTINUE sin ventana equivalente, tasa y coste desconocidos. 21 ID recuperados + 156 vacantes. node --test tests/adm-in-bank.test.js y publishInference sobre Pages 52435136819: 150 + 27, sin duplicados, se rechaza clave alterada y opción ausente. Recuperar CI y H por ID, cotejar marcador, adjudicar y contrastar con AP #517. C09 abierto. [Recibo inference_m1](../certification/stem-adm-matrix-2026-12-16.json)
+
+### Inferencias · M2 · STEM-05
+
+H11-10 / H14-03 / H15-03 · 28 dic 2026 · ADM AA · main 9479316812c7c3a67dc96ecc68bc1771e2ad86c7 · ADM/STEM 2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. Inferencias M2 recupera CI 52444667097 y Pages 52445717599 del mismo checkout. 177 decisiones individuales, 0 altas de contenido. node --test tests/adm-in-c09.test.js verifica identidad y rechaza deriva. 18093576317 MEASURE sin ventana comparable. Play archive too large. MEASURE_AND_CONTINUE. Coste, tasa, cola temporal y retrabajo UNKNOWN. H11-10 / H14-03 / H15-03 · M1 sin adjudicar. M2 cotejo E1 individual, tres objetivos, transferencia y exclusividad. Conservar 7 cierres. Revalidar cambios de contenido, interfaz, oráculo o contrato. Sin dictamen docente ni empírico. Proyección pendiente. [Recibo in_c09_e1](../certification/stem-adm-matrix-2026-12-16.json)
