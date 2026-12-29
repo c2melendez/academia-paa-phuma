@@ -120,7 +120,17 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // Restore only the reviewed Fracciones quota extension for the R3 comparison.
  // The IP delta adds 177 identity checks and counts 27 more reserved IDs.
  // Require both the exact delta and its byte-identical historical parent.
- const observedAudit=read(r3Audit);
+ // VC adds a scoped probe for the 168 new items. Only reconstruct the
+ // exact prior driver for the historical PR-07 observation, never for VC.
+ const vcAudit=read(r3Audit);
+ const observedAudit=gitBlob(vcAudit)==='06d2a21d8524c1747cce3a76ee4d77a1e5d47030'
+  ? Buffer.from(vcAudit.toString()
+    .replace("'Idea principal', 'Vocabulario en contexto')","'Idea principal')")
+    .replace("!['Idea principal','Vocabulario en contexto'].includes(q.subtopic)","q.subtopic!=='Idea principal'")
+    .replace(/        anchor = b'const admitted=[\s\S]*?(?=        display = b)/,'')
+    .replace(/    assert quotas\['Vocabulario en contexto'\][\s\S]*?cohort = 450 \+ 150 \+ sum/,'    cohort = 450 + sum'))
+  : vcAudit;
+ if(vcAudit!==observedAudit)assert.equal(gitBlob(observedAudit),'ea7da09cf96ca56d094d9e46b5b96612a252fefb');
  const currentAudit=gitBlob(observedAudit)==='ea7da09cf96ca56d094d9e46b5b96612a252fefb'
   ? Buffer.from(observedAudit.toString()
      .replace("scope in ('Fracciones', 'Porcentajes', 'Idea principal')","scope in ('Fracciones', 'Porcentajes')")
