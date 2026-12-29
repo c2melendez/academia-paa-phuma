@@ -1867,6 +1867,31 @@ def stem15_bound(root):
         return False
 
 
+def observe_lc_m1(root):
+    """Local evidence only. No inference of product acceptance."""
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lc_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "513e0139f467079cd887d06b3e9df7e9b4e7c7df6fcc740355507552b917ea76":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def lc_compatible(root, pins, blobs=False):
+    # Exact LC-only delta. Historical receipts and pins remain unchanged.
+    changes = {'src/revision-docente.js': ('43abdb91fab533658bd8b524745c9e59be2a348d', 'fd091a005f9f02312912b54ef283ce1033d7edcd')} if blobs else {'src/revision-docente.js': ('188b33ab00d5c1356c9187399e080411e16754b4d7c12c0d8b8e88c3b709c1a1', '68d08dc8c5324992a40810e2ff33fd3dd4141dccf0ea903347ef2c3c4cbdff53')}
+    if observe_lc_m1(root) != "MATCHED":
+        return pins
+    current = dict(pins)
+    for name, (old, new) in changes.items():
+        if pins.get(name) == old:
+            current[name] = new
+    return current
+
+
 def observe_inference_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem15_sac_20261228"]["inference_m1"]
@@ -1875,7 +1900,7 @@ def observe_inference_m1(root):
         sources = dict(ref["sources"])
         if observe_in_e1(root) == "MATCHED":
             sources["scripts/publish-in-pages.mjs"] = "ba2e49ac9351228ae9f04e76baa41f11c8db1d79ca7588eee4f126c3e4a07331"
-        if any(hashlib.sha256(stem09_bytes(root,k)).hexdigest()!=v for k,v in sources.items()):
+        if any(hashlib.sha256(stem09_bytes(root,k)).hexdigest()!=v for k,v in lc_compatible(root, sources).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
@@ -1889,7 +1914,7 @@ def observe_in_e1(root):
             return "REVIEW"
         payload = stem09_bytes(root, ref["receipt"])
         if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
-                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in lc_compatible(root, ref["sources"]).items()):
             return "REVIEW"
         e = json.loads(payload)
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
@@ -1912,7 +1937,7 @@ def observe_vc_e1(root):
                     return "REVIEW"
                 sources[name] = after
         if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
-                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in sources.items()):
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in lc_compatible(root, sources).items()):
             return "REVIEW"
         e = json.loads(payload)
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
@@ -1983,7 +2008,7 @@ def observe_ip_receipt(root):
                     pins[name] = after
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
                 x["pair"]["paa"] != ref["observed_sha"] or x["pair"]["play"] != ref["play"] or
-                len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in pins.items()) or
+                len(ref["source_blobs"]) != 9 or any(stem09_blob(root, k) != v for k,v in lc_compatible(root, pins, blobs=True).items()) or
                 len(x["pair"]["observed"]) != 35 or x["pair"]["count"] != 450 or
                 sum(r["paths"] for r in x["studyH"]["records"]) != 96 or
                 sum(r["paths"] for r in x["examH"]["records"]) != 162):
@@ -2272,6 +2297,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Inferencias 177 · " + observe_inference_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Inferencias E1 · " + observe_in_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · trazabilidad sin adjudicación.")
