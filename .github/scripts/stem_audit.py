@@ -1867,6 +1867,23 @@ def stem15_bound(root):
         return False
 
 
+def observe_vc_e1(root):
+    """Join VC E1 and its current consumer. This observation cannot grant PASS."""
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem15_sac_20261228"]["vc_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "237858d78fae023cc27fba89ce95e1a77ec1d8e471eed5d2ea77a00dc3c80b5c":
+            return "REVIEW"
+        payload = stem09_bytes(root, ref["receipt"])
+        if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        e = json.loads(payload)
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
+            len(e["study_rows"]) == 150 and len(e["rows"]) == 18 and not e["full_exam_enabled"]) else "REVIEW"
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_ip_receipt(root):
     """AA-15 continuity only. Preserve sparse and historical checkout semantics."""
     import hashlib
@@ -1919,7 +1936,7 @@ def observe_ip_receipt(root):
         if overlay is not None:
             pairs={'scripts/publish-proportions-exam.mjs': ['eb722783c7ea28c6f24ced4ecbb169b5d644daa6', '0508960930835a15e329df3db36f4ff220bccd92'], 'scripts/audit-teacher-pages.py': ['ea7da09cf96ca56d094d9e46b5b96612a252fefb', '06d2a21d8524c1747cce3a76ee4d77a1e5d47030'], 'src/revision-docente.js': ['36f53ac402eb49c462d31c8d705ca53915c1e863', 'ec1b0589380f8ac6ddb50fb509be44b056ab0ddd'], 'qa/certification/native-admission-segment-current.mjs': ['eb0c86576fd5ce85ad2b5ddf051110b91e9cf1bc', '32afc1c49e37333ace7427dc37403cd3eb0a139e']}
             if (overlay != pairs or any(pins.get(k)!=v[0] for k,v in pairs.items()) or
-                    stem09_blob(root,'scripts/publish-vc-pages.mjs')!='596a492151b7f7fb72ee6c2177068143e67c4214'):
+                    stem09_blob(root,'scripts/publish-vc-pages.mjs') not in ('596a492151b7f7fb72ee6c2177068143e67c4214','55549f646840591b6e7c2593d80af2fc0dd46ca0')):
                 return 'REVIEW'
             pins.update({k:v[1] for k,v in pairs.items()})
         if (hashlib.sha256(data).hexdigest() != ref["sha256"] or
@@ -2213,6 +2230,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · trazabilidad sin adjudicación.")
     stem15_lines.append("H15-03 · ESPANOL-01 · recibos 5fce7ea3, 8e2bfc7f y E1 si consta · " + observe_ip_receipt(Path(".")) + " · solo trazabilidad, sin PASS ni cierre C09.")
 
     runs_new = [r for r in runs if r["_new_sha"]]

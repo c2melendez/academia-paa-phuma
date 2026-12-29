@@ -4506,6 +4506,100 @@
         ]
       },
       "ip_observation": "H15-03 · 28-dic-2026 · ec3c5cdb429cabfc27549deb5d8269631e3bfa42, #426. El lector STEM-15 local daba REVIEW por cuatro dependencias compartidas. PR Pages 52426836977, build 162176343126, verificó las 177 identidades IP y 672 recorridos VC por superficie. Compatibilidad histórica limitada a cuatro transiciones y proyector VC exacto. Mantener 7.11 amplio y comprobar la publicación en main. Sin transferencia de aceptación."
+    },
+    "vc_c09_e1": {
+      "date": "2026-12-28",
+      "repository": "c2melendez/academia-paa-phuma",
+      "consumer": "AA",
+      "branch": "adm/vc-c09-f538700f",
+      "observed_sha": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+      "authority": "ADM/STEM v2.2 @0a59a638 · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "scope": "ESPANOL-01-VOCABULARIO",
+      "planner": "REVIEW_FULL_NATIVE_SCOPE",
+      "criteria_revision": "7.11",
+      "receipt": "qa/certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json",
+      "sha256": "112bfd864098c1edbcf94ca1cf58d460340d604460f8b1bb021ee2178e89d2c5",
+      "sources": {
+        "qa/certification/vc-bank.mjs": "b26dbdea71830a750bbc30aee5258bd53e7227221a575e5cc5fa78794fbf3ee8",
+        "qa/certification/vc-cases.txt": "bdd8c116fa38a5e04cb4dbb41f23b9a70160265f9a674ef02ab80b1241ac53f9",
+        "qa/certification/vc-oracle.mjs": "d8866b176b04f716391ac3aaf1a4bea63b590715ae2bed8cdb2c8119655fab70",
+        "qa/certification/vocabulary-context-repairs.mjs": "06e74edc2d77e5a049831ddbd52f53fb49afe2ab10c2231433844fdfd2a6aaf9",
+        "scripts/publish-vc-pages.mjs": "6519f31ff211b21c13837daa396ca525756695c52cf787d729d4a3e835d074ca",
+        "scripts/audit-teacher-pages.py": "458a087479c2d54760897125396bd487f8b702d9d1ec02fc7008c1b37a8f87c4",
+        "src/revision-docente.js": "98bdfda11a59a0a6ef32b9cfe9f21549e83aca58f82b1f932051272b9d70eb4c",
+        "scripts/publish-proportions-exam.mjs": "8ab5f3f34776eb6e20627ac67ec7156b0ebcc211dde73be3560d793a1e3eeecc",
+        "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+        "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+        "qa/certification/native-dossier-gate-current.mjs": "a3d3c0bb500cd881574dc5b589f87320ad85a6bb0867d17729019007b0e3c5b4",
+        "qa/certification/vc-c09.mjs": "b307e3ff9a42d7341143566afe015f966e2cc52441958ec8e2ec03d7c7c6bc00",
+        "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+        "qa/certification/native-admission-segment-current.mjs": "e017d93d558b27f6d6f404467393161578d3f625e9a91582fa8d088f7ea3fec5",
+        "tests/adm-vc-c09.test.js": "260c978fdbf6616b0a91b7bafa642729f779b5c3486b421d597115584e6ba243",
+        "tests/adm-vc-bank.test.js": "378d7b34d051aeef19fa7ac2424f9477a57b47013f8ec47864c98943189acf5e",
+        "src/certification/exclusiveSubtopic.js": "77cb1a0a411fe9ea9f77be02ee3b56cb82444a016c826ec58855323f69357689",
+        "src/certification/identity.js": "3b590bce37850fdd4e5f317414653deaced476082dbb8c1cb4812365b88fd2b1",
+        "qa/certification/incremental-index.mjs": "3baadf09ff3b0851e38827b8f3e6925b98a32794a9aef52f3f462b2ef0cc93d2",
+        "qa/certification/native-dossier-gate.mjs": "b8d4fb01a8e1e699061cadf520a678009095402a587a76fb10d0ff046d4a0dc6"
+      },
+      "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83",
+      "ci": {
+        "run": 52429045675,
+        "checkout": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+        "conclusion": "success",
+        "artifact": 18105951776,
+        "artifact_sha256": "sha256:ba9e3c7036b1d0977c5fef5194ba72464b1af60a41d5c6f5d5b61a0141f854ec"
+      },
+      "pages": {
+        "run": 52430064967,
+        "marker": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+        "build_job": 162187006870,
+        "deploy_job": 162187988299,
+        "artifact": 18106651745,
+        "artifact_sha256": "sha256:7de33920f296648990a5094f15c910b48cdbf6c6e3a1fcadc27fdd8c9fd734c9",
+        "destination": "github-pages",
+        "conclusion": "success",
+        "paths_per_surface": 672,
+        "files": {
+          "data/contractualPublished.js": "4f422e5ef42485d955f9df18f5c8ce0b4a6f6323294b41e1fc35e54b79039cbb",
+          "data/vocabularyStudyPublished.js": "b057067759ddf4ac051240923a866c6cc4d852225e705c315ee42a132d4a0754",
+          "data/questionBank.js": "efe8b4d61a6ca211bd596f1004c6118843aace25aaece4aee5a72b534c7f25e9",
+          "revision-docente-publica.json": "a89e2a208d0de491ec6af5183a8fa48b55642479237a78e1bffb34a38cc50a3c",
+          "src/revision-docente.js": "98bdfda11a59a0a6ef32b9cfe9f21549e83aca58f82b1f932051272b9d70eb4c",
+          "src/main.js": "a21ebcfdff41fec3befd54e21473977fe9b6a4e1b0df351201b55c15a0c06c9e",
+          "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+        }
+      },
+      "play": {
+        "checkout": "645528a46e2f36ab05fa37d81d29512592b58584",
+        "marker": "645528a46e2f36ab05fa37d81d29512592b58584",
+        "ci_checkout": "645528a46e2f36ab05fa37d81d29512592b58584",
+        "ci_run": 52420393072,
+        "pages_run": 52421482518,
+        "build_job": 162158306089,
+        "deploy_job": 162159396547,
+        "artifact": 18103490640,
+        "artifact_sha256": "sha256:d39e206bd2cd80f0f188829766689cd3876217a2a0dff45097a763d301d28d16",
+        "queue": 18103426076,
+        "queue_sha256": "sha256:829713d8730422966392e5c942c062c092b3e7e3c838f98742cdbfc26fe85215",
+        "rdg_status": "RDG_READY",
+        "plan_sha256": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+        "contract_sha256": "98b3bae4b1ab0b2d00dc373acd580c43c94e72a9bd66c114ae8cdb46dc08b88f",
+        "original_data": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+        "review_data": "ffad0b6a0adf3d92517de5d4a6fab784609348189362dc76ecc43e902933c3ba",
+        "change": "Cinco títulos de transferencia sustituidos por títulos neutros. Sin cambios de consigna, opciones, solución ni feedback.",
+        "supplement": {
+          "reading-principiante-1-3--quiz": "Cuatro semanas reformula periodo como intervalo completo de observación. La revisión de los lunes es parcial.",
+          "reading-principiante-0-3--construir": "La apertura a las once y el cierre a las dos se reformulan en la tercera pieza como distribución de las horas de servicio.",
+          "m3-reading-vocabulario-en-contexto-clasificar-principiante-1": "Distingue la reformulación expresa de banco como asiento para varias personas de las acepciones inferidas."
+        }
+      },
+      "policy": "18092123411 DEP-05 advisory · 18092853675 40+35 · PLAY eb236dd5 SIM 8e2bfc7f superseded. No dispatch.",
+      "sac": "RECOVER_EVIDENCE Play. PAA INVESTIGATE MAT-ARIT-01 and REVIEW_CURRENT_PAGES NATURALES-01/SIM outside VC. 18093676280 has no matching window. MEASURE_AND_CONTINUE",
+      "active_hours": null,
+      "cost": null,
+      "rate": null,
+      "queue": "168 pending E1 → 150 + 18 individual decisions. Integration and publication of the admission metadata pending. No change to the legacy 1042 index.",
+      "limits": "E1 only. E2/E3 pending. No mechanism promotion or global exam."
     }
   },
   "stem_revalidation_vc_m1_c9838134": {
@@ -4533,6 +4627,35 @@
       "STEM-15": {
         "decision": "REVIEW_FULL_NATIVE_SCOPE",
         "receipt": "stem15_sac_20261228.vc_m1_c9838134",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      }
+    }
+  },
+  "stem_revalidation_vc_c09_f538700f": {
+    "mechanisms": {
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_c09_e1",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_c09_e1",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_c09_e1",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_c09_e1",
+        "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "stem15_sac_20261228.vc_c09_e1",
         "cohort": "e3ea1b230bc78ad166d29e1e0e859585053b83325614c9cd356bbf120a35ad83"
       }
     }
