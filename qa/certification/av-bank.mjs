@@ -31,7 +31,9 @@ function task(k,i){
   count=3;sum=a+b+c;
   explanation='Retira la segunda lectura antes de agregar la correcta. El total corregido es '+(a+old+c)+' − '+old+' + '+b+' = '+sum+' kg.';
  }else{
-  const a=2+i%4,b=a+1+i%3,x=m-b,y=m+a;
+  // AV-G-01: nine Study cases had the same weighted samples as Play.
+  const a=[9,11,13,15,30,32,33,35,37].includes(i)?8:2+i%4;
+  const b=a+1+i%3,x=m-b,y=m+a;
   prompt=(exam?'En un concurso':'En una liga')+', '+a+' participantes promedian '+x+' puntos y otros '+b+' promedian '+y+'. ¿Qué promedio por participante tiene el conjunto?';
   count=a+b;sum=a*x+b*y;
   explanation='Recupera los puntos de ambos grupos. '+a+' × '+x+' + '+b+' × '+y+' = '+sum+' puntos entre '+count+' participantes.';

@@ -7083,5 +7083,170 @@
         "cohort": "MATEMATICAS-04 · Promedios"
       }
     }
+  },
+  "av_g_repair": {
+    "sources": {
+      "qa/certification/av-bank.mjs": "a6da3f086359b9014d264d1ba1cd5f7b3bd8b969005cad2f839d69ee54419176",
+      "tests/adm-av-bank.test.js": "675a4a7dae9b0bcf73fbfd4e37696c2a89ce842b93b387a6aaf7201585aebd0f"
+    },
+    "observation": "30 dic 2026 · ADM AA · adm/averages-m1-f9ba8b97 · ac30da4ec84694928b36aedccb6a97d845059084 · ADM/STEM v2.2 · AV-G-01. La comparación textual omitía nueve muestras ponderadas de Juegos coincidentes con Estudio avanzado. Conservar ID 10,12,14,16,31,33,34,36,38 y sustituir tamaños y valores. Revisión 7.11 por impacto · pruebas adm-av-bank.test.js con permutación y recálculo independiente. 612 firmas de datos distintas. Sin cambio de cupo, E1 pendiente. H11-10 y H14-03 abiertos hasta verificar Pages. H15-03 sin ahorro inferido.",
+    "pace": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-04/Promedios/162",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/av-bank.mjs",
+        "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+        "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+        "start": "2026-12-30T07:11:26.892466+00:00",
+        "end": "2026-12-30T07:11:27.616460+00:00",
+        "denominator": 162,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc",
+            "denominator": 162,
+            "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "start": "2026-12-30T07:11:26.892466+00:00",
+            "end": "2026-12-30T07:11:27.616460+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.00020110944444444445,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 162
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc",
+            "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "start": "2026-12-30T07:11:26.892466+00:00",
+            "end": "2026-12-30T07:11:27.616460+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "new_pass": 0
+  },
+  "stem_revalidation_av_g_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      }
+    }
   }
 }

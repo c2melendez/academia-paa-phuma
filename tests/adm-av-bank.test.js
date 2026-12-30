@@ -16,3 +16,15 @@ test('Promedios · separar legado y recalcular cada plaza desde datos visibles',
   }
  }
 });
+
+test('AV-G-01 · la permutación de dos grupos no cambia la muestra',()=>{
+ const key=([a,x,b,y])=>[a+':'+x,b+':'+y].sort().join('|');
+ const prior=[[3,33,4,40],[5,37,8,50],[3,48,5,56],[5,55,6,66],[4,41,5,50],[2,49,5,56],[3,29,4,36],[5,33,8,46],[3,44,5,52]];
+ const held=new Set(prior.map(key));
+ assert(held.has(key([4,40,3,33])));
+ const rows=preflightAV().filter(q=>q.level==='avanzado');
+ for(const q of rows){
+  const h=key(q.prompt.match(/\d+/g).map(Number));
+  assert(!held.has(h),q.id);held.add(h);
+ }
+});

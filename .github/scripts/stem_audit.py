@@ -1913,6 +1913,10 @@ def observe_av_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["av_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "795e56aa70bb17f812d618e3db5018352f3697f389a502a87d9f51449152e65f":
             return "REVIEW"
+        delta = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["av_g_repair"]
+        if hashlib.sha256(json.dumps(delta, sort_keys=True).encode()).hexdigest() != "ff891cda3629be337ebd66475dff4feeaa650b3e761580b61b07d1a0c2f66945":
+            return "REVIEW"
+        ref["sources"].update(delta["sources"])
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
         return "MATCHED"
