@@ -16,7 +16,7 @@ function change(text,needle,value){
 }
 export async function publishProbability(root){
  const file=p=>resolve(root,p),read=p=>readFileSync(file(p),'utf8');
- const load=p=>import(pathToFileURL(file(p)).href+'?av');
+ const load=p=>import(pathToFileURL(file(p)).href+'?pb');
  const all=preflightPB(),study=all.filter(q=>q.bankRole==='estudio'),exam=all.filter(q=>q.bankRole==='simulacro');
  const main='src/main.js',bank='data/questionBank.js',teacher='revision-docente-publica.json';
  const receipt=JSON.parse(read('adm92.json'));
