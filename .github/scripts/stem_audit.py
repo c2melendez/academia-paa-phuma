@@ -1255,6 +1255,18 @@ def assess_paa_stem09_observation(obs):
 STEM09_SOURCES = ('.github/workflows/deploy.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/criterion-impact.mjs', 'package.json', 'scripts/qa-module.mjs', 'tests/wait-exact-ci.test.js', 'tests/qa-module.test.js', 'tests/stem-adm-mechanisms.test.js', 'scripts/build-current.mjs')
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=512)
+def _sparse_at_commit(root, path, revision, index_identity):
+    # Only immutable objects. Changed index or checkout requires a new sparse check.
+    state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
+    if state.strip() != "S " + path:
+        raise ValueError(path)
+    return subprocess.check_output(["git", "show", revision + ":" + path], cwd=root)
+
+
 def stem09_bytes(root, path):
     """Read omitted sparse paths from this checkout, never replace a deleted file."""
     import hashlib
@@ -1264,6 +1276,19 @@ def stem09_bytes(root, path):
     if f.is_file():
         data = f.read_bytes()
     else:
+        # The CI checkout is read-only here. Always prefer the worktree above.
+        import re
+        git = root / ".git"
+        try:
+            head = (git / "HEAD").read_text().strip()
+            if re.fullmatch(r"ref: refs/heads/[a-zA-Z0-9_./-]+", head) and ".." not in head:
+                head = (git / head[5:]).read_text().strip()
+            idx = (git / "index").stat()
+        except OSError:
+            head = ""
+        if re.fullmatch("[0-9a-f]{40}", head) and not os.environ.get("GIT_INDEX_FILE") and not os.environ.get("GIT_DIR"):
+            return _sparse_at_commit(root.resolve(), path, head,
+                                     (idx.st_dev, idx.st_ino, idx.st_size, idx.st_mtime_ns, idx.st_ctime_ns))
         state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
         if state.strip() != "S " + path:
             raise ValueError(path)

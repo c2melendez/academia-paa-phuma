@@ -6894,5 +6894,6 @@
         "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
       }
     }
-  }
+  },
+  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"}
 }
