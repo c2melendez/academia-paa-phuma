@@ -1870,7 +1870,7 @@ def stem15_bound(root):
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'd1b35109dc7582320ad4bb062f6706cc437136a31121a594945e3a5b35ae8e9a':
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'aa2c1f8a3030c0357bd18deba11daf071309085c255a7199e27d30e49594a993':
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
