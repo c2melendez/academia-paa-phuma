@@ -1644,3 +1644,16 @@ class PowersE1Test(unittest.TestCase):
         for path in ['qa/certification/evidence/ADM-MATEMATICAS-01-pt-c09-pages-e1.json', 'qa/certification/pt-c09.mjs', 'scripts/publish-pt-pages.mjs', 'tests/adm-pt-c09.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_pt_e1(root), "REVIEW", path)
+
+class FactorsM1Test(unittest.TestCase):
+    def test_mc_m1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_mc_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_pt_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/mc-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-mc-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-mc-bank.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_mc_m1(root), "REVIEW", path)

@@ -10602,5 +10602,228 @@
         "cohort": "e48fef1875a20ccf3f3acc98e942b8579630d0f0bae392ace5e171d4ae584da2"
       }
     }
+  },
+  "mc_m1": {
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/mc-m1-71c4db32",
+    "observed_sha": "71c4db3291e8db4739778996e31618562edb453f",
+    "date": "2026-12-30",
+    "consumer": "AA",
+    "authority": "ADM y STEM v2.2",
+    "scope": "MCD y MCM",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      "qa/certification/mc-bank.mjs": "c72a98f041ae4435952f48c6735f7f73e68678ee446bba28583ebede2ad9012f",
+      "qa/certification/native-admission-segment-current.mjs": "25c896b80d83e9a18eb2d5228ea7c4a3b9b77919e49e796f68b0327874ef1c71",
+      "scripts/audit-teacher-pages.py": "3871c25d6a81afa8c4d06ba4b4937cefe18829a0ff25d0f36026ffa2df2b9dcf",
+      "scripts/publish-mc-pages.mjs": "17cf4af01ddcdf52ef0df9f5414de1a2722d40ffdc93637aa346cdfc2f388c9c",
+      "scripts/publish-proportions-exam.mjs": "77aa5c7e3f104c1e917121a01324aeece0addc20790dc17fc7bd45d552429196",
+      "src/revision-docente.js": "41d082abb074e5ad2b56d54a77c5c90f493606f77a5860b7f34bf567e90b3e94",
+      "tests/adm-mc-bank.test.js": "d09a64c330528670381bea51471f87a0d7c7a4dce864b63d3e360caf539d08d9",
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d"
+    },
+    "dependencies": {
+      "qa/certification/native-admission-segment-current.mjs": [
+        "dd742db818abd958c87b90bac461d8e9691a5ac9dbb81f81918bc2291af8614f",
+        "25c896b80d83e9a18eb2d5228ea7c4a3b9b77919e49e796f68b0327874ef1c71"
+      ],
+      "scripts/audit-teacher-pages.py": [
+        "29ab84d5cbf764d9bcd19192e946ca8ea54dd83cac9f1d8777a40348eb96ca1c",
+        "3871c25d6a81afa8c4d06ba4b4937cefe18829a0ff25d0f36026ffa2df2b9dcf"
+      ],
+      "scripts/publish-proportions-exam.mjs": [
+        "7b03e0cb507f9e062f13fad1a3922044bcc4d2473f733ee6a21d7918ccbb42b3",
+        "77aa5c7e3f104c1e917121a01324aeece0addc20790dc17fc7bd45d552429196"
+      ],
+      "src/revision-docente.js": [
+        "02ab032222cba714c9b054fbc6a77d7a1baf7f6eaa647a03af355a4fcbfb0165",
+        "41d082abb074e5ad2b56d54a77c5c90f493606f77a5860b7f34bf567e90b3e94"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "MCD y MCM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e",
+      "denominator": 165,
+      "before_sha": "71c4db3291e8db4739778996e31618562edb453f",
+      "after_sha": "71c4db3291e8db4739778996e31618562edb453f",
+      "start": "2026-12-30T22:10:26+00:00",
+      "end": "2026-12-30T22:13:10.222640+00:00",
+      "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.0456174,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 165
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "MCD y MCM",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e",
+      "before_sha": "71c4db3291e8db4739778996e31618562edb453f",
+      "after_sha": "71c4db3291e8db4739778996e31618562edb453f",
+      "start": "2026-12-30T22:10:26+00:00",
+      "end": "2026-12-30T22:13:10.222640+00:00",
+      "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e",
+    "new_pass": 0,
+    "coordinator": {
+      "run": 52821505860,
+      "artifact": 18270817288,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 0,
+        "run_outcomes": {
+          "success": 5
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 2993.0
+        },
+        "runner_seconds": 2993.0,
+        "failed_job_seconds": 0,
+        "non_success_run_runner_seconds": 0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "06744050734d36cf5686c9d014a51f009f4ceacf",
+        "PLAY": "f9f87700e7054edb64c86d294ca736ead20a0ec0",
+        "SIM": "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+        "UNI": "3f44e1d762ca2953960104d14c025feb27786cee"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "PARCIAL",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "30 dic 2026 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 71c4db3291e8db4739778996e31618562edb453f · adm/mc-m1-71c4db32 · 7.11 REVIEW_FULL_NATIVE_SCOPE · MCD y MCM. H11-10/H14-03/H15-03. 150 prácticas y 15 reservas propias, cinco por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (52846082559/18280510732). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física.",
+    "projection": "PENDING",
+    "repair_rank": {
+      "finding": "30 dic 2026 · ADM/AA · c2melendez/academia-paa-phuma · adm/mc-m1-71c4db32 · 0b19d141d5feb962746b125fbdfe601f1b86993a · ADM y STEM v2.2 · H11-10 / H14-03 / H15-03. MC-01 a MC-03. 7.11 DIAGNOSE → RUN. En los 165 ID se podía elegir por rango numérico (2, 3, 3 según nivel). Se varían distractores y ciclos transcurridos. tests/adm-mc-bank.test.js comprueba diversidad en los seis estratos, enumeración y rechazo de 495 claves incorrectas y 165 conjuntos repetidos. Proyección local 150 + 15. CI y H de la nueva huella pendientes. Sin PASS, ventana SAC no comparable. Revisar el marcador y la cobertura por ID antes de E1.",
+      "prior": {
+        "qa/certification/mc-bank.mjs": "67939e10bc18ea98106842c0c61d0d939e69793f3addcf0977d9896dbafbdeda",
+        "tests/adm-mc-bank.test.js": "fa22c6fe18dfd8114ec59efe5dd8d890d58ee903667db784b8f6baf1a30e7617"
+      },
+      "projection_sha256": "8fab19c2024a43c8c77a2cfba44cc4459142a400292ece701269dd40d9864ef9"
+    }
+  },
+  "stem_revalidation_mc_m1_71c4db32": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "fffe0940dc0e78795862d31bbe0b740c492d485aeb3653831a7968b66dc5123e"
+      }
+    }
   }
 }
