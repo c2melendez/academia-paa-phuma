@@ -1867,6 +1867,29 @@ def stem15_bound(root):
         return False
 
 
+def observe_bm_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'd1b35109dc7582320ad4bb062f6706cc437136a31121a594945e3a5b35ae8e9a':
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def bm_successor(root, pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('17eb44b599004d330866f81117778d7df782e616', 'e0ddaa16dde4885fcbf346fd5513c70144bc894c'), 'scripts/audit-teacher-pages.py': ('5d99c5579445d9009663c7e71d043cea71ea4222', 'e288125e51351b09b964e31915544b6abcf6e9db'), 'scripts/publish-proportions-exam.mjs': ('9734e8cc5619e7bfc33215d56679504d3f403d57', '1988077e3c8ea3ed7bcb47db1aaf4577704c99bd'), 'src/revision-docente.js': ('78e46c8b82713182eb92c6d55ec4d25feb92a429', '515b3d640536b1063618129ca370f517dd06359c')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('040bd326a71f775a024a2cb4e8b951275eaaf2f04f4b055c7afa7d83c73bbf4c', 'd62f8f0fb8c5426d50f9c1573fb8e30620b055704db2a4bd07fda911edb30696'), 'scripts/audit-teacher-pages.py': ('163bc9e294f8e849d04be59ed857f61d19039e3e5e9654f25b95b6a8ba63190c', '2bebc173de2d4897f52159985efc6e89aed63561b941c40a43a4f23b714424d2'), 'scripts/publish-proportions-exam.mjs': ('c160ef35af9e27a389c5d91a8ce4fb3b2eb671e67270ec93bd6716e0410838fb', '90b2331efba27ecceaa4f33baff35303c75235aaa8b50ff60c429069fc0826ed'), 'src/revision-docente.js': ('fa7659f0493bd82e3db7ef21402d764a77b8815ef4c9844630a087b7bb4d1b6a', '24e8ebd2ae0364d1dcff5fff104fdb648d83f3686f921fe04bd3e1bb3412fd79')}
+    if observe_bm_m1(root) != "MATCHED":
+        return pins
+    result = dict(pins)
+    for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    return result
+
+
 def observe_co_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["co_m1"]
@@ -1876,7 +1899,7 @@ def observe_co_m1(root):
         for key, (before, after) in {'scripts/publish-co-pages.mjs': ('7e335e17c2d859463881a55e173e01d9c95a480d03282a6c35d9526f1b922660', '871674a03b6a29fde9fa5dd81f8529e73c4fb7288c4b67006141d98a85ad2e2d')}.items():
             if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == after:
                 pins[key] = after
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in bm_successor(root, pins).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1895,7 +1918,7 @@ def co_successor(root, pins, blobs=False):
     for name, (old, new) in successor.items():
         if result.get(name) == old:
             result[name] = new
-    return result
+    return bm_successor(root, result, blobs)
 
 
 def observe_cn_m1(root):
@@ -2498,6 +2521,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Biomoléculas M1 · " + observe_bm_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Conectores E1 · " + observe_cn_e1(Path(".")) + " · trazabilidad sin despacho.")
