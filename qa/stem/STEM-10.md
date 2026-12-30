@@ -247,3 +247,10 @@ PAA · 150 Estudio y 18 Simulacro · 84110560cac7e7f15cec08c2749bb479f04e45e1 ma
 ### 2026-12-30 · STEM-10 · [Promedios E1](../certification/stem-adm-matrix-2026-12-16.json) · av_c09_e1
 
 AA · Promedios · 30 dic 2026 · main c8bd80a123657f003f0342d25380ac1df4920a79 · ADM y STEM v2.2. AV-AA-01 · 54 antecedentes separados. 150 de Estudio y 12 exclusivos de Simulacro. 648 recorridos por superficie. E1 en Pages, ejecución 52703693803 y CI 52702378573. 7.11 REVIEW por contenido sustituido. tests/adm-av-c09.test.js · public-c09.mjs. H11-10 y H14-03 · cotejar integración y marcador sucesor. H15-03 · MEASURE_AND_CONTINUE en ventana inicial, sin serie equivalente del coordinador ni ahorro inferido. Sin aprobación docente ni H físico. Proyección automática pendiente.
+
+
+### 2026-12-30 · STEM-10 · [Probabilidad m1](../certification/stem-adm-matrix-2026-12-16.json) · pb_m1
+
+30 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main cd329eaaace1430382088eb916d3b38c2a2b5410 · ADM y STEM v2.2 · Probabilidad · PAA complementaria, calibración limitada. PB-G-02 · 39 registros previos, 21 enunciados, incluidos porcentajes y gráficos. Aislarlos del selector publicado. Proyección de 50+5 por nivel. PB-05-01 · Control de cambios en archivos compartidos con Promedios mediante sucesión exacta y prueba de mutación. Conservar los pendientes previos. tests/adm-pb-bank.test.js · scripts/audit-teacher-pages.py. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52696253493 anterior a ambos consumidores, sin SAC comparable. Candidatos locales sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Proyección programada pendiente.
+
+30 dic 2026 · PB-04-01 · PR 447, ejecución 52766475467, revisión 446a39d. publish-pb-pages.mjs compartía la caché de importación ?av con Promedios. Fallo reproducido al precargar questionBank.js y contractualPublished.js. Con ?pb se proyectan 150+15 y se agotan sin repetición los tres niveles. Verificar el orden completo en CI y Pages. Sin cambio de reactivos.

@@ -68,6 +68,8 @@ export async function publishExam(root){
   await publishBiomolecules(root);
   const {publishAverages}=await import('./publish-av-pages.mjs');
   await publishAverages(root);
+  const {publishProbability}=await import('./publish-pb-pages.mjs');
+  await publishProbability(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

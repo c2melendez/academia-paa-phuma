@@ -31,6 +31,10 @@ export function teacherQuotas(b){
     if(per_level!==6)throw Error('Cupo de Conectores inválido');
     quotas[subtopic]={estudio:50};
    }
+   if(subtopic==='Probabilidad'){
+    if(per_level!==5)throw Error('Cupo de Probabilidad inválido');
+    quotas[subtopic]={estudio:50};
+   }
    if(subtopic==='Promedios'){
     if(per_level!==4)throw Error('Cupo de Promedios inválido');
     quotas[subtopic]={estudio:50};
