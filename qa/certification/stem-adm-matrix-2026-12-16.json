@@ -7858,5 +7858,519 @@
         "cohort": "Probabilidad"
       }
     }
+  },
+  "pb_e1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "scope": "MATEMATICAS-04/Probabilidad",
+    "criterion": "7.11",
+    "cohort": "c6e26e6b01faaf84f8c1ba88ef2ed235e7012e7a28f6bdc5ab84e03805f7b534",
+    "items": 165,
+    "baseline": 0,
+    "individual_decisions": 165,
+    "planner": "REVIEW",
+    "coordinator": 52696253493,
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-04/Probabilidad",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "before_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+        "after_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+        "start": "2026-12-30T13:58:11.344327+00:00",
+        "end": "2026-12-30T13:59:45.721229+00:00",
+        "denominator": 39,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "8ab9c23b4cc0cb832fa6ed5ecb5973b39b738813fece6679b73b5a12f4759292"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Probabilidad",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "8ab9c23b4cc0cb832fa6ed5ecb5973b39b738813fece6679b73b5a12f4759292",
+            "denominator": 39,
+            "before_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+            "after_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+            "start": "2026-12-30T13:58:11.344327+00:00",
+            "end": "2026-12-30T13:59:45.721229+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.02621580611111111,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 39
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Probabilidad",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "MATEMATICAS-04/Probabilidad",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "8ab9c23b4cc0cb832fa6ed5ecb5973b39b738813fece6679b73b5a12f4759292",
+            "before_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+            "after_sha": "cd329eaaace1430382088eb916d3b38c2a2b5410",
+            "start": "2026-12-30T13:58:11.344327+00:00",
+            "end": "2026-12-30T13:59:45.721229+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      },
+      "comparison": {
+        "STEM-01": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-02": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-03": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-04": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-05": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-06": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-07": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-08": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-09": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-10": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-11": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-12": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-13": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-14": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ],
+        "STEM-15": [
+          "f9ba8b97550657b785e1b62474d3b6019d6e2453",
+          "PARCIAL"
+        ]
+      }
+    },
+    "tests": "tests/adm-pb-bank.test.js · scripts/audit-teacher-pages.py",
+    "history": "30 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main 499e005051c4a5d9192379b0b8303a6d6a867c33 · ADM y STEM v2.2 · Probabilidad · PAA complementaria, calibración limitada. PB-G-02 · 39 registros previos, 21 enunciados, incluidos porcentajes y gráficos. Aislarlos del selector publicado. Proyección de 50+5 por nivel. PB-05-01 · Control de cambios en archivos compartidos con Promedios mediante sucesión exacta y prueba de mutación. Conservar los pendientes previos. tests/adm-pb-bank.test.js · scripts/audit-teacher-pages.py. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52696253493 anterior a ambos consumidores, sin SAC comparable. Admisión individual sobre E1. Verificar integración y despliegue sucesor. Sin examen global, dictamen docente ni medición física H. Sin autorización de REUSE ni PASS de mecanismo. Proyección programada pendiente. SAC CONTINUE · 165 decisiones en recibo local. CI 52768668711 y Pages 52770169481 verificados. PB-04-01 · verificados en Pages la caché independiente y el selector completo tras el fallo de 52766475467.",
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json",
+    "sha256": "a0606569a36029731120a1d0ead631b5471cabd5bb67761dd69f8a4feb092148",
+    "ci": {
+      "run": 52768668711,
+      "checkout": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+      "status": "SUCCESS",
+      "job": 163327514021,
+      "artifact": 18247952849,
+      "digest": "5c06f5f433803e916e4d6cf9acf14a3c051136f1b007d3efc560e31c7e2bd00d"
+    },
+    "pages": {
+      "run": 52770169481,
+      "marker": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+      "deploy_job": 163334278432,
+      "build_job": 163332642921,
+      "artifact": 18249586552,
+      "digest": "60b1d01ed3d795ca6557ff305db2b0ac11f7e6ffbdaa81b617a852bcc92e5ca4"
+    },
+    "pace": "CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "MATEMATICAS-04/Probabilidad",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/academia-paa-phuma",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json",
+      "before_sha": "d73649306197e5c37a9aaa08132a993f01b7e9ba",
+      "after_sha": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+      "start": "2026-12-30T14:02:53.054059+00:00",
+      "end": "2026-12-30T14:33:15.851660+00:00",
+      "denominator": 165,
+      "accepted_before": [],
+      "accepted_after": [
+        "adm-pb-estudio-basico-1",
+        "adm-pb-estudio-basico-2",
+        "adm-pb-estudio-basico-3",
+        "adm-pb-estudio-basico-4",
+        "adm-pb-estudio-basico-5",
+        "adm-pb-estudio-basico-6",
+        "adm-pb-estudio-basico-7",
+        "adm-pb-estudio-basico-8",
+        "adm-pb-estudio-basico-9",
+        "adm-pb-estudio-basico-10",
+        "adm-pb-estudio-basico-11",
+        "adm-pb-estudio-basico-12",
+        "adm-pb-estudio-basico-13",
+        "adm-pb-estudio-basico-14",
+        "adm-pb-estudio-basico-15",
+        "adm-pb-estudio-basico-16",
+        "adm-pb-estudio-basico-17",
+        "adm-pb-estudio-basico-18",
+        "adm-pb-estudio-basico-19",
+        "adm-pb-estudio-basico-20",
+        "adm-pb-estudio-basico-21",
+        "adm-pb-estudio-basico-22",
+        "adm-pb-estudio-basico-23",
+        "adm-pb-estudio-basico-24",
+        "adm-pb-estudio-basico-25",
+        "adm-pb-estudio-basico-26",
+        "adm-pb-estudio-basico-27",
+        "adm-pb-estudio-basico-28",
+        "adm-pb-estudio-basico-29",
+        "adm-pb-estudio-basico-30",
+        "adm-pb-estudio-basico-31",
+        "adm-pb-estudio-basico-32",
+        "adm-pb-estudio-basico-33",
+        "adm-pb-estudio-basico-34",
+        "adm-pb-estudio-basico-35",
+        "adm-pb-estudio-basico-36",
+        "adm-pb-estudio-basico-37",
+        "adm-pb-estudio-basico-38",
+        "adm-pb-estudio-basico-39",
+        "adm-pb-estudio-basico-40",
+        "adm-pb-estudio-basico-41",
+        "adm-pb-estudio-basico-42",
+        "adm-pb-estudio-basico-43",
+        "adm-pb-estudio-basico-44",
+        "adm-pb-estudio-basico-45",
+        "adm-pb-estudio-basico-46",
+        "adm-pb-estudio-basico-47",
+        "adm-pb-estudio-basico-48",
+        "adm-pb-estudio-basico-49",
+        "adm-pb-estudio-basico-50",
+        "adm-pb-estudio-intermedio-1",
+        "adm-pb-estudio-intermedio-2",
+        "adm-pb-estudio-intermedio-3",
+        "adm-pb-estudio-intermedio-4",
+        "adm-pb-estudio-intermedio-5",
+        "adm-pb-estudio-intermedio-6",
+        "adm-pb-estudio-intermedio-7",
+        "adm-pb-estudio-intermedio-8",
+        "adm-pb-estudio-intermedio-9",
+        "adm-pb-estudio-intermedio-10",
+        "adm-pb-estudio-intermedio-11",
+        "adm-pb-estudio-intermedio-12",
+        "adm-pb-estudio-intermedio-13",
+        "adm-pb-estudio-intermedio-14",
+        "adm-pb-estudio-intermedio-15",
+        "adm-pb-estudio-intermedio-16",
+        "adm-pb-estudio-intermedio-17",
+        "adm-pb-estudio-intermedio-18",
+        "adm-pb-estudio-intermedio-19",
+        "adm-pb-estudio-intermedio-20",
+        "adm-pb-estudio-intermedio-21",
+        "adm-pb-estudio-intermedio-22",
+        "adm-pb-estudio-intermedio-23",
+        "adm-pb-estudio-intermedio-24",
+        "adm-pb-estudio-intermedio-25",
+        "adm-pb-estudio-intermedio-26",
+        "adm-pb-estudio-intermedio-27",
+        "adm-pb-estudio-intermedio-28",
+        "adm-pb-estudio-intermedio-29",
+        "adm-pb-estudio-intermedio-30",
+        "adm-pb-estudio-intermedio-31",
+        "adm-pb-estudio-intermedio-32",
+        "adm-pb-estudio-intermedio-33",
+        "adm-pb-estudio-intermedio-34",
+        "adm-pb-estudio-intermedio-35",
+        "adm-pb-estudio-intermedio-36",
+        "adm-pb-estudio-intermedio-37",
+        "adm-pb-estudio-intermedio-38",
+        "adm-pb-estudio-intermedio-39",
+        "adm-pb-estudio-intermedio-40",
+        "adm-pb-estudio-intermedio-41",
+        "adm-pb-estudio-intermedio-42",
+        "adm-pb-estudio-intermedio-43",
+        "adm-pb-estudio-intermedio-44",
+        "adm-pb-estudio-intermedio-45",
+        "adm-pb-estudio-intermedio-46",
+        "adm-pb-estudio-intermedio-47",
+        "adm-pb-estudio-intermedio-48",
+        "adm-pb-estudio-intermedio-49",
+        "adm-pb-estudio-intermedio-50",
+        "adm-pb-estudio-avanzado-1",
+        "adm-pb-estudio-avanzado-2",
+        "adm-pb-estudio-avanzado-3",
+        "adm-pb-estudio-avanzado-4",
+        "adm-pb-estudio-avanzado-5",
+        "adm-pb-estudio-avanzado-6",
+        "adm-pb-estudio-avanzado-7",
+        "adm-pb-estudio-avanzado-8",
+        "adm-pb-estudio-avanzado-9",
+        "adm-pb-estudio-avanzado-10",
+        "adm-pb-estudio-avanzado-11",
+        "adm-pb-estudio-avanzado-12",
+        "adm-pb-estudio-avanzado-13",
+        "adm-pb-estudio-avanzado-14",
+        "adm-pb-estudio-avanzado-15",
+        "adm-pb-estudio-avanzado-16",
+        "adm-pb-estudio-avanzado-17",
+        "adm-pb-estudio-avanzado-18",
+        "adm-pb-estudio-avanzado-19",
+        "adm-pb-estudio-avanzado-20",
+        "adm-pb-estudio-avanzado-21",
+        "adm-pb-estudio-avanzado-22",
+        "adm-pb-estudio-avanzado-23",
+        "adm-pb-estudio-avanzado-24",
+        "adm-pb-estudio-avanzado-25",
+        "adm-pb-estudio-avanzado-26",
+        "adm-pb-estudio-avanzado-27",
+        "adm-pb-estudio-avanzado-28",
+        "adm-pb-estudio-avanzado-29",
+        "adm-pb-estudio-avanzado-30",
+        "adm-pb-estudio-avanzado-31",
+        "adm-pb-estudio-avanzado-32",
+        "adm-pb-estudio-avanzado-33",
+        "adm-pb-estudio-avanzado-34",
+        "adm-pb-estudio-avanzado-35",
+        "adm-pb-estudio-avanzado-36",
+        "adm-pb-estudio-avanzado-37",
+        "adm-pb-estudio-avanzado-38",
+        "adm-pb-estudio-avanzado-39",
+        "adm-pb-estudio-avanzado-40",
+        "adm-pb-estudio-avanzado-41",
+        "adm-pb-estudio-avanzado-42",
+        "adm-pb-estudio-avanzado-43",
+        "adm-pb-estudio-avanzado-44",
+        "adm-pb-estudio-avanzado-45",
+        "adm-pb-estudio-avanzado-46",
+        "adm-pb-estudio-avanzado-47",
+        "adm-pb-estudio-avanzado-48",
+        "adm-pb-estudio-avanzado-49",
+        "adm-pb-estudio-avanzado-50",
+        "adm-pb-simulacro-basico-1",
+        "adm-pb-simulacro-basico-2",
+        "adm-pb-simulacro-basico-3",
+        "adm-pb-simulacro-basico-4",
+        "adm-pb-simulacro-basico-5",
+        "adm-pb-simulacro-intermedio-1",
+        "adm-pb-simulacro-intermedio-2",
+        "adm-pb-simulacro-intermedio-3",
+        "adm-pb-simulacro-intermedio-4",
+        "adm-pb-simulacro-intermedio-5",
+        "adm-pb-simulacro-avanzado-1",
+        "adm-pb-simulacro-avanzado-2",
+        "adm-pb-simulacro-avanzado-3",
+        "adm-pb-simulacro-avanzado-4",
+        "adm-pb-simulacro-avanzado-5"
+      ],
+      "cohort_sha256": "c6e26e6b01faaf84f8c1ba88ef2ed235e7012e7a28f6bdc5ab84e03805f7b534"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "MATEMATICAS-04/Probabilidad",
+          "repository": "c2melendez/academia-paa-phuma",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "c6e26e6b01faaf84f8c1ba88ef2ed235e7012e7a28f6bdc5ab84e03805f7b534",
+          "denominator": 165,
+          "before_sha": "d73649306197e5c37a9aaa08132a993f01b7e9ba",
+          "after_sha": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+          "start": "2026-12-30T14:02:53.054059+00:00",
+          "end": "2026-12-30T14:33:15.851660+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json",
+          "added": 165,
+          "revoked": 0,
+          "net": 165,
+          "coverage": 1.0,
+          "wall_hours": 0.5063326669444445,
+          "rate_wall": 325.87271328101775,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "COMPLETE_COHORT",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 165,
+          "remaining_in_cohort": 0
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "MATEMATICAS-04/Probabilidad",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "scope": "MATEMATICAS-04/Probabilidad",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "c6e26e6b01faaf84f8c1ba88ef2ed235e7012e7a28f6bdc5ab84e03805f7b534",
+          "before_sha": "d73649306197e5c37a9aaa08132a993f01b7e9ba",
+          "after_sha": "499e005051c4a5d9192379b0b8303a6d6a867c33",
+          "start": "2026-12-30T14:02:53.054059+00:00",
+          "end": "2026-12-30T14:33:15.851660+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json",
+          "signals": [],
+          "action": "CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "product_delta": 165,
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json": "a0606569a36029731120a1d0ead631b5471cabd5bb67761dd69f8a4feb092148",
+      "qa/certification/native-admission-segment-current.mjs": "c73c998dad0f55cd8f8887dedc10bde1f4d2d179e6133b2f75ff19a848e8fc87",
+      "qa/certification/pb-bank.mjs": "c78e8b3616061708be045f154c581484af11ffb867316f8ff3717fd06cc70cd7",
+      "qa/certification/pb-c09.mjs": "f42447c9a8e794ce8f62c73178b834780371c58c11d2c4a5db02664d2e3946ee",
+      "scripts/audit-teacher-pages.py": "88d40cc09739e19c3fae13aeb9cf5a2d4580fcb9d41887f0efdc6dbe0e4c3807",
+      "scripts/publish-pb-pages.mjs": "1b861ee2ff40a18874f738a4a7d4c64ff95d3d1025790fdf163985e33d538518",
+      "scripts/publish-proportions-exam.mjs": "faacde16126be873eab4e80f75c4cd6e93abe23473ad1b54ee288902bd3eb744",
+      "src/revision-docente.js": "74cebb0a68c9524b606e4f0d75e8b9e95b6a5e8204a0c4aa18a3e5d8145b9eb5",
+      "tests/adm-pb-bank.test.js": "d8643005c01e3a8a2c0b7452e044545e7acfe8b84f2b89ec85e6a03967ae8ac9",
+      "tests/adm-pb-c09.test.js": "0680ca0a716f1fb9afabe7722fd966360aa21c8ae25d7f8244d97054f7ac8a0a"
+    }
+  },
+  "stem_revalidation_pb_e1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "pb_e1",
+        "cohort": "Probabilidad"
+      }
+    }
   }
 }
