@@ -1908,13 +1908,34 @@ def observe_bm_e1(root):
         return "REVIEW"
 
 
+def pb_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('e1f884b8797e695d8d543eed8af7ee375e055ee6', '40338611741229390e2d03888388b6dc8e4b2fca'), 'scripts/audit-teacher-pages.py': ('c3ccb2894e363f8ab90f659ea9ad54e689823f61', '55909d7493edd2d151f3142acc4905b310ed8c91'), 'scripts/publish-proportions-exam.mjs': ('16b7990127b1ed18886b9973856d6bba77afe0ce', '7932a5e2a4638d71b886804ca1784cb2aec4d948'), 'src/revision-docente.js': ('56b930b81d1fdefa2020f540c1d78c7dd6136e13', '5b90a0884a4d6dd040e3f442104f5e8d94b3fce8')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('9ef68e9957bc70769a19a3415227467fddbbd4ab348d45346f893a69e9da6dc9', 'c73c998dad0f55cd8f8887dedc10bde1f4d2d179e6133b2f75ff19a848e8fc87'), 'scripts/audit-teacher-pages.py': ('b5e2b649155255fe81912d15571b5477dfebb08bcbfe2d8decf2fa46ab6588c5', '88d40cc09739e19c3fae13aeb9cf5a2d4580fcb9d41887f0efdc6dbe0e4c3807'), 'scripts/publish-proportions-exam.mjs': ('593d6ef792c83ebf55a74865d54aec8342ef7b3d6fa559406c6c4266faaafe14', 'faacde16126be873eab4e80f75c4cd6e93abe23473ad1b54ee288902bd3eb744'), 'src/revision-docente.js': ('5aa50054ee07327cdf1ca4fa5826540c4ba9d1fb67f6048cfc5b15c85a04f5b7', '74cebb0a68c9524b606e4f0d75e8b9e95b6a5e8204a0c4aa18a3e5d8145b9eb5')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_pb_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["pb_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b76ba623391fabd8eee367ecfe3e22eb052932ff9510b1e541c6636a37812660":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def av_e1_pins(pins, blobs=False):
     changes = {'scripts/publish-av-pages.mjs': ('7ee7734a4aa5cd973d0adfda3d8117e5af367fa1', 'e91894896d86866769371ddbb39a7a979cb1cad3')} if blobs else {'scripts/publish-av-pages.mjs': ('45078298b0bbb2dc837848f5cb9781fafab29a7e75edb6f256b06229f5bfcc0a', '62bc9f5704b40ad710073307c9a372f8579d702e154db1d2bb1e486bbebb6d7a')}
     result = dict(pins)
     for k, (old, new) in changes.items():
         if result.get(k) == old:
             result[k] = new
-    return result
+    return pb_m1_pins(result, blobs)
 
 
 def observe_av_e1(root):
@@ -1922,7 +1943,7 @@ def observe_av_e1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["av_c09_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "161ce134f09bd4be6b2495ab1778c58b03930adbefefc302595c96ed67cf06b8":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pb_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         e = json.loads(stem09_bytes(root, ref["receipt"]))
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
@@ -2619,6 +2640,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios E1 · " + observe_av_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios M1 · " + observe_av_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Biomoléculas E1 · " + observe_bm_e1(Path(".")) + " · solo trazabilidad.")
