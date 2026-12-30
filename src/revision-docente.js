@@ -31,6 +31,10 @@ export function teacherQuotas(b){
     if(per_level!==6)throw Error('Cupo de Conectores inválido');
     quotas[subtopic]={estudio:50};
    }
+   if(subtopic==='Potencias'){
+    if(per_level!==5)throw Error('Cupo de Potencias inválido');
+    quotas[subtopic]={estudio:50};
+   }
    if(subtopic==='Tablas y gráficas'){
     if(per_level!==7)throw Error('Cupo de Tablas y gráficas inválido');
     quotas[subtopic]={estudio:50};

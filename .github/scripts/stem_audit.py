@@ -1908,8 +1908,8 @@ def observe_bm_e1(root):
         return "REVIEW"
 
 
-def tg_e1_pins(pins, blobs=False):
-    changes = {'scripts/publish-tg-pages.mjs': ('5cda889bc1253e995d91e6a91101dd8366b6b7f3', '6052d8bb14e4a5f4ebbcd7f88ab281736c4ac41b')} if blobs else {'scripts/publish-tg-pages.mjs': ('247fc67e1d15361be96575bba2046d373370254828c0cea2bf4f71d8adaa6726', 'dba047dad6f36b0b8c6f5211d1611ced9166ffb7dff359aac7ae3fee405e415d')}
+def pt_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('cefce2dd52bae1bde061d1f8294eaccb79088cd6', '3d4bc6ace6e5b19bfe2530f1c031e00ccb0c0406'), 'scripts/audit-teacher-pages.py': ('0ae86f61d2aa8f5dfa1250a62492e9e51884c51b', 'c31afff73c0dcf9101a007172a3427ab1805f700'), 'scripts/publish-proportions-exam.mjs': ('6063b0f99af612727072856d8204523ca2867c66', 'b38bff827ce94cb79a950ce2f9fe6492f79208db'), 'src/revision-docente.js': ('f3c91a5b8b8c5678a543603568153ad0b4042b08', '1602068083af6feb12f56a405745411371297b79')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('be34dd93a0f1c66f2ba19968bcfdcaba7e5ce7910a93a7de22fa199c8525557b', '728352fe9cc46a83d179fdb4cd0fa8ae42f7726749e32030753d3d11f9d0dce2'), 'scripts/audit-teacher-pages.py': ('1b0b2a9574028df26ff3016b47bf51a7d3bc43ad0117c08094ada401733c75c6', '29a4e6e89c2b49034e1ef920b9f279608cda2281e2e90db53c92408488640768'), 'scripts/publish-proportions-exam.mjs': ('5a05dde23ff935b757b12fdd5fdb47edcdd6887865b1bf65b592378df7dfcff7', '7b03e0cb507f9e062f13fad1a3922044bcc4d2473f733ee6a21d7918ccbb42b3'), 'src/revision-docente.js': ('8b2d7d48761a9081ffda7bdef27b7912a9e0b58793a672c368ae42749636fdb7', '02ab032222cba714c9b054fbc6a77d7a1baf7f6eaa647a03af355a4fcbfb0165')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -1917,12 +1917,33 @@ def tg_e1_pins(pins, blobs=False):
     return result
 
 
+def observe_pt_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["pt_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "88c76f6a9e286568dca7e0f5efd477caf7a022f2cf0545d54e0e4a51d9b786bf":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def tg_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-tg-pages.mjs': ('5cda889bc1253e995d91e6a91101dd8366b6b7f3', '6052d8bb14e4a5f4ebbcd7f88ab281736c4ac41b')} if blobs else {'scripts/publish-tg-pages.mjs': ('247fc67e1d15361be96575bba2046d373370254828c0cea2bf4f71d8adaa6726', 'dba047dad6f36b0b8c6f5211d1611ced9166ffb7dff359aac7ae3fee405e415d')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return pt_m1_pins(result, blobs)
+
+
 def observe_tg_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["tg_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "196e9e192ff94b97206fc5a2023f99f5ade4179a1e0dbebcdafcd5edf5dc2fc4":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pt_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2746,6 +2767,7 @@ def main():
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
     stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Potencias m1 · " + observe_pt_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Tablas y gráficas e1 · " + observe_tg_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Tablas y gráficas m1 · " + observe_tg_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos e1 · " + observe_dd_e1(Path(".")) + " · trazabilidad.")
