@@ -6895,5 +6895,14 @@
       }
     }
   },
-  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"}
+  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"},
+  "averages_m1": {
+    "observation": "30 dic 2026 · ADM v2.2 / STEM v2.2 · c2melendez/academia-paa-phuma main f9ba8b97550657b785e1b62474d3b6019d6e2453 → adm/averages-m1-f9ba8b97 · MATEMATICAS-04 Promedios M1 · H11-10/H14-03/H15-03. M0 52688454574. De 54 registros, 36 miden suma o variación y 18 permiten copiar el centro. Conservar legado sin transferir PASS. Variar tamaños, registros y opciones en av-bank.mjs. node --test tests/adm-av-bank.test.js. Exigir navegador por ID y revisar publicación diferida. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC REVIEW_CURRENT_PAGES es de NATURALES-01, sin ventana AV comparable. MEASURE_AND_CONTINUE. Coste y tasa UNKNOWN. Contract QA 52696253493, recibo 18218975202, 75 pares. PAA REVIEW_REQUIRED. REVIEW hasta comprobar CI, E1, PC/PF y exclusividad bilateral. Sin RDG_READY ni admisión. Siguiente paso, recuperar el intento por SHA, verificar mutantes y evaluar por ID.",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/av-bank.mjs": "1d568e00ad285f2e45b6b7b1cce1c72b4203091d8a27e4c299dcfb3c51cc17a4",
+      "tests/adm-av-bank.test.js": "c61790dbe9f1fffec366710ce3469b5f2a2673daeed031b630a5fcc5001e9454"
+    }
+  }
 }
