@@ -248,3 +248,13 @@ PAA · 150 Estudio y 18 Simulacro · 84110560cac7e7f15cec08c2749bb479f04e45e1 ma
 
 
 29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.
+
+30 dic 2026 · ADM v2.2 / STEM v2.2 · c2melendez/academia-paa-phuma main f9ba8b97550657b785e1b62474d3b6019d6e2453 → adm/averages-m1-f9ba8b97 · MATEMATICAS-04 Promedios M1 · H11-10/H14-03/H15-03. M0 52688454574. De 54 registros, 36 miden suma o variación y 18 permiten copiar el centro. Conservar legado sin transferir PASS. Variar tamaños, registros y opciones en av-bank.mjs. node --test tests/adm-av-bank.test.js. Exigir navegador por ID y revisar publicación diferida. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC REVIEW_CURRENT_PAGES es de NATURALES-01, sin ventana AV comparable. MEASURE_AND_CONTINUE. Coste y tasa UNKNOWN. Contract QA 52696253493, recibo 18218975202, 75 pares. PAA REVIEW_REQUIRED. REVIEW hasta comprobar CI, E1, PC/PF y exclusividad bilateral. Sin RDG_READY ni admisión. Siguiente paso, recuperar el intento por SHA, verificar mutantes y evaluar por ID.
+
+
+### STEM-05 · [Promedios · av_m1](../certification/stem-adm-matrix-2026-12-16.json)
+
+30 dic 2026 · ADM PAA · adm/averages-m1-f9ba8b97 · 00552b232cad90e7dc53956cc163c7539a826449 · ADM y STEM v2.2. AV-AA-01 · 54 originales insuficientes. Se proyectan 150 prácticas y 12 exclusivas por ID en Pages. tests/adm-av-bank.test.js · mutaciones y exclusividad. scripts/audit-teacher-pages.py · 648 rutas por superficie. Mantener examen global deshabilitado. 7.11 REVIEW por nueva ruta. H11-10/H14-03 requieren CI, marcador y conciliación E1 por ID. H15-03 MEASURE_AND_CONTINUE, sin serie coordinada equivalente. Contract QA 52696253493 sobre main f9ba8b97550657b785e1b62474d3b6019d6e2453, sin trasladar vigencia a PR. Pruebas de deriva y compatibilidad en .github/scripts. Candidato sin dictamen, proyección automática pendiente.
+
+
+[av_g_repair](../certification/stem-adm-matrix-2026-12-16.json) · 30 dic 2026 · ADM AA · adm/averages-m1-f9ba8b97 · ac30da4ec84694928b36aedccb6a97d845059084 · ADM/STEM v2.2 · AV-G-01. La comparación textual omitía nueve muestras ponderadas de Juegos coincidentes con Estudio avanzado. Conservar ID 10,12,14,16,31,33,34,36,38 y sustituir tamaños y valores. Revisión 7.11 por impacto · pruebas adm-av-bank.test.js con permutación y recálculo independiente. 612 firmas de datos distintas. Sin cambio de cupo, E1 pendiente. H11-10 y H14-03 abiertos hasta verificar Pages. H15-03 sin ahorro inferido.

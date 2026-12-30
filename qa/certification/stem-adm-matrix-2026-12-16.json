@@ -6895,5 +6895,358 @@
       }
     }
   },
-  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"}
+  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"},
+  "averages_m1": {
+    "observation": "30 dic 2026 · ADM v2.2 / STEM v2.2 · c2melendez/academia-paa-phuma main f9ba8b97550657b785e1b62474d3b6019d6e2453 → adm/averages-m1-f9ba8b97 · MATEMATICAS-04 Promedios M1 · H11-10/H14-03/H15-03. M0 52688454574. De 54 registros, 36 miden suma o variación y 18 permiten copiar el centro. Conservar legado sin transferir PASS. Variar tamaños, registros y opciones en av-bank.mjs. node --test tests/adm-av-bank.test.js. Exigir navegador por ID y revisar publicación diferida. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC REVIEW_CURRENT_PAGES es de NATURALES-01, sin ventana AV comparable. MEASURE_AND_CONTINUE. Coste y tasa UNKNOWN. Contract QA 52696253493, recibo 18218975202, 75 pares. PAA REVIEW_REQUIRED. REVIEW hasta comprobar CI, E1, PC/PF y exclusividad bilateral. Sin RDG_READY ni admisión. Siguiente paso, recuperar el intento por SHA, verificar mutantes y evaluar por ID.",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/av-bank.mjs": "1d568e00ad285f2e45b6b7b1cce1c72b4203091d8a27e4c299dcfb3c51cc17a4",
+      "tests/adm-av-bank.test.js": "c61790dbe9f1fffec366710ce3469b5f2a2673daeed031b630a5fcc5001e9454"
+    }
+  },
+  "av_m1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/academia-paa-phuma",
+    "project": "ADM",
+    "consumer": "AA",
+    "branch": "adm/averages-m1-f9ba8b97",
+    "head": "00552b232cad90e7dc53956cc163c7539a826449",
+    "scope": "MATEMATICAS-04 · Promedios",
+    "planner": "7.11",
+    "authority": "OBSERVATION_ONLY_NO_PASS",
+    "observation": "30 dic 2026 · ADM PAA · adm/averages-m1-f9ba8b97 · 00552b232cad90e7dc53956cc163c7539a826449 · ADM y STEM v2.2. AV-AA-01 · 54 originales insuficientes. Se proyectan 150 prácticas y 12 exclusivas por ID en Pages. tests/adm-av-bank.test.js · mutaciones y exclusividad. scripts/audit-teacher-pages.py · 648 rutas por superficie. Mantener examen global deshabilitado. 7.11 REVIEW por nueva ruta. H11-10/H14-03 requieren CI, marcador y conciliación E1 por ID. H15-03 MEASURE_AND_CONTINUE, sin serie coordinada equivalente. Contract QA 52696253493 sobre main f9ba8b97550657b785e1b62474d3b6019d6e2453, sin trasladar vigencia a PR. Pruebas de deriva y compatibilidad en .github/scripts. Candidato sin dictamen, proyección automática pendiente.",
+    "new_pass": 0,
+    "pace": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-04/Promedios/162",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/av-bank.mjs",
+        "before_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+        "after_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+        "start": "2026-12-30T06:59:14.590794+00:00",
+        "end": "2026-12-30T07:02:13.341307+00:00",
+        "denominator": 162,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "664555dc0779ee16bb7466a102ab8ff2d0d61a4428b1dd7204d2a1d8ae273f80"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "664555dc0779ee16bb7466a102ab8ff2d0d61a4428b1dd7204d2a1d8ae273f80",
+            "denominator": 162,
+            "before_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+            "after_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+            "start": "2026-12-30T06:59:14.590794+00:00",
+            "end": "2026-12-30T07:02:13.341307+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.04965292027777778,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 162
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "664555dc0779ee16bb7466a102ab8ff2d0d61a4428b1dd7204d2a1d8ae273f80",
+            "before_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+            "after_sha": "00552b232cad90e7dc53956cc163c7539a826449",
+            "start": "2026-12-30T06:59:14.590794+00:00",
+            "end": "2026-12-30T07:02:13.341307+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "sources": {
+      "qa/certification/av-bank.mjs": "1d568e00ad285f2e45b6b7b1cce1c72b4203091d8a27e4c299dcfb3c51cc17a4",
+      "qa/certification/native-admission-segment-current.mjs": "9ef68e9957bc70769a19a3415227467fddbbd4ab348d45346f893a69e9da6dc9",
+      "scripts/audit-teacher-pages.py": "b5e2b649155255fe81912d15571b5477dfebb08bcbfe2d8decf2fa46ab6588c5",
+      "scripts/publish-av-pages.mjs": "45078298b0bbb2dc837848f5cb9781fafab29a7e75edb6f256b06229f5bfcc0a",
+      "scripts/publish-proportions-exam.mjs": "593d6ef792c83ebf55a74865d54aec8342ef7b3d6fa559406c6c4266faaafe14",
+      "src/revision-docente.js": "5aa50054ee07327cdf1ca4fa5826540c4ba9d1fb67f6048cfc5b15c85a04f5b7",
+      "tests/adm-av-bank.test.js": "c61790dbe9f1fffec366710ce3469b5f2a2673daeed031b630a5fcc5001e9454"
+    }
+  },
+  "stem_revalidation_av_m1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "av_m1",
+        "cohort": "MATEMATICAS-04 · Promedios"
+      }
+    }
+  },
+  "av_g_repair": {
+    "sources": {
+      "qa/certification/av-bank.mjs": "a6da3f086359b9014d264d1ba1cd5f7b3bd8b969005cad2f839d69ee54419176",
+      "tests/adm-av-bank.test.js": "675a4a7dae9b0bcf73fbfd4e37696c2a89ce842b93b387a6aaf7201585aebd0f"
+    },
+    "observation": "30 dic 2026 · ADM AA · adm/averages-m1-f9ba8b97 · ac30da4ec84694928b36aedccb6a97d845059084 · ADM/STEM v2.2 · AV-G-01. La comparación textual omitía nueve muestras ponderadas de Juegos coincidentes con Estudio avanzado. Conservar ID 10,12,14,16,31,33,34,36,38 y sustituir tamaños y valores. Revisión 7.11 por impacto · pruebas adm-av-bank.test.js con permutación y recálculo independiente. 612 firmas de datos distintas. Sin cambio de cupo, E1 pendiente. H11-10 y H14-03 abiertos hasta verificar Pages. H15-03 sin ahorro inferido.",
+    "pace": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-04/Promedios/162",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/av-bank.mjs",
+        "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+        "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+        "start": "2026-12-30T07:11:26.892466+00:00",
+        "end": "2026-12-30T07:11:27.616460+00:00",
+        "denominator": 162,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc",
+            "denominator": 162,
+            "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "start": "2026-12-30T07:11:26.892466+00:00",
+            "end": "2026-12-30T07:11:27.616460+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.00020110944444444445,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 162
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "MATEMATICAS-04/Promedios/162",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2a3e0109bc0e920ef36ada0140260c16904a620cabdb57916fdfb3c7c188afbc",
+            "before_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "after_sha": "ac30da4ec84694928b36aedccb6a97d845059084",
+            "start": "2026-12-30T07:11:26.892466+00:00",
+            "end": "2026-12-30T07:11:27.616460+00:00",
+            "evidence_ref": "qa/certification/av-bank.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "new_pass": 0
+  },
+  "stem_revalidation_av_g_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "av_g_repair",
+        "cohort": "Promedios"
+      }
+    }
+  }
 }
