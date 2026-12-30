@@ -1443,3 +1443,15 @@ class CorrectionReceiptTest(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/co-bank.mjs') else original(r, p)):
             self.assertEqual(subject.observe_co_m1(root), "REVIEW")
+
+class CorrectionE1Test(unittest.TestCase):
+    def test_co_receipt(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        for check in (subject.observe_co_m1,subject.observe_co_e1,subject.observe_cn_e1,subject.observe_ih_e1,subject.observe_ge_e1,subject.observe_lc_e1,subject.observe_vc_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith(('co-admission.mjs','co-c09.mjs')) else original(r, p)):
+            self.assertEqual(subject.observe_co_e1(root), "REVIEW")

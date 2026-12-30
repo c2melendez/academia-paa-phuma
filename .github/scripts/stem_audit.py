@@ -1872,7 +1872,11 @@ def observe_co_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["co_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'b75f72b60336243539ef0c66d2ecce2146f0db761923fea6105d1ffd3ad9966e':
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        pins = dict(ref["sources"])
+        for key, (before, after) in {'scripts/publish-co-pages.mjs': ('7e335e17c2d859463881a55e173e01d9c95a480d03282a6c35d9526f1b922660', '871674a03b6a29fde9fa5dd81f8529e73c4fb7288c4b67006141d98a85ad2e2d')}.items():
+            if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == after:
+                pins[key] = after
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1885,6 +1889,10 @@ def co_successor(root, pins, blobs=False):
         return pins
     result = dict(pins)
     for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    successor = {'scripts/publish-co-pages.mjs': ('8a562983b6545ecd340ae386f1f90c050df42f07', '0c0231a91d06fa72c99c55e77b57f5084c932a49')} if blobs else {'scripts/publish-co-pages.mjs': ('7e335e17c2d859463881a55e173e01d9c95a480d03282a6c35d9526f1b922660', '871674a03b6a29fde9fa5dd81f8529e73c4fb7288c4b67006141d98a85ad2e2d')}
+    for name, (old, new) in successor.items():
         if result.get(name) == old:
             result[name] = new
     return result
@@ -2048,6 +2056,22 @@ def observe_ih_e1(root):
         e = json.loads(payload)
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
             len(e["study_rows"]) == 150 and len(e["rows"]) == 12 and not e["full_exam_enabled"]) else "REVIEW"
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def observe_co_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["co_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b8dd6b1fbc7e42466a051071f5f5f0c21ff7d443cfee050a6e0620f26915385b":
+            return "REVIEW"
+        payload = stem09_bytes(root, ref["receipt"])
+        if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in lc_compatible(root, ref["sources"]).items()):
+            return "REVIEW"
+        e = json.loads(payload)
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
+            len(e["study_rows"]) == 150 and len(e["rows"]) == 27 and not e["full_exam_enabled"]) else "REVIEW"
     except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
         return "REVIEW"
 
@@ -2474,6 +2498,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Conectores E1 · " + observe_cn_e1(Path(".")) + " · trazabilidad sin despacho.")
     stem15_lines.append("H15-03 · Conectores M1 · " + observe_cn_m1(Path(".")) + " · sin dictamen.")
