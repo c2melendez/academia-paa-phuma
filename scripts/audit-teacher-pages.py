@@ -183,14 +183,14 @@ with sync_playwright() as p:
                 # H/E per-ID in the actual review artifact: reuse the existing browser,
                 # render all candidate choices, compare exact feedback and disabled state.
                 # This is a review surface, not the certified student Study selector.
-                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura crítica', 'Genética', 'Independencia','Conectores','Corrección','Biomoléculas','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
+                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura crítica', 'Genética', 'Independencia','Conectores','Corrección','Biomoléculas','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM') or (scope not in ('Operaciones','Célula') and role == 'simulacro'):
                     result = page.evaluate("""async ids => {
                       const b=await fetch('../revision-docente-publica.json').then(r=>r.json());
                       const rows=new Map(b.rows.map(q=>[q.id,q]));
                       const select=document.getElementById('item-id'), retry=document.getElementById('retry');
                       let paths=0;
                       for(const id of ids){
-                        const q=rows.get(id); if(!q || (q.role==='estudio' && !['Idea principal','Vocabulario en contexto','Inferencias','Lectura crítica','Genética','Independencia','Conectores','Corrección','Biomoléculas','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias'].includes(q.subtopic) ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
+                        const q=rows.get(id); if(!q || (q.role==='estudio' && !['Idea principal','Vocabulario en contexto','Inferencias','Lectura crítica','Genética','Independencia','Conectores','Corrección','Biomoléculas','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(q.subtopic) ? !q.candidate_only : q.candidate_only)) throw Error('candidate state '+id);
                         select.value=id; select.dispatchEvent(new Event('change'));
                         for(let i=0;i<4;i++){
                           retry.click();
@@ -314,7 +314,7 @@ with sync_playwright() as p:
        test(visual.scrollWidth<=visual.clientWidth+1,'overflow inside math '+host.textContent);""")
         anchor = b'const admitted=[...c,...o,...p,...b];'
         assert probe.count(anchor) == 1
-        probe = probe.replace(anchor, b"const {VC_STUDY}=await import('../data/vocabularyStudyPublished.js');const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');const {LC_STUDY}=await import('../data/criticalStudyPublished.js');const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const {IH_STUDY}=await import('../data/independenceStudyPublished.js');const {CN_STUDY}=await import('../data/connectorsStudyPublished.js');const {CO_STUDY}=await import('../data/correctionStudyPublished.js');const {BM_STUDY}=await import('../data/biomoleculesStudyPublished.js');const {AV_STUDY}=await import('../data/averagesStudyPublished.js');const {PB_STUDY}=await import('../data/probabilityStudyPublished.js');const {DD_STUDY}=await import('../data/dispersionStudyPublished.js');const {TG_STUDY}=await import('../data/tablesStudyPublished.js');const {PT_STUDY}=await import('../data/powersStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY,...IN_STUDY,...LC_STUDY,...GE_STUDY,...IH_STUDY,...CN_STUDY,...CO_STUDY,...BM_STUDY,...AV_STUDY,...PB_STUDY,...DD_STUDY,...TG_STUDY,...PT_STUDY];")
+        probe = probe.replace(anchor, b"const {VC_STUDY}=await import('../data/vocabularyStudyPublished.js');const {IN_STUDY}=await import('../data/inferenceStudyPublished.js');const {LC_STUDY}=await import('../data/criticalStudyPublished.js');const {GE_STUDY}=await import('../data/geneticsStudyPublished.js');const {IH_STUDY}=await import('../data/independenceStudyPublished.js');const {CN_STUDY}=await import('../data/connectorsStudyPublished.js');const {CO_STUDY}=await import('../data/correctionStudyPublished.js');const {BM_STUDY}=await import('../data/biomoleculesStudyPublished.js');const {AV_STUDY}=await import('../data/averagesStudyPublished.js');const {PB_STUDY}=await import('../data/probabilityStudyPublished.js');const {DD_STUDY}=await import('../data/dispersionStudyPublished.js');const {TG_STUDY}=await import('../data/tablesStudyPublished.js');const {PT_STUDY}=await import('../data/powersStudyPublished.js');const {MC_STUDY}=await import('../data/factorsStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY,...IN_STUDY,...LC_STUDY,...GE_STUDY,...IH_STUDY,...CN_STUDY,...CO_STUDY,...BM_STUDY,...AV_STUDY,...PB_STUDY,...DD_STUDY,...TG_STUDY,...PT_STUDY,...MC_STUDY];")
         display = b'''case 'mstyle':
        if(node.getAttribute('displaystyle')==='true' && children.length===1 &&
           node.firstElementChild.localName==='mfrac')return children[0];
@@ -432,6 +432,10 @@ with sync_playwright() as p:
     pt = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Potencias']
     assert len(pt)==165 and len(set(r['id'] for r in pt))==165 and all(r['id'] in observed['snapshots'] for r in pt)
     print('PT_PAGES_H 165 IDs 660 paths per surface',receipt['pt'])
+    assert quotas['MCD y MCM'] == dict(estudio=50, simulacro=5)
+    mc = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='MCD y MCM']
+    assert len(mc)==165 and len(set(r['id'] for r in mc))==165 and all(r['id'] in observed['snapshots'] for r in mc)
+    print('MC_PAGES_H 165 IDs 660 paths per surface',receipt['mc'])
     cohort = total - 3*sum(quotas[q]['estudio'] for q in ('Fracciones','Porcentajes','Idea principal'))
     print('IP_PAGES_VERIFIED 150 study + 27 reserved, all hashes verified')
     assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
