@@ -432,7 +432,7 @@ with sync_playwright() as p:
     pt = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Potencias']
     assert len(pt)==165 and len(set(r['id'] for r in pt))==165 and all(r['id'] in observed['snapshots'] for r in pt)
     print('PT_PAGES_H 165 IDs 660 paths per surface',receipt['pt'])
-    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + sum(r.get('simulacro',0)*3 for r in quotas.values())
+    cohort = total - 3*sum(quotas[q]['estudio'] for q in ('Fracciones','Porcentajes','Idea principal'))
     print('IP_PAGES_VERIFIED 150 study + 27 reserved, all hashes verified')
     assert observed['paths'] == 4*cohort and len(observed['snapshots']) == cohort
     assert all(observed['snapshots'][key] == value for key, value in expected.items())

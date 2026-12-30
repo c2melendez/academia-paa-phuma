@@ -10195,9 +10195,9 @@
     "scope": "Potencias",
     "planner": "REVIEW_FULL_NATIVE_SCOPE",
     "sources": {
-      "qa/certification/native-admission-segment-current.mjs": "728352fe9cc46a83d179fdb4cd0fa8ae42f7726749e32030753d3d11f9d0dce2",
+      "qa/certification/native-admission-segment-current.mjs": "dd742db818abd958c87b90bac461d8e9691a5ac9dbb81f81918bc2291af8614f",
       "qa/certification/pt-bank.mjs": "c355992b0e0dfb847e7fea81546a52f07aa002098bd3427e21af93d59ed6fde9",
-      "scripts/audit-teacher-pages.py": "29a4e6e89c2b49034e1ef920b9f279608cda2281e2e90db53c92408488640768",
+      "scripts/audit-teacher-pages.py": "29ab84d5cbf764d9bcd19192e946ca8ea54dd83cac9f1d8777a40348eb96ca1c",
       "scripts/publish-proportions-exam.mjs": "7b03e0cb507f9e062f13fad1a3922044bcc4d2473f733ee6a21d7918ccbb42b3",
       "scripts/publish-pt-pages.mjs": "e012e13cef9a52a9bd13262a6ff84d9d1756a816d926bb97b7447ede3123287b",
       "src/revision-docente.js": "02ab032222cba714c9b054fbc6a77d7a1baf7f6eaa647a03af355a4fcbfb0165",
@@ -10209,11 +10209,11 @@
     "dependencies": {
       "qa/certification/native-admission-segment-current.mjs": [
         "be34dd93a0f1c66f2ba19968bcfdcaba7e5ce7910a93a7de22fa199c8525557b",
-        "728352fe9cc46a83d179fdb4cd0fa8ae42f7726749e32030753d3d11f9d0dce2"
+        "dd742db818abd958c87b90bac461d8e9691a5ac9dbb81f81918bc2291af8614f"
       ],
       "scripts/audit-teacher-pages.py": [
         "1b0b2a9574028df26ff3016b47bf51a7d3bc43ad0117c08094ada401733c75c6",
-        "29a4e6e89c2b49034e1ef920b9f279608cda2281e2e90db53c92408488640768"
+        "29ab84d5cbf764d9bcd19192e946ca8ea54dd83cac9f1d8777a40348eb96ca1c"
       ],
       "scripts/publish-proportions-exam.mjs": [
         "5a05dde23ff935b757b12fdd5fdb47edcdd6887865b1bf65b592378df7dfcff7",
@@ -10317,7 +10317,7 @@
         "STEM-15": "PARCIAL"
       }
     },
-    "finding": "30 dic 2026 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 8868946851a28199d126fca792a8ab721c33abe7 · adm/pt-m1-88689468 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 150 prácticas y 15 reservas propias, cinco por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (52828271097/18273191495). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física.",
+    "finding": "30 dic 2026 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 8868946851a28199d126fca792a8ab721c33abe7 · adm/pt-m1-88689468 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 150 prácticas y 15 reservas propias, cinco por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (52828271097/18273191495). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. H14-03 · 30 dic 2026 · PR 453, CI 52836125111. El total fijo omitía 150 prácticas en audit-teacher-pages.py. Calcular desde cuotas y descontar los tres bancos fuera de la sonda. Revalidar las 2793 identidades y 11172 rutas, también ante pérdida de un ID.",
     "projection": "PENDING"
   },
   "stem_revalidation_pt_m1_88689468": {
