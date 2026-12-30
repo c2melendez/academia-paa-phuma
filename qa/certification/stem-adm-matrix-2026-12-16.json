@@ -6130,5 +6130,132 @@
       "qa/certification/native-dossier-gate-current.mjs": "a3d3c0bb500cd881574dc5b589f87320ad85a6bb0867d17729019007b0e3c5b4",
       "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "e6b1e22a5329cd21c1c2bdf74db6ed9bbbb68ab7682fb51b0ed6f874d7db3d3e"
     }
+  },
+  "co_m1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "consumer": "AA",
+    "branch": "adm/co-m1-46c3fce4",
+    "observed_sha": "46c3fce4341c690e9f1203e6baaf8e13aae72c51",
+    "authority": "ADM/STEM v2.2",
+    "scope": "ESPANOL-03-CORRECCION",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "cohort": "150 + 27",
+    "new_pass": 0,
+    "coordinator": "f8d06d71 / 18198188517 · PLAY 6be14d62, SIM 46c3fce4. Corte base, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AA · main 46c3fce4341c690e9f1203e6baaf8e13aae72c51 · adm/co-m1-46c3fce4 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Corrección. Cinco registros técnicos en la cola. Se generaron 150 prácticas y 27 plazas exclusivas. tests/adm-co-bank.test.js valida soluciones desde el contexto. Prueba local del selector hasta el agotamiento en tres niveles. Falta H y contraste con Play. SAC sin ventana CO comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente.",
+    "projection": "PENDING",
+    "sources": {
+      "qa/certification/co-bank.mjs": "bd3aaaa4666da2dc6f1b61d6713a245711fd3a478669ad504105a84aa7c32e00",
+      "qa/certification/native-admission-segment-current.mjs": "040bd326a71f775a024a2cb4e8b951275eaaf2f04f4b055c7afa7d83c73bbf4c",
+      "scripts/audit-teacher-pages.py": "163bc9e294f8e849d04be59ed857f61d19039e3e5e9654f25b95b6a8ba63190c",
+      "scripts/publish-co-pages.mjs": "7e335e17c2d859463881a55e173e01d9c95a480d03282a6c35d9526f1b922660",
+      "scripts/publish-proportions-exam.mjs": "c160ef35af9e27a389c5d91a8ce4fb3b2eb671e67270ec93bd6716e0410838fb",
+      "src/revision-docente.js": "fa7659f0493bd82e3db7ef21402d764a77b8815ef4c9844630a087b7bb4d1b6a",
+      "tests/adm-co-bank.test.js": "57827e788cbd8be1ce6735ad4f7b5ecfa26c06c2a36750491aa486c4c0cf6c33",
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "src/catalog.js": "7c3ef448ede794dc9a3bee9898f5f6de4f551ff32f25cb904b288ad928a039a1",
+      "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+    },
+    "measurement": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "Corrección",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "d610499d32263ef17b3de92de6de131137cc3e14d25596e4c1fded39109407d4",
+      "before_sha": "46c3fce4341c690e9f1203e6baaf8e13aae72c51",
+      "after_sha": "46c3fce4341c690e9f1203e6baaf8e13aae72c51",
+      "start": "2026-12-30T01:16:11Z",
+      "end": "2026-12-30T01:18:55.665944+00:00",
+      "evidence_ref": "scripts/phuma-pair-baseline.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "limits": "Corte de lectura y pruebas locales. Sin telemetría horaria coordinada compatible. Auditoría previa #52650501932. El escritor de stem-sync conserva la vigencia histórica.",
+    "continuity": "Ejecutar H, comparar E1 y recuperar las decisiones por ID. No despachar en paralelo sobre esta partición."
+  },
+  "stem_revalidation_co_m1_46c3fce4": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "150 + 27"
+      }
+    }
   }
 }

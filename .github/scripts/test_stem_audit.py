@@ -1431,3 +1431,15 @@ class IndependenceReceiptTest(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/ih-bank.mjs') else original(r, p)):
             self.assertEqual(subject.observe_ih_m1(root), "REVIEW")
+
+class CorrectionReceiptTest(unittest.TestCase):
+    def test_co_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_co_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_cn_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/co-bank.mjs') else original(r, p)):
+            self.assertEqual(subject.observe_co_m1(root), "REVIEW")
