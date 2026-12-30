@@ -14,3 +14,12 @@ test('MC · enumeración de los 165 problemas y rechazo de cada distractor',()=>
   assert.throws(()=>inspectMC({...q,options:q.options.map(()=>q.options[q.correct])}));
  }
 });
+
+test('MC · variar la posición numérica, no solo la letra',()=>{
+ const all=preflightMC();
+ for(const level of levels)for(const bankRole of ['estudio','simulacro']){
+  const ranks=all.filter(q=>q.level===level&&q.bankRole===bankRole).map(q=>
+   q.options.map(Number).sort((a,b)=>a-b).indexOf(Number(inspectMC(q))));
+  assert.ok(new Set(ranks).size>=2,level+' '+bankRole);
+ }
+});
