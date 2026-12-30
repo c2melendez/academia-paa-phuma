@@ -125,7 +125,15 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const coAudit=read(r3Audit);
+ const bmAudit=read(r3Audit);
+ const coAudit=gitBlob(bmAudit)==='e288125e51351b09b964e31915544b6abcf6e9db'
+  ? Buffer.from(bmAudit.toString()
+    .replace("'Corrección','Biomoléculas') or","'Corrección') or")
+    .replace("'Corrección','Biomoléculas'].includes","'Corrección'].includes")
+    .replace("const {BM_STUDY}=await import('../data/biomoleculesStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY","const admitted=[...c,...o,...p,...b,...VC_STUDY")
+    .replace("...CN_STUDY,...CO_STUDY,...BM_STUDY];","...CN_STUDY,...CO_STUDY];")
+    .replace("    assert quotas['Biomoléculas'] == dict(estudio=50, simulacro=6)\n    bm = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Biomoléculas']\n    assert len(bm)==168 and len(set(r['id'] for r in bm))==168 and all(r['id'] in observed['snapshots'] for r in bm)\n    print('BM_PAGES_H 168 IDs 672 paths per surface',receipt['bm'])\n    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + sum","    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + sum")) : bmAudit;
+ if(coAudit!==bmAudit)assert.equal(gitBlob(coAudit),'5d99c5579445d9009663c7e71d043cea71ea4222');
  const cnAudit=gitBlob(coAudit)==='5d99c5579445d9009663c7e71d043cea71ea4222'
   ? Buffer.from(coAudit.toString()
     .replace("'Conectores','Corrección') or","'Conectores') or")

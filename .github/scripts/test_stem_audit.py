@@ -1455,3 +1455,15 @@ class CorrectionE1Test(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith(('co-admission.mjs','co-c09.mjs')) else original(r, p)):
             self.assertEqual(subject.observe_co_e1(root), "REVIEW")
+
+class BiomoleculesReceiptTest(unittest.TestCase):
+    def test_bm_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_bm_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_co_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/bm-bank.mjs') else original(r, p)):
+            self.assertEqual(subject.observe_bm_m1(root), "REVIEW")
