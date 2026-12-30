@@ -4,17 +4,20 @@ import {BANK} from '../../data/questionBank.js';
 import {GAME_BANK} from '../../data/gameBank.js';
 export const levels=['basico','intermedio','avanzado'],scope='Biomoléculas';
 const substances=['almidón','glucógeno','triglicéridos','fosfolípidos'];
-const sites=['el grano de maíz','el hígado','el tejido adiposo','la membrana de la célula'];
+
 const roles=['Reserva vegetal de carbohidratos','Reserva animal de carbohidratos','Reserva de lípidos neutros','Organización de la bicapa de lípidos'];
 const details=['El almidón es un polisacárido vegetal de reserva.','El glucógeno almacena glucosa en animales.','Los triglicéridos almacenan energía en forma de grasa.','Los fosfolípidos aportan la estructura de la bicapa.'];
 const enzymes=['Solo A muestra actividad catalítica','Solo B muestra actividad catalítica','Ambas muestran actividad catalítica','Ninguna muestra actividad catalítica'];
 const evidence=['Los tramos difieren y el color coincide','Los tramos coinciden y el color difiere','Difieren tanto los tramos como el color','Coinciden los tramos y el color'];
 function task(k,i){
- const exam=i>=50,n=exam?i-50:i,t=(n+Math.floor(n/4)+k)%4;
+ const exam=i>=50,n=i,t=(n+Math.floor(n/4)+k)%4;
  if(k===0){
   const mass=3+Math.floor(n/4);
-  const prompt=exam?'El manual de una exposición presenta dos componentes, '+substances[(t+1)%4]+' y '+substances[t]+'. Del segundo se registran '+mass+' gramos. ¿Qué función ilustra el segundo componente?':'Una ficha sobre '+sites[t]+' registra '+mass+' mg de '+substances[t]+'. ¿Qué relación entre composición y función se reconoce?';
-  return [prompt,roles,t,details[t],details];
+  const alt=(t+1+n%3)%4,more=(n+t+mass)%2===0,other=mass+(more?-2:3);
+  const pair=[mass+' mg de '+substances[t],other+' mg de '+substances[alt]];
+  if((n+mass)%3===0)pair.reverse();
+  const prompt=(exam?'Un inventario de dos fracciones indica ':'La ficha de una muestra registra ')+pair.join(' y ')+'. ¿Qué función corresponde al componente de '+(more?'mayor':'menor')+' masa?';
+  return [prompt,roles,t,'Al comparar '+mass+' y '+other+' mg se elige '+mass+' mg. '+details[t],details];
  }
  if(k===1){
   const v=3+Math.floor(n/4),a=[0,2].includes(t)?2*v:v,b=[1,2].includes(t)?3*v:v;
@@ -30,7 +33,9 @@ export function inspectBM(q){
  const s=q.prompt;
  let rule;
  if(s.includes('componente')||s.includes('mg de')){
-  const focus=s.includes('segundo')?s.split(' y ').at(-1):s.split('mg de ')[1];
+  const a=[...s.matchAll(/(\d+) mg de (\p{L}+)/gu)].sort((x,y)=>Number(x[1])-Number(y[1]));
+  assert.equal(a.length,2);assert.notEqual(a[0][1],a[1][1]);
+  const focus=a[s.includes('menor masa')?0:1][2];
   rule=[[/glucógeno/,/animal/],[/almidón/,/vegetal/],[/fosfolípidos/,/bicapa/],[/triglicéridos/,/neutros/]].find(([r])=>r.test(focus))[1];
  }else if(s.includes('sin proteína')){
   const [c,a,b]=s.match(/\d+/g).map(Number);

@@ -9,6 +9,7 @@ test('Biomoléculas · 150 prácticas, 18 exclusivas, claves por evidencia y mut
    const batch=all.filter(q=>q.level===level&&q.bankRole===role);
    assert.equal(batch.length,n);
    for(const q of batch){
+    if(level==='basico')assert.throws(()=>inspectBM({...q,prompt:q.prompt.replace(/mayor|menor/,m=>m==='mayor'?'menor':'mayor')}));
     inspectBM({...q,correct:3-q.correct,options:[...q.options].reverse(),optionExplanations:[...q.optionExplanations].reverse()});
     assert.throws(()=>inspectBM({...q,correct:(q.correct+1)%4}));
    }
