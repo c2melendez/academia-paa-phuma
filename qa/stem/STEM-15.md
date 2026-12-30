@@ -193,3 +193,5 @@ PAA · 150 Estudio y 18 Simulacro · 84110560cac7e7f15cec08c2749bb479f04e45e1 ma
 **Hallazgo · STEM-15 · seguimiento M1**
 
 29 dic 2026 · ADM AA · main 9ab39884a4430ae426d41ad1e89eb387d4d7a0bf · adm/bm-m1-9ab39884 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Biomoléculas. Tres familias con 50 prácticas y 6 reservas por nivel. tests/adm-bm-bank.test.js verifica 168 inversiones y 168 claves mutadas. Se aísla el alcance histórico. Sin habilitar el examen. SAC sin ventana BM comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo bm_m1](../certification/stem-adm-matrix-2026-12-16.json).
+
+29 dic 2026 · H14-03/H15-03 · PAA cd9e7931 · 52676311728. Referencia inválida en el selector posterior a Biomoléculas. Restaurado correctionAvailability en banco e interfaz. Se comprueba que cada selector existe, se conserva Corrección por nivel y queda aislado el agotamiento de Biomoléculas. Confirmar en Chromium antes de publicar.

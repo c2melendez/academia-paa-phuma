@@ -46,12 +46,12 @@ export async function publishBiomolecules(root){
 }
 `;
  let code='import {BM_STUDY} from "./biomoleculesStudyPublished.js";\n'+selector+read(bank);
- code=change(code,'const ideas=correctionAvailability','const ideas=biomoleculesAvailability({area,topic,subtopic,level},history)??bmnnectorsAvailability');
+ code=change(code,'const ideas=correctionAvailability','const ideas=biomoleculesAvailability({area,topic,subtopic,level},history)??correctionAvailability');
  const old='q=>q.subtopic!=="Idea principal"&&q.subtopic!=="Vocabulario en contexto"&&q.subtopic!=="Inferencias"&&q.subtopic!=="Lectura crítica"&&q.subtopic!=="Genética"&&q.subtopic!=="Independencia"&&q.subtopic!=="Conectores"&&q.subtopic!=="Corrección"',filter=old+'&&q.subtopic!=="Biomoléculas"';
  code=change(code,'BANK.filter('+old+').concat(IDEA_STUDY,VC_STUDY,IN_STUDY,LC_STUDY,GE_STUDY,IH_STUDY,CN_STUDY,CO_STUDY)','BANK.filter('+filter+').concat(IDEA_STUDY,VC_STUDY,IN_STUDY,LC_STUDY,GE_STUDY,IH_STUDY,CN_STUDY,CO_STUDY,BM_STUDY)');
  code=change(code,'matches.filter('+old+')','matches.filter('+filter+')');
  let ui=change(read(main),'nextStudy,correctionAvailability','nextStudy,biomoleculesAvailability,correctionAvailability');
- ui=change(ui,'const proportionsAvailable=correctionAvailability','const proportionsAvailable=biomoleculesAvailability(study,state.studySeen)??bmnnectorsAvailability');
+ ui=change(ui,'const proportionsAvailable=correctionAvailability','const proportionsAvailable=biomoleculesAvailability(study,state.studySeen)??correctionAvailability');
  ui=change(ui,'BANK.filter('+old+').concat(correctionAvailability','BANK.filter('+filter+').concat(biomoleculesAvailability({...study,topic:"Biología",subtopic:"Biomoléculas"},state.studySeen)??[]).concat(correctionAvailability');
  writeFileSync(file(main),ui);writeFileSync(file(bank),code);
  writeFileSync(file(teacher),JSON.stringify(updated)+'\n');
@@ -69,5 +69,12 @@ export async function publishBiomolecules(root){
   }
   assert.ok(nextStudy({...sel,history}).exhausted);
  }
+ for(const level of levels){
+  const sel={area:'espanol',topic:'Redacción',subtopic:'Corrección',level};
+  const previous=nextStudy({...sel,history:[]});
+  assert.equal(previous.question.subtopic,sel.subtopic);
+  assert(!previous.question.id.startsWith('adm-bm-'));
+ }
+ for(const fn of ui.match(/\b\w+Availability(?=\()/g)??[])assert.ok(read(bank).includes('function '+fn+'('),fn);
  console.log('BM_PROJECTED',digest(all),study.length,exam.length);
 }
