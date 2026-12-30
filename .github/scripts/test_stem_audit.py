@@ -1591,6 +1591,20 @@ class DispersionE1Test(unittest.TestCase):
 
 
 
+class TablesE1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_tg_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_tg_m1(root), "MATCHED")
+        for path in ['qa/certification/tg-bank.mjs', 'qa/certification/tg-c09.mjs', 'qa/certification/evidence/ADM-MATEMATICAS-04-tg-c09-pages-e1.json', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-tg-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-tg-bank.test.js', 'tests/adm-tg-c09.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_tg_e1(root), "REVIEW")
+
+
 class Tablesm1Test(unittest.TestCase):
     def test_receipt_and_source_drift(self):
         from pathlib import Path
