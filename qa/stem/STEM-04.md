@@ -217,3 +217,7 @@ AA · Promedios · 30 dic 2026 · main c8bd80a123657f003f0342d25380ac1df4920a79 
 **Hallazgo · STEM-04 · Potencias m1**
 
 30 dic 2026 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 8868946851a28199d126fca792a8ab721c33abe7 · adm/pt-m1-88689468 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 150 prácticas y 15 reservas propias, cinco por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (52828271097/18273191495). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo pt_m1](../certification/stem-adm-matrix-2026-12-16.json).
+
+**Hallazgo · STEM-04 · Potencias e1**
+
+30 dic 2026 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 0a5f2ccf4b231d341cc13ed28aa604e0b634ac8d · adm/pt-e1-0a5f2ccf · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 150 prácticas y 15 reservas propias, cinco por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (52828271097/18273191495). Adjudicación por ID tras M1. Verificar integración bilateral y despliegue final. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo pt_e1](../certification/stem-adm-matrix-2026-12-16.json).
