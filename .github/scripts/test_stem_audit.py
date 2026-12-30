@@ -1467,3 +1467,16 @@ class BiomoleculesReceiptTest(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/bm-bank.mjs') else original(r, p)):
             self.assertEqual(subject.observe_bm_m1(root), "REVIEW")
+
+class BiomoleculesE1Test(unittest.TestCase):
+    def test_bilateral_receipt(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_bm_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_bm_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_co_e1(root), "MATCHED")
+        read = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", side_effect=lambda r,p: b"changed" if str(p) == "qa/certification/evidence/ADM-NATURALES-01-bm-c09-pages-e1.json" else read(r,p)):
+            self.assertNotEqual(subject.observe_bm_e1(root), "MATCHED")
