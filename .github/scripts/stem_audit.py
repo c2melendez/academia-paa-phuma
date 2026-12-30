@@ -1255,6 +1255,18 @@ def assess_paa_stem09_observation(obs):
 STEM09_SOURCES = ('.github/workflows/deploy.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/criterion-impact.mjs', 'package.json', 'scripts/qa-module.mjs', 'tests/wait-exact-ci.test.js', 'tests/qa-module.test.js', 'tests/stem-adm-mechanisms.test.js', 'scripts/build-current.mjs')
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=512)
+def _sparse_at_commit(root, path, revision, index_identity):
+    # Only immutable objects. Changed index or checkout requires a new sparse check.
+    state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
+    if state.strip() != "S " + path:
+        raise ValueError(path)
+    return subprocess.check_output(["git", "show", revision + ":" + path], cwd=root)
+
+
 def stem09_bytes(root, path):
     """Read omitted sparse paths from this checkout, never replace a deleted file."""
     import hashlib
@@ -1264,6 +1276,19 @@ def stem09_bytes(root, path):
     if f.is_file():
         data = f.read_bytes()
     else:
+        # The CI checkout is read-only here. Always prefer the worktree above.
+        import re
+        git = root / ".git"
+        try:
+            head = (git / "HEAD").read_text().strip()
+            if re.fullmatch(r"ref: refs/heads/[a-zA-Z0-9_./-]+", head) and ".." not in head:
+                head = (git / head[5:]).read_text().strip()
+            idx = (git / "index").stat()
+        except OSError:
+            head = ""
+        if re.fullmatch("[0-9a-f]{40}", head) and not os.environ.get("GIT_INDEX_FILE") and not os.environ.get("GIT_DIR"):
+            return _sparse_at_commit(root.resolve(), path, head,
+                                     (idx.st_dev, idx.st_ino, idx.st_size, idx.st_mtime_ns, idx.st_ctime_ns))
         state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
         if state.strip() != "S " + path:
             raise ValueError(path)
@@ -1867,12 +1892,31 @@ def stem15_bound(root):
         return False
 
 
+def observe_bm_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "dc6567566ecef4773a3da940ecf2891e52af149bfdbb63837a86c65703d6c4be":
+            return "REVIEW"
+        payload = stem09_bytes(root, ref["receipt"])
+        if hashlib.sha256(payload).hexdigest() != ref["sha256"] or any(
+                hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        e = json.loads(payload)
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
+            len(e["study_rows"]) == 150 and len(e["rows"]) == 18 and not e["full_exam_enabled"]) else "REVIEW"
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'aa2c1f8a3030c0357bd18deba11daf071309085c255a7199e27d30e49594a993':
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        sources = dict(ref["sources"])
+        if observe_bm_e1(root) == "MATCHED":
+            sources["scripts/publish-bm-pages.mjs"] = "11d698360b523e9618c7994ddd4ec5ed092baf5065b1e3c2e2730b46588c9a27"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in sources.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1881,6 +1925,10 @@ def observe_bm_m1(root):
 
 def bm_successor(root, pins, blobs=False):
     changes = {'qa/certification/native-admission-segment-current.mjs': ('17eb44b599004d330866f81117778d7df782e616', 'e0ddaa16dde4885fcbf346fd5513c70144bc894c'), 'scripts/audit-teacher-pages.py': ('5d99c5579445d9009663c7e71d043cea71ea4222', 'e288125e51351b09b964e31915544b6abcf6e9db'), 'scripts/publish-proportions-exam.mjs': ('9734e8cc5619e7bfc33215d56679504d3f403d57', '1988077e3c8ea3ed7bcb47db1aaf4577704c99bd'), 'src/revision-docente.js': ('78e46c8b82713182eb92c6d55ec4d25feb92a429', '515b3d640536b1063618129ca370f517dd06359c')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('040bd326a71f775a024a2cb4e8b951275eaaf2f04f4b055c7afa7d83c73bbf4c', 'd62f8f0fb8c5426d50f9c1573fb8e30620b055704db2a4bd07fda911edb30696'), 'scripts/audit-teacher-pages.py': ('163bc9e294f8e849d04be59ed857f61d19039e3e5e9654f25b95b6a8ba63190c', '2bebc173de2d4897f52159985efc6e89aed63561b941c40a43a4f23b714424d2'), 'scripts/publish-proportions-exam.mjs': ('c160ef35af9e27a389c5d91a8ce4fb3b2eb671e67270ec93bd6716e0410838fb', '90b2331efba27ecceaa4f33baff35303c75235aaa8b50ff60c429069fc0826ed'), 'src/revision-docente.js': ('fa7659f0493bd82e3db7ef21402d764a77b8815ef4c9844630a087b7bb4d1b6a', '24e8ebd2ae0364d1dcff5fff104fdb648d83f3686f921fe04bd3e1bb3412fd79')}
+    if not blobs:
+        changes["scripts/publish-bm-pages.mjs"] = ("b76ee499de73986b365f4f605c1b58c9a18d8291c30099c731cb80763117e2bf", "11d698360b523e9618c7994ddd4ec5ed092baf5065b1e3c2e2730b46588c9a27")
+    if blobs:
+        changes["scripts/publish-bm-pages.mjs"] = ("3e4cf36680304bacfa444e19e6f06b525a86d464", "914988b4e36b05650d7e675a88408fe528d6df4e")
     if observe_bm_m1(root) != "MATCHED":
         return pins
     result = dict(pins)
@@ -2521,6 +2569,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Biomoléculas E1 · " + observe_bm_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Biomoléculas M1 · " + observe_bm_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")

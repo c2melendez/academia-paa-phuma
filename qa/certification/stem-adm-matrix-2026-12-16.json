@@ -6662,5 +6662,238 @@
       "active_academic_hours": null
     },
     "coordinator_review": "REVIEW, sin transferencia. STEM-01 pendiente. Revisar sucesión de scripts/qa-module.mjs."
-  }
+  },
+  "bm_c09_e1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "consumer": "AA",
+    "branch": "adm/bm-m2-b91cd61f",
+    "observed_sha": "b91cd61f3eec0160ef638a81421cf09425185067",
+    "authority": "ADM/STEM v2.2",
+    "scope": "NATURALES-01-BIOMOLECULAS",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "qa/certification/evidence/ADM-NATURALES-01-bm-c09-pages-e1.json",
+    "sha256": "1bb1e90ff0a83e46b5db51ac11b85387d5db5f3a68dd407814aec480d5dc3de7",
+    "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce",
+    "checkout": "b91cd61f3eec0160ef638a81421cf09425185067",
+    "ci": 52683381447,
+    "pages": 52684440863,
+    "artifact": 18213441937,
+    "baseline": 0,
+    "queue": [
+      168,
+      0
+    ],
+    "new_pass": 168,
+    "publication_delta": 0,
+    "coordinator": "52677292185 / 18210667304 · 40 + 35 únicos, bilateral REVIEW, SIM anterior",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AA · adm/bm-m2-b91cd61f sobre b91cd61f3eec0160ef638a81421cf09425185067 · ADM y STEM v2.2 · H11-10/H14-03/H15-03 · Biomoléculas. 7.11 REVIEW_FULL_NATIVE_SCOPE. Estudio 150 y Simulacro 18. PF de formato en p. 30, alcance limitado. Rechazo de permutación sin corregir clave, deriva de cuota, marcador e ID. CI 52683381447 y Pages 52684440863 coinciden. Cola 168 → 0 al integrar. MEASURE_AND_CONTINUE hasta la adjudicación, tiempo activo, ahorro y coste desconocidos. Proyección automática pendiente. Mantener examen inactivo y separar la evaluación humana.",
+    "projection": "PENDING",
+    "tests": "tests/adm-bm-c09.test.js",
+    "measurement": {
+      "line": "ADM",
+      "scope": "Biomoléculas",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Estudio + Simulacro A-H 7.11",
+      "cohort_sha256": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce",
+      "denominator": 168,
+      "before_sha": "13206f7310de542927a994d4854bb01412febf72",
+      "after_sha": "b91cd61f3eec0160ef638a81421cf09425185067",
+      "start": "2026-12-30T04:51:47.2677407Z",
+      "end": "2026-12-30T05:12:22Z",
+      "evidence_ref": "qa/certification/bm-bank.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.34298118333333333,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 168
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "Biomoléculas",
+      "criterion": "Estudio + Simulacro A-H 7.11",
+      "cohort_sha256": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce",
+      "before_sha": "13206f7310de542927a994d4854bb01412febf72",
+      "after_sha": "b91cd61f3eec0160ef638a81421cf09425185067",
+      "start": "2026-12-30T04:51:47.2677407Z",
+      "end": "2026-12-30T05:12:22Z",
+      "evidence_ref": "qa/certification/bm-bank.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "coordinator_sample": {
+      "run": 52677292185,
+      "artifact": 18210017707,
+      "observed_at": "2026-12-30T04:18:57.834172+00:00",
+      "summary": {
+        "c2melendez/desafio-gramatical": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 5,
+          "failed_runs": 2,
+          "run_outcomes": {
+            "failure": 2,
+            "success": 3
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 3742.0,
+            "failure": 901.0
+          },
+          "runner_seconds": 4643.0,
+          "failed_job_seconds": 901.0,
+          "non_success_run_runner_seconds": 1921.0,
+          "active_academic_hours": null
+        },
+        "c2melendez/academia-paa-phuma": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 5,
+          "failed_runs": 0,
+          "run_outcomes": {
+            "success": 5
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 3250.0
+          },
+          "runner_seconds": 3250.0,
+          "failed_job_seconds": 0,
+          "non_success_run_runner_seconds": 0,
+          "active_academic_hours": null
+        },
+        "c2melendez/Academia_Play": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 4,
+          "failed_runs": 0,
+          "run_outcomes": {
+            "success": 5
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 1716.0
+          },
+          "runner_seconds": 1716.0,
+          "failed_job_seconds": 0,
+          "non_success_run_runner_seconds": 0,
+          "active_academic_hours": null
+        }
+      }
+    },
+    "continuity": "Verificar integración, proyección y recibos de cada consumidor. Mantener docente y empírico pendientes.",
+    "sources": {
+      "qa/certification/bm-bank.mjs": "79514b746eac009346d1d529261ae406ac82bcbbd70d7b7aa75dc7e69041f585",
+      "qa/certification/native-admission-segment-current.mjs": "d62f8f0fb8c5426d50f9c1573fb8e30620b055704db2a4bd07fda911edb30696",
+      "scripts/audit-teacher-pages.py": "2bebc173de2d4897f52159985efc6e89aed63561b941c40a43a4f23b714424d2",
+      "scripts/publish-bm-pages.mjs": "11d698360b523e9618c7994ddd4ec5ed092baf5065b1e3c2e2730b46588c9a27",
+      "scripts/publish-proportions-exam.mjs": "90b2331efba27ecceaa4f33baff35303c75235aaa8b50ff60c429069fc0826ed",
+      "src/revision-docente.js": "24e8ebd2ae0364d1dcff5fff104fdb648d83f3686f921fe04bd3e1bb3412fd79",
+      "tests/adm-bm-bank.test.js": "9040e1e579a15cd5b492b5bbc702dc4252a8160dcdaa92ad1e085892afdcb3a4",
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "src/catalog.js": "7c3ef448ede794dc9a3bee9898f5f6de4f551ff32f25cb904b288ad928a039a1",
+      "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4",
+      "tests/adm-bm-c09.test.js": "e8097f359ea68418bc8550bea496ca02082c15c111cd939bb352dd531df1ab4d",
+      "qa/certification/bm-c09.mjs": "f6e7e71f59e8eb5df08c0c47df7487e6ae69e8be4c72285dcbf8833277226d32",
+      "qa/certification/evidence/ADM-NATURALES-01-bm-c09-pages-e1.json": "1bb1e90ff0a83e46b5db51ac11b85387d5db5f3a68dd407814aec480d5dc3de7",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+      "qa/certification/native-dossier-gate-current.mjs": "a3d3c0bb500cd881574dc5b589f87320ad85a6bb0867d17729019007b0e3c5b4"
+    }
+  },
+  "stem_revalidation_bm_c09_b91cd61f": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "7d3490b20960a824eb480fab89b1136d6db983dbad2d08c264c1e6a42c4db5ce"
+      }
+    }
+  },
+  "bm_sparse_52685553629": {"finding":"29 dic 2026 · H15-03 / STEM-05 · a10bba8ade26c8e57661e1d8d1406265dc00dda5 · Auditoría 52685553629 agotó 5 min. stem_audit.py repetía git show y ls-files por dependencia. SparseReceiptReadTest comprueba 2 llamadas para dos consultas, cambio de HEAD, edición y eliminación. Limitar caché a objeto inmutable e índice estable. Revalidar la misma suite con el mismo límite. Sin altas adicionales.","authority":"ADM/STEM v2.2","decision":"DIAGNOSE","new_pass":0,"tests":".github/scripts/test_stem_audit.py"}
 }

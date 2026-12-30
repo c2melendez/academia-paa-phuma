@@ -1467,3 +1467,43 @@ class BiomoleculesReceiptTest(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('qa/certification/bm-bank.mjs') else original(r, p)):
             self.assertEqual(subject.observe_bm_m1(root), "REVIEW")
+
+class BiomoleculesE1Test(unittest.TestCase):
+    def test_bilateral_receipt(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_bm_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_bm_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_co_e1(root), "MATCHED")
+        read = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", side_effect=lambda r,p: b"changed" if str(p) == "qa/certification/evidence/ADM-NATURALES-01-bm-c09-pages-e1.json" else read(r,p)):
+            self.assertNotEqual(subject.observe_bm_e1(root), "MATCHED")
+
+class SparseReceiptReadTest(unittest.TestCase):
+    def test_sparse_scope_and_invalidation(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import stem_audit as subject
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git = root / ".git"
+            git.mkdir()
+            (git / "HEAD").write_text("a" * 40)
+            (git / "index").write_bytes(b"one")
+            read = subject.stem09_bytes
+            with patch.object(subject.subprocess, "check_output",
+                              side_effect=["S item", b"a", "S item", b"b", "H item"]) as run:
+                self.assertEqual(read(root, "item"), b"a")
+                self.assertEqual(read(root, "item"), b"a")
+                self.assertEqual(run.call_count, 2)
+                (root / "item").write_bytes(b"modified")
+                self.assertEqual(read(root, "item"), b"modified")
+                (root / "item").unlink()
+                (git / "HEAD").write_text("b" * 40)
+                self.assertEqual(read(root, "item"), b"b")
+                (git / "index").write_bytes(b"materialized")
+                with self.assertRaises(ValueError):
+                    read(root, "item")
