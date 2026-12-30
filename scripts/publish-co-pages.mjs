@@ -24,7 +24,10 @@ export async function publishCorrection(root){
  const quota=CONTRACT.areas.flatMap(a=>a.subtopics).find(s=>s.subtopic===scope);
  assert.equal(quota.per_level,9);assert.equal(quota.total,27);
  const combined=[...EXCLUSIVE_BANK,...exam];
- const decisions=EXCLUSIVE_ADMISSIONS;
+ const {verifyCO}=await import('../qa/certification/co-c09.mjs');
+ const admitted=verifyCO(undefined,all);
+ assert.deepEqual([admitted.study.length,admitted.exam.length,admitted.full_exam_enabled],[150,27,false]);
+ const decisions=[...EXCLUSIVE_ADMISSIONS,...admitted.exam];
  const check=auditIdentities([...combined,...study]);
  assert.deepEqual(check.duplicateIds,[]);assert.deepEqual(check.stimulusCollisions,[]);
  await assert.rejects(()=>prepareContractualPlan(combined,CONTRACT,decisions,{excluded:study}),/Déficit/);
