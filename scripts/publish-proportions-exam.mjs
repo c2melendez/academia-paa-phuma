@@ -70,6 +70,8 @@ export async function publishExam(root){
   await publishAverages(root);
   const {publishProbability}=await import('./publish-pb-pages.mjs');
   await publishProbability(root);
+  const {publishDispersion}=await import('./publish-dd-pages.mjs');
+  await publishDispersion(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

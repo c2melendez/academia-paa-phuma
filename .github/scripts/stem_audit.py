@@ -1908,8 +1908,8 @@ def observe_bm_e1(root):
         return "REVIEW"
 
 
-def pb_e1_pins(pins, blobs=False):
-    changes = {'scripts/publish-pb-pages.mjs': ('beb7b6c74c5e8c963719764e007c54e82e9d15b1', '7b261f00bf508f1698a44d51e47da9058ce44078')} if blobs else {'scripts/publish-pb-pages.mjs': ('d6af79fc4930040799b9acde30d759b61f1799e78e7eff581a932b0df53f70bf', '1b861ee2ff40a18874f738a4a7d4c64ff95d3d1025790fdf163985e33d538518')}
+def dd_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('40338611741229390e2d03888388b6dc8e4b2fca', 'a04881c21f47feb6e6ad92c1e0b1fb3d08e18a97'), 'scripts/audit-teacher-pages.py': ('55909d7493edd2d151f3142acc4905b310ed8c91', '2ef458856e6f52656feed0c562ede8d2bd4ae476'), 'scripts/publish-proportions-exam.mjs': ('7932a5e2a4638d71b886804ca1784cb2aec4d948', '3a8c4800af67c7aedf66499208d5a546f80980dd'), 'src/revision-docente.js': ('5b90a0884a4d6dd040e3f442104f5e8d94b3fce8', '4018327070e70d898becb7847618c1f1d1ad2f8a')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('c73c998dad0f55cd8f8887dedc10bde1f4d2d179e6133b2f75ff19a848e8fc87', '21d220ff5efa6b96cc7d131ff5f2fe4616a8a16dddaa30b534b99dcfb2e50558'), 'scripts/audit-teacher-pages.py': ('88d40cc09739e19c3fae13aeb9cf5a2d4580fcb9d41887f0efdc6dbe0e4c3807', '526de147a23358a33eee5e3cd8c9dcf7157ee49126ebfa0bfb8d9cc551ca700b'), 'scripts/publish-proportions-exam.mjs': ('faacde16126be873eab4e80f75c4cd6e93abe23473ad1b54ee288902bd3eb744', '6069219dfe27bcb1a485a8214c92b92cef45198e8d741807d93457624405306c'), 'src/revision-docente.js': ('74cebb0a68c9524b606e4f0d75e8b9e95b6a5e8204a0c4aa18a3e5d8145b9eb5', '7536950c7ebf9ed9a7593d276b2a96ffe3982d7f3b175dd0944de866a04412da')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -1917,12 +1917,33 @@ def pb_e1_pins(pins, blobs=False):
     return result
 
 
+def observe_dd_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["dd_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "09dbecf17d484e82b92a93c5fe7aeaa74292ead7c38c4a9a2f8b35cf0a9e7304":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def pb_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-pb-pages.mjs': ('beb7b6c74c5e8c963719764e007c54e82e9d15b1', '7b261f00bf508f1698a44d51e47da9058ce44078')} if blobs else {'scripts/publish-pb-pages.mjs': ('d6af79fc4930040799b9acde30d759b61f1799e78e7eff581a932b0df53f70bf', '1b861ee2ff40a18874f738a4a7d4c64ff95d3d1025790fdf163985e33d538518')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return dd_m1_pins(result, blobs)
+
+
 def observe_pb_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["pb_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "3611fe829aa8bc60ec1750fda149058a2a6bf39d0dad7bdbdbedaa8f0d31e743":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in dd_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2662,6 +2683,7 @@ def main():
     stem14_lines = format_stem14_observation(observe_paa_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_paa_stem15(Path(".")))
     stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Probabilidad e1 · " + observe_pb_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios E1 · " + observe_av_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios M1 · " + observe_av_m1(Path(".")) + " · sin dictamen.")

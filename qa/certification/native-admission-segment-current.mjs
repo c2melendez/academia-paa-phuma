@@ -125,7 +125,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const pbAudit=read(r3Audit);
+ const ddAudit=read(r3Audit);
+ const pbAudit=gitBlob(ddAudit)==='2ef458856e6f52656feed0c562ede8d2bd4ae476'
+  ? Buffer.from(ddAudit.toString().replace('cohort = 450 + 150 +','cohort = 450 +').replaceAll("'Promedios','Probabilidad','Dispersión de datos'","'Promedios','Probabilidad'")
+    .replace("const {DD_STUDY}=await import('../data/dispersionStudyPublished.js');","")
+    .replace('...PB_STUDY,...DD_STUDY];','...PB_STUDY];')
+    .replace("    assert quotas['Dispersión de datos'] == dict(estudio=50, simulacro=8)\n    dd = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Dispersión de datos']\n    assert len(dd)==174 and len(set(r['id'] for r in dd))==174 and all(r['id'] in observed['snapshots'] for r in dd)\n    print('DD_PAGES_H 174 IDs 696 paths per surface',receipt['dd'])\n","")) : ddAudit;
+ if(pbAudit!==ddAudit)assert.equal(gitBlob(pbAudit),'55909d7493edd2d151f3142acc4905b310ed8c91');
  const avAudit=gitBlob(pbAudit)==='55909d7493edd2d151f3142acc4905b310ed8c91'
   ? Buffer.from(pbAudit.toString().replace('cohort = 450 + 150 +','cohort = 450 +').replaceAll("'Biomoléculas','Promedios','Probabilidad'","'Biomoléculas','Promedios'")
     .replace("const {PB_STUDY}=await import('../data/probabilityStudyPublished.js');","")
