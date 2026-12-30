@@ -125,7 +125,15 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const cnAudit=read(r3Audit);
+ const coAudit=read(r3Audit);
+ const cnAudit=gitBlob(coAudit)==='5d99c5579445d9009663c7e71d043cea71ea4222'
+  ? Buffer.from(coAudit.toString()
+    .replace("'Conectores','Corrección') or","'Conectores') or")
+    .replace("'Conectores','Corrección'].includes","'Conectores'].includes")
+    .replace("const {CO_STUDY}=await import('../data/correctionStudyPublished.js');const admitted=[...c,...o,...p,...b,...VC_STUDY","const admitted=[...c,...o,...p,...b,...VC_STUDY")
+    .replace("...IH_STUDY,...CN_STUDY,...CO_STUDY];","...IH_STUDY,...CN_STUDY];")
+    .replace("    assert quotas['Corrección'] == dict(estudio=50, simulacro=9)\n    co = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Corrección']\n    assert len(co)==177 and len(set(r['id'] for r in co))==177 and all(r['id'] in observed['snapshots'] for r in co)\n    print('CO_PAGES_H 177 IDs 708 paths per surface',receipt['co'])\n    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + 150 + sum","    cohort = 450 + 150 + 150 + 150 + 150 + 150 + 150 + sum")) : coAudit;
+ if(cnAudit!==coAudit)assert.equal(gitBlob(cnAudit),'58671cc85a831a4ab0513705a21b32a7a96a6de1');
  const ihAudit=gitBlob(cnAudit)==='58671cc85a831a4ab0513705a21b32a7a96a6de1'
   ? Buffer.from(cnAudit.toString()
     .replace("                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura cr\u00edtica', 'Gen\u00e9tica', 'Independencia','Conectores') or (scope not in ('Operaciones','C\u00e9lula') and role == 'simulacro'):\n","                if scope in ('Fracciones', 'Porcentajes', 'Idea principal', 'Vocabulario en contexto', 'Inferencias', 'Lectura cr\u00edtica', 'Gen\u00e9tica', 'Independencia') or (scope not in ('Operaciones','C\u00e9lula') and role == 'simulacro'):\n")

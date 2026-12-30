@@ -62,6 +62,8 @@ export async function publishExam(root){
   await publishIndependence(root);
   const {publishConnectors}=await import('./publish-cn-pages.mjs');
   await publishConnectors(root);
+  const {publishCorrection}=await import('./publish-co-pages.mjs');
+  await publishCorrection(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
