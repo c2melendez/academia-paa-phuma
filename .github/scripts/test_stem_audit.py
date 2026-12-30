@@ -1560,3 +1560,17 @@ class Probabilitye1Test(unittest.TestCase):
         for path in ['qa/certification/evidence/ADM-MATEMATICAS-04-pb-c09-pages-e1.json', 'qa/certification/pb-c09.mjs', 'scripts/publish-pb-pages.mjs', 'tests/adm-pb-c09.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_pb_e1(root), "REVIEW")
+
+
+class Dispersionm1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_dd_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_pb_e1(root), "MATCHED")
+        for path in ['qa/certification/dd-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-dd-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-dd-bank.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_dd_m1(root), "REVIEW")
