@@ -144,3 +144,8 @@ PAA · 150 Estudio y 18 Simulacro · 84110560cac7e7f15cec08c2749bb479f04e45e1 ma
 
 
 [av_g_repair](../certification/stem-adm-matrix-2026-12-16.json) · 30 dic 2026 · ADM AA · adm/averages-m1-f9ba8b97 · ac30da4ec84694928b36aedccb6a97d845059084 · ADM/STEM v2.2 · AV-G-01. La comparación textual omitía nueve muestras ponderadas de Juegos coincidentes con Estudio avanzado. Conservar ID 10,12,14,16,31,33,34,36,38 y sustituir tamaños y valores. Revisión 7.11 por impacto · pruebas adm-av-bank.test.js con permutación y recálculo independiente. 612 firmas de datos distintas. Sin cambio de cupo, E1 pendiente. H11-10 y H14-03 abiertos hasta verificar Pages. H15-03 sin ahorro inferido.
+
+
+### 2026-12-30 · STEM-06 · [Promedios E1](../certification/stem-adm-matrix-2026-12-16.json) · av_c09_e1
+
+AA · Promedios · 30 dic 2026 · main c8bd80a123657f003f0342d25380ac1df4920a79 · ADM y STEM v2.2. AV-AA-01 · 54 antecedentes separados. 150 de Estudio y 12 exclusivos de Simulacro. 648 recorridos por superficie. E1 en Pages, ejecución 52703693803 y CI 52702378573. 7.11 REVIEW por contenido sustituido. tests/adm-av-c09.test.js · public-c09.mjs. H11-10 y H14-03 · cotejar integración y marcador sucesor. H15-03 · MEASURE_AND_CONTINUE en ventana inicial, sin serie equivalente del coordinador ni ahorro inferido. Sin aprobación docente ni H físico. Proyección automática pendiente.

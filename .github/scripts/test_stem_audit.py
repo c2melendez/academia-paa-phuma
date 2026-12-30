@@ -1380,6 +1380,17 @@ class ConnectorReceiptTest(unittest.TestCase):
 
 
 class AverageReceiptTest(unittest.TestCase):
+    def test_average_publication_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_av_e1(root), "MATCHED")
+        for path in ['qa/certification/av-c09.mjs', 'qa/certification/evidence/ADM-MATEMATICAS-04-av-c09-pages-e1.json', 'scripts/publish-av-pages.mjs', 'tests/adm-av-c09.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_av_e1(root), "REVIEW")
+
     def test_av_dependency_drift(self):
         from pathlib import Path
         from unittest.mock import patch
