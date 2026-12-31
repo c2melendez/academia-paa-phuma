@@ -1753,3 +1753,14 @@ class Generalizationm1Test(unittest.TestCase):
         for path in ['qa/certification/gi-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-gi-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-gi-bank.test.js']:
             with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else original(r,p)):
                 self.assertEqual(audit.observe_gi_m1(root), "REVIEW", path)
+
+class Generalizatione1Test(unittest.TestCase):
+    def test_trace(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_gi_e1(root), "MATCHED")
+        self.assertEqual(audit.observe_gi_m1(root), "MATCHED")
+        original = audit.stem09_bytes
+        for path in ['qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json', 'qa/certification/gi-c09.mjs', 'scripts/publish-gi-pages.mjs', 'tests/adm-gi-c09.test.js']:
+            with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else original(r,p)):
+                self.assertEqual(audit.observe_gi_e1(root), "REVIEW", path)
