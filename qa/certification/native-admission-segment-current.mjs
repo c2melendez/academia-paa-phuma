@@ -125,7 +125,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const eaAudit=read(r3Audit);
+ const giAudit=read(r3Audit);
+ const eaAudit=gitBlob(giAudit)==='47541d16f920fd39601e6d4bdeb2628c2985f85d' ? Buffer.from(giAudit.toString()
+   .replaceAll("'Organización textual','Elisión y adición','Generalización e integración'","'Organización textual','Elisión y adición'")
+   .replaceAll("elisionStudyPublished.js');const {GI_STUDY}=await import('../data/generalizationStudyPublished.js');const admitted","elisionStudyPublished.js');const admitted")
+   .replaceAll("...EA_STUDY,...GI_STUDY];","...EA_STUDY];")
+   .replaceAll("    assert quotas['Elisión y adición'] == dict(estudio=50, simulacro=6)\n    ea = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Elisión y adición']\n    assert len(ea)==168 and len(set(r['id'] for r in ea))==168 and all(r['id'] in observed['snapshots'] for r in ea)\n    print('EA_PAGES_H 168 IDs 672 paths per surface',receipt['ea'])\n    assert quotas['Generalización e integración'] == dict(estudio=50, simulacro=9)\n    gi = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Generalización e integración']\n    assert len(gi)==177 and len(set(r['id'] for r in gi))==177 and all(r['id'] in observed['snapshots'] for r in gi)\n    print('GI_PAGES_H 177 IDs 708 paths per surface',receipt['gi'])\n","    assert quotas['Elisión y adición'] == dict(estudio=50, simulacro=6)\n    ea = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Elisión y adición']\n    assert len(ea)==168 and len(set(r['id'] for r in ea))==168 and all(r['id'] in observed['snapshots'] for r in ea)\n    print('EA_PAGES_H 168 IDs 672 paths per surface',receipt['ea'])\n")) : giAudit;
+ if(giAudit!==eaAudit)assert.equal(gitBlob(eaAudit),'28b20787524b628dd02771bbbb55bf287e8029a6');
  const otAudit=gitBlob(eaAudit)==='28b20787524b628dd02771bbbb55bf287e8029a6' ? Buffer.from(eaAudit.toString()
    .replaceAll("'MCD y MCM','Organizaci\u00f3n textual','Elisi\u00f3n y adici\u00f3n'","'MCD y MCM','Organizaci\u00f3n textual'")
    .replaceAll("organizationStudyPublished.js');const {EA_STUDY}=await import('../data/elisionStudyPublished.js');const admitted","organizationStudyPublished.js');const admitted")

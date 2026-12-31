@@ -15849,5 +15849,179 @@
         "cohort": "Elisión y adición"
       }
     }
+  },
+  "gi_m1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/gi-m1-a2dee831",
+    "checkout": "a2dee8313b5017bfc5c0f7bcad1d14ac1136c346",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "STEM y ADM v2.2",
+    "criterion": "7.11",
+    "scope": "Generalización e integración",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "items": 177,
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/gi-bank.mjs": "5701d0dc76471dbd853259357a7824ce751b11e32a96190b25807803ee4efd3d",
+      "qa/certification/native-admission-segment-current.mjs": "1276e1cdcc9c02d9ea8bf7f5337432e4d58651c162d48a851304fc29b3a6f223",
+      "scripts/audit-teacher-pages.py": "5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656",
+      "scripts/publish-gi-pages.mjs": "44ee3038f390887d39800832325b273f41c082f40282df428db10b9d280df875",
+      "scripts/publish-proportions-exam.mjs": "26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e",
+      "src/revision-docente.js": "fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959",
+      "tests/adm-gi-bank.test.js": "92a77f02f586db6ad54df1e0d659412d612cf71e338836ef6caadec9cc721621"
+    },
+    "source_blobs": {
+      "qa/certification/gi-bank.mjs": "823ba98c377d73b645baa0b5d80116adf463478c",
+      "qa/certification/native-admission-segment-current.mjs": "ecea9751b0a6c8565a1f6b96300261fb147fe350",
+      "scripts/audit-teacher-pages.py": "47541d16f920fd39601e6d4bdeb2628c2985f85d",
+      "scripts/publish-gi-pages.mjs": "d9b61c364742340d998883aa67fa88c5470c8594",
+      "scripts/publish-proportions-exam.mjs": "440d38751be3a9701aa61f0a8b6d3de939b43de1",
+      "src/revision-docente.js": "3509b74bc47745fcdcd50ead0b39a980185458e7",
+      "tests/adm-gi-bank.test.js": "d5c407999377ee12fda4339289d2b2b8f1e599a3"
+    },
+    "dependencies": {
+      "qa/certification/native-admission-segment-current.mjs": [
+        "8f8d78909e9caf3f8c63eb05ffd69ffb1b98e05b9dfa29063b94dbc5e54e095c",
+        "1276e1cdcc9c02d9ea8bf7f5337432e4d58651c162d48a851304fc29b3a6f223"
+      ],
+      "scripts/audit-teacher-pages.py": [
+        "2012d670e196b6620957a4715baa6d3a730c644d49d77f8b7033bf591635a893",
+        "5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656"
+      ],
+      "scripts/publish-proportions-exam.mjs": [
+        "24f399d74aa2783448afcbd9d0e4bd8d856c61fc0266d0f948ea6fea69abd865",
+        "26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e"
+      ],
+      "src/revision-docente.js": [
+        "9ce5308b219df856f42522c86a2e9851bcfcce9b9f5d2b4bb2cc57494f7f5cca",
+        "fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959"
+      ]
+    },
+    "coordinator": {
+      "run": 52926246330,
+      "artifact": 18313004154,
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "98859513ff56930e56a51b6e9508c4e72df031fa",
+        "PLAY": "9a3bbd6c2d851978cddec93083ea5f6738046090",
+        "SIM": "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+        "UNI": "0938542d5585657a13992257f100ee323d027d8f"
+      },
+      "vigence": "27 PARCIAL, 3 REVALIDACIÓN PENDIENTE. PAA REVIEW_REQUIRED"
+    },
+    "projection": "PENDING",
+    "pace": {
+      "line": "ADM",
+      "scope": "Generalización e integración",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "b6644c6c1a0fa86617e7577dbbbbaf41a0b729d3afccd4dfe67c1c98c6579eda",
+      "denominator": 177,
+      "before_sha": "a2dee8313b5017bfc5c0f7bcad1d14ac1136c346",
+      "after_sha": "a2dee8313b5017bfc5c0f7bcad1d14ac1136c346",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T18:46:35.056555+00:00",
+      "evidence_ref": "52929036313",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.048904598611111114,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 177
+    },
+    "local_diagnostic": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "Generalización e integración",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "b6644c6c1a0fa86617e7577dbbbbaf41a0b729d3afccd4dfe67c1c98c6579eda",
+      "before_sha": "a2dee8313b5017bfc5c0f7bcad1d14ac1136c346",
+      "after_sha": "a2dee8313b5017bfc5c0f7bcad1d14ac1136c346",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T18:46:35.056555+00:00",
+      "evidence_ref": "52929036313",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "observation": "31 dic 2026 · ADM AA c2melendez/academia-paa-phuma main a2dee8313b5017bfc5c0f7bcad1d14ac1136c346 → adm/gi-m1-a2dee831 · ADM/STEM v2.2 · H11-10/H14-03/H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE. Generalización e integración · gi_m1. 150 prácticas y 27 reservas. Tres semillas previas sin expediente equivalente. Contrastar gi-bank.mjs y las 708 elecciones por superficie.Sin admisión. Recuperar CI, M4 y Pages. SAC MEASURE_AND_CONTINUE. Tiempo activo y coste desconocidos. Coordinador 52926246330/18313004154 previo, proyección pendiente. Examen deshabilitado."
+  },
+  "stem_revalidation_gi_m1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_m1"
+      }
+    },
+    "new_pass": 0
   }
 }

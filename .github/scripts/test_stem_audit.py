@@ -1742,3 +1742,14 @@ class ElisionE1Test(unittest.TestCase):
         for path in ['qa/certification/stem-adm-matrix-2026-12-16.json', 'qa/certification/evidence/ADM-ESPANOL-03-ea-c09-pages-e1.json', 'qa/certification/ea-bank.mjs', 'scripts/publish-ea-pages.mjs']:
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_ea_e1(root), "REVIEW")
+
+class Generalizationm1Test(unittest.TestCase):
+    def test_trace(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_gi_m1(root), "MATCHED")
+        self.assertEqual(audit.observe_ea_e1(root), "MATCHED")
+        original = audit.stem09_bytes
+        for path in ['qa/certification/gi-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-gi-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-gi-bank.test.js']:
+            with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else original(r,p)):
+                self.assertEqual(audit.observe_gi_m1(root), "REVIEW", path)
