@@ -15728,5 +15728,126 @@
         "cohort": "Elisión y adición"
       }
     }
+  },
+  "ea_pages_20261231": {
+    "project": "ADM",
+    "scope": "ESPANOL-03/Elisión y adición",
+    "consumer": "AA",
+    "date": "2026-12-31",
+    "authority": "ADM/STEM v2.2",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+    "receipt": "ea_e1",
+    "sha256": "a9e58c0591dded6a24b391c82088f4838227fe548b4fb91b981903a76ea1f27a",
+    "source_ref": "ea_e1.sources",
+    "dependencies": "ea_m1.sources + ea_e1.sources",
+    "cohort": "823560e8cc8fc12f4b2a4873f9f7d1ffcb3ea95107d62c45f894eb568e664021",
+    "ci": 52920558671,
+    "artifact": 18310084491,
+    "pages": 52921742219,
+    "marker": "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+    "pages_artifact": 18311293240,
+    "zip_sha256": "a7b46e612fd97c8e3cf15cb5db127a7101a5b3a5813147a41c819e95289e95e6",
+    "coordinator": 52926246330,
+    "planner": "REVIEW",
+    "new_pass": 0,
+    "observation": "31 dic 2026 · ADM y STEM v2.2 · Elisión y adición · c2melendez/academia-paa-phuma main c9052ad2a33f605effcf279cea1c8d57bd931e0c. 168 reactivos cotejados con el banco, la vista docente y sus explicaciones. 50 prácticas sin repetición y seis reservas por nivel. 18 admisiones exclusivas. Cuatro pruebas de banco y E1, dos del lector. Cursor de PAA verificado. H11-10, H14-03 y H15-03 · cotejo posterior a E1. Marcador exacto. 7.11 REVIEW del alcance EA. Se conserva el C09 integrado sin sumar otro cierre. SAC CONTINUE solo en la ventana de ea_e1. El flujo del coordinador mide otro alcance y no acredita rendimiento de EA. Mantener separados los pendientes de vigencia transversal, revisión docente, H físico, lector de pantalla y medición empírica. Próxima acción, revalidar solo ante cambio de huella y conciliar el siguiente corte del coordinador.",
+    "vigence": {
+      "STEM-01": "REVALIDACIÓN PENDIENTE",
+      "STEM-02": "PARCIAL",
+      "STEM-03": "PARCIAL",
+      "STEM-04": "PARCIAL",
+      "STEM-05": "PARCIAL",
+      "STEM-06": "PARCIAL",
+      "STEM-07": "PARCIAL",
+      "STEM-08": "PARCIAL",
+      "STEM-09": "PARCIAL",
+      "STEM-10": "PARCIAL",
+      "STEM-11": "PARCIAL",
+      "STEM-12": "PARCIAL",
+      "STEM-13": "PARCIAL",
+      "STEM-14": "PARCIAL",
+      "STEM-15": "PARCIAL"
+    }
+  },
+  "stem_revalidation_ea_pages_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ea_pages_20261231",
+        "cohort": "Elisión y adición"
+      }
+    }
   }
 }
