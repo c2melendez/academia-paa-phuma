@@ -125,7 +125,13 @@ export function reconcileProportionsStudyPages({original,study,historical,legacy
  // LC adds 177 IDs to both surfaces. Only the exact historical driver
  // may witness the prior cohort. The LC gate consumes the unmodified file.
  // Preserve the exact pre-Genetics proof for the earlier cohort.
- const otAudit=read(r3Audit);
+ const eaAudit=read(r3Audit);
+ const otAudit=gitBlob(eaAudit)==='28b20787524b628dd02771bbbb55bf287e8029a6' ? Buffer.from(eaAudit.toString()
+   .replaceAll("'MCD y MCM','Organizaci\u00f3n textual','Elisi\u00f3n y adici\u00f3n'","'MCD y MCM','Organizaci\u00f3n textual'")
+   .replaceAll("organizationStudyPublished.js');const {EA_STUDY}=await import('../data/elisionStudyPublished.js');const admitted","organizationStudyPublished.js');const admitted")
+   .replaceAll("...OT_STUDY,...EA_STUDY];","...OT_STUDY];")
+   .replaceAll("    assert quotas['Organizaci\u00f3n textual'] == dict(estudio=50, simulacro=9)\n    ot = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Organizaci\u00f3n textual']\n    assert len(ot)==177 and len(set(r['id'] for r in ot))==177 and all(r['id'] in observed['snapshots'] for r in ot)\n    print('OT_PAGES_H 177 IDs 708 paths per surface',receipt['ot'])\n    assert quotas['Elisi\u00f3n y adici\u00f3n'] == dict(estudio=50, simulacro=6)\n    ea = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Elisi\u00f3n y adici\u00f3n']\n    assert len(ea)==168 and len(set(r['id'] for r in ea))==168 and all(r['id'] in observed['snapshots'] for r in ea)\n    print('EA_PAGES_H 168 IDs 672 paths per surface',receipt['ea'])\n","    assert quotas['Organizaci\u00f3n textual'] == dict(estudio=50, simulacro=9)\n    ot = [r for r in json.loads(Path('dist/revision-docente-publica.json').read_text())['rows'] if r['subtopic']=='Organizaci\u00f3n textual']\n    assert len(ot)==177 and len(set(r['id'] for r in ot))==177 and all(r['id'] in observed['snapshots'] for r in ot)\n    print('OT_PAGES_H 177 IDs 708 paths per surface',receipt['ot'])\n")) : eaAudit;
+ if(eaAudit!==otAudit)assert.equal(gitBlob(otAudit),'2ecf870402d9fd0153b533ab5bb656c1f562b3e5');
  const mcAudit=gitBlob(otAudit)==='2ecf870402d9fd0153b533ab5bb656c1f562b3e5' ? Buffer.from(otAudit.toString()
    .replaceAll("'Potencias','MCD y MCM','Organizaci\u00f3n textual'","'Potencias','MCD y MCM'")
    .replaceAll("factorsStudyPublished.js');const {OT_STUDY}=await import('../data/organizationStudyPublished.js');const admitted","factorsStudyPublished.js');const admitted")

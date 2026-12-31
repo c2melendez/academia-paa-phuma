@@ -80,6 +80,8 @@ export async function publishExam(root){
   await publishFactors(root);
   const {publishOrganization}=await import('./publish-ot-pages.mjs');
   await publishOrganization(root);
+  const {publishElision}=await import('./publish-ea-pages.mjs');
+  await publishElision(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

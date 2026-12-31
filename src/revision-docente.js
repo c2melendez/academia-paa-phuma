@@ -27,8 +27,8 @@ export function teacherQuotas(b){
     if(per_level!==9)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
-   if(subtopic==='Conectores'){
-    if(per_level!==6)throw Error('Cupo de Conectores inválido');
+   if(subtopic==='Conectores'||subtopic==='Elisión y adición'){
+    if(per_level!==6)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
    if(subtopic==='MCD y MCM'){
