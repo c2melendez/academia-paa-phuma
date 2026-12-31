@@ -13404,5 +13404,525 @@
       }
     },
     "new_pass": 0
+  },
+  "mc_e1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "fad5c5bed46f2041899564821be586a9813092c8",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "scope": "MATEMATICAS-01/MCD y MCM",
+    "criterion": "7.11",
+    "cohort": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a",
+    "items": 165,
+    "baseline": 0,
+    "individual_decisions": 165,
+    "planner": "REVIEW",
+    "coordinator": 52821505860,
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-01/MCD y MCM",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+        "after_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+        "start": "2026-12-31T00:38:29.316818+00:00",
+        "end": "2026-12-31T00:38:40.636141+00:00",
+        "denominator": 165,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-01/MCD y MCM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a",
+            "denominator": 165,
+            "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+            "after_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+            "start": "2026-12-31T00:38:29.316818+00:00",
+            "end": "2026-12-31T00:38:40.636141+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.003144256388888889,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 165
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-01/MCD y MCM",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "MATEMATICAS-01/MCD y MCM",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a",
+            "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+            "after_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+            "start": "2026-12-31T00:38:29.316818+00:00",
+            "end": "2026-12-31T00:38:40.636141+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      },
+      "comparison": {
+        "STEM-01": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-02": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-03": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-04": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-05": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-06": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-07": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-08": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-09": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-10": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-11": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-12": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-13": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-14": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-15": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ]
+      },
+      "coordinator_branch": "main",
+      "reconciliation": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "review": "REVIEW_REQUIRED"
+    },
+    "tests": "tests/adm-mc-bank.test.js · scripts/audit-teacher-pages.py",
+    "history": "30 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main fad5c5bed46f2041899564821be586a9813092c8 · ADM y STEM v2.2 · MCD y MCM · PHUMA p. 7, calibración limitada. MC-01 a MC-03 · H11-10/H14-03/H15-03. Enumeración independiente de divisores o múltiplos, incluso tras un umbral. 150 prácticas, 15 reservas y 660 respuestas por superficie. Play recuperado tras el bloqueo de M0. tests/adm-mc-bank.test.js · scripts/audit-teacher-pages.py. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52821505860 anterior a ambos consumidores, sin SAC comparable. Admisión individual sobre E1. Verificar integración y despliegue sucesor. Sin examen global, dictamen docente ni medición física H. Sin autorización de REUSE ni PASS de mecanismo. Matriz 18270817288 verificada. Proyección programada pendiente por divergencia externa en --adm-only. Coordinador debe sincronizar las cinco fuentes y verificar de nuevo. SAC CONTINUE · 165 decisiones en recibo local. CI 52855334252 y Pages 52856548909 verificados. MC-02 · verificar el selector tras integrar el recibo.",
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json",
+    "sha256": "ca47530d1802699a63ef766bfcde2268c9e8515197e9516c964a187e13519e52",
+    "ci": {
+      "run": 52855334252,
+      "checkout": "9f0a3f9e48c015ac12ac4d26a4046b08a4900edc",
+      "status": "SUCCESS",
+      "job": 163623020835,
+      "artifact": 18284686006,
+      "digest": "1483344b3cfc3defdb29dddfe5e9c90315369cc0e4a9aa8a6fda6d4152c029dd"
+    },
+    "pages": {
+      "run": 52856548909,
+      "marker": "9f0a3f9e48c015ac12ac4d26a4046b08a4900edc",
+      "deploy_job": 163628422854,
+      "build_job": 163627164770,
+      "artifact": 18283872812,
+      "digest": "efb20622532734d2561a482a6b00068fdd7023dfef83c380185a2686cc43e6a9"
+    },
+    "pace": "CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "MATEMATICAS-01/MCD y MCM",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/academia-paa-phuma",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json",
+      "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+      "after_sha": "9f0a3f9e48c015ac12ac4d26a4046b08a4900edc",
+      "start": "2026-12-31T00:38:29.316818+00:00",
+      "end": "2026-12-31T01:32:51.602342+00:00",
+      "denominator": 165,
+      "accepted_before": [],
+      "accepted_after": [
+        "adm-mc-estudio-basico-1",
+        "adm-mc-estudio-basico-2",
+        "adm-mc-estudio-basico-3",
+        "adm-mc-estudio-basico-4",
+        "adm-mc-estudio-basico-5",
+        "adm-mc-estudio-basico-6",
+        "adm-mc-estudio-basico-7",
+        "adm-mc-estudio-basico-8",
+        "adm-mc-estudio-basico-9",
+        "adm-mc-estudio-basico-10",
+        "adm-mc-estudio-basico-11",
+        "adm-mc-estudio-basico-12",
+        "adm-mc-estudio-basico-13",
+        "adm-mc-estudio-basico-14",
+        "adm-mc-estudio-basico-15",
+        "adm-mc-estudio-basico-16",
+        "adm-mc-estudio-basico-17",
+        "adm-mc-estudio-basico-18",
+        "adm-mc-estudio-basico-19",
+        "adm-mc-estudio-basico-20",
+        "adm-mc-estudio-basico-21",
+        "adm-mc-estudio-basico-22",
+        "adm-mc-estudio-basico-23",
+        "adm-mc-estudio-basico-24",
+        "adm-mc-estudio-basico-25",
+        "adm-mc-estudio-basico-26",
+        "adm-mc-estudio-basico-27",
+        "adm-mc-estudio-basico-28",
+        "adm-mc-estudio-basico-29",
+        "adm-mc-estudio-basico-30",
+        "adm-mc-estudio-basico-31",
+        "adm-mc-estudio-basico-32",
+        "adm-mc-estudio-basico-33",
+        "adm-mc-estudio-basico-34",
+        "adm-mc-estudio-basico-35",
+        "adm-mc-estudio-basico-36",
+        "adm-mc-estudio-basico-37",
+        "adm-mc-estudio-basico-38",
+        "adm-mc-estudio-basico-39",
+        "adm-mc-estudio-basico-40",
+        "adm-mc-estudio-basico-41",
+        "adm-mc-estudio-basico-42",
+        "adm-mc-estudio-basico-43",
+        "adm-mc-estudio-basico-44",
+        "adm-mc-estudio-basico-45",
+        "adm-mc-estudio-basico-46",
+        "adm-mc-estudio-basico-47",
+        "adm-mc-estudio-basico-48",
+        "adm-mc-estudio-basico-49",
+        "adm-mc-estudio-basico-50",
+        "adm-mc-estudio-intermedio-1",
+        "adm-mc-estudio-intermedio-2",
+        "adm-mc-estudio-intermedio-3",
+        "adm-mc-estudio-intermedio-4",
+        "adm-mc-estudio-intermedio-5",
+        "adm-mc-estudio-intermedio-6",
+        "adm-mc-estudio-intermedio-7",
+        "adm-mc-estudio-intermedio-8",
+        "adm-mc-estudio-intermedio-9",
+        "adm-mc-estudio-intermedio-10",
+        "adm-mc-estudio-intermedio-11",
+        "adm-mc-estudio-intermedio-12",
+        "adm-mc-estudio-intermedio-13",
+        "adm-mc-estudio-intermedio-14",
+        "adm-mc-estudio-intermedio-15",
+        "adm-mc-estudio-intermedio-16",
+        "adm-mc-estudio-intermedio-17",
+        "adm-mc-estudio-intermedio-18",
+        "adm-mc-estudio-intermedio-19",
+        "adm-mc-estudio-intermedio-20",
+        "adm-mc-estudio-intermedio-21",
+        "adm-mc-estudio-intermedio-22",
+        "adm-mc-estudio-intermedio-23",
+        "adm-mc-estudio-intermedio-24",
+        "adm-mc-estudio-intermedio-25",
+        "adm-mc-estudio-intermedio-26",
+        "adm-mc-estudio-intermedio-27",
+        "adm-mc-estudio-intermedio-28",
+        "adm-mc-estudio-intermedio-29",
+        "adm-mc-estudio-intermedio-30",
+        "adm-mc-estudio-intermedio-31",
+        "adm-mc-estudio-intermedio-32",
+        "adm-mc-estudio-intermedio-33",
+        "adm-mc-estudio-intermedio-34",
+        "adm-mc-estudio-intermedio-35",
+        "adm-mc-estudio-intermedio-36",
+        "adm-mc-estudio-intermedio-37",
+        "adm-mc-estudio-intermedio-38",
+        "adm-mc-estudio-intermedio-39",
+        "adm-mc-estudio-intermedio-40",
+        "adm-mc-estudio-intermedio-41",
+        "adm-mc-estudio-intermedio-42",
+        "adm-mc-estudio-intermedio-43",
+        "adm-mc-estudio-intermedio-44",
+        "adm-mc-estudio-intermedio-45",
+        "adm-mc-estudio-intermedio-46",
+        "adm-mc-estudio-intermedio-47",
+        "adm-mc-estudio-intermedio-48",
+        "adm-mc-estudio-intermedio-49",
+        "adm-mc-estudio-intermedio-50",
+        "adm-mc-estudio-avanzado-1",
+        "adm-mc-estudio-avanzado-2",
+        "adm-mc-estudio-avanzado-3",
+        "adm-mc-estudio-avanzado-4",
+        "adm-mc-estudio-avanzado-5",
+        "adm-mc-estudio-avanzado-6",
+        "adm-mc-estudio-avanzado-7",
+        "adm-mc-estudio-avanzado-8",
+        "adm-mc-estudio-avanzado-9",
+        "adm-mc-estudio-avanzado-10",
+        "adm-mc-estudio-avanzado-11",
+        "adm-mc-estudio-avanzado-12",
+        "adm-mc-estudio-avanzado-13",
+        "adm-mc-estudio-avanzado-14",
+        "adm-mc-estudio-avanzado-15",
+        "adm-mc-estudio-avanzado-16",
+        "adm-mc-estudio-avanzado-17",
+        "adm-mc-estudio-avanzado-18",
+        "adm-mc-estudio-avanzado-19",
+        "adm-mc-estudio-avanzado-20",
+        "adm-mc-estudio-avanzado-21",
+        "adm-mc-estudio-avanzado-22",
+        "adm-mc-estudio-avanzado-23",
+        "adm-mc-estudio-avanzado-24",
+        "adm-mc-estudio-avanzado-25",
+        "adm-mc-estudio-avanzado-26",
+        "adm-mc-estudio-avanzado-27",
+        "adm-mc-estudio-avanzado-28",
+        "adm-mc-estudio-avanzado-29",
+        "adm-mc-estudio-avanzado-30",
+        "adm-mc-estudio-avanzado-31",
+        "adm-mc-estudio-avanzado-32",
+        "adm-mc-estudio-avanzado-33",
+        "adm-mc-estudio-avanzado-34",
+        "adm-mc-estudio-avanzado-35",
+        "adm-mc-estudio-avanzado-36",
+        "adm-mc-estudio-avanzado-37",
+        "adm-mc-estudio-avanzado-38",
+        "adm-mc-estudio-avanzado-39",
+        "adm-mc-estudio-avanzado-40",
+        "adm-mc-estudio-avanzado-41",
+        "adm-mc-estudio-avanzado-42",
+        "adm-mc-estudio-avanzado-43",
+        "adm-mc-estudio-avanzado-44",
+        "adm-mc-estudio-avanzado-45",
+        "adm-mc-estudio-avanzado-46",
+        "adm-mc-estudio-avanzado-47",
+        "adm-mc-estudio-avanzado-48",
+        "adm-mc-estudio-avanzado-49",
+        "adm-mc-estudio-avanzado-50",
+        "adm-mc-simulacro-basico-1",
+        "adm-mc-simulacro-basico-2",
+        "adm-mc-simulacro-basico-3",
+        "adm-mc-simulacro-basico-4",
+        "adm-mc-simulacro-basico-5",
+        "adm-mc-simulacro-intermedio-1",
+        "adm-mc-simulacro-intermedio-2",
+        "adm-mc-simulacro-intermedio-3",
+        "adm-mc-simulacro-intermedio-4",
+        "adm-mc-simulacro-intermedio-5",
+        "adm-mc-simulacro-avanzado-1",
+        "adm-mc-simulacro-avanzado-2",
+        "adm-mc-simulacro-avanzado-3",
+        "adm-mc-simulacro-avanzado-4",
+        "adm-mc-simulacro-avanzado-5"
+      ],
+      "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "MATEMATICAS-01/MCD y MCM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a",
+          "denominator": 165,
+          "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+          "after_sha": "9f0a3f9e48c015ac12ac4d26a4046b08a4900edc",
+          "start": "2026-12-31T00:38:29.316818+00:00",
+          "end": "2026-12-31T01:32:51.602342+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json",
+          "added": 165,
+          "revoked": 0,
+          "net": 165,
+          "coverage": 1.0,
+          "wall_hours": 0.9061904233333333,
+          "rate_wall": 182.0809354760819,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "COMPLETE_COHORT",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 165,
+          "remaining_in_cohort": 0
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "MATEMATICAS-01/MCD y MCM",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "scope": "MATEMATICAS-01/MCD y MCM",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "2f35d144af673d91c6fce8007914679aa9f2d5a6862589362a4eec56b34df46a",
+          "before_sha": "fad5c5bed46f2041899564821be586a9813092c8",
+          "after_sha": "9f0a3f9e48c015ac12ac4d26a4046b08a4900edc",
+          "start": "2026-12-31T00:38:29.316818+00:00",
+          "end": "2026-12-31T01:32:51.602342+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json",
+          "signals": [],
+          "action": "CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "product_delta": 165,
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json": "ca47530d1802699a63ef766bfcde2268c9e8515197e9516c964a187e13519e52",
+      "qa/certification/mc-bank.mjs": "c72a98f041ae4435952f48c6735f7f73e68678ee446bba28583ebede2ad9012f",
+      "qa/certification/mc-c09.mjs": "4ffbe6abdd47cb7fb0f2855f2e168ed77735066da989712488fc794a60b58da3",
+      "qa/certification/native-admission-segment-current.mjs": "25c896b80d83e9a18eb2d5228ea7c4a3b9b77919e49e796f68b0327874ef1c71",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+      "scripts/audit-teacher-pages.py": "3871c25d6a81afa8c4d06ba4b4937cefe18829a0ff25d0f36026ffa2df2b9dcf",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "scripts/publish-mc-pages.mjs": "b1ba9794545bea5c1a645360651d9a33c3c110a6b73a1118dece117c54f5581b",
+      "scripts/publish-proportions-exam.mjs": "77aa5c7e3f104c1e917121a01324aeece0addc20790dc17fc7bd45d552429196",
+      "src/revision-docente.js": "41d082abb074e5ad2b56d54a77c5c90f493606f77a5860b7f34bf567e90b3e94",
+      "tests/adm-mc-bank.test.js": "d09a64c330528670381bea51471f87a0d7c7a4dce864b63d3e360caf539d08d9",
+      "tests/adm-mc-c09.test.js": "b4fa91f32d2ac7053786c0057840183cca698e1b0cf55a86c65d58434e097fb0"
+    }
+  },
+  "stem_revalidation_mc_e1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "mc_e1",
+        "cohort": "MCD y MCM"
+      }
+    }
   }
 }

@@ -1908,13 +1908,36 @@ def observe_bm_e1(root):
         return "REVIEW"
 
 
+def mc_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-mc-pages.mjs': ('aa12fc952e43e7dbef104b22d7145837d04288f4', '04420c31f982f3e5cc31d263cfe20693fbd548eb')} if blobs else {'scripts/publish-mc-pages.mjs': ('17cf4af01ddcdf52ef0df9f5414de1a2722d40ffdc93637aa346cdfc2f388c9c', 'b1ba9794545bea5c1a645360651d9a33c3c110a6b73a1118dece117c54f5581b')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_mc_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "62c807327e35c6b38ca7bb9c5b0dfa7e7341eb286716939aa1e04ca222be4f65":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        e = json.loads(stem09_bytes(root, ref["receipt"]))
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and
+            len(e["study_rows"]) == 150 and len(e["rows"]) == 15 and not e["full_exam_enabled"]) else "REVIEW"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def mc_m1_pins(pins, blobs=False):
     changes = {'qa/certification/native-admission-segment-current.mjs': ('7fe94db3314791e143911c0b8a75786f039daf17', '299371ffd629e4d4fcb90b9d893fdf68a27995f9'), 'scripts/audit-teacher-pages.py': ('c45f72beaeed57b5e0a88981cccc68e2d9e4270d', 'd9f9f3fb8f6f1bcc3973c8e1f257179f2c03d969'), 'scripts/publish-proportions-exam.mjs': ('b38bff827ce94cb79a950ce2f9fe6492f79208db', '71c86b8c78b53ed224fb3571d02d93bd7dc3182e'), 'src/revision-docente.js': ('1602068083af6feb12f56a405745411371297b79', '5690ce3bb3d18c91a633b40e152ba908272493e6')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('dd742db818abd958c87b90bac461d8e9691a5ac9dbb81f81918bc2291af8614f', '25c896b80d83e9a18eb2d5228ea7c4a3b9b77919e49e796f68b0327874ef1c71'), 'scripts/audit-teacher-pages.py': ('29ab84d5cbf764d9bcd19192e946ca8ea54dd83cac9f1d8777a40348eb96ca1c', '3871c25d6a81afa8c4d06ba4b4937cefe18829a0ff25d0f36026ffa2df2b9dcf'), 'scripts/publish-proportions-exam.mjs': ('7b03e0cb507f9e062f13fad1a3922044bcc4d2473f733ee6a21d7918ccbb42b3', '77aa5c7e3f104c1e917121a01324aeece0addc20790dc17fc7bd45d552429196'), 'src/revision-docente.js': ('02ab032222cba714c9b054fbc6a77d7a1baf7f6eaa647a03af355a4fcbfb0165', '41d082abb074e5ad2b56d54a77c5c90f493606f77a5860b7f34bf567e90b3e94')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return mc_e1_pins(result, blobs)
 
 
 def observe_mc_review(root):
@@ -1935,7 +1958,7 @@ def observe_mc_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "6e1ceb30c505507d9f19f39dbf44d2e22517e0e0fcc0c000b48b46e691e88c37":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in mc_e1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2824,12 +2847,13 @@ def main():
     stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias m1 · " + observe_pt_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias e1 · " + observe_pt_e1(Path(".")) + " · trazabilidad.")
-    stem15_lines.append("H15-03 · MCD y MCM · C09 pendiente · recibo " + observe_mc_review(Path(".")))
+    stem15_lines.append("H15-03 · MCD y MCM · corte previo a C09 · recibo " + observe_mc_review(Path(".")))
     stem15_lines.append("H15-03 · MCD y MCM m1 · " + observe_mc_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Tablas y gráficas e1 · " + observe_tg_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Tablas y gráficas m1 · " + observe_tg_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos e1 · " + observe_dd_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · MCD y MCM e1 · " + observe_mc_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Probabilidad e1 · " + observe_pb_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios E1 · " + observe_av_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Promedios M1 · " + observe_av_m1(Path(".")) + " · sin dictamen.")
