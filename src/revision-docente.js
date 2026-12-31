@@ -23,8 +23,8 @@ export function teacherQuotas(b){
     if(per_level!==6)throw Error('Cupo de Biomoléculas inválido');
     quotas[subtopic]={estudio:50};
    }
-   if(subtopic==='Corrección'){
-    if(per_level!==9)throw Error('Cupo de Corrección inválido');
+   if(subtopic==='Corrección'||subtopic==='Organización textual'){
+    if(per_level!==9)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
    if(subtopic==='Conectores'){
