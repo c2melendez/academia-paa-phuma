@@ -82,6 +82,8 @@ export async function publishExam(root){
   await publishOrganization(root);
   const {publishElision}=await import('./publish-ea-pages.mjs');
   await publishElision(root);
+  const {publishGeneralization}=await import('./publish-gi-pages.mjs');
+  await publishGeneralization(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

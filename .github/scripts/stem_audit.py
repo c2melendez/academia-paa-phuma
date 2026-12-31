@@ -1908,12 +1908,33 @@ def observe_bm_e1(root):
         return "REVIEW"
 
 
+def gi_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('4d444ee92a703c36bcfa27ba17599353fd5ce7b4', 'ecea9751b0a6c8565a1f6b96300261fb147fe350'), 'scripts/audit-teacher-pages.py': ('28b20787524b628dd02771bbbb55bf287e8029a6', '47541d16f920fd39601e6d4bdeb2628c2985f85d'), 'scripts/publish-proportions-exam.mjs': ('7fb44debebb4aab070d5bc14a34808bfc3cfbdf1', '440d38751be3a9701aa61f0a8b6d3de939b43de1'), 'src/revision-docente.js': ('2bea6ce91ca6c280d4056d7c58cabdea549a45db', '3509b74bc47745fcdcd50ead0b39a980185458e7')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('8f8d78909e9caf3f8c63eb05ffd69ffb1b98e05b9dfa29063b94dbc5e54e095c', '1276e1cdcc9c02d9ea8bf7f5337432e4d58651c162d48a851304fc29b3a6f223'), 'scripts/audit-teacher-pages.py': ('2012d670e196b6620957a4715baa6d3a730c644d49d77f8b7033bf591635a893', '5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656'), 'scripts/publish-proportions-exam.mjs': ('24f399d74aa2783448afcbd9d0e4bd8d856c61fc0266d0f948ea6fea69abd865', '26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e'), 'src/revision-docente.js': ('9ce5308b219df856f42522c86a2e9851bcfcce9b9f5d2b4bb2cc57494f7f5cca', 'fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_gi_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["gi_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "093b5092956e3215cfdebcd0a8bf3b25eb87525112d0cea167ec8fd7b8df81ed":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_ea_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ea_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "bafba580eaebcdbe2f09249f6c601a80cfe51a3f0419d335a36315114c297645":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in gi_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         e = json.loads(stem09_bytes(root, ref["receipt"]))
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and len(e["study_rows"]) == 150 and len(e["rows"]) == 18 and not e["full_exam_enabled"]) else "REVIEW"
@@ -1936,7 +1957,7 @@ def ea_e1_pins(pins, blobs=False):
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return gi_m1_pins(result, blobs)
 
 
 def observe_ea_m1(root):
@@ -2940,6 +2961,7 @@ def main():
     stem15_lines.append("H15-03 · Dispersión de datos e1 · " + observe_dd_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · MCD y MCM e1 · " + observe_mc_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Generalización e integración m1 · " + observe_gi_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición E1 · " + observe_ea_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición m1 · " + observe_ea_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Organización textual e1 · " + observe_ot_e1(Path(".")) + " · trazabilidad.")
