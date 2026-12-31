@@ -78,6 +78,8 @@ export async function publishExam(root){
   await publishPowers(root);
   const {publishFactors}=await import('./publish-mc-pages.mjs');
   await publishFactors(root);
+  const {publishOrganization}=await import('./publish-ot-pages.mjs');
+  await publishOrganization(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

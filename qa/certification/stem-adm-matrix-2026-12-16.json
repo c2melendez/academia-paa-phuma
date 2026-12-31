@@ -13924,5 +13924,257 @@
         "cohort": "MCD y MCM"
       }
     }
+  },
+  "ot_m1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "scope": "ESPANOL-03/Organización textual",
+    "criterion": "7.11",
+    "branch_writer": "adm/ot-m1-576dcf2a",
+    "cohort": "0aefc63487588de021cf5204a0f5656e1c1a1e52a83eba0cb1073b4e83ad799c",
+    "items": 177,
+    "baseline": 0,
+    "individual_decisions": 0,
+    "planner": "REVIEW",
+    "coordinator": 52821505860,
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-03/Organización textual",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "before_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+        "after_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+        "start": "2026-12-31T02:09:35.980493+00:00",
+        "end": "2026-12-31T02:09:36.114966+00:00",
+        "denominator": 8,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "a2f898864c540c3ae17c48d692562341d2613831e848c9a10cb3c32b9f40e04a"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Organización textual",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "a2f898864c540c3ae17c48d692562341d2613831e848c9a10cb3c32b9f40e04a",
+            "denominator": 8,
+            "before_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+            "after_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+            "start": "2026-12-31T02:09:35.980493+00:00",
+            "end": "2026-12-31T02:09:36.114966+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 3.735361111111112e-05,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 8
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Organización textual",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "ESPANOL-03/Organización textual",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "a2f898864c540c3ae17c48d692562341d2613831e848c9a10cb3c32b9f40e04a",
+            "before_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+            "after_sha": "576dcf2af747864fd395d19f3f9860f91d4f137b",
+            "start": "2026-12-31T02:09:35.980493+00:00",
+            "end": "2026-12-31T02:09:36.114966+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      },
+      "comparison": {
+        "STEM-01": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-02": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-03": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-04": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-05": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-06": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-07": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-08": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-09": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-10": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-11": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-12": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-13": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-14": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ],
+        "STEM-15": [
+          "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+          "PARCIAL"
+        ]
+      },
+      "coordinator_branch": "main",
+      "reconciliation": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "review": "REVIEW_REQUIRED"
+    },
+    "tests": "tests/adm-ot-bank.test.js · scripts/audit-teacher-pages.py",
+    "history": "30 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main 576dcf2af747864fd395d19f3f9860f91d4f137b · ADM y STEM v2.2 · Organización textual · PHUMA p. 6, calibración limitada. OT-01 a OT-03 · H11-10/H14-03/H15-03. Secuencia, causalidad y alcance de una conclusión. 8 antecedentes en bancos de origen. Selección de 150 prácticas y 27 reservas. Revalidar 708 elecciones por superficie. tests/adm-ot-bank.test.js · scripts/audit-teacher-pages.py. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52821505860 anterior a ambos consumidores, sin SAC comparable. Candidatos locales sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Matriz 18270817288 verificada. Proyección programada pendiente por divergencia externa en --adm-only. Coordinador debe sincronizar las cinco fuentes y verificar de nuevo.",
+    "projection": "PENDING",
+    "sources": {
+      "qa/certification/native-admission-segment-current.mjs": "f450cd4d1c95082d4eb72594263c581a5e3c905a09bbad1d484633a6ae3f4d0a",
+      "qa/certification/ot-bank.mjs": "cc1af5e42ed05804ef4d1ae3933f915c8f320c41466c25dcb3e91d9bdd3965d7",
+      "scripts/audit-teacher-pages.py": "d4eab8876057ff0312ff59c638a3228db41dd1078d6cfb297af2c6a2340d3081",
+      "scripts/publish-ot-pages.mjs": "8c1d5dd291df0f9dc4b4ab5f2b2417876a368632cdf975e84f4ba1e383a1e85d",
+      "scripts/publish-proportions-exam.mjs": "7c9ea7476f93c64b24bfa72449cc726deee4f96a5991fcf9e863902c41db5b1c",
+      "src/revision-docente.js": "3f3774cc94c90ddd427212f18063b11430dc4d127b6c338b52b1b9794c7a2fd6",
+      "tests/adm-ot-bank.test.js": "d7a50a5b32176f95538b37d26330c400932e744fa288587812eb7e373c769bc1"
+    }
+  },
+  "stem_revalidation_ot_m1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ot_m1",
+        "cohort": "Organización textual"
+      }
+    }
   }
 }
