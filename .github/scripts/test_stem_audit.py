@@ -1714,3 +1714,18 @@ class Organizatione1Test(unittest.TestCase):
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_ot_e1(root), "REVIEW")
 
+
+
+class Elisionm1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_ea_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_ot_e1(root), "MATCHED")
+        for path in ['qa/certification/ea-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-ea-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-ea-bank.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_ea_m1(root), "REVIEW")
+

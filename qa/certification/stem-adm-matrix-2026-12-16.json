@@ -14822,5 +14822,283 @@
         "cohort": "Organización textual"
       }
     }
+  },
+  "ea_m1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "criterion": "7.11",
+    "scope": "ESPANOL-03/Elisión y adición",
+    "items": 168,
+    "baseline": 0,
+    "planner": "REVIEW",
+    "history": "30 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main babd8d78207643dd44d4eef5808b357b46163c64 · ADM y STEM v2.2 · Elisión y adición. PHUMA pp. 6, 14 y 16. EA-01 a 03 · redundancia, omisión y alcance. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. H11-10 · contrastar las 504 claves alternativas y la cuota 6 por nivel. Conservar la proyección anterior mediante huella exacta. Proyección inicial sin dictamen. Confirmar CI, marcador y contenido de Pages antes de E1. H14-03 · conservar los 21 cierres y las 9450 huellas. Docente y H físico pendientes, sin calibración empírica. Examen desactivado. H15-03 · MEASURE_AND_CONTINUE. Contract QA 52821505860, matriz 18270817288, 40+35 pares. PLAY y SIM en REVIEW, SIM con revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro medido. Sin PASS ni REUSE de mecanismo. Sincronización de fichas pendiente del coordinador por divergencia externa.",
+    "checkout": "babd8d78207643dd44d4eef5808b357b46163c64",
+    "cohort": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5",
+    "individual_decisions": 0,
+    "coordinator": 52821505860,
+    "tests": "tests/adm-ea-bank.test.js · scripts/audit-teacher-pages.py",
+    "receipt": "qa/certification/ea-bank.mjs",
+    "sha256": "585dc4e68206eb888fb5b3d4e3ef4720b03827cf90891abaf30cdf47ce3bf6a8",
+    "pace": "MEASURE_AND_CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "ESPANOL-03/Elisión y adición",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/academia-paa-phuma",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/ea-bank.mjs",
+      "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+      "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+      "start": "2026-12-31T05:55:54.896262+00:00",
+      "end": "2026-12-31T05:58:43.853059+00:00",
+      "denominator": 168,
+      "accepted_before": [],
+      "accepted_after": [],
+      "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "repository": "c2melendez/academia-paa-phuma",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5",
+          "denominator": 168,
+          "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+          "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+          "start": "2026-12-31T05:55:54.896262+00:00",
+          "end": "2026-12-31T05:58:43.853059+00:00",
+          "evidence_ref": "qa/certification/ea-bank.mjs",
+          "added": 0,
+          "revoked": 0,
+          "net": 0,
+          "coverage": 0.0,
+          "wall_hours": 0.04693244361111111,
+          "rate_wall": 0.0,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "MEASURE",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 0,
+          "remaining_in_cohort": 168
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5",
+          "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+          "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+          "start": "2026-12-31T05:55:54.896262+00:00",
+          "end": "2026-12-31T05:58:43.853059+00:00",
+          "evidence_ref": "qa/certification/ea-bank.mjs",
+          "signals": [],
+          "action": "MEASURE_AND_CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-03/Elisión y adición",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/ea-bank.mjs",
+        "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+        "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+        "start": "2026-12-31T05:55:54.896262+00:00",
+        "end": "2026-12-31T05:58:43.853059+00:00",
+        "denominator": 168,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5",
+            "denominator": 168,
+            "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+            "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+            "start": "2026-12-31T05:55:54.896262+00:00",
+            "end": "2026-12-31T05:58:43.853059+00:00",
+            "evidence_ref": "qa/certification/ea-bank.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.04693244361111111,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 168
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "13e802eecf9e08cc1a1900633e30af34d4e75146620c399606debf5243a26db5",
+            "before_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+            "after_sha": "babd8d78207643dd44d4eef5808b357b46163c64",
+            "start": "2026-12-31T05:55:54.896262+00:00",
+            "end": "2026-12-31T05:58:43.853059+00:00",
+            "evidence_ref": "qa/certification/ea-bank.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "product_delta": 0,
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/ea-bank.mjs": "585dc4e68206eb888fb5b3d4e3ef4720b03827cf90891abaf30cdf47ce3bf6a8",
+      "qa/certification/native-admission-segment-current.mjs": "8f8d78909e9caf3f8c63eb05ffd69ffb1b98e05b9dfa29063b94dbc5e54e095c",
+      "scripts/audit-teacher-pages.py": "2012d670e196b6620957a4715baa6d3a730c644d49d77f8b7033bf591635a893",
+      "scripts/publish-ea-pages.mjs": "999efbd553edba5400819c90f655e4a92f7ac5e6adfd691f8f74f189b5f754a3",
+      "scripts/publish-proportions-exam.mjs": "24f399d74aa2783448afcbd9d0e4bd8d856c61fc0266d0f948ea6fea69abd865",
+      "src/revision-docente.js": "9ce5308b219df856f42522c86a2e9851bcfcce9b9f5d2b4bb2cc57494f7f5cca",
+      "tests/adm-ea-bank.test.js": "9f79adc03409f73a049339ab9612a95f1304c7cb41c37fb8a8d037b7df5fb309"
+    },
+    "source_blobs": {
+      "qa/certification/ea-bank.mjs": "e577adeeaee85f8a0a969459c30f42823c5bacf6",
+      "qa/certification/native-admission-segment-current.mjs": "4d444ee92a703c36bcfa27ba17599353fd5ce7b4",
+      "scripts/audit-teacher-pages.py": "28b20787524b628dd02771bbbb55bf287e8029a6",
+      "scripts/publish-ea-pages.mjs": "a8e68ebde71a78fa5342243469a798d842968a18",
+      "scripts/publish-proportions-exam.mjs": "7fb44debebb4aab070d5bc14a34808bfc3cfbdf1",
+      "src/revision-docente.js": "2bea6ce91ca6c280d4056d7c58cabdea549a45db",
+      "tests/adm-ea-bank.test.js": "a2d357b15301dd289aaedc1c89b1248a3561d284"
+    },
+    "projection": "PENDING",
+    "ci": null,
+    "pages": null
+  },
+  "stem_revalidation_ea_m1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      }
+    }
   }
 }
