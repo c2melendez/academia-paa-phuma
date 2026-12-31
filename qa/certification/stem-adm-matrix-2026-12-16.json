@@ -16023,5 +16023,183 @@
       }
     },
     "new_pass": 0
+  },
+  "gi_e1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/gi-e1-bb07b6ec",
+    "checkout": "bb07b6ec116657736dc24f476951e3718c6d8ac7",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "STEM y ADM v2.2",
+    "criterion": "7.11",
+    "scope": "Generalización e integración",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "items": 177,
+    "new_pass": 177,
+    "sources": {
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json": "934a48c7f257dc64e3acfb142b80632aaed021797f5986b48083b3f41f84e13a",
+      "qa/certification/native-admission-segment-current.mjs": "1276e1cdcc9c02d9ea8bf7f5337432e4d58651c162d48a851304fc29b3a6f223",
+      "qa/certification/gi-bank.mjs": "5701d0dc76471dbd853259357a7824ce751b11e32a96190b25807803ee4efd3d",
+      "qa/certification/gi-c09.mjs": "18f8bf7c827f7ee796d4b686b59f4604e8d81cb8455d031ba6f5b58a0909bb5d",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+      "scripts/audit-teacher-pages.py": "5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "scripts/publish-gi-pages.mjs": "4fb6c3c35f745b721c461ef6dced2cea9be79ade2fb22883ccf05ba82b0252b3",
+      "scripts/publish-proportions-exam.mjs": "26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e",
+      "src/revision-docente.js": "fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959",
+      "tests/adm-gi-bank.test.js": "92a77f02f586db6ad54df1e0d659412d612cf71e338836ef6caadec9cc721621",
+      "tests/adm-gi-c09.test.js": "4b0ad9c5c9852cc6b64225800f3699d16491626da2f18c51f671b44047e663da"
+    },
+    "source_blobs": {
+      "qa/certification/current-continuity-cursor.mjs": "c9f4cb22e3e090450765f3dbbd3be7a833e882f2",
+      "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json": "7ae3c1b6750b8f11c53edb66b996fbee69e009b4",
+      "qa/certification/native-admission-segment-current.mjs": "ecea9751b0a6c8565a1f6b96300261fb147fe350",
+      "qa/certification/gi-bank.mjs": "823ba98c377d73b645baa0b5d80116adf463478c",
+      "qa/certification/gi-c09.mjs": "6c414bf429556aad2fc68b8c49db639beb96ae5d",
+      "qa/certification/public-c09.mjs": "ebb2077b33ac0e8af21053dca05914444a950f9c",
+      "scripts/audit-teacher-pages.py": "47541d16f920fd39601e6d4bdeb2628c2985f85d",
+      "scripts/phuma-pair-baseline.mjs": "b8fb96fe8fecfde1bc435b0a13d899d2f7326083",
+      "scripts/publish-gi-pages.mjs": "3e03c6ace7e51e055bf1097cb6136d14a2a87356",
+      "scripts/publish-proportions-exam.mjs": "440d38751be3a9701aa61f0a8b6d3de939b43de1",
+      "src/revision-docente.js": "3509b74bc47745fcdcd50ead0b39a980185458e7",
+      "tests/adm-gi-bank.test.js": "d5c407999377ee12fda4339289d2b2b8f1e599a3",
+      "tests/adm-gi-c09.test.js": "395e2377f214d251c9f34756de627b797c4e588c"
+    },
+    "dependencies": {
+      "scripts/publish-gi-pages.mjs": [
+        "44ee3038f390887d39800832325b273f41c082f40282df428db10b9d280df875",
+        "4fb6c3c35f745b721c461ef6dced2cea9be79ade2fb22883ccf05ba82b0252b3"
+      ]
+    },
+    "coordinator": {
+      "run": 52926246330,
+      "artifact": 18313004154,
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "98859513ff56930e56a51b6e9508c4e72df031fa",
+        "PLAY": "9a3bbd6c2d851978cddec93083ea5f6738046090",
+        "SIM": "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+        "UNI": "0938542d5585657a13992257f100ee323d027d8f"
+      },
+      "vigence": "27 PARCIAL, 3 REVALIDACIÓN PENDIENTE. PAA REVIEW_REQUIRED"
+    },
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+    "sha256": "934a48c7f257dc64e3acfb142b80632aaed021797f5986b48083b3f41f84e13a",
+    "ci": 53021374664,
+    "pages": 53022706176,
+    "pace": {
+      "line": "ADM",
+      "scope": "Generalización e integración",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "462062fa594e8020a0655868702eefcd0aa782e7b6679aeff9dd6f8bf51b7c50",
+      "denominator": 177,
+      "before_sha": "bb07b6ec116657736dc24f476951e3718c6d8ac7",
+      "after_sha": "bb07b6ec116657736dc24f476951e3718c6d8ac7",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T19:41:11.993054+00:00",
+      "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+      "added": 177,
+      "revoked": 0,
+      "net": 177,
+      "coverage": 1.0,
+      "wall_hours": 0.9591647372222223,
+      "rate_wall": 184.53555800289195,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "COMPLETE_COHORT",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 177,
+      "remaining_in_cohort": 0
+    },
+    "local_diagnostic": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "Generalización e integración",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "462062fa594e8020a0655868702eefcd0aa782e7b6679aeff9dd6f8bf51b7c50",
+      "before_sha": "bb07b6ec116657736dc24f476951e3718c6d8ac7",
+      "after_sha": "bb07b6ec116657736dc24f476951e3718c6d8ac7",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T19:41:11.993054+00:00",
+      "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+      "signals": [],
+      "action": "CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "observation": "31 dic 2026 · ADM AA c2melendez/academia-paa-phuma main bb07b6ec116657736dc24f476951e3718c6d8ac7 → adm/gi-e1-bb07b6ec · ADM/STEM v2.2 · H11-10/H14-03/H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE. Generalización e integración · gi_e1. 150 prácticas y 27 reservas. Tres semillas previas sin expediente equivalente. Contrastar gi-bank.mjs y las 708 elecciones por superficie. CI 53021374664 y Pages 53022706176. E1 individual. Confirmar integración y marcador sucesor. Compatibilidad M1→E1 corregida tras detectar recursión local entre lectores de huellas. Verificar ambos sentidos y negativos. SAC CONTINUE. Tiempo activo y coste desconocidos. Coordinador 52926246330/18313004154 previo, proyección pendiente por divergencia UN-01 fuera del alcance ADM. Conciliar en el coordinador antes de sincronizar. Examen deshabilitado."
+  },
+  "stem_revalidation_gi_e1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      }
+    },
+    "new_pass": 177
   }
 }

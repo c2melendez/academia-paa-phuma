@@ -1914,7 +1914,7 @@ def gi_m1_pins(pins, blobs=False):
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return gi_e1_pins(result, blobs)
 
 
 def observe_gi_m1(root):
@@ -1922,9 +1922,31 @@ def observe_gi_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["gi_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "093b5092956e3215cfdebcd0a8bf3b25eb87525112d0cea167ec8fd7b8df81ed":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in gi_e1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def gi_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-gi-pages.mjs': ('d9b61c364742340d998883aa67fa88c5470c8594', '3e03c6ace7e51e055bf1097cb6136d14a2a87356')} if blobs else {'scripts/publish-gi-pages.mjs': ('44ee3038f390887d39800832325b273f41c082f40282df428db10b9d280df875', '4fb6c3c35f745b721c461ef6dced2cea9be79ade2fb22883ccf05ba82b0252b3')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_gi_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["gi_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "2e4a14af2bf85819fc5e4562fcbd8f04892944dc275fda681c30ea33732dc327":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in gi_m1_pins(ref["sources"]).items()):
+            return "REVIEW"
+        e = json.loads(stem09_bytes(root, ref["receipt"]))
+        return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and len(e["study_rows"]) == 150 and len(e["rows"]) == 27 and not e["full_exam_enabled"]) else "REVIEW"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
         return "REVIEW"
 
@@ -2962,6 +2984,7 @@ def main():
     stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · MCD y MCM e1 · " + observe_mc_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Generalización e integración m1 · " + observe_gi_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Generalización e integración e1 · " + observe_gi_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición E1 · " + observe_ea_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición m1 · " + observe_ea_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Organización textual e1 · " + observe_ot_e1(Path(".")) + " · trazabilidad.")
