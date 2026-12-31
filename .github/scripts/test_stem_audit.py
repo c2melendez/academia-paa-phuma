@@ -1657,3 +1657,31 @@ class FactorsM1Test(unittest.TestCase):
         for path in ['qa/certification/mc-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-mc-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-mc-bank.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_mc_m1(root), "REVIEW", path)
+
+class FactorsReviewTest(unittest.TestCase):
+    def test_mc_publication_review(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_mc_review(root), "MATCHED")
+        self.assertEqual(audit.observe_pt_e1(root), "MATCHED")
+        path = "qa/certification/stem-adm-matrix-2026-12-16.json"
+        original = audit.stem09_bytes
+        for key, value in [("new_pass", 1), ("observed_sha", "0" * 40), ("evidence", {})]:
+            matrix = json.loads(original(root, path))
+            matrix["mc_review"][key] = value
+            with patch.object(audit, "stem09_bytes", lambda r,p: json.dumps(matrix).encode() if str(p)==path else original(r,p)):
+                self.assertEqual(audit.observe_mc_review(root), "REVIEW", key)
+
+
+class Factorse1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_mc_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_pt_e1(root), "MATCHED")
+        for path in ['qa/certification/evidence/ADM-MATEMATICAS-01-mc-c09-pages-e1.json', 'qa/certification/mc-c09.mjs', 'scripts/publish-mc-pages.mjs', 'tests/adm-mc-c09.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_mc_e1(root), "REVIEW")
