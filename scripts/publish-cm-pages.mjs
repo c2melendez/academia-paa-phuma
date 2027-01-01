@@ -16,7 +16,7 @@ function change(text,needle,value){
 }
 export async function publishComparative(root){
  const file=p=>resolve(root,p),read=p=>readFileSync(file(p),'utf8');
- const load=p=>import(pathToFileURL(file(p)).href+'?lf');
+ const load=p=>import(pathToFileURL(file(p)).href+'?cm');
  const all=preflightCM(),study=all.filter(q=>q.bankRole==='estudio'),exam=all.filter(q=>q.bankRole==='simulacro');
  const main='src/main.js',bank='data/questionBank.js',teacher='revision-docente-publica.json';
  const receipt=JSON.parse(read('adm92.json'));
