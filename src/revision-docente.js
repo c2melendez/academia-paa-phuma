@@ -27,7 +27,7 @@ export function teacherQuotas(b){
     if(per_level!==9)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
-   if(subtopic==='Conectores'||subtopic==='Elisión y adición'){
+   if(subtopic==='Conectores'||subtopic==='Elisión y adición'||subtopic==='Lenguaje figurado'){
     if(per_level!==6)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
