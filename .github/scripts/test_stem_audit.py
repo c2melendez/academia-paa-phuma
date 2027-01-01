@@ -1892,3 +1892,16 @@ class SynonymsM1Test(unittest.TestCase):
         for path in ['qa/certification/native-admission-segment-current.mjs', 'qa/certification/sy-bank.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-proportions-exam.mjs', 'scripts/publish-sy-pages.mjs', 'src/revision-docente.js', 'tests/adm-sy-bank.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_sy_m1(root), "REVIEW", path)
+
+class SynonymsE1Test(unittest.TestCase):
+    def test_sy_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_sy_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_sy_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/evidence/ADM-ESPANOL-02-sy-c09-pages-e1.json', 'qa/certification/sy-c09.mjs', 'scripts/publish-sy-pages.mjs', 'tests/adm-sy-c09.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_sy_e1(root), "REVIEW", path)
