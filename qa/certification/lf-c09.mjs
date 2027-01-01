@@ -44,6 +44,7 @@ export function reviewLF(q){
   dossier_sha256:digest(criteria),criteria_scores:Object.values(criteria).map(x=>x.score).join(''),oracle_status:criteria.B.oracle_status};
 }
 export function verifyLF(e=readLF(),items=preflightLF()){
+ assert.equal(e.authority,'E1_NATIVE_FIGURATIVE_C09_GITHUB_PAGES');
  assert.equal(e.repository,'c2melendez/academia-paa-phuma');
  assert.equal(e.scope,'ESPANOL-01-FIGURATIVE');
  assert.deepEqual([e.games,e.study,e.simulacro,e.full_exam_enabled],[450,150,18,false]);
@@ -96,7 +97,7 @@ export function verifyLF(e=readLF(),items=preflightLF()){
   const batch=allocateExclusiveSubtopic(pool,{...e.quota,area:'espanol',level},{admitted});
   assert.deepEqual(batch.forms.map(x=>x.length),e.quota.reference_forms);
  }
- assert.equal(digest(e),'5b4cbffbd75762a63fc85c36f84ecfaa305b58a59954572bc62312a5f300ef71');
+ assert.equal(digest(e),'7810cf908b1311e2d86eccb86d9283e7cde26bc6b7788ee3c11aea1161d94f02');
  return {study:study.map(q=>({...q,semantic_status:'PASS_SEMANTIC',teacher_status:e.teacher_status,
   empirical_status:e.empirical_status,publication:e.checkout})),exam:reserved,c09:e.decision,full_exam_enabled:false};
 }

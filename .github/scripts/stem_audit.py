@@ -1941,7 +1941,7 @@ def lf_e1_pins(pins, blobs=False):
 def observe_lf_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lf_e1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b830dce7fc8f68bfa34fef71930b30e2c7328f30fc6e9afa49bd3f3f7cd3912d":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "cbdcff43c2ef1681c7f4131a4d0fbbacac8d6480380b48de3e93a04d908c37f9":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"

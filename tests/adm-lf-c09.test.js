@@ -16,7 +16,7 @@ test('LF · E1 en ambas direcciones, sin activar examen',()=>{
   assert.equal(row.semantic_status,'PASS_SEMANTIC');
  }
  for(const mutate of [
-  x=>x.pages.marker='0'.repeat(40),x=>x.ci.conclusion='failure',x=>x.rows.pop(),
+  x=>x.authority='wrong',x=>x.pages.marker='0'.repeat(40),x=>x.ci.conclusion='failure',x=>x.rows.pop(),
   x=>x.study_rows[0].dossier_sha256='0'.repeat(64),x=>x.play.identities.pop(),
   x=>x.play.identities[0].id=x.rows[0].id,x=>x.coverage[0].transfer='LF-T2',
   x=>x.play.identities[0].links[0][1]='LF-A2',x=>x.pages.paths_per_surface=671,
