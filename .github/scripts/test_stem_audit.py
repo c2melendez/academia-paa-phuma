@@ -1866,3 +1866,16 @@ class CategoriesM1Test(unittest.TestCase):
         for path in ['qa/certification/cg-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-cg-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-cg-bank.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_cg_m1(root), "REVIEW", path)
+
+class CategoriesE1Test(unittest.TestCase):
+    def test_cg_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_cg_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_cg_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/cg-c09.mjs', 'qa/certification/evidence/ADM-ESPANOL-02-cg-c09-pages-e1.json', 'scripts/publish-cg-pages.mjs', 'tests/adm-cg-c09.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_cg_e1(root), "REVIEW", path)
