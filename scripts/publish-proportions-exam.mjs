@@ -94,6 +94,8 @@ export async function publishExam(root){
   await publishCategories(root);
   const {publishSynonyms}=await import("./publish-sy-pages.mjs");
   await publishSynonyms(root);
+  const {publishCohesion}=await import("./publish-ch-pages.mjs");
+  await publishCohesion(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }

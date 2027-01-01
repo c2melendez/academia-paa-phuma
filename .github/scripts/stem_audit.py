@@ -1929,8 +1929,8 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
-def sy_e1_pins(pins, blobs=False):
-    changes = {'scripts/publish-sy-pages.mjs': ('3024807c0900f01ec23f60b76b43d87818d23d72', '2ae80a5d2e43f5c3b73624a393cebe29875ce51b')} if blobs else {'scripts/publish-sy-pages.mjs': ('35d35979702ad83bc2608fc37bab5d416c2d6bebf96dcd57a2f7629606d1acf7', 'dc4d81da1e9ec84bdc6d9c0c43a6008084eaf3b084ac8dbb79d95c44e2e513b1')}
+def ch_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('8491a99ab9b67ddbe1f05e34ecd33e9f86027823', 'c6129e03f1bcad292dd18c223f5148f95f8bae58'), 'scripts/audit-teacher-pages.py': ('c74c4efa3481e7d37d8d22a8c71a3b5205a34d3e', 'b109363d885c19bcbea5c7a2bbb2580a60a0c4b5'), 'scripts/publish-proportions-exam.mjs': ('8fc8659557d42f1c6a7e6065a420dc2a9f28f910', 'aa086c90e5d178f0cf81639bf5c9dcb0f846d471'), 'src/revision-docente.js': ('161d6ce94afc1f39974aa63b4bdcf1cdc6cf40c3', 'c191e87b47e03586cbe42a250c2589d7bb50f1c0')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('42de7195618a42b24e9c4ae15be283891e503e703f176f7b6a363b82fd46c615', '81ed1798abe73cabdfd530cf5a0cae62308aea062a5c060d98dda616fd7d3200'), 'scripts/audit-teacher-pages.py': ('9d8aba93932add496267e808bd261d240cae180e0da97d7daa26ce0eef5903f1', '88260081c014681a793470669b01d642b4ec19765464678ae5a1ad616e8070e9'), 'scripts/publish-proportions-exam.mjs': ('d6d8089b48ec3df1b4db44aa97bf7292ed12a795f5dc7511010de0567260b5f0', 'c89f057351b30ae3bb48bc348fc858a7a8daab375df9aaa5db7088675ad8705b'), 'src/revision-docente.js': ('0a9b586505e0008bddf060abd72576080ec2e1fac2c1588791688d3ae1ccff4b', '6c0ab7030246c8532a8dd27b613b8c435419543fdd2ddec136ed33a90d226763')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -1938,12 +1938,33 @@ def sy_e1_pins(pins, blobs=False):
     return result
 
 
+def observe_ch_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ch_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "67e94069bde6ec1b090cdf681a4b22fac6f320eb19d4766544f05994f0c7b331":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def sy_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-sy-pages.mjs': ('3024807c0900f01ec23f60b76b43d87818d23d72', '2ae80a5d2e43f5c3b73624a393cebe29875ce51b')} if blobs else {'scripts/publish-sy-pages.mjs': ('35d35979702ad83bc2608fc37bab5d416c2d6bebf96dcd57a2f7629606d1acf7', 'dc4d81da1e9ec84bdc6d9c0c43a6008084eaf3b084ac8dbb79d95c44e2e513b1')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return ch_m1_pins(result, blobs)
+
+
 def observe_sy_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["sy_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b2691bff17251de3436396b67ba3819026809b5339312f2bc55cc7e9baba9ad4":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ch_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -3207,6 +3228,7 @@ def main():
     stem15_lines.append("H15-03 · Categorías gramaticales e1 · " + observe_cg_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Sinónimos y antónimos m1 · " + observe_sy_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Sinónimos y antónimos e1 · " + observe_sy_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos e1 · " + observe_ax_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada e1 · " + observe_cm_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada m1 · " + observe_cm_m1(Path(".")) + " · trazabilidad.")
