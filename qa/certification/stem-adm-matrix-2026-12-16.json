@@ -16201,5 +16201,257 @@
       }
     },
     "new_pass": 177
+  },
+  "lf_m1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "21f9582957422ba45483b69a08aef129eb894479",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "scope": "ESPANOL-01/Lenguaje figurado",
+    "criterion": "7.11",
+    "branch_writer": "adm/lf-m1-21f95829",
+    "cohort": "892149a95b6f971505fd7c84d4d415f79e417c6ad768bda7641248fed94df501",
+    "items": 168,
+    "baseline": 0,
+    "individual_decisions": 0,
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "coordinator": 52926246330,
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-01/Lenguaje figurado",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "before_sha": "21f9582957422ba45483b69a08aef129eb894479",
+        "after_sha": "21f9582957422ba45483b69a08aef129eb894479",
+        "start": "2026-12-31T23:57:11.208277+00:00",
+        "end": "2026-12-31T23:57:19.160135+00:00",
+        "denominator": 3,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "1d9438aae4e87a43b1349891f013b353bc6e341af8338e709292d169f502ba57"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lenguaje figurado",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "1d9438aae4e87a43b1349891f013b353bc6e341af8338e709292d169f502ba57",
+            "denominator": 3,
+            "before_sha": "21f9582957422ba45483b69a08aef129eb894479",
+            "after_sha": "21f9582957422ba45483b69a08aef129eb894479",
+            "start": "2026-12-31T23:57:11.208277+00:00",
+            "end": "2026-12-31T23:57:19.160135+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.0022088494444444445,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 3
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lenguaje figurado",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "ESPANOL-01/Lenguaje figurado",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "1d9438aae4e87a43b1349891f013b353bc6e341af8338e709292d169f502ba57",
+            "before_sha": "21f9582957422ba45483b69a08aef129eb894479",
+            "after_sha": "21f9582957422ba45483b69a08aef129eb894479",
+            "start": "2026-12-31T23:57:11.208277+00:00",
+            "end": "2026-12-31T23:57:19.160135+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      },
+      "comparison": {
+        "STEM-01": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-02": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-03": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-04": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-05": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-06": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-07": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-08": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-09": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-10": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-11": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-12": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-13": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-14": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ],
+        "STEM-15": [
+          "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+          "PARCIAL"
+        ]
+      },
+      "coordinator_branch": "main",
+      "reconciliation": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "review": "REVIEW_REQUIRED"
+    },
+    "tests": "tests/adm-lf-bank.test.js · scripts/audit-teacher-pages.py",
+    "history": "31 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main 21f9582957422ba45483b69a08aef129eb894479 · ADM y STEM v2.2 · Lenguaje figurado · PHUMA pp. 6 y 62, calibración limitada. LF-01 a LF-03 · H11-10/H14-03/H15-03. Sentido contextual, efecto y límites de la interpretación. LF-14-01 · Job 164299644752. El lector PR-07 rechazó el sucesor del auditor docente. Se comprueba su transformación inversa por blob exacto y se exige rechazo ante mutación. LF-01-01 · 24 repeticiones de pasaje en origen. Controlar unicidad y preservar los ID. STEM-02 de UNI requiere conciliación externa por edición concurrente. 3 antecedentes en bancos de origen. Selección de 150 prácticas y 18 reservas. Revalidar 672 elecciones por superficie. tests/adm-lf-bank.test.js · scripts/audit-teacher-pages.py. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52926246330 anterior a ambos consumidores, sin SAC comparable. Material de revisión sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Matriz 18313004154 verificada. Proyección programada pendiente por divergencia externa en --adm-only. Coordinador debe sincronizar las cinco fuentes y verificar de nuevo.",
+    "projection": "PENDING",
+    "sources": {
+      "qa/certification/lf-bank.mjs": "164f8ddff18dd635fbeb14918fc132c556d308dfed6216613badfab64c14c1df",
+      "qa/certification/native-admission-segment-current.mjs": "54482f9f6e2e38bdeb1b04944a46d8e9fa49a19dd291011c473166d05f33eadd",
+      "scripts/audit-teacher-pages.py": "5faaf026ea7c58e468e78377d26a8580d40959f61e5ddce27a8304800af7860b",
+      "scripts/publish-lf-pages.mjs": "ea640820803139292497a4e0dc211eec32df7341ec7d35b828251d5b897b944a",
+      "scripts/publish-proportions-exam.mjs": "a176848585bc11a369691dd7013f9cc41701f7f97093404515335f1d277ceabd",
+      "src/revision-docente.js": "dc5e6b56372d5e1f8ce3a67a3b02abae90ffaa5e959c4bf41c7e5cb847c1a466",
+      "tests/adm-lf-bank.test.js": "48ea67a40089a0c6a6fa54f7fdc2fe9d0fc0deb353f40f867b88318d2301d2df"
+    }
+  },
+  "stem_revalidation_lf_m1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "lf_m1",
+        "cohort": "Lenguaje figurado"
+      }
+    }
   }
 }
