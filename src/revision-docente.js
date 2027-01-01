@@ -27,7 +27,7 @@ export function teacherQuotas(b){
     if(per_level!==6)throw Error('Cupo de Biomoléculas inválido');
     quotas[subtopic]={estudio:50};
    }
-   if(subtopic==='Cohesión y coherencia'||subtopic==='Corrección'||subtopic==='Organización textual'||subtopic==='Generalización e integración'||subtopic==='Lectura comparada'||subtopic==='Análisis de textos'){
+   if(subtopic==='Morfosintaxis'||subtopic==='Cohesión y coherencia'||subtopic==='Corrección'||subtopic==='Organización textual'||subtopic==='Generalización e integración'||subtopic==='Lectura comparada'||subtopic==='Análisis de textos'){
     if(per_level!==9)throw Error('Cupo inválido para '+subtopic);
     quotas[subtopic]={estudio:50};
    }
