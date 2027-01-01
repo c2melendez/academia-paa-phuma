@@ -1930,7 +1930,7 @@ def observe_gi_m1(root):
 
 
 def lf_m1_pins(pins, blobs=False):
-    changes = {'scripts/audit-teacher-pages.py': ('47541d16f920fd39601e6d4bdeb2628c2985f85d', '77e8c6f94fba181c76c73e3e6fe2b612524c33cd'), 'scripts/publish-proportions-exam.mjs': ('440d38751be3a9701aa61f0a8b6d3de939b43de1', '807511cf6690a58b498b36128f1c425ebcfe8fa7'), 'src/revision-docente.js': ('3509b74bc47745fcdcd50ead0b39a980185458e7', '88ae57c323128fed8b7e0e48d3efdc7cb4d8dd35')} if blobs else {'scripts/audit-teacher-pages.py': ('5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656', '5faaf026ea7c58e468e78377d26a8580d40959f61e5ddce27a8304800af7860b'), 'scripts/publish-proportions-exam.mjs': ('26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e', 'a176848585bc11a369691dd7013f9cc41701f7f97093404515335f1d277ceabd'), 'src/revision-docente.js': ('fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959', 'dc5e6b56372d5e1f8ce3a67a3b02abae90ffaa5e959c4bf41c7e5cb847c1a466')}
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('ecea9751b0a6c8565a1f6b96300261fb147fe350', '753739fea4e9d9bfdceb493615e44f0ce9c43191'), 'scripts/audit-teacher-pages.py': ('47541d16f920fd39601e6d4bdeb2628c2985f85d', '77e8c6f94fba181c76c73e3e6fe2b612524c33cd'), 'scripts/publish-proportions-exam.mjs': ('440d38751be3a9701aa61f0a8b6d3de939b43de1', '807511cf6690a58b498b36128f1c425ebcfe8fa7'), 'src/revision-docente.js': ('3509b74bc47745fcdcd50ead0b39a980185458e7', '88ae57c323128fed8b7e0e48d3efdc7cb4d8dd35')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('1276e1cdcc9c02d9ea8bf7f5337432e4d58651c162d48a851304fc29b3a6f223', '54482f9f6e2e38bdeb1b04944a46d8e9fa49a19dd291011c473166d05f33eadd'), 'scripts/audit-teacher-pages.py': ('5c9f1a7c26d91b963efbe4f9b96a2485f6e72ec9d1540e1395659eea92240656', '5faaf026ea7c58e468e78377d26a8580d40959f61e5ddce27a8304800af7860b'), 'scripts/publish-proportions-exam.mjs': ('26ba454b275bf3a6a87f2de62b8fac120b520063ed4b3009a6bdfa158299790e', 'a176848585bc11a369691dd7013f9cc41701f7f97093404515335f1d277ceabd'), 'src/revision-docente.js': ('fa4d05d414b41fe1d226aeb136c3cde41ce8f9dc66fb74023851b5304de6b959', 'dc5e6b56372d5e1f8ce3a67a3b02abae90ffaa5e959c4bf41c7e5cb847c1a466')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -1941,7 +1941,7 @@ def lf_m1_pins(pins, blobs=False):
 def observe_lf_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lf_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "e4b59cdf7c81eb9abe2195d85273ff59d1d00ea3c2aa2ff68f6eb331c956200e":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "749e3e9381e723bc1a5c97398b389d885760dbe5b15d1b83244baa3fa62761cd":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
