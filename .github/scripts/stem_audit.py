@@ -1929,13 +1929,34 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
+def cg_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/native-admission-segment-current.mjs': ('b07cd5da528bf415ac68f2c2cee0e68a1fde235e', 'a845197701ad7f11146108ae29a5ced03946ebd4'), 'scripts/audit-teacher-pages.py': ('e6e3ef661aeba2f89b9819de343b81d1b21472a8', 'a6e2051adc0c6637bd2a9b6739c375804ef990d3'), 'scripts/publish-proportions-exam.mjs': ('359091d6f492a8352b300b6e6abba93da8ed4876', '4f5eab1ff73ff2c851540287f16fb0a1f03c2e3c'), 'src/revision-docente.js': ('264efa24ac78c6716d7a3615c742807a984ee122', 'd6c620e20e259ea0085cab03a9a80ec090b92d6d')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('a75ba26b65100f4e0dbdc18f7b2b0f2719be1d13bcf9ea7ccaffcb38a9427eb2', '9ac6b3919f89319d0c69966a7cc8790fde774a1019f485f137e313bf28d1e366'), 'scripts/audit-teacher-pages.py': ('84eea39a2d1e742e954434b54e87d4b890b949fd5a740dfb2832dd78320a5c28', '9ce17623346f9eb3352b407fefade03708b7556939d7477cdd78610d560b4b5e'), 'scripts/publish-proportions-exam.mjs': ('01d36e7f416c4470fcef8a83026fcf71838cb938bb746bcfc3253176aa58258a', 'd9add3b3baaf62d75cb0d3d1bcf95c2e934171f1ebe11b569075bd9cb6d6112d'), 'src/revision-docente.js': ('fa204e49c483c2c07ff6eee9b1f3c139d0fbb913e5cbe59283d5d344e322e47f', 'e6fa5e48bd97cbaac8ff8a45185a8d59310fb49b6a326ae22478d625f770bb32')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_cg_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["cg_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "3ebdb2b00c72398487a905dce563cd2f2c4e7f04ee4012abf083d3af5f08e7f5":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def ax_e1_pins(pins, blobs=False):
     changes = {'scripts/publish-ax-pages.mjs': ('7ae81ab3bcf9db21854aebfde1cfca6fc4891a51', '015c15c2363f9f29c7f77315f55b223e90abecf8')} if blobs else {'scripts/publish-ax-pages.mjs': ('4b78ea1e945347317208c6a82578c7d079d3e48fe8f285175583523b313bc8cc', 'daac9a1484aa9a4601f17db3997537087c3710dfe51480afc5bf453f2d3f83c2')}
     result = dict(pins)
     for key, (old, new) in changes.items():
         if result.get(key) == old:
             result[key] = new
-    return result
+    return cg_m1_pins(result, blobs)
 
 
 def observe_ax_e1(root):
@@ -1943,7 +1964,7 @@ def observe_ax_e1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ax_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "a4a2a74987b9e56dd3fef3e678524b3e11db6c0a2799fccfe16fcd7db5162da4":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in cg_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         e = json.loads(stem09_bytes(root, ref["receipt"]))
         return "MATCHED" if (e["pages"]["marker"] == e["checkout"] == e["ci"]["checkout"] and len(e["study_rows"]) == 150 and len(e["rows"]) == 27 and not e["full_exam_enabled"]) else "REVIEW"
@@ -3119,6 +3140,7 @@ def main():
     stem15_lines.append("H15-03 · Organización textual e1 · " + observe_ot_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Organización textual m1 · " + observe_ot_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos m1 · " + observe_ax_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Categorías gramaticales m1 · " + observe_cg_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos e1 · " + observe_ax_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada e1 · " + observe_cm_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada m1 · " + observe_cm_m1(Path(".")) + " · trazabilidad.")
