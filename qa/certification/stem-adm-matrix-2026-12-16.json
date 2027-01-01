@@ -17081,5 +17081,283 @@
         "cohort": "Lenguaje figurado"
       }
     }
+  },
+  "cm_m1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "project": "ADM",
+    "consumer": "AA",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "criterion": "7.11",
+    "scope": "ESPANOL-01/Lectura comparada",
+    "items": 177,
+    "baseline": 0,
+    "planner": "REVIEW",
+    "history": "31 dic 2026 · ADM AA · c2melendez/academia-paa-phuma · main 7f53d1b3ff550a32ea61cdd665bbea7519e92df9 · ADM y STEM v2.2 · Lectura comparada CM-01 a CM-03 · meta, contraste de decisiones y límites de consultas. PHUMA p. 6. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. H11-10 · 531 claves falsas rechazadas. Comprobar 50 prácticas y 9 reservas por nivel. Preservar por huella el controlador previo y comprobar el nuevo en navegador. Proyección de revisión sin admisión. Exigir evidencia por ID y despliegue antes de adjudicar. H14-03 · conservar 24 cierres y 10800 huellas. H15-03 · MEASURE_AND_CONTINUE. Contract QA 53071626092, matriz 18373568064, 40+35. PLAY y SIM REVIEW, SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Proyección de fichas pendiente del coordinador. Docente y H físico pendientes, sin calibración empírica. Examen desactivado.",
+    "checkout": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+    "cohort": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c",
+    "individual_decisions": 0,
+    "coordinator": 53071626092,
+    "tests": "tests/adm-cm-bank.test.js · scripts/audit-teacher-pages.py",
+    "receipt": "qa/certification/cm-bank.mjs",
+    "sha256": "c60008e650ad7f9229245a4653ae520cc38450cd62fdf8ce45e54331eac0ec9b",
+    "pace": "MEASURE_AND_CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "ESPANOL-01/Lectura comparada",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/academia-paa-phuma",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/cm-bank.mjs",
+      "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+      "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+      "start": "2027-01-01T01:50:21+0000",
+      "end": "2027-01-01T01:53:48.746541+00:00",
+      "denominator": 177,
+      "accepted_before": [],
+      "accepted_after": [],
+      "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Lectura comparada",
+          "repository": "c2melendez/academia-paa-phuma",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c",
+          "denominator": 177,
+          "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+          "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+          "start": "2027-01-01T01:50:21+0000",
+          "end": "2027-01-01T01:53:48.746541+00:00",
+          "evidence_ref": "qa/certification/cm-bank.mjs",
+          "added": 0,
+          "revoked": 0,
+          "net": 0,
+          "coverage": 0.0,
+          "wall_hours": 0.0577073725,
+          "rate_wall": 0.0,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "MEASURE",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 0,
+          "remaining_in_cohort": 177
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Lectura comparada",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "scope": "ESPANOL-01/Lectura comparada",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c",
+          "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+          "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+          "start": "2027-01-01T01:50:21+0000",
+          "end": "2027-01-01T01:53:48.746541+00:00",
+          "evidence_ref": "qa/certification/cm-bank.mjs",
+          "signals": [],
+          "action": "MEASURE_AND_CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-01/Lectura comparada",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/academia-paa-phuma",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/cm-bank.mjs",
+        "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+        "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+        "start": "2027-01-01T01:50:21+0000",
+        "end": "2027-01-01T01:53:48.746541+00:00",
+        "denominator": 177,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lectura comparada",
+            "repository": "c2melendez/academia-paa-phuma",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c",
+            "denominator": 177,
+            "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+            "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+            "start": "2027-01-01T01:50:21+0000",
+            "end": "2027-01-01T01:53:48.746541+00:00",
+            "evidence_ref": "qa/certification/cm-bank.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.0577073725,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 177
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lectura comparada",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/academia-paa-phuma",
+            "scope": "ESPANOL-01/Lectura comparada",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "084601254f077c854c481a479a34bfc3d6d55e5c5b12d9901f0412760911cf7c",
+            "before_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+            "after_sha": "7f53d1b3ff550a32ea61cdd665bbea7519e92df9",
+            "start": "2027-01-01T01:50:21+0000",
+            "end": "2027-01-01T01:53:48.746541+00:00",
+            "evidence_ref": "qa/certification/cm-bank.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "product_delta": 0,
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/cm-bank.mjs": "c60008e650ad7f9229245a4653ae520cc38450cd62fdf8ce45e54331eac0ec9b",
+      "qa/certification/native-admission-segment-current.mjs": "77a434e81c4620e8fd170dfc60346f63754f99f3087338c42ec7409501fde47a",
+      "scripts/audit-teacher-pages.py": "57d569ecfcc84c177bd386768972ce1f800320ff9239552563996bd453191c52",
+      "scripts/publish-cm-pages.mjs": "ee7356dd6734f956aa3dff8b326aadf734911860a403d99a324e001fa3e2bfc2",
+      "scripts/publish-proportions-exam.mjs": "0b4fd21fa71b86df890301710c542fe6dcbacc90088ba5b00d14e2683bd3d91a",
+      "src/revision-docente.js": "7bd132b8458fbd0843e484126cca63e491b63c1a87417f84e44d0c5449db3f73",
+      "tests/adm-cm-bank.test.js": "d2c765377c30f122aca91dc0ef491a5c7c5326d51ca2e6c37dc5c8f8ce51e468"
+    },
+    "source_blobs": {
+      "qa/certification/cm-bank.mjs": "9ecd614ea99b3788af7de5d5f100d73f5b9d32ce",
+      "qa/certification/native-admission-segment-current.mjs": "343bcd270bde9322b6a7b557a8f7a9f05c638150",
+      "scripts/audit-teacher-pages.py": "e3daf6ef0c4aaa92413a40a2fe4f225423b7c222",
+      "scripts/publish-cm-pages.mjs": "551352b9958b297ecf47db909bc28191573d9c06",
+      "scripts/publish-proportions-exam.mjs": "0fa18693bb2a19d1c13006ffcdf5d3d732d9b06d",
+      "src/revision-docente.js": "7917c6e8e9eb3d578314f44ae8da34a4544df2ba",
+      "tests/adm-cm-bank.test.js": "7e4e3a3c8172919be0822865bf336fa102d7ef18"
+    },
+    "projection": "PENDING",
+    "ci": null,
+    "pages": null
+  },
+  "stem_revalidation_cm_m1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "cm_m1",
+        "cohort": "Lectura comparada"
+      }
+    }
   }
 }
