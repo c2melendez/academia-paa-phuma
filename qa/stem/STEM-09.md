@@ -385,3 +385,7 @@ H14-03 · 30 dic 2026 · PR 453, CI 52836125111. El total fijo omitía 150 prác
 **Hallazgo · STEM-09 · Categorías gramaticales e1**
 
 1 ene 2027 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 119be09e8d486e9c7908dca2ee31df549ed7c633 · adm/cg-e1-119be09e · 7.11 REVIEW_FULL_NATIVE_SCOPE · Categorías gramaticales. H11-10/H14-03/H15-03. 150 prácticas y 18 reservas propias, seis por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (53096550143/18384536183). Adjudicación por ID tras M1. Verificar integración bilateral y despliegue final. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53095121034 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo cg_e1](../certification/stem-adm-matrix-2026-12-16.json).
+
+**Hallazgo · STEM-09 · Sinónimos y antónimos m1**
+
+1 ene 2027 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6 · adm/sy-m1-a8e05f67 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Sinónimos y antónimos. H11-10/H14-03/H15-03. 150 prácticas y 12 reservas propias, cuatro por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (53121656261/18394780652). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53095121034 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo sy_m1](../certification/stem-adm-matrix-2026-12-16.json).
