@@ -18929,5 +18929,128 @@
         "cohort": "Análisis de textos"
       }
     }
+  },
+  "ax_pages_20270101": {
+    "project": "ADM",
+    "scope": "ESPANOL-01/Análisis de textos",
+    "consumer": "AA",
+    "date": "2027-01-01",
+    "authority": "ADM/STEM v2.2",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "checkout": "83d605cf6211b87e405789f4fb1744d98f297d24",
+    "receipt": "ax_e1",
+    "sha256": "c6d486e2928379972171d982706409e875400d1b2c1c2320f7eaad5476d4975f",
+    "source_ref": "ax_e1.sources",
+    "dependencies": "ax_m1.sources + ax_e1.sources",
+    "cohort": "772f4156be2ce721366bc2b3156540b67988f90c6536be0736d54a98fe1b1428",
+    "ci": 53096550143,
+    "artifact": 18384536183,
+    "pages": 53097308778,
+    "marker": "83d605cf6211b87e405789f4fb1744d98f297d24",
+    "pages_artifact": 18384128208,
+    "zip_sha256": "f9d8b9b57618f082272828873ede71a7351af08886ec8a7717c6ba70f6b4ff53",
+    "coordinator": 53095121034,
+    "coordinator_checkout": "e6f087cbc324984cd59b67f879bdeda8b88b1574",
+    "projection": "PENDING",
+    "planner": "REVIEW",
+    "new_pass": 0,
+    "observation": "1 ene 2027 · ADM y STEM v2.2 · Análisis de textos · c2melendez/academia-paa-phuma main 83d605cf6211b87e405789f4fb1744d98f297d24. 177 reactivos cotejados con el banco, la vista docente y sus explicaciones. 50 prácticas sin repetición y nueve reservas por nivel. 27 admisiones exclusivas. Cuatro pruebas de banco y E1, dos del lector. Cursor de PAA verificado. H11-10, H14-03 y H15-03 · cotejo posterior a E1. Marcador exacto. 7.11 REVIEW del alcance AX. Se conserva el C09 integrado sin sumar otro cierre. SAC CONTINUE solo en la ventana de ax_e1. El corte 53095121034 de coordinación antecede a los cierres en ambas ramas. El flujo del coordinador mide otro alcance y no acredita rendimiento de AX. Mantener separados los pendientes de vigencia transversal, revisión docente, H físico, lector de pantalla y medición empírica. Próxima acción, revalidar solo ante cambio de huella y conciliar el siguiente corte del coordinador.",
+    "vigence": {
+      "STEM-01": "REVALIDACIÓN PENDIENTE",
+      "STEM-02": "PARCIAL",
+      "STEM-03": "PARCIAL",
+      "STEM-04": "PARCIAL",
+      "STEM-05": "PARCIAL",
+      "STEM-06": "PARCIAL",
+      "STEM-07": "PARCIAL",
+      "STEM-08": "PARCIAL",
+      "STEM-09": "PARCIAL",
+      "STEM-10": "PARCIAL",
+      "STEM-11": "PARCIAL",
+      "STEM-12": "PARCIAL",
+      "STEM-13": "PARCIAL",
+      "STEM-14": "PARCIAL",
+      "STEM-15": "PARCIAL"
+    }
+  },
+  "stem_revalidation_ax_pages_20270101": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ax_pages_20270101",
+        "cohort": "Análisis de textos"
+      }
+    }
   }
 }
