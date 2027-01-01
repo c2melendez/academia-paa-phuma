@@ -90,6 +90,8 @@ export async function publishExam(root){
   await publishComparative(root);
   const {publishTextAnalysis}=await import('./publish-ax-pages.mjs');
   await publishTextAnalysis(root);
+  const {publishCategories}=await import('./publish-cg-pages.mjs');
+  await publishCategories(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
