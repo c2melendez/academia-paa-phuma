@@ -1778,3 +1778,18 @@ class Figurativem1Test(unittest.TestCase):
         for path in ['qa/certification/lf-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-lf-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-lf-bank.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_lf_m1(root), "REVIEW")
+
+
+class Figurativee1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_lf_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_lf_m1(root), "MATCHED")
+        for path in ['qa/certification/current-continuity-cursor.mjs', 'qa/certification/evidence/ADM-ESPANOL-01-lf-c09-pages-e1.json', 'qa/certification/lf-bank.mjs', 'qa/certification/lf-c09.mjs', 'qa/certification/native-admission-segment-current.mjs', 'qa/certification/public-c09.mjs', 'scripts/audit-teacher-pages.py', 'scripts/phuma-pair-baseline.mjs', 'scripts/publish-lf-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-lf-bank.test.js', 'tests/adm-lf-c09.test.js', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_lf_e1(root), "REVIEW")
+
