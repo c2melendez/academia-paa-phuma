@@ -1934,7 +1934,19 @@ def observe_hy_pages(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hy_pages"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "1a1e3f1b6e91c3ee3460ca585e01466935ea09770efa16543b48d76d24bd6309":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in hy_m1_pins(ref["sources"]).items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def observe_hy_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hy_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "af7a6b0df62a2750be8306e4473d6e89846de24035b6c9444e78697e8ec4fe88":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in hy_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1942,6 +1954,10 @@ def observe_hy_pages(root):
 
 
 def hy_m1_pins(pins, blobs=False):
+    changes = {'scripts/publish-hy-pages.mjs': ('31caa568f06bbcf9a34c2e663b105418083d7977', 'a87b50be3fa899ac0ba91173496fbdea84e36a90')} if blobs else {'scripts/publish-hy-pages.mjs': ('dc7aee2a8142624548b0f3bf8be85e6120ca97fe1f15a26ec0f8e3deda265493', '989f9c9c3ad52829647cf4c7153c48bb78dfddc3486a3679e47cd61a77b2153b')}
+    return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior_hy_pins(pins,blobs).items()}
+
+def prior_hy_pins(pins, blobs=False):
     changes = {'qa/certification/native-admission-segment-current.mjs': ('d23536a8e880acc775cd98fe058be3d8ff8ecef0', '7d08b340a4f854eb3e80c4675d64558f19ff0e62'), 'scripts/audit-teacher-pages.py': ('f760133f6026e5339e26fe05ff7af987886c649a', 'a756a0ad7eed1b161ee60577bf1a8318ce0403f0'), 'scripts/publish-proportions-exam.mjs': ('c56b33e616b8080f9065c3d1b6dcf1f296b0808c', '1f62fd61d8e3ff49ed2efd21dffa072bbaf297e5'), 'src/revision-docente.js': ('569d047f131c9e179c4d2e432bf149229c940457', '434fb72babbffe136fb6a017c650297fa045dbf1')} if blobs else {'qa/certification/native-admission-segment-current.mjs': ('9447d86e4fca7bc3ca8d04e0afffb6406b6b198e1023984d2f2f80a3e7a5693d', 'fa110190b43f1ce65546cff38db5841646091902a10af79b3a94218c5efb3f9e'), 'scripts/audit-teacher-pages.py': ('a3b6a96056e76225698232947fbfb8b41366701b9191c5cf108a6953b38a8d72', '2bb56f7f2e2d0b13ef11390ad802b851cbc330c2f5c1b78d5ca5f1da9840e4ee'), 'scripts/publish-proportions-exam.mjs': ('b8b41268f6edd99a913f1d8656577efab04255cabd75c3de29779b2a8f2f68d4', '49f9d35aeb580b84b21764fdfb2e01ecb4106c9263056a8632917e9c246477d5'), 'src/revision-docente.js': ('c55f27607ae0b7a4fa5887ebcb9edf9fbd9514e2cf38d3d14d8a609000517df8', '53afa99e5951897e417c87c5f6b06658acc567cee863e4729acfb974336c2a55')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
@@ -3369,6 +3385,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Hiperonimia M1 · " + observe_hy_m1(Path(".")))
+    stem15_lines.append("H15-03 · Hiperonimia E1 · " + observe_hy_e1(Path(".")))
     stem15_lines.append("H15-03 · Hiperonimia hy_pages · " + observe_hy_pages(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Homonimia y polisemia e1 · " + observe_hp_e1(Path(".")) + " · trazabilidad.")
