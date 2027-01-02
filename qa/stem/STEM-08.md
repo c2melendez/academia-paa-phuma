@@ -347,3 +347,7 @@ ADM/STEM v2.2 · c2melendez/academia-paa-phuma main c40a852bd1dfdeeb3e1b64ec0cd2
 **STEM-08 · Hiperonimia E1 · 2027-01-01 Honduras**
 
 ADM/STEM v2.2 · c2melendez/academia-paa-phuma main ab00940154e23042b2a91945ab0f51d949e50384 · [Recibo hy_e1](../certification/stem-adm-matrix-2026-12-16.json). H11-10 · H14-03 · H15-03 · AA. Publicador conectado en #482. Validar admisión por ID con tests/adm-hy-c09.test.js y public-c09.mjs. Estudio 150 y 12 reservas. Chromium 648 recorridos por superficie. C09 bilateral, 612 identidades. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC CONTINUE. Ventana local de adjudicación sin tasa activa comparable. Coordinador 53172907796 desfasado. Proyección pendiente por edición concurrente de UNI STEM-02, conciliar mediante el escritor programado. Sin aval docente ni H físico. Revalidar por cambio de contenido, fuente, oráculo, contrato o interfaz.
+
+**STEM-08 · Adecuación y referente · 2027-01-01 Honduras**
+
+ADM/STEM v2.2 · c2melendez/academia-paa-phuma main ed51d7a51a6e7a258da6878d7a8b981b639427b4 · [Recibo ar_m1](../certification/stem-adm-matrix-2026-12-16.json). H11-10 · H14-03 · H15-03 · AA. Faltaba la proyección de 150 ejercicios y 18 reservas. scripts/publish-ar-pages.mjs y tests/adm-ar-bank.test.js. Validar cupo, explicaciones y agotamiento de cada nivel. M1 sin admisiones. Verificar marcador y H antes de adjudicar. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Sin horas activas ni ahorro comparable. Coordinador 53255204982, proyección de fichas pendiente. Sin aval docente ni prueba física.
