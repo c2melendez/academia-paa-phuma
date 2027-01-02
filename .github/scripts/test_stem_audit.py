@@ -1983,6 +1983,18 @@ class HomonymyM1Test(unittest.TestCase):
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_hy_e1(root), "REVIEW", path)
 
+    def test_ar_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_ar_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_ar_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/ar-bank.mjs', 'qa/certification/ar-c09.mjs', 'qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json', 'qa/certification/current-continuity-cursor.mjs', 'qa/certification/evidence/ADM-ESPANOL-02-ar-c09-pages-e1.json', 'qa/certification/native-admission-segment-current.mjs', 'qa/certification/public-c09.mjs', 'scripts/audit-teacher-pages.py', 'scripts/phuma-pair-baseline.mjs', 'scripts/publish-ar-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-ar-bank.test.js', 'tests/adm-ar-c09.test.js']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_ar_e1(root), "REVIEW", path)
+
     def test_ar_m1(self):
         from pathlib import Path
         from unittest.mock import patch

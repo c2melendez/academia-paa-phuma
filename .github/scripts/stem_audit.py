@@ -1953,6 +1953,18 @@ def observe_hy_e1(root):
         return "REVIEW"
 
 
+def observe_ar_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ar_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "c6ab0cc0f58918493d7a1010f4a33b24465525ac801a1fa31035869448308e77":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_ar_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ar_m1"]
@@ -3402,6 +3414,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Hiperonimia M1 · " + observe_hy_m1(Path(".")))
     stem15_lines.append("H15-03 · Adecuación y referente M1 · " + observe_ar_m1(Path(".")))
+    stem15_lines.append("H15-03 · Adecuación y referente E1 · " + observe_ar_e1(Path(".")))
     stem15_lines.append("H15-03 · Hiperonimia E1 · " + observe_hy_e1(Path(".")))
     stem15_lines.append("H15-03 · Hiperonimia hy_pages · " + observe_hy_pages(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")
