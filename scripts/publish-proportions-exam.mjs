@@ -98,6 +98,8 @@ export async function publishExam(root){
   await publishCohesion(root);
   const {publishMorphosyntax}=await import("./publish-mf-pages.mjs");
   await publishMorphosyntax(root);
+  const {publishHomonymy}=await import("./publish-hp-pages.mjs");
+  await publishHomonymy(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
