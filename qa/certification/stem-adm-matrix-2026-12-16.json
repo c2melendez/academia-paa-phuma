@@ -21285,5 +21285,95 @@
     },
     "finding": "H11-10 · H14-03 · H15-03 · Hiperonimia M1. 150 Estudio y 12 Simulacro. Se corrigieron explicaciones coincidentes de 54 avanzados. Prueba local de las cuatro opciones por ID. La revisión automática rechazó modificar el publicador común. Solo banco y pruebas, sin conexión a Pages. Pendiente autorización específica, validar cupos, agotamiento, exclusividad y claves en Pages. Corrección candidata. Sin PASS ni REUSE. Ventana local sin base comparable, horas activas y ahorro desconocidos. Coordinador 53172907796 con otros SHA de ADM. Pendientes E1 bilateral y proyección programada.",
     "projection": "PENDING"
+  },
+  "hy_pages": {
+    "project": "ADM",
+    "consumer": "AA",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "observed_sha": "c40a852bd1dfdeeb3e1b64ec0cd25281203d7cb4",
+    "date": "2027-01-02T04:36:05.003350+00:00",
+    "authority": "ADM/STEM v2.2",
+    "scope": "Hiperonimia",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "qa/certification/hy-bank.mjs": "45756fe60f0aa89ed242304af17c4e40913fa6f67327172b4ed41ff42ccbbf4e",
+      "qa/certification/native-admission-segment-current.mjs": "fa110190b43f1ce65546cff38db5841646091902a10af79b3a94218c5efb3f9e",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+      "scripts/audit-teacher-pages.py": "2bb56f7f2e2d0b13ef11390ad802b851cbc330c2f5c1b78d5ca5f1da9840e4ee",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "scripts/publish-hy-pages.mjs": "dc7aee2a8142624548b0f3bf8be85e6120ca97fe1f15a26ec0f8e3deda265493",
+      "scripts/publish-proportions-exam.mjs": "49f9d35aeb580b84b21764fdfb2e01ecb4106c9263056a8632917e9c246477d5",
+      "src/revision-docente.js": "53afa99e5951897e417c87c5f6b06658acc567cee863e4729acfb974336c2a55",
+      "tests/adm-hy-bank.test.js": "882400bae18b5ae1400f3a93285ccbee2696881257b4e753f0e7e487c6abda0b"
+    },
+    "sac_input": {
+      "source_kind": "REVIEWED_CAUSAL_PROJECTION",
+      "scope": "c2melendez/academia-paa-phuma Hiperonimia 7.11 c40a852bd1dfdeeb3e1b64ec0cd25281203d7cb4",
+      "material_insufficiency": true,
+      "independent_work": true,
+      "authorized": true,
+      "cause_state": "CORREGIDA_CANDIDATA",
+      "reviewed_cause_evidence": true,
+      "cause_evidence_ref": "scripts/publish-hy-pages.mjs",
+      "active_equivalent_intervention": false,
+      "outcome": "PENDING"
+    },
+    "sac": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
+      "scope": "c2melendez/academia-paa-phuma Hiperonimia 7.11 c40a852bd1dfdeeb3e1b64ec0cd25281203d7cb4",
+      "action": "VERIFY_CANDIDATE",
+      "continue_independent": true
+    },
+    "coordinator": {
+      "run": 53172907796,
+      "artifact": 18415068132,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 0,
+        "run_outcomes": {
+          "success": 5
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 2891.0
+        },
+        "runner_seconds": 2891.0,
+        "failed_job_seconds": 0,
+        "non_success_run_runner_seconds": 0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "cd15c0acd980d4c34896739afff1150c3d3c598e",
+        "PLAY": "79c180c01172420f385cb9229cf7d3a6ad61ef35",
+        "SIM": "a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6",
+        "UNI": "ed43668a84b3883aaf052da4954b891ba2a7415f"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "PARCIAL",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "H11-10 · H14-03 · H15-03 · PAA. Faltaba conectar el banco. Proyección local con scripts/publish-cell-c09-pages.mjs, scripts/publish-hy-pages.mjs y tests/adm-hy-bank.test.js. HY_PROJECTED 150 + 12. Cuatro por nivel, agotamiento y exclusión. Sin nuevas admisiones. Validar 648 rutas por superficie y marcador en Pages antes de conciliar. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC VERIFY_CANDIDATE. Sin serie comparable ni ahorro estimado. Coordinador 53172907796 anterior, proyección programada pendiente. Sin aval docente ni H físico.",
+    "projection": "PENDING"
   }
 }

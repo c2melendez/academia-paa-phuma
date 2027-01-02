@@ -100,6 +100,8 @@ export async function publishExam(root){
   await publishMorphosyntax(root);
   const {publishHomonymy}=await import("./publish-hp-pages.mjs");
   await publishHomonymy(root);
+  const {publishHypernymy}=await import("./publish-hy-pages.mjs");
+  await publishHypernymy(root);
  }
  console.log('ADM_PROPORTIONS_PAGES',JSON.stringify({checkout:bundle.checkout,inventory:bank.length,admissions:admissions.length,teacher:bundle.rows.length,exam_enabled:false}));
 }
