@@ -1929,8 +1929,8 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
-def hp_e1_pins(pins, blobs=False):
-    changes = {'scripts/publish-hp-pages.mjs': ('bf6138c2b3516e79fad71ca6647d0cacb3b0d999', 'b8ff5cfc80c58493d484b832c8a7be5d491cc39f')} if blobs else {'scripts/publish-hp-pages.mjs': ['f2f2d96534fc3764fa9fa08c15034f67600c92414a8633829b983ccedc087eaf', '96d3d6ef6915e919739e53527d755ee12e99803a51485d4cb8796e666c5be8b5']}
+def hy_m1_pins(pins, blobs=False):
+    changes = {} if blobs else {}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -1938,12 +1938,33 @@ def hp_e1_pins(pins, blobs=False):
     return result
 
 
+def observe_hy_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hy_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b6623937f5e9bb45fedb7228387a2ac7efe64380b20c129e359b6ec5c52b134a":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def hp_e1_pins(pins, blobs=False):
+    changes = {'scripts/publish-hp-pages.mjs': ('bf6138c2b3516e79fad71ca6647d0cacb3b0d999', 'b8ff5cfc80c58493d484b832c8a7be5d491cc39f')} if blobs else {'scripts/publish-hp-pages.mjs': ['f2f2d96534fc3764fa9fa08c15034f67600c92414a8633829b983ccedc087eaf', '96d3d6ef6915e919739e53527d755ee12e99803a51485d4cb8796e666c5be8b5']}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return hy_m1_pins(result, blobs)
+
+
 def observe_hp_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hp_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "21e5ad6fdb1a6d52c45c8635da84d4c6e50c7552a8ed05e16f4d378749cc0a4e":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in hy_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -3335,6 +3356,7 @@ def main():
     stem15_lines.append("H15-03 · Sinónimos y antónimos e1 · " + observe_sy_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Hiperonimia M1 · " + observe_hy_m1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Homonimia y polisemia e1 · " + observe_hp_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1 · " + observe_mf_m1(Path(".")) + " · trazabilidad.")
