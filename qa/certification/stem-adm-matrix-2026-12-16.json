@@ -20943,5 +20943,229 @@
         "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
       }
     }
+  },
+  "hp_e1": {
+    "project": "ADM",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "adm/hp-e1-e06735a3",
+    "observed_sha": "e06735a3d51af11c6665a5fd91f9feb3b840d30d",
+    "date": "2027-01-02",
+    "consumer": "AA",
+    "authority": "ADM y STEM v2.2",
+    "scope": "Homonimia y polisemia",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      "qa/certification/evidence/ADM-ESPANOL-02-hp-c09-pages-e1.json": "eb64fa3eb6835b717fac1e64c013906261aea1fc6bb933ce86445c6518139128",
+      "qa/certification/hp-c09.mjs": "c460af0037e8eb8e634b7933ef2ba77f387a479309ee1a63c4a2799ddb92935b",
+      "scripts/publish-hp-pages.mjs": "96d3d6ef6915e919739e53527d755ee12e99803a51485d4cb8796e666c5be8b5",
+      "tests/adm-hp-c09.test.js": "b161ac90e294273f83278fc605a499969cc44a77eb09ebd5135c55f3f4644c7b",
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d"
+    },
+    "dependencies": {
+      "scripts/publish-hp-pages.mjs": [
+        "f2f2d96534fc3764fa9fa08c15034f67600c92414a8633829b983ccedc087eaf",
+        "96d3d6ef6915e919739e53527d755ee12e99803a51485d4cb8796e666c5be8b5"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Homonimia y polisemia",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7",
+      "denominator": 168,
+      "before_sha": "f41f79bceb74b9c7f141e7df98f893409ec8a3c2",
+      "after_sha": "e06735a3d51af11c6665a5fd91f9feb3b840d30d",
+      "start": "2027-01-02T00:58:02Z",
+      "end": "2027-01-02T01:39:48.092702+00:00",
+      "evidence_ref": "qa/certification/hp-bank.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.6961368616666667,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 168
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/academia-paa-phuma",
+      "scope": "Homonimia y polisemia",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7",
+      "before_sha": "f41f79bceb74b9c7f141e7df98f893409ec8a3c2",
+      "after_sha": "e06735a3d51af11c6665a5fd91f9feb3b840d30d",
+      "start": "2027-01-02T00:58:02Z",
+      "end": "2027-01-02T01:39:48.092702+00:00",
+      "evidence_ref": "qa/certification/hp-bank.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7",
+    "new_pass": 168,
+    "coordinator": {
+      "run": 53172907796,
+      "artifact": 18415068132,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 0,
+        "run_outcomes": {
+          "success": 5
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 2891.0
+        },
+        "runner_seconds": 2891.0,
+        "failed_job_seconds": 0,
+        "non_success_run_runner_seconds": 0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "cd15c0acd980d4c34896739afff1150c3d3c598e",
+        "PLAY": "79c180c01172420f385cb9229cf7d3a6ad61ef35",
+        "SIM": "a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6",
+        "UNI": "ed43668a84b3883aaf052da4954b891ba2a7415f"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "PARCIAL",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "2027-01-02 UTC · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main e06735a3d51af11c6665a5fd91f9feb3b840d30d · adm/hp-e1-e06735a3 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Homonimia y polisemia. 150 prácticas y 18 reservas, seis por nivel. Cursor inicial de 80 sobre 1.042 del legado. La partición nueva se verifica por separado. H11-10 · Contrastar las alternativas con las pistas de cada uso. H14-03 · Invalidar solo el linaje afectado si cambia una fuente. Dictámenes individuales E1. Verificar integración de ambos consumidores y marcadores finales. H15-03 · SAC MEASURE_AND_CONTINUE. Sin tasa activa ni ahorro comparable. El corte de coordinación 53172907796 antecede al consumidor. Proyección pendiente. Sin aval docente ni prueba física.",
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-02-hp-c09-pages-e1.json",
+    "sha256": "eb64fa3eb6835b717fac1e64c013906261aea1fc6bb933ce86445c6518139128",
+    "ci": {
+      "run": 53228336481,
+      "checkout": "e06735a3d51af11c6665a5fd91f9feb3b840d30d",
+      "conclusion": "success"
+    },
+    "pages": {
+      "run": 53229257139,
+      "marker": "e06735a3d51af11c6665a5fd91f9feb3b840d30d",
+      "build_job": 164838166304,
+      "deploy_job": 164839023055,
+      "artifact": 18438325357,
+      "artifact_sha256": "sha256:eb61ef702fb4911b01541983772279c9e188dbc02915b0b72bbc45645f1cf2ff",
+      "destination": "github-pages",
+      "conclusion": "success",
+      "paths_per_surface": 672,
+      "files": {
+        "data/contractualPublished.js": "54c0f4470296da1f123aa2f771404702fa05164394b6e0c40563fa4e4af53b12",
+        "data/homonymyStudyPublished.js": "f878cb6d0674e339cb3c08fd91e1c528e9b35b160a19cd2b5058b14e3d7400e5",
+        "revision-docente-publica.json": "87fa7dd48d619a4f612226044cb8e3edc059e780ad8caf8f511410d17174a283",
+        "src/main.js": "1985e244eae334e49360c5f67056cc9349e9f787694e591326dc541423f30940"
+      }
+    }
+  },
+  "stem_revalidation_hp_e1_e06735a3": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "hp_e1",
+        "cohort": "c6050fe907f9599cf7a040d035403bc168a857e37b65e8ae22eb6c7a49e313d7"
+      }
+    }
   }
 }

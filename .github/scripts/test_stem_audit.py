@@ -1970,3 +1970,16 @@ class HomonymyM1Test(unittest.TestCase):
         for path in ['qa/certification/hp-bank.mjs', 'qa/certification/native-admission-segment-current.mjs', 'scripts/audit-teacher-pages.py', 'scripts/publish-hp-pages.mjs', 'scripts/publish-proportions-exam.mjs', 'src/revision-docente.js', 'tests/adm-hp-bank.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_hp_m1(root), "REVIEW", path)
+
+class HomonymyE1Test(unittest.TestCase):
+    def test_hp_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import stem_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_hp_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_hp_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/evidence/ADM-ESPANOL-02-hp-c09-pages-e1.json', 'qa/certification/hp-c09.mjs', 'scripts/publish-hp-pages.mjs', 'tests/adm-hp-c09.test.js', 'qa/certification/current-continuity-cursor.mjs', 'scripts/phuma-pair-baseline.mjs', 'qa/certification/public-c09.mjs', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_hp_e1(root), "REVIEW", path)
