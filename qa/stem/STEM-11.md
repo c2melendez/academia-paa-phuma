@@ -417,3 +417,7 @@ AA · Promedios · 30 dic 2026 · main c8bd80a123657f003f0342d25380ac1df4920a79 
 **Hallazgo · STEM-11 · Morfosintaxis m1**
 
 1 ene 2027 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 695d6ab63b2191fc5c6d0f35b037e1c883691e15 · adm/mf-m1-695d6ab6 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Morfosintaxis. H11-10/H14-03/H15-03. 150 prácticas y 27 reservas propias, nueve por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (53206089764/18427864392). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53172907796 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo mf_m1](../certification/stem-adm-matrix-2026-12-16.json).
+
+**Hallazgo · STEM-11 · Morfosintaxis e1**
+
+1 ene 2027 · ADM/STEM v2.2 · c2melendez/academia-paa-phuma main 9ebb74ee49879be1c4e2f6b28614a4ecad55b486 · adm/mf-e1-9ebb74ee · 7.11 REVIEW_FULL_NATIVE_SCOPE · Morfosintaxis. H11-10/H14-03/H15-03. 150 prácticas y 27 reservas propias, nueve por nivel. Cursor de 80 iniciales sobre 1042, sin promover el legado (53206089764/18427864392). Adjudicación por ID tras M1. Verificar la continuidad de ambos consumidores. Controles de clave, duplicado y linaje vigentes en este corte. Verificar integración bilateral y despliegue final. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53172907796 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo mf_e1](../certification/stem-adm-matrix-2026-12-16.json).

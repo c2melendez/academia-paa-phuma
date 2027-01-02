@@ -25,7 +25,10 @@ export async function publishMorphosyntax(root){
  const quota=CONTRACT.areas.flatMap(a=>a.subtopics).find(s=>s.subtopic===scope);
  assert.equal(quota.per_level,9);assert.equal(quota.total,27);
  const combined=[...EXCLUSIVE_BANK,...exam];
- const decisions=EXCLUSIVE_ADMISSIONS;
+ const {verifyMF}=await import('../qa/certification/mf-c09.mjs');
+ const approved=verifyMF(undefined,all);
+ assert.equal(approved.c09,'PASS');
+ const decisions=[...EXCLUSIVE_ADMISSIONS,...approved.exam];
  const check=auditIdentities([...combined,...study]);
  assert.deepEqual(check.duplicateIds,[]);assert.deepEqual(check.stimulusCollisions,[]);
  await assert.rejects(()=>prepareContractualPlan(combined,CONTRACT,decisions,{excluded:study}),/Déficit/);
