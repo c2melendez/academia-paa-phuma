@@ -21667,5 +21667,91 @@
     },
     "play": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
     "new_pass": 162
+  },
+  "ar_m1": {
+    "project": "ADM",
+    "consumer": "AA",
+    "repository": "c2melendez/academia-paa-phuma",
+    "branch": "main",
+    "observed_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+    "date": "2027-01-02T05:56:43.404714+00:00",
+    "authority": "ADM/STEM v2.2",
+    "scope": "Adecuación y referente",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "62df8baef75a4c5e34292cc9c0593c9034d08abea0549f179b2b3406a11ba611",
+      "qa/certification/ar-bank.mjs": "a011c4cc03fe3a7c3db44eb8e4c7f3d01779a641d29d90149003e99c3fbe75dc",
+      "qa/certification/contracts/ADM-SIM-EXAM-001_v1.0.json": "e6b1e22a5329cd21c1c2bdf74db6ed9bbbb68ab7682fb51b0ed6f874d7db3d3e",
+      "qa/certification/current-continuity-cursor.mjs": "bc6048f43182122da8d3ef855e306d9521e3c1165e97ccdfae55ff3933411bed",
+      "qa/certification/native-admission-segment-current.mjs": "a3cf193750fb3748b3249e4b6af806872b7d72ce2cbb0db1cf5d457f04f3243b",
+      "qa/certification/public-c09.mjs": "81881026b57e8995db2b9edf26a9bd2000789bddf958a452b96c8ef7ef02547d",
+      "scripts/audit-teacher-pages.py": "fd5a27c974e1f6954cb4a02d7aeed32d10c787bda743b442a8279e4537317374",
+      "scripts/phuma-pair-baseline.mjs": "29f6e68b277c8baf2268a6b88df80d7aa623c51c0e726c222d4ec4b6e7ff42b8",
+      "scripts/publish-ar-pages.mjs": "8fdf93c2e26ac6c7abd53003f8b90eb2da2ca6bc8da47f2480caedc72429fb14",
+      "scripts/publish-proportions-exam.mjs": "8030b66cba5fa8da1af57ff98ad5ab859c8f10021991344a2a5b85fb3f9d25e4",
+      "src/revision-docente.js": "967b42e9a2cfa120dc2b8b31e10f2e3dcd6a007bac52ea4e67219f8e076223a1",
+      "tests/adm-ar-bank.test.js": "692bd5d073caa5e309f04ac31868511975cd09bc62c1a33c18717ebe868bd175"
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Adecuación y referente",
+      "repository": "c2melendez/academia-paa-phuma",
+      "criterion": "Estudio y Simulacro A-H 7.11",
+      "cohort_sha256": "95902fe8b475846a44cdf1e881d9d60e9a67b7bc5eff7640bc88084bea72955e",
+      "before_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+      "after_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "denominator": 168,
+      "accepted_before": [],
+      "accepted_after": [],
+      "start": "2027-01-02T05:50:29.555837+00:00",
+      "end": "2027-01-02T05:56:43.404714+00:00",
+      "evidence_ref": "qa/certification/ar-bank.mjs"
+    },
+    "sac": [
+      {
+        "line": "ADM",
+        "repository": "c2melendez/academia-paa-phuma",
+        "scope": "Adecuación y referente",
+        "criterion": "Estudio y Simulacro A-H 7.11",
+        "cohort_sha256": "95902fe8b475846a44cdf1e881d9d60e9a67b7bc5eff7640bc88084bea72955e",
+        "before_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+        "after_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+        "start": "2027-01-02T05:50:29.555837+00:00",
+        "end": "2027-01-02T05:56:43.404714+00:00",
+        "evidence_ref": "qa/certification/ar-bank.mjs",
+        "signals": [],
+        "action": "MEASURE_AND_CONTINUE",
+        "continue_independent": null,
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+      }
+    ],
+    "coordinator": {
+      "run": 53255204982,
+      "artifact": 18448202140,
+      "head": "6a918f5f25be8de185ac1ab7a7545989fd85ca16",
+      "consumer_sha": "ed51d7a51a6e7a258da6878d7a8b981b639427b4",
+      "contract": "REVIEW_REQUIRED",
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "PARCIAL",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "H11-10 · H14-03 · H15-03 · AA. Faltaba la proyección de 150 ejercicios y 18 reservas. scripts/publish-ar-pages.mjs y tests/adm-ar-bank.test.js. Validar cupo, explicaciones y agotamiento de cada nivel. M1 sin admisiones. Verificar marcador y H antes de adjudicar. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Sin horas activas ni ahorro comparable. Coordinador 53255204982, proyección de fichas pendiente. Sin aval docente ni prueba física.",
+    "projection": "PENDING",
+    "new_pass": 0
   }
 }
